@@ -1,0 +1,1662 @@
+{
+  "source_targets": [],
+  "bound": {
+    "author_request_pipeline.py:x:10": "urllib.parse.urlparse",
+    "author_request_pipeline.py:x:17": "urllib.parse.parse_qs",
+    "author_request_pipeline.py:x:30": "builtin.str.literal.join",
+    "author_request_pipeline.py:x:37": "subprocess.check_output"
+  },
+  "sinks": [
+    {
+      "site": "author_request_pipeline.py:x:37",
+      "sources": [
+        [
+          "*"
+        ],
+        []
+      ],
+      "types": [
+        [],
+        [
+          "bool"
+        ]
+      ],
+      "unknowns": [
+        [
+          "string_join_iterable_unknown"
+        ],
+        []
+      ]
+    }
+  ],
+  "events": [
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "binding",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 209,
+        "end_byte": 240,
+        "start_line": 6,
+        "end_line": 6,
+        "start_column_byte": 16,
+        "end_column_byte": 47
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:10",
+      "operation": "route_registration",
+      "target": "urllib.parse.urlparse",
+      "model_id": null,
+      "context": null,
+      "sources": null,
+      "unknowns": null,
+      "init": null,
+      "types": null,
+      "normal_before": null,
+      "normal_after": null,
+      "sink_evaluated": null,
+      "registered": true,
+      "observed": null,
+      "reason": "route_model_unresolved",
+      "args": null,
+      "argument_count": null,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 1
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "binding",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 259,
+        "end_byte": 289,
+        "start_line": 7,
+        "end_line": 7,
+        "start_column_byte": 18,
+        "end_column_byte": 48
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:17",
+      "operation": "route_registration",
+      "target": "urllib.parse.parse_qs",
+      "model_id": null,
+      "context": null,
+      "sources": null,
+      "unknowns": null,
+      "init": null,
+      "types": null,
+      "normal_before": null,
+      "normal_after": null,
+      "sink_evaluated": null,
+      "registered": true,
+      "observed": null,
+      "reason": "route_model_unresolved",
+      "args": null,
+      "argument_count": null,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 2
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "binding",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 346,
+        "end_byte": 361,
+        "start_line": 9,
+        "end_line": 9,
+        "start_column_byte": 18,
+        "end_column_byte": 33
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:30",
+      "operation": "route_registration",
+      "target": "builtin.str.literal.join",
+      "model_id": null,
+      "context": null,
+      "sources": null,
+      "unknowns": null,
+      "init": null,
+      "types": null,
+      "normal_before": null,
+      "normal_after": null,
+      "sink_evaluated": null,
+      "registered": true,
+      "observed": null,
+      "reason": "route_model_unresolved",
+      "args": null,
+      "argument_count": null,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 3
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "binding",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 377,
+        "end_byte": 420,
+        "start_line": 10,
+        "end_line": 10,
+        "start_column_byte": 15,
+        "end_column_byte": 58
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:37",
+      "operation": "route_registration",
+      "target": "subprocess.check_output",
+      "model_id": null,
+      "context": null,
+      "sources": null,
+      "unknowns": null,
+      "init": null,
+      "types": null,
+      "normal_before": null,
+      "normal_after": null,
+      "sink_evaluated": null,
+      "registered": true,
+      "observed": null,
+      "reason": "route_model_unresolved",
+      "args": null,
+      "argument_count": null,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 4
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "binding",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 209,
+        "end_byte": 240,
+        "start_line": 6,
+        "end_line": 6,
+        "start_column_byte": 16,
+        "end_column_byte": 47
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:10",
+      "operation": "call",
+      "target": "urllib.parse.urlparse",
+      "model_id": "e-i3.python-url-parts",
+      "context": null,
+      "sources": null,
+      "unknowns": null,
+      "init": null,
+      "types": null,
+      "normal_before": null,
+      "normal_after": null,
+      "sink_evaluated": null,
+      "registered": true,
+      "observed": null,
+      "reason": "call_model_bound",
+      "args": null,
+      "argument_count": null,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 5
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "binding",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 259,
+        "end_byte": 289,
+        "start_line": 7,
+        "end_line": 7,
+        "start_column_byte": 18,
+        "end_column_byte": 48
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:17",
+      "operation": "call",
+      "target": "urllib.parse.parse_qs",
+      "model_id": "e-i3.python-query-values",
+      "context": null,
+      "sources": null,
+      "unknowns": null,
+      "init": null,
+      "types": null,
+      "normal_before": null,
+      "normal_after": null,
+      "sink_evaluated": null,
+      "registered": true,
+      "observed": null,
+      "reason": "call_model_bound",
+      "args": null,
+      "argument_count": null,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 6
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "binding",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 346,
+        "end_byte": 361,
+        "start_line": 9,
+        "end_line": 9,
+        "start_column_byte": 18,
+        "end_column_byte": 33
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:30",
+      "operation": "call",
+      "target": "builtin.str.literal.join",
+      "model_id": "e-i3.python-string-join",
+      "context": null,
+      "sources": null,
+      "unknowns": null,
+      "init": null,
+      "types": null,
+      "normal_before": null,
+      "normal_after": null,
+      "sink_evaluated": null,
+      "registered": true,
+      "observed": null,
+      "reason": "call_model_bound",
+      "args": null,
+      "argument_count": null,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 7
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "binding",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 377,
+        "end_byte": 420,
+        "start_line": 10,
+        "end_line": 10,
+        "start_column_byte": 15,
+        "end_column_byte": 58
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:37",
+      "operation": "call",
+      "target": "subprocess.check_output",
+      "model_id": "e-i3.python-check-output",
+      "context": null,
+      "sources": null,
+      "unknowns": null,
+      "init": null,
+      "types": null,
+      "normal_before": null,
+      "normal_after": null,
+      "sink_evaluated": null,
+      "registered": true,
+      "observed": null,
+      "reason": "call_model_bound",
+      "args": null,
+      "argument_count": null,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 8
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "evaluation",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 209,
+        "end_byte": 240,
+        "start_line": 6,
+        "end_line": 6,
+        "start_column_byte": 16,
+        "end_column_byte": 47
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:9",
+      "operation": "rule_callee",
+      "target": null,
+      "model_id": null,
+      "context": [
+        "sig.c4176442751f645864842db67b800d09fe81dc50145b2ac87f9bd9111cca7cef"
+      ],
+      "sources": [],
+      "unknowns": [],
+      "init": [
+        "value"
+      ],
+      "types": [
+        "function"
+      ],
+      "normal_before": true,
+      "normal_after": true,
+      "sink_evaluated": null,
+      "registered": null,
+      "observed": true,
+      "reason": "expression_evaluated",
+      "args": null,
+      "argument_count": null,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 9
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "evaluation",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 227,
+        "end_byte": 239,
+        "start_line": 6,
+        "end_line": 6,
+        "start_column_byte": 34,
+        "end_column_byte": 46
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:6",
+      "operation": "name",
+      "target": null,
+      "model_id": null,
+      "context": [
+        "sig.c4176442751f645864842db67b800d09fe81dc50145b2ac87f9bd9111cca7cef"
+      ],
+      "sources": [
+        "param:author_request_pipeline.py:class:StreamPanel:do_REVIEW:current"
+      ],
+      "unknowns": [],
+      "init": [
+        "value"
+      ],
+      "types": [],
+      "normal_before": true,
+      "normal_after": true,
+      "sink_evaluated": null,
+      "registered": null,
+      "observed": true,
+      "reason": "expression_evaluated",
+      "args": null,
+      "argument_count": null,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 10
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "evaluation",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 227,
+        "end_byte": 239,
+        "start_line": 6,
+        "end_line": 6,
+        "start_column_byte": 34,
+        "end_column_byte": 46
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:7",
+      "operation": "field",
+      "target": null,
+      "model_id": null,
+      "context": [
+        "sig.c4176442751f645864842db67b800d09fe81dc50145b2ac87f9bd9111cca7cef"
+      ],
+      "sources": [
+        "*"
+      ],
+      "unknowns": [
+        "property_access_unknown"
+      ],
+      "init": [
+        "value"
+      ],
+      "types": [
+        "undefined"
+      ],
+      "normal_before": true,
+      "normal_after": true,
+      "sink_evaluated": null,
+      "registered": null,
+      "observed": true,
+      "reason": "expression_evaluated",
+      "args": null,
+      "argument_count": null,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 11
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "model",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 209,
+        "end_byte": 240,
+        "start_line": 6,
+        "end_line": 6,
+        "start_column_byte": 16,
+        "end_column_byte": 47
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:10",
+      "operation": "model_call",
+      "target": "urllib.parse.urlparse",
+      "model_id": "e-i3.python-url-parts",
+      "context": [
+        "sig.c4176442751f645864842db67b800d09fe81dc50145b2ac87f9bd9111cca7cef"
+      ],
+      "sources": null,
+      "unknowns": null,
+      "init": null,
+      "types": null,
+      "normal_before": null,
+      "normal_after": null,
+      "sink_evaluated": null,
+      "registered": null,
+      "observed": true,
+      "reason": "model_invoked",
+      "args": [
+        {
+          "slot": 0,
+          "sources": [
+            "*"
+          ],
+          "unknowns": [
+            "property_access_unknown"
+          ],
+          "init": [
+            "value"
+          ],
+          "types": [
+            "undefined"
+          ]
+        }
+      ],
+      "argument_count": 1,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 12
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "evaluation",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 209,
+        "end_byte": 240,
+        "start_line": 6,
+        "end_line": 6,
+        "start_column_byte": 16,
+        "end_column_byte": 47
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:10",
+      "operation": "call",
+      "target": null,
+      "model_id": null,
+      "context": [
+        "sig.c4176442751f645864842db67b800d09fe81dc50145b2ac87f9bd9111cca7cef"
+      ],
+      "sources": [
+        "*"
+      ],
+      "unknowns": [
+        "property_access_unknown",
+        "url_parse_runtime_success_required"
+      ],
+      "init": [
+        "value"
+      ],
+      "types": [
+        "object"
+      ],
+      "normal_before": true,
+      "normal_after": true,
+      "sink_evaluated": null,
+      "registered": null,
+      "observed": true,
+      "reason": "expression_evaluated",
+      "args": null,
+      "argument_count": null,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 13
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "evaluation",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 259,
+        "end_byte": 289,
+        "start_line": 7,
+        "end_line": 7,
+        "start_column_byte": 18,
+        "end_column_byte": 48
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:14",
+      "operation": "rule_callee",
+      "target": null,
+      "model_id": null,
+      "context": [
+        "sig.c4176442751f645864842db67b800d09fe81dc50145b2ac87f9bd9111cca7cef"
+      ],
+      "sources": [],
+      "unknowns": [],
+      "init": [
+        "value"
+      ],
+      "types": [
+        "function"
+      ],
+      "normal_before": true,
+      "normal_after": true,
+      "sink_evaluated": null,
+      "registered": null,
+      "observed": true,
+      "reason": "expression_evaluated",
+      "args": null,
+      "argument_count": null,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 14
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "evaluation",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 259,
+        "end_byte": 289,
+        "start_line": 7,
+        "end_line": 7,
+        "start_column_byte": 18,
+        "end_column_byte": 48
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:15",
+      "operation": "name",
+      "target": null,
+      "model_id": null,
+      "context": [
+        "sig.c4176442751f645864842db67b800d09fe81dc50145b2ac87f9bd9111cca7cef"
+      ],
+      "sources": [
+        "*"
+      ],
+      "unknowns": [
+        "property_access_unknown",
+        "url_parse_runtime_success_required"
+      ],
+      "init": [
+        "value"
+      ],
+      "types": [
+        "object"
+      ],
+      "normal_before": true,
+      "normal_after": true,
+      "sink_evaluated": null,
+      "registered": null,
+      "observed": true,
+      "reason": "expression_evaluated",
+      "args": null,
+      "argument_count": null,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 15
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "evaluation",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 259,
+        "end_byte": 289,
+        "start_line": 7,
+        "end_line": 7,
+        "start_column_byte": 18,
+        "end_column_byte": 48
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:16",
+      "operation": "field",
+      "target": null,
+      "model_id": null,
+      "context": [
+        "sig.c4176442751f645864842db67b800d09fe81dc50145b2ac87f9bd9111cca7cef"
+      ],
+      "sources": [
+        "*"
+      ],
+      "unknowns": [
+        "property_access_unknown",
+        "url_parse_runtime_success_required"
+      ],
+      "init": [
+        "value"
+      ],
+      "types": [
+        "str"
+      ],
+      "normal_before": true,
+      "normal_after": true,
+      "sink_evaluated": null,
+      "registered": null,
+      "observed": true,
+      "reason": "expression_evaluated",
+      "args": null,
+      "argument_count": null,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 16
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "model",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 259,
+        "end_byte": 289,
+        "start_line": 7,
+        "end_line": 7,
+        "start_column_byte": 18,
+        "end_column_byte": 48
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:17",
+      "operation": "model_call",
+      "target": "urllib.parse.parse_qs",
+      "model_id": "e-i3.python-query-values",
+      "context": [
+        "sig.c4176442751f645864842db67b800d09fe81dc50145b2ac87f9bd9111cca7cef"
+      ],
+      "sources": null,
+      "unknowns": null,
+      "init": null,
+      "types": null,
+      "normal_before": null,
+      "normal_after": null,
+      "sink_evaluated": null,
+      "registered": null,
+      "observed": true,
+      "reason": "model_invoked",
+      "args": [
+        {
+          "slot": 0,
+          "sources": [
+            "*"
+          ],
+          "unknowns": [
+            "property_access_unknown",
+            "url_parse_runtime_success_required"
+          ],
+          "init": [
+            "value"
+          ],
+          "types": [
+            "str"
+          ]
+        }
+      ],
+      "argument_count": 1,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 17
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "evaluation",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 259,
+        "end_byte": 289,
+        "start_line": 7,
+        "end_line": 7,
+        "start_column_byte": 18,
+        "end_column_byte": 48
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:17",
+      "operation": "call",
+      "target": null,
+      "model_id": null,
+      "context": [
+        "sig.c4176442751f645864842db67b800d09fe81dc50145b2ac87f9bd9111cca7cef"
+      ],
+      "sources": [
+        "*"
+      ],
+      "unknowns": [
+        "property_access_unknown",
+        "query_parse_runtime_success_required",
+        "url_parse_runtime_success_required"
+      ],
+      "init": [
+        "value"
+      ],
+      "types": [
+        "object"
+      ],
+      "normal_before": true,
+      "normal_after": true,
+      "sink_evaluated": null,
+      "registered": null,
+      "observed": true,
+      "reason": "expression_evaluated",
+      "args": null,
+      "argument_count": null,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 18
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "evaluation",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 307,
+        "end_byte": 327,
+        "start_line": 8,
+        "end_line": 8,
+        "start_column_byte": 17,
+        "end_column_byte": 37
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:20",
+      "operation": "name",
+      "target": null,
+      "model_id": null,
+      "context": [
+        "sig.c4176442751f645864842db67b800d09fe81dc50145b2ac87f9bd9111cca7cef"
+      ],
+      "sources": [
+        "*"
+      ],
+      "unknowns": [
+        "property_access_unknown",
+        "query_parse_runtime_success_required",
+        "url_parse_runtime_success_required"
+      ],
+      "init": [
+        "value"
+      ],
+      "types": [
+        "object"
+      ],
+      "normal_before": true,
+      "normal_after": true,
+      "sink_evaluated": null,
+      "registered": null,
+      "observed": true,
+      "reason": "expression_evaluated",
+      "args": null,
+      "argument_count": null,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 19
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "evaluation",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 307,
+        "end_byte": 327,
+        "start_line": 8,
+        "end_line": 8,
+        "start_column_byte": 17,
+        "end_column_byte": 37
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:21",
+      "operation": "literal",
+      "target": null,
+      "model_id": null,
+      "context": [
+        "sig.c4176442751f645864842db67b800d09fe81dc50145b2ac87f9bd9111cca7cef"
+      ],
+      "sources": [],
+      "unknowns": [],
+      "init": [
+        "value"
+      ],
+      "types": [
+        "str"
+      ],
+      "normal_before": true,
+      "normal_after": true,
+      "sink_evaluated": null,
+      "registered": null,
+      "observed": true,
+      "reason": "expression_evaluated",
+      "args": null,
+      "argument_count": null,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 20
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "evaluation",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 307,
+        "end_byte": 327,
+        "start_line": 8,
+        "end_line": 8,
+        "start_column_byte": 17,
+        "end_column_byte": 37
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:22",
+      "operation": "field",
+      "target": null,
+      "model_id": null,
+      "context": [
+        "sig.c4176442751f645864842db67b800d09fe81dc50145b2ac87f9bd9111cca7cef"
+      ],
+      "sources": [
+        "*"
+      ],
+      "unknowns": [
+        "property_access_unknown",
+        "query_parse_runtime_success_required",
+        "url_parse_runtime_success_required"
+      ],
+      "init": [
+        "undefined",
+        "value"
+      ],
+      "types": [
+        "array",
+        "undefined"
+      ],
+      "normal_before": true,
+      "normal_after": true,
+      "sink_evaluated": null,
+      "registered": null,
+      "observed": true,
+      "reason": "expression_evaluated",
+      "args": null,
+      "argument_count": null,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 21
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "evaluation",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 307,
+        "end_byte": 327,
+        "start_line": 8,
+        "end_line": 8,
+        "start_column_byte": 17,
+        "end_column_byte": 37
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:23",
+      "operation": "literal",
+      "target": null,
+      "model_id": null,
+      "context": [
+        "sig.c4176442751f645864842db67b800d09fe81dc50145b2ac87f9bd9111cca7cef"
+      ],
+      "sources": [],
+      "unknowns": [],
+      "init": [
+        "value"
+      ],
+      "types": [
+        "int"
+      ],
+      "normal_before": true,
+      "normal_after": true,
+      "sink_evaluated": null,
+      "registered": null,
+      "observed": true,
+      "reason": "expression_evaluated",
+      "args": null,
+      "argument_count": null,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 22
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "evaluation",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 307,
+        "end_byte": 327,
+        "start_line": 8,
+        "end_line": 8,
+        "start_column_byte": 17,
+        "end_column_byte": 37
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:24",
+      "operation": "field",
+      "target": null,
+      "model_id": null,
+      "context": [
+        "sig.c4176442751f645864842db67b800d09fe81dc50145b2ac87f9bd9111cca7cef"
+      ],
+      "sources": [
+        "*"
+      ],
+      "unknowns": [
+        "field_path_widened",
+        "property_access_unknown",
+        "query_parse_runtime_success_required",
+        "url_parse_runtime_success_required"
+      ],
+      "init": [
+        "undefined",
+        "value"
+      ],
+      "types": [
+        "array",
+        "int",
+        "undefined"
+      ],
+      "normal_before": true,
+      "normal_after": true,
+      "sink_evaluated": null,
+      "registered": null,
+      "observed": true,
+      "reason": "expression_evaluated",
+      "args": null,
+      "argument_count": null,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 23
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "evaluation",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 346,
+        "end_byte": 361,
+        "start_line": 9,
+        "end_line": 9,
+        "start_column_byte": 18,
+        "end_column_byte": 33
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:28",
+      "operation": "rule_callee",
+      "target": null,
+      "model_id": null,
+      "context": [
+        "sig.c4176442751f645864842db67b800d09fe81dc50145b2ac87f9bd9111cca7cef"
+      ],
+      "sources": [],
+      "unknowns": [],
+      "init": [
+        "value"
+      ],
+      "types": [
+        "function"
+      ],
+      "normal_before": true,
+      "normal_after": true,
+      "sink_evaluated": null,
+      "registered": null,
+      "observed": true,
+      "reason": "expression_evaluated",
+      "args": null,
+      "argument_count": null,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 24
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "evaluation",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 346,
+        "end_byte": 361,
+        "start_line": 9,
+        "end_line": 9,
+        "start_column_byte": 18,
+        "end_column_byte": 33
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:27",
+      "operation": "literal",
+      "target": null,
+      "model_id": null,
+      "context": [
+        "sig.c4176442751f645864842db67b800d09fe81dc50145b2ac87f9bd9111cca7cef"
+      ],
+      "sources": [],
+      "unknowns": [],
+      "init": [
+        "value"
+      ],
+      "types": [
+        "str"
+      ],
+      "normal_before": true,
+      "normal_after": true,
+      "sink_evaluated": null,
+      "registered": null,
+      "observed": true,
+      "reason": "expression_evaluated",
+      "args": null,
+      "argument_count": null,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 25
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "evaluation",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 346,
+        "end_byte": 361,
+        "start_line": 9,
+        "end_line": 9,
+        "start_column_byte": 18,
+        "end_column_byte": 33
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:29",
+      "operation": "name",
+      "target": null,
+      "model_id": null,
+      "context": [
+        "sig.c4176442751f645864842db67b800d09fe81dc50145b2ac87f9bd9111cca7cef"
+      ],
+      "sources": [
+        "*"
+      ],
+      "unknowns": [
+        "field_path_widened",
+        "property_access_unknown",
+        "query_parse_runtime_success_required",
+        "url_parse_runtime_success_required"
+      ],
+      "init": [
+        "undefined",
+        "value"
+      ],
+      "types": [
+        "array",
+        "int",
+        "undefined"
+      ],
+      "normal_before": true,
+      "normal_after": true,
+      "sink_evaluated": null,
+      "registered": null,
+      "observed": true,
+      "reason": "expression_evaluated",
+      "args": null,
+      "argument_count": null,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 26
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "model",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 346,
+        "end_byte": 361,
+        "start_line": 9,
+        "end_line": 9,
+        "start_column_byte": 18,
+        "end_column_byte": 33
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:30",
+      "operation": "model_call",
+      "target": "builtin.str.literal.join",
+      "model_id": "e-i3.python-string-join",
+      "context": [
+        "sig.c4176442751f645864842db67b800d09fe81dc50145b2ac87f9bd9111cca7cef"
+      ],
+      "sources": null,
+      "unknowns": null,
+      "init": null,
+      "types": null,
+      "normal_before": null,
+      "normal_after": null,
+      "sink_evaluated": null,
+      "registered": null,
+      "observed": true,
+      "reason": "model_invoked",
+      "args": [
+        {
+          "slot": 0,
+          "sources": [],
+          "unknowns": [],
+          "init": [
+            "value"
+          ],
+          "types": [
+            "str"
+          ]
+        },
+        {
+          "slot": 1,
+          "sources": [
+            "*"
+          ],
+          "unknowns": [
+            "field_path_widened",
+            "property_access_unknown",
+            "query_parse_runtime_success_required",
+            "url_parse_runtime_success_required"
+          ],
+          "init": [
+            "undefined",
+            "value"
+          ],
+          "types": [
+            "array",
+            "int",
+            "undefined"
+          ]
+        }
+      ],
+      "argument_count": 2,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 27
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "evaluation",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 346,
+        "end_byte": 361,
+        "start_line": 9,
+        "end_line": 9,
+        "start_column_byte": 18,
+        "end_column_byte": 33
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:30",
+      "operation": "call",
+      "target": null,
+      "model_id": null,
+      "context": [
+        "sig.c4176442751f645864842db67b800d09fe81dc50145b2ac87f9bd9111cca7cef"
+      ],
+      "sources": [
+        "*"
+      ],
+      "unknowns": [
+        "string_join_iterable_unknown"
+      ],
+      "init": [
+        "value"
+      ],
+      "types": [],
+      "normal_before": true,
+      "normal_after": true,
+      "sink_evaluated": null,
+      "registered": null,
+      "observed": true,
+      "reason": "expression_evaluated",
+      "args": null,
+      "argument_count": null,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 28
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "evaluation",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 377,
+        "end_byte": 420,
+        "start_line": 10,
+        "end_line": 10,
+        "start_column_byte": 15,
+        "end_column_byte": 58
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:34",
+      "operation": "rule_callee",
+      "target": null,
+      "model_id": null,
+      "context": [
+        "sig.c4176442751f645864842db67b800d09fe81dc50145b2ac87f9bd9111cca7cef"
+      ],
+      "sources": [],
+      "unknowns": [],
+      "init": [
+        "value"
+      ],
+      "types": [
+        "function"
+      ],
+      "normal_before": true,
+      "normal_after": true,
+      "sink_evaluated": null,
+      "registered": null,
+      "observed": true,
+      "reason": "expression_evaluated",
+      "args": null,
+      "argument_count": null,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 29
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "evaluation",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 377,
+        "end_byte": 420,
+        "start_line": 10,
+        "end_line": 10,
+        "start_column_byte": 15,
+        "end_column_byte": 58
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:35",
+      "operation": "name",
+      "target": null,
+      "model_id": null,
+      "context": [
+        "sig.c4176442751f645864842db67b800d09fe81dc50145b2ac87f9bd9111cca7cef"
+      ],
+      "sources": [
+        "*"
+      ],
+      "unknowns": [
+        "string_join_iterable_unknown"
+      ],
+      "init": [
+        "value"
+      ],
+      "types": [],
+      "normal_before": true,
+      "normal_after": true,
+      "sink_evaluated": null,
+      "registered": null,
+      "observed": true,
+      "reason": "expression_evaluated",
+      "args": null,
+      "argument_count": null,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 30
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "evaluation",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 377,
+        "end_byte": 420,
+        "start_line": 10,
+        "end_line": 10,
+        "start_column_byte": 15,
+        "end_column_byte": 58
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:36",
+      "operation": "literal",
+      "target": null,
+      "model_id": null,
+      "context": [
+        "sig.c4176442751f645864842db67b800d09fe81dc50145b2ac87f9bd9111cca7cef"
+      ],
+      "sources": [],
+      "unknowns": [],
+      "init": [
+        "value"
+      ],
+      "types": [
+        "bool"
+      ],
+      "normal_before": true,
+      "normal_after": true,
+      "sink_evaluated": null,
+      "registered": null,
+      "observed": true,
+      "reason": "expression_evaluated",
+      "args": null,
+      "argument_count": null,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 31
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "model",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 377,
+        "end_byte": 420,
+        "start_line": 10,
+        "end_line": 10,
+        "start_column_byte": 15,
+        "end_column_byte": 58
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:37",
+      "operation": "model_call",
+      "target": "subprocess.check_output",
+      "model_id": "e-i3.python-check-output",
+      "context": [
+        "sig.c4176442751f645864842db67b800d09fe81dc50145b2ac87f9bd9111cca7cef"
+      ],
+      "sources": null,
+      "unknowns": null,
+      "init": null,
+      "types": null,
+      "normal_before": null,
+      "normal_after": null,
+      "sink_evaluated": null,
+      "registered": null,
+      "observed": true,
+      "reason": "model_invoked",
+      "args": [
+        {
+          "slot": 0,
+          "sources": [
+            "*"
+          ],
+          "unknowns": [
+            "string_join_iterable_unknown"
+          ],
+          "init": [
+            "value"
+          ],
+          "types": []
+        },
+        {
+          "slot": 1,
+          "sources": [],
+          "unknowns": [],
+          "init": [
+            "value"
+          ],
+          "types": [
+            "bool"
+          ]
+        }
+      ],
+      "argument_count": 2,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 32
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "model",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 377,
+        "end_byte": 420,
+        "start_line": 10,
+        "end_line": 10,
+        "start_column_byte": 15,
+        "end_column_byte": 58
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:37",
+      "operation": "sink_enter",
+      "target": "subprocess.check_output",
+      "model_id": "e-i3.python-check-output",
+      "context": [
+        "sig.c4176442751f645864842db67b800d09fe81dc50145b2ac87f9bd9111cca7cef"
+      ],
+      "sources": null,
+      "unknowns": null,
+      "init": null,
+      "types": null,
+      "normal_before": null,
+      "normal_after": null,
+      "sink_evaluated": true,
+      "registered": null,
+      "observed": true,
+      "reason": "sink_entered",
+      "args": [
+        {
+          "slot": 0,
+          "sources": [
+            "*"
+          ],
+          "unknowns": [
+            "string_join_iterable_unknown"
+          ],
+          "init": [
+            "value"
+          ],
+          "types": []
+        },
+        {
+          "slot": 1,
+          "sources": [],
+          "unknowns": [],
+          "init": [
+            "value"
+          ],
+          "types": [
+            "bool"
+          ]
+        }
+      ],
+      "argument_count": 2,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 33
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "evaluation",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 377,
+        "end_byte": 420,
+        "start_line": 10,
+        "end_line": 10,
+        "start_column_byte": 15,
+        "end_column_byte": 58
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:37",
+      "operation": "call",
+      "target": null,
+      "model_id": null,
+      "context": [
+        "sig.c4176442751f645864842db67b800d09fe81dc50145b2ac87f9bd9111cca7cef"
+      ],
+      "sources": [],
+      "unknowns": [],
+      "init": [
+        "value"
+      ],
+      "types": [
+        "null"
+      ],
+      "normal_before": true,
+      "normal_after": true,
+      "sink_evaluated": null,
+      "registered": null,
+      "observed": true,
+      "reason": "expression_evaluated",
+      "args": null,
+      "argument_count": null,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 34
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "usage",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 377,
+        "end_byte": 420,
+        "start_line": 10,
+        "end_line": 10,
+        "start_column_byte": 15,
+        "end_column_byte": 58
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:37",
+      "operation": "usage_selection",
+      "target": "subprocess.check_output",
+      "model_id": "e-i3.python-check-output",
+      "context": [
+        "sig.c4176442751f645864842db67b800d09fe81dc50145b2ac87f9bd9111cca7cef"
+      ],
+      "sources": [
+        "*"
+      ],
+      "unknowns": [
+        "string_join_iterable_unknown"
+      ],
+      "init": [
+        "value"
+      ],
+      "types": [],
+      "normal_before": null,
+      "normal_after": null,
+      "sink_evaluated": null,
+      "registered": null,
+      "observed": true,
+      "reason": "usage_slot_selected",
+      "args": [
+        {
+          "slot": 0,
+          "sources": [
+            "*"
+          ],
+          "unknowns": [
+            "string_join_iterable_unknown"
+          ],
+          "init": [
+            "value"
+          ],
+          "types": []
+        },
+        {
+          "slot": 1,
+          "sources": [],
+          "unknowns": [],
+          "init": [
+            "value"
+          ],
+          "types": [
+            "bool"
+          ]
+        }
+      ],
+      "argument_count": 2,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 35
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "stage": "publication",
+      "path": "author_request_pipeline.py",
+      "file_sha256": "f0d86b7b4e5557a94cc3b82aab2453b37f3d02f483d554d63eb6517a6558320c",
+      "span": {
+        "start_byte": 377,
+        "end_byte": 420,
+        "start_line": 10,
+        "end_line": 10,
+        "start_column_byte": 15,
+        "end_column_byte": 58
+      },
+      "function_id": "author_request_pipeline.py:class:StreamPanel:do_REVIEW",
+      "node_id": "author_request_pipeline.py:x:37",
+      "operation": "candidate_gate",
+      "target": "subprocess.check_output",
+      "model_id": "e-i3.python-check-output",
+      "context": [
+        "sig.c4176442751f645864842db67b800d09fe81dc50145b2ac87f9bd9111cca7cef"
+      ],
+      "sources": [
+        "*"
+      ],
+      "unknowns": [
+        "string_join_iterable_unknown"
+      ],
+      "init": [
+        "value"
+      ],
+      "types": [],
+      "normal_before": null,
+      "normal_after": null,
+      "sink_evaluated": null,
+      "registered": null,
+      "observed": true,
+      "reason": "no_named_registered_source",
+      "args": null,
+      "argument_count": null,
+      "first_normal_stop": false,
+      "truncated": false,
+      "seq": 36
+    },
+    {
+      "schema": "e-eval-diag/1",
+      "seq": 37,
+      "stage": "summary",
+      "event_count": 37,
+      "dropped": 57,
+      "truncated": false,
+      "registered_sites_count": 4,
+      "observed_sites_count": 4,
+      "first_normal_stop": false
+    }
+  ],
+  "candidate_count": 0
+}

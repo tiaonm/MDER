@@ -1,0 +1,13 @@
+rules:
+- id: CTRL.2
+  languages:
+  - python
+  message: tool-validation control
+  pattern: print(...)
+  severity: WARNING
+- id: CTRL.2.OTHER
+  languages:
+  - python
+  message: tool-validation control
+  pattern: print(...)
+  severity: WARNING

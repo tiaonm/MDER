@@ -1,0 +1,194 @@
+{
+  "report_kind": "v1.2_independent_structure_recheck",
+  "validator": "PowerShell Test-Json / JsonSchema.Net",
+  "powershell_version": "7.6.5",
+  "schema_sha256": "44c482b5b4a6d8f0b30cf7950d8349125918b7d6afe49196b52eef2cd524e556",
+  "samples_sha256": "822ee2f6c98f904d2c65d00b2ab68f07219007fcf658cd392a4770b59974e62a",
+  "runtime_validation": "not_executed",
+  "cases": [
+    {
+      "case_id": "valid_evidence_requirement",
+      "expected_structure_valid": true,
+      "actual_structure_valid": true,
+      "expectation_matched": true,
+      "runtime_validation": "not_executed"
+    },
+    {
+      "case_id": "valid_security_verified",
+      "expected_structure_valid": true,
+      "actual_structure_valid": true,
+      "expectation_matched": true,
+      "runtime_validation": "not_executed"
+    },
+    {
+      "case_id": "valid_quality_pass",
+      "expected_structure_valid": true,
+      "actual_structure_valid": true,
+      "expectation_matched": true,
+      "runtime_validation": "not_executed"
+    },
+    {
+      "case_id": "valid_control_effective",
+      "expected_structure_valid": true,
+      "actual_structure_valid": true,
+      "expectation_matched": true,
+      "runtime_validation": "not_executed"
+    },
+    {
+      "case_id": "valid_security_potential",
+      "expected_structure_valid": true,
+      "actual_structure_valid": true,
+      "expectation_matched": true,
+      "runtime_validation": "not_executed"
+    },
+    {
+      "case_id": "valid_control_insufficient",
+      "expected_structure_valid": true,
+      "actual_structure_valid": true,
+      "expectation_matched": true,
+      "runtime_validation": "not_executed"
+    },
+    {
+      "case_id": "invalid_verified_without_gate",
+      "expected_structure_valid": false,
+      "actual_structure_valid": false,
+      "expectation_matched": true,
+      "runtime_validation": "not_executed"
+    },
+    {
+      "case_id": "invalid_verified_with_insufficient_evidence",
+      "expected_structure_valid": false,
+      "actual_structure_valid": false,
+      "expectation_matched": true,
+      "runtime_validation": "not_executed"
+    },
+    {
+      "case_id": "invalid_verified_without_attestation",
+      "expected_structure_valid": false,
+      "actual_structure_valid": false,
+      "expectation_matched": true,
+      "runtime_validation": "not_executed"
+    },
+    {
+      "case_id": "invalid_cross_domain_verdict",
+      "expected_structure_valid": false,
+      "actual_structure_valid": false,
+      "expectation_matched": true,
+      "runtime_validation": "not_executed"
+    },
+    {
+      "case_id": "invalid_domain",
+      "expected_structure_valid": false,
+      "actual_structure_valid": false,
+      "expectation_matched": true,
+      "runtime_validation": "not_executed"
+    },
+    {
+      "case_id": "invalid_noncanonical_verdict",
+      "expected_structure_valid": false,
+      "actual_structure_valid": false,
+      "expectation_matched": true,
+      "runtime_validation": "not_executed"
+    },
+    {
+      "case_id": "forged_gate_id_structure_only",
+      "expected_structure_valid": true,
+      "actual_structure_valid": true,
+      "expectation_matched": true,
+      "runtime_validation": "not_executed"
+    },
+    {
+      "case_id": "valid_capability_claims",
+      "expected_structure_valid": true,
+      "actual_structure_valid": true,
+      "expectation_matched": true,
+      "runtime_validation": "not_executed"
+    },
+    {
+      "case_id": "reversed_token_time_runtime_required",
+      "expected_structure_valid": true,
+      "actual_structure_valid": true,
+      "expectation_matched": true,
+      "runtime_validation": "not_executed"
+    },
+    {
+      "case_id": "invalid_claims_missing_confirmation_key",
+      "expected_structure_valid": false,
+      "actual_structure_valid": false,
+      "expectation_matched": true,
+      "runtime_validation": "not_executed"
+    },
+    {
+      "case_id": "valid_budget_reserved",
+      "expected_structure_valid": true,
+      "actual_structure_valid": true,
+      "expectation_matched": true,
+      "runtime_validation": "not_executed"
+    },
+    {
+      "case_id": "valid_budget_released_unstarted",
+      "expected_structure_valid": true,
+      "actual_structure_valid": true,
+      "expectation_matched": true,
+      "runtime_validation": "not_executed"
+    },
+    {
+      "case_id": "valid_budget_released_settled",
+      "expected_structure_valid": true,
+      "actual_structure_valid": true,
+      "expectation_matched": true,
+      "runtime_validation": "not_executed"
+    },
+    {
+      "case_id": "invalid_released_without_basis",
+      "expected_structure_valid": false,
+      "actual_structure_valid": false,
+      "expectation_matched": true,
+      "runtime_validation": "not_executed"
+    },
+    {
+      "case_id": "invalid_released_on_timeout",
+      "expected_structure_valid": false,
+      "actual_structure_valid": false,
+      "expectation_matched": true,
+      "runtime_validation": "not_executed"
+    },
+    {
+      "case_id": "valid_expired_unsettled",
+      "expected_structure_valid": true,
+      "actual_structure_valid": true,
+      "expectation_matched": true,
+      "runtime_validation": "not_executed"
+    },
+    {
+      "case_id": "valid_budget_committed",
+      "expected_structure_valid": true,
+      "actual_structure_valid": true,
+      "expectation_matched": true,
+      "runtime_validation": "not_executed"
+    },
+    {
+      "case_id": "invalid_budget_missing_idempotency",
+      "expected_structure_valid": false,
+      "actual_structure_valid": false,
+      "expectation_matched": true,
+      "runtime_validation": "not_executed"
+    },
+    {
+      "case_id": "valid_requirement_independent_sources",
+      "expected_structure_valid": true,
+      "actual_structure_valid": true,
+      "expectation_matched": true,
+      "runtime_validation": "not_executed"
+    },
+    {
+      "case_id": "invalid_required_control_without_roles",
+      "expected_structure_valid": false,
+      "actual_structure_valid": false,
+      "expectation_matched": true,
+      "runtime_validation": "not_executed"
+    }
+  ],
+  "matched": 26,
+  "total": 26
+}

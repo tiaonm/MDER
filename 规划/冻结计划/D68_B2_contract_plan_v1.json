@@ -1,0 +1,1047 @@
+{
+  "actual_implementation_or_tests_written": false,
+  "actual_package_sha256": null,
+  "actual_schema_index_sha256": null,
+  "api_argument_types": "All wire record arguments above use SemanticRecord or exact typed schema structures, immutable tuple collections for lists, Snapshot/Attempt closed types, no public Any/dict bypass; B1 byte helpers remain exact B1 typed records. Source_entries and source_bytes are explicitly supplied read-only mapping keyed by approved inventory identity, never a path resolver.",
+  "api_signatures": [
+    "from engine_protocol.semantic import COMPONENT_VERSION, PROTOCOL_VERSION, BASELINE_ID, SCHEMA_INDEX_SHA256",
+    "SemanticProtocolError(code: SemanticErrorCode, path: str, message: str)",
+    "SemanticRecord(schema_id: str, payload: immutable closed mapping, sha256: str); .as_dict() -> dict; structural only",
+    "schema_catalog() -> tuple[str,...]; schema_document(schema_id: str) -> bytes; validate(schema_id: str, value: object) -> SemanticRecord; decode(schema_id: str, data: bytes) -> SemanticRecord",
+    "canonical_record_id(seed: SemanticRecord) -> str; scope_seed_digest(seed: SemanticRecord) -> str",
+    "make_object_ref(record: SemanticRecord, *, scope, producer) -> SemanticRecord; make_artifact_ref(*, binding, kind, relative_path, data: bytes, artifact_schema, producer) -> SemanticRecord",
+    "verify_ref_bytes(ref: SemanticRecord, data: bytes) -> None; require_read(ref: SemanticRecord, *, grants, context: TrustedAdmissionContext) -> None",
+    "validate_semantic_job(job, *, manifest, source_inventory, e1_inputs, plan, expectation_sources, policy, budget, release, frontends, implementation, model_bundle, model_descriptors, grants, context: TrustedAdmissionContext) -> SemanticRecord",
+    "validate_model_bundle(bundle, *, descriptors, effects, policy, release, context: TrustedAdmissionContext) -> SemanticRecord",
+    "encode_page(records: tuple[SemanticRecord,...], *, max_bytes: int=1048576) -> bytes",
+    "verify_directory(index, *, member_bytes: BoundedReader, context, grants) -> tuple[SemanticRecord,...]",
+    "verify_semantic_bundle(header, *, directory, reader: BoundedReader, manifest, populations, coverage, context, grants) -> SemanticRecord",
+    "validate_origin(origin, *, source_entries, source_bytes, local_records, external_records, context, grants) -> SemanticRecord",
+    "validate_evidence_closure(records, *, external_records, source_entries, model_bundle, context, grants) -> tuple[SemanticRecord,...]",
+    "population_plan(*, binding, manifest, source_inventory) -> SemanticRecord; validate_coverage(coverage, *, population, records) -> SemanticRecord",
+    "SemanticEventStream(*, binding, stream_id); .feed(chunk: bytes) -> tuple[SemanticRecord,...]; .finish(*, actual_exit_code: int|None) -> tuple[SemanticRecord,...]; encode_event(event) -> bytes",
+    "SemanticCancellationLatch(*, binding); .observe(request, *, now_utc: str) -> bool; .latched -> bool; validate_checkpoint(checkpoint, *, population, latch, counters) -> SemanticRecord",
+    "finalization_decision(result, *, checkpoint, context: FinalizationContext) -> StagingDecision; never writes/commits/stops/restarts",
+    "legacy_b1.validate_legacy_ref(wrapper, *, data: bytes, grants, context) -> pinned B1 ValidatedRecord; accepts only exact pinned schema/protocol/producer pair, never relabels it"
+  ],
+  "author_and_acceptance": {
+    "actual_package_identity_freeze_then_user_confirmation_required": true,
+    "authoring_only_no_execution_permission": true,
+    "future_case_plan_ref": "规划/冻结计划/D68_B2_case_plan_v1.json",
+    "future_files": 41,
+    "future_scope_ref": "规划/冻结计划/D68_B2_authoring_scope_v1.json",
+    "future_test_methods_to_write": 96,
+    "later_pure_acceptance_environment": "Existing env/d2 CPython3.12.3 + pinned B1 + stdlib; no Docker/native needed. Not a substitute for D58 CPython3.12.16 Linux/native E runtime.",
+    "native_E_runtime_and_supervisor_budget_separate": true,
+    "new_third_party_dependencies": 0
+  },
+  "bounded_reader_contract": "M-owned nonwire callback (ref,max_bytes)->bytes; package passes exact bound and checks size/hash before decode; callback may read only current trusted grants; no worker-supplied callback or URL/path/plugin import. Package performs no implicit I/O; explicit schema_document may read only bundled own schema when invoked. Import does not read schema files.",
+  "cap_field_rule": "All AlgorithmCaps/TransportCaps/OSCaps fields are required exact integers, not bool; positive values may be lowered but never above listed ceilings. contexts>=2, explanation root0/depth<=5, no extra overflow/UnknownCallee slot. Zero is permitted only for explicit disabled network/model request fields in policy. Cumulative exception changes accounting only, not ceilings, and requires separate trusted approval.",
+  "current_E_source_followups": {
+    "CR04_F01": "E needs separately scoped control-stop reason/catch fix and tests at actual catch boundaries; no edit now",
+    "CR04_F02": "canonical public ID remap independent of private repr; private deterministic/cache keys need separately scoped E revision",
+    "CR04_F03": "budget mode match or approved engineering deviation, not silent acceptance",
+    "CR04_F04": "M freezes inventory and catches early typed stop with honest closeout; future supervisor task",
+    "CR04_F05": "edge-specific witness expansion or honest unresolved gap; no inferred precise edge"
+  },
+  "encoding_and_identity": {
+    "acyclic_hashing": "scope seed -> local record IDs -> pages -> directory -> header -> result; no back-hash to header/result in pages. SolveGroup key includes inputs/external committed dependencies, never mutual member output hashes.",
+    "codec": "Reuse pinned B1 canonical_bytes/loads_canonical only; do not duplicate; strict scalar UTF8 no BOM, floats, unsafe ints, duplicate keys or unknown fields. B1 max nesting32/text16KiB/control1MiB remain; B2 stream8MiB is total, not one giant JSON. JSONL each line canonical bytes+one LF, line64KiB incl LF. CRLF forbidden in wire but source CRLF preserved.",
+    "fixture_freeze": "Future literal12 positive and24 negative fixed raw byte vectors, hashes/offsets in vectors.json; manually stated expected results from this design, no subject-generated golden bytes.",
+    "id": "kind + dot + SHA256(canonical typed RecordIdentitySeed), prefix kind frozen from catalog. Only semantic sets sorted; program order untouched. Source value numeric atoms as specified, no str/dataclass/frozenset repr.",
+    "source_rules": "Semantic manifest source set is exactly approved included inventory entries, plus explicit exclusions preserved from pinned B1 inventory. No renaming unsupported/failed files away. Every B1 header ObjectRef is resolved via granted matching header ArtifactRef and all original body identities; keep originals unchanged."
+  },
+  "error_codes": [
+    "B2_SCHEMA_INVALID",
+    "B2_VERSION_UNSUPPORTED",
+    "B2_SCOPE_MISMATCH",
+    "B2_INPUT_UNAVAILABLE",
+    "B2_REFERENCE_UNAUTHORIZED",
+    "B2_ARTIFACT_INTEGRITY",
+    "B2_ARTIFACT_UNCOMMITTED",
+    "B2_PLAN_NOT_APPROVED",
+    "B2_CAPABILITY_NOT_ADMITTED",
+    "B2_MODEL_NOT_ALLOWED",
+    "B2_MODEL_WITHDRAWN",
+    "B2_BUDGET_LIMIT",
+    "B2_PROVENANCE_UNCLOSED",
+    "B2_CANCELLED",
+    "B2_EXECUTION_UNKNOWN",
+    "B2_TASK_NOT_ENABLED",
+    "B2_ORIGIN_INVALID",
+    "B2_STATE_INVALID"
+  ],
+  "error_precedence": "Decode/closed shape before contextual checks; version before semantic admission; scope/read/bytes/commit before content-derived claims; cancellation/deadline reason preserved, never translated into publication cap. Missing OS observation -> execution_unknown, not success. Details contain bounded location metadata, not raw secrets.",
+  "gate_split_proposal_requiring_user_confirmation": {
+    "current_CR02_CR03_closed": false,
+    "integration_production_ready": "Actual E2B projection/worker, supervisor/native/exit/cleanup/atomic submit/current trust evidence, E revisions and accepted runtime scope; production separately admitted.",
+    "interface_engineering_ready": "Actual new public package exact version/files/SHA/schema/APIs + later separately approved96 pure engineering methods all accepted; only then propose E2B authoring against it. This does not prove runtime integration.",
+    "no_circular_precondition": "Do not require an already implemented E2B runtime to merely author E2B, but do not call CR02/03 fully closed with docs or pure engineering alone."
+  },
+  "grammar": {
+    "atoms": {
+      "Count": "exact Python/JSON integer, not bool, 0..9007199254740991, with narrower frozen cap",
+      "Digest": "64 lower-case hexadecimal SHA256",
+      "ID": "ASCII [A-Za-z0-9][A-Za-z0-9._:/-]{0,191}; not an OS path",
+      "List[T]": "ordered list, order has semantics; no automatic sorting",
+      "Map": "no unbounded public maps or dict fallback; closed records only",
+      "Reason": "lower ASCII [a-z][a-z0-9_]{0,95}",
+      "RelPath": "B1 safe relative POSIX member path; no absolute/drive/UNC/dotdot/NUL or backslash",
+      "Set[T]": "unique items sorted by canonical bytes, capped per field; duplicate or noncanonical order rejects",
+      "Text": "valid Unicode scalar UTF8 <=16384 bytes; no normalization",
+      "UTC": "B1 UTC millisecond Z calendar-checked string",
+      "Version": "exact frozen literal, no latest/range"
+    },
+    "common": {
+      "Attempt": {
+        "attempt_id": "ID",
+        "job_id": "ID",
+        "manifest_sha256": "Digest",
+        "project_id": "ID",
+        "run_id": "ID",
+        "snapshot_id": "ID",
+        "workspace_id": "ID"
+      },
+      "BoundState": "enum[complete,partial,failed,not_run]",
+      "BoundedRefSet": "union {kind:enum[finite],items:Set[RecordRef]} | {kind:enum[top],reason:Reason}",
+      "Constant": "union {kind:enum[none]} | {kind:enum[boolean],value:bool} | {kind:enum[number],value:NumericAtom} | {kind:enum[string],utf8_bytes:Count,sha256:Digest,text:Text|null}; raw text allowed only by policy, hash never proves secrecy protection",
+      "Counter": "{name:Reason,used:Count|null,limit:Count,mode:enum[cumulative_reservation,live_peak,attempt_total,per_function,per_query],known:bool}; known=false iff used=null, never substitute zero",
+      "CoverageDimension": "{kind:enum[files,functions,regions,cfg_blocks,operations,contexts,call_sites,model_sites,witness_queries],population_ref:Ref,known_total:Count|null,unknown_sources:Set[Ref],complete:Count,partial:Count,failed:Count,not_run:Count,semantic_unknown:Count,ratio_basis:enum[known_subset,whole_known,no_denominator]}",
+      "ErrorRef": "{code:Reason,origin:Origin,affected:Set[RecordRef],details:Text}",
+      "LegacyFactsetInput": "{header_ref:Ref(b1_object),artifact_refs:Set[Ref(b1_artifact)]; min1}; header ObjectRef plus full exact granted committed B1 ArtifactRefs, old producer/binding retained",
+      "LicenseRef": "Ref to exact license evidence bytes; not a self-asserted text label",
+      "NumericAtom": "union {kind:enum[integer],decimal:canonical signed decimal string <=4096 UTF8 bytes} | {kind:enum[float64],bits:16 lowercase hex digits}; forbid NaN/Inf; preserve minus zero; no JSON float",
+      "Origin": "se.semantic_origin/1",
+      "Producer": {
+        "id": "ID",
+        "protocol_version": "Version",
+        "version": "Version"
+      },
+      "RecordRef": "se.semantic_record_ref/1",
+      "Ref": "tagged b1_object/b1_artifact/b1_content/b2_object/b2_artifact; each wrapper exactly {family:<tag>,object:<exact original schema>}; B1 bodies validated only by pinned B1, never rewritten to 1.1",
+      "Scope": "union {kind:enum[snapshot],snapshot:Snapshot} | {kind:enum[attempt],binding:Attempt}",
+      "Snapshot": {
+        "project_id": "ID",
+        "snapshot_id": "ID",
+        "workspace_id": "ID"
+      },
+      "Value": "se.semantic_value/1"
+    },
+    "required": "Every field listed for a record/variant is required. No additional fields. No optional-by-omission fields. Nullable only T|null. Constants enum[...]. Expanded common fields are inline unless explicitly nested. This notation is a design, not JSON Schema."
+  },
+  "not_executable_schema": true,
+  "records": {
+    "se.engine_job_semantic/1": {
+      "closed": true,
+      "fields": {
+        "analysis_stage": "enum[semantic]",
+        "binding": "Attempt",
+        "budget_ref": "Ref",
+        "cancel_channel": "{kind:enum[file],logical_root:ID,relative_path:RelPath,request_schema:enum[se.semantic_cancel_request/1],poll_interval_ms:Count<=100}",
+        "capability_release_ref": "Ref",
+        "e1_factset_refs": "Set[Ref(b1_object)]",
+        "e1_inputs": "Set[LegacyFactsetInput]",
+        "expectation_source_refs": "Set[Ref]; min1",
+        "frontend_refs": "Set[Ref]",
+        "id": "ID",
+        "implementation_ref": "Ref",
+        "manifest_ref": "Ref",
+        "model_bundle_ref": "Ref",
+        "plan_ref": "Ref; nonnull",
+        "policy_ref": "Ref",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "read_grants": "Set[ReadGrant]",
+        "schema": "enum[se.engine_job_semantic/1]",
+        "source_inventory_ref": "Ref(b1_object)",
+        "task_kind": "enum[analyze]"
+      },
+      "notes": "Require plan/manifests/references match current binding and actual bytes. No index_options or plan_ref=null."
+    },
+    "se.semantic_artifact_ref/1": {
+      "closed": true,
+      "fields": {
+        "artifact_schema": "ID",
+        "binding": "Attempt",
+        "bytes": "Count",
+        "kind": "ID",
+        "producer": "Producer",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "relative_path": "RelPath",
+        "schema": "enum[se.semantic_artifact_ref/1]",
+        "sha256": "Digest"
+      },
+      "notes": "Only M resolves logical root/member after validation; package never follows host/URL paths."
+    },
+    "se.semantic_budget_view/1": {
+      "closed": true,
+      "fields": {
+        "algorithm_caps": "AlgorithmCaps",
+        "cancel_closeout_ms": "Count<=2000",
+        "deviation_ref": "Ref|null",
+        "exit_observe_ms": "Count<=10000",
+        "graph_accounting": "enum[live_peak_shared,cumulative_reservation_shared]",
+        "hard_stop_ms": "Count<=5000",
+        "id": "ID",
+        "os_caps": "OSCaps",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "schema": "enum[se.semantic_budget_view/1]",
+        "snapshot": "Snapshot",
+        "transport_caps": "TransportCaps"
+      },
+      "notes": "AlgorithmCaps is expanded closed field set below. Cumulative does not prove live peak; approved engineering deviation required when differing from D62 baseline."
+    },
+    "se.semantic_cancel_request/1": {
+      "closed": true,
+      "fields": {
+        "binding": "Attempt",
+        "id": "ID",
+        "nonce": "ID",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "reason": "enum[user_cancel,platform_shutdown,supervisor_deadline]",
+        "requested_at": "UTC",
+        "schema": "enum[se.semantic_cancel_request/1]"
+      },
+      "notes": "Attempt and nonce exact; no current-time lookup or file read by this package."
+    },
+    "se.semantic_capability_release/1": {
+      "closed": true,
+      "fields": {
+        "accepted_engineering_refs": "Set[Ref]",
+        "accepted_integration_refs": "Set[Ref]",
+        "allowed_budget_accounting": "Set[ID]",
+        "capability_cells": "Set[ID]",
+        "component_ref": "Ref",
+        "dependency_refs": "Set[Ref]",
+        "id": "ID",
+        "license_refs": "Set[LicenseRef]",
+        "protocol": "enum[1.1.0-rc1]",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "schema": "enum[se.semantic_capability_release/1]",
+        "snapshot": "Snapshot",
+        "status": "enum[candidate,admitted,withdrawn]"
+      },
+      "notes": "Candidate only in explicitly approved engineering job; production requires trusted admitted cells plus closure, never default-ready."
+    },
+    "se.semantic_cfg_block_record/1": {
+      "closed": true,
+      "fields": {
+        "binding": "Attempt",
+        "entry_kind": "enum[normal,exceptional,resume]",
+        "factset_id": "ID",
+        "id": "ID",
+        "identity_seed": "RecordIdentitySeed",
+        "operation_refs": "List[RecordRef]",
+        "ordinal": "Count",
+        "origin": "Origin",
+        "precision_loss_refs": "Set[RecordRef]",
+        "processing_state": "BoundState",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "schema": "enum[se.semantic_cfg_block_record/1]",
+        "unit_ref": "RecordRef"
+      },
+      "notes": "Cyclic control-flow allowed; operation order is ordered."
+    },
+    "se.semantic_checkpoint/1": {
+      "closed": true,
+      "fields": {
+        "binding": "Attempt",
+        "cancel_observed": "bool",
+        "completed_refs": "Set[RecordRef]",
+        "counter_snapshot": "List[Counter]",
+        "deadline_observed": "bool",
+        "failed_refs": "Set[RecordRef]",
+        "id": "ID",
+        "last_event_seq": "Count",
+        "not_run_refs": "Set[RecordRef]",
+        "original_failure_refs": "Set[Ref]",
+        "partial_refs": "Set[RecordRef]",
+        "population_ref": "Ref",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "schema": "enum[se.semantic_checkpoint/1]",
+        "stop_reason": "Reason|null"
+      },
+      "notes": "Checkpoint is bounded metadata, not fresh transfer or a free summary pass; no resetting 64/8; no late success after latch."
+    },
+    "se.semantic_control_edge_record/1": {
+      "closed": true,
+      "fields": {
+        "binding": "Attempt",
+        "condition_ref": "RecordRef|null",
+        "edge_kind": "enum[normal,true,false,exception,finally,resume,unknown]",
+        "factset_id": "ID",
+        "from_block_ref": "RecordRef",
+        "id": "ID",
+        "identity_seed": "RecordIdentitySeed",
+        "origin": "Origin",
+        "precision_loss_refs": "Set[RecordRef]",
+        "processing_state": "BoundState",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "schema": "enum[se.semantic_control_edge_record/1]",
+        "to_block_ref": "RecordRef"
+      },
+      "notes": "CFG cycles do not imply an evidence cycle."
+    },
+    "se.semantic_coverage/1": {
+      "closed": true,
+      "fields": {
+        "binding": "Attempt",
+        "dimensions": "List[CoverageDimension]",
+        "factset_id": "ID",
+        "id": "ID",
+        "loss_refs": "Set[RecordRef]",
+        "population_ref": "Ref",
+        "processing_state": "BoundState",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "schema": "enum[se.semantic_coverage/1]"
+      },
+      "notes": "dimension entries closed {kind:enum[files,functions,regions,cfg_blocks,operations,contexts,call_sites,model_sites,witness_queries],population_ref:Ref,known_total:Count|null,unknown_sources:Set[Ref],complete:Count,partial:Count,failed:Count,not_run:Count,semantic_unknown:Count,ratio_basis:enum[known_subset,whole_known,no_denominator]}. Processing partition sums known total; unknown overlaps processing, never a fifth partition. No percentage on unknown/empty denominator."
+    },
+    "se.semantic_dependency_record/1": {
+      "closed": true,
+      "fields": {
+        "binding": "Attempt",
+        "certainty": "enum[exact_static,candidate,unresolved]",
+        "factset_id": "ID",
+        "from_ref": "RecordRef",
+        "id": "ID",
+        "identity_seed": "RecordIdentitySeed",
+        "model_refs": "Set[Ref]",
+        "origin": "Origin",
+        "precision_loss_refs": "Set[RecordRef]",
+        "premise_refs": "Set[RecordRef]",
+        "processing_state": "BoundState",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "relation": "enum[value_may_depend,heap_may_alias,call_target,model_effect]",
+        "schema": "enum[se.semantic_dependency_record/1]",
+        "summary_transition": "SummaryTransition|null",
+        "to_ref": "RecordRef"
+      },
+      "notes": "Every exact-static claim has its noncircular premises; absence is not safety. May only describes static possibility."
+    },
+    "se.semantic_diagnostic_record/1": {
+      "closed": true,
+      "fields": {
+        "affected_refs": "Set[RecordRef]",
+        "binding": "Attempt",
+        "code": "Reason",
+        "factset_id": "ID",
+        "id": "ID",
+        "identity_seed": "RecordIdentitySeed",
+        "message": "Text",
+        "origin": "Origin",
+        "precision_loss_refs": "Set[RecordRef]",
+        "processing_state": "BoundState",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "schema": "enum[se.semantic_diagnostic_record/1]",
+        "severity": "enum[info,warning,error]",
+        "stop_reason": "Reason|null"
+      },
+      "notes": "Message not used to infer location, permission or success."
+    },
+    "se.semantic_directory_index/1": {
+      "closed": true,
+      "fields": {
+        "binding": "Attempt",
+        "evidence_bytes": "Count<=536870912",
+        "factset_id": "ID",
+        "id": "ID",
+        "member_count": "Count<=4096",
+        "members": "List[DirectoryMember]",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "schema": "enum[se.semantic_directory_index/1]"
+      },
+      "notes": "Members sorted by relative_path, duplicate/casefold path collisions rejected. Does not include own bytes, final header/result or staging receipt; no recursive hash. Supervisor separately sums all collected members including final header/result/directory/receipt; directory declaration alone is not total evidence quota proof."
+    },
+    "se.semantic_directory_member/1": {
+      "closed": true,
+      "fields": {
+        "artifact_schema": "ID",
+        "bytes": "Count<=1048576",
+        "encoding": "enum[canonical_json,canonical_jsonl]",
+        "first_id": "ID|null",
+        "last_id": "ID|null",
+        "producer": "Producer",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "record_kind": "ID",
+        "records": "Count|null; JSONL <=2000, canonical_json null",
+        "relative_path": "RelPath",
+        "schema": "enum[se.semantic_directory_member/1]",
+        "sha256": "Digest"
+      },
+      "notes": "JSONL pages: one canonical object + one LF per line, <=64KiB/line, <=1MiB/2000records/page. Canonical JSON member <=1MiB has records/first_id/last_id=null. Zero-row JSONL has count0 and null ID bounds. No duplicate record IDs across pages."
+    },
+    "se.semantic_effect_record/1": {
+      "closed": true,
+      "fields": {
+        "binding": "Attempt",
+        "effect_kind": "enum[read,write,return,throw,unknown]",
+        "factset_id": "ID",
+        "id": "ID",
+        "identity_seed": "RecordIdentitySeed",
+        "model_ref": "Ref|null",
+        "origin": "Origin",
+        "precision_loss_refs": "Set[RecordRef]",
+        "precondition_refs": "Set[RecordRef]",
+        "premise_refs": "Set[RecordRef]",
+        "processing_state": "BoundState",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "schema": "enum[se.semantic_effect_record/1]",
+        "target_ref": "RecordRef",
+        "value": "Value"
+      },
+      "notes": "Unknown effects preserve sources and remove unjustified must guarantees."
+    },
+    "se.semantic_expectation_source/1": {
+      "closed": true,
+      "fields": {
+        "applicable_cells": "Set[ID]",
+        "category": "enum[authored_contract,benign_fixture,upstream_specification,approved_observation]",
+        "content_ref": "Ref",
+        "id": "ID",
+        "license_refs": "Set[LicenseRef]",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "schema": "enum[se.semantic_expectation_source/1]",
+        "snapshot": "Snapshot",
+        "version": "Version",
+        "visibility": "enum[engineering_visible,customer_visible]"
+      },
+      "notes": "No holdout/private evaluation contents; AI text alone not a deterministic oracle."
+    },
+    "se.semantic_factset_header/1": {
+      "closed": true,
+      "fields": {
+        "binding": "Attempt",
+        "budget_ref": "Ref",
+        "coverage_ref": "Ref",
+        "directory_ref": "Ref",
+        "e1_factset_refs": "Set[Ref(b1_object)]",
+        "expectation_source_refs": "Set[Ref]",
+        "factset_id": "ID",
+        "frontend_refs": "Set[Ref]",
+        "id": "ID",
+        "implementation_ref": "Ref",
+        "model_bundle_ref": "Ref",
+        "plan_ref": "Ref",
+        "population_ref": "Ref",
+        "processing_state": "BoundState",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "schema": "enum[se.semantic_factset_header/1]",
+        "scope_seed_ref": "Ref",
+        "source_manifest_ref": "Ref",
+        "static_only": "enum[true]",
+        "stop_reason": "Reason|null"
+      },
+      "notes": "Header references directory/pages/coverage; none may embed final header/result hash in their local record references."
+    },
+    "se.semantic_frontend_view/1": {
+      "closed": true,
+      "fields": {
+        "abi": "ID",
+        "declared_syntax_ref": "Ref",
+        "distribution_refs": "Set[Ref]",
+        "grammar_ref": "Ref",
+        "id": "ID",
+        "language": "enum[python,javascript]",
+        "license_refs": "Set[LicenseRef]",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "schema": "enum[se.semantic_frontend_view/1]",
+        "snapshot": "Snapshot"
+      },
+      "notes": "Exact D58 identities on future E runtime; no claim local Windows pure tests prove native ABI."
+    },
+    "se.semantic_implementation_view/1": {
+      "closed": true,
+      "fields": {
+        "component_version": "Version",
+        "dependency_refs": "Set[Ref]",
+        "flow_version": "Version",
+        "graph_accounting": "enum[live_peak_shared,cumulative_reservation_shared]",
+        "id": "ID",
+        "ir_version": "Version",
+        "license_refs": "Set[LicenseRef]",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "schema": "enum[se.semantic_implementation_view/1]",
+        "snapshot": "Snapshot",
+        "source_set_ref": "Ref"
+      },
+      "notes": "Source set is exact code bytes; E0004 private stable_id not accepted as public canonical identity."
+    },
+    "se.semantic_manifest/1": {
+      "closed": true,
+      "fields": {
+        "budget_ref": "Ref",
+        "e1_factset_refs": "Set[Ref(b1_object)]",
+        "frontend_refs": "Set[Ref]",
+        "id": "ID",
+        "implementation_ref": "Ref",
+        "license_refs": "Set[LicenseRef]",
+        "model_bundle_ref": "Ref",
+        "policy_ref": "Ref",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "schema": "enum[se.semantic_manifest/1]",
+        "snapshot": "Snapshot",
+        "source_inventory_ref": "Ref(b1_object)"
+      },
+      "notes": "Separate semantic manifest; do not edit/relabel B1 analysis manifest or nested old policy refs."
+    },
+    "se.semantic_model_bundle/1": {
+      "closed": true,
+      "fields": {
+        "descriptor_refs": "Set[Ref]",
+        "empty_reason": "enum[explicit_no_external_models]|null",
+        "id": "ID",
+        "license_refs": "Set[LicenseRef]",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "revision": "Version",
+        "schema": "enum[se.semantic_model_bundle/1]",
+        "snapshot": "Snapshot"
+      },
+      "notes": "If descriptors empty require explicit_no_external_models and exact frozen digest; otherwise empty_reason=null."
+    },
+    "se.semantic_model_descriptor/1": {
+      "closed": true,
+      "fields": {
+        "applicability_ref": "Ref",
+        "effect_refs": "Set[Ref]",
+        "id": "ID",
+        "language": "enum[python,javascript]",
+        "license_refs": "Set[LicenseRef]; min1",
+        "precondition_refs": "Set[Ref]",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "provenance_refs": "Set[Ref]; min1",
+        "revision": "Version",
+        "schema": "enum[se.semantic_model_descriptor/1]",
+        "snapshot": "Snapshot"
+      },
+      "notes": "Only data; current allow/withdrawal is provided by trusted M context, no self-certifying active flag."
+    },
+    "se.semantic_model_effect/1": {
+      "closed": true,
+      "fields": {
+        "effect_kind": "enum[source,propagate,read,write,return,throw,unknown]",
+        "guarantees": "Set[Reason]",
+        "id": "ID",
+        "input_positions": "Set[Count]",
+        "license_refs": "Set[LicenseRef]",
+        "output_positions": "Set[Count]",
+        "preconditions": "Set[Reason]",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "provenance_refs": "Set[Ref]",
+        "revision": "Version",
+        "schema": "enum[se.semantic_model_effect/1]",
+        "selector": "{language:enum[python,javascript],module:ID,qualified_symbol:ID}",
+        "snapshot": "Snapshot"
+      },
+      "notes": "No Python/JS source, callable strings, arbitrary regex execution, imports or SDK calls; platform worker validates applicability and withdrawal before use."
+    },
+    "se.semantic_object_ref/1": {
+      "closed": true,
+      "fields": {
+        "bytes": "Count",
+        "object_id": "ID",
+        "object_kind": "ID",
+        "object_schema": "ID",
+        "producer": "Producer",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "schema": "enum[se.semantic_object_ref/1]",
+        "scope": "Scope",
+        "sha256": "Digest"
+      },
+      "notes": "Structural ref is not permission or committed status; verify bytes and trusted current ownership."
+    },
+    "se.semantic_operation_record/1": {
+      "closed": true,
+      "fields": {
+        "binding": "Attempt",
+        "factset_id": "ID",
+        "id": "ID",
+        "identity_seed": "RecordIdentitySeed",
+        "op": "enum[parameter,constant,read,write,assign,call,return,throw,branch,phi,opaque,suspend]",
+        "operand_refs": "List[RecordRef]",
+        "ordinal": "Count",
+        "origin": "Origin",
+        "precision_loss_refs": "Set[RecordRef]",
+        "premise_refs": "Set[RecordRef]",
+        "processing_state": "BoundState",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "schema": "enum[se.semantic_operation_record/1]",
+        "unit_ref": "RecordRef",
+        "value": "Value"
+      },
+      "notes": "Statement order retained. Unsupported constructs explicitly opaque/unknown, not no-op."
+    },
+    "se.semantic_origin/1": {
+      "closed": true,
+      "fields": {
+        "kind": "enum[source_span,diagnostic_anchor,source_file,derived,unlocated]",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "schema": "enum[se.semantic_origin/1]",
+        "value": "OriginValue"
+      },
+      "notes": "Exact variants below. Derived premises nonempty; anchor is not value token; source_file/unlocated never precise expression support."
+    },
+    "se.semantic_plan/1": {
+      "closed": true,
+      "fields": {
+        "approval_evidence_ref": "Ref",
+        "budget_ref": "Ref",
+        "capability_cells": "Set[ID]; min1",
+        "deviation_refs": "Set[Ref]",
+        "expectation_source_refs": "Set[Ref]; min1",
+        "id": "ID",
+        "implementation_ref": "Ref",
+        "model_bundle_ref": "Ref",
+        "policy_ref": "Ref",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "purpose": "enum[engineering,production]",
+        "schema": "enum[se.semantic_plan/1]",
+        "scope_source_refs": "Set[Ref(b1_content)]; min1",
+        "snapshot": "Snapshot",
+        "source_manifest_ref": "Ref"
+      },
+      "notes": "Approval/effectiveness checked against trusted context; approved=true is not a field."
+    },
+    "se.semantic_policy_view/1": {
+      "closed": true,
+      "fields": {
+        "allow_constant_text": "bool",
+        "allowed_artifact_schemas": "Set[ID]",
+        "allowed_cells": "Set[ID]",
+        "allowed_model_refs": "Set[Ref]",
+        "allowed_source_inventory_ref": "Ref(b1_object)",
+        "external_io": "enum[deny]",
+        "holdout_access": "enum[deny]",
+        "id": "ID",
+        "model_requests": "enum[0]",
+        "network_requests": "enum[0]",
+        "persistent_cache": "enum[deny]",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "purpose": "enum[engineering,production]",
+        "schema": "enum[se.semantic_policy_view/1]",
+        "snapshot": "Snapshot",
+        "stage": "enum[semantic]",
+        "task_kind": "enum[analyze]"
+      },
+      "notes": "No worker execution of model/plugin content, no environment fallback."
+    },
+    "se.semantic_population_revision/1": {
+      "closed": true,
+      "fields": {
+        "added_record_refs": "Set[RecordRef]",
+        "binding": "Attempt",
+        "entries_ref": "Ref",
+        "factset_id": "ID",
+        "id": "ID",
+        "parent_population_ref": "Ref|null",
+        "previous_revision_ref": "Ref|null",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "revision": "Count",
+        "schema": "enum[se.semantic_population_revision/1]",
+        "source_inventory_ref": "Ref(b1_object)",
+        "unresolved_source_refs": "Set[Ref]"
+      },
+      "notes": "Explicit immutable revision; before calling private engine freeze all approved files as not_run. Failed parse function total null, not 0. Revisions append and account for overflow/unknown slots."
+    },
+    "se.semantic_precision_loss_record/1": {
+      "closed": true,
+      "fields": {
+        "affected_refs": "Set[RecordRef]",
+        "binding": "Attempt",
+        "counter_snapshot": "List[Counter]",
+        "factset_id": "ID",
+        "id": "ID",
+        "identity_seed": "RecordIdentitySeed",
+        "limit_ref": "Ref|null",
+        "origin": "Origin",
+        "precision_loss_refs": "Set[RecordRef]",
+        "processing_state": "BoundState",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "reason": "Reason",
+        "schema": "enum[se.semantic_precision_loss_record/1]",
+        "source_refs": "Set[Ref]"
+      },
+      "notes": "Explicit source and affected unit, not merely global log string."
+    },
+    "se.semantic_read_grant/1": {
+      "closed": true,
+      "fields": {
+        "allowed_record_kinds": "Set[ID]",
+        "allowed_refs": "Set[Ref]",
+        "binding": "Attempt",
+        "expires_at": "UTC",
+        "id": "ID",
+        "issued_at": "UTC",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "purpose": "enum[semantic_analyze,engineering_evaluate]",
+        "schema": "enum[se.semantic_read_grant/1]"
+      },
+      "notes": "Digest must exist in trusted grant set and target scope current; no hash-only crossjob sharing."
+    },
+    "se.semantic_record_ref/1": {
+      "closed": true,
+      "fields": {
+        "protocol_version": "enum[1.1.0-rc1]",
+        "schema": "enum[se.semantic_record_ref/1]",
+        "target": "RecordTarget",
+        "variant": "enum[local,external,legacy_b1]"
+      },
+      "notes": "Exact variants below; local no header digest. External requires committed full header ref plus scope/read closure. B1 ObjectRef alone lacks job identity; its target header is validated against exactly granted sibling ArtifactRefs and original full attempt binding, not a synthesized B2 producer."
+    },
+    "se.semantic_result_envelope/1": {
+      "closed": true,
+      "fields": {
+        "binding": "Attempt",
+        "checkpoint_ref": "Ref",
+        "coverage_ref": "Ref",
+        "diagnostic_refs": "Set[RecordRef]",
+        "header_ref": "Ref|null",
+        "id": "ID",
+        "processing_state": "BoundState",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "schema": "enum[se.semantic_result_envelope/1]",
+        "security_confirmation": "enum[false]",
+        "static_only": "enum[true]",
+        "stop_reason": "Reason|null",
+        "worker_ended_at": "UTC"
+      },
+      "notes": "Result does not authorize commit or prove OS exit. Header may be null only when stopped before facts; coverage/checkpoint still required, with original failure references."
+    },
+    "se.semantic_scope_seed/1": {
+      "closed": true,
+      "fields": {
+        "binding": "Attempt",
+        "budget_ref": "Ref",
+        "e1_factset_refs": "Set[Ref(b1_object)]",
+        "expectation_source_refs": "Set[Ref]",
+        "factset_id": "ID",
+        "frontend_refs": "Set[Ref]",
+        "implementation_ref": "Ref",
+        "model_bundle_ref": "Ref",
+        "plan_ref": "Ref",
+        "policy_ref": "Ref",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "release_ref": "Ref",
+        "schema": "enum[se.semantic_scope_seed/1]",
+        "source_manifest_ref": "Ref"
+      },
+      "notes": "Factset ID=semantic.<SHA256(canonical seed projection excluding factset_id)>; include exact binding. Not header digest."
+    },
+    "se.semantic_solve_group_record/1": {
+      "closed": true,
+      "fields": {
+        "binding": "Attempt",
+        "budget_ref": "Ref",
+        "external_summary_refs": "Set[RecordRef]",
+        "factset_id": "ID",
+        "id": "ID",
+        "identity_seed": "RecordIdentitySeed",
+        "implementation_ref": "Ref",
+        "input_key": "Digest",
+        "member_refs": "Set[RecordRef]",
+        "model_bundle_ref": "Ref",
+        "origin": "Origin",
+        "precision_loss_refs": "Set[RecordRef]",
+        "processing_state": "BoundState",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "rounds_completed": "Count<=8",
+        "rounds_started": "Count<=8",
+        "schema": "enum[se.semantic_solve_group_record/1]",
+        "source_refs": "Set[Ref]"
+      },
+      "notes": "Key uses frozen inputs/member identities/external committed dependencies, not mutual final summary hashes."
+    },
+    "se.semantic_summary_record/1": {
+      "closed": true,
+      "fields": {
+        "binding": "Attempt",
+        "context_key": "List[ID]; max2 or explicit overflow singleton",
+        "counter_snapshot": "List[Counter]",
+        "effect_refs": "Set[RecordRef]",
+        "factset_id": "ID",
+        "id": "ID",
+        "identity_seed": "RecordIdentitySeed",
+        "may_throw": "bool",
+        "must_overwrite_refs": "Set[RecordRef]",
+        "origin": "Origin",
+        "precision_loss_refs": "Set[RecordRef]",
+        "premise_refs": "Set[RecordRef]",
+        "processing_state": "BoundState",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "returns_normally": "bool",
+        "schema": "enum[se.semantic_summary_record/1]",
+        "solve_group_ref": "RecordRef",
+        "unit_ref": "RecordRef",
+        "value": "Value"
+      },
+      "notes": "7 precise +1 overflow, 8 total. Temporary bottom/missing proof cannot support must guarantees; sealed context invalidates stale sibling clean summaries."
+    },
+    "se.semantic_unit_record/1": {
+      "closed": true,
+      "fields": {
+        "binding": "Attempt",
+        "factset_id": "ID",
+        "frontend_ref": "Ref",
+        "id": "ID",
+        "identity_seed": "RecordIdentitySeed",
+        "language": "enum[python,javascript]",
+        "origin": "Origin",
+        "parent_unit_ref": "RecordRef|null",
+        "population_ref": "Ref",
+        "precision_loss_refs": "Set[RecordRef]",
+        "processing_state": "BoundState",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "schema": "enum[se.semantic_unit_record/1]",
+        "source_ref": "Ref(b1_content)",
+        "unit_kind": "enum[module,function]"
+      },
+      "notes": "Source is current authorized raw bytes, not reconstructed index text."
+    },
+    "se.semantic_value/1": {
+      "closed": true,
+      "fields": {
+        "constants": "Set[Constant]|null; max8; null=Top",
+        "field_depth": "Count<=3",
+        "function_refs": "BoundedRefSet; finite constrained by call target cap128",
+        "guarantees": "Set[Reason]",
+        "initialization": "enum[uninitialized,initialized,maybe]",
+        "points_to": "BoundedRefSet; finite max16",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "resumable": "enum[no,yes,unknown]",
+        "schema": "enum[se.semantic_value/1]",
+        "sources": "BoundedRefSet; finite max64",
+        "type_tags": "Set[Reason]",
+        "unknown_reasons": "Set[Reason]"
+      },
+      "notes": "Explicit finite-vs-Top tagged ref sets; constants=null denotes Top. Field object cap32 and path3 checked in effect/operation projection. No private repr or arbitrary recursive heap dumps."
+    },
+    "se.semantic_witness_path_record/1": {
+      "closed": true,
+      "fields": {
+        "binding": "Attempt",
+        "complete_source_support": "bool",
+        "factset_id": "ID",
+        "gap_refs": "Set[RecordRef]",
+        "id": "ID",
+        "identity_seed": "RecordIdentitySeed",
+        "origin": "Origin",
+        "precision_loss_refs": "Set[RecordRef]",
+        "processing_state": "BoundState",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "query_ref": "RecordRef",
+        "relation": "enum[static_possible_relation]",
+        "runtime_trace": "enum[false]",
+        "schema": "enum[se.semantic_witness_path_record/1]",
+        "security_confirmation": "enum[false]",
+        "step_refs": "List[RecordRef]; max256",
+        "summary_expansions": "List[SummaryTransition]",
+        "transition_refs": "List[RecordRef]"
+      },
+      "notes": "Need edge-specific summary transitions, not bool(node.summary_refs). Missing premise/unsupported branch never complete support."
+    },
+    "se.semantic_witness_query_record/1": {
+      "closed": true,
+      "fields": {
+        "binding": "Attempt",
+        "destination_ref": "RecordRef",
+        "factset_id": "ID",
+        "id": "ID",
+        "identity_seed": "RecordIdentitySeed",
+        "max_paths": "Count<=8",
+        "max_steps": "Count<=256",
+        "max_summary_depth": "Count<=5",
+        "origin": "Origin",
+        "precision_loss_refs": "Set[RecordRef]",
+        "processing_state": "BoundState",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "schema": "enum[se.semantic_witness_query_record/1]",
+        "source_token_ref": "RecordRef"
+      },
+      "notes": "Root summary depth=0, entering one called summary increments edge depth."
+    },
+    "se.semantic_worker_event/1": {
+      "closed": true,
+      "fields": {
+        "binding": "Attempt",
+        "body": "EventBody",
+        "kind": "enum[accepted,progress,diagnostic,artifact,checkpoint,finished]",
+        "protocol_version": "enum[1.1.0-rc1]",
+        "schema": "enum[se.semantic_worker_event/1]",
+        "seq": "Count>=1",
+        "stream_id": "ID",
+        "timestamp": "UTC"
+      },
+      "notes": "EventBody discriminated by kind, defined below; terminal exactly once per stream, attempt-local seq. artifact/finished never equals commit or process exit."
+    }
+  },
+  "schema": "d68-b2-contract-author-plan/1",
+  "schema_authoring_rule": "Future schemas/definitions.json hosts all40 root definitions plus support $defs and closed referenced variants; schemas/index.json catalog maps exact IDs to bundle path+$defs pointer and raw SHA. Implement only finite local $ref and pinned original B1 validators; never extend root B1 registry or remote refs. 40 planned roots are not 40 actual schema files.",
+  "status": "frozen_design_only_requires_author_approval",
+  "support_records": {
+    "AlgorithmCaps": {
+      "blocks_per_function": 4096,
+      "call_string": 2,
+      "call_targets_including_unknown": 128,
+      "constants": 8,
+      "contexts_including_overflow": 8,
+      "diagnostics": 10000,
+      "edges_shared": 1000000,
+      "explanation_depth": 5,
+      "field_depth": 3,
+      "fields": 32,
+      "file_bytes": 2097152,
+      "file_parse_and_lower_ms": 5000,
+      "files": 5000,
+      "functions": 10000,
+      "inventory_bytes": 104857600,
+      "nodes_shared": 500000,
+      "operations_per_function": 16384,
+      "parse_work_bytes": 104857600,
+      "pending": 100000,
+      "points_to": 16,
+      "poll_items": 1000,
+      "poll_ms": 100,
+      "recursive_started_rounds": 8,
+      "sources": 64,
+      "state_publications": 64,
+      "transfers": 1000000,
+      "traversal_depth": 256,
+      "wall_ms": 1200000,
+      "witness_paths": 8,
+      "witness_steps": 256
+    },
+    "EventBody": {
+      "accepted": {
+        "job_ref": "Ref"
+      },
+      "artifact": {
+        "artifact_ref": "Ref"
+      },
+      "checkpoint": {
+        "checkpoint_ref": "Ref"
+      },
+      "diagnostic": {
+        "diagnostic_ref": "RecordRef"
+      },
+      "finished": {
+        "checkpoint_ref": "Ref",
+        "processing_state": "BoundState",
+        "result_ref": "Ref",
+        "stop_reason": "Reason|null"
+      },
+      "progress": {
+        "checkpoint_ref": "Ref"
+      }
+    },
+    "FinalizationContext_nonwire": {
+      "cleanup_observation_refs": "tuple[Ref,...]",
+      "current_attempt_binding": "Attempt",
+      "current_cancel_latched": "bool",
+      "deadline_observed": "bool",
+      "evidence_verified": "bool",
+      "job_ref": "Ref",
+      "os_exit_observed": "bool|null",
+      "worker_exit_code": "int|null"
+    },
+    "OSCaps": {
+      "cpu_millis": 2000,
+      "memory_bytes": 1073741824,
+      "pids": 64
+    },
+    "OriginValue": {
+      "derived": {
+        "algorithm_ref": "Ref",
+        "premise_refs": "Set[RecordRef]; min1"
+      },
+      "diagnostic_anchor": {
+        "anchor": "exact pinned B1 DiagnosticAnchor",
+        "entry_ref": "B1 InventoryEntryRef"
+      },
+      "source_file": {
+        "content_ref": "Ref(b1_content)",
+        "path": "RelPath"
+      },
+      "source_span": {
+        "entry_ref": "B1 InventoryEntryRef",
+        "span": "exact pinned B1 SourceSpan"
+      },
+      "unlocated": {
+        "input_ref": "Ref",
+        "reason": "Reason"
+      }
+    },
+    "RecordIdentitySeed": {
+      "algorithm_version": "Version",
+      "binding": "Attempt",
+      "context_key": "List[ID]",
+      "factset_id": "ID",
+      "ordinal": "Count",
+      "record_kind": "ID",
+      "source_ref": "Ref|null",
+      "typed_input_key": "Digest",
+      "unit_key": "ID|null"
+    },
+    "RecordTarget": {
+      "external": {
+        "factset_id": "ID",
+        "header_ref": "Ref(b2_object)",
+        "record_id": "ID",
+        "record_kind": "ID"
+      },
+      "legacy_b1": {
+        "factset_ref": "Ref(b1_object)",
+        "header_artifact_ref": "Ref(b1_artifact)",
+        "record_ref": "exact B1 LocalRecordRef"
+      },
+      "local": {
+        "factset_id": "ID",
+        "record_id": "ID",
+        "record_kind": "ID"
+      }
+    },
+    "StagingDecision_nonwire": {
+      "commit_authorized": "enum[false]",
+      "eligible": "bool",
+      "input_digests": "tuple[Digest,...]",
+      "reason_codes": "tuple[Reason,...]"
+    },
+    "SummaryTransition": {
+      "callee_summary_ref": "RecordRef",
+      "caller_summary_ref": "RecordRef",
+      "edge_ref": "RecordRef",
+      "enter_depth": "Count<=5",
+      "unexpanded_reason": "Reason|null"
+    },
+    "TransportCaps": {
+      "control_stream_bytes": 8388608,
+      "evidence_bytes": 536870912,
+      "line_bytes_including_lf": 65536,
+      "members": 4096,
+      "page_bytes": 1048576,
+      "page_records": 2000,
+      "scratch_bytes": 134217728,
+      "stderr_bytes": 1048576
+    },
+    "TrustedAdmissionContext_nonwire": {
+      "allowed_ancestor_snapshots": "frozenset[tuple[str,str,str]]",
+      "allowed_model_digests": "frozenset[Digest]",
+      "committed_artifact_digests": "frozenset[Digest]",
+      "current_binding": "Attempt",
+      "now_utc": "UTC",
+      "trusted_capability_digests": "frozenset[Digest]",
+      "trusted_deviation_digests": "frozenset[Digest]",
+      "trusted_grant_digests": "frozenset[Digest]",
+      "trusted_license_digests": "frozenset[Digest]",
+      "trusted_plan_digests": "frozenset[Digest]",
+      "withdrawn_model_digests": "frozenset[Digest]"
+    }
+  },
+  "target": {
+    "baseline": "B2-D68/1",
+    "canonical_id": "se-canonical-json/1",
+    "component": "engine_protocol.semantic",
+    "component_version": "0.1.0-rc1",
+    "namespace": "engine_protocol/semantic",
+    "old_B1_root_18_files_unchanged": true,
+    "protocol_version": "1.1.0-rc1"
+  }
+}

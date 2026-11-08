@@ -1,0 +1,82 @@
+{
+  "artifact_version": "e2b-reforder/0.1.0-rc1",
+  "author_task": "E0006-BE018",
+  "delivery_stage": "authored_not_executed",
+  "author_metadata_only_not_public_protocol": true,
+  "runtime_approval": false,
+  "base_composition": "E2B-D75/1",
+  "base_binding_ref": {
+    "path": "runtime/d105/sd12-repair-20261102-v1/binding.json",
+    "bytes": 8366,
+    "sha256": "7fe6a73d48891ed6b0de14849e023e7458f7f91e6863e4cc85a89a7cb34aabfd"
+  },
+  "base_projection_ref": {
+    "path": "runtime/d105/sd12-repair-20261102-v1/projection.json",
+    "bytes": 57184,
+    "sha256": "cf08de09427b2ba5b60ba4fea26cf18cbb64a95f61096311b84a2030b8ae2ba6"
+  },
+  "base_source_manifest_ref": {
+    "path": "runtime/d105/sd12-repair-20261102-v1/context/project/d103-source-set.json",
+    "bytes": 56138,
+    "sha256": "e0cba2f5522ea19d1a2439f3dfb8d29a1023fcb4d9212a41cc301e48056c20d7"
+  },
+  "failure_result_ref": {
+    "path": "runtime/d105/sd12-repair-20261102-v1/R2-01/result.json",
+    "bytes": 34853,
+    "sha256": "f659fb0347252167358e06674707161a620f50bb765e1c00e1953105deeb0199"
+  },
+  "first_failure_ref": {
+    "path": "runtime/d105/sd12-repair-20261102-v1/R2-01/native/R2-E/output/first-method-failure-original.json",
+    "bytes": 575,
+    "sha256": "2f67d0c8d467fae25c77b2ca4fc40c26d5d0b7f69321c5342feab8b7424c3d90"
+  },
+  "mappings": [
+    {
+      "target_path": "security_engine/semantics/artifacts.py",
+      "baseline_ref": {
+        "path": "runtime/d105/sd12-repair-20261102-v1/context/project/security_engine/semantics/artifacts.py",
+        "bytes": 38476,
+        "sha256": "e11ff46bffac133646d5227eef9d20dc2ee8dc678816f2a9267cdab38889f210"
+      },
+      "source_ref": {
+        "path": "engine_revisions/e2b_reforder_0_1_0_rc1/artifacts.py",
+        "bytes": 38480,
+        "sha256": "5111fbeceb3f358ca89dacd3fcbd843eece064e2e08c11fb2f9603f018da7d52"
+      },
+      "replacement_only_in_new_M_owned_readonly_projection": true
+    }
+  ],
+  "change": {
+    "method": "Projection.finish_population",
+    "field": "se.semantic_population_revision/1.unresolved_source_refs",
+    "old_expression": "[self.entries[p].content_ref for p in sorted(result.unknown_function_files)]",
+    "new_expression": "sorted_set([self.entries[p].content_ref for p in result.unknown_function_files])",
+    "existing_helper": "security_engine.semantics.identity_bridge.sorted_set",
+    "sort_key": "engine_protocol.semantic.records.canonical",
+    "deduplication_added": false,
+    "reference_bodies_changed": false,
+    "public_schema_or_expected_results_changed": false
+  },
+  "required_preserved_runtime_patch_ref": {
+    "path": "runtime/d105/sd12-repair-20261102-v1/context/project/security_engine/semantics/lowering/javascript.py",
+    "bytes": 24967,
+    "sha256": "2b62f0bba77253a436a1129a3502c7678c73a7e545c884f3f180cb070cdd16d5"
+  },
+  "preserved_thresholds": {
+    "windows_available_memory_floor_bytes": 4294967296,
+    "file_parse_and_lower_ms": 5000
+  },
+  "regression_method": "verification.security_engine_v2.test_semantic_bridge_inputs.SourceBridgeTests.test_be018_unsupported_source_preserves_population",
+  "validation": {
+    "source_identity_and_text_difference_only": true,
+    "new_project_code_execution": false,
+    "regression_method_run": false,
+    "native_or_lifecycle_acceptance": false
+  },
+  "M_coordination": [
+    "Accept this author candidate separately; preserve all D105 originals and failed Run.",
+    "Create a new exact source-set and implementation identity with only the mapped E source replacement, retaining the D105 SD12 source replacement and all unchanged approved inputs.",
+    "Adapt the existing unique launcher and M-owned admission mapping only under M-approved scope; do not create another entrypoint.",
+    "Approve a new named regression/acceptance Run and budget separately, retaining original methods, expectations and 4GiB/5s thresholds; never overwrite or reuse D105 R2-01."
+  ]
+}

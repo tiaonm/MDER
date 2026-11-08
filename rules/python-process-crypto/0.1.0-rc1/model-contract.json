@@ -1,0 +1,639 @@
+{
+  "D41_plan_sha256": "2b3397f5f99fcb23da66c9f7fe333ef192b0257850c812339702b4d71c24efee",
+  "ablation_ids": [
+    "d41-p03",
+    "d41-p04",
+    "d41-p05",
+    "d41-p06"
+  ],
+  "cases": [
+    {
+      "end_line": 8,
+      "expected": true,
+      "expected_source": {
+        "contract_path": "规划/冻结计划/D41_process_crypto_models_v1.json",
+        "contract_sha256": "15ddc9430f25550f76da50713e50e3bb541607eecbaf1d54148d57d859d5c02c",
+        "kind": "predeclared-model-contract",
+        "model_version": "python-process-crypto/0.1.0-rc1"
+      },
+      "id": "d41-p01",
+      "path": "d42-models/p01.py",
+      "reason": "明确解释器argv，命令文本含请求值；直接赋值传递",
+      "rule_ids": [
+        "PY.PROCESS.SHELL-ARGV-002"
+      ],
+      "source": {
+        "bytes": 281,
+        "path": "calibration/security-baseline-v1/d42-models/p01.py",
+        "sha256": "2d58348ce4ceaffc4927d46d57eb5e54a35a05b1de265948d2fc2e07eb43096a"
+      },
+      "start_line": 8,
+      "stratum": "declared-process-crypto-models"
+    },
+    {
+      "end_line": 18,
+      "expected": true,
+      "expected_source": {
+        "contract_path": "规划/冻结计划/D41_process_crypto_models_v1.json",
+        "contract_sha256": "15ddc9430f25550f76da50713e50e3bb541607eecbaf1d54148d57d859d5c02c",
+        "kind": "predeclared-model-contract",
+        "model_version": "python-process-crypto/0.1.0-rc1"
+      },
+      "id": "d41-p02",
+      "path": "d42-models/p02.py",
+      "reason": "三个元素的局部列表append、一次pop(0)、固定索引选择请求值，再构成解释器argv；00165模型",
+      "rule_ids": [
+        "PY.PROCESS.SHELL-ARGV-002"
+      ],
+      "source": {
+        "bytes": 488,
+        "path": "calibration/security-baseline-v1/d42-models/p02.py",
+        "sha256": "beae026bf5e30e0e49363a2815832976d0394b3786fa224a468889919dd4e072"
+      },
+      "start_line": 17,
+      "stratum": "declared-process-crypto-models"
+    },
+    {
+      "end_line": 12,
+      "expected": true,
+      "expected_source": {
+        "contract_path": "规划/冻结计划/D41_process_crypto_models_v1.json",
+        "contract_sha256": "15ddc9430f25550f76da50713e50e3bb541607eecbaf1d54148d57d859d5c02c",
+        "kind": "predeclared-model-contract",
+        "model_version": "python-process-crypto/0.1.0-rc1"
+      },
+      "id": "d41-p03",
+      "path": "d42-models/p03.py",
+      "reason": "同字面键单写/读取，经格式化及+=后送显式shell=True；00166模型，消融完整链",
+      "rule_ids": [
+        "PY.PROCESS.MODELED-FLOW-003"
+      ],
+      "source": {
+        "bytes": 374,
+        "path": "calibration/security-baseline-v1/d42-models/p03.py",
+        "sha256": "16922fd9d2fd13cccf1c9e5572b488fa979a672b202aa63ca8f0192cb18784ef"
+      },
+      "start_line": 12,
+      "stratum": "declared-process-crypto-models"
+    },
+    {
+      "end_line": 10,
+      "expected": true,
+      "expected_source": {
+        "contract_path": "规划/冻结计划/D41_process_crypto_models_v1.json",
+        "contract_sha256": "15ddc9430f25550f76da50713e50e3bb541607eecbaf1d54148d57d859d5c02c",
+        "kind": "predeclared-model-contract",
+        "model_version": "python-process-crypto/0.1.0-rc1"
+      },
+      "id": "d41-p04",
+      "path": "d42-models/p04.py",
+      "reason": "请求直接赋值，经相同格式化及+=送shell=True；消融无字典链",
+      "rule_ids": [
+        "PY.PROCESS.MODELED-FLOW-003"
+      ],
+      "source": {
+        "bytes": 317,
+        "path": "calibration/security-baseline-v1/d42-models/p04.py",
+        "sha256": "3697dbd45e0614af00c67d2bd2535295192c7513fc694bb7e5549796719357ad"
+      },
+      "start_line": 10,
+      "stratum": "declared-process-crypto-models"
+    },
+    {
+      "end_line": 11,
+      "expected": true,
+      "expected_source": {
+        "contract_path": "规划/冻结计划/D41_process_crypto_models_v1.json",
+        "contract_sha256": "15ddc9430f25550f76da50713e50e3bb541607eecbaf1d54148d57d859d5c02c",
+        "kind": "predeclared-model-contract",
+        "model_version": "python-process-crypto/0.1.0-rc1"
+      },
+      "id": "d41-p05",
+      "path": "d42-models/p05.py",
+      "reason": "同键字典传递，经格式化直接赋值送shell=True；消融无+=链",
+      "rule_ids": [
+        "PY.PROCESS.MODELED-FLOW-003"
+      ],
+      "source": {
+        "bytes": 356,
+        "path": "calibration/security-baseline-v1/d42-models/p05.py",
+        "sha256": "cf229396eef6c818e59a1c016b50c5d1b3fac1687ba22dfff825d81bc1e5c5fd"
+      },
+      "start_line": 11,
+      "stratum": "declared-process-crypto-models"
+    },
+    {
+      "end_line": 9,
+      "expected": true,
+      "expected_source": {
+        "contract_path": "规划/冻结计划/D41_process_crypto_models_v1.json",
+        "contract_sha256": "15ddc9430f25550f76da50713e50e3bb541607eecbaf1d54148d57d859d5c02c",
+        "kind": "predeclared-model-contract",
+        "model_version": "python-process-crypto/0.1.0-rc1"
+      },
+      "id": "d41-p06",
+      "path": "d42-models/p06.py",
+      "reason": "请求直接赋值，经格式化直接赋值送shell=True；消融基础链",
+      "rule_ids": [
+        "PY.PROCESS.MODELED-FLOW-003"
+      ],
+      "source": {
+        "bytes": 299,
+        "path": "calibration/security-baseline-v1/d42-models/p06.py",
+        "sha256": "d5fd87d84d83ecad9fb58472907f15eade2dc267b25cef5c9c8785712f3affe7"
+      },
+      "start_line": 9,
+      "stratum": "declared-process-crypto-models"
+    },
+    {
+      "end_line": 7,
+      "expected": false,
+      "expected_source": {
+        "contract_path": "规划/冻结计划/D41_process_crypto_models_v1.json",
+        "contract_sha256": "15ddc9430f25550f76da50713e50e3bb541607eecbaf1d54148d57d859d5c02c",
+        "kind": "predeclared-model-contract",
+        "model_version": "python-process-crypto/0.1.0-rc1"
+      },
+      "id": "d41-n01",
+      "path": "d42-models/n01.py",
+      "reason": "非解释器程序参数数组；请求仅作为独立数据参数",
+      "rule_ids": [
+        "PY.PROCESS.SHELL-ARGV-002",
+        "PY.PROCESS.MODELED-FLOW-003"
+      ],
+      "source": {
+        "bytes": 262,
+        "path": "calibration/security-baseline-v1/d42-models/n01.py",
+        "sha256": "c61d491225ec3e402e2366f598bea1837230788ee6a39ec4778e544074eb0c54"
+      },
+      "start_line": 7,
+      "stratum": "declared-process-crypto-models"
+    },
+    {
+      "end_line": 7,
+      "expected": false,
+      "expected_source": {
+        "contract_path": "规划/冻结计划/D41_process_crypto_models_v1.json",
+        "contract_sha256": "15ddc9430f25550f76da50713e50e3bb541607eecbaf1d54148d57d859d5c02c",
+        "kind": "predeclared-model-contract",
+        "model_version": "python-process-crypto/0.1.0-rc1"
+      },
+      "id": "d41-n02",
+      "path": "d42-models/n02.py",
+      "reason": "解释器命令文本全为常量，未接请求值",
+      "rule_ids": [
+        "PY.PROCESS.SHELL-ARGV-002",
+        "PY.PROCESS.MODELED-FLOW-003"
+      ],
+      "source": {
+        "bytes": 258,
+        "path": "calibration/security-baseline-v1/d42-models/n02.py",
+        "sha256": "b50aa73f3e2ec88f4d1446ecbafc4905abf2487391bbf42d686a1ba966f806ef"
+      },
+      "start_line": 7,
+      "stratum": "declared-process-crypto-models"
+    },
+    {
+      "end_line": 12,
+      "expected": false,
+      "expected_source": {
+        "contract_path": "规划/冻结计划/D41_process_crypto_models_v1.json",
+        "contract_sha256": "15ddc9430f25550f76da50713e50e3bb541607eecbaf1d54148d57d859d5c02c",
+        "kind": "predeclared-model-contract",
+        "model_version": "python-process-crypto/0.1.0-rc1"
+      },
+      "id": "d41-n03",
+      "path": "d42-models/n03.py",
+      "reason": "局部字典另一个键含请求，读取的字面键为常量；防整字典污染",
+      "rule_ids": [
+        "PY.PROCESS.SHELL-ARGV-002",
+        "PY.PROCESS.MODELED-FLOW-003"
+      ],
+      "source": {
+        "bytes": 398,
+        "path": "calibration/security-baseline-v1/d42-models/n03.py",
+        "sha256": "1935fd1ef5978190ea7c5373a176074e791f40772ce0d3e3f581c623f147e319"
+      },
+      "start_line": 12,
+      "stratum": "declared-process-crypto-models"
+    },
+    {
+      "end_line": 12,
+      "expected": false,
+      "expected_source": {
+        "contract_path": "规划/冻结计划/D41_process_crypto_models_v1.json",
+        "contract_sha256": "15ddc9430f25550f76da50713e50e3bb541607eecbaf1d54148d57d859d5c02c",
+        "kind": "predeclared-model-contract",
+        "model_version": "python-process-crypto/0.1.0-rc1"
+      },
+      "id": "d41-n04",
+      "path": "d42-models/n04.py",
+      "reason": "同键请求写入后被常量覆盖，最终只读常量；禁止多写读取点补源",
+      "rule_ids": [
+        "PY.PROCESS.SHELL-ARGV-002",
+        "PY.PROCESS.MODELED-FLOW-003"
+      ],
+      "source": {
+        "bytes": 389,
+        "path": "calibration/security-baseline-v1/d42-models/n04.py",
+        "sha256": "4d53a74872be2f3d33d0eca9cc00e565fd8ba2613fd6c92cfe77c660b78820c5"
+      },
+      "start_line": 12,
+      "stratum": "declared-process-crypto-models"
+    },
+    {
+      "end_line": 14,
+      "expected": false,
+      "expected_source": {
+        "contract_path": "规划/冻结计划/D41_process_crypto_models_v1.json",
+        "contract_sha256": "15ddc9430f25550f76da50713e50e3bb541607eecbaf1d54148d57d859d5c02c",
+        "kind": "predeclared-model-contract",
+        "model_version": "python-process-crypto/0.1.0-rc1"
+      },
+      "id": "d41-n05",
+      "path": "d42-models/n05.py",
+      "reason": "同P02列表及pop(0)，但固定索引选择常量；防整列表污染",
+      "rule_ids": [
+        "PY.PROCESS.SHELL-ARGV-002",
+        "PY.PROCESS.MODELED-FLOW-003"
+      ],
+      "source": {
+        "bytes": 422,
+        "path": "calibration/security-baseline-v1/d42-models/n05.py",
+        "sha256": "dfb3c5197cfed59934a116ef265418586b122323c9c989070a9a1f346ff36e5c"
+      },
+      "start_line": 14,
+      "stratum": "declared-process-crypto-models"
+    },
+    {
+      "end_line": 7,
+      "expected": false,
+      "expected_source": {
+        "contract_path": "规划/冻结计划/D41_process_crypto_models_v1.json",
+        "contract_sha256": "15ddc9430f25550f76da50713e50e3bb541607eecbaf1d54148d57d859d5c02c",
+        "kind": "predeclared-model-contract",
+        "model_version": "python-process-crypto/0.1.0-rc1"
+      },
+      "id": "d41-n06",
+      "path": "d42-models/n06.py",
+      "reason": "非解释器原生程序显式shell=False，独立数据参数",
+      "rule_ids": [
+        "PY.PROCESS.SHELL-ARGV-002",
+        "PY.PROCESS.MODELED-FLOW-003"
+      ],
+      "source": {
+        "bytes": 275,
+        "path": "calibration/security-baseline-v1/d42-models/n06.py",
+        "sha256": "4e0b977f2ce961652acd9fb78001b2b335d30de3e64426179932a956544f7676"
+      },
+      "start_line": 7,
+      "stratum": "declared-process-crypto-models"
+    },
+    {
+      "end_line": 9,
+      "expected": false,
+      "expected_source": {
+        "contract_path": "规划/冻结计划/D41_process_crypto_models_v1.json",
+        "contract_sha256": "15ddc9430f25550f76da50713e50e3bb541607eecbaf1d54148d57d859d5c02c",
+        "kind": "predeclared-model-contract",
+        "model_version": "python-process-crypto/0.1.0-rc1"
+      },
+      "id": "d41-n07",
+      "path": "d42-models/n07.py",
+      "reason": "函数含请求读取但未进入命令变量；防按同函数出现即关联",
+      "rule_ids": [
+        "PY.PROCESS.SHELL-ARGV-002",
+        "PY.PROCESS.MODELED-FLOW-003"
+      ],
+      "source": {
+        "bytes": 300,
+        "path": "calibration/security-baseline-v1/d42-models/n07.py",
+        "sha256": "d5983e6a6fc89f4a7b27a64d349b427d1729824bad286faa8e7c01973dace0ef"
+      },
+      "start_line": 9,
+      "stratum": "declared-process-crypto-models"
+    },
+    {
+      "end_line": 7,
+      "expected": false,
+      "expected_source": {
+        "contract_path": "规划/冻结计划/D41_process_crypto_models_v1.json",
+        "contract_sha256": "15ddc9430f25550f76da50713e50e3bb541607eecbaf1d54148d57d859d5c02c",
+        "kind": "predeclared-model-contract",
+        "model_version": "python-process-crypto/0.1.0-rc1"
+      },
+      "id": "d41-n08",
+      "path": "d42-models/n08.py",
+      "reason": "固定解释器只作脚本文件模式，不启用-c或/c；本规则范围内不报，不代表一般安全",
+      "rule_ids": [
+        "PY.PROCESS.SHELL-ARGV-002",
+        "PY.PROCESS.MODELED-FLOW-003"
+      ],
+      "source": {
+        "bytes": 266,
+        "path": "calibration/security-baseline-v1/d42-models/n08.py",
+        "sha256": "6e53c04de804bf6689495c2eebcf9eeb09b017571a2bf0a432f08cee0933c165"
+      },
+      "start_line": 7,
+      "stratum": "declared-process-crypto-models"
+    },
+    {
+      "end_line": 5,
+      "expected": true,
+      "expected_source": {
+        "contract_path": "规划/冻结计划/D41_process_crypto_models_v1.json",
+        "contract_sha256": "15ddc9430f25550f76da50713e50e3bb541607eecbaf1d54148d57d859d5c02c",
+        "kind": "predeclared-model-contract",
+        "model_version": "python-process-crypto/0.1.0-rc1"
+      },
+      "id": "d41-p07",
+      "path": "d42-models/p07.py",
+      "reason": "hashlib.new的md5字面算法，位置参数；00054模型",
+      "rule_ids": [
+        "PY.CRYPTO.HASHLIB-NEW-002"
+      ],
+      "source": {
+        "bytes": 173,
+        "path": "calibration/security-baseline-v1/d42-models/p07.py",
+        "sha256": "4a97bb31c76bf68d3bf1a0a49bf7c169faa75703dc61571d9a79f2f0b8d2cced"
+      },
+      "start_line": 5,
+      "stratum": "declared-process-crypto-models"
+    },
+    {
+      "end_line": 5,
+      "expected": true,
+      "expected_source": {
+        "contract_path": "规划/冻结计划/D41_process_crypto_models_v1.json",
+        "contract_sha256": "15ddc9430f25550f76da50713e50e3bb541607eecbaf1d54148d57d859d5c02c",
+        "kind": "predeclared-model-contract",
+        "model_version": "python-process-crypto/0.1.0-rc1"
+      },
+      "id": "d41-p08",
+      "path": "d42-models/p08.py",
+      "reason": "hashlib.new的sha1字面算法，位置参数",
+      "rule_ids": [
+        "PY.CRYPTO.HASHLIB-NEW-002"
+      ],
+      "source": {
+        "bytes": 174,
+        "path": "calibration/security-baseline-v1/d42-models/p08.py",
+        "sha256": "397cdd0ff9f4a9cbe1f9dbc7efb073a7991f775378793c70401b91fd3be8e78b"
+      },
+      "start_line": 5,
+      "stratum": "declared-process-crypto-models"
+    },
+    {
+      "end_line": 5,
+      "expected": true,
+      "expected_source": {
+        "contract_path": "规划/冻结计划/D41_process_crypto_models_v1.json",
+        "contract_sha256": "15ddc9430f25550f76da50713e50e3bb541607eecbaf1d54148d57d859d5c02c",
+        "kind": "predeclared-model-contract",
+        "model_version": "python-process-crypto/0.1.0-rc1"
+      },
+      "id": "d41-p09",
+      "path": "d42-models/p09.py",
+      "reason": "hashlib.new的md5字面算法，name关键字参数",
+      "rule_ids": [
+        "PY.CRYPTO.HASHLIB-NEW-002"
+      ],
+      "source": {
+        "bytes": 178,
+        "path": "calibration/security-baseline-v1/d42-models/p09.py",
+        "sha256": "0da9445e973aa613ead694c9669a4883ba39ca76ad17887c8cee7fcab45a34ca"
+      },
+      "start_line": 5,
+      "stratum": "declared-process-crypto-models"
+    },
+    {
+      "end_line": 5,
+      "expected": true,
+      "expected_source": {
+        "contract_path": "规划/冻结计划/D41_process_crypto_models_v1.json",
+        "contract_sha256": "15ddc9430f25550f76da50713e50e3bb541607eecbaf1d54148d57d859d5c02c",
+        "kind": "predeclared-model-contract",
+        "model_version": "python-process-crypto/0.1.0-rc1"
+      },
+      "id": "d41-p10",
+      "path": "d42-models/p10.py",
+      "reason": "md5字面算法且usedforsecurity=False，仍记录算法候选并保留非安全用途声明，不升级漏洞结论",
+      "rule_ids": [
+        "PY.CRYPTO.HASHLIB-NEW-002"
+      ],
+      "source": {
+        "bytes": 196,
+        "path": "calibration/security-baseline-v1/d42-models/p10.py",
+        "sha256": "2bb96681831e47014ae3e282047cdd14d5ae0a343812d3d009da8d8083cd4548"
+      },
+      "start_line": 5,
+      "stratum": "declared-process-crypto-models"
+    },
+    {
+      "end_line": 5,
+      "expected": false,
+      "expected_source": {
+        "contract_path": "规划/冻结计划/D41_process_crypto_models_v1.json",
+        "contract_sha256": "15ddc9430f25550f76da50713e50e3bb541607eecbaf1d54148d57d859d5c02c",
+        "kind": "predeclared-model-contract",
+        "model_version": "python-process-crypto/0.1.0-rc1"
+      },
+      "id": "d41-n09",
+      "path": "d42-models/n09.py",
+      "reason": "hashlib.new的sha256字面算法",
+      "rule_ids": [
+        "PY.CRYPTO.HASHLIB-NEW-002"
+      ],
+      "source": {
+        "bytes": 176,
+        "path": "calibration/security-baseline-v1/d42-models/n09.py",
+        "sha256": "59dbc04043f3a95d76ba6abfb250732895f95dad1092b22fe4ee3db31e35c316"
+      },
+      "start_line": 5,
+      "stratum": "declared-process-crypto-models"
+    },
+    {
+      "end_line": 5,
+      "expected": false,
+      "expected_source": {
+        "contract_path": "规划/冻结计划/D41_process_crypto_models_v1.json",
+        "contract_sha256": "15ddc9430f25550f76da50713e50e3bb541607eecbaf1d54148d57d859d5c02c",
+        "kind": "predeclared-model-contract",
+        "model_version": "python-process-crypto/0.1.0-rc1"
+      },
+      "id": "d41-n10",
+      "path": "d42-models/n10.py",
+      "reason": "hashlib.new的sha384字面算法；00055邻近对照",
+      "rule_ids": [
+        "PY.CRYPTO.HASHLIB-NEW-002"
+      ],
+      "source": {
+        "bytes": 176,
+        "path": "calibration/security-baseline-v1/d42-models/n10.py",
+        "sha256": "c49e9a28027422f8ef112b6b47ef8998057f11e4b0312f6ed7f7d92ab35a29e2"
+      },
+      "start_line": 5,
+      "stratum": "declared-process-crypto-models"
+    },
+    {
+      "end_line": 5,
+      "expected": false,
+      "expected_source": {
+        "contract_path": "规划/冻结计划/D41_process_crypto_models_v1.json",
+        "contract_sha256": "15ddc9430f25550f76da50713e50e3bb541607eecbaf1d54148d57d859d5c02c",
+        "kind": "predeclared-model-contract",
+        "model_version": "python-process-crypto/0.1.0-rc1"
+      },
+      "id": "d41-n11",
+      "path": "d42-models/n11.py",
+      "reason": "hashlib.new的sha512字面算法；00056邻近对照",
+      "rule_ids": [
+        "PY.CRYPTO.HASHLIB-NEW-002"
+      ],
+      "source": {
+        "bytes": 176,
+        "path": "calibration/security-baseline-v1/d42-models/n11.py",
+        "sha256": "97d6294d28e21e79f7d35a0c6b4eda619ca03c9aec635c574ec7daf970fd0c74"
+      },
+      "start_line": 5,
+      "stratum": "declared-process-crypto-models"
+    },
+    {
+      "end_line": 5,
+      "expected": false,
+      "expected_source": {
+        "contract_path": "规划/冻结计划/D41_process_crypto_models_v1.json",
+        "contract_sha256": "15ddc9430f25550f76da50713e50e3bb541607eecbaf1d54148d57d859d5c02c",
+        "kind": "predeclared-model-contract",
+        "model_version": "python-process-crypto/0.1.0-rc1"
+      },
+      "id": "d41-n12",
+      "path": "d42-models/n12.py",
+      "reason": "hashlib.new的sha3_256字面算法",
+      "rule_ids": [
+        "PY.CRYPTO.HASHLIB-NEW-002"
+      ],
+      "source": {
+        "bytes": 178,
+        "path": "calibration/security-baseline-v1/d42-models/n12.py",
+        "sha256": "bfa635230cd237773e99d719eb9362c1ca322df5c4c8fb5b4e5e3419be26fd31"
+      },
+      "start_line": 5,
+      "stratum": "declared-process-crypto-models"
+    },
+    {
+      "end_line": 5,
+      "expected": false,
+      "expected_source": {
+        "contract_path": "规划/冻结计划/D41_process_crypto_models_v1.json",
+        "contract_sha256": "15ddc9430f25550f76da50713e50e3bb541607eecbaf1d54148d57d859d5c02c",
+        "kind": "predeclared-model-contract",
+        "model_version": "python-process-crypto/0.1.0-rc1"
+      },
+      "id": "d41-n13",
+      "path": "d42-models/n13.py",
+      "reason": "非hashlib对象的同名new方法和md5字符串；禁止任意new调用匹配",
+      "rule_ids": [
+        "PY.CRYPTO.HASHLIB-NEW-002"
+      ],
+      "source": {
+        "bytes": 171,
+        "path": "calibration/security-baseline-v1/d42-models/n13.py",
+        "sha256": "cc019b0f699bee77e496c3c1cb5b7d189f4ecb671605f856242208b5f922713f"
+      },
+      "start_line": 5,
+      "stratum": "declared-process-crypto-models"
+    },
+    {
+      "end_line": 4,
+      "expected": false,
+      "expected_source": {
+        "contract_path": "规划/冻结计划/D41_process_crypto_models_v1.json",
+        "contract_sha256": "15ddc9430f25550f76da50713e50e3bb541607eecbaf1d54148d57d859d5c02c",
+        "kind": "predeclared-model-contract",
+        "model_version": "python-process-crypto/0.1.0-rc1"
+      },
+      "id": "d41-n14",
+      "path": "d42-models/n14.py",
+      "reason": "弱构造器文本只出现在注释或字符串，不是调用",
+      "rule_ids": [
+        "PY.CRYPTO.HASHLIB-NEW-002"
+      ],
+      "source": {
+        "bytes": 168,
+        "path": "calibration/security-baseline-v1/d42-models/n14.py",
+        "sha256": "247411b84dc081500bccaf8ff2f3e3f314e79b98f505566ff0ffccd82ce9e983"
+      },
+      "start_line": 4,
+      "stratum": "declared-process-crypto-models"
+    }
+  ],
+  "limitations": [
+    "00166 unique loss point not experimentally isolated",
+    "new package/adapter/models not authored or CE-validated",
+    "same-function bounded containers only; no aliases/dynamic keys/multi-write/loops/cross-file/cross-function guarantee",
+    "only listed subprocess.run/interpreter pairs; no arbitrary wrappers, PowerShell or extra subprocess APIs",
+    "literal hashlib.new algorithms only; not all weak cryptography, contexts or aliases",
+    "actual project accuracy, runtime reachability, exploitability and Windows execution unverified"
+  ],
+  "negative_boundaries": "different literal key, overwritten constant, selected list constant, native argv, unrelated constructor, textual mentions",
+  "rule_scope": [
+    {
+      "cwe": "CWE-78",
+      "exclude": "arbitrary shell=False arrays, native program data args, shell script-file mode, unknown interpreters or flags",
+      "id": "PY.PROCESS.SHELL-ARGV-002",
+      "include": "subprocess.run of explicit interpreter argv with command mode; direct argv or bounded local append construction",
+      "input_model": "Flask form.get request read; explicit assignment and format; selected local list elements only",
+      "interpreter_pairs": [
+        [
+          "sh",
+          "-c"
+        ],
+        [
+          "/bin/sh",
+          "-c"
+        ],
+        [
+          "bash",
+          "-c"
+        ],
+        [
+          "/bin/bash",
+          "-c"
+        ],
+        [
+          "cmd.exe",
+          "/c"
+        ]
+      ],
+      "list_bound": "up to three append elements, at most one pop(0), constant read index 0 or 1, no alias/escape/other mutations",
+      "method": "bounded intraprocedural modeled taint",
+      "platform_note": "00165 POSIX branch is the scoped shape; its cmd.exe -c branch is not proof of valid Windows command semantics"
+    },
+    {
+      "cwe": "CWE-78",
+      "dictionary_bound": "local fresh dictionary, unique literal write/read key, no overwrite/alias/dynamic key; never mark all keys tainted",
+      "exclude": "different-key constants, constant overwrites, discarded request value, wrappers or cross-function flow",
+      "id": "PY.PROCESS.MODELED-FLOW-003",
+      "include": "Flask form.get to subprocess.run(..., shell=True) via direct assignment or same-literal-key single-write dictionary, format and +=",
+      "method": "bounded intraprocedural modeled taint",
+      "proof_note": "model-source associations and actual engine-provided trace points must be separate; no synthesized trace"
+    },
+    {
+      "conclusion": "weak-algorithm API observation requiring purpose review; not a confirmed exploitable issue",
+      "cwe": "CWE-328",
+      "exclude": "other algorithms, dynamic algorithm strings, unrelated .new, comments/strings",
+      "id": "PY.CRYPTO.HASHLIB-NEW-002",
+      "include": "hashlib.new literal md5 or sha1; positional or name keyword algorithm; usedforsecurity declaration retained",
+      "method": "API pattern candidate, not taint"
+    }
+  ],
+  "schema": "process-crypto-model-contract/v1",
+  "semantics_contract": {
+    "bytes": 11886,
+    "path": "规划/冻结计划/D41_process_crypto_models_v1.json",
+    "sha256": "15ddc9430f25550f76da50713e50e3bb541607eecbaf1d54148d57d859d5c02c"
+  },
+  "trace_requirement": "engine original trace only; modeled origin is a rule/source association, never a synthetic trace",
+  "validation": "written_not_executed"
+}

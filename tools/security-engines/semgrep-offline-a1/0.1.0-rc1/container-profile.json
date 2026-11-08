@@ -1,0 +1,47 @@
+{
+  "CPU": 2,
+  "auto_remove": false,
+  "cap_drop": [
+    "ALL"
+  ],
+  "entry_arguments": [
+    "-B",
+    "/src/offline_a1_inner.py",
+    "--lock=/src/input-lock.json"
+  ],
+  "entrypoint": "python3",
+  "environment": {
+    "HOME": "/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "SEMGREP_APP_TOKEN": "",
+    "SEMGREP_ENABLE_VERSION_CHECK": "0",
+    "SEMGREP_LOG_FILE": "/tmp/semgrep.log",
+    "SEMGREP_SEND_METRICS": "off",
+    "SEMGREP_SETTINGS_FILE": "/tmp/settings.yml",
+    "XDG_CACHE_HOME": "/tmp/cache"
+  },
+  "helper": "existing bounded DockerCommands/windows_job, frozen by references",
+  "id": "security-offline-rule-validation/v1",
+  "memory_bytes": 1610612736,
+  "mount_docker_socket": false,
+  "mounts": [
+    "/src:readonly driver/dependency metadata only",
+    "/rules:readonly three configs"
+  ],
+  "network": "none",
+  "no_new_privileges": true,
+  "pids": 128,
+  "platform": "linux/amd64",
+  "ports": [],
+  "read_only": true,
+  "restart": "no",
+  "schema": "d46-offline-a1-container-profile/v1",
+  "separate_from_original_profile": true,
+  "tmpfs_bytes": 268435456,
+  "tmpfs_flags": [
+    "nosuid",
+    "nodev",
+    "noexec"
+  ],
+  "uid_gid": "65532:65532"
+}

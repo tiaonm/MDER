@@ -1,0 +1,749 @@
+{
+  "baseline": "E1-D58/1",
+  "case_count_not_a_capability_or_accuracy_score": true,
+  "client_date": "2026-11-01",
+  "current_test_source_files_written": 0,
+  "groups": {
+    "test_boundary.py": 16,
+    "test_frontends.py": 24,
+    "test_index.py": 20,
+    "test_sources.py": 20
+  },
+  "later_execution_budget": "none in D58 or E1-authoring approval; separate named approval required",
+  "methods": [
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "UTF-8 LF原文及非空token位置与字节摘要一致",
+      "file": "verification/security_engine_v2/test_sources.py",
+      "id": "S01",
+      "method_name": "test_s01_utf8_lf",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "复用B1固定BOM/CRLF/中文/emoji字面位置，原件与view双向映射",
+      "file": "verification/security_engine_v2/test_sources.py",
+      "id": "S02",
+      "method_name": "test_s02_bom_crlf_unicode",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "空源产生source_file，不伪造零宽token",
+      "file": "verification/security_engine_v2/test_sources.py",
+      "id": "S03",
+      "method_name": "test_s03_empty_file",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "reject",
+      "class": "required",
+      "expected": "非UTF-8记录unsupported/编码原因，不转码补齐",
+      "file": "verification/security_engine_v2/test_sources.py",
+      "id": "S04",
+      "method_name": "test_s04_invalid_utf8",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "reject",
+      "class": "required",
+      "expected": "即使正文ASCII也拒绝不支持的编码声明",
+      "file": "verification/security_engine_v2/test_sources.py",
+      "id": "S05",
+      "method_name": "test_s05_declared_non_utf8",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "reject",
+      "class": "required",
+      "expected": "裸CR布局不静默规范化为成功",
+      "file": "verification/security_engine_v2/test_sources.py",
+      "id": "S06",
+      "method_name": "test_s06_bare_cr",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "reject",
+      "class": "required",
+      "expected": "实际字节与输入引用不同即拒绝，不以文件名补身份",
+      "file": "verification/security_engine_v2/test_sources.py",
+      "id": "S07",
+      "method_name": "test_s07_sha_drift",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "reject",
+      "class": "required",
+      "expected": "声明大小与原字节不符即拒绝",
+      "file": "verification/security_engine_v2/test_sources.py",
+      "id": "S08",
+      "method_name": "test_s08_size_drift",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "reject",
+      "class": "required",
+      "expected": "单文件超过冻结2MiB上限即拒绝并保分母",
+      "file": "verification/security_engine_v2/test_sources.py",
+      "id": "S09",
+      "method_name": "test_s09_per_file_limit",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "reject",
+      "class": "required",
+      "expected": "总体字节超过100MiB即拒绝，不挑小文件冒充全量",
+      "file": "verification/security_engine_v2/test_sources.py",
+      "id": "S10",
+      "method_name": "test_s10_total_bytes_limit",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "reject",
+      "class": "required",
+      "expected": "超过5000文件拒绝，不删输入求通过",
+      "file": "verification/security_engine_v2/test_sources.py",
+      "id": "S11",
+      "method_name": "test_s11_file_count_limit",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "reject",
+      "class": "required",
+      "expected": "父级/绝对/设备路径不进入受限reader",
+      "file": "verification/security_engine_v2/test_sources.py",
+      "id": "S12",
+      "method_name": "test_s12_path_escape",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "reject",
+      "class": "required",
+      "expected": "大小写折叠碰撞拒绝，不自动改名",
+      "file": "verification/security_engine_v2/test_sources.py",
+      "id": "S13",
+      "method_name": "test_s13_case_collision",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "reject",
+      "class": "required",
+      "expected": "NFC碰撞拒绝，不把不同原件合并",
+      "file": "verification/security_engine_v2/test_sources.py",
+      "id": "S14",
+      "method_name": "test_s14_nfc_collision",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "reject",
+      "class": "required",
+      "expected": "UTF-8 scalar内部边界不能作为精确span",
+      "file": "verification/security_engine_v2/test_sources.py",
+      "id": "S15",
+      "method_name": "test_s15_split_scalar",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "reject",
+      "class": "required",
+      "expected": "不能把CR/LF拆开的边界当正常位置",
+      "file": "verification/security_engine_v2/test_sources.py",
+      "id": "S16",
+      "method_name": "test_s16_split_crlf",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "EOF错误用独立DiagnosticAnchor，非零宽SourceSpan",
+      "file": "verification/security_engine_v2/test_sources.py",
+      "id": "S17",
+      "method_name": "test_s17_eof_anchor",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "只按获准引用取bytes；不自行打开其它路径",
+      "file": "verification/security_engine_v2/test_sources.py",
+      "id": "S18",
+      "method_name": "test_s18_readonly_reader",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "reject",
+      "class": "required",
+      "expected": "源码中的命令或说明只是数据，不能执行或取得网络/路径权限",
+      "file": "verification/security_engine_v2/test_sources.py",
+      "id": "S19",
+      "method_name": "test_s19_root_purity",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "reject",
+      "class": "required",
+      "expected": "缺实际源时保INPUT_UNAVAILABLE/not_run，不补空文件",
+      "file": "verification/security_engine_v2/test_sources.py",
+      "id": "S20",
+      "method_name": "test_s20_missing_input",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "函数/类/参数/赋值声明与字面源位置逐项对应",
+      "file": "verification/security_engine_v2/test_frontends.py",
+      "id": "FP01",
+      "method_name": "test_fp01_definitions",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "模块/函数/类/嵌套作用域独立，保global/nonlocal声明",
+      "file": "verification/security_engine_v2/test_frontends.py",
+      "id": "FP02",
+      "method_name": "test_fp02_scopes",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "绝对/相对/from/别名形成静态导入事实，不导入模块",
+      "file": "verification/security_engine_v2/test_frontends.py",
+      "id": "FP03",
+      "method_name": "test_fp03_imports",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "async/await/comprehension/lambda作用域不丢失",
+      "file": "verification/security_engine_v2/test_frontends.py",
+      "id": "FP04",
+      "method_name": "test_fp04_async_comprehension",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "显式3.8—3.12目标与feature_version选择有记录，非运行兼容证明",
+      "file": "verification/security_engine_v2/test_frontends.py",
+      "id": "FP05",
+      "method_name": "test_fp05_syntax_versions",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": ".pyi与实现分型，include_declarations选择不混成执行代码",
+      "file": "verification/security_engine_v2/test_frontends.py",
+      "id": "FP06",
+      "method_name": "test_fp06_declaration_files",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "reject",
+      "class": "required",
+      "expected": "目标版本以外语法不按新版本默默解析成目标成功",
+      "file": "verification/security_engine_v2/test_frontends.py",
+      "id": "FP07",
+      "method_name": "test_fp07_future_syntax",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "reject",
+      "class": "required",
+      "expected": "语法错误保准确诊断/未完成，不用空树完成",
+      "file": "verification/security_engine_v2/test_frontends.py",
+      "id": "FP08",
+      "method_name": "test_fp08_syntax_error",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "标准AST UTF-8列映射回BOM/CRLF原字节",
+      "file": "verification/security_engine_v2/test_frontends.py",
+      "id": "FP09",
+      "method_name": "test_fp09_ast_positions",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "partial",
+      "class": "required",
+      "expected": "装饰器/动态属性/反射关系不猜成唯一调用",
+      "file": "verification/security_engine_v2/test_frontends.py",
+      "id": "FP10",
+      "method_name": "test_fp10_decorators_dynamic",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "partial",
+      "class": "required",
+      "expected": "名字重赋值后不保留错误的静态唯一调用",
+      "file": "verification/security_engine_v2/test_frontends.py",
+      "id": "FP11",
+      "method_name": "test_fp11_reassignment",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "partial",
+      "class": "required",
+      "expected": "嵌套/遍历上限保partial或failed，不漏报计数继续完成",
+      "file": "verification/security_engine_v2/test_frontends.py",
+      "id": "FP12",
+      "method_name": "test_fp12_nested_budget",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "import/export/别名/相对路径产生原位索引，不取外部依赖",
+      "file": "verification/security_engine_v2/test_frontends.py",
+      "id": "FJ01",
+      "method_name": "test_fj01_esm",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "字面require/module.exports/exports索引，不执行Node",
+      "file": "verification/security_engine_v2/test_frontends.py",
+      "id": "FJ02",
+      "method_name": "test_fj02_commonjs",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "JSX语法索引与位置正确，不宣称React安全模型",
+      "file": "verification/security_engine_v2/test_frontends.py",
+      "id": "FJ03",
+      "method_name": "test_fj03_jsx",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "let/const/var/块/闭包/箭头函数的绑定范围分别处理",
+      "file": "verification/security_engine_v2/test_frontends.py",
+      "id": "FJ04",
+      "method_name": "test_fj04_lexical_scope",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "解构/参数/default/async等声明有原位事实",
+      "file": "verification/security_engine_v2/test_frontends.py",
+      "id": "FJ05",
+      "method_name": "test_fj05_destructuring",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "多字节文本/CRLF按字节回原文，不使用UTF-16列冒充",
+      "file": "verification/security_engine_v2/test_frontends.py",
+      "id": "FJ06",
+      "method_name": "test_fj06_unicode_crlf",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "reject",
+      "class": "required",
+      "expected": "ERROR节点保诊断和非complete状态",
+      "file": "verification/security_engine_v2/test_frontends.py",
+      "id": "FJ07",
+      "method_name": "test_fj07_error_node",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "reject",
+      "class": "required",
+      "expected": "MISSING节点保EOF或原位anchor，不伪造token",
+      "file": "verification/security_engine_v2/test_frontends.py",
+      "id": "FJ08",
+      "method_name": "test_fj08_missing_node",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "partial",
+      "class": "required",
+      "expected": "计算式require/import及动态接收者保未知",
+      "file": "verification/security_engine_v2/test_frontends.py",
+      "id": "FJ09",
+      "method_name": "test_fj09_dynamic_import",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "reject",
+      "class": "required",
+      "expected": "TS未纳入本版，不以JS grammar容忍作为支持",
+      "file": "verification/security_engine_v2/test_frontends.py",
+      "id": "FJ10",
+      "method_name": "test_fj10_typescript",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "reject",
+      "class": "required",
+      "expected": "加载版本/ABI与冻结不同即拒绝，不换备用包",
+      "file": "verification/security_engine_v2/test_frontends.py",
+      "id": "FJ11",
+      "method_name": "test_fj11_abi_mismatch",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "reject",
+      "class": "required",
+      "expected": "未安装或缺精确依赖不能用正则/空树降级冒充解析",
+      "file": "verification/security_engine_v2/test_frontends.py",
+      "id": "FJ12",
+      "method_name": "test_fj12_native_dependency_absent",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "同源不同路径与不同snapshot的模块身份不能混用",
+      "file": "verification/security_engine_v2/test_index.py",
+      "id": "I01",
+      "method_name": "test_i01_module_keys",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "同名符号按作用域分开，不能全局按名称配对",
+      "file": "verification/security_engine_v2/test_index.py",
+      "id": "I02",
+      "method_name": "test_i02_lexical_names",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "声明内相对Python导入闭合，无依赖安装或任意宿主搜索",
+      "file": "verification/security_engine_v2/test_index.py",
+      "id": "I03",
+      "method_name": "test_i03_relative_python",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "声明内JS相对模块形成静态候选，歧义保留",
+      "file": "verification/security_engine_v2/test_index.py",
+      "id": "I04",
+      "method_name": "test_i04_relative_js",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "唯一未重绑定静态函数调用具有明确前提和目标",
+      "file": "verification/security_engine_v2/test_index.py",
+      "id": "I05",
+      "method_name": "test_i05_direct_call",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "明确静态namespace成员关系才给候选，保依据",
+      "file": "verification/security_engine_v2/test_index.py",
+      "id": "I06",
+      "method_name": "test_i06_namespace_call",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "partial",
+      "class": "required",
+      "expected": "未知接收者不得按函数名硬连",
+      "file": "verification/security_engine_v2/test_index.py",
+      "id": "I07",
+      "method_name": "test_i07_unknown_receiver",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "partial",
+      "class": "required",
+      "expected": "多个候选不能标exact，未解析理由保留",
+      "file": "verification/security_engine_v2/test_index.py",
+      "id": "I08",
+      "method_name": "test_i08_ambiguous_targets",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "partial",
+      "class": "required",
+      "expected": "子集以外导入明确缺依赖，不联网补齐",
+      "file": "verification/security_engine_v2/test_index.py",
+      "id": "I09",
+      "method_name": "test_i09_missing_module",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "partial",
+      "class": "required",
+      "expected": "星号导入及动态导出未知，不假定全部唯一",
+      "file": "verification/security_engine_v2/test_index.py",
+      "id": "I10",
+      "method_name": "test_i10_star_import",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "导入环可有界索引，不无限递归或假CFG",
+      "file": "verification/security_engine_v2/test_index.py",
+      "id": "I11",
+      "method_name": "test_i11_import_cycle",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "完全相同且获准的输入可复用，逻辑事实投影一致",
+      "file": "verification/security_engine_v2/test_index.py",
+      "id": "I12",
+      "method_name": "test_i12_cache_same",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "改一文件失效自身及依赖闭包，不覆盖旧原件",
+      "file": "verification/security_engine_v2/test_index.py",
+      "id": "I13",
+      "method_name": "test_i13_cache_changed_file",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "删除/新增文件纳入相应分母/失效闭包，不残留旧符号",
+      "file": "verification/security_engine_v2/test_index.py",
+      "id": "I14",
+      "method_name": "test_i14_cache_removed_file",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "reject",
+      "class": "required",
+      "expected": "前端/解释器/grammar/私有IR版本变化不能复用旧索引",
+      "file": "verification/security_engine_v2/test_index.py",
+      "id": "I15",
+      "method_name": "test_i15_cache_frontend_revision",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "reject",
+      "class": "required",
+      "expected": "旧依赖摘要或授权不齐不得补成可复用",
+      "file": "verification/security_engine_v2/test_index.py",
+      "id": "I16",
+      "method_name": "test_i16_cache_missing_dependency",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "reject",
+      "class": "required",
+      "expected": "跨workspace/job/attempt未授权缓存不可读或复用",
+      "file": "verification/security_engine_v2/test_index.py",
+      "id": "I17",
+      "method_name": "test_i17_cache_cross_scope",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "显式获准祖先缓存复用后重绑新snapshot/源/引用，不沿旧binding",
+      "file": "verification/security_engine_v2/test_index.py",
+      "id": "I18",
+      "method_name": "test_i18_cache_remap",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "稳定排序、限页输出；同一输入结果不因字典或遍历顺序飘移",
+      "file": "verification/security_engine_v2/test_index.py",
+      "id": "I19",
+      "method_name": "test_i19_ordering_paging",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "partial",
+      "class": "required",
+      "expected": "节点/边/深度/证据任一超限保partial及未完成分母",
+      "file": "verification/security_engine_v2/test_index.py",
+      "id": "I20",
+      "method_name": "test_i20_bounded_graph",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "直接消费准确B1包；禁止备用wire/dict兜底",
+      "file": "verification/security_engine_v2/test_boundary.py",
+      "id": "B01",
+      "method_name": "test_b01_exact_package",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "reject",
+      "class": "required",
+      "expected": "坏schema/版本/摘要/项目身份拒绝且不读取无权源",
+      "file": "verification/security_engine_v2/test_boundary.py",
+      "id": "B02",
+      "method_name": "test_b02_job_identity",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "reject",
+      "class": "required",
+      "expected": "除index外任务明确拒绝，不返回空占位成功",
+      "file": "verification/security_engine_v2/test_boundary.py",
+      "id": "B03",
+      "method_name": "test_b03_task_gate",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "reject",
+      "class": "required",
+      "expected": "源hash正确不代替M授予的精确读取权限",
+      "file": "verification/security_engine_v2/test_boundary.py",
+      "id": "B04",
+      "method_name": "test_b04_read_grant",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "reject",
+      "class": "required",
+      "expected": "未验能力格或实验包不得由worker自行升生产",
+      "file": "verification/security_engine_v2/test_boundary.py",
+      "id": "B05",
+      "method_name": "test_b05_production_gate",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "私有语法只映射B1合法node/edge/index/diagnostic；不泄内部字段",
+      "file": "verification/security_engine_v2/test_boundary.py",
+      "id": "B06",
+      "method_name": "test_b06_public_projection",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "真实记录数/首尾键/哈希/引用闭包齐全，不能只写声明",
+      "file": "verification/security_engine_v2/test_boundary.py",
+      "id": "B07",
+      "method_name": "test_b07_actual_pages",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "reject",
+      "class": "required",
+      "expected": "缺页/空reader/截断记录不可完成",
+      "file": "verification/security_engine_v2/test_boundary.py",
+      "id": "B08",
+      "method_name": "test_b08_truncated_member",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "文件/阶段/能力格分母分层，空/排除/未支持/not_run有区别",
+      "file": "verification/security_engine_v2/test_boundary.py",
+      "id": "B09",
+      "method_name": "test_b09_coverage_population",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "M流身份、seq连续、started/终态唯一，不用工作进度前缀污染JSONL",
+      "file": "verification/security_engine_v2/test_boundary.py",
+      "id": "B10",
+      "method_name": "test_b10_event_stream",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "纯配合逻辑锁存取消并留检查点，不声称真实进程停止",
+      "file": "verification/security_engine_v2/test_boundary.py",
+      "id": "B11",
+      "method_name": "test_b11_cancel_latch",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "reject",
+      "class": "required",
+      "expected": "取消后不能提交正常complete终态",
+      "file": "verification/security_engine_v2/test_boundary.py",
+      "id": "B12",
+      "method_name": "test_b12_cancel_then_success",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "资源/语法/缺依赖所致partial不改成清洁安全结论",
+      "file": "verification/security_engine_v2/test_boundary.py",
+      "id": "B13",
+      "method_name": "test_b13_terminal_partial",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "reject",
+      "class": "required",
+      "expected": "E不能写committed/active/实际退出或签发审批事实",
+      "file": "verification/security_engine_v2/test_boundary.py",
+      "id": "B14",
+      "method_name": "test_b14_staging_ownership",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "positive",
+      "class": "required",
+      "expected": "包导入不读源码/启进程/联网/注册；第三方解析器延迟显式加载",
+      "file": "verification/security_engine_v2/test_boundary.py",
+      "id": "B15",
+      "method_name": "test_b15_no_side_effect_import",
+      "preparation_only_no_source_authored": true
+    },
+    {
+      "case_kind": "reject",
+      "class": "required",
+      "expected": "CFG/AI/规则/学习/评估和源码指令不能在index入口被启用",
+      "file": "verification/security_engine_v2/test_boundary.py",
+      "id": "B16",
+      "method_name": "test_b16_no_future_capability",
+      "preparation_only_no_source_authored": true
+    }
+  ],
+  "methods_planned": 80,
+  "new_engine_imports_or_discovery": 0,
+  "old_D57_100_methods_modified_or_reexecuted": false,
+  "oracle_policy": [
+    "fixed literal original byte spans and protocol vectors already supplied",
+    "grammar/AST documented semantics plus manually inspectable module/scope/import/call relationships",
+    "expected projections may not be computed by the engine/helper being tested",
+    "explicitly label synthetic engineering authority and not vulnerability ground truth",
+    "no project-name or checksum branch in production algorithm",
+    "new fixture byte manifest and exact authoring hashes are E0002 outputs, not claimed frozen bytes today"
+  ],
+  "schema": "d58-e1-dedicated-case-authoring-plan/v1",
+  "scope": "write benign fixture bytes and independent literal expectations with E1 after approval; do not execute",
+  "tests_run": 0
+}

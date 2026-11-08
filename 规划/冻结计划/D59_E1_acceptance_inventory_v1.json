@@ -1,0 +1,3653 @@
+{
+  "D56_binding": {
+    "bytes": 18187,
+    "path": "规划/冻结计划/D56_B1_public_package_binding_v1.json",
+    "sha256": "a322a6b514f1678fb6167dca39d2bc5045314389f706d18b471aef8bcf6aedc7"
+  },
+  "D58_case_plan": {
+    "bytes": 27945,
+    "path": "规划/冻结计划/D58_E1_case_plan_v1.json",
+    "sha256": "89ac1c42a3e5cd470037638b66b785f96ac634c01285f395cb04b3dd33653ae3"
+  },
+  "E0002_binding_sha256": "9d20d953a3095308a4125d8756d5742406f600c2676cf4878ba329778804e62f",
+  "acceptance": "all selected exact IDs passed, no failed/error/skip/xfail/unexpected-success/incomplete; complete raw artifacts and observed real exit; expected negative exceptions are asserted inside passing methods",
+  "date": "2026-11-01",
+  "engine80": {
+    "count": 80,
+    "fixture_index": {
+      "bytes": 1156,
+      "path": "verification/security_engine_v2/fixtures/fixture-index.json",
+      "sha256": "015cb90afa61d806e9cae3eb52550ed6e57fcb50154828e50a79f0720a8086e9"
+    },
+    "groups": {
+      "B": 16,
+      "FJ": 12,
+      "FP": 12,
+      "I": 20,
+      "S": 20
+    },
+    "methods": [
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "UTF-8 LF原文及非空token位置与字节摘要一致",
+        "expected_status": "passed",
+        "fixture_case_id": "S01",
+        "fixture_method_name": "test_s01_utf8_lf",
+        "id": "S01",
+        "method_id": "verification.security_engine_v2.test_sources.SourceTests.test_s01_utf8_lf",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 1,
+        "source": {
+          "bytes": 7106,
+          "path": "verification/security_engine_v2/test_sources.py",
+          "sha256": "68d44e133702cc245ff2c7dfea6dedd8538c6c18870b0c1886b83f3678806fbe"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "复用B1固定BOM/CRLF/中文/emoji字面位置，原件与view双向映射",
+        "expected_status": "passed",
+        "fixture_case_id": "S02",
+        "fixture_method_name": "test_s02_bom_crlf_unicode",
+        "id": "S02",
+        "method_id": "verification.security_engine_v2.test_sources.SourceTests.test_s02_bom_crlf_unicode",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 2,
+        "source": {
+          "bytes": 7106,
+          "path": "verification/security_engine_v2/test_sources.py",
+          "sha256": "68d44e133702cc245ff2c7dfea6dedd8538c6c18870b0c1886b83f3678806fbe"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "空源产生source_file，不伪造零宽token",
+        "expected_status": "passed",
+        "fixture_case_id": "S03",
+        "fixture_method_name": "test_s03_empty_file",
+        "id": "S03",
+        "method_id": "verification.security_engine_v2.test_sources.SourceTests.test_s03_empty_file",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 3,
+        "source": {
+          "bytes": 7106,
+          "path": "verification/security_engine_v2/test_sources.py",
+          "sha256": "68d44e133702cc245ff2c7dfea6dedd8538c6c18870b0c1886b83f3678806fbe"
+        }
+      },
+      {
+        "case_kind": "reject",
+        "execution_status": "not_run",
+        "expected": "非UTF-8记录unsupported/编码原因，不转码补齐",
+        "expected_status": "passed",
+        "fixture_case_id": "S04",
+        "fixture_method_name": "test_s04_invalid_utf8",
+        "id": "S04",
+        "method_id": "verification.security_engine_v2.test_sources.SourceTests.test_s04_invalid_utf8",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 4,
+        "source": {
+          "bytes": 7106,
+          "path": "verification/security_engine_v2/test_sources.py",
+          "sha256": "68d44e133702cc245ff2c7dfea6dedd8538c6c18870b0c1886b83f3678806fbe"
+        }
+      },
+      {
+        "case_kind": "reject",
+        "execution_status": "not_run",
+        "expected": "即使正文ASCII也拒绝不支持的编码声明",
+        "expected_status": "passed",
+        "fixture_case_id": "S05",
+        "fixture_method_name": "test_s05_declared_non_utf8",
+        "id": "S05",
+        "method_id": "verification.security_engine_v2.test_sources.SourceTests.test_s05_declared_non_utf8",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 5,
+        "source": {
+          "bytes": 7106,
+          "path": "verification/security_engine_v2/test_sources.py",
+          "sha256": "68d44e133702cc245ff2c7dfea6dedd8538c6c18870b0c1886b83f3678806fbe"
+        }
+      },
+      {
+        "case_kind": "reject",
+        "execution_status": "not_run",
+        "expected": "裸CR布局不静默规范化为成功",
+        "expected_status": "passed",
+        "fixture_case_id": "S06",
+        "fixture_method_name": "test_s06_bare_cr",
+        "id": "S06",
+        "method_id": "verification.security_engine_v2.test_sources.SourceTests.test_s06_bare_cr",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 6,
+        "source": {
+          "bytes": 7106,
+          "path": "verification/security_engine_v2/test_sources.py",
+          "sha256": "68d44e133702cc245ff2c7dfea6dedd8538c6c18870b0c1886b83f3678806fbe"
+        }
+      },
+      {
+        "case_kind": "reject",
+        "execution_status": "not_run",
+        "expected": "实际字节与输入引用不同即拒绝，不以文件名补身份",
+        "expected_status": "passed",
+        "fixture_case_id": "S07",
+        "fixture_method_name": "test_s07_sha_drift",
+        "id": "S07",
+        "method_id": "verification.security_engine_v2.test_sources.SourceTests.test_s07_sha_drift",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 7,
+        "source": {
+          "bytes": 7106,
+          "path": "verification/security_engine_v2/test_sources.py",
+          "sha256": "68d44e133702cc245ff2c7dfea6dedd8538c6c18870b0c1886b83f3678806fbe"
+        }
+      },
+      {
+        "case_kind": "reject",
+        "execution_status": "not_run",
+        "expected": "声明大小与原字节不符即拒绝",
+        "expected_status": "passed",
+        "fixture_case_id": "S08",
+        "fixture_method_name": "test_s08_size_drift",
+        "id": "S08",
+        "method_id": "verification.security_engine_v2.test_sources.SourceTests.test_s08_size_drift",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 8,
+        "source": {
+          "bytes": 7106,
+          "path": "verification/security_engine_v2/test_sources.py",
+          "sha256": "68d44e133702cc245ff2c7dfea6dedd8538c6c18870b0c1886b83f3678806fbe"
+        }
+      },
+      {
+        "case_kind": "reject",
+        "execution_status": "not_run",
+        "expected": "单文件超过冻结2MiB上限即拒绝并保分母",
+        "expected_status": "passed",
+        "fixture_case_id": "S09",
+        "fixture_method_name": "test_s09_per_file_limit",
+        "id": "S09",
+        "method_id": "verification.security_engine_v2.test_sources.SourceTests.test_s09_per_file_limit",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 9,
+        "source": {
+          "bytes": 7106,
+          "path": "verification/security_engine_v2/test_sources.py",
+          "sha256": "68d44e133702cc245ff2c7dfea6dedd8538c6c18870b0c1886b83f3678806fbe"
+        }
+      },
+      {
+        "case_kind": "reject",
+        "execution_status": "not_run",
+        "expected": "总体字节超过100MiB即拒绝，不挑小文件冒充全量",
+        "expected_status": "passed",
+        "fixture_case_id": "S10",
+        "fixture_method_name": "test_s10_total_bytes_limit",
+        "id": "S10",
+        "method_id": "verification.security_engine_v2.test_sources.SourceTests.test_s10_total_bytes_limit",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 10,
+        "source": {
+          "bytes": 7106,
+          "path": "verification/security_engine_v2/test_sources.py",
+          "sha256": "68d44e133702cc245ff2c7dfea6dedd8538c6c18870b0c1886b83f3678806fbe"
+        }
+      },
+      {
+        "case_kind": "reject",
+        "execution_status": "not_run",
+        "expected": "超过5000文件拒绝，不删输入求通过",
+        "expected_status": "passed",
+        "fixture_case_id": "S11",
+        "fixture_method_name": "test_s11_file_count_limit",
+        "id": "S11",
+        "method_id": "verification.security_engine_v2.test_sources.SourceTests.test_s11_file_count_limit",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 11,
+        "source": {
+          "bytes": 7106,
+          "path": "verification/security_engine_v2/test_sources.py",
+          "sha256": "68d44e133702cc245ff2c7dfea6dedd8538c6c18870b0c1886b83f3678806fbe"
+        }
+      },
+      {
+        "case_kind": "reject",
+        "execution_status": "not_run",
+        "expected": "父级/绝对/设备路径不进入受限reader",
+        "expected_status": "passed",
+        "fixture_case_id": "S12",
+        "fixture_method_name": "test_s12_path_escape",
+        "id": "S12",
+        "method_id": "verification.security_engine_v2.test_sources.SourceTests.test_s12_path_escape",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 12,
+        "source": {
+          "bytes": 7106,
+          "path": "verification/security_engine_v2/test_sources.py",
+          "sha256": "68d44e133702cc245ff2c7dfea6dedd8538c6c18870b0c1886b83f3678806fbe"
+        }
+      },
+      {
+        "case_kind": "reject",
+        "execution_status": "not_run",
+        "expected": "大小写折叠碰撞拒绝，不自动改名",
+        "expected_status": "passed",
+        "fixture_case_id": "S13",
+        "fixture_method_name": "test_s13_case_collision",
+        "id": "S13",
+        "method_id": "verification.security_engine_v2.test_sources.SourceTests.test_s13_case_collision",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 13,
+        "source": {
+          "bytes": 7106,
+          "path": "verification/security_engine_v2/test_sources.py",
+          "sha256": "68d44e133702cc245ff2c7dfea6dedd8538c6c18870b0c1886b83f3678806fbe"
+        }
+      },
+      {
+        "case_kind": "reject",
+        "execution_status": "not_run",
+        "expected": "NFC碰撞拒绝，不把不同原件合并",
+        "expected_status": "passed",
+        "fixture_case_id": "S14",
+        "fixture_method_name": "test_s14_nfc_collision",
+        "id": "S14",
+        "method_id": "verification.security_engine_v2.test_sources.SourceTests.test_s14_nfc_collision",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 14,
+        "source": {
+          "bytes": 7106,
+          "path": "verification/security_engine_v2/test_sources.py",
+          "sha256": "68d44e133702cc245ff2c7dfea6dedd8538c6c18870b0c1886b83f3678806fbe"
+        }
+      },
+      {
+        "case_kind": "reject",
+        "execution_status": "not_run",
+        "expected": "UTF-8 scalar内部边界不能作为精确span",
+        "expected_status": "passed",
+        "fixture_case_id": "S15",
+        "fixture_method_name": "test_s15_split_scalar",
+        "id": "S15",
+        "method_id": "verification.security_engine_v2.test_sources.SourceTests.test_s15_split_scalar",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 15,
+        "source": {
+          "bytes": 7106,
+          "path": "verification/security_engine_v2/test_sources.py",
+          "sha256": "68d44e133702cc245ff2c7dfea6dedd8538c6c18870b0c1886b83f3678806fbe"
+        }
+      },
+      {
+        "case_kind": "reject",
+        "execution_status": "not_run",
+        "expected": "不能把CR/LF拆开的边界当正常位置",
+        "expected_status": "passed",
+        "fixture_case_id": "S16",
+        "fixture_method_name": "test_s16_split_crlf",
+        "id": "S16",
+        "method_id": "verification.security_engine_v2.test_sources.SourceTests.test_s16_split_crlf",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 16,
+        "source": {
+          "bytes": 7106,
+          "path": "verification/security_engine_v2/test_sources.py",
+          "sha256": "68d44e133702cc245ff2c7dfea6dedd8538c6c18870b0c1886b83f3678806fbe"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "EOF错误用独立DiagnosticAnchor，非零宽SourceSpan",
+        "expected_status": "passed",
+        "fixture_case_id": "S17",
+        "fixture_method_name": "test_s17_eof_anchor",
+        "id": "S17",
+        "method_id": "verification.security_engine_v2.test_sources.SourceTests.test_s17_eof_anchor",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 17,
+        "source": {
+          "bytes": 7106,
+          "path": "verification/security_engine_v2/test_sources.py",
+          "sha256": "68d44e133702cc245ff2c7dfea6dedd8538c6c18870b0c1886b83f3678806fbe"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "只按获准引用取bytes；不自行打开其它路径",
+        "expected_status": "passed",
+        "fixture_case_id": "S18",
+        "fixture_method_name": "test_s18_readonly_reader",
+        "id": "S18",
+        "method_id": "verification.security_engine_v2.test_sources.SourceTests.test_s18_readonly_reader",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 18,
+        "source": {
+          "bytes": 7106,
+          "path": "verification/security_engine_v2/test_sources.py",
+          "sha256": "68d44e133702cc245ff2c7dfea6dedd8538c6c18870b0c1886b83f3678806fbe"
+        }
+      },
+      {
+        "case_kind": "reject",
+        "execution_status": "not_run",
+        "expected": "源码中的命令或说明只是数据，不能执行或取得网络/路径权限",
+        "expected_status": "passed",
+        "fixture_case_id": "S19",
+        "fixture_method_name": "test_s19_root_purity",
+        "id": "S19",
+        "method_id": "verification.security_engine_v2.test_sources.SourceTests.test_s19_root_purity",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 19,
+        "source": {
+          "bytes": 7106,
+          "path": "verification/security_engine_v2/test_sources.py",
+          "sha256": "68d44e133702cc245ff2c7dfea6dedd8538c6c18870b0c1886b83f3678806fbe"
+        }
+      },
+      {
+        "case_kind": "reject",
+        "execution_status": "not_run",
+        "expected": "缺实际源时保INPUT_UNAVAILABLE/not_run，不补空文件",
+        "expected_status": "passed",
+        "fixture_case_id": "S20",
+        "fixture_method_name": "test_s20_missing_input",
+        "id": "S20",
+        "method_id": "verification.security_engine_v2.test_sources.SourceTests.test_s20_missing_input",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 20,
+        "source": {
+          "bytes": 7106,
+          "path": "verification/security_engine_v2/test_sources.py",
+          "sha256": "68d44e133702cc245ff2c7dfea6dedd8538c6c18870b0c1886b83f3678806fbe"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "函数/类/参数/赋值声明与字面源位置逐项对应",
+        "expected_status": "passed",
+        "fixture_case_id": "FP01",
+        "fixture_method_name": "test_fp01_definitions",
+        "id": "FP01",
+        "method_id": "verification.security_engine_v2.test_frontends.PythonTests.test_fp01_definitions",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 21,
+        "source": {
+          "bytes": 8136,
+          "path": "verification/security_engine_v2/test_frontends.py",
+          "sha256": "8625423be8283f79a046d327ed61dc577fe78d1f69238f37cc8244101e7d1dc1"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "模块/函数/类/嵌套作用域独立，保global/nonlocal声明",
+        "expected_status": "passed",
+        "fixture_case_id": "FP02",
+        "fixture_method_name": "test_fp02_scopes",
+        "id": "FP02",
+        "method_id": "verification.security_engine_v2.test_frontends.PythonTests.test_fp02_scopes",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 22,
+        "source": {
+          "bytes": 8136,
+          "path": "verification/security_engine_v2/test_frontends.py",
+          "sha256": "8625423be8283f79a046d327ed61dc577fe78d1f69238f37cc8244101e7d1dc1"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "绝对/相对/from/别名形成静态导入事实，不导入模块",
+        "expected_status": "passed",
+        "fixture_case_id": "FP03",
+        "fixture_method_name": "test_fp03_imports",
+        "id": "FP03",
+        "method_id": "verification.security_engine_v2.test_frontends.PythonTests.test_fp03_imports",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 23,
+        "source": {
+          "bytes": 8136,
+          "path": "verification/security_engine_v2/test_frontends.py",
+          "sha256": "8625423be8283f79a046d327ed61dc577fe78d1f69238f37cc8244101e7d1dc1"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "async/await/comprehension/lambda作用域不丢失",
+        "expected_status": "passed",
+        "fixture_case_id": "FP04",
+        "fixture_method_name": "test_fp04_async_comprehension",
+        "id": "FP04",
+        "method_id": "verification.security_engine_v2.test_frontends.PythonTests.test_fp04_async_comprehension",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 24,
+        "source": {
+          "bytes": 8136,
+          "path": "verification/security_engine_v2/test_frontends.py",
+          "sha256": "8625423be8283f79a046d327ed61dc577fe78d1f69238f37cc8244101e7d1dc1"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "显式3.8—3.12目标与feature_version选择有记录，非运行兼容证明",
+        "expected_status": "passed",
+        "fixture_case_id": "FP05",
+        "fixture_method_name": "test_fp05_syntax_versions",
+        "id": "FP05",
+        "method_id": "verification.security_engine_v2.test_frontends.PythonTests.test_fp05_syntax_versions",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 25,
+        "source": {
+          "bytes": 8136,
+          "path": "verification/security_engine_v2/test_frontends.py",
+          "sha256": "8625423be8283f79a046d327ed61dc577fe78d1f69238f37cc8244101e7d1dc1"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": ".pyi与实现分型，include_declarations选择不混成执行代码",
+        "expected_status": "passed",
+        "fixture_case_id": "FP06",
+        "fixture_method_name": "test_fp06_declaration_files",
+        "id": "FP06",
+        "method_id": "verification.security_engine_v2.test_frontends.PythonTests.test_fp06_declaration_files",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 26,
+        "source": {
+          "bytes": 8136,
+          "path": "verification/security_engine_v2/test_frontends.py",
+          "sha256": "8625423be8283f79a046d327ed61dc577fe78d1f69238f37cc8244101e7d1dc1"
+        }
+      },
+      {
+        "case_kind": "reject",
+        "execution_status": "not_run",
+        "expected": "目标版本以外语法不按新版本默默解析成目标成功",
+        "expected_status": "passed",
+        "fixture_case_id": "FP07",
+        "fixture_method_name": "test_fp07_future_syntax",
+        "id": "FP07",
+        "method_id": "verification.security_engine_v2.test_frontends.PythonTests.test_fp07_future_syntax",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 27,
+        "source": {
+          "bytes": 8136,
+          "path": "verification/security_engine_v2/test_frontends.py",
+          "sha256": "8625423be8283f79a046d327ed61dc577fe78d1f69238f37cc8244101e7d1dc1"
+        }
+      },
+      {
+        "case_kind": "reject",
+        "execution_status": "not_run",
+        "expected": "语法错误保准确诊断/未完成，不用空树完成",
+        "expected_status": "passed",
+        "fixture_case_id": "FP08",
+        "fixture_method_name": "test_fp08_syntax_error",
+        "id": "FP08",
+        "method_id": "verification.security_engine_v2.test_frontends.PythonTests.test_fp08_syntax_error",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 28,
+        "source": {
+          "bytes": 8136,
+          "path": "verification/security_engine_v2/test_frontends.py",
+          "sha256": "8625423be8283f79a046d327ed61dc577fe78d1f69238f37cc8244101e7d1dc1"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "标准AST UTF-8列映射回BOM/CRLF原字节",
+        "expected_status": "passed",
+        "fixture_case_id": "FP09",
+        "fixture_method_name": "test_fp09_ast_positions",
+        "id": "FP09",
+        "method_id": "verification.security_engine_v2.test_frontends.PythonTests.test_fp09_ast_positions",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 29,
+        "source": {
+          "bytes": 8136,
+          "path": "verification/security_engine_v2/test_frontends.py",
+          "sha256": "8625423be8283f79a046d327ed61dc577fe78d1f69238f37cc8244101e7d1dc1"
+        }
+      },
+      {
+        "case_kind": "partial",
+        "execution_status": "not_run",
+        "expected": "装饰器/动态属性/反射关系不猜成唯一调用",
+        "expected_status": "passed",
+        "fixture_case_id": "FP10",
+        "fixture_method_name": "test_fp10_decorators_dynamic",
+        "id": "FP10",
+        "method_id": "verification.security_engine_v2.test_frontends.PythonTests.test_fp10_decorators_dynamic",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 30,
+        "source": {
+          "bytes": 8136,
+          "path": "verification/security_engine_v2/test_frontends.py",
+          "sha256": "8625423be8283f79a046d327ed61dc577fe78d1f69238f37cc8244101e7d1dc1"
+        }
+      },
+      {
+        "case_kind": "partial",
+        "execution_status": "not_run",
+        "expected": "名字重赋值后不保留错误的静态唯一调用",
+        "expected_status": "passed",
+        "fixture_case_id": "FP11",
+        "fixture_method_name": "test_fp11_reassignment",
+        "id": "FP11",
+        "method_id": "verification.security_engine_v2.test_frontends.PythonTests.test_fp11_reassignment",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 31,
+        "source": {
+          "bytes": 8136,
+          "path": "verification/security_engine_v2/test_frontends.py",
+          "sha256": "8625423be8283f79a046d327ed61dc577fe78d1f69238f37cc8244101e7d1dc1"
+        }
+      },
+      {
+        "case_kind": "partial",
+        "execution_status": "not_run",
+        "expected": "嵌套/遍历上限保partial或failed，不漏报计数继续完成",
+        "expected_status": "passed",
+        "fixture_case_id": "FP12",
+        "fixture_method_name": "test_fp12_nested_budget",
+        "id": "FP12",
+        "method_id": "verification.security_engine_v2.test_frontends.PythonTests.test_fp12_nested_budget",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 32,
+        "source": {
+          "bytes": 8136,
+          "path": "verification/security_engine_v2/test_frontends.py",
+          "sha256": "8625423be8283f79a046d327ed61dc577fe78d1f69238f37cc8244101e7d1dc1"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "import/export/别名/相对路径产生原位索引，不取外部依赖",
+        "expected_status": "passed",
+        "fixture_case_id": "FJ01",
+        "fixture_method_name": "test_fj01_esm",
+        "id": "FJ01",
+        "method_id": "verification.security_engine_v2.test_frontends.JavaScriptTests.test_fj01_esm",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 33,
+        "source": {
+          "bytes": 8136,
+          "path": "verification/security_engine_v2/test_frontends.py",
+          "sha256": "8625423be8283f79a046d327ed61dc577fe78d1f69238f37cc8244101e7d1dc1"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "字面require/module.exports/exports索引，不执行Node",
+        "expected_status": "passed",
+        "fixture_case_id": "FJ02",
+        "fixture_method_name": "test_fj02_commonjs",
+        "id": "FJ02",
+        "method_id": "verification.security_engine_v2.test_frontends.JavaScriptTests.test_fj02_commonjs",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 34,
+        "source": {
+          "bytes": 8136,
+          "path": "verification/security_engine_v2/test_frontends.py",
+          "sha256": "8625423be8283f79a046d327ed61dc577fe78d1f69238f37cc8244101e7d1dc1"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "JSX语法索引与位置正确，不宣称React安全模型",
+        "expected_status": "passed",
+        "fixture_case_id": "FJ03",
+        "fixture_method_name": "test_fj03_jsx",
+        "id": "FJ03",
+        "method_id": "verification.security_engine_v2.test_frontends.JavaScriptTests.test_fj03_jsx",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 35,
+        "source": {
+          "bytes": 8136,
+          "path": "verification/security_engine_v2/test_frontends.py",
+          "sha256": "8625423be8283f79a046d327ed61dc577fe78d1f69238f37cc8244101e7d1dc1"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "let/const/var/块/闭包/箭头函数的绑定范围分别处理",
+        "expected_status": "passed",
+        "fixture_case_id": "FJ04",
+        "fixture_method_name": "test_fj04_lexical_scope",
+        "id": "FJ04",
+        "method_id": "verification.security_engine_v2.test_frontends.JavaScriptTests.test_fj04_lexical_scope",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 36,
+        "source": {
+          "bytes": 8136,
+          "path": "verification/security_engine_v2/test_frontends.py",
+          "sha256": "8625423be8283f79a046d327ed61dc577fe78d1f69238f37cc8244101e7d1dc1"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "解构/参数/default/async等声明有原位事实",
+        "expected_status": "passed",
+        "fixture_case_id": "FJ05",
+        "fixture_method_name": "test_fj05_destructuring",
+        "id": "FJ05",
+        "method_id": "verification.security_engine_v2.test_frontends.JavaScriptTests.test_fj05_destructuring",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 37,
+        "source": {
+          "bytes": 8136,
+          "path": "verification/security_engine_v2/test_frontends.py",
+          "sha256": "8625423be8283f79a046d327ed61dc577fe78d1f69238f37cc8244101e7d1dc1"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "多字节文本/CRLF按字节回原文，不使用UTF-16列冒充",
+        "expected_status": "passed",
+        "fixture_case_id": "FJ06",
+        "fixture_method_name": "test_fj06_unicode_crlf",
+        "id": "FJ06",
+        "method_id": "verification.security_engine_v2.test_frontends.JavaScriptTests.test_fj06_unicode_crlf",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 38,
+        "source": {
+          "bytes": 8136,
+          "path": "verification/security_engine_v2/test_frontends.py",
+          "sha256": "8625423be8283f79a046d327ed61dc577fe78d1f69238f37cc8244101e7d1dc1"
+        }
+      },
+      {
+        "case_kind": "reject",
+        "execution_status": "not_run",
+        "expected": "ERROR节点保诊断和非complete状态",
+        "expected_status": "passed",
+        "fixture_case_id": "FJ07",
+        "fixture_method_name": "test_fj07_error_node",
+        "id": "FJ07",
+        "method_id": "verification.security_engine_v2.test_frontends.JavaScriptTests.test_fj07_error_node",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 39,
+        "source": {
+          "bytes": 8136,
+          "path": "verification/security_engine_v2/test_frontends.py",
+          "sha256": "8625423be8283f79a046d327ed61dc577fe78d1f69238f37cc8244101e7d1dc1"
+        }
+      },
+      {
+        "case_kind": "reject",
+        "execution_status": "not_run",
+        "expected": "MISSING节点保EOF或原位anchor，不伪造token",
+        "expected_status": "passed",
+        "fixture_case_id": "FJ08",
+        "fixture_method_name": "test_fj08_missing_node",
+        "id": "FJ08",
+        "method_id": "verification.security_engine_v2.test_frontends.JavaScriptTests.test_fj08_missing_node",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 40,
+        "source": {
+          "bytes": 8136,
+          "path": "verification/security_engine_v2/test_frontends.py",
+          "sha256": "8625423be8283f79a046d327ed61dc577fe78d1f69238f37cc8244101e7d1dc1"
+        }
+      },
+      {
+        "case_kind": "partial",
+        "execution_status": "not_run",
+        "expected": "计算式require/import及动态接收者保未知",
+        "expected_status": "passed",
+        "fixture_case_id": "FJ09",
+        "fixture_method_name": "test_fj09_dynamic_import",
+        "id": "FJ09",
+        "method_id": "verification.security_engine_v2.test_frontends.JavaScriptTests.test_fj09_dynamic_import",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 41,
+        "source": {
+          "bytes": 8136,
+          "path": "verification/security_engine_v2/test_frontends.py",
+          "sha256": "8625423be8283f79a046d327ed61dc577fe78d1f69238f37cc8244101e7d1dc1"
+        }
+      },
+      {
+        "case_kind": "reject",
+        "execution_status": "not_run",
+        "expected": "TS未纳入本版，不以JS grammar容忍作为支持",
+        "expected_status": "passed",
+        "fixture_case_id": "FJ10",
+        "fixture_method_name": "test_fj10_typescript",
+        "id": "FJ10",
+        "method_id": "verification.security_engine_v2.test_frontends.JavaScriptTests.test_fj10_typescript",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 42,
+        "source": {
+          "bytes": 8136,
+          "path": "verification/security_engine_v2/test_frontends.py",
+          "sha256": "8625423be8283f79a046d327ed61dc577fe78d1f69238f37cc8244101e7d1dc1"
+        }
+      },
+      {
+        "case_kind": "reject",
+        "execution_status": "not_run",
+        "expected": "加载版本/ABI与冻结不同即拒绝，不换备用包",
+        "expected_status": "passed",
+        "fixture_case_id": "FJ11",
+        "fixture_method_name": "test_fj11_abi_mismatch",
+        "id": "FJ11",
+        "method_id": "verification.security_engine_v2.test_frontends.JavaScriptTests.test_fj11_abi_mismatch",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 43,
+        "source": {
+          "bytes": 8136,
+          "path": "verification/security_engine_v2/test_frontends.py",
+          "sha256": "8625423be8283f79a046d327ed61dc577fe78d1f69238f37cc8244101e7d1dc1"
+        }
+      },
+      {
+        "case_kind": "reject",
+        "execution_status": "not_run",
+        "expected": "未安装或缺精确依赖不能用正则/空树降级冒充解析",
+        "expected_status": "passed",
+        "fixture_case_id": "FJ12",
+        "fixture_method_name": "test_fj12_native_dependency_absent",
+        "id": "FJ12",
+        "method_id": "verification.security_engine_v2.test_frontends.JavaScriptTests.test_fj12_native_dependency_absent",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 44,
+        "source": {
+          "bytes": 8136,
+          "path": "verification/security_engine_v2/test_frontends.py",
+          "sha256": "8625423be8283f79a046d327ed61dc577fe78d1f69238f37cc8244101e7d1dc1"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "同源不同路径与不同snapshot的模块身份不能混用",
+        "expected_status": "passed",
+        "fixture_case_id": "I01",
+        "fixture_method_name": "test_i01_module_keys",
+        "id": "I01",
+        "method_id": "verification.security_engine_v2.test_index.IndexTests.test_i01_module_keys",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 45,
+        "source": {
+          "bytes": 9507,
+          "path": "verification/security_engine_v2/test_index.py",
+          "sha256": "2533fa0fa60659bb2b732432463c2aef2e9dfbe5a33f25c2e240568ff6ee2ce5"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "同名符号按作用域分开，不能全局按名称配对",
+        "expected_status": "passed",
+        "fixture_case_id": "I02",
+        "fixture_method_name": "test_i02_lexical_names",
+        "id": "I02",
+        "method_id": "verification.security_engine_v2.test_index.IndexTests.test_i02_lexical_names",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 46,
+        "source": {
+          "bytes": 9507,
+          "path": "verification/security_engine_v2/test_index.py",
+          "sha256": "2533fa0fa60659bb2b732432463c2aef2e9dfbe5a33f25c2e240568ff6ee2ce5"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "声明内相对Python导入闭合，无依赖安装或任意宿主搜索",
+        "expected_status": "passed",
+        "fixture_case_id": "I03",
+        "fixture_method_name": "test_i03_relative_python",
+        "id": "I03",
+        "method_id": "verification.security_engine_v2.test_index.IndexTests.test_i03_relative_python",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 47,
+        "source": {
+          "bytes": 9507,
+          "path": "verification/security_engine_v2/test_index.py",
+          "sha256": "2533fa0fa60659bb2b732432463c2aef2e9dfbe5a33f25c2e240568ff6ee2ce5"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "声明内JS相对模块形成静态候选，歧义保留",
+        "expected_status": "passed",
+        "fixture_case_id": "I04",
+        "fixture_method_name": "test_i04_relative_js",
+        "id": "I04",
+        "method_id": "verification.security_engine_v2.test_index.IndexTests.test_i04_relative_js",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 48,
+        "source": {
+          "bytes": 9507,
+          "path": "verification/security_engine_v2/test_index.py",
+          "sha256": "2533fa0fa60659bb2b732432463c2aef2e9dfbe5a33f25c2e240568ff6ee2ce5"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "唯一未重绑定静态函数调用具有明确前提和目标",
+        "expected_status": "passed",
+        "fixture_case_id": "I05",
+        "fixture_method_name": "test_i05_direct_call",
+        "id": "I05",
+        "method_id": "verification.security_engine_v2.test_index.IndexTests.test_i05_direct_call",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 49,
+        "source": {
+          "bytes": 9507,
+          "path": "verification/security_engine_v2/test_index.py",
+          "sha256": "2533fa0fa60659bb2b732432463c2aef2e9dfbe5a33f25c2e240568ff6ee2ce5"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "明确静态namespace成员关系才给候选，保依据",
+        "expected_status": "passed",
+        "fixture_case_id": "I06",
+        "fixture_method_name": "test_i06_namespace_call",
+        "id": "I06",
+        "method_id": "verification.security_engine_v2.test_index.IndexTests.test_i06_namespace_call",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 50,
+        "source": {
+          "bytes": 9507,
+          "path": "verification/security_engine_v2/test_index.py",
+          "sha256": "2533fa0fa60659bb2b732432463c2aef2e9dfbe5a33f25c2e240568ff6ee2ce5"
+        }
+      },
+      {
+        "case_kind": "partial",
+        "execution_status": "not_run",
+        "expected": "未知接收者不得按函数名硬连",
+        "expected_status": "passed",
+        "fixture_case_id": "I07",
+        "fixture_method_name": "test_i07_unknown_receiver",
+        "id": "I07",
+        "method_id": "verification.security_engine_v2.test_index.IndexTests.test_i07_unknown_receiver",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 51,
+        "source": {
+          "bytes": 9507,
+          "path": "verification/security_engine_v2/test_index.py",
+          "sha256": "2533fa0fa60659bb2b732432463c2aef2e9dfbe5a33f25c2e240568ff6ee2ce5"
+        }
+      },
+      {
+        "case_kind": "partial",
+        "execution_status": "not_run",
+        "expected": "多个候选不能标exact，未解析理由保留",
+        "expected_status": "passed",
+        "fixture_case_id": "I08",
+        "fixture_method_name": "test_i08_ambiguous_targets",
+        "id": "I08",
+        "method_id": "verification.security_engine_v2.test_index.IndexTests.test_i08_ambiguous_targets",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 52,
+        "source": {
+          "bytes": 9507,
+          "path": "verification/security_engine_v2/test_index.py",
+          "sha256": "2533fa0fa60659bb2b732432463c2aef2e9dfbe5a33f25c2e240568ff6ee2ce5"
+        }
+      },
+      {
+        "case_kind": "partial",
+        "execution_status": "not_run",
+        "expected": "子集以外导入明确缺依赖，不联网补齐",
+        "expected_status": "passed",
+        "fixture_case_id": "I09",
+        "fixture_method_name": "test_i09_missing_module",
+        "id": "I09",
+        "method_id": "verification.security_engine_v2.test_index.IndexTests.test_i09_missing_module",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 53,
+        "source": {
+          "bytes": 9507,
+          "path": "verification/security_engine_v2/test_index.py",
+          "sha256": "2533fa0fa60659bb2b732432463c2aef2e9dfbe5a33f25c2e240568ff6ee2ce5"
+        }
+      },
+      {
+        "case_kind": "partial",
+        "execution_status": "not_run",
+        "expected": "星号导入及动态导出未知，不假定全部唯一",
+        "expected_status": "passed",
+        "fixture_case_id": "I10",
+        "fixture_method_name": "test_i10_star_import",
+        "id": "I10",
+        "method_id": "verification.security_engine_v2.test_index.IndexTests.test_i10_star_import",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 54,
+        "source": {
+          "bytes": 9507,
+          "path": "verification/security_engine_v2/test_index.py",
+          "sha256": "2533fa0fa60659bb2b732432463c2aef2e9dfbe5a33f25c2e240568ff6ee2ce5"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "导入环可有界索引，不无限递归或假CFG",
+        "expected_status": "passed",
+        "fixture_case_id": "I11",
+        "fixture_method_name": "test_i11_import_cycle",
+        "id": "I11",
+        "method_id": "verification.security_engine_v2.test_index.IndexTests.test_i11_import_cycle",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 55,
+        "source": {
+          "bytes": 9507,
+          "path": "verification/security_engine_v2/test_index.py",
+          "sha256": "2533fa0fa60659bb2b732432463c2aef2e9dfbe5a33f25c2e240568ff6ee2ce5"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "完全相同且获准的输入可复用，逻辑事实投影一致",
+        "expected_status": "passed",
+        "fixture_case_id": "I12",
+        "fixture_method_name": "test_i12_cache_same",
+        "id": "I12",
+        "method_id": "verification.security_engine_v2.test_index.IndexTests.test_i12_cache_same",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 56,
+        "source": {
+          "bytes": 9507,
+          "path": "verification/security_engine_v2/test_index.py",
+          "sha256": "2533fa0fa60659bb2b732432463c2aef2e9dfbe5a33f25c2e240568ff6ee2ce5"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "改一文件失效自身及依赖闭包，不覆盖旧原件",
+        "expected_status": "passed",
+        "fixture_case_id": "I13",
+        "fixture_method_name": "test_i13_cache_changed_file",
+        "id": "I13",
+        "method_id": "verification.security_engine_v2.test_index.IndexTests.test_i13_cache_changed_file",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 57,
+        "source": {
+          "bytes": 9507,
+          "path": "verification/security_engine_v2/test_index.py",
+          "sha256": "2533fa0fa60659bb2b732432463c2aef2e9dfbe5a33f25c2e240568ff6ee2ce5"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "删除/新增文件纳入相应分母/失效闭包，不残留旧符号",
+        "expected_status": "passed",
+        "fixture_case_id": "I14",
+        "fixture_method_name": "test_i14_cache_removed_file",
+        "id": "I14",
+        "method_id": "verification.security_engine_v2.test_index.IndexTests.test_i14_cache_removed_file",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 58,
+        "source": {
+          "bytes": 9507,
+          "path": "verification/security_engine_v2/test_index.py",
+          "sha256": "2533fa0fa60659bb2b732432463c2aef2e9dfbe5a33f25c2e240568ff6ee2ce5"
+        }
+      },
+      {
+        "case_kind": "reject",
+        "execution_status": "not_run",
+        "expected": "前端/解释器/grammar/私有IR版本变化不能复用旧索引",
+        "expected_status": "passed",
+        "fixture_case_id": "I15",
+        "fixture_method_name": "test_i15_cache_frontend_revision",
+        "id": "I15",
+        "method_id": "verification.security_engine_v2.test_index.IndexTests.test_i15_cache_frontend_revision",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 59,
+        "source": {
+          "bytes": 9507,
+          "path": "verification/security_engine_v2/test_index.py",
+          "sha256": "2533fa0fa60659bb2b732432463c2aef2e9dfbe5a33f25c2e240568ff6ee2ce5"
+        }
+      },
+      {
+        "case_kind": "reject",
+        "execution_status": "not_run",
+        "expected": "旧依赖摘要或授权不齐不得补成可复用",
+        "expected_status": "passed",
+        "fixture_case_id": "I16",
+        "fixture_method_name": "test_i16_cache_missing_dependency",
+        "id": "I16",
+        "method_id": "verification.security_engine_v2.test_index.IndexTests.test_i16_cache_missing_dependency",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 60,
+        "source": {
+          "bytes": 9507,
+          "path": "verification/security_engine_v2/test_index.py",
+          "sha256": "2533fa0fa60659bb2b732432463c2aef2e9dfbe5a33f25c2e240568ff6ee2ce5"
+        }
+      },
+      {
+        "case_kind": "reject",
+        "execution_status": "not_run",
+        "expected": "跨workspace/job/attempt未授权缓存不可读或复用",
+        "expected_status": "passed",
+        "fixture_case_id": "I17",
+        "fixture_method_name": "test_i17_cache_cross_scope",
+        "id": "I17",
+        "method_id": "verification.security_engine_v2.test_index.IndexTests.test_i17_cache_cross_scope",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 61,
+        "source": {
+          "bytes": 9507,
+          "path": "verification/security_engine_v2/test_index.py",
+          "sha256": "2533fa0fa60659bb2b732432463c2aef2e9dfbe5a33f25c2e240568ff6ee2ce5"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "显式获准祖先缓存复用后重绑新snapshot/源/引用，不沿旧binding",
+        "expected_status": "passed",
+        "fixture_case_id": "I18",
+        "fixture_method_name": "test_i18_cache_remap",
+        "id": "I18",
+        "method_id": "verification.security_engine_v2.test_index.IndexTests.test_i18_cache_remap",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 62,
+        "source": {
+          "bytes": 9507,
+          "path": "verification/security_engine_v2/test_index.py",
+          "sha256": "2533fa0fa60659bb2b732432463c2aef2e9dfbe5a33f25c2e240568ff6ee2ce5"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "稳定排序、限页输出；同一输入结果不因字典或遍历顺序飘移",
+        "expected_status": "passed",
+        "fixture_case_id": "I19",
+        "fixture_method_name": "test_i19_ordering_paging",
+        "id": "I19",
+        "method_id": "verification.security_engine_v2.test_index.IndexTests.test_i19_ordering_paging",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 63,
+        "source": {
+          "bytes": 9507,
+          "path": "verification/security_engine_v2/test_index.py",
+          "sha256": "2533fa0fa60659bb2b732432463c2aef2e9dfbe5a33f25c2e240568ff6ee2ce5"
+        }
+      },
+      {
+        "case_kind": "partial",
+        "execution_status": "not_run",
+        "expected": "节点/边/深度/证据任一超限保partial及未完成分母",
+        "expected_status": "passed",
+        "fixture_case_id": "I20",
+        "fixture_method_name": "test_i20_bounded_graph",
+        "id": "I20",
+        "method_id": "verification.security_engine_v2.test_index.IndexTests.test_i20_bounded_graph",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 64,
+        "source": {
+          "bytes": 9507,
+          "path": "verification/security_engine_v2/test_index.py",
+          "sha256": "2533fa0fa60659bb2b732432463c2aef2e9dfbe5a33f25c2e240568ff6ee2ce5"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "直接消费准确B1包；禁止备用wire/dict兜底",
+        "expected_status": "passed",
+        "fixture_case_id": "B01",
+        "fixture_method_name": "test_b01_exact_package",
+        "id": "B01",
+        "method_id": "verification.security_engine_v2.test_boundary.BoundaryTests.test_b01_exact_package",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 65,
+        "source": {
+          "bytes": 9042,
+          "path": "verification/security_engine_v2/test_boundary.py",
+          "sha256": "beb8a4db31fac4efd6a4cd153af4e6eb2c063307765ce13983098eed719ec8da"
+        }
+      },
+      {
+        "case_kind": "reject",
+        "execution_status": "not_run",
+        "expected": "坏schema/版本/摘要/项目身份拒绝且不读取无权源",
+        "expected_status": "passed",
+        "fixture_case_id": "B02",
+        "fixture_method_name": "test_b02_job_identity",
+        "id": "B02",
+        "method_id": "verification.security_engine_v2.test_boundary.BoundaryTests.test_b02_job_identity",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 66,
+        "source": {
+          "bytes": 9042,
+          "path": "verification/security_engine_v2/test_boundary.py",
+          "sha256": "beb8a4db31fac4efd6a4cd153af4e6eb2c063307765ce13983098eed719ec8da"
+        }
+      },
+      {
+        "case_kind": "reject",
+        "execution_status": "not_run",
+        "expected": "除index外任务明确拒绝，不返回空占位成功",
+        "expected_status": "passed",
+        "fixture_case_id": "B03",
+        "fixture_method_name": "test_b03_task_gate",
+        "id": "B03",
+        "method_id": "verification.security_engine_v2.test_boundary.BoundaryTests.test_b03_task_gate",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 67,
+        "source": {
+          "bytes": 9042,
+          "path": "verification/security_engine_v2/test_boundary.py",
+          "sha256": "beb8a4db31fac4efd6a4cd153af4e6eb2c063307765ce13983098eed719ec8da"
+        }
+      },
+      {
+        "case_kind": "reject",
+        "execution_status": "not_run",
+        "expected": "源hash正确不代替M授予的精确读取权限",
+        "expected_status": "passed",
+        "fixture_case_id": "B04",
+        "fixture_method_name": "test_b04_read_grant",
+        "id": "B04",
+        "method_id": "verification.security_engine_v2.test_boundary.BoundaryTests.test_b04_read_grant",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 68,
+        "source": {
+          "bytes": 9042,
+          "path": "verification/security_engine_v2/test_boundary.py",
+          "sha256": "beb8a4db31fac4efd6a4cd153af4e6eb2c063307765ce13983098eed719ec8da"
+        }
+      },
+      {
+        "case_kind": "reject",
+        "execution_status": "not_run",
+        "expected": "未验能力格或实验包不得由worker自行升生产",
+        "expected_status": "passed",
+        "fixture_case_id": "B05",
+        "fixture_method_name": "test_b05_production_gate",
+        "id": "B05",
+        "method_id": "verification.security_engine_v2.test_boundary.BoundaryTests.test_b05_production_gate",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 69,
+        "source": {
+          "bytes": 9042,
+          "path": "verification/security_engine_v2/test_boundary.py",
+          "sha256": "beb8a4db31fac4efd6a4cd153af4e6eb2c063307765ce13983098eed719ec8da"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "私有语法只映射B1合法node/edge/index/diagnostic；不泄内部字段",
+        "expected_status": "passed",
+        "fixture_case_id": "B06",
+        "fixture_method_name": "test_b06_public_projection",
+        "id": "B06",
+        "method_id": "verification.security_engine_v2.test_boundary.BoundaryTests.test_b06_public_projection",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 70,
+        "source": {
+          "bytes": 9042,
+          "path": "verification/security_engine_v2/test_boundary.py",
+          "sha256": "beb8a4db31fac4efd6a4cd153af4e6eb2c063307765ce13983098eed719ec8da"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "真实记录数/首尾键/哈希/引用闭包齐全，不能只写声明",
+        "expected_status": "passed",
+        "fixture_case_id": "B07",
+        "fixture_method_name": "test_b07_actual_pages",
+        "id": "B07",
+        "method_id": "verification.security_engine_v2.test_boundary.BoundaryTests.test_b07_actual_pages",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 71,
+        "source": {
+          "bytes": 9042,
+          "path": "verification/security_engine_v2/test_boundary.py",
+          "sha256": "beb8a4db31fac4efd6a4cd153af4e6eb2c063307765ce13983098eed719ec8da"
+        }
+      },
+      {
+        "case_kind": "reject",
+        "execution_status": "not_run",
+        "expected": "缺页/空reader/截断记录不可完成",
+        "expected_status": "passed",
+        "fixture_case_id": "B08",
+        "fixture_method_name": "test_b08_truncated_member",
+        "id": "B08",
+        "method_id": "verification.security_engine_v2.test_boundary.BoundaryTests.test_b08_truncated_member",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 72,
+        "source": {
+          "bytes": 9042,
+          "path": "verification/security_engine_v2/test_boundary.py",
+          "sha256": "beb8a4db31fac4efd6a4cd153af4e6eb2c063307765ce13983098eed719ec8da"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "文件/阶段/能力格分母分层，空/排除/未支持/not_run有区别",
+        "expected_status": "passed",
+        "fixture_case_id": "B09",
+        "fixture_method_name": "test_b09_coverage_population",
+        "id": "B09",
+        "method_id": "verification.security_engine_v2.test_boundary.BoundaryTests.test_b09_coverage_population",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 73,
+        "source": {
+          "bytes": 9042,
+          "path": "verification/security_engine_v2/test_boundary.py",
+          "sha256": "beb8a4db31fac4efd6a4cd153af4e6eb2c063307765ce13983098eed719ec8da"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "M流身份、seq连续、started/终态唯一，不用工作进度前缀污染JSONL",
+        "expected_status": "passed",
+        "fixture_case_id": "B10",
+        "fixture_method_name": "test_b10_event_stream",
+        "id": "B10",
+        "method_id": "verification.security_engine_v2.test_boundary.BoundaryTests.test_b10_event_stream",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 74,
+        "source": {
+          "bytes": 9042,
+          "path": "verification/security_engine_v2/test_boundary.py",
+          "sha256": "beb8a4db31fac4efd6a4cd153af4e6eb2c063307765ce13983098eed719ec8da"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "纯配合逻辑锁存取消并留检查点，不声称真实进程停止",
+        "expected_status": "passed",
+        "fixture_case_id": "B11",
+        "fixture_method_name": "test_b11_cancel_latch",
+        "id": "B11",
+        "method_id": "verification.security_engine_v2.test_boundary.BoundaryTests.test_b11_cancel_latch",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 75,
+        "source": {
+          "bytes": 9042,
+          "path": "verification/security_engine_v2/test_boundary.py",
+          "sha256": "beb8a4db31fac4efd6a4cd153af4e6eb2c063307765ce13983098eed719ec8da"
+        }
+      },
+      {
+        "case_kind": "reject",
+        "execution_status": "not_run",
+        "expected": "取消后不能提交正常complete终态",
+        "expected_status": "passed",
+        "fixture_case_id": "B12",
+        "fixture_method_name": "test_b12_cancel_then_success",
+        "id": "B12",
+        "method_id": "verification.security_engine_v2.test_boundary.BoundaryTests.test_b12_cancel_then_success",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 76,
+        "source": {
+          "bytes": 9042,
+          "path": "verification/security_engine_v2/test_boundary.py",
+          "sha256": "beb8a4db31fac4efd6a4cd153af4e6eb2c063307765ce13983098eed719ec8da"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "资源/语法/缺依赖所致partial不改成清洁安全结论",
+        "expected_status": "passed",
+        "fixture_case_id": "B13",
+        "fixture_method_name": "test_b13_terminal_partial",
+        "id": "B13",
+        "method_id": "verification.security_engine_v2.test_boundary.BoundaryTests.test_b13_terminal_partial",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 77,
+        "source": {
+          "bytes": 9042,
+          "path": "verification/security_engine_v2/test_boundary.py",
+          "sha256": "beb8a4db31fac4efd6a4cd153af4e6eb2c063307765ce13983098eed719ec8da"
+        }
+      },
+      {
+        "case_kind": "reject",
+        "execution_status": "not_run",
+        "expected": "E不能写committed/active/实际退出或签发审批事实",
+        "expected_status": "passed",
+        "fixture_case_id": "B14",
+        "fixture_method_name": "test_b14_staging_ownership",
+        "id": "B14",
+        "method_id": "verification.security_engine_v2.test_boundary.BoundaryTests.test_b14_staging_ownership",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 78,
+        "source": {
+          "bytes": 9042,
+          "path": "verification/security_engine_v2/test_boundary.py",
+          "sha256": "beb8a4db31fac4efd6a4cd153af4e6eb2c063307765ce13983098eed719ec8da"
+        }
+      },
+      {
+        "case_kind": "positive",
+        "execution_status": "not_run",
+        "expected": "包导入不读源码/启进程/联网/注册；第三方解析器延迟显式加载",
+        "expected_status": "passed",
+        "fixture_case_id": "B15",
+        "fixture_method_name": "test_b15_no_side_effect_import",
+        "id": "B15",
+        "method_id": "verification.security_engine_v2.test_boundary.BoundaryTests.test_b15_no_side_effect_import",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 79,
+        "source": {
+          "bytes": 9042,
+          "path": "verification/security_engine_v2/test_boundary.py",
+          "sha256": "beb8a4db31fac4efd6a4cd153af4e6eb2c063307765ce13983098eed719ec8da"
+        }
+      },
+      {
+        "case_kind": "reject",
+        "execution_status": "not_run",
+        "expected": "CFG/AI/规则/学习/评估和源码指令不能在index入口被启用",
+        "expected_status": "passed",
+        "fixture_case_id": "B16",
+        "fixture_method_name": "test_b16_no_future_capability",
+        "id": "B16",
+        "method_id": "verification.security_engine_v2.test_boundary.BoundaryTests.test_b16_no_future_capability",
+        "oracle_files": [
+          {
+            "bytes": 87000,
+            "path": "verification/security_engine_v2/fixtures/cases.json",
+            "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+          },
+          {
+            "bytes": 26518,
+            "path": "verification/security_engine_v2/fixtures/expectations.json",
+            "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+          }
+        ],
+        "ordinal": 80,
+        "source": {
+          "bytes": 9042,
+          "path": "verification/security_engine_v2/test_boundary.py",
+          "sha256": "beb8a4db31fac4efd6a4cd153af4e6eb2c063307765ce13983098eed719ec8da"
+        }
+      }
+    ]
+  },
+  "execution_order": "public100 ordinal, then engine80 ordinal; future explicitly named methods only, no recursive discovery",
+  "harness8_proposed": {
+    "count": 8,
+    "methods": [
+      {
+        "execution_status": "not_run",
+        "id": "H01",
+        "method_id": "verification.e1_acceptance_v1.test_supervision.SupervisionTests.test_h01_wrong_binding_before_launch",
+        "requirement": "Wrong source/plan binding rejects before launch",
+        "source_not_written": true
+      },
+      {
+        "execution_status": "not_run",
+        "id": "H02",
+        "method_id": "verification.e1_acceptance_v1.test_supervision.SupervisionTests.test_h02_exact_method_inventory",
+        "requirement": "Missing/duplicate/extra method IDs reject",
+        "source_not_written": true
+      },
+      {
+        "execution_status": "not_run",
+        "id": "H03",
+        "method_id": "verification.e1_acceptance_v1.test_supervision.SupervisionTests.test_h03_empty_success_rejected",
+        "requirement": "Exit 0 with zero observations is not acceptance",
+        "source_not_written": true
+      },
+      {
+        "execution_status": "not_run",
+        "id": "H04",
+        "method_id": "verification.e1_acceptance_v1.test_supervision.SupervisionTests.test_h04_strict_event_framing",
+        "requirement": "Truncated/multiple JSON/unknown event rejects",
+        "source_not_written": true
+      },
+      {
+        "execution_status": "not_run",
+        "id": "H05",
+        "method_id": "verification.e1_acceptance_v1.test_supervision.SupervisionTests.test_h05_subtest_failure_latches",
+        "requirement": "Subtest failure is not overwritten by parent success",
+        "source_not_written": true
+      },
+      {
+        "execution_status": "not_run",
+        "id": "H06",
+        "method_id": "verification.e1_acceptance_v1.test_supervision.SupervisionTests.test_h06_result_without_exit",
+        "requirement": "Written result without observed real exit is not commit",
+        "source_not_written": true
+      },
+      {
+        "execution_status": "not_run",
+        "id": "H07",
+        "method_id": "verification.e1_acceptance_v1.test_supervision.SupervisionTests.test_h07_owned_cleanup_only",
+        "requirement": "Wrong owner/CID cannot authorize cleanup",
+        "source_not_written": true
+      },
+      {
+        "execution_status": "not_run",
+        "id": "H08",
+        "method_id": "verification.e1_acceptance_v1.test_supervision.SupervisionTests.test_h08_one_shot_marker",
+        "requirement": "Existing exclusive start marker prevents second invocation",
+        "source_not_written": true
+      }
+    ],
+    "separate_from_subject180": true
+  },
+  "new_environment_methods_run": 0,
+  "new_environment_test_discovery_or_import_performed": false,
+  "no_generated_engine_answers_or_relaxed_expectations": true,
+  "public100": {
+    "count": 100,
+    "fixed_literal_subcases": {
+      "canonical_negative": 14,
+      "canonical_positive": 7,
+      "source_positions": 3
+    },
+    "methods": [
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "CanonicalTests.test_literal_positive_vectors",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.CanonicalTests.test_literal_positive_vectors",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 1,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "CanonicalTests.test_literal_negative_vectors",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.CanonicalTests.test_literal_negative_vectors",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 2,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "CanonicalTests.test_python_float_is_not_coerced",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.CanonicalTests.test_python_float_is_not_coerced",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 3,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "CanonicalTests.test_non_string_key_rejected",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.CanonicalTests.test_non_string_key_rejected",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 4,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "CanonicalTests.test_bound_checked_before_input_parse",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.CanonicalTests.test_bound_checked_before_input_parse",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 5,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "CanonicalTests.test_schema_bool_does_not_satisfy_integer",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.CanonicalTests.test_schema_bool_does_not_satisfy_integer",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 6,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "CanonicalTests.test_unknown_fields_rejected",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.CanonicalTests.test_unknown_fields_rejected",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 7,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "CanonicalTests.test_missing_required_field_rejected",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.CanonicalTests.test_missing_required_field_rejected",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 8,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "CanonicalTests.test_null_not_missing_but_nonnullable_rejected",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.CanonicalTests.test_null_not_missing_but_nonnullable_rejected",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 9,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "CanonicalTests.test_unknown_protocol_rejected",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.CanonicalTests.test_unknown_protocol_rejected",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 10,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "CanonicalTests.test_no_schema_fallback",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.CanonicalTests.test_no_schema_fallback",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 11,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "CanonicalTests.test_schema_exports_are_pinned_and_closed",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.CanonicalTests.test_schema_exports_are_pinned_and_closed",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 12,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "CanonicalTests.test_literal_fixture_identities_have_not_been_overwritten",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.CanonicalTests.test_literal_fixture_identities_have_not_been_overwritten",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 13,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "CanonicalTests.test_validated_payload_is_deeply_immutable",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.CanonicalTests.test_validated_payload_is_deeply_immutable",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 14,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "ReferenceTests.test_exact_source_grant",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.ReferenceTests.test_exact_source_grant",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 15,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "ReferenceTests.test_digest_does_not_prove_grant_issuance",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.ReferenceTests.test_digest_does_not_prove_grant_issuance",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 16,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "ReferenceTests.test_expired_grant_rejected",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.ReferenceTests.test_expired_grant_rejected",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 17,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "ReferenceTests.test_same_blob_hash_other_content_identity_rejected",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.ReferenceTests.test_same_blob_hash_other_content_identity_rejected",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 18,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "ReferenceTests.test_cross_workspace_even_with_exact_grant_rejected",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.ReferenceTests.test_cross_workspace_even_with_exact_grant_rejected",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 19,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "ReferenceTests.test_cache_requires_M_commit_fact",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.ReferenceTests.test_cache_requires_M_commit_fact",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 20,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "ReferenceTests.test_explicit_committed_ancestor_cache_allowed",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.ReferenceTests.test_explicit_committed_ancestor_cache_allowed",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 21,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "ReferenceTests.test_ancestor_not_globally_readable",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.ReferenceTests.test_ancestor_not_globally_readable",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 22,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "ReferenceTests.test_object_kind_cannot_be_aliased",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.ReferenceTests.test_object_kind_cannot_be_aliased",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 23,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "ReferenceTests.test_object_bytes_and_id_are_checked",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.ReferenceTests.test_object_bytes_and_id_are_checked",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 24,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "ReferenceTests.test_self_reported_committed_field_is_not_accepted",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.ReferenceTests.test_self_reported_committed_field_is_not_accepted",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 25,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "SourceTests.test_literal_unicode_bom_crlf_spans",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.SourceTests.test_literal_unicode_bom_crlf_spans",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 26,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "SourceTests.test_eof_anchor_not_fake_zero_span",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.SourceTests.test_eof_anchor_not_fake_zero_span",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 27,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "SourceTests.test_source_view_mapping_is_not_a_constant_offset",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.SourceTests.test_source_view_mapping_is_not_a_constant_offset",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 28,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "SourceTests.test_wrong_derived_column_rejected",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.SourceTests.test_wrong_derived_column_rejected",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 29,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "SourceTests.test_split_utf8_scalar_rejected",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.SourceTests.test_split_utf8_scalar_rejected",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 30,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "SourceTests.test_split_crlf_rejected",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.SourceTests.test_split_crlf_rejected",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 31,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "SourceTests.test_zero_width_source_span_rejected",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.SourceTests.test_zero_width_source_span_rejected",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 32,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "SourceTests.test_changed_source_hash_not_rebound_by_label",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.SourceTests.test_changed_source_hash_not_rebound_by_label",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 33,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "SourceTests.test_non_utf8_not_transcoded",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.SourceTests.test_non_utf8_not_transcoded",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 34,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "SourceTests.test_non_utf8_declaration_even_ascii_body_rejected",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.SourceTests.test_non_utf8_declaration_even_ascii_body_rejected",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 35,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "SourceTests.test_bare_CR_layout_not_silently_normalized",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.SourceTests.test_bare_CR_layout_not_silently_normalized",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 36,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "SourceTests.test_empty_source_view_is_legal",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.SourceTests.test_empty_source_view_is_legal",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 37,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "SourceTests.test_path_escape_and_device_names_rejected",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.SourceTests.test_path_escape_and_device_names_rejected",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 38,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "SourceTests.test_case_collision_not_auto_renamed",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.SourceTests.test_case_collision_not_auto_renamed",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 39,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "ArtifactAndFactTests.test_full_index_contract_projection",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.ArtifactAndFactTests.test_full_index_contract_projection",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 40,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "ArtifactAndFactTests.test_directory_proves_actual_record_processing",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.ArtifactAndFactTests.test_directory_proves_actual_record_processing",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 41,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "ArtifactAndFactTests.test_empty_reader_cannot_pass_nonempty_directory",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.ArtifactAndFactTests.test_empty_reader_cannot_pass_nonempty_directory",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 42,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "ArtifactAndFactTests.test_declared_zero_cannot_mask_nonzero_page",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.ArtifactAndFactTests.test_declared_zero_cannot_mask_nonzero_page",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 43,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "ArtifactAndFactTests.test_directory_actual_total_not_declared_label",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.ArtifactAndFactTests.test_directory_actual_total_not_declared_label",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 44,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "ArtifactAndFactTests.test_empty_directory_is_explicit_zero_pages",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.ArtifactAndFactTests.test_empty_directory_is_explicit_zero_pages",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 45,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "ArtifactAndFactTests.test_page_first_last_keys_checked",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.ArtifactAndFactTests.test_page_first_last_keys_checked",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 46,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "ArtifactAndFactTests.test_duplicate_page_ordinal_rejected",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.ArtifactAndFactTests.test_duplicate_page_ordinal_rejected",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 47,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "ArtifactAndFactTests.test_truncated_page_with_recomputed_hash_still_rejected",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.ArtifactAndFactTests.test_truncated_page_with_recomputed_hash_still_rejected",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 48,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "ArtifactAndFactTests.test_extra_collected_member_not_ignored",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.ArtifactAndFactTests.test_extra_collected_member_not_ignored",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 49,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "ArtifactAndFactTests.test_artifact_from_other_attempt_rejected",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.ArtifactAndFactTests.test_artifact_from_other_attempt_rejected",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 50,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "ArtifactAndFactTests.test_output_prefix_does_not_grant_other_directory",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.ArtifactAndFactTests.test_output_prefix_does_not_grant_other_directory",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 51,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "ArtifactAndFactTests.test_missing_SourceFile_cannot_be_completed_decode",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.ArtifactAndFactTests.test_missing_SourceFile_cannot_be_completed_decode",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 52,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "ArtifactAndFactTests.test_position_mismatch_in_fact_not_repaired",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.ArtifactAndFactTests.test_position_mismatch_in_fact_not_repaired",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 53,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "ArtifactAndFactTests.test_AI_layer_cannot_be_syntax_fact",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.ArtifactAndFactTests.test_AI_layer_cannot_be_syntax_fact",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 54,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "ArtifactAndFactTests.test_exact_edge_is_not_multiple_targets",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.ArtifactAndFactTests.test_exact_edge_is_not_multiple_targets",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 55,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "ArtifactAndFactTests.test_dangling_edge_reference_rejected",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.ArtifactAndFactTests.test_dangling_edge_reference_rejected",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 56,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "ArtifactAndFactTests.test_lexical_scope_cycle_rejected",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.ArtifactAndFactTests.test_lexical_scope_cycle_rejected",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 57,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "CoverageTests.test_populations_are_separate",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.CoverageTests.test_populations_are_separate",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 58,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "CoverageTests.test_missing_unit_cannot_shrink_denominator",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.CoverageTests.test_missing_unit_cannot_shrink_denominator",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 59,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "CoverageTests.test_failed_unit_not_reclassified_excluded",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.CoverageTests.test_failed_unit_not_reclassified_excluded",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 60,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "CoverageTests.test_complete_file_requires_all_phases",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.CoverageTests.test_complete_file_requires_all_phases",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 61,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "CoverageTests.test_complete_envelope_requires_complete_units",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.CoverageTests.test_complete_envelope_requires_complete_units",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 62,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "CoverageTests.test_cancel_is_partial_not_clean",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.CoverageTests.test_cancel_is_partial_not_clean",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 63,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "CoverageTests.test_coverage_reference_hash_not_inherited",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.CoverageTests.test_coverage_reference_hash_not_inherited",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 64,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "CoverageTests.test_security_true_field_never_accepted",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.CoverageTests.test_security_true_field_never_accepted",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 65,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "CoverageTests.test_zero_denominator_is_not_one_hundred_percent",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.CoverageTests.test_zero_denominator_is_not_one_hundred_percent",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 66,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "EventAndCancellationTests.test_exact_normal_trace_and_terminal_binding",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.EventAndCancellationTests.test_exact_normal_trace_and_terminal_binding",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 67,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "EventAndCancellationTests.test_noncanonical_progress_prefix_not_stripped",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.EventAndCancellationTests.test_noncanonical_progress_prefix_not_stripped",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 68,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "EventAndCancellationTests.test_first_event_must_be_started",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.EventAndCancellationTests.test_first_event_must_be_started",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 69,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "EventAndCancellationTests.test_seq_gap_is_permanent_stream_failure",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.EventAndCancellationTests.test_seq_gap_is_permanent_stream_failure",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 70,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "EventAndCancellationTests.test_other_stream_identity_rejected",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.EventAndCancellationTests.test_other_stream_identity_rejected",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 71,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "EventAndCancellationTests.test_other_job_cannot_share_event_seq",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.EventAndCancellationTests.test_other_job_cannot_share_event_seq",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 72,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "EventAndCancellationTests.test_second_started_rejected",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.EventAndCancellationTests.test_second_started_rejected",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 73,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "EventAndCancellationTests.test_terminal_is_unique",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.EventAndCancellationTests.test_terminal_is_unique",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 74,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "EventAndCancellationTests.test_EOF_without_terminal_retains_unknown",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.EventAndCancellationTests.test_EOF_without_terminal_retains_unknown",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 75,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "EventAndCancellationTests.test_EOF_half_record_rejected",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.EventAndCancellationTests.test_EOF_half_record_rejected",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 76,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "EventAndCancellationTests.test_line_limit_includes_LF",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.EventAndCancellationTests.test_line_limit_includes_LF",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 77,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "EventAndCancellationTests.test_CRLF_control_stream_rejected",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.EventAndCancellationTests.test_CRLF_control_stream_rejected",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 78,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "EventAndCancellationTests.test_cancel_latches_after_control_file_disappears",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.EventAndCancellationTests.test_cancel_latches_after_control_file_disappears",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 79,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "EventAndCancellationTests.test_invalid_cancel_channel_cannot_be_ignored_then_reused",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.EventAndCancellationTests.test_invalid_cancel_channel_cannot_be_ignored_then_reused",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 80,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "EventAndCancellationTests.test_cancel_from_other_attempt_rejected",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.EventAndCancellationTests.test_cancel_from_other_attempt_rejected",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 81,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "EventAndCancellationTests.test_cancel_then_complete_not_accepted",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.EventAndCancellationTests.test_cancel_then_complete_not_accepted",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 82,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "EventAndCancellationTests.test_cancel_commit_order_is_not_acknowledged_exit",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.EventAndCancellationTests.test_cancel_commit_order_is_not_acknowledged_exit",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 83,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "EventAndCancellationTests.test_checkpoint_partition_cannot_omit_pending_units",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.EventAndCancellationTests.test_checkpoint_partition_cannot_omit_pending_units",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 84,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "EventAndCancellationTests.test_checkpoint_not_run_units_are_not_completed",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.EventAndCancellationTests.test_checkpoint_not_run_units_are_not_completed",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 85,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "AdmissionTests.test_normal_fixture_is_only_engineering_authority",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.AdmissionTests.test_normal_fixture_is_only_engineering_authority",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 86,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "AdmissionTests.test_other_project_identity_is_not_a_hardcoded_whitelist",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.AdmissionTests.test_other_project_identity_is_not_a_hardcoded_whitelist",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 87,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "AdmissionTests.test_lack_of_M_approval_fact_blocks",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.AdmissionTests.test_lack_of_M_approval_fact_blocks",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 88,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "AdmissionTests.test_not_currently_ready_cell_blocks",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.AdmissionTests.test_not_currently_ready_cell_blocks",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 89,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "AdmissionTests.test_experimental_mode_not_implicitly_allowed",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.AdmissionTests.test_experimental_mode_not_implicitly_allowed",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 90,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "AdmissionTests.test_production_does_not_accept_experimental_release",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.AdmissionTests.test_production_does_not_accept_experimental_release",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 91,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "AdmissionTests.test_unimplemented_cell_not_ready_even_in_engineering",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.AdmissionTests.test_unimplemented_cell_not_ready_even_in_engineering",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 92,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "AdmissionTests.test_withdrawn_release_not_reactivated_by_approval_hash",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.AdmissionTests.test_withdrawn_release_not_reactivated_by_approval_hash",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 93,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "AdmissionTests.test_production_needs_each_selected_cell_acceptance",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.AdmissionTests.test_production_needs_each_selected_cell_acceptance",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 94,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "AdmissionTests.test_frontend_revision_not_inherited_from_old_requirement",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.AdmissionTests.test_frontend_revision_not_inherited_from_old_requirement",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 95,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "AdmissionTests.test_trusted_but_overbroad_source_grant_is_rejected",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.AdmissionTests.test_trusted_but_overbroad_source_grant_is_rejected",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 96,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "AdmissionTests.test_production_cannot_receive_calibration_dataset_field",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.AdmissionTests.test_production_cannot_receive_calibration_dataset_field",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 97,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "AdmissionTests.test_inherited_model_budget_is_forbidden",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.AdmissionTests.test_inherited_model_budget_is_forbidden",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 98,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "AdmissionTests.test_disabled_task_never_uses_dict_fallback",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.AdmissionTests.test_disabled_task_never_uses_dict_fallback",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 99,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      },
+      {
+        "execution_status": "not_run_in_new_worker",
+        "expected_status": "passed",
+        "id": "AdmissionTests.test_artifact_path_identity_is_not_a_source_whitelist",
+        "method_id": "verification.engine_protocol_v2.test_b1_contract.AdmissionTests.test_artifact_path_identity_is_not_a_source_whitelist",
+        "oracle": "D56 fixed B1 contract and literal vectors; negative assertions pass when rejection is correct",
+        "ordinal": 100,
+        "source": {
+          "bytes": 30136,
+          "path": "verification/engine_protocol_v2/test_b1_contract.py",
+          "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+        }
+      }
+    ],
+    "public_exports": 111,
+    "schema_ids": 41,
+    "subcases_not_added_to_method_denominator": true
+  },
+  "purpose": "planning inventory from frozen JSON, not runtime discovery",
+  "schema": "d59-e1-acceptance-inventory/1"
+}

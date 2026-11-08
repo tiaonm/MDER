@@ -1,0 +1,186 @@
+{
+  "references": [
+    {
+      "path": "runtime/security/v1/tasks/st-b622de8b610559a6bcf8258f211ec40d/result.json",
+      "bytes": 3081044,
+      "sha256": "cd3351af0dffa6f4aba3e0d55812f18e61674adbeba5df8b1a7da79af4ce3e55"
+    },
+    {
+      "path": "runtime/security/v1/tasks/st-b622de8b610559a6bcf8258f211ec40d/stdout.json",
+      "bytes": 3080969,
+      "sha256": "9db1db287ae063dd016495b99a9cdc1e24f3c93914cdaaf6c5799eb02ffdc1b5"
+    },
+    {
+      "path": "runtime/security/v1/tasks/st-b622de8b610559a6bcf8258f211ec40d/composition-manifest.json",
+      "bytes": 58421,
+      "sha256": "5bf3f35269f9e1f1a875e934e498f1a58d7a5c2666e8b045ae15cd9d3d7323e9"
+    },
+    {
+      "path": "runtime/security/v1/tasks/st-b622de8b610559a6bcf8258f211ec40d/source-manifest.json",
+      "bytes": 9517,
+      "sha256": "116e91a5e76a9e1f53317ef35b0c32eda15a3742689e9b4c6bd13b3506dcc1dd"
+    },
+    {
+      "path": "runtime/security/v1/tasks/st-b622de8b610559a6bcf8258f211ec40d/job/job.json",
+      "bytes": 9517,
+      "sha256": "116e91a5e76a9e1f53317ef35b0c32eda15a3742689e9b4c6bd13b3506dcc1dd"
+    },
+    {
+      "path": "runtime/security/v1/tasks/st-b622de8b610559a6bcf8258f211ec40d/job/source/introduction/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/security/v1/tasks/st-b622de8b610559a6bcf8258f211ec40d/job/source/introduction/urls.py",
+      "bytes": 7594,
+      "sha256": "2ee18262ab9b605909e752834b2e9a5661051f82d4d3056d9faabd398e4240e7"
+    },
+    {
+      "path": "runtime/security/v1/tasks/st-b622de8b610559a6bcf8258f211ec40d/job/source/introduction/views.py",
+      "bytes": 47382,
+      "sha256": "a25b9fc1a2165dc06b12117744e84a3acda41a3c6578b84854bbec7f8bcffb12"
+    },
+    {
+      "path": "runtime/d126/platform-run-20261105-220545-4595a4/failure.json",
+      "bytes": 561,
+      "sha256": "c45e998d17f03a88578cde785440fb57841a65628157cddee29894d15f2fc484"
+    },
+    {
+      "path": "runtime/d126/run-20261105-215907-3de3c7/result.json",
+      "bytes": 908,
+      "sha256": "179749135f02d40a0028b39f09b6d8d0205860b50094d2f6df681e58ba19ef27"
+    }
+  ],
+  "projection": {
+    "imports": [
+      {
+        "certainty": "static_module",
+        "id": "import.d1c33d7f315ca3103891e89e506015492b7551186c25e09cd79df725d42895aa",
+        "local": "views",
+        "module": null,
+        "path": "introduction/urls.py",
+        "span": {
+          "end_byte": 69,
+          "end_column_byte": 31,
+          "end_line": 3,
+          "file_sha256": "2ee18262ab9b605909e752834b2e9a5661051f82d4d3056d9faabd398e4240e7",
+          "path": "introduction/urls.py",
+          "project_id": "e0706f54-959a-5ced-806f-bd53df68145c",
+          "protocol_version": "1.0.0-rc1",
+          "schema": "se.source_span/1",
+          "snapshot_id": "ss-e0706f54959a5ced806fbd53df68145c",
+          "start_byte": 38,
+          "start_column_byte": 0,
+          "start_line": 3,
+          "workspace_id": "5f32a1881c97b9a2c8bde43261c948ac6419941cceb60df9f9c29a6ebf85dff0"
+        },
+        "targets": [
+          "introduction/__init__.py",
+          "introduction/views.py"
+        ]
+      }
+    ],
+    "handlers": [
+      {
+        "entry_role": "function",
+        "id": "fn.b4363c4918f85ab9da0cc582fa8d759d318d69b3feb254f8ec87c1814493d52e",
+        "kind": "function",
+        "name": "ssrf_lab2",
+        "parent": "module.05478ff4775d76580d5f85b92f5344b6fbe56df28976f6562b988f8da69cae6b",
+        "path": "introduction/views.py",
+        "span": {
+          "end_byte": 34866,
+          "end_column_byte": 87,
+          "end_line": 957,
+          "file_sha256": "a25b9fc1a2165dc06b12117744e84a3acda41a3c6578b84854bbec7f8bcffb12",
+          "path": "introduction/views.py",
+          "project_id": "e0706f54-959a-5ced-806f-bd53df68145c",
+          "protocol_version": "1.0.0-rc1",
+          "schema": "se.source_span/1",
+          "snapshot_id": "ss-e0706f54959a5ced806fbd53df68145c",
+          "start_byte": 34422,
+          "start_column_byte": 0,
+          "start_line": 947,
+          "workspace_id": "5f32a1881c97b9a2c8bde43261c948ac6419941cceb60df9f9c29a6ebf85dff0"
+        }
+      },
+      {
+        "entry_role": "function",
+        "id": "fn.d1c462d3eb27fc97939746ff27677c5f71ed1a2d98a7cb5cfd45b37ed514be0d",
+        "kind": "function",
+        "name": "ssrf_lab",
+        "parent": "module.05478ff4775d76580d5f85b92f5344b6fbe56df28976f6562b988f8da69cae6b",
+        "path": "introduction/views.py",
+        "span": {
+          "end_byte": 33827,
+          "end_column_byte": 32,
+          "end_line": 924,
+          "file_sha256": "a25b9fc1a2165dc06b12117744e84a3acda41a3c6578b84854bbec7f8bcffb12",
+          "path": "introduction/views.py",
+          "project_id": "e0706f54-959a-5ced-806f-bd53df68145c",
+          "protocol_version": "1.0.0-rc1",
+          "schema": "se.source_span/1",
+          "snapshot_id": "ss-e0706f54959a5ced806fbd53df68145c",
+          "start_byte": 33154,
+          "start_column_byte": 0,
+          "start_line": 909,
+          "workspace_id": "5f32a1881c97b9a2c8bde43261c948ac6419941cceb60df9f9c29a6ebf85dff0"
+        }
+      }
+    ],
+    "file_states": [
+      {
+        "bytes": 0,
+        "language": "python",
+        "module_id": "module.c55c140eeecd0d6bef36f10cdc4635d62434ec83b8ba8c2d1420e22293f1115a",
+        "path": "introduction/__init__.py",
+        "reasons": [],
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "state": "complete"
+      },
+      {
+        "bytes": 7594,
+        "language": "python",
+        "module_id": "module.72ca915bd914aba43ba6a054ce07bea836fbab4f2957ea33a5634e9e50eeee2d",
+        "path": "introduction/urls.py",
+        "reasons": [
+          "callee_may_throw",
+          "import_target_incomplete",
+          "missing_or_external_module",
+          "module_initialization_assumed",
+          "property_access_unknown",
+          "unknown_callee"
+        ],
+        "sha256": "2ee18262ab9b605909e752834b2e9a5661051f82d4d3056d9faabd398e4240e7",
+        "state": "partial"
+      },
+      {
+        "bytes": 47382,
+        "language": "python",
+        "module_id": "module.05478ff4775d76580d5f85b92f5344b6fbe56df28976f6562b988f8da69cae6b",
+        "path": "introduction/views.py",
+        "reasons": [
+          "Slice",
+          "callee_may_throw",
+          "class_creation_unknown",
+          "decorator_replacement_unknown",
+          "expression_kind_unknown",
+          "expression_unsupported",
+          "field_write_receiver_unknown",
+          "field_write_target_unknown",
+          "iteration_protocol_unknown",
+          "operator_effect_unknown",
+          "operator_types_unknown",
+          "property_access_unknown",
+          "read_unbound",
+          "state_publication_limit",
+          "truthiness_effect_unknown",
+          "unknown_callee"
+        ],
+        "sha256": "a25b9fc1a2165dc06b12117744e84a3acda41a3c6578b84854bbec7f8bcffb12",
+        "state": "partial"
+      }
+    ],
+    "note": "read-only original failure projection, not target re-lowering"
+  }
+}

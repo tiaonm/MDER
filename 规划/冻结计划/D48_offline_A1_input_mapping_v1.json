@@ -1,0 +1,673 @@
+{
+  "counts": {
+    "metacheck_fixture_YAML_files": 12,
+    "metacheck_source_scan_targets": 15,
+    "normal_YAML_configs": 3,
+    "original_rule_ids": 13,
+    "parser_probe_YAML_files": 13,
+    "total_planned_tool_YAML_files": 28,
+    "user_project_source_units": 0
+  },
+  "equivalence": "strict original JSON -> host YAML parse -> fixed-image safe YAML parse -> same TJSON tree digest, same per-file ID order/count, same language/severity/mode/pattern/sanitizer/propagator/metadata fields; reject YAML duplicate keys or non-JSON types",
+  "generated_YAML_this_round": false,
+  "metacheck_ids": [
+    "yaml.semgrep.unsatisfiable.unsatisfiable-rule",
+    "yaml.semgrep.duplicate-id.duplicate-id",
+    "yaml.semgrep.missing-language-field.missing-language-field",
+    "yaml.semgrep.empty-message.empty-message",
+    "yaml.semgrep.duplicate-pattern.duplicate-pattern",
+    "yaml.semgrep.missing-message-field.missing-message-field"
+  ],
+  "metacheck_source_controls": [
+    {
+      "case_id": "meta-01-bad",
+      "expected_metacheck_ids": [
+        "yaml.semgrep.unsatisfiable.unsatisfiable-rule"
+      ],
+      "expected_min_occurrences": 1,
+      "kind": "unsatisfiable",
+      "projected_relative_path": "meta-controls/meta-01-bad.fixture.yaml",
+      "role": "bad",
+      "source_code_executed": false,
+      "tree": {
+        "rules": [
+          {
+            "id": "CTRL.1",
+            "languages": [
+              "python"
+            ],
+            "message": "tool-validation control",
+            "patterns": [
+              {
+                "pattern": "print(...)"
+              },
+              {
+                "pattern-not": "print(...)"
+              }
+            ],
+            "severity": "WARNING"
+          }
+        ]
+      },
+      "tree_sha256": "7b43bd1cb3ec36409ca24935a115b3a994f4d6217297cdb90101c353f945ae7a"
+    },
+    {
+      "case_id": "meta-01-good",
+      "expected_metacheck_ids": [],
+      "expected_min_occurrences": 0,
+      "kind": "unsatisfiable",
+      "projected_relative_path": "meta-controls/meta-01-good.fixture.yaml",
+      "role": "good",
+      "source_code_executed": false,
+      "tree": {
+        "rules": [
+          {
+            "id": "CTRL.1",
+            "languages": [
+              "python"
+            ],
+            "message": "tool-validation control",
+            "patterns": [
+              {
+                "pattern": "print(...)"
+              },
+              {
+                "pattern-not": "print(\"constant\")"
+              }
+            ],
+            "severity": "WARNING"
+          }
+        ]
+      },
+      "tree_sha256": "9feccd3e0aa70a87c6d36920e4620ab805a63d6f3fe8330e3daf0b011e20c304"
+    },
+    {
+      "case_id": "meta-02-bad",
+      "expected_metacheck_ids": [
+        "yaml.semgrep.duplicate-id.duplicate-id"
+      ],
+      "expected_min_occurrences": 1,
+      "kind": "duplicate-id",
+      "projected_relative_path": "meta-controls/meta-02-bad.fixture.yaml",
+      "role": "bad",
+      "source_code_executed": false,
+      "tree": {
+        "rules": [
+          {
+            "id": "CTRL.2",
+            "languages": [
+              "python"
+            ],
+            "message": "tool-validation control",
+            "pattern": "print(...)",
+            "severity": "WARNING"
+          },
+          {
+            "id": "CTRL.2",
+            "languages": [
+              "python"
+            ],
+            "message": "tool-validation control",
+            "pattern": "print(...)",
+            "severity": "WARNING"
+          }
+        ]
+      },
+      "tree_sha256": "80253dd3a7e4edc800d4fbe88a64d7d45e34eeedffe8dfd6231939b922ca1e06"
+    },
+    {
+      "case_id": "meta-02-good",
+      "expected_metacheck_ids": [],
+      "expected_min_occurrences": 0,
+      "kind": "duplicate-id",
+      "projected_relative_path": "meta-controls/meta-02-good.fixture.yaml",
+      "role": "good",
+      "source_code_executed": false,
+      "tree": {
+        "rules": [
+          {
+            "id": "CTRL.2",
+            "languages": [
+              "python"
+            ],
+            "message": "tool-validation control",
+            "pattern": "print(...)",
+            "severity": "WARNING"
+          },
+          {
+            "id": "CTRL.2.OTHER",
+            "languages": [
+              "python"
+            ],
+            "message": "tool-validation control",
+            "pattern": "print(...)",
+            "severity": "WARNING"
+          }
+        ]
+      },
+      "tree_sha256": "18ce1bfca56083aab081207e0ae2f55e0c0f7029a295e70ef67083fac64579b0"
+    },
+    {
+      "case_id": "meta-03-bad",
+      "expected_metacheck_ids": [
+        "yaml.semgrep.missing-language-field.missing-language-field"
+      ],
+      "expected_min_occurrences": 1,
+      "kind": "missing-language",
+      "projected_relative_path": "meta-controls/meta-03-bad.fixture.yaml",
+      "role": "bad",
+      "source_code_executed": false,
+      "tree": {
+        "rules": [
+          {
+            "id": "CTRL.3",
+            "message": "tool-validation control",
+            "pattern": "print(...)",
+            "severity": "WARNING"
+          }
+        ]
+      },
+      "tree_sha256": "df00bb66cb71b58d51585e5e376e0a9b46715fbabc6adf8032ecbb785e9ec6fb"
+    },
+    {
+      "case_id": "meta-03-good",
+      "expected_metacheck_ids": [],
+      "expected_min_occurrences": 0,
+      "kind": "missing-language",
+      "projected_relative_path": "meta-controls/meta-03-good.fixture.yaml",
+      "role": "good",
+      "source_code_executed": false,
+      "tree": {
+        "rules": [
+          {
+            "id": "CTRL.3",
+            "languages": [
+              "python"
+            ],
+            "message": "tool-validation control",
+            "pattern": "print(...)",
+            "severity": "WARNING"
+          }
+        ]
+      },
+      "tree_sha256": "1b1ba7b44b5e79ac39e200788c6728d53e79387f90be153080e2c4dad890eee3"
+    },
+    {
+      "case_id": "meta-04-bad",
+      "expected_metacheck_ids": [
+        "yaml.semgrep.empty-message.empty-message"
+      ],
+      "expected_min_occurrences": 1,
+      "kind": "empty-message",
+      "projected_relative_path": "meta-controls/meta-04-bad.fixture.yaml",
+      "role": "bad",
+      "source_code_executed": false,
+      "tree": {
+        "rules": [
+          {
+            "id": "CTRL.4",
+            "languages": [
+              "python"
+            ],
+            "message": "",
+            "pattern": "print(...)",
+            "severity": "WARNING"
+          }
+        ]
+      },
+      "tree_sha256": "93fea2d57bbe587c27228d53e29d2c8873d5dcb3324197a1ffc7178b422d73ad"
+    },
+    {
+      "case_id": "meta-04-good",
+      "expected_metacheck_ids": [],
+      "expected_min_occurrences": 0,
+      "kind": "empty-message",
+      "projected_relative_path": "meta-controls/meta-04-good.fixture.yaml",
+      "role": "good",
+      "source_code_executed": false,
+      "tree": {
+        "rules": [
+          {
+            "id": "CTRL.4",
+            "languages": [
+              "python"
+            ],
+            "message": "tool-validation control",
+            "pattern": "print(...)",
+            "severity": "WARNING"
+          }
+        ]
+      },
+      "tree_sha256": "8b1aa081805da5dd80aed9743bd514caf9767eb27be8b91acfd1df6f289e1957"
+    },
+    {
+      "case_id": "meta-05-bad",
+      "expected_metacheck_ids": [
+        "yaml.semgrep.duplicate-pattern.duplicate-pattern"
+      ],
+      "expected_min_occurrences": 1,
+      "kind": "duplicate-pattern",
+      "projected_relative_path": "meta-controls/meta-05-bad.fixture.yaml",
+      "role": "bad",
+      "source_code_executed": false,
+      "tree": {
+        "rules": [
+          {
+            "id": "CTRL.5",
+            "languages": [
+              "python"
+            ],
+            "message": "tool-validation control",
+            "patterns": [
+              {
+                "pattern": "print(...)"
+              },
+              {
+                "pattern": "print(...)"
+              }
+            ],
+            "severity": "WARNING"
+          }
+        ]
+      },
+      "tree_sha256": "2f393b83e37e8c8acae3e008bdbcf7e8f615596d8704f215b56d99392a650bbc"
+    },
+    {
+      "case_id": "meta-05-good",
+      "expected_metacheck_ids": [],
+      "expected_min_occurrences": 0,
+      "kind": "duplicate-pattern",
+      "projected_relative_path": "meta-controls/meta-05-good.fixture.yaml",
+      "role": "good",
+      "source_code_executed": false,
+      "tree": {
+        "rules": [
+          {
+            "id": "CTRL.5",
+            "languages": [
+              "python"
+            ],
+            "message": "tool-validation control",
+            "patterns": [
+              {
+                "pattern": "print(...)"
+              },
+              {
+                "pattern": "len(...)"
+              }
+            ],
+            "severity": "WARNING"
+          }
+        ]
+      },
+      "tree_sha256": "cc7191eeae5193c85dff5005d7c4987ddb90aee617d02468b0cb7a30e975be65"
+    },
+    {
+      "case_id": "meta-06-bad",
+      "expected_metacheck_ids": [
+        "yaml.semgrep.missing-message-field.missing-message-field"
+      ],
+      "expected_min_occurrences": 1,
+      "kind": "missing-message",
+      "projected_relative_path": "meta-controls/meta-06-bad.fixture.yaml",
+      "role": "bad",
+      "source_code_executed": false,
+      "tree": {
+        "rules": [
+          {
+            "id": "CTRL.6",
+            "languages": [
+              "python"
+            ],
+            "pattern": "print(...)",
+            "severity": "WARNING"
+          }
+        ]
+      },
+      "tree_sha256": "f700edb5a401608b2c5cb3a7bdfd1c9e891dcf087e8db90689b5433e32102900"
+    },
+    {
+      "case_id": "meta-06-good",
+      "expected_metacheck_ids": [],
+      "expected_min_occurrences": 0,
+      "kind": "missing-message",
+      "projected_relative_path": "meta-controls/meta-06-good.fixture.yaml",
+      "role": "good",
+      "source_code_executed": false,
+      "tree": {
+        "rules": [
+          {
+            "id": "CTRL.6",
+            "languages": [
+              "python"
+            ],
+            "message": "tool-validation control",
+            "pattern": "print(...)",
+            "severity": "WARNING"
+          }
+        ]
+      },
+      "tree_sha256": "ec80f6099398fdaa406e3044537f6bed9decf65b1af75bf6ca03e65019f355a0"
+    }
+  ],
+  "metachecks_original": {
+    "bytes": 8265,
+    "path": "tools/security-engines/semgrep-offline-a1/0.1.0-rc1/metachecks.yaml",
+    "sha256": "509de485c4289371be7217060390387062a6ce38fc7a3edc7177f6115e658f8c"
+  },
+  "method_proposed": "offline-a1/0.2.0-rc1",
+  "normal_configs": [
+    {
+      "projected_bytes": null,
+      "projected_container_path": "/src/normal/rules.yaml",
+      "projected_relative_path": "normal/rules.yaml",
+      "projected_sha256": null,
+      "rule_ids": [
+        "PY.PROCESS.SHELL-ARGV-002",
+        "PY.PROCESS.MODELED-FLOW-003",
+        "PY.CRYPTO.HASHLIB-NEW-002"
+      ],
+      "rules": 3,
+      "source": {
+        "bytes": 10624,
+        "path": "rules/python-process-crypto/0.1.0-rc1/rules.json",
+        "sha256": "3911052b5dcda196499d80cbf5a239e98b696b3b6f3fbaf5b3efaa5c2fecf0cd"
+      },
+      "source_name": "rules.json",
+      "source_typed_tree_sha256": "e5ac894322427c6cfd0356099a9f0ce7b74f14570e6847b9dabd52f425e0fdd4",
+      "status": "projection not generated in D48"
+    },
+    {
+      "projected_bytes": null,
+      "projected_container_path": "/src/normal/sql.yaml",
+      "projected_relative_path": "normal/sql.yaml",
+      "projected_sha256": null,
+      "rule_ids": [
+        "PY.SQL.REQUEST-TO-EXEC-002",
+        "PY.SQL.MODELED-FLOW-003"
+      ],
+      "rules": 2,
+      "source": {
+        "bytes": 11130,
+        "path": "rules/python-process-crypto/0.1.0-rc1/sql.json",
+        "sha256": "df14e1a8b65438f37f9321126b02cdbf593b5cb4a83d6e86748df4ccc8368623"
+      },
+      "source_name": "sql.json",
+      "source_typed_tree_sha256": "27ee9103e68d5a1074e113f4a79ed1c67a63c0274094c6bc3b1636652c928805",
+      "status": "projection not generated in D48"
+    },
+    {
+      "projected_bytes": null,
+      "projected_container_path": "/src/normal/baseline.yaml",
+      "projected_relative_path": "normal/baseline.yaml",
+      "projected_sha256": null,
+      "rule_ids": [
+        "PY.SQL.DYNAMIC-001",
+        "PY.PROCESS.SHELL-001",
+        "PY.CRYPTO.WEAK-001",
+        "PY.DJANGO.DEBUG-001",
+        "JS.NOSQL.INPUT-001",
+        "JS.PROCESS.SHELL-001",
+        "JS.CRYPTO.WEAK-001",
+        "JS.TLS.VERIFY-001"
+      ],
+      "rules": 8,
+      "source": {
+        "bytes": 9458,
+        "path": "rules/python-process-crypto/0.1.0-rc1/baseline.json",
+        "sha256": "da4b3497901ec4e90f8495b1b974a45d74dcc4e3b7f2d9eebe30f2d1d6e03578"
+      },
+      "source_name": "baseline.json",
+      "source_typed_tree_sha256": "81aac4ed0bf8d5e30afd0f69477fd081d58ce3d7a133aef6ea6d0d171d354212",
+      "status": "projection not generated in D48"
+    }
+  ],
+  "originals_unchanged": true,
+  "parser_rejection_probes": [
+    {
+      "allowed_native_exit_codes": [
+        0,
+        2
+      ],
+      "allowed_tree_difference": "exactly one existing pattern-string leaf at this pointer",
+      "case_id": "parse-01",
+      "expected": "native structured parser/invalid-pattern rejection bound to this rule ID and probe path; generic failure is insufficient",
+      "expected_diagnostic_fields": "to be pinned from fixed-version producer schema/source before execution; missing fields cannot be filled from manifest",
+      "identity_changes_allowed": false,
+      "json_pointer": "/rules/0/pattern-sinks/0/patterns/0/pattern",
+      "language": "python",
+      "original_config": "rules.json",
+      "original_pattern_sha256": "a1b9f1788555a88bb5e285fb8b0b0f8c1d55acc7237ad05bd13e69891fa98f7a",
+      "projected_relative_path": "parser-probes/parse-01.yaml",
+      "replacement_pattern": "def )",
+      "rule_id": "PY.PROCESS.SHELL-ARGV-002"
+    },
+    {
+      "allowed_native_exit_codes": [
+        0,
+        2
+      ],
+      "allowed_tree_difference": "exactly one existing pattern-string leaf at this pointer",
+      "case_id": "parse-02",
+      "expected": "native structured parser/invalid-pattern rejection bound to this rule ID and probe path; generic failure is insufficient",
+      "expected_diagnostic_fields": "to be pinned from fixed-version producer schema/source before execution; missing fields cannot be filled from manifest",
+      "identity_changes_allowed": false,
+      "json_pointer": "/rules/1/pattern-sinks/0/patterns/0/pattern",
+      "language": "python",
+      "original_config": "rules.json",
+      "original_pattern_sha256": "502cd8ffdf605eb77a9e7148a13e6588f5360779d6052a820f4a5a8078805d37",
+      "projected_relative_path": "parser-probes/parse-02.yaml",
+      "replacement_pattern": "def )",
+      "rule_id": "PY.PROCESS.MODELED-FLOW-003"
+    },
+    {
+      "allowed_native_exit_codes": [
+        0,
+        2
+      ],
+      "allowed_tree_difference": "exactly one existing pattern-string leaf at this pointer",
+      "case_id": "parse-03",
+      "expected": "native structured parser/invalid-pattern rejection bound to this rule ID and probe path; generic failure is insufficient",
+      "expected_diagnostic_fields": "to be pinned from fixed-version producer schema/source before execution; missing fields cannot be filled from manifest",
+      "identity_changes_allowed": false,
+      "json_pointer": "/rules/2/pattern-either/0/pattern",
+      "language": "python",
+      "original_config": "rules.json",
+      "original_pattern_sha256": "3d8a8b1ba885855048ebfca9d1cdbaffaa4ef8771c0585ed5afbde42de3a2b6a",
+      "projected_relative_path": "parser-probes/parse-03.yaml",
+      "replacement_pattern": "def )",
+      "rule_id": "PY.CRYPTO.HASHLIB-NEW-002"
+    },
+    {
+      "allowed_native_exit_codes": [
+        0,
+        2
+      ],
+      "allowed_tree_difference": "exactly one existing pattern-string leaf at this pointer",
+      "case_id": "parse-04",
+      "expected": "native structured parser/invalid-pattern rejection bound to this rule ID and probe path; generic failure is insufficient",
+      "expected_diagnostic_fields": "to be pinned from fixed-version producer schema/source before execution; missing fields cannot be filled from manifest",
+      "identity_changes_allowed": false,
+      "json_pointer": "/rules/0/pattern-sinks/0/patterns/1/pattern",
+      "language": "python",
+      "original_config": "sql.json",
+      "original_pattern_sha256": "e49950f1f87d51b1c9d95eaf97e6e254966941832b8949aeec3fe6b58c4844d8",
+      "projected_relative_path": "parser-probes/parse-04.yaml",
+      "replacement_pattern": "def )",
+      "rule_id": "PY.SQL.REQUEST-TO-EXEC-002"
+    },
+    {
+      "allowed_native_exit_codes": [
+        0,
+        2
+      ],
+      "allowed_tree_difference": "exactly one existing pattern-string leaf at this pointer",
+      "case_id": "parse-05",
+      "expected": "native structured parser/invalid-pattern rejection bound to this rule ID and probe path; generic failure is insufficient",
+      "expected_diagnostic_fields": "to be pinned from fixed-version producer schema/source before execution; missing fields cannot be filled from manifest",
+      "identity_changes_allowed": false,
+      "json_pointer": "/rules/1/pattern-sinks/0/patterns/1/pattern",
+      "language": "python",
+      "original_config": "sql.json",
+      "original_pattern_sha256": "e49950f1f87d51b1c9d95eaf97e6e254966941832b8949aeec3fe6b58c4844d8",
+      "projected_relative_path": "parser-probes/parse-05.yaml",
+      "replacement_pattern": "def )",
+      "rule_id": "PY.SQL.MODELED-FLOW-003"
+    },
+    {
+      "allowed_native_exit_codes": [
+        0,
+        2
+      ],
+      "allowed_tree_difference": "exactly one existing pattern-string leaf at this pointer",
+      "case_id": "parse-06",
+      "expected": "native structured parser/invalid-pattern rejection bound to this rule ID and probe path; generic failure is insufficient",
+      "expected_diagnostic_fields": "to be pinned from fixed-version producer schema/source before execution; missing fields cannot be filled from manifest",
+      "identity_changes_allowed": false,
+      "json_pointer": "/rules/0/pattern-sinks/0/patterns/0/pattern-either/0/pattern",
+      "language": "python",
+      "original_config": "baseline.json",
+      "original_pattern_sha256": "ae056c5628332a4ca60817e0781d6147937f15f3abff4a44480410f55f3fb3a7",
+      "projected_relative_path": "parser-probes/parse-06.yaml",
+      "replacement_pattern": "def )",
+      "rule_id": "PY.SQL.DYNAMIC-001"
+    },
+    {
+      "allowed_native_exit_codes": [
+        0,
+        2
+      ],
+      "allowed_tree_difference": "exactly one existing pattern-string leaf at this pointer",
+      "case_id": "parse-07",
+      "expected": "native structured parser/invalid-pattern rejection bound to this rule ID and probe path; generic failure is insufficient",
+      "expected_diagnostic_fields": "to be pinned from fixed-version producer schema/source before execution; missing fields cannot be filled from manifest",
+      "identity_changes_allowed": false,
+      "json_pointer": "/rules/1/pattern-sinks/0/patterns/0/pattern-either/0/pattern",
+      "language": "python",
+      "original_config": "baseline.json",
+      "original_pattern_sha256": "88d681b94add2d4eeb5080f95d95ff0f2308e1878d800632cdaeaba9f90648f2",
+      "projected_relative_path": "parser-probes/parse-07.yaml",
+      "replacement_pattern": "def )",
+      "rule_id": "PY.PROCESS.SHELL-001"
+    },
+    {
+      "allowed_native_exit_codes": [
+        0,
+        2
+      ],
+      "allowed_tree_difference": "exactly one existing pattern-string leaf at this pointer",
+      "case_id": "parse-08",
+      "expected": "native structured parser/invalid-pattern rejection bound to this rule ID and probe path; generic failure is insufficient",
+      "expected_diagnostic_fields": "to be pinned from fixed-version producer schema/source before execution; missing fields cannot be filled from manifest",
+      "identity_changes_allowed": false,
+      "json_pointer": "/rules/2/pattern-either/0/pattern",
+      "language": "python",
+      "original_config": "baseline.json",
+      "original_pattern_sha256": "2e741f635216c1cdb251183b955d79b871ef3514f6b432e594e357c7fc06d0b7",
+      "projected_relative_path": "parser-probes/parse-08.yaml",
+      "replacement_pattern": "def )",
+      "rule_id": "PY.CRYPTO.WEAK-001"
+    },
+    {
+      "allowed_native_exit_codes": [
+        0,
+        2
+      ],
+      "allowed_tree_difference": "exactly one existing pattern-string leaf at this pointer",
+      "case_id": "parse-09",
+      "expected": "native structured parser/invalid-pattern rejection bound to this rule ID and probe path; generic failure is insufficient",
+      "expected_diagnostic_fields": "to be pinned from fixed-version producer schema/source before execution; missing fields cannot be filled from manifest",
+      "identity_changes_allowed": false,
+      "json_pointer": "/rules/3/pattern",
+      "language": "python",
+      "original_config": "baseline.json",
+      "original_pattern_sha256": "3e0894397f19b95999969ec9b34658c0fd4343d5bf885e20aa6d7dfbf0baf4d8",
+      "projected_relative_path": "parser-probes/parse-09.yaml",
+      "replacement_pattern": "def )",
+      "rule_id": "PY.DJANGO.DEBUG-001"
+    },
+    {
+      "allowed_native_exit_codes": [
+        0,
+        2
+      ],
+      "allowed_tree_difference": "exactly one existing pattern-string leaf at this pointer",
+      "case_id": "parse-10",
+      "expected": "native structured parser/invalid-pattern rejection bound to this rule ID and probe path; generic failure is insufficient",
+      "expected_diagnostic_fields": "to be pinned from fixed-version producer schema/source before execution; missing fields cannot be filled from manifest",
+      "identity_changes_allowed": false,
+      "json_pointer": "/rules/4/pattern-sinks/0/patterns/0/pattern-either/0/pattern",
+      "language": "javascript",
+      "original_config": "baseline.json",
+      "original_pattern_sha256": "8b8b33a706bd7d207330261b7dcf340d841485863b2de6514dd8823f91b2738d",
+      "projected_relative_path": "parser-probes/parse-10.yaml",
+      "replacement_pattern": "function )",
+      "rule_id": "JS.NOSQL.INPUT-001"
+    },
+    {
+      "allowed_native_exit_codes": [
+        0,
+        2
+      ],
+      "allowed_tree_difference": "exactly one existing pattern-string leaf at this pointer",
+      "case_id": "parse-11",
+      "expected": "native structured parser/invalid-pattern rejection bound to this rule ID and probe path; generic failure is insufficient",
+      "expected_diagnostic_fields": "to be pinned from fixed-version producer schema/source before execution; missing fields cannot be filled from manifest",
+      "identity_changes_allowed": false,
+      "json_pointer": "/rules/5/pattern-sinks/0/patterns/0/pattern-either/0/pattern",
+      "language": "javascript",
+      "original_config": "baseline.json",
+      "original_pattern_sha256": "500f39094f828d56b919389b4a006a2284ce82c22a2e2de456b53c332815943d",
+      "projected_relative_path": "parser-probes/parse-11.yaml",
+      "replacement_pattern": "function )",
+      "rule_id": "JS.PROCESS.SHELL-001"
+    },
+    {
+      "allowed_native_exit_codes": [
+        0,
+        2
+      ],
+      "allowed_tree_difference": "exactly one existing pattern-string leaf at this pointer",
+      "case_id": "parse-12",
+      "expected": "native structured parser/invalid-pattern rejection bound to this rule ID and probe path; generic failure is insufficient",
+      "expected_diagnostic_fields": "to be pinned from fixed-version producer schema/source before execution; missing fields cannot be filled from manifest",
+      "identity_changes_allowed": false,
+      "json_pointer": "/rules/6/pattern-either/0/pattern",
+      "language": "javascript",
+      "original_config": "baseline.json",
+      "original_pattern_sha256": "4aee6ca9d0e6236bf1b8541b8c6832a078f1cb02b23584e7143434a8055aead0",
+      "projected_relative_path": "parser-probes/parse-12.yaml",
+      "replacement_pattern": "function )",
+      "rule_id": "JS.CRYPTO.WEAK-001"
+    },
+    {
+      "allowed_native_exit_codes": [
+        0,
+        2
+      ],
+      "allowed_tree_difference": "exactly one existing pattern-string leaf at this pointer",
+      "case_id": "parse-13",
+      "expected": "native structured parser/invalid-pattern rejection bound to this rule ID and probe path; generic failure is insufficient",
+      "expected_diagnostic_fields": "to be pinned from fixed-version producer schema/source before execution; missing fields cannot be filled from manifest",
+      "identity_changes_allowed": false,
+      "json_pointer": "/rules/7/pattern-either/0/pattern",
+      "language": "javascript",
+      "original_config": "baseline.json",
+      "original_pattern_sha256": "3dd67c87770d08059913c5eace382cfccff1ddd17932756cdfdfd6e6e085779a",
+      "projected_relative_path": "parser-probes/parse-13.yaml",
+      "replacement_pattern": "function )",
+      "rule_id": "JS.TLS.VERIFY-001"
+    }
+  ],
+  "path_contract": "explicit allowlisted file argv only, no directory/glob targets; normalize only declared /src prefix vs cwd-relative paths, retain role paths, reject .., unexpected absolute roots, duplicated or missing targets; do not compare basenames only",
+  "probe_generation_this_round": false,
+  "projection_generation": "next implementation only; pinned host PyYAML SafeDumper in block form, UTF8/LF, no arbitrary tags/anchors/aliases, no .test.yaml names; exact package/generator and all output bytes must be pinned before execution",
+  "schema": "d48-offline-a1-input-mapping-plan/v1",
+  "typed_tree_algorithm": {
+    "bool_before_int": true,
+    "description": "tag every node: null; bool; int(decimal string); finite float(repr); string; ordered array; object with Unicode-codepoint sorted string keys. Encode UTF8 JSON ensure_ascii=false, separators comma/colon, no newline. No Unicode normalization; this is not RFC8785.",
+    "field_or_metadata_drop_allowed": false,
+    "list_order_preserved": true,
+    "name": "TJSON/v1"
+  }
+}

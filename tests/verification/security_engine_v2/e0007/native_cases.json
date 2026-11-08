@@ -1,0 +1,257 @@
+{
+  "version": "e0007-native-development/1",
+  "license": "CC0-1.0",
+  "author_origin": "original_benign_development_material",
+  "independent_holdout": false,
+  "source_execution": false,
+  "cases": [
+    {
+      "id": "py-outbound-wrapper",
+      "language": "python",
+      "mechanism": "outbound",
+      "files": [
+        {
+          "path": "pkg/helper.py",
+          "text": "def target(ctx):\n    return ctx.GET.get('destination')\n"
+        },
+        {
+          "path": "pkg/views.py",
+          "text": "import django.http\nimport requests\nfrom .helper import target as pick\n\ndef handler(request):\n    return requests.get(pick(ctx=request))\n"
+        }
+      ],
+      "expected_rules": [
+        "native.ssrf"
+      ],
+      "expected_basis": "请求来源经过已提供的相对模块及关键字参数/返回传播到目的地址；只作条件候选。",
+      "usage": "development_regression_not_independent_holdout"
+    },
+    {
+      "id": "py-outbound-normal",
+      "language": "python",
+      "mechanism": "outbound",
+      "files": [
+        {
+          "path": "views.py",
+          "text": "import django.http\nimport requests\ndef handler(request):\n    return requests.get('https://example.invalid/fixed')\n"
+        }
+      ],
+      "expected_rules": [],
+      "expected_basis": "固定目的地址没有外部来源关系；不进行任何网络请求。",
+      "usage": "development_regression_not_independent_holdout"
+    },
+    {
+      "id": "py-outbound-shadow",
+      "language": "python",
+      "mechanism": "outbound",
+      "files": [
+        {
+          "path": "views.py",
+          "text": "import django.http\nimport requests\ndef wrap(ctx):\n    ctx = {}\n    return requests.get(ctx.get('destination'))\n\ndef handler(request):\n    return wrap(request)\n"
+        }
+      ],
+      "expected_rules": [],
+      "expected_basis": "参数重绑定阻止框架能力晋级；应保留未知/覆盖缺口，不猜来源。",
+      "usage": "development_regression_not_independent_holdout"
+    },
+    {
+      "id": "py-outbound-decode",
+      "language": "python",
+      "mechanism": "outbound",
+      "files": [
+        {
+          "path": "views.py",
+          "text": "import django.http\nimport requests\nfrom urllib.parse import unquote\n\ndef handler(request):\n    return requests.get(unquote(string=request.GET.get('destination')))\n"
+        }
+      ],
+      "expected_rules": [
+        "native.ssrf"
+      ],
+      "expected_basis": "具名string实参解码保持来源，不把encoding等其他关键字当源，不当净化。",
+      "usage": "development_regression_not_independent_holdout"
+    },
+    {
+      "id": "py-sql-wrapper",
+      "language": "python",
+      "mechanism": "sql",
+      "files": [
+        {
+          "path": "helpers.py",
+          "text": "def statement(ctx):\n    return ctx.GET.get('statement')\n"
+        },
+        {
+          "path": "views.py",
+          "text": "import django.http\nimport sqlite3\nfrom helpers import statement\nconnection = sqlite3.connect(':memory:')\ncursor = connection.cursor()\n\ndef handler(request):\n    return cursor.execute(statement(request))\n"
+        }
+      ],
+      "expected_rules": [
+        "native.sql"
+      ],
+      "expected_basis": "请求值影响查询结构；SQLite连接/游标身份仅作声明模型条件，不执行数据库。",
+      "usage": "development_regression_not_independent_holdout"
+    },
+    {
+      "id": "py-sql-normal",
+      "language": "python",
+      "mechanism": "sql",
+      "files": [
+        {
+          "path": "views.py",
+          "text": "import django.http\nimport sqlite3\nconnection = sqlite3.connect(':memory:')\ncursor = connection.cursor()\n\ndef handler(request):\n    return cursor.execute('SELECT name FROM people WHERE name=?', (request.GET.get('name'),))\n"
+        }
+      ],
+      "expected_rules": [],
+      "expected_basis": "查询结构固定，外部值只进入绑定参数，不能被当查询文本。",
+      "usage": "development_regression_not_independent_holdout"
+    },
+    {
+      "id": "py-command-wrapper",
+      "language": "python",
+      "mechanism": "process",
+      "files": [
+        {
+          "path": "views.py",
+          "text": "import django.http\nimport subprocess\n\ndef run(ctx):\n    return subprocess.run(ctx.GET.get('command'), shell=True)\n\ndef handler(request):\n    return run(ctx=request)\n"
+        }
+      ],
+      "expected_rules": [
+        "native.command"
+      ],
+      "expected_basis": "显式shell解释条件与外部来源同时成立；没有运行命令或提供攻击输入。",
+      "usage": "development_regression_not_independent_holdout"
+    },
+    {
+      "id": "py-command-normal",
+      "language": "python",
+      "mechanism": "process",
+      "files": [
+        {
+          "path": "views.py",
+          "text": "import django.http\nimport subprocess\n\ndef handler(request):\n    return subprocess.run(['printf', request.GET.get('value')], shell=False)\n"
+        }
+      ],
+      "expected_rules": [],
+      "expected_basis": "argv数据且明确shell=False，不因进程调用或输入出现就报命令解释候选。",
+      "usage": "development_regression_not_independent_holdout"
+    },
+    {
+      "id": "js-outbound-object-wrapper",
+      "language": "javascript",
+      "mechanism": "outbound",
+      "files": [
+        {
+          "path": "helper.js",
+          "text": "function destination(ctx) { return ctx.query.destination; }\nmodule.exports = { destination };\n"
+        },
+        {
+          "path": "routes.js",
+          "text": "const express = require('express');\nconst app = express();\nconst helper = require('./helper');\napp.get('/lookup', (req, res) => fetch(helper.destination(req)));\n"
+        }
+      ],
+      "expected_rules": [
+        "native.ssrf"
+      ],
+      "expected_basis": "闭合CommonJS对象函数及请求参数/返回来源；不用项目名或固定行号绑定。",
+      "usage": "development_regression_not_independent_holdout"
+    },
+    {
+      "id": "js-outbound-normal",
+      "language": "javascript",
+      "mechanism": "outbound",
+      "files": [
+        {
+          "path": "routes.js",
+          "text": "const express = require('express');\nconst app = express();\napp.get('/lookup', (req, res) => fetch('https://example.invalid/fixed'));\n"
+        }
+      ],
+      "expected_rules": [],
+      "expected_basis": "固定地址不按规则族全选制造外部请求候选。",
+      "usage": "development_regression_not_independent_holdout"
+    },
+    {
+      "id": "js-outbound-dynamic-export",
+      "language": "javascript",
+      "mechanism": "outbound",
+      "files": [
+        {
+          "path": "helper.js",
+          "text": "function destination(ctx) { return ctx.query.destination; }\nmodule.exports = { ...other, destination };\n"
+        },
+        {
+          "path": "routes.js",
+          "text": "const express = require('express');\nconst app = express();\nconst helper = require('./helper');\napp.get('/lookup', (req, res) => fetch(helper.destination(req)));\n"
+        }
+      ],
+      "expected_rules": [],
+      "expected_basis": "动态spread导出不能证明唯一调用和输入关系；须保留未闭合调用缺口。",
+      "usage": "development_regression_not_independent_holdout"
+    },
+    {
+      "id": "js-sql-wrapper",
+      "language": "javascript",
+      "mechanism": "sql",
+      "files": [
+        {
+          "path": "query.js",
+          "text": "const {Pool} = require('pg');\nconst pool = new Pool();\nfunction query(ctx) { return pool.query(ctx.statement); }\nmodule.exports = { query };\n"
+        },
+        {
+          "path": "routes.js",
+          "text": "const express = require('express');\nconst app = express();\nconst service = require('./query');\napp.get('/query', (req, res) => service.query(req.query));\n"
+        }
+      ],
+      "expected_rules": [
+        "native.sql"
+      ],
+      "expected_basis": "请求容器字段经对象导出包装函数进入查询结构，接收者由显式pg构造身份约束。",
+      "usage": "development_regression_not_independent_holdout"
+    },
+    {
+      "id": "js-sql-normal",
+      "language": "javascript",
+      "mechanism": "sql",
+      "files": [
+        {
+          "path": "routes.js",
+          "text": "const express = require('express');\nconst app = express();\nconst {Pool} = require('pg');\nconst pool = new Pool();\napp.get('/query', (req, res) => pool.query('SELECT name FROM people WHERE name=$1', [req.query.name]));\n"
+        }
+      ],
+      "expected_rules": [],
+      "expected_basis": "固定SQL结构与绑定参数分离，不将值插入的参数数组当查询结构。",
+      "usage": "development_regression_not_independent_holdout"
+    },
+    {
+      "id": "js-command-wrapper",
+      "language": "javascript",
+      "mechanism": "process",
+      "files": [
+        {
+          "path": "invoke.js",
+          "text": "const {exec} = require('node:child_process');\nfunction invoke(ctx) { return exec(ctx.command); }\nmodule.exports = { invoke };\n"
+        },
+        {
+          "path": "routes.js",
+          "text": "const express = require('express');\nconst app = express();\nconst helper = require('./invoke');\napp.get('/invoke', (req, res) => helper.invoke(req.query));\n"
+        }
+      ],
+      "expected_rules": [
+        "native.command"
+      ],
+      "expected_basis": "已绑定的child_process.exec解释上下文接受外部来源；未启动任何目标。",
+      "usage": "development_regression_not_independent_holdout"
+    },
+    {
+      "id": "js-command-normal",
+      "language": "javascript",
+      "mechanism": "process",
+      "files": [
+        {
+          "path": "routes.js",
+          "text": "const express = require('express');\nconst app = express();\nconst {execFile} = require('node:child_process');\napp.get('/invoke', (req, res) => execFile('printf', [req.query.value], {shell:false}));\n"
+        }
+      ],
+      "expected_rules": [],
+      "expected_basis": "固定可执行文件与argv、明确不使用shell，不误标解释器条件。",
+      "usage": "development_regression_not_independent_holdout"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "command": [
+    "C:\\Users\\hegua\\Documents\\ChatGPT\\测试\\env\\d2\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "-c",
+    "PARENT_ONLY=False\nTEST_NAMES=[]\nREPORT='C:/Users/hegua/Documents/ChatGPT/测试/实施记录/引擎窗口/E0021_元数据与库值/准确源码轻量验证-integrated-01.json'\nimport json,sys,unittest\nfrom hashlib import sha256\nfrom pathlib import Path\nsys.path.insert(0,'tests')\nfrom verification.e0021_metadata_values.frozen_projection import CandidateProjection,PARENT_SHA\np=CandidateProjection(Path.cwd(),parent_only=PARENT_ONLY).install()\nl=unittest.TestLoader()\ns=unittest.TestSuite(l.loadTestsFromName(n) for n in TEST_NAMES) if TEST_NAMES else l.discover('tests/verification/e0021_metadata_values',top_level_dir='tests')\nr=unittest.TextTestRunner(verbosity=2).run(s)\n# 记录实际导入的作者检查代码，而不把目录静态枚举当作执行证据。\ntest_sources={}\nfor name,module in tuple(sys.modules.items()):\n    if not name.startswith('verification.') or not getattr(module,'__file__',None):continue\n    path=Path(module.__file__).resolve()\n    if not path.is_relative_to(Path('tests').resolve()) or path.suffix!='.py':continue\n    raw=path.read_bytes()\n    test_sources[name]={'path':path.as_posix(),'bytes':len(raw),'sha256':sha256(raw).hexdigest()}\nd={'parent_composition_sha256':PARENT_SHA,'parent_only':PARENT_ONLY,\n   'author_members':{k:{'path':v[0].as_posix(),'sha256':v[2]} for k,v in p.author_members.items()},\n   'loaded':p.loaded,'author_test_sources':test_sources,\n   'new':{'run':r.testsRun,'failures':[(a.id(),b) for a,b in r.failures],\n   'errors':[(a.id(),b) for a,b in r.errors],'skipped':[(a.id(),b) for a,b in r.skipped]},\n   'host_python':sys.version,'source_lower_runs':0,'native_runs':0,'target_runs':0,'product_ai_calls':0}\nwith Path(REPORT).open('x',encoding='utf-8') as f:json.dump(d,f,ensure_ascii=False,indent=2)\np.close()\nraise SystemExit(not r.wasSuccessful())\n"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "timeout_seconds": 30,
+  "log": "C:/Users/hegua/Documents/ChatGPT/测试/实施记录/引擎窗口/E0021_元数据与库值/unit-integrated-01.log"
+}

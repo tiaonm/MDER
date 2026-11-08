@@ -1,0 +1,552 @@
+{
+  "schema": "e0016-native-materials/1",
+  "increment": "E0017",
+  "author_owned": true,
+  "source_execution": false,
+  "native_executed": false,
+  "not_independent_holdout": true,
+  "case_isolation": "each_case_files_and_case_context_files_is_a_separate_job",
+  "group_language_field": "language",
+  "groups": [
+    {
+      "name": "python-real-complex-positive",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "author_owned": true,
+      "not_independent_holdout": true,
+      "source_execution": false,
+      "native_executed": false,
+      "files": [
+        {
+          "path": "reviewkit.py",
+          "content": "\"\"\"原创同名入口资料；与包共存时只允许精确证明已导入的子模块。\"\"\"\nentry_label = \"Local catalogue entry\"\n",
+          "bytes": 132,
+          "sha256": "8ab6481c93c39b6e7e2a78b200453d1addc1812ddf3c888bd1f8877ebf4ee9b3",
+          "language": "python"
+        },
+        {
+          "path": "reviewkit/__init__.py",
+          "content": "\"\"\"原创包标签；其同名入口文件不应吞并精确子模块身份。\"\"\"\nlabel = \"Community catalogue\"\n",
+          "bytes": 112,
+          "sha256": "3213c86c394b3a2750744d721c451e4b64d6c67f7680e86624fd0e800654a183",
+          "language": "python"
+        },
+        {
+          "path": "reviewkit/activities.py",
+          "content": "\"\"\"原创目录预览资料：仅作为静态分析输入，不运行本模块。\"\"\"\nimport sqlite3\n\n\nclass CatalogueAction:\n    def __init__(current, heading, route, detail):\n        current.heading = heading\n        current.route = route\n        current.detail = detail\n\n    @staticmethod\n    def caption(value):\n        return \"Catalogue \" + value\n\n    def lesson(current, envelope):\n        return \"Public catalogue preview\"\n\n    def execute(current, envelope):\n        if envelope.review_mode == \"summary\":\n            return \"Read-only summary\"\n        try:\n            return current.preview(envelope)\n        except LookupError:\n            return \"Entry unavailable\"\n\n    def preview(current, envelope):\n        return \"No preview selected\"\n\n\nclass FileCatalogue(CatalogueAction):\n    def preview(current, envelope):\n        return open(envelope.fields[\"entry\"][0])\n\n\nclass QueryCatalogue(CatalogueAction):\n    def preview(current, envelope):\n        database = sqlite3.connect(\":memory:\")\n        cursor = database.cursor()\n        return cursor.execute(\"SELECT title FROM catalogue WHERE title = \" + envelope.fields[\"title\"][0])\n\n\nclass FixedCatalogue(CatalogueAction):\n    def preview(current, envelope):\n        return open(\"catalogue-summary.txt\")\n",
+          "bytes": 1262,
+          "sha256": "aabdbd17004e7602b19ae08d30a9403832c1e245046bb80245a82130eebff24b",
+          "language": "python"
+        },
+        {
+          "path": "reviewkit/render.py",
+          "content": "\"\"\"原创预览面板：保留多层普通包装、配置实参与循环调用形状。\"\"\"\nimport reviewkit\nimport reviewkit.activities\nimport xml.etree.ElementTree as catalogueXml\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlsplit, parse_qs\n\n\nclass PanelBase:\n    pass\n\n\nclass CataloguePanel(PanelBase):\n    template = \"{version}: {navigation}; {body}\"\n    entries = []\n    for row in catalogueXml.parse(\"settings/catalogue.xml\").findall(\"attack\"):\n        selected = getattr(reviewkit.activities, row.findtext(\"class\"))(\n            heading=row.findtext(\"heading\"),\n            route=row.findtext(\"route\"),\n            detail=row.findtext(\"detail\", \"plain catalogue description\")\n        )\n        entries.append(selected)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def get_version(current):\n        return reviewkit.label\n\n    def get_navigation(current):\n        navigation = \"\"\n        for entry in current.entries:\n            navigation += \"{}\".format(entry.heading)\n        return navigation\n\n    def get_content(current):\n        body = \"Catalogue front page\"\n        version = current.get_version()\n        navigation = current.get_navigation()\n        for entry in current.entries:\n            if current.envelope.path == entry.route:\n                body = entry.lesson(current.envelope) + entry.execute(current.envelope)\n                break\n        return current.template.format(version=version, navigation=navigation, body=body)\n\n\nclass CatalogueRequest(BaseHTTPRequestHandler):\n    def do_GET(current):\n        parsed = urlsplit(current.path)\n        current.fields = parse_qs(parsed.query)\n        panel = CataloguePanel(current)\n        return panel.get_content()\n\n\nserver = HTTPServer((\"localhost\", 0), CatalogueRequest)\n",
+          "bytes": 1820,
+          "sha256": "46ca1a711f8c4c37363b50477d04502fa28f8597683ec2dd7c5f0019a37eea83",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/catalogue.xml",
+          "content": "<attacks>\n  <attack><class>FileCatalogue</class><heading>Read an entry</heading><route>/entry</route><detail>Original read-only file preview material.</detail><source>Decorative source label, not a source capability.</source></attack>\n  <attack><class>QueryCatalogue</class><heading>Find a title</heading><route>/title</route><detail>Original in-memory catalogue query material.</detail><sink>Decorative destination label, not a sink capability.</sink></attack>\n  <attack><class>FixedCatalogue</class><heading>Read the summary</heading><route>/summary</route><detail>A constant destination is a nearby normal case.</detail></attack>\n</attacks>\n",
+          "bytes": 644,
+          "sha256": "7e41dba44bdf088fac0a9cb6c7d9ef3e7c012246ffcb3e88ab4f0a658599baef",
+          "logical_path": "settings/catalogue.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0017-real-complex-positive-path",
+          "path": "reviewkit/activities.py",
+          "mechanism": "python_real_shape_input_path",
+          "start_line": 32,
+          "end_line": 32,
+          "purpose": "positive",
+          "candidate_expected": true,
+          "rule_id": "native.path",
+          "case_files": [
+            "reviewkit.py",
+            "reviewkit/__init__.py",
+            "reviewkit/activities.py",
+            "reviewkit/render.py"
+          ],
+          "case_context_files": [
+            "settings/catalogue.xml"
+          ]
+        },
+        {
+          "id": "e0017-real-complex-positive-sql",
+          "path": "reviewkit/activities.py",
+          "mechanism": "python_real_shape_input_sql",
+          "start_line": 39,
+          "end_line": 39,
+          "purpose": "positive",
+          "candidate_expected": true,
+          "rule_id": "native.sql",
+          "case_files": [
+            "reviewkit.py",
+            "reviewkit/__init__.py",
+            "reviewkit/activities.py",
+            "reviewkit/render.py"
+          ],
+          "case_context_files": [
+            "settings/catalogue.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-real-complex-fixed",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "author_owned": true,
+      "not_independent_holdout": true,
+      "source_execution": false,
+      "native_executed": false,
+      "files": [
+        {
+          "path": "reviewkit.py",
+          "content": "\"\"\"原创同名入口资料；与包共存时只允许精确证明已导入的子模块。\"\"\"\nentry_label = \"Local catalogue entry\"\n",
+          "bytes": 132,
+          "sha256": "8ab6481c93c39b6e7e2a78b200453d1addc1812ddf3c888bd1f8877ebf4ee9b3",
+          "language": "python"
+        },
+        {
+          "path": "reviewkit/__init__.py",
+          "content": "\"\"\"原创包标签；其同名入口文件不应吞并精确子模块身份。\"\"\"\nlabel = \"Community catalogue\"\n",
+          "bytes": 112,
+          "sha256": "3213c86c394b3a2750744d721c451e4b64d6c67f7680e86624fd0e800654a183",
+          "language": "python"
+        },
+        {
+          "path": "reviewkit/activities.py",
+          "content": "\"\"\"原创目录预览资料：仅作为静态分析输入，不运行本模块。\"\"\"\nimport sqlite3\n\n\nclass CatalogueAction:\n    def __init__(current, heading, route, detail):\n        current.heading = heading\n        current.route = route\n        current.detail = detail\n\n    @staticmethod\n    def caption(value):\n        return \"Catalogue \" + value\n\n    def lesson(current, envelope):\n        return \"Public catalogue preview\"\n\n    def execute(current, envelope):\n        if envelope.review_mode == \"summary\":\n            return \"Read-only summary\"\n        try:\n            return current.preview(envelope)\n        except LookupError:\n            return \"Entry unavailable\"\n\n    def preview(current, envelope):\n        return \"No preview selected\"\n\n\nclass FileCatalogue(CatalogueAction):\n    def preview(current, envelope):\n        return open(\"catalogue-entry.txt\")\n\n\nclass QueryCatalogue(CatalogueAction):\n    def preview(current, envelope):\n        database = sqlite3.connect(\":memory:\")\n        cursor = database.cursor()\n        return cursor.execute(\"SELECT title FROM catalogue WHERE title = ?\", (\"printed catalogue\",))\n\n\nclass FixedCatalogue(CatalogueAction):\n    def preview(current, envelope):\n        return open(\"catalogue-summary.txt\")\n",
+          "bytes": 1251,
+          "sha256": "80627ac1267c70237b81f1290be05b0af0104393b36110b6eb7a16876dc9e9bf",
+          "language": "python"
+        },
+        {
+          "path": "reviewkit/render.py",
+          "content": "\"\"\"原创预览面板：保留多层普通包装、配置实参与循环调用形状。\"\"\"\nimport reviewkit\nimport reviewkit.activities\nimport xml.etree.ElementTree as catalogueXml\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlsplit, parse_qs\n\n\nclass PanelBase:\n    pass\n\n\nclass CataloguePanel(PanelBase):\n    template = \"{version}: {navigation}; {body}\"\n    entries = []\n    for row in catalogueXml.parse(\"settings/catalogue.xml\").findall(\"attack\"):\n        selected = getattr(reviewkit.activities, row.findtext(\"class\"))(\n            heading=row.findtext(\"heading\"),\n            route=row.findtext(\"route\"),\n            detail=row.findtext(\"detail\", \"plain catalogue description\")\n        )\n        entries.append(selected)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def get_version(current):\n        return reviewkit.label\n\n    def get_navigation(current):\n        navigation = \"\"\n        for entry in current.entries:\n            navigation += \"{}\".format(entry.heading)\n        return navigation\n\n    def get_content(current):\n        body = \"Catalogue front page\"\n        version = current.get_version()\n        navigation = current.get_navigation()\n        for entry in current.entries:\n            if current.envelope.path == entry.route:\n                body = entry.lesson(current.envelope) + entry.execute(current.envelope)\n                break\n        return current.template.format(version=version, navigation=navigation, body=body)\n\n\nclass CatalogueRequest(BaseHTTPRequestHandler):\n    def do_GET(current):\n        parsed = urlsplit(current.path)\n        current.fields = parse_qs(parsed.query)\n        panel = CataloguePanel(current)\n        return panel.get_content()\n\n\nserver = HTTPServer((\"localhost\", 0), CatalogueRequest)\n",
+          "bytes": 1820,
+          "sha256": "46ca1a711f8c4c37363b50477d04502fa28f8597683ec2dd7c5f0019a37eea83",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/catalogue.xml",
+          "content": "<attacks>\n  <attack><class>FileCatalogue</class><heading>Read an entry</heading><route>/entry</route><detail>Original read-only file preview material.</detail><source>Decorative source label, not a source capability.</source></attack>\n  <attack><class>QueryCatalogue</class><heading>Find a title</heading><route>/title</route><detail>Original in-memory catalogue query material.</detail><sink>Decorative destination label, not a sink capability.</sink></attack>\n  <attack><class>FixedCatalogue</class><heading>Read the summary</heading><route>/summary</route><detail>A constant destination is a nearby normal case.</detail></attack>\n</attacks>\n",
+          "bytes": 644,
+          "sha256": "7e41dba44bdf088fac0a9cb6c7d9ef3e7c012246ffcb3e88ab4f0a658599baef",
+          "logical_path": "settings/catalogue.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0017-real-complex-fixed-path",
+          "path": "reviewkit/activities.py",
+          "mechanism": "python_real_shape_fixed_path",
+          "start_line": 32,
+          "end_line": 32,
+          "purpose": "normal",
+          "candidate_expected": false,
+          "rule_id": "native.path",
+          "case_files": [
+            "reviewkit.py",
+            "reviewkit/__init__.py",
+            "reviewkit/activities.py",
+            "reviewkit/render.py"
+          ],
+          "case_context_files": [
+            "settings/catalogue.xml"
+          ]
+        },
+        {
+          "id": "e0017-real-complex-fixed-sql",
+          "path": "reviewkit/activities.py",
+          "mechanism": "python_real_shape_fixed_sql",
+          "start_line": 39,
+          "end_line": 39,
+          "purpose": "normal",
+          "candidate_expected": false,
+          "rule_id": "native.sql",
+          "case_files": [
+            "reviewkit.py",
+            "reviewkit/__init__.py",
+            "reviewkit/activities.py",
+            "reviewkit/render.py"
+          ],
+          "case_context_files": [
+            "settings/catalogue.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-real-branch-positive",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "author_owned": true,
+      "not_independent_holdout": true,
+      "source_execution": false,
+      "native_executed": false,
+      "files": [
+        {
+          "path": "reviewkit.py",
+          "content": "\"\"\"原创同名入口资料；与包共存时只允许精确证明已导入的子模块。\"\"\"\nentry_label = \"Local catalogue entry\"\n",
+          "bytes": 132,
+          "sha256": "8ab6481c93c39b6e7e2a78b200453d1addc1812ddf3c888bd1f8877ebf4ee9b3",
+          "language": "python"
+        },
+        {
+          "path": "reviewkit/__init__.py",
+          "content": "\"\"\"原创包标签；其同名入口文件不应吞并精确子模块身份。\"\"\"\nlabel = \"Community catalogue\"\n",
+          "bytes": 112,
+          "sha256": "3213c86c394b3a2750744d721c451e4b64d6c67f7680e86624fd0e800654a183",
+          "language": "python"
+        },
+        {
+          "path": "reviewkit/activities.py",
+          "content": "\"\"\"原创目录预览资料：仅作为静态分析输入，不运行本模块。\"\"\"\nimport sqlite3\n\n\nclass CatalogueAction:\n    def __init__(current, heading, route, detail):\n        current.heading = heading\n        current.route = route\n        current.detail = detail\n\n    @staticmethod\n    def caption(value):\n        return \"Catalogue \" + value\n\n    def lesson(current, envelope):\n        return \"Public catalogue preview\"\n\n    def execute(current, envelope):\n        if envelope.review_mode == \"summary\":\n            return \"Read-only summary\"\n        try:\n            return current.preview(envelope)\n        except LookupError:\n            return \"Entry unavailable\"\n\n    def preview(current, envelope):\n        return \"No preview selected\"\n\n\nclass FileCatalogue(CatalogueAction):\n    def preview(current, envelope):\n        return open(envelope.fields[\"entry\"][0])\n\n\nclass QueryCatalogue(CatalogueAction):\n    def preview(current, envelope):\n        database = sqlite3.connect(\":memory:\")\n        cursor = database.cursor()\n        return cursor.execute(\"SELECT title FROM catalogue WHERE title = \" + envelope.fields[\"title\"][0])\n\n\nclass FixedCatalogue(CatalogueAction):\n    def preview(current, envelope):\n        return open(\"catalogue-summary.txt\")\n",
+          "bytes": 1262,
+          "sha256": "aabdbd17004e7602b19ae08d30a9403832c1e245046bb80245a82130eebff24b",
+          "language": "python"
+        },
+        {
+          "path": "reviewkit/render.py",
+          "content": "\"\"\"原创预览面板：保留多层普通包装、配置实参与循环调用形状。\"\"\"\nimport reviewkit\nimport reviewkit.activities\nimport xml.etree.ElementTree as catalogueXml\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlsplit, parse_qs\n\n\nclass PanelBase:\n    pass\n\n\nclass CataloguePanel(PanelBase):\n    template = \"{version}: {navigation}; {body}\"\n    entries = []\n    for row in catalogueXml.parse(\"settings/catalogue.xml\").findall(\"attack\"):\n        selected = getattr(reviewkit.activities, row.findtext(\"class\"))(\n            heading=row.findtext(\"heading\"),\n            route=row.findtext(\"route\"),\n            detail=row.findtext(\"detail\", \"plain catalogue description\")\n        )\n        entries.append(selected)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def get_version(current):\n        return reviewkit.label\n\n    def get_navigation(current):\n        navigation = \"\"\n        for entry in current.entries:\n            navigation += \"{}\".format(entry.heading)\n        return navigation\n\n    def get_content(current):\n        body = \"Catalogue front page\"\n        version = current.get_version()\n        navigation = current.get_navigation()\n        for entry in current.entries:\n            if current.envelope.path == entry.route:\n                body = entry.lesson(current.envelope) + entry.execute(current.envelope)\n                break\n        return current.template.format(version=version, navigation=navigation, body=body)\n\n\nclass PrintedPanel(PanelBase):\n    def __init__(current, label):\n        current.label = label\n    def get_content(current):\n        return \"Printed catalogue summary\"\n\n\nclass CatalogueRequest(BaseHTTPRequestHandler):\n    def do_GET(current):\n        parsed = urlsplit(current.path)\n        current.fields = parse_qs(parsed.query)\n        if current.path == \"/catalogue\":\n            panel = CataloguePanel(current)\n        else:\n            panel = PrintedPanel(\"Printed edition\")\n        try:\n            return panel.get_content()\n        except LookupError:\n            return \"No printed entry\"\n\n\nserver = HTTPServer((\"localhost\", 0), CatalogueRequest)\n",
+          "bytes": 2184,
+          "sha256": "746f67e498da3643fd27b71ed015f5ac6125e6f0a90c4ce29f7aec1eb69281e7",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/catalogue.xml",
+          "content": "<attacks>\n  <attack><class>FileCatalogue</class><heading>Read an entry</heading><route>/entry</route><detail>Original read-only file preview material.</detail><source>Decorative source label, not a source capability.</source></attack>\n  <attack><class>QueryCatalogue</class><heading>Find a title</heading><route>/title</route><detail>Original in-memory catalogue query material.</detail><sink>Decorative destination label, not a sink capability.</sink></attack>\n  <attack><class>FixedCatalogue</class><heading>Read the summary</heading><route>/summary</route><detail>A constant destination is a nearby normal case.</detail></attack>\n</attacks>\n",
+          "bytes": 644,
+          "sha256": "7e41dba44bdf088fac0a9cb6c7d9ef3e7c012246ffcb3e88ab4f0a658599baef",
+          "logical_path": "settings/catalogue.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0017-real-branch-positive-path",
+          "path": "reviewkit/activities.py",
+          "mechanism": "python_real_shape_branch_path",
+          "start_line": 32,
+          "end_line": 32,
+          "purpose": "positive",
+          "candidate_expected": true,
+          "rule_id": "native.path",
+          "case_files": [
+            "reviewkit.py",
+            "reviewkit/__init__.py",
+            "reviewkit/activities.py",
+            "reviewkit/render.py"
+          ],
+          "case_context_files": [
+            "settings/catalogue.xml"
+          ]
+        },
+        {
+          "id": "e0017-real-branch-positive-sql",
+          "path": "reviewkit/activities.py",
+          "mechanism": "python_real_shape_branch_sql",
+          "start_line": 39,
+          "end_line": 39,
+          "purpose": "positive",
+          "candidate_expected": true,
+          "rule_id": "native.sql",
+          "case_files": [
+            "reviewkit.py",
+            "reviewkit/__init__.py",
+            "reviewkit/activities.py",
+            "reviewkit/render.py"
+          ],
+          "case_context_files": [
+            "settings/catalogue.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-real-branch-overwrite",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "author_owned": true,
+      "not_independent_holdout": true,
+      "source_execution": false,
+      "native_executed": false,
+      "files": [
+        {
+          "path": "reviewkit.py",
+          "content": "\"\"\"原创同名入口资料；与包共存时只允许精确证明已导入的子模块。\"\"\"\nentry_label = \"Local catalogue entry\"\n",
+          "bytes": 132,
+          "sha256": "8ab6481c93c39b6e7e2a78b200453d1addc1812ddf3c888bd1f8877ebf4ee9b3",
+          "language": "python"
+        },
+        {
+          "path": "reviewkit/__init__.py",
+          "content": "\"\"\"原创包标签；其同名入口文件不应吞并精确子模块身份。\"\"\"\nlabel = \"Community catalogue\"\n",
+          "bytes": 112,
+          "sha256": "3213c86c394b3a2750744d721c451e4b64d6c67f7680e86624fd0e800654a183",
+          "language": "python"
+        },
+        {
+          "path": "reviewkit/activities.py",
+          "content": "\"\"\"原创目录预览资料：仅作为静态分析输入，不运行本模块。\"\"\"\nimport sqlite3\n\n\nclass CatalogueAction:\n    def __init__(current, heading, route, detail):\n        current.heading = heading\n        current.route = route\n        current.detail = detail\n\n    @staticmethod\n    def caption(value):\n        return \"Catalogue \" + value\n\n    def lesson(current, envelope):\n        return \"Public catalogue preview\"\n\n    def execute(current, envelope):\n        if envelope.review_mode == \"summary\":\n            return \"Read-only summary\"\n        try:\n            return current.preview(envelope)\n        except LookupError:\n            return \"Entry unavailable\"\n\n    def preview(current, envelope):\n        return \"No preview selected\"\n\n\nclass FileCatalogue(CatalogueAction):\n    def preview(current, envelope):\n        return open(envelope.fields[\"entry\"][0])\n\n\nclass QueryCatalogue(CatalogueAction):\n    def preview(current, envelope):\n        database = sqlite3.connect(\":memory:\")\n        cursor = database.cursor()\n        return cursor.execute(\"SELECT title FROM catalogue WHERE title = \" + envelope.fields[\"title\"][0])\n\n\nclass FixedCatalogue(CatalogueAction):\n    def preview(current, envelope):\n        return open(\"catalogue-summary.txt\")\n",
+          "bytes": 1262,
+          "sha256": "aabdbd17004e7602b19ae08d30a9403832c1e245046bb80245a82130eebff24b",
+          "language": "python"
+        },
+        {
+          "path": "reviewkit/render.py",
+          "content": "\"\"\"原创预览面板：保留多层普通包装、配置实参与循环调用形状。\"\"\"\nimport reviewkit\nimport reviewkit.activities\nimport xml.etree.ElementTree as catalogueXml\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlsplit, parse_qs\n\n\nclass PanelBase:\n    pass\n\n\nclass CataloguePanel(PanelBase):\n    template = \"{version}: {navigation}; {body}\"\n    entries = []\n    for row in catalogueXml.parse(\"settings/catalogue.xml\").findall(\"attack\"):\n        selected = getattr(reviewkit.activities, row.findtext(\"class\"))(\n            heading=row.findtext(\"heading\"),\n            route=row.findtext(\"route\"),\n            detail=row.findtext(\"detail\", \"plain catalogue description\")\n        )\n        entries.append(selected)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def get_version(current):\n        return reviewkit.label\n\n    def get_navigation(current):\n        navigation = \"\"\n        for entry in current.entries:\n            navigation += \"{}\".format(entry.heading)\n        return navigation\n\n    def get_content(current):\n        body = \"Catalogue front page\"\n        version = current.get_version()\n        navigation = current.get_navigation()\n        for entry in current.entries:\n            if current.envelope.path == entry.route:\n                body = entry.lesson(current.envelope) + entry.execute(current.envelope)\n                break\n        return current.template.format(version=version, navigation=navigation, body=body)\n\n\nclass PrintedPanel(PanelBase):\n    def __init__(current, label):\n        current.label = label\n    def get_content(current):\n        return \"Printed catalogue summary\"\n\n\nclass CatalogueRequest(BaseHTTPRequestHandler):\n    def do_GET(current):\n        parsed = urlsplit(current.path)\n        current.fields = parse_qs(parsed.query)\n        if current.path == \"/catalogue\":\n            current.fields = {\"entry\": [\"printed-entry.txt\"], \"title\": [\"printed\"]}\n            panel = CataloguePanel(current)\n        else:\n            panel = PrintedPanel(\"Printed edition\")\n        try:\n            return panel.get_content()\n        except LookupError:\n            return \"No printed entry\"\n\n\nserver = HTTPServer((\"localhost\", 0), CatalogueRequest)\n",
+          "bytes": 2268,
+          "sha256": "cec17ef280a6faa1cfaed16f7ec7b7ff9d991304ddb0a6a3cea857cfddad5a01",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/catalogue.xml",
+          "content": "<attacks>\n  <attack><class>FileCatalogue</class><heading>Read an entry</heading><route>/entry</route><detail>Original read-only file preview material.</detail><source>Decorative source label, not a source capability.</source></attack>\n  <attack><class>QueryCatalogue</class><heading>Find a title</heading><route>/title</route><detail>Original in-memory catalogue query material.</detail><sink>Decorative destination label, not a sink capability.</sink></attack>\n  <attack><class>FixedCatalogue</class><heading>Read the summary</heading><route>/summary</route><detail>A constant destination is a nearby normal case.</detail></attack>\n</attacks>\n",
+          "bytes": 644,
+          "sha256": "7e41dba44bdf088fac0a9cb6c7d9ef3e7c012246ffcb3e88ab4f0a658599baef",
+          "logical_path": "settings/catalogue.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0017-real-branch-overwrite-path",
+          "path": "reviewkit/activities.py",
+          "mechanism": "python_real_shape_branch_overwrite_path",
+          "start_line": 32,
+          "end_line": 32,
+          "purpose": "normal",
+          "candidate_expected": false,
+          "rule_id": "native.path",
+          "case_files": [
+            "reviewkit.py",
+            "reviewkit/__init__.py",
+            "reviewkit/activities.py",
+            "reviewkit/render.py"
+          ],
+          "case_context_files": [
+            "settings/catalogue.xml"
+          ]
+        },
+        {
+          "id": "e0017-real-branch-overwrite-sql",
+          "path": "reviewkit/activities.py",
+          "mechanism": "python_real_shape_branch_overwrite_sql",
+          "start_line": 39,
+          "end_line": 39,
+          "purpose": "normal",
+          "candidate_expected": false,
+          "rule_id": "native.sql",
+          "case_files": [
+            "reviewkit.py",
+            "reviewkit/__init__.py",
+            "reviewkit/activities.py",
+            "reviewkit/render.py"
+          ],
+          "case_context_files": [
+            "settings/catalogue.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-real-unknown-namespace",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "author_owned": true,
+      "not_independent_holdout": true,
+      "source_execution": false,
+      "native_executed": false,
+      "files": [
+        {
+          "path": "reviewkit.py",
+          "content": "\"\"\"原创同名入口资料；与包共存时只允许精确证明已导入的子模块。\"\"\"\nentry_label = \"Local catalogue entry\"\n",
+          "bytes": 132,
+          "sha256": "8ab6481c93c39b6e7e2a78b200453d1addc1812ddf3c888bd1f8877ebf4ee9b3",
+          "language": "python"
+        },
+        {
+          "path": "reviewkit/__init__.py",
+          "content": "\"\"\"原创包标签；其同名入口文件不应吞并精确子模块身份。\"\"\"\nlabel = \"Community catalogue\"\n",
+          "bytes": 112,
+          "sha256": "3213c86c394b3a2750744d721c451e4b64d6c67f7680e86624fd0e800654a183",
+          "language": "python"
+        },
+        {
+          "path": "reviewkit/activities.py",
+          "content": "\"\"\"原创目录预览资料：仅作为静态分析输入，不运行本模块。\"\"\"\nimport sqlite3\n\n\nclass CatalogueAction:\n    def __init__(current, heading, route, detail):\n        current.heading = heading\n        current.route = route\n        current.detail = detail\n\n    @staticmethod\n    def caption(value):\n        return \"Catalogue \" + value\n\n    def lesson(current, envelope):\n        return \"Public catalogue preview\"\n\n    def execute(current, envelope):\n        if envelope.review_mode == \"summary\":\n            return \"Read-only summary\"\n        try:\n            return current.preview(envelope)\n        except LookupError:\n            return \"Entry unavailable\"\n\n    def preview(current, envelope):\n        return \"No preview selected\"\n\n\nclass FileCatalogue(CatalogueAction):\n    def preview(current, envelope):\n        return open(envelope.fields[\"entry\"][0])\n\n\nclass QueryCatalogue(CatalogueAction):\n    def preview(current, envelope):\n        database = sqlite3.connect(\":memory:\")\n        cursor = database.cursor()\n        return cursor.execute(\"SELECT title FROM catalogue WHERE title = \" + envelope.fields[\"title\"][0])\n\n\nclass FixedCatalogue(CatalogueAction):\n    def preview(current, envelope):\n        return open(\"catalogue-summary.txt\")\n",
+          "bytes": 1262,
+          "sha256": "aabdbd17004e7602b19ae08d30a9403832c1e245046bb80245a82130eebff24b",
+          "language": "python"
+        },
+        {
+          "path": "reviewkit/render.py",
+          "content": "\"\"\"原创预览面板：保留多层普通包装、配置实参与循环调用形状。\"\"\"\nimport reviewkit\nimport reviewkit.unprovided\nimport xml.etree.ElementTree as catalogueXml\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlsplit, parse_qs\n\n\nclass PanelBase:\n    pass\n\n\nclass CataloguePanel(PanelBase):\n    template = \"{version}: {navigation}; {body}\"\n    entries = []\n    for row in catalogueXml.parse(\"settings/catalogue.xml\").findall(\"attack\"):\n        selected = getattr(reviewkit.unprovided, row.findtext(\"class\"))(\n            heading=row.findtext(\"heading\"),\n            route=row.findtext(\"route\"),\n            detail=row.findtext(\"detail\", \"plain catalogue description\")\n        )\n        entries.append(selected)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def get_version(current):\n        return reviewkit.label\n\n    def get_navigation(current):\n        navigation = \"\"\n        for entry in current.entries:\n            navigation += \"{}\".format(entry.heading)\n        return navigation\n\n    def get_content(current):\n        body = \"Catalogue front page\"\n        version = current.get_version()\n        navigation = current.get_navigation()\n        for entry in current.entries:\n            if current.envelope.path == entry.route:\n                body = entry.lesson(current.envelope) + entry.execute(current.envelope)\n                break\n        return current.template.format(version=version, navigation=navigation, body=body)\n\n\nclass CatalogueRequest(BaseHTTPRequestHandler):\n    def do_GET(current):\n        parsed = urlsplit(current.path)\n        current.fields = parse_qs(parsed.query)\n        panel = CataloguePanel(current)\n        return panel.get_content()\n\n\nserver = HTTPServer((\"localhost\", 0), CatalogueRequest)\n",
+          "bytes": 1820,
+          "sha256": "49b83793857daaf0acd04b47b7c0ab1ab711c6142a8140b3c68264cd49fe69a5",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/catalogue.xml",
+          "content": "<attacks>\n  <attack><class>FileCatalogue</class><heading>Read an entry</heading><route>/entry</route><detail>Original read-only file preview material.</detail><source>Decorative source label, not a source capability.</source></attack>\n  <attack><class>QueryCatalogue</class><heading>Find a title</heading><route>/title</route><detail>Original in-memory catalogue query material.</detail><sink>Decorative destination label, not a sink capability.</sink></attack>\n  <attack><class>FixedCatalogue</class><heading>Read the summary</heading><route>/summary</route><detail>A constant destination is a nearby normal case.</detail></attack>\n</attacks>\n",
+          "bytes": 644,
+          "sha256": "7e41dba44bdf088fac0a9cb6c7d9ef3e7c012246ffcb3e88ab4f0a658599baef",
+          "logical_path": "settings/catalogue.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0017-real-unknown-namespace-path",
+          "path": "reviewkit/activities.py",
+          "mechanism": "python_real_shape_unknown_module_path",
+          "start_line": 32,
+          "end_line": 32,
+          "purpose": "unsupported_guard",
+          "candidate_expected": false,
+          "rule_id": "native.path",
+          "case_files": [
+            "reviewkit.py",
+            "reviewkit/__init__.py",
+            "reviewkit/activities.py",
+            "reviewkit/render.py"
+          ],
+          "case_context_files": [
+            "settings/catalogue.xml"
+          ]
+        },
+        {
+          "id": "e0017-real-unknown-namespace-sql",
+          "path": "reviewkit/activities.py",
+          "mechanism": "python_real_shape_unknown_module_sql",
+          "start_line": 39,
+          "end_line": 39,
+          "purpose": "unsupported_guard",
+          "candidate_expected": false,
+          "rule_id": "native.sql",
+          "case_files": [
+            "reviewkit.py",
+            "reviewkit/__init__.py",
+            "reviewkit/activities.py",
+            "reviewkit/render.py"
+          ],
+          "case_context_files": [
+            "settings/catalogue.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-real-different-field",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "author_owned": true,
+      "not_independent_holdout": true,
+      "source_execution": false,
+      "native_executed": false,
+      "files": [
+        {
+          "path": "reviewkit.py",
+          "content": "\"\"\"原创同名入口资料；与包共存时只允许精确证明已导入的子模块。\"\"\"\nentry_label = \"Local catalogue entry\"\n",
+          "bytes": 132,
+          "sha256": "8ab6481c93c39b6e7e2a78b200453d1addc1812ddf3c888bd1f8877ebf4ee9b3",
+          "language": "python"
+        },
+        {
+          "path": "reviewkit/__init__.py",
+          "content": "\"\"\"原创包标签；其同名入口文件不应吞并精确子模块身份。\"\"\"\nlabel = \"Community catalogue\"\n",
+          "bytes": 112,
+          "sha256": "3213c86c394b3a2750744d721c451e4b64d6c67f7680e86624fd0e800654a183",
+          "language": "python"
+        },
+        {
+          "path": "reviewkit/activities.py",
+          "content": "\"\"\"原创目录预览资料：仅作为静态分析输入，不运行本模块。\"\"\"\nimport sqlite3\n\n\nclass CatalogueAction:\n    def __init__(current, heading, route, detail):\n        current.heading = heading\n        current.route = route\n        current.detail = detail\n\n    @staticmethod\n    def caption(value):\n        return \"Catalogue \" + value\n\n    def lesson(current, envelope):\n        return \"Public catalogue preview\"\n\n    def execute(current, envelope):\n        if envelope.review_mode == \"summary\":\n            return \"Read-only summary\"\n        try:\n            return current.preview(envelope)\n        except LookupError:\n            return \"Entry unavailable\"\n\n    def preview(current, envelope):\n        return \"No preview selected\"\n\n\nclass FileCatalogue(CatalogueAction):\n    def preview(current, envelope):\n        return open(envelope.unparsed[\"entry\"][0])\n\n\nclass QueryCatalogue(CatalogueAction):\n    def preview(current, envelope):\n        database = sqlite3.connect(\":memory:\")\n        cursor = database.cursor()\n        return cursor.execute(\"SELECT title FROM catalogue WHERE title = \" + envelope.unparsed[\"title\"][0])\n\n\nclass FixedCatalogue(CatalogueAction):\n    def preview(current, envelope):\n        return open(\"catalogue-summary.txt\")\n",
+          "bytes": 1266,
+          "sha256": "7cbb588bcaa3e8c350eac7216a7aecf2db5de4190b852627fa7949513e8b5acc",
+          "language": "python"
+        },
+        {
+          "path": "reviewkit/render.py",
+          "content": "\"\"\"原创预览面板：保留多层普通包装、配置实参与循环调用形状。\"\"\"\nimport reviewkit\nimport reviewkit.activities\nimport xml.etree.ElementTree as catalogueXml\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlsplit, parse_qs\n\n\nclass PanelBase:\n    pass\n\n\nclass CataloguePanel(PanelBase):\n    template = \"{version}: {navigation}; {body}\"\n    entries = []\n    for row in catalogueXml.parse(\"settings/catalogue.xml\").findall(\"attack\"):\n        selected = getattr(reviewkit.activities, row.findtext(\"class\"))(\n            heading=row.findtext(\"heading\"),\n            route=row.findtext(\"route\"),\n            detail=row.findtext(\"detail\", \"plain catalogue description\")\n        )\n        entries.append(selected)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def get_version(current):\n        return reviewkit.label\n\n    def get_navigation(current):\n        navigation = \"\"\n        for entry in current.entries:\n            navigation += \"{}\".format(entry.heading)\n        return navigation\n\n    def get_content(current):\n        body = \"Catalogue front page\"\n        version = current.get_version()\n        navigation = current.get_navigation()\n        for entry in current.entries:\n            if current.envelope.path == entry.route:\n                body = entry.lesson(current.envelope) + entry.execute(current.envelope)\n                break\n        return current.template.format(version=version, navigation=navigation, body=body)\n\n\nclass CatalogueRequest(BaseHTTPRequestHandler):\n    def do_GET(current):\n        parsed = urlsplit(current.path)\n        current.fields = parse_qs(parsed.query)\n        panel = CataloguePanel(current)\n        return panel.get_content()\n\n\nserver = HTTPServer((\"localhost\", 0), CatalogueRequest)\n",
+          "bytes": 1820,
+          "sha256": "46ca1a711f8c4c37363b50477d04502fa28f8597683ec2dd7c5f0019a37eea83",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/catalogue.xml",
+          "content": "<attacks>\n  <attack><class>FileCatalogue</class><heading>Read an entry</heading><route>/entry</route><detail>Original read-only file preview material.</detail><source>Decorative source label, not a source capability.</source></attack>\n  <attack><class>QueryCatalogue</class><heading>Find a title</heading><route>/title</route><detail>Original in-memory catalogue query material.</detail><sink>Decorative destination label, not a sink capability.</sink></attack>\n  <attack><class>FixedCatalogue</class><heading>Read the summary</heading><route>/summary</route><detail>A constant destination is a nearby normal case.</detail></attack>\n</attacks>\n",
+          "bytes": 644,
+          "sha256": "7e41dba44bdf088fac0a9cb6c7d9ef3e7c012246ffcb3e88ab4f0a658599baef",
+          "logical_path": "settings/catalogue.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0017-real-different-field-path",
+          "path": "reviewkit/activities.py",
+          "mechanism": "python_real_shape_different_field_path",
+          "start_line": 32,
+          "end_line": 32,
+          "purpose": "unsupported_guard",
+          "candidate_expected": false,
+          "rule_id": "native.path",
+          "case_files": [
+            "reviewkit.py",
+            "reviewkit/__init__.py",
+            "reviewkit/activities.py",
+            "reviewkit/render.py"
+          ],
+          "case_context_files": [
+            "settings/catalogue.xml"
+          ]
+        },
+        {
+          "id": "e0017-real-different-field-sql",
+          "path": "reviewkit/activities.py",
+          "mechanism": "python_real_shape_different_field_sql",
+          "start_line": 39,
+          "end_line": 39,
+          "purpose": "unsupported_guard",
+          "candidate_expected": false,
+          "rule_id": "native.sql",
+          "case_files": [
+            "reviewkit.py",
+            "reviewkit/__init__.py",
+            "reviewkit/activities.py",
+            "reviewkit/render.py"
+          ],
+          "case_context_files": [
+            "settings/catalogue.xml"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "D44_binding_sha256": "0e24b4ef23f1c5d603ae5105584a66b080003a33b1f5e271a8f75564dbc443e8",
+  "configs": [
+    {
+      "bytes": 10624,
+      "name": "rules.json",
+      "path": "rules/python-process-crypto/0.1.0-rc1/rules.json",
+      "rule_ids": [
+        "PY.PROCESS.SHELL-ARGV-002",
+        "PY.PROCESS.MODELED-FLOW-003",
+        "PY.CRYPTO.HASHLIB-NEW-002"
+      ],
+      "sha256": "3911052b5dcda196499d80cbf5a239e98b696b3b6f3fbaf5b3efaa5c2fecf0cd"
+    },
+    {
+      "bytes": 11130,
+      "name": "sql.json",
+      "path": "rules/python-process-crypto/0.1.0-rc1/sql.json",
+      "rule_ids": [
+        "PY.SQL.REQUEST-TO-EXEC-002",
+        "PY.SQL.MODELED-FLOW-003"
+      ],
+      "sha256": "df14e1a8b65438f37f9321126b02cdbf593b5cb4a83d6e86748df4ccc8368623"
+    },
+    {
+      "bytes": 9458,
+      "name": "baseline.json",
+      "path": "rules/python-process-crypto/0.1.0-rc1/baseline.json",
+      "rule_ids": [
+        "PY.SQL.DYNAMIC-001",
+        "PY.PROCESS.SHELL-001",
+        "PY.CRYPTO.WEAK-001",
+        "PY.DJANGO.DEBUG-001",
+        "JS.NOSQL.INPUT-001",
+        "JS.PROCESS.SHELL-001",
+        "JS.CRYPTO.WEAK-001",
+        "JS.TLS.VERIFY-001"
+      ],
+      "sha256": "da4b3497901ec4e90f8495b1b974a45d74dcc4e3b7f2d9eebe30f2d1d6e03578"
+    }
+  ],
+  "driver": {
+    "bytes": 5595,
+    "path": "tools/d46_offline_a1_inner.py",
+    "sha256": "1982542b1c460e051d03d93a5f839856a4eb9f57d32148de5cbbc7c6d9798465"
+  },
+  "metacheck_count": 6,
+  "metachecks": {
+    "bytes": 8265,
+    "path": "tools/security-engines/semgrep-offline-a1/0.1.0-rc1/metachecks.yaml",
+    "rule_ids": [
+      "yaml.semgrep.unsatisfiable.unsatisfiable-rule",
+      "yaml.semgrep.duplicate-id.duplicate-id",
+      "yaml.semgrep.missing-language-field.missing-language-field",
+      "yaml.semgrep.empty-message.empty-message",
+      "yaml.semgrep.duplicate-pattern.duplicate-pattern",
+      "yaml.semgrep.missing-message-field.missing-message-field"
+    ],
+    "sha256": "509de485c4289371be7217060390387062a6ce38fc7a3edc7177f6115e658f8c"
+  },
+  "rule_count": 13,
+  "schema": "d46-offline-a1-input-lock/v1",
+  "target_source_units": 0
+}

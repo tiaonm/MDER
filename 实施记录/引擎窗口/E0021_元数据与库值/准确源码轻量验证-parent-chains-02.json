@@ -1,0 +1,685 @@
+{
+  "parent_composition_sha256": "4db5e9e15d4d7667fa0c05ca7245855f11e374247525883981a91d7d9c292f61",
+  "parent_only": true,
+  "author_members": {},
+  "loaded": [
+    {
+      "module": "security_engine.versions",
+      "member": "security_engine/versions.py",
+      "sha256": "14eaf3dc5e8003eba64084c960a56748a9b31dfa79beda0794ac9d919e39d8d3",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine",
+      "member": "security_engine/__init__.py",
+      "sha256": "2319681352f4aea5034cefbdf875b6a63e7e4dd967cd5a5b51bf57a76839eb32",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.development",
+      "member": "security_engine/development/__init__.py",
+      "sha256": "d3bbba7df1bb005b21ed4225411917f8972514a08b10a4cf6d9ad9c658e8c2c5",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules",
+      "member": "security_engine/rules/__init__.py",
+      "sha256": "f900b71bad2196dd6a8a8a71325165841af15cb6872e8d1bb89bf627f053f26e",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.versions",
+      "member": "engine_protocol/versions.py",
+      "sha256": "407133849252ba803b702073ee7f8143f07aaf93eb404144b9ceba138c993f74",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.errors",
+      "member": "engine_protocol/errors.py",
+      "sha256": "1323690520412754d1fbf23aaa2b68bb8fdba74bbd41e460ec80a03705c49237",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.canonical",
+      "member": "engine_protocol/canonical.py",
+      "sha256": "c70703ad400cb1f4877c711f1d65ca8b758321295dee85d0a722570814ba7164",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.bindings",
+      "member": "engine_protocol/bindings.py",
+      "sha256": "6ef0cc4357691dc6b5bfc37de4d3bf296a522019d06bea5c2a5a5d8be24a09e4",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.schema_registry",
+      "member": "engine_protocol/schema_registry.py",
+      "sha256": "2385277c3a52df9aff0ad4c9a2ca2bb77ed4af288ddb445b304c9d9d2219938e",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.references",
+      "member": "engine_protocol/references.py",
+      "sha256": "3f0f0685bd5ee8b7c30af56f22b0c59a3cd43b84ddf64c6250f1ad80f4c5f246",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.sources",
+      "member": "engine_protocol/sources.py",
+      "sha256": "3baa5fbc8c4ca49e073bcabc9379bb3ae6d8953670115df5132a04f128ac1a48",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.jobs",
+      "member": "engine_protocol/jobs.py",
+      "sha256": "c0edf37b6cc5492a06ec4e876aace0592441c41724783096a2defe5019396e7a",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.coverage",
+      "member": "engine_protocol/coverage.py",
+      "sha256": "7ab4789d0cdb5d3772195e243b6361b68e464583d90df7210e49877f802cc62f",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.artifacts",
+      "member": "engine_protocol/artifacts.py",
+      "sha256": "21405e84deafb80b3145cf541036624f09b9dd1d3f5d6da660ae2d01497588e6",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.facts",
+      "member": "engine_protocol/facts.py",
+      "sha256": "cc3511c3f9a73a637e4887d9af8c54f608f56b75d9e133c13b5a721282770038",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.cancellation",
+      "member": "engine_protocol/cancellation.py",
+      "sha256": "c756e13c689dff8debe73c9bcdfa9b310081b676e736e6fcda4115a8156ea6a7",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.events",
+      "member": "engine_protocol/events.py",
+      "sha256": "9feb59107569e90996015f0cd37e8cbfb88ac0b3dce2141f098359517da75c4c",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol",
+      "member": "engine_protocol/__init__.py",
+      "sha256": "4246e2cfa668c0463a811e7b7e894d489d991d6c2f51c92da3224b643a9c8f50",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.rules",
+      "member": "engine_protocol/rules/__init__.py",
+      "sha256": "65c2c795b7eeddd19c9171d42612e0d8a558d9e6d5912bd983a8344153b3fabf",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.catalog",
+      "member": "security_engine/rules/catalog.py",
+      "sha256": "3ac48794addd95009f63f0a42e5a1a89146ea7c5a94a8c3a8d2c202629daa00c",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.development.catalogue",
+      "member": "security_engine/development/catalogue.py",
+      "sha256": "d694e4b2eaa96dbce31ea102d2b5d384b98ab6e4ded4bce6a244db7f3f43ea09",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.development.catalogue_i3",
+      "member": "security_engine/development/catalogue_i3.py",
+      "sha256": "e67f11a24d2aa35101f9058b91f2979597fb7a84336da76188c7e7acb8b07398",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.semantics.versions",
+      "member": "security_engine/semantics/versions.py",
+      "sha256": "0674f4c58eb405b14b1458bf80151207b8599e27aed700971def97c5c58dd406",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.semantics",
+      "member": "security_engine/semantics/__init__.py",
+      "sha256": "66f7d0e31cc8497cc4e81e758dabecd748d31fc8cc10a1021a224a8e9124c01c",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.semantics.ir",
+      "member": "security_engine/semantics/ir.py",
+      "sha256": "6c470bd90e9be6f8b74e260115067463982d95db23316601220a5c845b22055a",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.semantics.limits",
+      "member": "security_engine/semantics/limits.py",
+      "sha256": "6a039cd8437e18e88efef385652f7ef1d6c75c8883a554167dea233c431a9d32",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.semantics.domain",
+      "member": "security_engine/semantics/domain.py",
+      "sha256": "e56e85f0cc623ef976c82a9589f66842685207519de44470e731e0638ec4173d",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.semantics.bindings",
+      "member": "security_engine/semantics/bindings.py",
+      "sha256": "68a216a822db3b8eb89cd16a2ae5eddd643a736f251645b6f3e13fa34236d2b8",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.diagnostics",
+      "member": "security_engine/diagnostics.py",
+      "sha256": "e8c41dc3dd040a6cccf9bf612818bc76549fe1186378dc8000ee410436411497",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.bindings",
+      "member": "security_engine/rules/bindings.py",
+      "sha256": "1bc38f41f20fa6adbab8488205eb6b62496124b4cec547f5651dacffec08f07f",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.config_inputs",
+      "member": "security_engine/rules/config_inputs.py",
+      "sha256": "e31b53e6f5389813ee7f442c35386e7c9c7e4c9c210adfaf1e45ddf38f1fc578",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.semantics.calls",
+      "member": "security_engine/semantics/calls.py",
+      "sha256": "7ad2cf9f9274cb4a09ef8e60ae143992dcc3138970d7f2e0861e528ffdec6035",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.semantics.transfer",
+      "member": "security_engine/semantics/transfer.py",
+      "sha256": "c343f166f97c009acb3754955a6548f8a8063fc58ad014f5a409e75b477b332a",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.semantics.models",
+      "member": "security_engine/semantics/models.py",
+      "sha256": "0ddfd4c3e7969ba9c1339f89c4c03be04d6c266f071d094cf697e78bedcd2002",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.semantics.cfg",
+      "member": "security_engine/semantics/cfg.py",
+      "sha256": "2fc8b38a2b125a32196e7857bdb93b2d510c93602d0a6191aef6541b32682529",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.semantics.completion",
+      "member": "security_engine/semantics/completion.py",
+      "sha256": "0621921ca9adb11381016e1b145d6fe5a175171ce18847d6f9c2f32536e95c12",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.semantics.solver",
+      "member": "security_engine/semantics/solver.py",
+      "sha256": "c1787143ea15351ac5a27c0810f664a65b5956a589abad562946b05c720d00d7",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.semantics.summaries",
+      "member": "security_engine/semantics/summaries.py",
+      "sha256": "544aa5d2833173063e5c1a3b24abb1f1a37cb239b3865ca84e010f4dac58b9df",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic.versions",
+      "member": "engine_protocol/semantic/versions.py",
+      "sha256": "6d4ec373b1212bb6b4dbb8cf402a4f040dad7f337d039dc9c63435cc6deb4b64",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic.errors",
+      "member": "engine_protocol/semantic/errors.py",
+      "sha256": "ee58d37b06f1b9fd7861193abc0919471dd90317658cd9b0c56c6274bc1b1186",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic.records",
+      "member": "engine_protocol/semantic/records.py",
+      "sha256": "f6676ab8291f9c5981bbe554312cd0b308ddc7168167107a841718d68692c7f4",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic.schema_registry",
+      "member": "engine_protocol/semantic/schema_registry.py",
+      "sha256": "01de2c14653433106650d2b9ce4b41bf6753c9f50ea76e433214165ffc92fe6e",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic.references",
+      "member": "engine_protocol/semantic/references.py",
+      "sha256": "b49e6ed5465e0e741b19156b82ba914414f8394c199d45bec251dea88016afdf",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic.manifests",
+      "member": "engine_protocol/semantic/manifests.py",
+      "sha256": "ba2b8051a7337363845693882fc977b985c745470be9c6346fdd92d5d6124d16",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic.models",
+      "member": "engine_protocol/semantic/models.py",
+      "sha256": "f9bdd9765848aa7131f9a475f813f8e014bdd407085bf2c99d6e919d6c7ad295",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic.legacy_b1",
+      "member": "engine_protocol/semantic/legacy_b1.py",
+      "sha256": "aea330f5bd97c2f807e3cc5291d72830e1a4f0428e2e89b3064cdbe5aa81c32a",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic.admission",
+      "member": "engine_protocol/semantic/admission.py",
+      "sha256": "5d46fcd0694a717b0b84a785c10f8ba80ec158fbf6d8ceee564be12a7a077724",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic.artifacts",
+      "member": "engine_protocol/semantic/artifacts.py",
+      "sha256": "87338b67096bc4eeb2de89400a519cc4b9b2b9d9ea94d0e01af9469b5089c968",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic.coverage",
+      "member": "engine_protocol/semantic/coverage.py",
+      "sha256": "3272231fb616f352825fe28c52f912ca4b103d7a97e215998f6e2110cfa07e48",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic.evidence",
+      "member": "engine_protocol/semantic/evidence.py",
+      "sha256": "943eca804e953e19289bde157b6556cc8afc757e3ac6a3fa8a41e88911c7f6d8",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic.events",
+      "member": "engine_protocol/semantic/events.py",
+      "sha256": "63743af15102bd1118181eb690707c85430cfdb7f5690dd4664c6e8db625dbfa",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic.cancellation",
+      "member": "engine_protocol/semantic/cancellation.py",
+      "sha256": "ec42f108a2f6fe34cb75f5910323bce0aa3c095a4c3067be17da816f40f02009",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic",
+      "member": "engine_protocol/semantic/__init__.py",
+      "sha256": "defab77b25ab326932445a12264d5bdb1c5e88294f0101d367a52f02bdf70528",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic_revision1.versions",
+      "member": "engine_protocol/semantic_revision1/versions.py",
+      "sha256": "052b695632642c0b37c1a842a557d96cdeed3ce90a4bb0539c30ff517b07bd2d",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic_revision1.evidence",
+      "member": "engine_protocol/semantic_revision1/evidence.py",
+      "sha256": "65236336f58de35f0937a7933e9bcb84340f00b40a1bc25a78e26fa77e4d916c",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic_revision1.artifacts",
+      "member": "engine_protocol/semantic_revision1/artifacts.py",
+      "sha256": "d2096128ee93a2f3ffc85f3661b8319083adafd05ad39e9ec2d7271f499b15f4",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic_revision1",
+      "member": "engine_protocol/semantic_revision1/__init__.py",
+      "sha256": "9b6935832f85e681903b8dbfa17f240ac0c5a2f22110d60a173f0fb1208ae76e",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.semantics.bridge_versions",
+      "member": "security_engine/semantics/bridge_versions.py",
+      "sha256": "91941d621c3063db9a2ca3f0e7301e61600b965f64c2f080dd9bee5efb77aec1",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.semantics.identity_bridge",
+      "member": "security_engine/semantics/identity_bridge.py",
+      "sha256": "96607a6218d99be6346e2d741f977d47a99decbbf7959d2c6428afddb575caa6",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.semantics.summaries_e2b_v1",
+      "member": "security_engine/semantics/summaries_e2b_v1.py",
+      "sha256": "34190066236d3a11285b1079eb7fde5fb6070cc52519742f193563692427062f",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.solver",
+      "member": "security_engine/rules/solver.py",
+      "sha256": "e11d496e6a7c14079a07f4437452b508c92a91c5ee23b9bbc26c37a0a489d55f",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.arguments",
+      "member": "security_engine/rules/arguments.py",
+      "sha256": "ad76f95745cc3bc979b4c7afbe7aea1a9be427edee5cbc9ecc01cf60aeeaafbd",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.path_effects",
+      "member": "security_engine/rules/path_effects.py",
+      "sha256": "20e694cb0cc41ead36d4cb059617cc311ca98e41f628a6af43a71c197a1b3b37",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.string_effects",
+      "member": "security_engine/rules/string_effects.py",
+      "sha256": "51cd639927cf1b6b2eb21a0e571236b26c294450a7cc79cb29a7a9f163cb5954",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.engine",
+      "member": "security_engine/rules/engine.py",
+      "sha256": "f640db8d44b234bed30ee39506c9540d733ac9fbf186837eaed70ef8370916af",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.usage_arguments",
+      "member": "security_engine/rules/usage_arguments.py",
+      "sha256": "2c647aafc16cbfb997f978f15716c41ec375e8daf5cd28bdfa31329412caec69",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.evidence",
+      "member": "security_engine/rules/evidence.py",
+      "sha256": "18c8c6b26d996c2836f933bb63f6c73da64efcf2632c7816f4f41e9ff0784bb0",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.python_http",
+      "member": "security_engine/rules/python_http.py",
+      "sha256": "11d6c0266c1f0546a422b94fa5f4b05555a966cea1cfb00f5c60f6ab4eadc2d3",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.project",
+      "member": "security_engine/project/__init__.py",
+      "sha256": "14579ad81280c3b7dc6ef5c81adbe81c7c3322fb5cbe39636173584afd867e4e",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.project",
+      "member": "engine_protocol/project/__init__.py",
+      "sha256": "55c78ec46573e2809da7841fdeb3e5b9106f4df0290bdb3c989c0b2d7c8e123a",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.project.planner",
+      "member": "security_engine/project/planner.py",
+      "sha256": "e6e6fd02184d935570731c0f24cbd53e08eeb62413b599a010dd9b3ec4e88173",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.project.redaction",
+      "member": "engine_protocol/project/redaction.py",
+      "sha256": "1972ddb4b31a1c5d0eaa20347711f201651eb776cc0465bf073c24c4ff096d80",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.project.context",
+      "member": "security_engine/project/context.py",
+      "sha256": "77ccf13c058a987f18b2792fc37c8bcc8a6b0276d07b977ddd8f76d1fa329b11",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.project.build",
+      "member": "security_engine/project/build.py",
+      "sha256": "95138ede483e98bfbdf2ea9a9832aa2d99f8927664318c158d44acfb82a218aa",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.python_dispatch",
+      "member": "security_engine/rules/python_dispatch.py",
+      "sha256": "fb1bd8ea74b567de58cc975ce509456a63509a65f1e1e7133e40bb2529d1e88b",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.limits",
+      "member": "security_engine/limits.py",
+      "sha256": "ff9cf5d31a91c0cee9f2880d09d9686846ad6aa46964d5ffab2d322b3b70f525",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.source",
+      "member": "security_engine/source.py",
+      "sha256": "6ed3e1d35351459439119d7eda4a6b0882a6ba3ee2116124e3d82757db507b7b",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.python_relations",
+      "member": "security_engine/rules/python_relations.py",
+      "sha256": "decf3dd14e108c54c96e77bf3f5420c4d29cc5330ce9f1cd2dca6bc87d3a2a29",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.commonjs",
+      "member": "security_engine/rules/commonjs.py",
+      "sha256": "c6c0f7096ffdcec4bea2cf032776ea05838c1ac3f462bc8d0ab99881301c3cad",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.api_mutations",
+      "member": "security_engine/rules/api_mutations.py",
+      "sha256": "8150a0bcef04b5e164a61f363ac2c94b154fcecf771c179f73739acb14c102ca",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.semantics.static_exports",
+      "member": "security_engine/semantics/static_exports.py",
+      "sha256": "a5ab721771ade7d0a1374a95b1aca20e7e7b22cea6727b5cdf0a7671419cb79d",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.python_instances",
+      "member": "security_engine/rules/python_instances.py",
+      "sha256": "ed17c27893d1128037e9a39869370c2656748b460cb96de5f2f02aed88ec0e10",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.js_links",
+      "member": "security_engine/rules/js_links.py",
+      "sha256": "7b601de0ef40e374fca68e263ccc8e2ddb581ae42bbae0a3030a3ada5e15b0d6",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.capabilities",
+      "member": "security_engine/rules/capabilities.py",
+      "sha256": "7f7ef4a497ebecfa383e6ef65209b8e9cd84c88684b53a648ccebff7ead4083e",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.commonjs_objects",
+      "member": "security_engine/rules/commonjs_objects.py",
+      "sha256": "b031415b77f39541a47cf849f722ae960c548e80ef54a760ef42fdcc31266291",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.possible_receivers",
+      "member": "security_engine/rules/possible_receivers.py",
+      "sha256": "3d8cec13a7eb1fda170443dbfd07db2cb4fc98e8d65b9c6069c55b3154c30703",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.parameter_bindings",
+      "member": "security_engine/rules/parameter_bindings.py",
+      "sha256": "8c19cb0c68847b33967c4349e787d3a4d6f40957044bf3dba3a774ba5fd68d43",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.python_slots",
+      "member": "security_engine/rules/python_slots.py",
+      "sha256": "6ad7ad3256272ae91dc20c5a66af7a0ff9e55eb97dcc76d4227f46ee31b9dee7",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.library_bindings",
+      "member": "security_engine/rules/library_bindings.py",
+      "sha256": "d80569d716c4ef2c75f19ee9d04243a72c2c9ac4d1ea606eb292c7483ab99990",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.xml_scalar_fields",
+      "member": "security_engine/rules/xml_scalar_fields.py",
+      "sha256": "5ad7939264a245de3e090f36bc025aa20b3f0323b4f4d50632ec9540d596ac19",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.slot_values",
+      "member": "security_engine/rules/slot_values.py",
+      "sha256": "b84bd40ab9bcbecf12c6898eb9118a275dbc183fc0d11d8293e17c155cd5a0cc",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.parameter_values",
+      "member": "security_engine/rules/parameter_values.py",
+      "sha256": "292a1d572615bac8ecf3d3756d0b7cf1055f37f8a47dd17956a96eba174845b9",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.parameter_ops",
+      "member": "security_engine/rules/parameter_ops.py",
+      "sha256": "7bb18eb314923053d16b9fd22650ff4768f02bd675301311139ea5a736382b2f",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.library_values",
+      "member": "security_engine/rules/library_values.py",
+      "sha256": "063154a9ed913fc3f73b77f6e5d515682fe311451396be16ce719716bdc6a769",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.python_builtins",
+      "member": "security_engine/rules/python_builtins.py",
+      "sha256": "ba1c87527464eb295a01fdda3a82ac90aaa3010cba0a59e240fd0cabf674d2c6",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.stdlib_values",
+      "member": "security_engine/rules/stdlib_values.py",
+      "sha256": "d94505c7b4575af7b1665693852ef6b2e2513ab13e3629a8795333f3ca4568d5",
+      "owner": "D146_frozen_member"
+    }
+  ],
+  "author_test_sources": {
+    "verification.e0021_metadata_values": {
+      "path": "C:/Users/hegua/Documents/ChatGPT/测试/tests/verification/e0021_metadata_values/__init__.py",
+      "bytes": 66,
+      "sha256": "e412d83ccf3a3d09c08faca90e4a9a06b558b777a427076a5d0a21a758c9d0a0"
+    },
+    "verification.security_engine_v2": {
+      "path": "C:/Users/hegua/Documents/ChatGPT/测试/tests/verification/security_engine_v2/__init__.py",
+      "bytes": 89,
+      "sha256": "737364ff00a438533a9c74c1eed7cfcf22a48cdebd2453326c9828235494300a"
+    },
+    "verification.security_engine_v2.e0009": {
+      "path": "C:/Users/hegua/Documents/ChatGPT/测试/tests/verification/security_engine_v2/e0009/__init__.py",
+      "bytes": 89,
+      "sha256": "f0f10dfe03bb2c4fa9407c09fae1c35fbd2d3382c6c789ef51f6eab6b6b4a86a"
+    },
+    "verification.security_engine_v2.e0009.frozen_projection": {
+      "path": "C:/Users/hegua/Documents/ChatGPT/测试/tests/verification/security_engine_v2/e0009/frozen_projection.py",
+      "bytes": 5267,
+      "sha256": "13666018fbb55acd3cf11694921af9ff6c21ae13843d7c7414c6366ed69be9c6"
+    },
+    "verification.e0021_metadata_values.frozen_projection": {
+      "path": "C:/Users/hegua/Documents/ChatGPT/测试/tests/verification/e0021_metadata_values/frozen_projection.py",
+      "bytes": 2016,
+      "sha256": "3252b278d278ae8c1d40fceb6aeb2cc5c195726b63063f525629b32b5583bf44"
+    },
+    "verification.e0020_parameter_identity": {
+      "path": "C:/Users/hegua/Documents/ChatGPT/测试/tests/verification/e0020_parameter_identity/__init__.py",
+      "bytes": 66,
+      "sha256": "626628f50c448d71b4f3ef225e76b570d629864f50906496b923e2d445eb5d3c"
+    },
+    "verification.e0017_python_flow": {
+      "path": "C:/Users/hegua/Documents/ChatGPT/测试/tests/verification/e0017_python_flow/__init__.py",
+      "bytes": 66,
+      "sha256": "72493b3e2c059d7d0ebdb79803bbcf3792a6db4ab8725d388b3be8bc9d1d4e48"
+    },
+    "verification.e0016_semantics": {
+      "path": "C:/Users/hegua/Documents/ChatGPT/测试/tests/verification/e0016_semantics/__init__.py",
+      "bytes": 66,
+      "sha256": "b0eed5330d5e2a196a5c3d6bf110e13fe5a64137b5f19fc4b613643f755261f3"
+    },
+    "verification.security_engine_v2.e0007": {
+      "path": "C:/Users/hegua/Documents/ChatGPT/测试/tests/verification/security_engine_v2/e0007/__init__.py",
+      "bytes": 93,
+      "sha256": "e6577677ae6147126ed5e471d2432f3a5139b811353eb6698db87c7b7d013fa1"
+    },
+    "verification.security_engine_v2.e0007.support": {
+      "path": "C:/Users/hegua/Documents/ChatGPT/测试/tests/verification/security_engine_v2/e0007/support.py",
+      "bytes": 4029,
+      "sha256": "e1edfb6b4fd652062bfb948019358272089398f773f4ad24b79932de66ea54ad"
+    },
+    "verification.e0016_semantics.test_python_dispatch": {
+      "path": "C:/Users/hegua/Documents/ChatGPT/测试/tests/verification/e0016_semantics/test_python_dispatch.py",
+      "bytes": 19108,
+      "sha256": "b3d20620a5e29501f4b8382bb24e1426ba5f9e6ae0f918491fbed04167d52c67"
+    },
+    "verification.e0017_python_flow.test_real_shapes": {
+      "path": "C:/Users/hegua/Documents/ChatGPT/测试/tests/verification/e0017_python_flow/test_real_shapes.py",
+      "bytes": 21663,
+      "sha256": "7d330f1de18207e5640478876f8b1165c01ad8b4b2cccb97cebb2d364e30c10c"
+    },
+    "verification.e0020_parameter_identity.prepare_identity_materials": {
+      "path": "C:/Users/hegua/Documents/ChatGPT/测试/tests/verification/e0020_parameter_identity/prepare_identity_materials.py",
+      "bytes": 11920,
+      "sha256": "68be3d2e0f84df1dabf6e4bb4b3001a4c2b17bb5e2ed49589bbe503547f11fdd"
+    },
+    "verification.e0020_parameter_identity.test_real_prefixes": {
+      "path": "C:/Users/hegua/Documents/ChatGPT/测试/tests/verification/e0020_parameter_identity/test_real_prefixes.py",
+      "bytes": 17898,
+      "sha256": "2e105a520ac3cb57a92a0a63167be34966cca64cef362b5b9d628a1c3be33857"
+    },
+    "verification.e0021_metadata_values.prepare_metadata_materials": {
+      "path": "C:/Users/hegua/Documents/ChatGPT/测试/tests/verification/e0021_metadata_values/prepare_metadata_materials.py",
+      "bytes": 9517,
+      "sha256": "e37266aa875b3a2ff046efcaba765b8de12a274432f04e7fbc6046293a68bfa5"
+    },
+    "verification.e0021_metadata_values.test_real_chains": {
+      "path": "C:/Users/hegua/Documents/ChatGPT/测试/tests/verification/e0021_metadata_values/test_real_chains.py",
+      "bytes": 18638,
+      "sha256": "bdb50e9f77294536af418985eee33bf9661a5d3ac1e55cb36b9c6e530de0aec2"
+    }
+  },
+  "new": {
+    "run": 12,
+    "failures": [
+      [
+        "verification.e0021_metadata_values.test_real_chains.FullMetadataChainChecks.test_forwarding_constructor_override_cli_metadata_then_strict_join_has_actual_source",
+        "Traceback (most recent call last):\n  File \"C:\\Users\\hegua\\Documents\\ChatGPT\\测试\\tests\\verification\\e0021_metadata_values\\test_real_chains.py\", line 197, in test_forwarding_constructor_override_cli_metadata_then_strict_join_has_actual_source\n    self.assert_source(data)\n  File \"C:\\Users\\hegua\\Documents\\ChatGPT\\测试\\tests\\verification\\e0021_metadata_values\\test_real_chains.py\", line 172, in assert_source\n    self.assertTrue(actual, '需要原读取token的真实非空候选与证据\\n'\nAssertionError: [] is not true : 需要原读取token的真实非空候选与证据\n{\"candidate_count\":0,\"counts_before_display_limit\":{\"sinks\":3,\"steps\":41,\"typed\":2},\"function_id\":\"catalogue/actions.py:class:SelectedEntry:method:preview\",\"gaps\":[\"catalogue/actions.py:catalogue/actions.py:x:124:string_join_element_type_unknown\"],\"sinks\":[{\"args\":[{\"points\":[\"*\"],\"sources\":[\"*\"],\"types\":[],\"unknowns\":[\"string_join_element_type_unknown\"]},{\"points\":[],\"sources\":[],\"types\":[\"bool\"],\"unknowns\":[]}],\"context\":[\"catalogue/actions.py:x:24\",\"sig.747e93a66c4bbf49e57085a0fdb1bf9d3df770d3788f993e93240512ef538935\"],\"model\":\"e-i3.python-check-output\",\"site\":\"catalogue/actions.py:x:124\",\"state_unknowns\":[\"operator_effect_unknown\",\"parameter_container_identity_or_escape_unknown\",\"parameter_index_receiver_unknown\",\"property_access_unknown\",\"truthiness_effect_unknown\"]},{\"args\":[{\"points\":[\"*\"],\"sources\":[\"*\"],\"types\":[],\"unknowns\":[\"string_join_element_type_unknown\"]},{\"points\":[],\"sources\":[],\"types\":[\"bool\"],\"unknowns\":[]}],\"context\":[\"sig.1fc5999a86ff971752a8ee98c75f1e79478a1824845127fd40d643630e061e0c\"],\"model\":\"e-i3.python-check-output\",\"site\":\"catalogue/actions.py:x:124\",\"state_unknowns\":[\"operator_effect_unknown\",\"parameter_container_identity_or_escape_unknown\",\"parameter_index_receiver_unknown\",\"property_access_unknown\",\"truthiness_effect_unknown\"]},{\"args\":[{\"points\":[\"*\"],\"sources\":[\"*\"],\"types\":[],\"unknowns\":[\"string_join_element_type_unknown\"]},{\"points\":[],\"sources\":[],\"types\":[\"bool\"],\"unknowns\":[]}],\"context\":[\"catalogue/http_ui.py:x:87\",\"catalogue/actions.py:x:24\",\"sig.d1301ed6c3058c11857e085c04954387eea3fecee91edaa8bdcabb2b670c7b49\"],\"model\":\"e-i3.python-check-output\",\"site\":\"catalogue/actions.py:x:124\",\"state_unknowns\":[\"operator_effect_unknown\",\"parameter_container_identity_or_escape_unknown\",\"parameter_index_receiver_unknown\",\"plain_slot_receiver_or_prior_effect_unknown\",\"property_access_unknown\",\"truthiness_effect_unknown\"]}],\"source_id\":\"catalogue/actions.py:x:112\",\"typed_slots\":[{\"id\":\"catalogue/actions.py:x:72\",\"labels\":[\"slot-v1\",\"object\",\"python.http_parameter_storage\",\"python_slot_authority.27e3ebab766174608222244116f6d2b6e58d054527f30988f06666ca1d8cfbac\",\"params\",\"http.server.request\",\"catalogue/http_ui.py:class:ReaderHandler\"],\"line\":32,\"operation\":\"rule_plain_slot\"},{\"id\":\"catalogue/actions.py:x:76\",\"labels\":[\"slot-v1\",\"scalar\",\"int\",\"python_slot_authority.2b0fd419d9643bec49efb5d12db4fe4d1573022dca8194739b3e5af1ea504e3f\",\"level\",\"http.server.request\",\"catalogue/http_ui.py:class:ReaderHandler\"],\"line\":33,\"operation\":\"rule_plain_slot\"}],\"unknown_or_slot_steps\":[{\"id\":\"proof.39cf0819b664e7a4baede7c7fd7075646d8e19306f8fb13baf778ff2b3534cac\",\"line\":33,\"operation\":\"rule_plain_slot\",\"sources\":[],\"unknowns\":[]},{\"id\":\"proof.b1238de7c3daea6d53ce5a4f081a4ad0a8cc776a318d37f435d222c913e24dfc\",\"line\":34,\"operation\":\"field\",\"sources\":[\"*\"],\"unknowns\":[\"property_access_unknown\"]},{\"id\":\"proof.97b2da2b26ce0d23c95c1ea83de10444146f24a0689e9b6481d30ecccc76c61f\",\"line\":34,\"operation\":\"field\",\"sources\":[\"*\"],\"unknowns\":[\"property_access_unknown\"]},{\"id\":\"proof.b885de2c683335c7def95350184bea592eeceaf6290185e7ba2b06f5f83b4291\",\"line\":34,\"operation\":\"call\",\"sources\":[\"*\"],\"unknowns\":[\"string_format_object_conversion_unknown\"]},{\"id\":\"proof.9142696c9dd15eac4830dd87d76d59bca847f017e406847d26979adbb1944e66\",\"line\":34,\"operation\":\"assign\",\"sources\":[\"*\"],\"unknowns\":[\"string_format_object_conversion_unknown\"]},{\"id\":\"proof.585e75d1489eb455f1ff56f5bf7eda57acfb95f02978fa61890ca4dd6fbc5bdf\",\"line\":37,\"operation\":\"rule_python_compare\",\"sources\":[\"*\"],\"unknowns\":[\"operator_effect_unknown\",\"operator_types_unknown\"]},{\"id\":\"proof.be1edc8a91272bbeec64f38282b35bf8af7c62f63369d7a805837feba1a5f379\",\"line\":38,\"operation\":\"name\",\"sources\":[\"*\"],\"unknowns\":[\"missing_or_external_module\"]},{\"id\":\"proof.345274223864a5e19be7829dcb38d47ca3c13e37c6f62cd25e172304a86cf634\",\"line\":39,\"operation\":\"rule_parameter_access\",\"sources\":[\"*\"],\"unknowns\":[\"parameter_container_identity_or_escape_unknown\",\"parameter_index_receiver_unknown\"]},{\"id\":\"proof.f6f4563857542079717f8c39e3e76137a1b98899e7de2af3262c078237681d9e\",\"line\":39,\"operation\":\"assign\",\"sources\":[\"*\"],\"unknowns\":[\"parameter_container_identity_or_escape_unknown\",\"parameter_index_receiver_unknown\"]},{\"id\":\"proof.1e150cb1e020ec4842c2b1e9d3962aed98f03d4e00b79393039c68dda5bc4347\",\"line\":40,\"operation\":\"name\",\"sources\":[\"*\"],\"unknowns\":[\"parameter_container_identity_or_escape_unknown\",\"parameter_index_receiver_unknown\"]},{\"id\":\"proof.e9b478ada515c24198ca0f3ff47020b849da13ae45d40ee3a15f93e20368fb88\",\"line\":40,\"operation\":\"call\",\"sources\":[\"*\"],\"unknowns\":[\"string_join_element_type_unknown\"]},{\"id\":\"proof.acaf195fb885bf69fd6ed1646eee6197836b394772f38c8c00634925a7c223eb\",\"line\":33,\"operation\":\"rule_plain_slot\",\"sources\":[],\"unknowns\":[]},{\"id\":\"proof.d6d4ca36709bd7df9887c8b827537357cbdfc0f33e6f10690ed246c1bdf31a21\",\"line\":34,\"operation\":\"field\",\"sources\":[\"*\"],\"unknowns\":[\"property_access_unknown\"]},{\"id\":\"proof.ec9df21d28d006bfda4baea485e3666b794572aebf225fb24d6aefa95d29ae0b\",\"line\":34,\"operation\":\"field\",\"sources\":[\"*\"],\"unknowns\":[\"property_access_unknown\"]},{\"id\":\"proof.2133890e599a3242c82c39ac1d109008b94d387f4ed59c9e278c33af14254300\",\"line\":34,\"operation\":\"call\",\"sources\":[\"*\"],\"unknowns\":[\"string_format_object_conversion_unknown\"]},{\"id\":\"proof.05df266659df4435881c1a42a4689490de796c6b10aefafc6f7d4d8c27c07bfd\",\"line\":34,\"operation\":\"assign\",\"sources\":[\"*\"],\"unknowns\":[\"string_format_object_conversion_unknown\"]}]}\n"
+      ],
+      [
+        "verification.e0021_metadata_values.test_real_chains.FullMetadataChainChecks.test_other_httpstatus_consumer_does_not_poison_cookie_keys_native_regex_sql",
+        "Traceback (most recent call last):\n  File \"C:\\Users\\hegua\\Documents\\ChatGPT\\测试\\tests\\verification\\e0021_metadata_values\\test_real_chains.py\", line 210, in test_other_httpstatus_consumer_does_not_poison_cookie_keys_native_regex_sql\n    self.assert_source(data)\n  File \"C:\\Users\\hegua\\Documents\\ChatGPT\\测试\\tests\\verification\\e0021_metadata_values\\test_real_chains.py\", line 172, in assert_source\n    self.assertTrue(actual, '需要原读取token的真实非空候选与证据\\n'\nAssertionError: [] is not true : 需要原读取token的真实非空候选与证据\n{\"candidate_count\":0,\"counts_before_display_limit\":{\"sinks\":3,\"steps\":63,\"typed\":3},\"function_id\":\"catalogue/actions.py:class:SelectedEntry:method:preview\",\"gaps\":[\"catalogue/actions.py:catalogue/actions.py:x:132:operator_types_unknown\",\"catalogue/actions.py:catalogue/actions.py:x:132:parameter_container_identity_or_escape_unknown\",\"catalogue/actions.py:catalogue/actions.py:x:132:parameter_index_receiver_unknown\",\"catalogue/actions.py:catalogue/actions.py:x:132:regex_sub_protocol_unknown\"],\"sinks\":[{\"args\":[{\"points\":[],\"sources\":[\"*\"],\"types\":[\"str\"],\"unknowns\":[\"operator_types_unknown\",\"parameter_container_identity_or_escape_unknown\",\"parameter_index_receiver_unknown\",\"regex_sub_protocol_unknown\"]}],\"context\":[\"catalogue/actions.py:x:24\",\"sig.747e93a66c4bbf49e57085a0fdb1bf9d3df770d3788f993e93240512ef538935\"],\"model\":\"e-dev.sqlite-query\",\"site\":\"catalogue/actions.py:x:132\",\"state_unknowns\":[\"operator_effect_unknown\",\"parameter_container_identity_or_escape_unknown\",\"parameter_index_receiver_unknown\",\"parameter_keys_receiver_unknown\",\"property_access_unknown\",\"regex_sub_protocol_unknown\",\"truthiness_effect_unknown\"]},{\"args\":[{\"points\":[],\"sources\":[\"*\"],\"types\":[\"str\"],\"unknowns\":[\"operator_types_unknown\",\"parameter_container_identity_or_escape_unknown\",\"parameter_index_receiver_unknown\",\"regex_sub_protocol_unknown\"]}],\"context\":[\"sig.1fc5999a86ff971752a8ee98c75f1e79478a1824845127fd40d643630e061e0c\"],\"model\":\"e-dev.sqlite-query\",\"site\":\"catalogue/actions.py:x:132\",\"state_unknowns\":[\"operator_effect_unknown\",\"parameter_container_identity_or_escape_unknown\",\"parameter_index_receiver_unknown\",\"parameter_keys_receiver_unknown\",\"property_access_unknown\",\"regex_sub_protocol_unknown\",\"truthiness_effect_unknown\"]},{\"args\":[{\"points\":[],\"sources\":[\"*\"],\"types\":[\"str\"],\"unknowns\":[\"operator_types_unknown\",\"parameter_container_identity_or_escape_unknown\",\"parameter_index_receiver_unknown\",\"regex_sub_protocol_unknown\"]}],\"context\":[\"catalogue/http_ui.py:x:87\",\"catalogue/actions.py:x:24\",\"sig.d1301ed6c3058c11857e085c04954387eea3fecee91edaa8bdcabb2b670c7b49\"],\"model\":\"e-dev.sqlite-query\",\"site\":\"catalogue/actions.py:x:132\",\"state_unknowns\":[\"field_path_widened\",\"operator_effect_unknown\",\"parameter_container_identity_or_escape_unknown\",\"parameter_index_receiver_unknown\",\"parameter_keys_receiver_unknown\",\"plain_slot_receiver_or_prior_effect_unknown\",\"property_access_unknown\",\"regex_sub_protocol_unknown\",\"truthiness_effect_unknown\"]}],\"source_id\":\"catalogue/actions.py:x:120\",\"typed_slots\":[{\"id\":\"catalogue/actions.py:x:72\",\"labels\":[\"slot-v1\",\"object\",\"python.http_parameter_storage\",\"python_slot_authority.27e3ebab766174608222244116f6d2b6e58d054527f30988f06666ca1d8cfbac\",\"params\",\"http.server.request\",\"catalogue/http_ui.py:class:ReaderHandler\"],\"line\":32,\"operation\":\"rule_plain_slot\"},{\"id\":\"catalogue/actions.py:x:77\",\"labels\":[\"slot-v1\",\"object\",\"sqlite3.connection\",\"python_slot_authority.10a5208adeaa1ba4ebadbb2335b3c83854f99edfcefe744bdfbaff1bfdeaf951\",\"storage\",\"python.instance.catalogue/http_ui.py:class:ReadingServer\",\"catalogue/http_ui.py:class:ReadingServer\"],\"line\":33,\"operation\":\"rule_plain_slot\"},{\"id\":\"catalogue/actions.py:x:76\",\"labels\":[\"slot-v1\",\"object\",\"python.instance.catalogue/http_ui.py:class:ReadingServer\",\"python_slot_authority.e1b187d6bfc09d5dec0001efa63199b5de5798ba6348f97d4124744c6be6c649\",\"server\",\"http.server.request\",\"catalogue/http_ui.py:class:ReaderHandler\"],\"line\":33,\"operation\":\"rule_plain_slot\"}],\"unknown_or_slot_steps\":[{\"id\":\"proof.39cf0819b664e7a4baede7c7fd7075646d8e19306f8fb13baf778ff2b3534cac\",\"line\":33,\"operation\":\"rule_plain_slot\",\"sources\":[],\"unknowns\":[]},{\"id\":\"proof.8c134f526c6ef4926456aa8b5a626b74c48ef6e4d02855d12d7c7e103c3fa785\",\"line\":33,\"operation\":\"rule_plain_slot\",\"sources\":[],\"unknowns\":[]},{\"id\":\"proof.05ecc6ef7f422a316609987a309dab2063ecbcec9972ff025cf204af8da5f348\",\"line\":35,\"operation\":\"field\",\"sources\":[\"*\"],\"unknowns\":[\"property_access_unknown\"]},{\"id\":\"proof.0c6537a1fc75b3b833cdb26e86e8400c24ffba88edcd133195ad4564abd00b69\",\"line\":35,\"operation\":\"field\",\"sources\":[\"*\"],\"unknowns\":[\"property_access_unknown\"]},{\"id\":\"proof.d384fcf6d3a3c88fc89b3ffb556e4956cdcac511a7797fc68733f8ce064793ff\",\"line\":35,\"operation\":\"field\",\"sources\":[\"*\"],\"unknowns\":[\"property_access_unknown\"]},{\"id\":\"proof.8ac7149c959f578e4dbc9635ecee83ca103b152f82cb2587e7e4af3cc7aae611\",\"line\":35,\"operation\":\"assign\",\"sources\":[\"*\"],\"unknowns\":[\"property_access_unknown\"]},{\"id\":\"proof.be1edc8a91272bbeec64f38282b35bf8af7c62f63369d7a805837feba1a5f379\",\"line\":37,\"operation\":\"rule_parameter_keys\",\"sources\":[\"*\"],\"unknowns\":[\"parameter_keys_receiver_unknown\"]},{\"id\":\"proof.9de2b3db4b00b7656ee1df3d3662936b207c3172d0e73391291dc83646c92c23\",\"line\":37,\"operation\":\"rule_python_compare\",\"sources\":[\"*\"],\"unknowns\":[\"operator_effect_unknown\",\"operator_types_unknown\",\"parameter_keys_receiver_unknown\"]},{\"id\":\"proof.9f624d9ff11a86e43f8865e9e6d01f6ca2c50f50cdd881a2e8a374a902322e8b\",\"line\":38,\"operation\":\"name\",\"sources\":[\"*\"],\"unknowns\":[\"missing_or_external_module\"]},{\"id\":\"proof.8fd314c26c66008e0b9fc52d9a5d2553cef9145d24a04d8855ad8edecef220fe\",\"line\":38,\"operation\":\"rule_parameter_access\",\"sources\":[\"*\"],\"unknowns\":[\"parameter_container_identity_or_escape_unknown\",\"parameter_index_receiver_unknown\"]},{\"id\":\"proof.345274223864a5e19be7829dcb38d47ca3c13e37c6f62cd25e172304a86cf634\",\"line\":38,\"operation\":\"rule_library_value\",\"sources\":[\"*\"],\"unknowns\":[\"parameter_container_identity_or_escape_unknown\",\"parameter_index_receiver_unknown\",\"regex_sub_protocol_unknown\"]},{\"id\":\"proof.f6f4563857542079717f8c39e3e76137a1b98899e7de2af3262c078237681d9e\",\"line\":38,\"operation\":\"assign\",\"sources\":[\"*\"],\"unknowns\":[\"parameter_container_identity_or_escape_unknown\",\"parameter_index_receiver_unknown\",\"regex_sub_protocol_unknown\"]},{\"id\":\"proof.1e150cb1e020ec4842c2b1e9d3962aed98f03d4e00b79393039c68dda5bc4347\",\"line\":39,\"operation\":\"rule_parameter_access\",\"sources\":[\"*\"],\"unknowns\":[\"parameter_container_identity_or_escape_unknown\",\"parameter_index_receiver_unknown\"]},{\"id\":\"proof.d399e7e7fc160ef782153e14a7bc202ed5a862255b796af94ea626ae643ae900\",\"line\":39,\"operation\":\"assign\",\"sources\":[\"*\"],\"unknowns\":[\"parameter_container_identity_or_escape_unknown\",\"parameter_index_receiver_unknown\"]},{\"id\":\"proof.c26bb88e74bcefbc6ba3275e478c76c65177283357b30465f1594a2f114e673d\",\"line\":40,\"operation\":\"name\",\"sources\":[\"*\"],\"unknowns\":[\"parameter_container_identity_or_escape_unknown\",\"parameter_index_receiver_unknown\",\"regex_sub_protocol_unknown\"]},{\"id\":\"proof.6d85b63acbf021f0ab90abc90eada3180c6285e05c77e61f87b6d37bb2821846\",\"line\":40,\"operation\":\"binary\",\"sources\":[\"*\"],\"unknowns\":[\"parameter_container_identity_or_escape_unknown\",\"parameter_index_receiver_unknown\",\"regex_sub_protocol_unknown\"]}]}\n"
+      ]
+    ],
+    "errors": [],
+    "skipped": []
+  },
+  "host_python": "3.12.3 (tags/v3.12.3:f6650f9, Apr  9 2024, 14:05:25) [MSC v.1938 64 bit (AMD64)]",
+  "source_lower_runs": 0,
+  "native_runs": 0,
+  "target_runs": 0,
+  "product_ai_calls": 0
+}

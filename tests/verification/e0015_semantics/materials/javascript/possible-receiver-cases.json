@@ -1,0 +1,70 @@
+[
+  {
+    "case_id": "e0015-js-may_capsule",
+    "files": [
+      "may_capsule/capsule_bundle.js",
+      "may_capsule/capsule_handler.js",
+      "may_capsule/capsule_mount.js"
+    ],
+    "mechanism": "approved_constructor_branch_unknown_io_dynamic_loader_explicit_field_relative_router_query",
+    "expectation": "candidate",
+    "rule_id": "native.sql",
+    "path": "may_capsule/capsule_handler.js",
+    "lines": [
+      6,
+      6
+    ],
+    "requires_model_target": "hypothesis.sequelize.instance.query"
+  },
+  {
+    "case_id": "e0015-js-may_normal",
+    "files": [
+      "may_normal/capsule_bundle.js",
+      "may_normal/capsule_handler.js",
+      "may_normal/capsule_mount.js"
+    ],
+    "mechanism": "approved_constructor_branch_unknown_io_dynamic_loader_explicit_field_relative_router_query",
+    "expectation": "normal_negative",
+    "rule_id": "native.sql",
+    "path": "may_normal/capsule_handler.js",
+    "lines": [
+      6,
+      6
+    ],
+    "requires_model_target": "hypothesis.sequelize.instance.query"
+  },
+  {
+    "case_id": "e0015-js-may_query_changed",
+    "files": [
+      "may_query_changed/capsule_bundle.js",
+      "may_query_changed/capsule_handler.js",
+      "may_query_changed/capsule_mount.js"
+    ],
+    "mechanism": "approved_constructor_branch_unknown_io_dynamic_loader_explicit_field_relative_router_query",
+    "expectation": "gap_control",
+    "rule_id": "native.sql",
+    "path": "may_query_changed/capsule_handler.js",
+    "lines": [
+      6,
+      6
+    ],
+    "forbidden_model_target": "hypothesis.sequelize.instance.query"
+  },
+  {
+    "case_id": "e0015-js-may_field_changed",
+    "files": [
+      "may_field_changed/capsule_bundle.js",
+      "may_field_changed/capsule_handler.js",
+      "may_field_changed/capsule_mount.js"
+    ],
+    "mechanism": "approved_constructor_branch_unknown_io_dynamic_loader_explicit_field_relative_router_query",
+    "expectation": "gap_control",
+    "rule_id": "native.sql",
+    "path": "may_field_changed/capsule_handler.js",
+    "lines": [
+      6,
+      6
+    ],
+    "forbidden_model_target": "hypothesis.sequelize.instance.query"
+  }
+]

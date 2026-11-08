@@ -1,0 +1,94 @@
+{
+  "active_use_clearance": false,
+  "approved": false,
+  "candidate_inventory": {
+    "bytes": 10832,
+    "path": "runtime/d46/freeze-20261031-v1/archive-candidates.json",
+    "sha256": "6a2d40b447771c0a74cd4b2dcd5f95258a3cc19b00dbaf5d94d1596fa10b57e7"
+  },
+  "candidate_logical_bytes": 5011174470,
+  "candidate_roots": [
+    "runtime/d31/preparation/2b3881902ace4236a2a7436f43b4ceef",
+    "runtime/d31/preparation/2ea3de7761694e4b9cb73e71f0ca54e5",
+    "runtime/d31/preparation/3033e5fbf7b0469f8119ca0acc2cf6c0",
+    "runtime/d31/preparation/35256b1de09b42018f93d0e246a2d23b",
+    "runtime/d31/preparation/43850f424c44417e95a9f7de43c92939",
+    "runtime/d31/preparation/483ce45a2d8340bcb1589a5213f0ea16",
+    "runtime/d31/preparation/4f3e4c1a41b64b1caeee0bd8f0c805fc",
+    "runtime/d31/preparation/66a4861421eb415981406d0181e5dcb6",
+    "runtime/d31/preparation/b3338fccb4a847ddaccad7c43a2366d5",
+    "runtime/d31/preparation/c1cfe9134a3a4a1e847e7641c18674de",
+    "runtime/d31/preparation/e06d966729e944e293bff58222d8e112"
+  ],
+  "current_free_values_are_observations_not_due_to_this_task": true,
+  "destination_status": "proposal only; not created; outside workspace, destination write authorization required",
+  "exclusions": [
+    "all current DB/data directories",
+    "runtime/security uploads, snapshots and task artifacts",
+    "rules and calibration",
+    "all D45 failures and OSV failed .part originals",
+    "active mounted files or executable dependencies in use",
+    "symlinks/reparse points",
+    "hardlinks crossing approved boundary",
+    "EFS/sparse/unsupported attributes until separately evaluated"
+  ],
+  "executed": false,
+  "goal_free_C_bytes": 5368709120,
+  "goal_is_not_guaranteed": true,
+  "id": "d46-history-archive-and-in-place-compression/v1",
+  "not_a_deletion_allowlist": true,
+  "payload_hashes_frozen": false,
+  "preferred_method": "verified external archival copy first; then separately approved reversible same-path NTFS compression of eligible cold regular files",
+  "proposed_budget": {
+    "approved": false,
+    "archive_copies_max": 1,
+    "batch_roots_max": 11,
+    "compression_chunk_logical_bytes_max": 268435456,
+    "compression_pilot_max": 1,
+    "deletions_max": 0,
+    "destination_payload_upper_bound_bytes": 5011174470,
+    "engine_runs_max": 0,
+    "inventory_files_max": 500000,
+    "inventory_read_bytes_max": 10737418240,
+    "migrations_max": 0,
+    "platform_start_stop_max": 0,
+    "stage_seconds_max": 1800,
+    "target_starts_max": 0
+  },
+  "proposed_destination": "D:/SecurityArchives/dc2e2fdaaacb7ce1/D31/D46-v1",
+  "reserve": "Before continuation retain measured cumulative compression savings plus >=1GiB free for full rollback; each pilot/chunk additionally needs its full uncompressed size+512MiB. Do not spend that reserve on new outputs.",
+  "rollback": "Keep original path; use ordinary NTFS uncompression on exactly the recorded changed regular files, with sufficient allocation reserve; if rollback space is insufficient stop, do not remove originals. Verified D: backup remains available. No symlink/junction substitution.",
+  "schema": "d46-preserving-history-space-plan/v1",
+  "stages": [
+    {
+      "action": "Confirm destination/scope; readonly full SHA256+size+relative-path and attribute/file-ID/link-count inventory; map inbound references and current active use",
+      "gate": "All 11 batch identities and top metadata still match; source set quiescent, no unknown traversal/reference/ownership; NTFS supported; no source mutation",
+      "id": "S0"
+    },
+    {
+      "action": "Write new external backup payload and manifest directly on D:, keeping every C: original path and byte intact; verify every destination file hash and mandatory evidence path",
+      "gate": "D: free >= ceil(logical bytes*1.2)+2GiB; bounded private ACL; no overwrite of existing archive; backup verified, not merely copied",
+      "id": "S1"
+    },
+    {
+      "action": "Separate explicit approval: same-path ordinary NTFS compression only, one <=256MiB logical pilot chunk; file-by-file SHA256 and relative links/readability must remain",
+      "gate": "Measure original physical allocation and deduplicated file IDs first; no compression yet under S0/S1 approval; C: reserve >= pilot uncompressed bytes+512MiB",
+      "id": "S2"
+    },
+    {
+      "action": "Only if pilot is accepted, continue approved cold files in <=256MiB chunks, max 11 batches; preserve backup and original logical data",
+      "gate": "Record actual physical before/after and volume free bytes, errors stop immediately; no minimum compression gain promised; do not silently switch to deletion or migration",
+      "id": "S3"
+    },
+    {
+      "action": "Verify all source hashes/paths and archive manifest; compare frozen reference lookups by file only; report actual measured savings and retained originals",
+      "gate": "No application or engine is launched for archive readback; logical size is not claimed as reclaimed capacity",
+      "id": "S4"
+    }
+  ],
+  "volume_observation": {
+    "bytes": 529,
+    "path": "runtime/d46/freeze-20261031-v1/volume-facts.json",
+    "sha256": "d286782a51c8a029b7dfa2eb741b510d1f4599b3724053ec73636e268a106f46"
+  }
+}

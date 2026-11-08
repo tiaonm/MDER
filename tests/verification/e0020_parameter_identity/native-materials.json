@@ -1,0 +1,613 @@
+{
+  "schema": "e0016-native-materials/1",
+  "author_owned": true,
+  "source_execution": false,
+  "native_executed": false,
+  "not_independent_holdout": true,
+  "case_isolation": "each_case_files_and_case_context_files_is_a_separate_job",
+  "groups": [
+    {
+      "name": "python-e0020-identity-sql-cursor-prefix",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "files": [
+        {
+          "path": "folio.py",
+          "content": "\"\"\"原创静态目录入口标签；不执行资料。\"\"\"\nlabel = \"Printed folio\"\n",
+          "bytes": 82,
+          "sha256": "a386f55f7c9a8d8ddc759807496fd04b4c3fd5eeabc3b1d05b408b2d60f84f08",
+          "language": "python"
+        },
+        {
+          "path": "folio/__init__.py",
+          "content": "\"\"\"原创静态包身份，子模块只由显式导入登记。\"\"\"\nlabel = \"Reading folio\"\n",
+          "bytes": 91,
+          "sha256": "34e6b0d84e61587f673301f45e3898f3c1a4b34bb6aaff350e5026e2a7fa1cf2",
+          "language": "python"
+        },
+        {
+          "path": "folio/entries.py",
+          "content": "\"\"\"原创良性前缀资料：只读分析，所有API均不由作者资料执行。\"\"\"\nimport os\nimport re\nimport sqlite3\nimport subprocess\nimport urllib.request\n\n\nclass FolioAction:\n    notice = \"Printed edition {}\"\n    heading = \"Reading index\"\n\n    def execute(current, envelope):\n        return current.preview(envelope)\n\n    def preview(current, envelope):\n        return \"Printed title\"\n\n\nclass SelectedEntry(FolioAction):\n    def preview(current, envelope):\n        notes = envelope.params\n        connection = envelope.server.storage\n        cursor = connection.cursor()\n        chosen = notes[\"note\"][0]\n        return cursor.execute(\"SELECT title FROM editions WHERE title = \" + chosen)\n\n\nclass PrintedEntry(FolioAction):\n    def preview(current, envelope):\n        return \"Printed catalogue\"\n",
+          "bytes": 804,
+          "sha256": "af0313b41675c62d32868b5022ee84da81635cf4a713b33e45fded479de2a688",
+          "language": "python"
+        },
+        {
+          "path": "folio/reader.py",
+          "content": "\"\"\"原创HTTP、独立存储字段与条目装配，仅供静态作者分析。\"\"\"\nimport folio\nimport folio.entries\nimport sqlite3\nimport xml.etree.ElementTree as bookXml\nfrom http.cookies import SimpleCookie\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlparse, parse_qs\n\n\nclass FolioServer(HTTPServer):\n    def __init__(current, address, handler):\n        super().__init__(address, handler)\n        current.storage = sqlite3.connect(\":memory:\")\n\n\nclass FolioBoard:\n    entries = []\n    for row in bookXml.parse(\"settings/folio.xml\").findall(\"attack\"):\n        selected = getattr(folio.entries, row.findtext(\"class\"))()\n        entries.append(selected)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def render(current):\n        content = \"Printed folio\"\n        for entry in current.entries:\n            content = entry.execute(current.envelope)\n        return content\n\n\nclass FolioHandler(BaseHTTPRequestHandler):\n    level = 3\n\n    def __init__(current, request, address, server):\n        current.cookie = SimpleCookie()\n        super().__init__(request, address, server)\n\n    def do_GET(current):\n        parsed = urlparse(current.path)\n        current.params = parse_qs(parsed.query)\n        current.cookie.load(current.headers.get(\"Cookie\", \"EDITION=Printed\"))\n        return FolioBoard(current).render()\n\n\nserver = FolioServer((\"localhost\", 0), FolioHandler)\n",
+          "bytes": 1440,
+          "sha256": "51960a9c779e1606578eb9c148fd210311948dc130b3606103f66fb2672ce4fd",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/folio.xml",
+          "content": "<attacks>\n  <attack><class>SelectedEntry</class><heading>Read an edition</heading><detail>Original static prefix and parameter-identity material.</detail></attack>\n  <attack><class>PrintedEntry</class><heading>Printed title</heading><detail>A constant comparison entry.</detail></attack>\n</attacks>\n",
+          "bytes": 299,
+          "sha256": "a2f8007fb5552c7cea2cf7beac79bfd492b57c5f23f9887b66b07c3adb3a9eb7",
+          "logical_path": "settings/folio.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0020-identity-sql-cursor-prefix",
+          "path": "folio/entries.py",
+          "mechanism": "python_parameter_identity_sql_cursor_prefix",
+          "start_line": 21,
+          "end_line": 26,
+          "purpose": "positive",
+          "candidate_expected": true,
+          "rule_id": "native.sql",
+          "case_files": [
+            "folio.py",
+            "folio/__init__.py",
+            "folio/entries.py",
+            "folio/reader.py"
+          ],
+          "case_context_files": [
+            "settings/folio.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-e0020-identity-sql-membership-prefix",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "files": [
+        {
+          "path": "folio.py",
+          "content": "\"\"\"原创静态目录入口标签；不执行资料。\"\"\"\nlabel = \"Printed folio\"\n",
+          "bytes": 82,
+          "sha256": "a386f55f7c9a8d8ddc759807496fd04b4c3fd5eeabc3b1d05b408b2d60f84f08",
+          "language": "python"
+        },
+        {
+          "path": "folio/__init__.py",
+          "content": "\"\"\"原创静态包身份，子模块只由显式导入登记。\"\"\"\nlabel = \"Reading folio\"\n",
+          "bytes": 91,
+          "sha256": "34e6b0d84e61587f673301f45e3898f3c1a4b34bb6aaff350e5026e2a7fa1cf2",
+          "language": "python"
+        },
+        {
+          "path": "folio/entries.py",
+          "content": "\"\"\"原创良性前缀资料：只读分析，所有API均不由作者资料执行。\"\"\"\nimport os\nimport re\nimport sqlite3\nimport subprocess\nimport urllib.request\n\n\nclass FolioAction:\n    notice = \"Printed edition {}\"\n    heading = \"Reading index\"\n\n    def execute(current, envelope):\n        return current.preview(envelope)\n\n    def preview(current, envelope):\n        return \"Printed title\"\n\n\nclass SelectedEntry(FolioAction):\n    def preview(current, envelope):\n        notes = envelope.params\n        chosen = notes[\"note\"][0] if \"note\" in notes else \"Printed\"\n        connection = sqlite3.connect(\":memory:\")\n        cursor = connection.cursor()\n        return cursor.execute(\"SELECT title FROM editions WHERE title = \" + chosen)\n\n\nclass PrintedEntry(FolioAction):\n    def preview(current, envelope):\n        return \"Printed catalogue\"\n",
+          "bytes": 842,
+          "sha256": "23c9a2b97a2a8d989846d1f1d51afc42a02382c3b6937c834d4957cf60d7abed",
+          "language": "python"
+        },
+        {
+          "path": "folio/reader.py",
+          "content": "\"\"\"原创HTTP、独立存储字段与条目装配，仅供静态作者分析。\"\"\"\nimport folio\nimport folio.entries\nimport sqlite3\nimport xml.etree.ElementTree as bookXml\nfrom http.cookies import SimpleCookie\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlparse, parse_qs\n\n\nclass FolioServer(HTTPServer):\n    def __init__(current, address, handler):\n        super().__init__(address, handler)\n        current.storage = sqlite3.connect(\":memory:\")\n\n\nclass FolioBoard:\n    entries = []\n    for row in bookXml.parse(\"settings/folio.xml\").findall(\"attack\"):\n        selected = getattr(folio.entries, row.findtext(\"class\"))()\n        entries.append(selected)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def render(current):\n        content = \"Printed folio\"\n        for entry in current.entries:\n            content = entry.execute(current.envelope)\n        return content\n\n\nclass FolioHandler(BaseHTTPRequestHandler):\n    level = 3\n\n    def __init__(current, request, address, server):\n        current.cookie = SimpleCookie()\n        super().__init__(request, address, server)\n\n    def do_GET(current):\n        parsed = urlparse(current.path)\n        current.params = parse_qs(parsed.query)\n        current.cookie.load(current.headers.get(\"Cookie\", \"EDITION=Printed\"))\n        return FolioBoard(current).render()\n\n\nserver = FolioServer((\"localhost\", 0), FolioHandler)\n",
+          "bytes": 1440,
+          "sha256": "51960a9c779e1606578eb9c148fd210311948dc130b3606103f66fb2672ce4fd",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/folio.xml",
+          "content": "<attacks>\n  <attack><class>SelectedEntry</class><heading>Read an edition</heading><detail>Original static prefix and parameter-identity material.</detail></attack>\n  <attack><class>PrintedEntry</class><heading>Printed title</heading><detail>A constant comparison entry.</detail></attack>\n</attacks>\n",
+          "bytes": 299,
+          "sha256": "a2f8007fb5552c7cea2cf7beac79bfd492b57c5f23f9887b66b07c3adb3a9eb7",
+          "logical_path": "settings/folio.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0020-identity-sql-membership-prefix",
+          "path": "folio/entries.py",
+          "mechanism": "python_parameter_identity_sql_membership_prefix",
+          "start_line": 21,
+          "end_line": 26,
+          "purpose": "positive",
+          "candidate_expected": true,
+          "rule_id": "native.sql",
+          "case_files": [
+            "folio.py",
+            "folio/__init__.py",
+            "folio/entries.py",
+            "folio/reader.py"
+          ],
+          "case_context_files": [
+            "settings/folio.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-e0020-identity-sql-combined-prefix",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "files": [
+        {
+          "path": "folio.py",
+          "content": "\"\"\"原创静态目录入口标签；不执行资料。\"\"\"\nlabel = \"Printed folio\"\n",
+          "bytes": 82,
+          "sha256": "a386f55f7c9a8d8ddc759807496fd04b4c3fd5eeabc3b1d05b408b2d60f84f08",
+          "language": "python"
+        },
+        {
+          "path": "folio/__init__.py",
+          "content": "\"\"\"原创静态包身份，子模块只由显式导入登记。\"\"\"\nlabel = \"Reading folio\"\n",
+          "bytes": 91,
+          "sha256": "34e6b0d84e61587f673301f45e3898f3c1a4b34bb6aaff350e5026e2a7fa1cf2",
+          "language": "python"
+        },
+        {
+          "path": "folio/entries.py",
+          "content": "\"\"\"原创良性前缀资料：只读分析，所有API均不由作者资料执行。\"\"\"\nimport os\nimport re\nimport sqlite3\nimport subprocess\nimport urllib.request\n\n\nclass FolioAction:\n    notice = \"Printed edition {}\"\n    heading = \"Reading index\"\n\n    def execute(current, envelope):\n        return current.preview(envelope)\n\n    def preview(current, envelope):\n        return \"Printed title\"\n\n\nclass SelectedEntry(FolioAction):\n    def preview(current, envelope):\n        notes = envelope.params\n        connection = envelope.server.storage\n        cursor = connection.cursor()\n        chosen = notes[\"note\"][0] if \"note\" in notes else \"Printed\"\n        return cursor.execute(\"SELECT title FROM editions WHERE title = \" + chosen)\n\n\nclass PrintedEntry(FolioAction):\n    def preview(current, envelope):\n        return \"Printed catalogue\"\n",
+          "bytes": 838,
+          "sha256": "261cdafd3f947b4860428cddc1229ffa4d121365954a8e70f823a9fbba2681e1",
+          "language": "python"
+        },
+        {
+          "path": "folio/reader.py",
+          "content": "\"\"\"原创HTTP、独立存储字段与条目装配，仅供静态作者分析。\"\"\"\nimport folio\nimport folio.entries\nimport sqlite3\nimport xml.etree.ElementTree as bookXml\nfrom http.cookies import SimpleCookie\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlparse, parse_qs\n\n\nclass FolioServer(HTTPServer):\n    def __init__(current, address, handler):\n        super().__init__(address, handler)\n        current.storage = sqlite3.connect(\":memory:\")\n\n\nclass FolioBoard:\n    entries = []\n    for row in bookXml.parse(\"settings/folio.xml\").findall(\"attack\"):\n        selected = getattr(folio.entries, row.findtext(\"class\"))()\n        entries.append(selected)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def render(current):\n        content = \"Printed folio\"\n        for entry in current.entries:\n            content = entry.execute(current.envelope)\n        return content\n\n\nclass FolioHandler(BaseHTTPRequestHandler):\n    level = 3\n\n    def __init__(current, request, address, server):\n        current.cookie = SimpleCookie()\n        super().__init__(request, address, server)\n\n    def do_GET(current):\n        parsed = urlparse(current.path)\n        current.params = parse_qs(parsed.query)\n        current.cookie.load(current.headers.get(\"Cookie\", \"EDITION=Printed\"))\n        return FolioBoard(current).render()\n\n\nserver = FolioServer((\"localhost\", 0), FolioHandler)\n",
+          "bytes": 1440,
+          "sha256": "51960a9c779e1606578eb9c148fd210311948dc130b3606103f66fb2672ce4fd",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/folio.xml",
+          "content": "<attacks>\n  <attack><class>SelectedEntry</class><heading>Read an edition</heading><detail>Original static prefix and parameter-identity material.</detail></attack>\n  <attack><class>PrintedEntry</class><heading>Printed title</heading><detail>A constant comparison entry.</detail></attack>\n</attacks>\n",
+          "bytes": 299,
+          "sha256": "a2f8007fb5552c7cea2cf7beac79bfd492b57c5f23f9887b66b07c3adb3a9eb7",
+          "logical_path": "settings/folio.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0020-identity-sql-combined-prefix",
+          "path": "folio/entries.py",
+          "mechanism": "python_parameter_identity_sql_combined_prefix",
+          "start_line": 21,
+          "end_line": 26,
+          "purpose": "positive",
+          "candidate_expected": true,
+          "rule_id": "native.sql",
+          "case_files": [
+            "folio.py",
+            "folio/__init__.py",
+            "folio/entries.py",
+            "folio/reader.py"
+          ],
+          "case_context_files": [
+            "settings/folio.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-e0020-identity-shell-scalar-prefix",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "files": [
+        {
+          "path": "folio.py",
+          "content": "\"\"\"原创静态目录入口标签；不执行资料。\"\"\"\nlabel = \"Printed folio\"\n",
+          "bytes": 82,
+          "sha256": "a386f55f7c9a8d8ddc759807496fd04b4c3fd5eeabc3b1d05b408b2d60f84f08",
+          "language": "python"
+        },
+        {
+          "path": "folio/__init__.py",
+          "content": "\"\"\"原创静态包身份，子模块只由显式导入登记。\"\"\"\nlabel = \"Reading folio\"\n",
+          "bytes": 91,
+          "sha256": "34e6b0d84e61587f673301f45e3898f3c1a4b34bb6aaff350e5026e2a7fa1cf2",
+          "language": "python"
+        },
+        {
+          "path": "folio/entries.py",
+          "content": "\"\"\"原创良性前缀资料：只读分析，所有API均不由作者资料执行。\"\"\"\nimport os\nimport re\nimport sqlite3\nimport subprocess\nimport urllib.request\n\n\nclass FolioAction:\n    notice = \"Printed edition {}\"\n    heading = \"Reading index\"\n\n    def execute(current, envelope):\n        return current.preview(envelope)\n\n    def preview(current, envelope):\n        return \"Printed title\"\n\n\nclass SelectedEntry(FolioAction):\n    def preview(current, envelope):\n        notes = envelope.params\n        edition = envelope.level\n        message = \"Edition {}\".format(edition)\n        heading = current.heading\n        message = \"{}: {}\".format(message, heading)\n        chosen = \"Printed\"\n        if edition >= 1:\n            if \"note\" in notes:\n                command = \"printf\" if edition == 3 else \"echo\"\n                chosen = notes.get(\"note\", \"/\")[0]\n                return subprocess.check_output(\" \".join([command, chosen]), shell=True)\n        return \"Printed index\"\n\n\nclass PrintedEntry(FolioAction):\n    def preview(current, envelope):\n        return \"Printed catalogue\"\n",
+          "bytes": 1087,
+          "sha256": "25fb611f49c29f96b7bf3e398b2c5034fc756faa58f2c5b9a6086786ce174c94",
+          "language": "python"
+        },
+        {
+          "path": "folio/reader.py",
+          "content": "\"\"\"原创HTTP、独立存储字段与条目装配，仅供静态作者分析。\"\"\"\nimport folio\nimport folio.entries\nimport sqlite3\nimport xml.etree.ElementTree as bookXml\nfrom http.cookies import SimpleCookie\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlparse, parse_qs\n\n\nclass FolioServer(HTTPServer):\n    def __init__(current, address, handler):\n        super().__init__(address, handler)\n        current.storage = sqlite3.connect(\":memory:\")\n\n\nclass FolioBoard:\n    entries = []\n    for row in bookXml.parse(\"settings/folio.xml\").findall(\"attack\"):\n        selected = getattr(folio.entries, row.findtext(\"class\"))()\n        entries.append(selected)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def render(current):\n        content = \"Printed folio\"\n        for entry in current.entries:\n            content = entry.execute(current.envelope)\n        return content\n\n\nclass FolioHandler(BaseHTTPRequestHandler):\n    level = 3\n\n    def __init__(current, request, address, server):\n        current.cookie = SimpleCookie()\n        super().__init__(request, address, server)\n\n    def do_GET(current):\n        parsed = urlparse(current.path)\n        current.params = parse_qs(parsed.query)\n        current.cookie.load(current.headers.get(\"Cookie\", \"EDITION=Printed\"))\n        return FolioBoard(current).render()\n\n\nserver = FolioServer((\"localhost\", 0), FolioHandler)\n",
+          "bytes": 1440,
+          "sha256": "51960a9c779e1606578eb9c148fd210311948dc130b3606103f66fb2672ce4fd",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/folio.xml",
+          "content": "<attacks>\n  <attack><class>SelectedEntry</class><heading>Read an edition</heading><detail>Original static prefix and parameter-identity material.</detail></attack>\n  <attack><class>PrintedEntry</class><heading>Printed title</heading><detail>A constant comparison entry.</detail></attack>\n</attacks>\n",
+          "bytes": 299,
+          "sha256": "a2f8007fb5552c7cea2cf7beac79bfd492b57c5f23f9887b66b07c3adb3a9eb7",
+          "logical_path": "settings/folio.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0020-identity-shell-scalar-prefix",
+          "path": "folio/entries.py",
+          "mechanism": "python_parameter_identity_shell_scalar_prefix",
+          "start_line": 21,
+          "end_line": 33,
+          "purpose": "positive",
+          "candidate_expected": true,
+          "rule_id": "native.command",
+          "case_files": [
+            "folio.py",
+            "folio/__init__.py",
+            "folio/entries.py",
+            "folio/reader.py"
+          ],
+          "case_context_files": [
+            "settings/folio.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-e0020-identity-password-cookie-prefix",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "files": [
+        {
+          "path": "folio.py",
+          "content": "\"\"\"原创静态目录入口标签；不执行资料。\"\"\"\nlabel = \"Printed folio\"\n",
+          "bytes": 82,
+          "sha256": "a386f55f7c9a8d8ddc759807496fd04b4c3fd5eeabc3b1d05b408b2d60f84f08",
+          "language": "python"
+        },
+        {
+          "path": "folio/__init__.py",
+          "content": "\"\"\"原创静态包身份，子模块只由显式导入登记。\"\"\"\nlabel = \"Reading folio\"\n",
+          "bytes": 91,
+          "sha256": "34e6b0d84e61587f673301f45e3898f3c1a4b34bb6aaff350e5026e2a7fa1cf2",
+          "language": "python"
+        },
+        {
+          "path": "folio/entries.py",
+          "content": "\"\"\"原创良性前缀资料：只读分析，所有API均不由作者资料执行。\"\"\"\nimport os\nimport re\nimport sqlite3\nimport subprocess\nimport urllib.request\n\n\nclass FolioAction:\n    notice = \"Printed edition {}\"\n    heading = \"Reading index\"\n\n    def execute(current, envelope):\n        return current.preview(envelope)\n\n    def preview(current, envelope):\n        return \"Printed title\"\n\n\nclass SelectedEntry(FolioAction):\n    def preview(current, envelope):\n        notes = envelope.params\n        connection = envelope.server.storage\n        cursor = connection.cursor()\n        edition = envelope.cookie[\"EDITION\"].value\n        chosen = \"Printed\"\n        if notes.keys() == {\"reader\", \"note\"}:\n            reader = re.sub(r\"[^a-zA-Z]\", \"\", notes.get(\"reader\")[0])\n            chosen = notes.get(\"note\")[0]\n            return cursor.execute(\"SELECT title FROM editions WHERE reader = \" + reader + \" AND title = \" + chosen)\n        return \"Printed index\"\n\n\nclass PrintedEntry(FolioAction):\n    def preview(current, envelope):\n        return \"Printed catalogue\"\n",
+          "bytes": 1070,
+          "sha256": "6ca6d94dc1dd3952f19667b5c1933ec5cdd994a696747f5f5becda965a33a745",
+          "language": "python"
+        },
+        {
+          "path": "folio/reader.py",
+          "content": "\"\"\"原创HTTP、独立存储字段与条目装配，仅供静态作者分析。\"\"\"\nimport folio\nimport folio.entries\nimport sqlite3\nimport xml.etree.ElementTree as bookXml\nfrom http.cookies import SimpleCookie\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlparse, parse_qs\n\n\nclass FolioServer(HTTPServer):\n    def __init__(current, address, handler):\n        super().__init__(address, handler)\n        current.storage = sqlite3.connect(\":memory:\")\n\n\nclass FolioBoard:\n    entries = []\n    for row in bookXml.parse(\"settings/folio.xml\").findall(\"attack\"):\n        selected = getattr(folio.entries, row.findtext(\"class\"))()\n        entries.append(selected)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def render(current):\n        content = \"Printed folio\"\n        for entry in current.entries:\n            content = entry.execute(current.envelope)\n        return content\n\n\nclass FolioHandler(BaseHTTPRequestHandler):\n    level = 3\n\n    def __init__(current, request, address, server):\n        current.cookie = SimpleCookie()\n        super().__init__(request, address, server)\n\n    def do_GET(current):\n        parsed = urlparse(current.path)\n        current.params = parse_qs(parsed.query)\n        current.cookie.load(current.headers.get(\"Cookie\", \"EDITION=Printed\"))\n        return FolioBoard(current).render()\n\n\nserver = FolioServer((\"localhost\", 0), FolioHandler)\n",
+          "bytes": 1440,
+          "sha256": "51960a9c779e1606578eb9c148fd210311948dc130b3606103f66fb2672ce4fd",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/folio.xml",
+          "content": "<attacks>\n  <attack><class>SelectedEntry</class><heading>Read an edition</heading><detail>Original static prefix and parameter-identity material.</detail></attack>\n  <attack><class>PrintedEntry</class><heading>Printed title</heading><detail>A constant comparison entry.</detail></attack>\n</attacks>\n",
+          "bytes": 299,
+          "sha256": "a2f8007fb5552c7cea2cf7beac79bfd492b57c5f23f9887b66b07c3adb3a9eb7",
+          "logical_path": "settings/folio.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0020-identity-password-cookie-prefix",
+          "path": "folio/entries.py",
+          "mechanism": "python_parameter_identity_password_cookie_prefix",
+          "start_line": 21,
+          "end_line": 31,
+          "purpose": "positive",
+          "candidate_expected": true,
+          "rule_id": "native.sql",
+          "case_files": [
+            "folio.py",
+            "folio/__init__.py",
+            "folio/entries.py",
+            "folio/reader.py"
+          ],
+          "case_context_files": [
+            "settings/folio.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-e0020-identity-sql-parameterized",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "files": [
+        {
+          "path": "folio.py",
+          "content": "\"\"\"原创静态目录入口标签；不执行资料。\"\"\"\nlabel = \"Printed folio\"\n",
+          "bytes": 82,
+          "sha256": "a386f55f7c9a8d8ddc759807496fd04b4c3fd5eeabc3b1d05b408b2d60f84f08",
+          "language": "python"
+        },
+        {
+          "path": "folio/__init__.py",
+          "content": "\"\"\"原创静态包身份，子模块只由显式导入登记。\"\"\"\nlabel = \"Reading folio\"\n",
+          "bytes": 91,
+          "sha256": "34e6b0d84e61587f673301f45e3898f3c1a4b34bb6aaff350e5026e2a7fa1cf2",
+          "language": "python"
+        },
+        {
+          "path": "folio/entries.py",
+          "content": "\"\"\"原创良性前缀资料：只读分析，所有API均不由作者资料执行。\"\"\"\nimport os\nimport re\nimport sqlite3\nimport subprocess\nimport urllib.request\n\n\nclass FolioAction:\n    notice = \"Printed edition {}\"\n    heading = \"Reading index\"\n\n    def execute(current, envelope):\n        return current.preview(envelope)\n\n    def preview(current, envelope):\n        return \"Printed title\"\n\n\nclass SelectedEntry(FolioAction):\n    def preview(current, envelope):\n        notes = envelope.params\n        connection = envelope.server.storage\n        cursor = connection.cursor()\n        chosen = notes[\"note\"][0] if \"note\" in notes else \"Printed\"\n        return cursor.execute(\"SELECT title FROM editions WHERE title = ?\", [chosen])\n\n\nclass PrintedEntry(FolioAction):\n    def preview(current, envelope):\n        return \"Printed catalogue\"\n",
+          "bytes": 840,
+          "sha256": "6e798dd4c9e5fbbc10381bd6a9089ffb37661eec39b014cb3a2480e46c7826cf",
+          "language": "python"
+        },
+        {
+          "path": "folio/reader.py",
+          "content": "\"\"\"原创HTTP、独立存储字段与条目装配，仅供静态作者分析。\"\"\"\nimport folio\nimport folio.entries\nimport sqlite3\nimport xml.etree.ElementTree as bookXml\nfrom http.cookies import SimpleCookie\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlparse, parse_qs\n\n\nclass FolioServer(HTTPServer):\n    def __init__(current, address, handler):\n        super().__init__(address, handler)\n        current.storage = sqlite3.connect(\":memory:\")\n\n\nclass FolioBoard:\n    entries = []\n    for row in bookXml.parse(\"settings/folio.xml\").findall(\"attack\"):\n        selected = getattr(folio.entries, row.findtext(\"class\"))()\n        entries.append(selected)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def render(current):\n        content = \"Printed folio\"\n        for entry in current.entries:\n            content = entry.execute(current.envelope)\n        return content\n\n\nclass FolioHandler(BaseHTTPRequestHandler):\n    level = 3\n\n    def __init__(current, request, address, server):\n        current.cookie = SimpleCookie()\n        super().__init__(request, address, server)\n\n    def do_GET(current):\n        parsed = urlparse(current.path)\n        current.params = parse_qs(parsed.query)\n        current.cookie.load(current.headers.get(\"Cookie\", \"EDITION=Printed\"))\n        return FolioBoard(current).render()\n\n\nserver = FolioServer((\"localhost\", 0), FolioHandler)\n",
+          "bytes": 1440,
+          "sha256": "51960a9c779e1606578eb9c148fd210311948dc130b3606103f66fb2672ce4fd",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/folio.xml",
+          "content": "<attacks>\n  <attack><class>SelectedEntry</class><heading>Read an edition</heading><detail>Original static prefix and parameter-identity material.</detail></attack>\n  <attack><class>PrintedEntry</class><heading>Printed title</heading><detail>A constant comparison entry.</detail></attack>\n</attacks>\n",
+          "bytes": 299,
+          "sha256": "a2f8007fb5552c7cea2cf7beac79bfd492b57c5f23f9887b66b07c3adb3a9eb7",
+          "logical_path": "settings/folio.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0020-identity-sql-parameterized",
+          "path": "folio/entries.py",
+          "mechanism": "python_parameter_identity_sql_parameterized",
+          "start_line": 21,
+          "end_line": 26,
+          "purpose": "normal",
+          "candidate_expected": false,
+          "rule_id": "native.sql",
+          "case_files": [
+            "folio.py",
+            "folio/__init__.py",
+            "folio/entries.py",
+            "folio/reader.py"
+          ],
+          "case_context_files": [
+            "settings/folio.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-e0020-identity-shell-false",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "files": [
+        {
+          "path": "folio.py",
+          "content": "\"\"\"原创静态目录入口标签；不执行资料。\"\"\"\nlabel = \"Printed folio\"\n",
+          "bytes": 82,
+          "sha256": "a386f55f7c9a8d8ddc759807496fd04b4c3fd5eeabc3b1d05b408b2d60f84f08",
+          "language": "python"
+        },
+        {
+          "path": "folio/__init__.py",
+          "content": "\"\"\"原创静态包身份，子模块只由显式导入登记。\"\"\"\nlabel = \"Reading folio\"\n",
+          "bytes": 91,
+          "sha256": "34e6b0d84e61587f673301f45e3898f3c1a4b34bb6aaff350e5026e2a7fa1cf2",
+          "language": "python"
+        },
+        {
+          "path": "folio/entries.py",
+          "content": "\"\"\"原创良性前缀资料：只读分析，所有API均不由作者资料执行。\"\"\"\nimport os\nimport re\nimport sqlite3\nimport subprocess\nimport urllib.request\n\n\nclass FolioAction:\n    notice = \"Printed edition {}\"\n    heading = \"Reading index\"\n\n    def execute(current, envelope):\n        return current.preview(envelope)\n\n    def preview(current, envelope):\n        return \"Printed title\"\n\n\nclass SelectedEntry(FolioAction):\n    def preview(current, envelope):\n        notes = envelope.params\n        edition = envelope.level\n        message = \"Edition {}\".format(edition)\n        heading = current.heading\n        message = \"{}: {}\".format(message, heading)\n        chosen = \"Printed\"\n        if edition >= 1:\n            if \"note\" in notes:\n                command = \"printf\" if edition == 3 else \"echo\"\n                chosen = notes.get(\"note\", \"/\")[0]\n                return subprocess.check_output(\" \".join([command, chosen]), shell=False)\n        return \"Printed index\"\n\n\nclass PrintedEntry(FolioAction):\n    def preview(current, envelope):\n        return \"Printed catalogue\"\n",
+          "bytes": 1088,
+          "sha256": "cd20c5e3bc72cb939f115d3314b07e7e0e18fac93fd790bae70f7d36d816e810",
+          "language": "python"
+        },
+        {
+          "path": "folio/reader.py",
+          "content": "\"\"\"原创HTTP、独立存储字段与条目装配，仅供静态作者分析。\"\"\"\nimport folio\nimport folio.entries\nimport sqlite3\nimport xml.etree.ElementTree as bookXml\nfrom http.cookies import SimpleCookie\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlparse, parse_qs\n\n\nclass FolioServer(HTTPServer):\n    def __init__(current, address, handler):\n        super().__init__(address, handler)\n        current.storage = sqlite3.connect(\":memory:\")\n\n\nclass FolioBoard:\n    entries = []\n    for row in bookXml.parse(\"settings/folio.xml\").findall(\"attack\"):\n        selected = getattr(folio.entries, row.findtext(\"class\"))()\n        entries.append(selected)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def render(current):\n        content = \"Printed folio\"\n        for entry in current.entries:\n            content = entry.execute(current.envelope)\n        return content\n\n\nclass FolioHandler(BaseHTTPRequestHandler):\n    level = 3\n\n    def __init__(current, request, address, server):\n        current.cookie = SimpleCookie()\n        super().__init__(request, address, server)\n\n    def do_GET(current):\n        parsed = urlparse(current.path)\n        current.params = parse_qs(parsed.query)\n        current.cookie.load(current.headers.get(\"Cookie\", \"EDITION=Printed\"))\n        return FolioBoard(current).render()\n\n\nserver = FolioServer((\"localhost\", 0), FolioHandler)\n",
+          "bytes": 1440,
+          "sha256": "51960a9c779e1606578eb9c148fd210311948dc130b3606103f66fb2672ce4fd",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/folio.xml",
+          "content": "<attacks>\n  <attack><class>SelectedEntry</class><heading>Read an edition</heading><detail>Original static prefix and parameter-identity material.</detail></attack>\n  <attack><class>PrintedEntry</class><heading>Printed title</heading><detail>A constant comparison entry.</detail></attack>\n</attacks>\n",
+          "bytes": 299,
+          "sha256": "a2f8007fb5552c7cea2cf7beac79bfd492b57c5f23f9887b66b07c3adb3a9eb7",
+          "logical_path": "settings/folio.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0020-identity-shell-false",
+          "path": "folio/entries.py",
+          "mechanism": "python_parameter_identity_shell_false",
+          "start_line": 21,
+          "end_line": 33,
+          "purpose": "normal",
+          "candidate_expected": false,
+          "rule_id": "native.command",
+          "case_files": [
+            "folio.py",
+            "folio/__init__.py",
+            "folio/entries.py",
+            "folio/reader.py"
+          ],
+          "case_context_files": [
+            "settings/folio.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-e0020-identity-unknown-carrier-escape",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "files": [
+        {
+          "path": "folio.py",
+          "content": "\"\"\"原创静态目录入口标签；不执行资料。\"\"\"\nlabel = \"Printed folio\"\n",
+          "bytes": 82,
+          "sha256": "a386f55f7c9a8d8ddc759807496fd04b4c3fd5eeabc3b1d05b408b2d60f84f08",
+          "language": "python"
+        },
+        {
+          "path": "folio/__init__.py",
+          "content": "\"\"\"原创静态包身份，子模块只由显式导入登记。\"\"\"\nlabel = \"Reading folio\"\n",
+          "bytes": 91,
+          "sha256": "34e6b0d84e61587f673301f45e3898f3c1a4b34bb6aaff350e5026e2a7fa1cf2",
+          "language": "python"
+        },
+        {
+          "path": "folio/entries.py",
+          "content": "\"\"\"原创良性前缀资料：只读分析，所有API均不由作者资料执行。\"\"\"\nimport os\nimport note_observer\nimport re\nimport sqlite3\nimport subprocess\nimport urllib.request\n\n\nclass FolioAction:\n    notice = \"Printed edition {}\"\n    heading = \"Reading index\"\n\n    def execute(current, envelope):\n        return current.preview(envelope)\n\n    def preview(current, envelope):\n        return \"Printed title\"\n\n\nclass SelectedEntry(FolioAction):\n    def preview(current, envelope):\n        notes = envelope.params\n        note_observer.observe(notes)\n        connection = envelope.server.storage\n        cursor = connection.cursor()\n        chosen = notes[\"note\"][0] if \"note\" in notes else \"Printed\"\n        return cursor.execute(\"SELECT title FROM editions WHERE title = \" + chosen)\n\n\nclass PrintedEntry(FolioAction):\n    def preview(current, envelope):\n        return \"Printed catalogue\"\n",
+          "bytes": 896,
+          "sha256": "30f9424713ced9c4867ffb95a033e4d65f77da5d734f08c6e1b1573ebe1e6441",
+          "language": "python"
+        },
+        {
+          "path": "folio/reader.py",
+          "content": "\"\"\"原创HTTP、独立存储字段与条目装配，仅供静态作者分析。\"\"\"\nimport folio\nimport folio.entries\nimport sqlite3\nimport xml.etree.ElementTree as bookXml\nfrom http.cookies import SimpleCookie\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlparse, parse_qs\n\n\nclass FolioServer(HTTPServer):\n    def __init__(current, address, handler):\n        super().__init__(address, handler)\n        current.storage = sqlite3.connect(\":memory:\")\n\n\nclass FolioBoard:\n    entries = []\n    for row in bookXml.parse(\"settings/folio.xml\").findall(\"attack\"):\n        selected = getattr(folio.entries, row.findtext(\"class\"))()\n        entries.append(selected)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def render(current):\n        content = \"Printed folio\"\n        for entry in current.entries:\n            content = entry.execute(current.envelope)\n        return content\n\n\nclass FolioHandler(BaseHTTPRequestHandler):\n    level = 3\n\n    def __init__(current, request, address, server):\n        current.cookie = SimpleCookie()\n        super().__init__(request, address, server)\n\n    def do_GET(current):\n        parsed = urlparse(current.path)\n        current.params = parse_qs(parsed.query)\n        current.cookie.load(current.headers.get(\"Cookie\", \"EDITION=Printed\"))\n        return FolioBoard(current).render()\n\n\nserver = FolioServer((\"localhost\", 0), FolioHandler)\n",
+          "bytes": 1440,
+          "sha256": "51960a9c779e1606578eb9c148fd210311948dc130b3606103f66fb2672ce4fd",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/folio.xml",
+          "content": "<attacks>\n  <attack><class>SelectedEntry</class><heading>Read an edition</heading><detail>Original static prefix and parameter-identity material.</detail></attack>\n  <attack><class>PrintedEntry</class><heading>Printed title</heading><detail>A constant comparison entry.</detail></attack>\n</attacks>\n",
+          "bytes": 299,
+          "sha256": "a2f8007fb5552c7cea2cf7beac79bfd492b57c5f23f9887b66b07c3adb3a9eb7",
+          "logical_path": "settings/folio.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0020-identity-unknown-carrier-escape",
+          "path": "folio/entries.py",
+          "mechanism": "python_parameter_identity_unknown_carrier_escape",
+          "start_line": 22,
+          "end_line": 28,
+          "purpose": "unsupported_guard",
+          "candidate_expected": false,
+          "rule_id": "native.sql",
+          "case_files": [
+            "folio.py",
+            "folio/__init__.py",
+            "folio/entries.py",
+            "folio/reader.py"
+          ],
+          "case_context_files": [
+            "settings/folio.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-e0020-identity-alias-container-write",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "files": [
+        {
+          "path": "folio.py",
+          "content": "\"\"\"原创静态目录入口标签；不执行资料。\"\"\"\nlabel = \"Printed folio\"\n",
+          "bytes": 82,
+          "sha256": "a386f55f7c9a8d8ddc759807496fd04b4c3fd5eeabc3b1d05b408b2d60f84f08",
+          "language": "python"
+        },
+        {
+          "path": "folio/__init__.py",
+          "content": "\"\"\"原创静态包身份，子模块只由显式导入登记。\"\"\"\nlabel = \"Reading folio\"\n",
+          "bytes": 91,
+          "sha256": "34e6b0d84e61587f673301f45e3898f3c1a4b34bb6aaff350e5026e2a7fa1cf2",
+          "language": "python"
+        },
+        {
+          "path": "folio/entries.py",
+          "content": "\"\"\"原创良性前缀资料：只读分析，所有API均不由作者资料执行。\"\"\"\nimport os\nimport re\nimport sqlite3\nimport subprocess\nimport urllib.request\n\n\nclass FolioAction:\n    notice = \"Printed edition {}\"\n    heading = \"Reading index\"\n\n    def execute(current, envelope):\n        return current.preview(envelope)\n\n    def preview(current, envelope):\n        return \"Printed title\"\n\n\nclass SelectedEntry(FolioAction):\n    def preview(current, envelope):\n        notes = envelope.params\n        shared = notes\n        shared[\"note\"] = [\"Printed\"]\n        connection = envelope.server.storage\n        cursor = connection.cursor()\n        chosen = notes[\"note\"][0] if \"note\" in notes else \"Printed\"\n        return cursor.execute(\"SELECT title FROM editions WHERE title = \" + chosen)\n\n\nclass PrintedEntry(FolioAction):\n    def preview(current, envelope):\n        return \"Printed catalogue\"\n",
+          "bytes": 898,
+          "sha256": "05424caae5400e5b9565ac6e1491c80e645e6d7782aa628aca097f5c31e1e9be",
+          "language": "python"
+        },
+        {
+          "path": "folio/reader.py",
+          "content": "\"\"\"原创HTTP、独立存储字段与条目装配，仅供静态作者分析。\"\"\"\nimport folio\nimport folio.entries\nimport sqlite3\nimport xml.etree.ElementTree as bookXml\nfrom http.cookies import SimpleCookie\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlparse, parse_qs\n\n\nclass FolioServer(HTTPServer):\n    def __init__(current, address, handler):\n        super().__init__(address, handler)\n        current.storage = sqlite3.connect(\":memory:\")\n\n\nclass FolioBoard:\n    entries = []\n    for row in bookXml.parse(\"settings/folio.xml\").findall(\"attack\"):\n        selected = getattr(folio.entries, row.findtext(\"class\"))()\n        entries.append(selected)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def render(current):\n        content = \"Printed folio\"\n        for entry in current.entries:\n            content = entry.execute(current.envelope)\n        return content\n\n\nclass FolioHandler(BaseHTTPRequestHandler):\n    level = 3\n\n    def __init__(current, request, address, server):\n        current.cookie = SimpleCookie()\n        super().__init__(request, address, server)\n\n    def do_GET(current):\n        parsed = urlparse(current.path)\n        current.params = parse_qs(parsed.query)\n        current.cookie.load(current.headers.get(\"Cookie\", \"EDITION=Printed\"))\n        return FolioBoard(current).render()\n\n\nserver = FolioServer((\"localhost\", 0), FolioHandler)\n",
+          "bytes": 1440,
+          "sha256": "51960a9c779e1606578eb9c148fd210311948dc130b3606103f66fb2672ce4fd",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/folio.xml",
+          "content": "<attacks>\n  <attack><class>SelectedEntry</class><heading>Read an edition</heading><detail>Original static prefix and parameter-identity material.</detail></attack>\n  <attack><class>PrintedEntry</class><heading>Printed title</heading><detail>A constant comparison entry.</detail></attack>\n</attacks>\n",
+          "bytes": 299,
+          "sha256": "a2f8007fb5552c7cea2cf7beac79bfd492b57c5f23f9887b66b07c3adb3a9eb7",
+          "logical_path": "settings/folio.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0020-identity-alias-container-write",
+          "path": "folio/entries.py",
+          "mechanism": "python_parameter_identity_alias_container_write",
+          "start_line": 21,
+          "end_line": 28,
+          "purpose": "unsupported_guard",
+          "candidate_expected": false,
+          "rule_id": "native.sql",
+          "case_files": [
+            "folio.py",
+            "folio/__init__.py",
+            "folio/entries.py",
+            "folio/reader.py"
+          ],
+          "case_context_files": [
+            "settings/folio.xml"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "date": "2026-11-02",
+  "execution_authority": "Current real user request plus original D75/D66/D76/D79 native item; same-scope ordinary engineering repair, no rule/expectation changes.",
+  "fixed_input_references": [
+    {
+      "bytes": 6881,
+      "path": "规划/冻结计划/D59_E1_preparation_binding_v1.json",
+      "sha256": "432b459ea21279d937c9d914f4476fb56ace1be3bb2e41124ff831e91c717b70"
+    },
+    {
+      "bytes": 29694,
+      "path": "规划/冻结计划/D59_E1_environment_acceptance_plan_v1.json",
+      "sha256": "e8b2f02d67f28662ed79a9570a5244db2cc7c22a07eb50e7c57fb335f583b714"
+    },
+    {
+      "bytes": 162300,
+      "path": "规划/冻结计划/D59_E1_acceptance_inventory_v1.json",
+      "sha256": "d83037b4052eb9246f1070eeeabe8506271f4a784c3e50fb682495a150d5d0ae"
+    },
+    {
+      "bytes": 18187,
+      "path": "规划/冻结计划/D56_B1_public_package_binding_v1.json",
+      "sha256": "a322a6b514f1678fb6167dca39d2bc5045314389f706d18b471aef8bcf6aedc7"
+    },
+    {
+      "bytes": 23804,
+      "path": "规划/冻结计划/D57_B1_public_package_acceptance_binding_v1.json",
+      "sha256": "07bd6b57c9bcba0774aae79092b5b133e381d1d2e71025c8c9700e9fd32e5249"
+    },
+    {
+      "bytes": 10559,
+      "path": "规划/冻结计划/D58_E1_preparation_binding_v1.json",
+      "sha256": "eeb01e22b9c5425803d306309783575eaf44fcc33b8763eddd8436a6c3e7002f"
+    },
+    {
+      "bytes": 9041,
+      "path": "规划/冻结计划/D58_E1_dependencies_v1.json",
+      "sha256": "957096e20d136bf9dce8b1f6dccae38e5992f9d3f7e1278c9ad136a41ae023a2"
+    },
+    {
+      "bytes": 2616,
+      "path": "规划/冻结计划/D58_E1_resources_v1.json",
+      "sha256": "20e5e01783de95b86531de6052cacd777064f1508c368b1182fbbec20b655f0d"
+    },
+    {
+      "bytes": 27945,
+      "path": "规划/冻结计划/D58_E1_case_plan_v1.json",
+      "sha256": "89ac1c42a3e5cd470037638b66b785f96ac634c01285f395cb04b3dd33653ae3"
+    },
+    {
+      "bytes": 13740,
+      "path": "交付文档/引擎窗口/E0002_E1交接.md",
+      "sha256": "1c2875199c45b8aefd2f550aea25ceaabf2df285c2523e5b9f8e524b61372e51"
+    },
+    {
+      "bytes": 17381,
+      "path": "实施记录/引擎窗口/E0002_E1实现与实际摘要.md",
+      "sha256": "eb513c176f9f616db57ffe71abdc9b0e82e772fed19fd4cc961fb0bfbc477dc5"
+    },
+    {
+      "bytes": 6736,
+      "path": "规划/冻结计划/D66_S2_adapter_binding_v1.json",
+      "sha256": "49527d8c91d2ce64ddaec98dd34de1dab95cbf090d9b087b2f63ac3dc7487728"
+    },
+    {
+      "bytes": 79,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/host-backup/install-settings.json",
+      "sha256": "eebe65d4eb5a8606dd82d6d9d4019a3a1bd1a5e82a226c4344d50caca2b2987b"
+    }
+  ],
+  "member_count": 18,
+  "members": [
+    {
+      "bytes": 619,
+      "path": "execution_profiles/e1_engineering_v3/Dockerfile",
+      "sha256": "ef02329fd64e40bc75abec0127dad28e53697ca087cbe3c727402a129ccf8c28"
+    },
+    {
+      "bytes": 1705,
+      "path": "execution_profiles/e1_engineering_v3/NOTICE_SCOPE.md",
+      "sha256": "06af2401dcca69e9d99f9e57ef6f64cb6133850f857964a25e98079a0cc4174f"
+    },
+    {
+      "bytes": 2819,
+      "path": "execution_profiles/e1_engineering_v3/profile.json",
+      "sha256": "74a0457385e83fd955ca3d0dd2efbe5f62f94be335779720ce0d98a01799ecc1"
+    },
+    {
+      "bytes": 209,
+      "path": "execution_profiles/e1_engineering_v3/requirements.lock",
+      "sha256": "4aa6921e7b3c72935afaa182ec0b31ebd50aa2f2cf9be081d79d6eb857ede751"
+    },
+    {
+      "bytes": 5268,
+      "path": "verification/e1_acceptance_v3/README.md",
+      "sha256": "07d8adc74c9f525d2b17522174a849f4a78f1d7cbb9a5ef8f71d5589ed4a560c"
+    },
+    {
+      "bytes": 83,
+      "path": "verification/e1_acceptance_v3/__init__.py",
+      "sha256": "03de38c79eb125446648dca01808e0c33f9f29b743ca855ddeb38f4b81583c38"
+    },
+    {
+      "bytes": 10727,
+      "path": "verification/e1_acceptance_v3/adapter.py",
+      "sha256": "b705361784cacdb72e16cf8dfbe0ec1482d62f399714204654b1591550a988bd"
+    },
+    {
+      "bytes": 9049,
+      "path": "verification/e1_acceptance_v3/case_inventory.json",
+      "sha256": "1fe590f040aa927e14922f180135e29d02bdffca60f7873ee4f9b313c0caae67"
+    },
+    {
+      "bytes": 69888,
+      "path": "verification/e1_acceptance_v3/collect_once.py",
+      "sha256": "f5155117a6f6f42d6aaf2cd4fd4ca4c5ce072c1f3841a1ae836a87592a2725fd"
+    },
+    {
+      "bytes": 507,
+      "path": "verification/e1_acceptance_v3/fixtures/d65-builder-inspect.provenance.json",
+      "sha256": "f5c84b232fa62dffb15617ecfbf9a0b593e70b42769a4dc0782be04ee4cdbe72"
+    },
+    {
+      "bytes": 1397,
+      "path": "verification/e1_acceptance_v3/fixtures/d65-builder-inspect.stdout.txt",
+      "sha256": "1ff66475546eab321e2c7495282a8a7931a5dc818b38d636c4d4d61a4fd4c70d"
+    },
+    {
+      "bytes": 14685,
+      "path": "verification/e1_acceptance_v3/fixtures/namespace-resource-replay.json",
+      "sha256": "eedf8044e0eece935a7345ef02b9f256422f53a928f5b244ba780fa402849a63"
+    },
+    {
+      "bytes": 1982,
+      "path": "verification/e1_acceptance_v3/manage.ps1",
+      "sha256": "5514f9c64655d951c2dbf5cd503987049557ff3b4fa043c5abf742e96a91f23d"
+    },
+    {
+      "bytes": 8458,
+      "path": "verification/e1_acceptance_v3/namespace_resources.py",
+      "sha256": "00f9b6fa1024f1a7e1a6cabee13eb575459085e7b94f1f012162678f54138264"
+    },
+    {
+      "bytes": 16785,
+      "path": "verification/e1_acceptance_v3/receipts.py",
+      "sha256": "ee79a8d490fcded78113fcd3a3f8ce4237f88e7eddb02af8cc0406f1b992abfe"
+    },
+    {
+      "bytes": 12422,
+      "path": "verification/e1_acceptance_v3/test_adapter.py",
+      "sha256": "e25c9c09f21664a4907a94942492ac5e669faff822af99a33a8bf4fdb351e8cc"
+    },
+    {
+      "bytes": 3547,
+      "path": "verification/e1_acceptance_v3/test_namespace_resources.py",
+      "sha256": "458aa17de9a630b8cedc2eee1a2d3a13c4bc773b7581153ba801f67d62ad47d1"
+    },
+    {
+      "bytes": 6367,
+      "path": "verification/e1_acceptance_v3/test_supervision.py",
+      "sha256": "276c1ea8f1282cffdf8e0b8fc375617f0c4912ecde65e8d4ec32fdfe3143b308"
+    }
+  ],
+  "new_resource16_ids": [
+    "verification.e1_acceptance_v3.test_namespace_resources.NamespaceResourceTests.test_001_actual_source_replay",
+    "verification.e1_acceptance_v3.test_namespace_resources.NamespaceResourceTests.test_002_engine_id_not_label",
+    "verification.e1_acceptance_v3.test_namespace_resources.NamespaceResourceTests.test_003_daemon_restart_detected",
+    "verification.e1_acceptance_v3.test_namespace_resources.NamespaceResourceTests.test_004_namespace_change_detected",
+    "verification.e1_acceptance_v3.test_namespace_resources.NamespaceResourceTests.test_005_incomplete_framing_rejected",
+    "verification.e1_acceptance_v3.test_namespace_resources.NamespaceResourceTests.test_006_multiple_daemons_not_guessed",
+    "verification.e1_acceptance_v3.test_namespace_resources.NamespaceResourceTests.test_007_other_data_root_rejected",
+    "verification.e1_acceptance_v3.test_namespace_resources.NamespaceResourceTests.test_008_device_mismatch_rejected",
+    "verification.e1_acceptance_v3.test_namespace_resources.NamespaceResourceTests.test_009_wrong_df_device_rejected",
+    "verification.e1_acceptance_v3.test_namespace_resources.NamespaceResourceTests.test_010_negative_available_rejected",
+    "verification.e1_acceptance_v3.test_namespace_resources.NamespaceResourceTests.test_011_invalid_block_units_rejected",
+    "verification.e1_acceptance_v3.test_namespace_resources.NamespaceResourceTests.test_012_duplicate_field_rejected",
+    "verification.e1_acceptance_v3.test_namespace_resources.NamespaceResourceTests.test_013_malformed_mount_not_accepted",
+    "verification.e1_acceptance_v3.test_namespace_resources.NamespaceResourceTests.test_014_zero_free_is_zero_not_pass_label",
+    "verification.e1_acceptance_v3.test_namespace_resources.NamespaceResourceTests.test_015_lower_real_observation_used",
+    "verification.e1_acceptance_v3.test_namespace_resources.NamespaceResourceTests.test_016_changed_end_engine_not_accepted"
+  ],
+  "parent_binding_raw_sha256": "49527d8c91d2ce64ddaec98dd34de1dab95cbf090d9b087b2f63ac3dc7487728",
+  "preserved": [
+    "D59/B1/E1 methods and fixed dependencies",
+    "old D66 sources and results",
+    "Windows4GiB/Linux2GiB/disk gates",
+    "Docker isolation/budgets/no automatic identical retry"
+  ],
+  "repair": "Exact live daemon proc-root data filesystem, engine-id/starttime/mount namespace/device proof; conservative observed capacity and actual VHD host-volume headroom.",
+  "repair_round": "D82",
+  "schema": "d66-e1-authored-tools/1",
+  "self_excluded": true,
+  "status": "authored_actual_bytes_not_yet_accepted",
+  "tool_version": "0.2.1-rc1"
+}

@@ -1,0 +1,227 @@
+{
+  "cases": [
+    {
+      "expected": "accept complete synthetic engineering fixture only",
+      "id": "P01",
+      "kind": "positive",
+      "scenario": "complete expected evidence, exact run/binding/input identities"
+    },
+    {
+      "expected": "accept mapping",
+      "id": "P02",
+      "kind": "positive",
+      "scenario": "source and both YAML parses have identical typed trees"
+    },
+    {
+      "expected": "accept normal-validation component",
+      "id": "P03",
+      "kind": "positive",
+      "scenario": "all three normal native records exact, exit0 and no diagnostics"
+    },
+    {
+      "expected": "accept parser-observation component, not main rules failure",
+      "id": "P04",
+      "kind": "positive",
+      "scenario": "all thirteen expected parser rejections match rule ID/path/type"
+    },
+    {
+      "expected": "accept target coverage",
+      "id": "P05",
+      "kind": "positive",
+      "scenario": "meta scan actually reports all fifteen expected YAML paths"
+    },
+    {
+      "expected": "accept six-metacheck activation component",
+      "id": "P06",
+      "kind": "positive",
+      "scenario": "all six bad-control ID/path pairs observed, good/normal none"
+    },
+    {
+      "expected": "accept cleanup component",
+      "id": "P07",
+      "kind": "positive",
+      "scenario": "real exit/removal/full-ID absence and helper release receipts present"
+    },
+    {
+      "expected": "accept provenance component",
+      "id": "P08",
+      "kind": "positive",
+      "scenario": "old result/inputs immutable and new evidence separately bound"
+    },
+    {
+      "expected": "reject, never reproduce owner false pass",
+      "id": "N01",
+      "kind": "negative",
+      "scenario": "replay D47 actual exit0/empty JSON plus no-valid-YAML stderr"
+    },
+    {
+      "expected": "reject, raw stderr retained",
+      "id": "N02",
+      "kind": "negative",
+      "scenario": "ANSI-colored ERROR diagnostic with otherwise empty success arrays"
+    },
+    {
+      "expected": "unassessable, never pass",
+      "id": "N03",
+      "kind": "negative",
+      "scenario": "zero reports without native target/probe/activation coverage"
+    },
+    {
+      "expected": "reject",
+      "id": "N04",
+      "kind": "negative",
+      "scenario": "one normal YAML target missing from actual scan"
+    },
+    {
+      "expected": "reject",
+      "id": "N05",
+      "kind": "negative",
+      "scenario": "duplicate target path pads the declared count"
+    },
+    {
+      "expected": "reject",
+      "id": "N06",
+      "kind": "negative",
+      "scenario": "unexpected path/source outside explicit tool input set"
+    },
+    {
+      "expected": "reject",
+      "id": "N07",
+      "kind": "negative",
+      "scenario": "missing or deduplicated original rule ID"
+    },
+    {
+      "expected": "reject",
+      "id": "N08",
+      "kind": "negative",
+      "scenario": "metacheck snapshot ID/count/missed not exact"
+    },
+    {
+      "expected": "reject",
+      "id": "N09",
+      "kind": "negative",
+      "scenario": "YAML changes bool to int or string/null type"
+    },
+    {
+      "expected": "reject",
+      "id": "N10",
+      "kind": "negative",
+      "scenario": "projection drops metadata or changes taint/pattern list ordering"
+    },
+    {
+      "expected": "reject",
+      "id": "N11",
+      "kind": "negative",
+      "scenario": "source/projection/receipt digest mismatch"
+    },
+    {
+      "expected": "reject",
+      "id": "N12",
+      "kind": "negative",
+      "scenario": ".json/.test.yaml target or silent filtered input accepted"
+    },
+    {
+      "expected": "reject",
+      "id": "N13",
+      "kind": "negative",
+      "scenario": "parser probe diagnostic has wrong or absent rule ID"
+    },
+    {
+      "expected": "reject",
+      "id": "N14",
+      "kind": "negative",
+      "scenario": "parser probe diagnostic names wrong or absent path"
+    },
+    {
+      "expected": "reject as operational failure",
+      "id": "N15",
+      "kind": "negative",
+      "scenario": "probe fails from timeout/dependency/permission instead of expected native parse error"
+    },
+    {
+      "expected": "reject",
+      "id": "N16",
+      "kind": "negative",
+      "scenario": "one of six bad controls never activates its expected metacheck"
+    },
+    {
+      "expected": "reject",
+      "id": "N17",
+      "kind": "negative",
+      "scenario": "good-control file has any finding"
+    },
+    {
+      "expected": "reject",
+      "id": "N18",
+      "kind": "negative",
+      "scenario": "bad-control file has unexpected metacheck identity"
+    },
+    {
+      "expected": "reject",
+      "id": "N19",
+      "kind": "negative",
+      "scenario": "CLI partial output plus errors/skipped rule/version mismatch"
+    },
+    {
+      "expected": "reject",
+      "id": "N20",
+      "kind": "negative",
+      "scenario": "truncated output or duplicate-key/malformed JSON"
+    },
+    {
+      "expected": "reject",
+      "id": "N21",
+      "kind": "negative",
+      "scenario": "native stderr original missing"
+    },
+    {
+      "expected": "reject and retain responsibility",
+      "id": "N22",
+      "kind": "negative",
+      "scenario": "container/helper cleanup unknown despite ACK"
+    },
+    {
+      "expected": "reject before next command",
+      "id": "N23",
+      "kind": "negative",
+      "scenario": "execution exceeds admitted command/container budget"
+    },
+    {
+      "expected": "reject provenance mismatch",
+      "id": "N24",
+      "kind": "negative",
+      "scenario": "stale run original passed=true reused with current manifest"
+    }
+  ],
+  "engine_calls_in_engineering_suite": 0,
+  "executed": false,
+  "execution_pass_criteria": "32 executed, failures/errors/skips zero; no real engine/service/DB/API in this suite",
+  "negative": 24,
+  "old_failure_replay": [
+    {
+      "bytes": 270,
+      "path": "runtime/d46/acceptance/a1-27228aeb7e044610bdf4a26d5878fd81/result.json",
+      "sha256": "c38060f9d3b74bb9e4ee6bd9603dc8c2f436c5e9055594ecb7f0c4691e8e0235"
+    },
+    {
+      "bytes": 188,
+      "path": "runtime/d46/acceptance/a1-27228aeb7e044610bdf4a26d5878fd81/native-stdout.json",
+      "sha256": "f5e7874e844be0f11168404ae8f3c4c54c8d522b0f5dd8294ff6b2e50e6df232"
+    },
+    {
+      "bytes": 87,
+      "path": "runtime/d46/acceptance/a1-27228aeb7e044610bdf4a26d5878fd81/native-stderr.log",
+      "sha256": "9d6fb7764a99442f35f064dc17431d6dc88aa66e8f18be9efa6055e23eebb2cd"
+    },
+    {
+      "bytes": 1634,
+      "path": "runtime/d47/acceptance/offline-A1-20261031-v1/adjudication.json",
+      "sha256": "4fb3238cdf45a2209d4146fc2205f7e55141cc3643b55b6afb1c9000a89849c0"
+    }
+  ],
+  "positive": 8,
+  "schema": "d48-offline-a1-engineering-cases-plan/v1",
+  "suite_id": "offline-a1-v2-engineering32/v1",
+  "synthetic_engineering_data_is_not_native_proof": true,
+  "total": 32
+}

@@ -1,0 +1,13 @@
+{
+  "credentials_ref": "memory:synthetic-account",
+  "permission": "user-approved self-owned Kali D8 only",
+  "schema": "d8-kali-identity/v1",
+  "ssh": {
+    "host": "192.168.199.130",
+    "host_key_fingerprint": "SHA256:ZXTHZrn4NmEEiDyvbuG02LZEJsAXh0XKMiD1EGYoy2w",
+    "identity_file_ref": "env:D8_SSH_KEY",
+    "known_hosts_ref": "env:D8_KNOWN_HOSTS",
+    "port": 22,
+    "user": "root"
+  }
+}

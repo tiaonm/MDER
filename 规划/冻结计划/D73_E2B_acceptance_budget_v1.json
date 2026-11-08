@@ -1,0 +1,164 @@
+{
+  "ENV_budget_granted_here": 0,
+  "ENV_note": "D66 Adapter32/H8/S2/fixed dependency/build/ABI and original100/80 need separate actual-identity and budget approval. D73 Docker100 never supplies build/repair/retry allowance; image frozen before R2.",
+  "R1": {
+    "CPU_hard_quota": null,
+    "CPU_not_claimed": true,
+    "all_or_stop_no_automatic_R2": true,
+    "allowed_probe_calls_max": 2,
+    "directory_artifact_stop_threshold_bytes": 67108864,
+    "environment": "existing Windows CPython3.12.3 stdlib/fixed B1/B2, not native lowering fallback",
+    "native_sample_seconds": 0.1,
+    "native_total_sampled_stop_threshold": 20,
+    "no_Docker_build_network_native_parser": true,
+    "outer_launcher_max": 1,
+    "outer_watchdog_seconds": 185,
+    "overall_seconds": 180,
+    "owned_cleanup_seconds": 5,
+    "probe_rule": "Each of two future actual frozen scripts once in R1-E; no other R1 child process or retry. No PYTHONHASHSEED assumption under -I.",
+    "stage_active_process_hard_limit": 4,
+    "stage_job_memory_bytes": 536870912,
+    "stage_launches_max": 3,
+    "stdout_stderr_stop_threshold_bytes": 16777216,
+    "subject_stages": [
+      {
+        "id": "R1-I",
+        "native_cumulative_stop_threshold": 4,
+        "scope": "explicit imports/versions/class contract/no activation",
+        "seconds": 15
+      },
+      {
+        "id": "R1-E",
+        "native_cumulative_stop_threshold": 12,
+        "scope": "exact E36 pure methods; actual core stop boundaries, exactly two frozen identity probes",
+        "seconds": 90
+      },
+      {
+        "id": "R1-M",
+        "native_cumulative_stop_threshold": 4,
+        "scope": "exact M8 pure contracts, no real container/fault worker",
+        "seconds": 45
+      }
+    ],
+    "supervisor_max": 1,
+    "thresholds_sampled_possible_one_poll_overshoot_no_truncation": true
+  },
+  "R2": {
+    "Docker_call_slots": {
+      "cancel_stop_kill_slots_total": 16,
+      "eleven_jobs_times_create_start_wait_inspect_collect_logs_remove": 77,
+      "final_owned_scope_observations": 3,
+      "preflight_no_build": 4
+    },
+    "Docker_cli_calls_max": 100,
+    "Docker_slots_not_permission_for_old_S2_or_retry": true,
+    "actual_image_digest": null,
+    "algorithm_accounting": "cumulative_reservation_shared only with explicit current engineering deviation, unchanged D62 numeric ceilings",
+    "artifact_mount": "owned fresh persistent bind, M measures whole output; no tmpfs-survival assumption",
+    "cap_drop": "ALL",
+    "caps_reference": "D68 contract/AlgorithmCaps; 64 publications,8 started rounds,depth5,5000 files,2MiB/file,100MiB inventory and parse separately,nodes500000/edges1000000 shared; no capacity increase",
+    "control_stream_bytes": 8388608,
+    "environment": "accepted Linux/amd64 CPython3.12.16/tree-sitter0.25.2/JS0.25.0 ABI15; actual final image digest unknown",
+    "evidence_members_max": 4096,
+    "evidence_total_stop_threshold_bytes": 536870912,
+    "exit_observe_ms": 10000,
+    "failure_stop_no_retry_no_next_stage": true,
+    "fault_exit_rule": "Only explicitly frozen BM011-016 expected fault/exit/stop outcomes can satisfy their method after actual independent observation. Preserve original nonzero/failure bytes; do not interpret unexpected nonzero or unknown cleanup as success.",
+    "functional_batches": [
+      {
+        "id": "R2-P",
+        "methods": "original public96",
+        "seconds": 180,
+        "worker_jobs": 1
+      },
+      {
+        "id": "R2-O",
+        "methods": "original E0004 36 on unchanged original core/fixtures",
+        "seconds": 240,
+        "worker_jobs": 1
+      },
+      {
+        "id": "R2-E",
+        "methods": "new E48 on new bridge/core, including12 native input/integration methods",
+        "seconds": 240,
+        "worker_jobs": 1
+      }
+    ],
+    "hard_stop_ms": 5000,
+    "line_bytes_including_LF": 65536,
+    "native_counter": "cgroup pids/current/peak and exact owner/container IDs, never CLI-call count as native PID count",
+    "native_lifecycle_cases": {
+      "ids": [
+        "BM009",
+        "BM010",
+        "BM011",
+        "BM012",
+        "BM013",
+        "BM014",
+        "BM015",
+        "BM016"
+      ],
+      "methods": 8,
+      "neutral_fault_worker_separate_from_actual_engine_grade": true,
+      "seconds_each": 30,
+      "worker_jobs_max": 8
+    },
+    "network": "none",
+    "no_pull_build_fetch_global_context_switch_during_R2": true,
+    "overall_batch_seconds": 1200,
+    "page_bytes": 1048576,
+    "page_records": 2000,
+    "per_container_cpu_cores": 2,
+    "per_container_memory_bytes": 1073741824,
+    "per_container_pids_hard_limit": 64,
+    "per_file_parse_and_lower_ms": 5000,
+    "poll_items": 1000,
+    "poll_ms": 100,
+    "prerequisites": [
+      "ENV separately accepted; no stale S2/100/80 grade inheritance",
+      "actual E/M authors, wheel notice/SBOM/profile/image frozen and new runtime approval",
+      "R1 passed; identity drift stops/refreezes, no mocked ABI/Windows lowerer fallback"
+    ],
+    "repeat_new_identity_probe_calls_max": 2,
+    "repeat_reason": "same BE002 on accepted Linux; planned compatibility, not retry",
+    "scratch_tmpfs_bytes": 134217728,
+    "serial_max_active_worker_containers": 1,
+    "soft_cancel_closeout_ms": 2000,
+    "source_mount": "read-only exact granted material, no host root/socket/credentials",
+    "stderr_total_stop_threshold_bytes": 1048576,
+    "user": "10001:10001",
+    "worker_containers_max": 11
+  },
+  "case_plan": {
+    "bytes": 36533,
+    "path": "规划/冻结计划/D73_E2B_case_plan_v1.json",
+    "sha256": "e06e9d31d6a38a8ac75a2c6859358692f429f7afa6a071dcd681f42ae2b0901f"
+  },
+  "common_stop_rule": "Any unexpected identity/resource/setup/exception/exit/assertion/cleanup uncertainty stops later subjects; capture original bytes and owned cleanup only. No tool/source/oracle edits, new budget or retries in the same grant. Intentional faults only as exact case plan.",
+  "composition": "E2B-D73/1",
+  "contract": {
+    "bytes": 9111,
+    "path": "规划/冻结计划/D73_E2B_contract_and_gates_v1.json",
+    "sha256": "c79d4b8414f701d9c40bb63606a7fa6d2eb7f30686a7615bd5afec1b3e87224c"
+  },
+  "current_execution_authorized": false,
+  "current_install_build_services_models_tests": 0,
+  "current_subject_commands": 0,
+  "log_scope": [
+    "exact new user approval and source/profile/image/tool/case identities/snapshots",
+    "every vector counted before execution, raw bytes/exit/owner",
+    "per-method JSON/JUnit/unrun tail/original failure",
+    "population before processing and actual counters/approved graph deviation",
+    "actual artifact bytes/directory/root/source/provenance/coverage checks",
+    "cancel nonce/ACK/checkpoint separate from actual PID/container exit/removal and M staging decision",
+    "history before/after and preserved failures"
+  ],
+  "schema": "d73-e2b-future-acceptance-budget/1",
+  "status": "numeric_plan_frozen_actual_tools_image_and_new_confirmation_required",
+  "unknowns": [
+    "new source/tools/tests not authored or run",
+    "custom image/SBOM/installed license closure unavailable",
+    "current memory/disk/daemon not sampled",
+    "no production/platform/E3/AI permission"
+  ]
+}

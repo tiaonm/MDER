@@ -1,0 +1,3132 @@
+{
+  "document_kind": "single_person_AV_rolling_schedule",
+  "version": "0.1",
+  "date": "2026-10-22",
+  "resource_assumption": {
+    "total_developers_and_testers": 1,
+    "full_time_availability_assumption": "1 person-day per working day; no fixed start date or holiday calendar confirmed",
+    "independent_reviewer": null,
+    "independent_review_gate": "self execution may continue; formal AVR/CAT requiring independent review remains unissued"
+  },
+  "source_baseline": {
+    "version": "v1.2",
+    "catalog_sha256": "d778bcfe4efebd14cd05473e0cc7f581c2b7264d882df19c69f342b73d5ca125",
+    "decision_log_sha256": "811ac69e00e1d51cb49738757dca45dbccdca48038f8f9b0d543df733409dca5",
+    "catalog_snapshot": "输入快照/架构验证目录_v12.json",
+    "decision_snapshot": "输入快照/延期决策_v12.json"
+  },
+  "scope": "schedule the 25 architecture verifications; not a complete development estimate for all product capabilities",
+  "effort_totals": {
+    "min_person_days": 75,
+    "max_person_days": 132,
+    "midpoint_for_display_only": 103.5,
+    "weeks_at_5_validation_days_per_week": [
+      15.0,
+      26.4
+    ],
+    "excludes": [
+      "candidate implementation",
+      "baseline environment construction/procurement",
+      "defect fixes",
+      "subsequent-build revalidation",
+      "external review and non-overlapped waiting",
+      "other P0/product capability implementation and method acceptance"
+    ]
+  },
+  "project_forecast_workdays": null,
+  "forecast_limitation": "R_i and other product WBS are unestimated; no calendar completion claim",
+  "time_model": "T = unique development work + baseline verification V + fixes/revalidation + environment work + non-overlapped external waiting; no same-person double booking",
+  "source_prerequisite_edges": [
+    [
+      "AV01",
+      "AV02"
+    ],
+    [
+      "AV01",
+      "AV03"
+    ],
+    [
+      "AV01",
+      "AV04"
+    ],
+    [
+      "AV01",
+      "AV05"
+    ],
+    [
+      "AV04",
+      "AV05"
+    ],
+    [
+      "AV08",
+      "AV05"
+    ],
+    [
+      "AV06",
+      "AV07"
+    ],
+    [
+      "AV01",
+      "AV08"
+    ],
+    [
+      "AV01",
+      "AV09"
+    ],
+    [
+      "AV07",
+      "AV09"
+    ],
+    [
+      "AV08",
+      "AV09"
+    ],
+    [
+      "AV14",
+      "AV09"
+    ],
+    [
+      "AV09",
+      "AV10"
+    ],
+    [
+      "AV14",
+      "AV10"
+    ],
+    [
+      "AV16",
+      "AV10"
+    ],
+    [
+      "AV04",
+      "AV12"
+    ],
+    [
+      "AV11",
+      "AV12"
+    ],
+    [
+      "AV06",
+      "AV13"
+    ],
+    [
+      "AV12",
+      "AV13"
+    ],
+    [
+      "AV08",
+      "AV14"
+    ],
+    [
+      "AV11",
+      "AV14"
+    ],
+    [
+      "AV14",
+      "AV15"
+    ],
+    [
+      "AV14",
+      "AV16"
+    ],
+    [
+      "AV11",
+      "AV17"
+    ],
+    [
+      "AV12",
+      "AV18"
+    ],
+    [
+      "AV14",
+      "AV18"
+    ],
+    [
+      "AV01",
+      "AV19"
+    ],
+    [
+      "AV04",
+      "AV19"
+    ],
+    [
+      "AV08",
+      "AV19"
+    ],
+    [
+      "AV19",
+      "AV20"
+    ],
+    [
+      "AV01",
+      "AV21"
+    ],
+    [
+      "AV07",
+      "AV21"
+    ],
+    [
+      "AV08",
+      "AV21"
+    ],
+    [
+      "AV09",
+      "AV23"
+    ],
+    [
+      "AV11",
+      "AV23"
+    ],
+    [
+      "AV13",
+      "AV23"
+    ],
+    [
+      "AV22",
+      "AV23"
+    ],
+    [
+      "AV01",
+      "AV24"
+    ],
+    [
+      "AV08",
+      "AV24"
+    ],
+    [
+      "AV14",
+      "AV24"
+    ],
+    [
+      "AV17",
+      "AV24"
+    ],
+    [
+      "AV01",
+      "AV25"
+    ],
+    [
+      "AV03",
+      "AV25"
+    ],
+    [
+      "AV07",
+      "AV25"
+    ],
+    [
+      "AV08",
+      "AV25"
+    ],
+    [
+      "AV21",
+      "AV25"
+    ],
+    [
+      "AV22",
+      "AV25"
+    ],
+    [
+      "AV24",
+      "AV25"
+    ]
+  ],
+  "common_candidate_package_refs": [
+    "I00"
+  ],
+  "environment_refs_semantics": "complete reservation/lock set, including supporting environments; matches environment appendix; reservation categories are separate from source profiles",
+  "resource_priority_sequence": [
+    "AV01",
+    "AV06",
+    "AV11",
+    "AV22",
+    "AV04",
+    "AV08",
+    "AV07",
+    "AV03",
+    "AV14",
+    "AV12",
+    "AV13",
+    "AV05",
+    "AV21",
+    "AV09",
+    "AV15",
+    "AV18",
+    "AV16",
+    "AV17",
+    "AV02",
+    "AV19",
+    "AV20",
+    "AV10",
+    "AV23",
+    "AV24",
+    "AV25"
+  ],
+  "resource_sequence_edges": [
+    [
+      "AV01",
+      "AV06"
+    ],
+    [
+      "AV06",
+      "AV11"
+    ],
+    [
+      "AV11",
+      "AV22"
+    ],
+    [
+      "AV22",
+      "AV04"
+    ],
+    [
+      "AV04",
+      "AV08"
+    ],
+    [
+      "AV08",
+      "AV07"
+    ],
+    [
+      "AV07",
+      "AV03"
+    ],
+    [
+      "AV03",
+      "AV14"
+    ],
+    [
+      "AV14",
+      "AV12"
+    ],
+    [
+      "AV12",
+      "AV13"
+    ],
+    [
+      "AV13",
+      "AV05"
+    ],
+    [
+      "AV05",
+      "AV21"
+    ],
+    [
+      "AV21",
+      "AV09"
+    ],
+    [
+      "AV09",
+      "AV15"
+    ],
+    [
+      "AV15",
+      "AV18"
+    ],
+    [
+      "AV18",
+      "AV16"
+    ],
+    [
+      "AV16",
+      "AV17"
+    ],
+    [
+      "AV17",
+      "AV02"
+    ],
+    [
+      "AV02",
+      "AV19"
+    ],
+    [
+      "AV19",
+      "AV20"
+    ],
+    [
+      "AV20",
+      "AV10"
+    ],
+    [
+      "AV10",
+      "AV23"
+    ],
+    [
+      "AV23",
+      "AV24"
+    ],
+    [
+      "AV24",
+      "AV25"
+    ]
+  ],
+  "priority_rationale": "risk-first foundations; AV09/15/18 pulled forward for a concrete security vertical slice; resource order is not an added source AV dependency",
+  "logical_cpm_diagnostics_only": {
+    "min": {
+      "duration_assumption": "one full-time person per AV; unlimited people; all candidates/environments available at D0; no role/environment conflicts",
+      "mode": "min",
+      "project_duration": 18,
+      "topological_order": [
+        "AV01",
+        "AV06",
+        "AV11",
+        "AV22",
+        "AV02",
+        "AV03",
+        "AV04",
+        "AV07",
+        "AV08",
+        "AV17",
+        "AV05",
+        "AV12",
+        "AV14",
+        "AV19",
+        "AV21",
+        "AV09",
+        "AV13",
+        "AV15",
+        "AV16",
+        "AV18",
+        "AV20",
+        "AV24",
+        "AV10",
+        "AV23",
+        "AV25"
+      ],
+      "nodes": {
+        "AV01": {
+          "duration": 2,
+          "ES": 0,
+          "EF": 2,
+          "LS": 0,
+          "LF": 2,
+          "float": 0,
+          "layer": 0
+        },
+        "AV02": {
+          "duration": 2,
+          "ES": 2,
+          "EF": 4,
+          "LS": 16,
+          "LF": 18,
+          "float": 14,
+          "layer": 1
+        },
+        "AV03": {
+          "duration": 3,
+          "ES": 2,
+          "EF": 5,
+          "LS": 10,
+          "LF": 13,
+          "float": 8,
+          "layer": 1
+        },
+        "AV04": {
+          "duration": 3,
+          "ES": 2,
+          "EF": 5,
+          "LS": 4,
+          "LF": 7,
+          "float": 2,
+          "layer": 1
+        },
+        "AV05": {
+          "duration": 3,
+          "ES": 5,
+          "EF": 8,
+          "LS": 15,
+          "LF": 18,
+          "float": 10,
+          "layer": 2
+        },
+        "AV06": {
+          "duration": 2,
+          "ES": 0,
+          "EF": 2,
+          "LS": 6,
+          "LF": 8,
+          "float": 6,
+          "layer": 0
+        },
+        "AV07": {
+          "duration": 2,
+          "ES": 2,
+          "EF": 4,
+          "LS": 8,
+          "LF": 10,
+          "float": 6,
+          "layer": 1
+        },
+        "AV08": {
+          "duration": 2,
+          "ES": 2,
+          "EF": 4,
+          "LS": 2,
+          "LF": 4,
+          "float": 0,
+          "layer": 1
+        },
+        "AV09": {
+          "duration": 2,
+          "ES": 7,
+          "EF": 9,
+          "LS": 12,
+          "LF": 14,
+          "float": 5,
+          "layer": 3
+        },
+        "AV10": {
+          "duration": 3,
+          "ES": 10,
+          "EF": 13,
+          "LS": 15,
+          "LF": 18,
+          "float": 5,
+          "layer": 4
+        },
+        "AV11": {
+          "duration": 3,
+          "ES": 0,
+          "EF": 3,
+          "LS": 1,
+          "LF": 4,
+          "float": 1,
+          "layer": 0
+        },
+        "AV12": {
+          "duration": 3,
+          "ES": 5,
+          "EF": 8,
+          "LS": 7,
+          "LF": 10,
+          "float": 2,
+          "layer": 2
+        },
+        "AV13": {
+          "duration": 4,
+          "ES": 8,
+          "EF": 12,
+          "LS": 10,
+          "LF": 14,
+          "float": 2,
+          "layer": 3
+        },
+        "AV14": {
+          "duration": 3,
+          "ES": 4,
+          "EF": 7,
+          "LS": 4,
+          "LF": 7,
+          "float": 0,
+          "layer": 2
+        },
+        "AV15": {
+          "duration": 3,
+          "ES": 7,
+          "EF": 10,
+          "LS": 15,
+          "LF": 18,
+          "float": 8,
+          "layer": 3
+        },
+        "AV16": {
+          "duration": 3,
+          "ES": 7,
+          "EF": 10,
+          "LS": 12,
+          "LF": 15,
+          "float": 5,
+          "layer": 3
+        },
+        "AV17": {
+          "duration": 3,
+          "ES": 3,
+          "EF": 6,
+          "LS": 4,
+          "LF": 7,
+          "float": 1,
+          "layer": 1
+        },
+        "AV18": {
+          "duration": 4,
+          "ES": 8,
+          "EF": 12,
+          "LS": 14,
+          "LF": 18,
+          "float": 6,
+          "layer": 3
+        },
+        "AV19": {
+          "duration": 2,
+          "ES": 5,
+          "EF": 7,
+          "LS": 14,
+          "LF": 16,
+          "float": 9,
+          "layer": 2
+        },
+        "AV20": {
+          "duration": 2,
+          "ES": 7,
+          "EF": 9,
+          "LS": 16,
+          "LF": 18,
+          "float": 9,
+          "layer": 3
+        },
+        "AV21": {
+          "duration": 3,
+          "ES": 4,
+          "EF": 7,
+          "LS": 10,
+          "LF": 13,
+          "float": 6,
+          "layer": 2
+        },
+        "AV22": {
+          "duration": 3,
+          "ES": 0,
+          "EF": 3,
+          "LS": 10,
+          "LF": 13,
+          "float": 10,
+          "layer": 0
+        },
+        "AV23": {
+          "duration": 4,
+          "ES": 12,
+          "EF": 16,
+          "LS": 14,
+          "LF": 18,
+          "float": 2,
+          "layer": 4
+        },
+        "AV24": {
+          "duration": 6,
+          "ES": 7,
+          "EF": 13,
+          "LS": 7,
+          "LF": 13,
+          "float": 0,
+          "layer": 3
+        },
+        "AV25": {
+          "duration": 5,
+          "ES": 13,
+          "EF": 18,
+          "LS": 13,
+          "LF": 18,
+          "float": 0,
+          "layer": 4
+        }
+      },
+      "critical_nodes": [
+        "AV01",
+        "AV08",
+        "AV14",
+        "AV24",
+        "AV25"
+      ],
+      "critical_edges": [
+        [
+          "AV01",
+          "AV08"
+        ],
+        [
+          "AV08",
+          "AV14"
+        ],
+        [
+          "AV14",
+          "AV24"
+        ],
+        [
+          "AV24",
+          "AV25"
+        ]
+      ]
+    },
+    "midpoint": {
+      "duration_assumption": "one full-time person per AV; unlimited people; all candidates/environments available at D0; no role/environment conflicts",
+      "mode": "midpoint",
+      "project_duration": 25.0,
+      "topological_order": [
+        "AV01",
+        "AV06",
+        "AV11",
+        "AV22",
+        "AV02",
+        "AV03",
+        "AV04",
+        "AV07",
+        "AV08",
+        "AV17",
+        "AV05",
+        "AV12",
+        "AV14",
+        "AV19",
+        "AV21",
+        "AV09",
+        "AV13",
+        "AV15",
+        "AV16",
+        "AV18",
+        "AV20",
+        "AV24",
+        "AV10",
+        "AV23",
+        "AV25"
+      ],
+      "nodes": {
+        "AV01": {
+          "duration": 3.0,
+          "ES": 0,
+          "EF": 3.0,
+          "LS": 0.0,
+          "LF": 3.0,
+          "float": 0.0,
+          "layer": 0
+        },
+        "AV02": {
+          "duration": 3.0,
+          "ES": 3.0,
+          "EF": 6.0,
+          "LS": 22.0,
+          "LF": 25.0,
+          "float": 19.0,
+          "layer": 1
+        },
+        "AV03": {
+          "duration": 4.0,
+          "ES": 3.0,
+          "EF": 7.0,
+          "LS": 14.0,
+          "LF": 18.0,
+          "float": 11.0,
+          "layer": 1
+        },
+        "AV04": {
+          "duration": 4.0,
+          "ES": 3.0,
+          "EF": 7.0,
+          "LS": 6.5,
+          "LF": 10.5,
+          "float": 3.5,
+          "layer": 1
+        },
+        "AV05": {
+          "duration": 4.0,
+          "ES": 7.0,
+          "EF": 11.0,
+          "LS": 21.0,
+          "LF": 25.0,
+          "float": 14.0,
+          "layer": 2
+        },
+        "AV06": {
+          "duration": 3.0,
+          "ES": 0,
+          "EF": 3.0,
+          "LS": 8.0,
+          "LF": 11.0,
+          "float": 8.0,
+          "layer": 0
+        },
+        "AV07": {
+          "duration": 3.0,
+          "ES": 3.0,
+          "EF": 6.0,
+          "LS": 11.0,
+          "LF": 14.0,
+          "float": 8.0,
+          "layer": 1
+        },
+        "AV08": {
+          "duration": 3.0,
+          "ES": 3.0,
+          "EF": 6.0,
+          "LS": 3.0,
+          "LF": 6.0,
+          "float": 0.0,
+          "layer": 1
+        },
+        "AV09": {
+          "duration": 3.0,
+          "ES": 10.0,
+          "EF": 13.0,
+          "LS": 16.5,
+          "LF": 19.5,
+          "float": 6.5,
+          "layer": 3
+        },
+        "AV10": {
+          "duration": 4.0,
+          "ES": 14.0,
+          "EF": 18.0,
+          "LS": 21.0,
+          "LF": 25.0,
+          "float": 7.0,
+          "layer": 4
+        },
+        "AV11": {
+          "duration": 4.5,
+          "ES": 0,
+          "EF": 4.5,
+          "LS": 1.5,
+          "LF": 6.0,
+          "float": 1.5,
+          "layer": 0
+        },
+        "AV12": {
+          "duration": 4.0,
+          "ES": 7.0,
+          "EF": 11.0,
+          "LS": 10.5,
+          "LF": 14.5,
+          "float": 3.5,
+          "layer": 2
+        },
+        "AV13": {
+          "duration": 5.0,
+          "ES": 11.0,
+          "EF": 16.0,
+          "LS": 14.5,
+          "LF": 19.5,
+          "float": 3.5,
+          "layer": 3
+        },
+        "AV14": {
+          "duration": 4.0,
+          "ES": 6.0,
+          "EF": 10.0,
+          "LS": 6.0,
+          "LF": 10.0,
+          "float": 0.0,
+          "layer": 2
+        },
+        "AV15": {
+          "duration": 4.0,
+          "ES": 10.0,
+          "EF": 14.0,
+          "LS": 21.0,
+          "LF": 25.0,
+          "float": 11.0,
+          "layer": 3
+        },
+        "AV16": {
+          "duration": 4.0,
+          "ES": 10.0,
+          "EF": 14.0,
+          "LS": 17.0,
+          "LF": 21.0,
+          "float": 7.0,
+          "layer": 3
+        },
+        "AV17": {
+          "duration": 4.0,
+          "ES": 4.5,
+          "EF": 8.5,
+          "LS": 6.0,
+          "LF": 10.0,
+          "float": 1.5,
+          "layer": 1
+        },
+        "AV18": {
+          "duration": 5.5,
+          "ES": 11.0,
+          "EF": 16.5,
+          "LS": 19.5,
+          "LF": 25.0,
+          "float": 8.5,
+          "layer": 3
+        },
+        "AV19": {
+          "duration": 3.0,
+          "ES": 7.0,
+          "EF": 10.0,
+          "LS": 19.5,
+          "LF": 22.5,
+          "float": 12.5,
+          "layer": 2
+        },
+        "AV20": {
+          "duration": 2.5,
+          "ES": 10.0,
+          "EF": 12.5,
+          "LS": 22.5,
+          "LF": 25.0,
+          "float": 12.5,
+          "layer": 3
+        },
+        "AV21": {
+          "duration": 4.0,
+          "ES": 6.0,
+          "EF": 10.0,
+          "LS": 14.0,
+          "LF": 18.0,
+          "float": 8.0,
+          "layer": 2
+        },
+        "AV22": {
+          "duration": 4.5,
+          "ES": 0,
+          "EF": 4.5,
+          "LS": 13.5,
+          "LF": 18.0,
+          "float": 13.5,
+          "layer": 0
+        },
+        "AV23": {
+          "duration": 5.5,
+          "ES": 16.0,
+          "EF": 21.5,
+          "LS": 19.5,
+          "LF": 25.0,
+          "float": 3.5,
+          "layer": 4
+        },
+        "AV24": {
+          "duration": 8.0,
+          "ES": 10.0,
+          "EF": 18.0,
+          "LS": 10.0,
+          "LF": 18.0,
+          "float": 0.0,
+          "layer": 3
+        },
+        "AV25": {
+          "duration": 7.0,
+          "ES": 18.0,
+          "EF": 25.0,
+          "LS": 18.0,
+          "LF": 25.0,
+          "float": 0.0,
+          "layer": 4
+        }
+      },
+      "critical_nodes": [
+        "AV01",
+        "AV08",
+        "AV14",
+        "AV24",
+        "AV25"
+      ],
+      "critical_edges": [
+        [
+          "AV01",
+          "AV08"
+        ],
+        [
+          "AV08",
+          "AV14"
+        ],
+        [
+          "AV14",
+          "AV24"
+        ],
+        [
+          "AV24",
+          "AV25"
+        ]
+      ]
+    },
+    "max": {
+      "duration_assumption": "one full-time person per AV; unlimited people; all candidates/environments available at D0; no role/environment conflicts",
+      "mode": "max",
+      "project_duration": 32,
+      "topological_order": [
+        "AV01",
+        "AV06",
+        "AV11",
+        "AV22",
+        "AV02",
+        "AV03",
+        "AV04",
+        "AV07",
+        "AV08",
+        "AV17",
+        "AV05",
+        "AV12",
+        "AV14",
+        "AV19",
+        "AV21",
+        "AV09",
+        "AV13",
+        "AV15",
+        "AV16",
+        "AV18",
+        "AV20",
+        "AV24",
+        "AV10",
+        "AV23",
+        "AV25"
+      ],
+      "nodes": {
+        "AV01": {
+          "duration": 4,
+          "ES": 0,
+          "EF": 4,
+          "LS": 0,
+          "LF": 4,
+          "float": 0,
+          "layer": 0
+        },
+        "AV02": {
+          "duration": 4,
+          "ES": 4,
+          "EF": 8,
+          "LS": 28,
+          "LF": 32,
+          "float": 24,
+          "layer": 1
+        },
+        "AV03": {
+          "duration": 5,
+          "ES": 4,
+          "EF": 9,
+          "LS": 18,
+          "LF": 23,
+          "float": 14,
+          "layer": 1
+        },
+        "AV04": {
+          "duration": 5,
+          "ES": 4,
+          "EF": 9,
+          "LS": 9,
+          "LF": 14,
+          "float": 5,
+          "layer": 1
+        },
+        "AV05": {
+          "duration": 5,
+          "ES": 9,
+          "EF": 14,
+          "LS": 27,
+          "LF": 32,
+          "float": 18,
+          "layer": 2
+        },
+        "AV06": {
+          "duration": 4,
+          "ES": 0,
+          "EF": 4,
+          "LS": 10,
+          "LF": 14,
+          "float": 10,
+          "layer": 0
+        },
+        "AV07": {
+          "duration": 4,
+          "ES": 4,
+          "EF": 8,
+          "LS": 14,
+          "LF": 18,
+          "float": 10,
+          "layer": 1
+        },
+        "AV08": {
+          "duration": 4,
+          "ES": 4,
+          "EF": 8,
+          "LS": 4,
+          "LF": 8,
+          "float": 0,
+          "layer": 1
+        },
+        "AV09": {
+          "duration": 4,
+          "ES": 13,
+          "EF": 17,
+          "LS": 21,
+          "LF": 25,
+          "float": 8,
+          "layer": 3
+        },
+        "AV10": {
+          "duration": 5,
+          "ES": 18,
+          "EF": 23,
+          "LS": 27,
+          "LF": 32,
+          "float": 9,
+          "layer": 4
+        },
+        "AV11": {
+          "duration": 6,
+          "ES": 0,
+          "EF": 6,
+          "LS": 2,
+          "LF": 8,
+          "float": 2,
+          "layer": 0
+        },
+        "AV12": {
+          "duration": 5,
+          "ES": 9,
+          "EF": 14,
+          "LS": 14,
+          "LF": 19,
+          "float": 5,
+          "layer": 2
+        },
+        "AV13": {
+          "duration": 6,
+          "ES": 14,
+          "EF": 20,
+          "LS": 19,
+          "LF": 25,
+          "float": 5,
+          "layer": 3
+        },
+        "AV14": {
+          "duration": 5,
+          "ES": 8,
+          "EF": 13,
+          "LS": 8,
+          "LF": 13,
+          "float": 0,
+          "layer": 2
+        },
+        "AV15": {
+          "duration": 5,
+          "ES": 13,
+          "EF": 18,
+          "LS": 27,
+          "LF": 32,
+          "float": 14,
+          "layer": 3
+        },
+        "AV16": {
+          "duration": 5,
+          "ES": 13,
+          "EF": 18,
+          "LS": 22,
+          "LF": 27,
+          "float": 9,
+          "layer": 3
+        },
+        "AV17": {
+          "duration": 5,
+          "ES": 6,
+          "EF": 11,
+          "LS": 8,
+          "LF": 13,
+          "float": 2,
+          "layer": 1
+        },
+        "AV18": {
+          "duration": 7,
+          "ES": 14,
+          "EF": 21,
+          "LS": 25,
+          "LF": 32,
+          "float": 11,
+          "layer": 3
+        },
+        "AV19": {
+          "duration": 4,
+          "ES": 9,
+          "EF": 13,
+          "LS": 25,
+          "LF": 29,
+          "float": 16,
+          "layer": 2
+        },
+        "AV20": {
+          "duration": 3,
+          "ES": 13,
+          "EF": 16,
+          "LS": 29,
+          "LF": 32,
+          "float": 16,
+          "layer": 3
+        },
+        "AV21": {
+          "duration": 5,
+          "ES": 8,
+          "EF": 13,
+          "LS": 18,
+          "LF": 23,
+          "float": 10,
+          "layer": 2
+        },
+        "AV22": {
+          "duration": 6,
+          "ES": 0,
+          "EF": 6,
+          "LS": 17,
+          "LF": 23,
+          "float": 17,
+          "layer": 0
+        },
+        "AV23": {
+          "duration": 7,
+          "ES": 20,
+          "EF": 27,
+          "LS": 25,
+          "LF": 32,
+          "float": 5,
+          "layer": 4
+        },
+        "AV24": {
+          "duration": 10,
+          "ES": 13,
+          "EF": 23,
+          "LS": 13,
+          "LF": 23,
+          "float": 0,
+          "layer": 3
+        },
+        "AV25": {
+          "duration": 9,
+          "ES": 23,
+          "EF": 32,
+          "LS": 23,
+          "LF": 32,
+          "float": 0,
+          "layer": 4
+        }
+      },
+      "critical_nodes": [
+        "AV01",
+        "AV08",
+        "AV14",
+        "AV24",
+        "AV25"
+      ],
+      "critical_edges": [
+        [
+          "AV01",
+          "AV08"
+        ],
+        [
+          "AV08",
+          "AV14"
+        ],
+        [
+          "AV14",
+          "AV24"
+        ],
+        [
+          "AV24",
+          "AV25"
+        ]
+      ]
+    }
+  },
+  "batches": [
+    {
+      "batch": "S0",
+      "title": "最先消除底座路线风险",
+      "verification_refs": [
+        "AV01",
+        "AV06",
+        "AV11",
+        "AV22"
+      ],
+      "environment_refs": [
+        "E0",
+        "E1",
+        "E2",
+        "E4"
+      ],
+      "effort": {
+        "min": 10,
+        "midpoint": 15.0,
+        "max": 20
+      },
+      "cumulative_effort": {
+        "min": 10,
+        "midpoint": 15.0,
+        "max": 20
+      },
+      "actual_calendar_start": null,
+      "actual_calendar_finish": null
+    },
+    {
+      "batch": "S1",
+      "title": "授权、提交、账务和失联",
+      "verification_refs": [
+        "AV04",
+        "AV08",
+        "AV07",
+        "AV03"
+      ],
+      "environment_refs": [
+        "E0",
+        "E1",
+        "E2"
+      ],
+      "effort": {
+        "min": 10,
+        "midpoint": 14.0,
+        "max": 18
+      },
+      "cumulative_effort": {
+        "min": 20,
+        "midpoint": 29.0,
+        "max": 38
+      },
+      "actual_calendar_start": null,
+      "actual_calendar_finish": null
+    },
+    {
+      "batch": "S2",
+      "title": "正式准入、APG、取消与对账",
+      "verification_refs": [
+        "AV14",
+        "AV12",
+        "AV13",
+        "AV05",
+        "AV21"
+      ],
+      "environment_refs": [
+        "E0",
+        "E1",
+        "E2"
+      ],
+      "effort": {
+        "min": 16,
+        "midpoint": 21.0,
+        "max": 26
+      },
+      "cumulative_effort": {
+        "min": 36,
+        "midpoint": 50.0,
+        "max": 64
+      },
+      "actual_calendar_start": null,
+      "actual_calendar_finish": null
+    },
+    {
+      "batch": "S3",
+      "title": "单条安全业务闭环及SQLi方法",
+      "verification_refs": [
+        "AV09",
+        "AV15",
+        "AV18"
+      ],
+      "environment_refs": [
+        "E0",
+        "E2",
+        "E3"
+      ],
+      "effort": {
+        "min": 9,
+        "midpoint": 12.5,
+        "max": 16
+      },
+      "cumulative_effort": {
+        "min": 45,
+        "midpoint": 62.5,
+        "max": 80
+      },
+      "actual_calendar_start": null,
+      "actual_calendar_finish": null
+    },
+    {
+      "batch": "S4",
+      "title": "版本、输入、派生与人员流程",
+      "verification_refs": [
+        "AV16",
+        "AV17",
+        "AV02",
+        "AV19",
+        "AV20"
+      ],
+      "environment_refs": [
+        "E0",
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "effort": {
+        "min": 12,
+        "midpoint": 16.5,
+        "max": 21
+      },
+      "cumulative_effort": {
+        "min": 57,
+        "midpoint": 79.0,
+        "max": 101
+      },
+      "actual_calendar_start": null,
+      "actual_calendar_finish": null
+    },
+    {
+      "batch": "S5",
+      "title": "受控联合复用和组合部署",
+      "verification_refs": [
+        "AV10",
+        "AV23"
+      ],
+      "environment_refs": [
+        "E0",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "effort": {
+        "min": 7,
+        "midpoint": 9.5,
+        "max": 12
+      },
+      "cumulative_effort": {
+        "min": 64,
+        "midpoint": 88.5,
+        "max": 113
+      },
+      "actual_calendar_start": null,
+      "actual_calendar_finish": null
+    },
+    {
+      "batch": "S6",
+      "title": "八入口与自主规划完整验收",
+      "verification_refs": [
+        "AV24"
+      ],
+      "environment_refs": [
+        "E0",
+        "E2",
+        "E3"
+      ],
+      "effort": {
+        "min": 6,
+        "midpoint": 8.0,
+        "max": 10
+      },
+      "cumulative_effort": {
+        "min": 70,
+        "midpoint": 96.5,
+        "max": 123
+      },
+      "actual_calendar_start": null,
+      "actual_calendar_finish": null
+    },
+    {
+      "batch": "S7",
+      "title": "冻结部署的灾备与容量",
+      "verification_refs": [
+        "AV25"
+      ],
+      "environment_refs": [
+        "E4",
+        "E5"
+      ],
+      "effort": {
+        "min": 5,
+        "midpoint": 7.0,
+        "max": 9
+      },
+      "cumulative_effort": {
+        "min": 75,
+        "midpoint": 103.5,
+        "max": 132
+      },
+      "actual_calendar_start": null,
+      "actual_calendar_finish": null
+    }
+  ],
+  "verifications": [
+    {
+      "verification_ref": "AV01",
+      "title": "重复消息和启动确认丢失",
+      "batch": "S0",
+      "resource_owner": "solo_developer_and_tester",
+      "prerequisite_verification_refs": [],
+      "dependency_gates_original": [
+        "D03：冻结候选投递实现并允许受控实验；对应真实作业开放前关闭选择并附运行证据。",
+        "D04：实验作业仅在经准入的隔离环境运行。"
+      ],
+      "candidate_package_refs": [
+        "I01"
+      ],
+      "required_candidate_slice": "持久发件箱、Attempt/operation_id、先登记后创建、可查询供应方替身与真实重启",
+      "earliest_candidate_context": "M0窄执行候选",
+      "candidate_ready_at": null,
+      "candidate_ready_receipt": null,
+      "implementation_person_days": null,
+      "environment_refs": [
+        "E0",
+        "E1"
+      ],
+      "environment_profile_refs": [
+        "profile-v0"
+      ],
+      "decision_refs": [
+        "decision:D03",
+        "decision:D04"
+      ],
+      "estimate_person_days": {
+        "min": 2,
+        "max": 4,
+        "confidence": "rough"
+      },
+      "validation_effort_windows": {
+        "min": {
+          "start": 0,
+          "finish": 2,
+          "duration": 2,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "midpoint": {
+          "start": 0,
+          "finish": 3.0,
+          "duration": 3.0,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "max": {
+          "start": 0,
+          "finish": 4,
+          "duration": 4,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        }
+      },
+      "status": "planned_not_executed",
+      "actual": null,
+      "actual_attestation_refs": []
+    },
+    {
+      "verification_ref": "AV06",
+      "title": "共享预算并发",
+      "batch": "S0",
+      "resource_owner": "solo_developer_and_tester",
+      "prerequisite_verification_refs": [],
+      "dependency_gates_original": [
+        "D07：冻结计量窗口、事务候选和冲突重试配置。",
+        "首个并发或计费真实授权前必须通过；同 Scope 串行不能替代共同祖先账户原子保护。"
+      ],
+      "candidate_package_refs": [
+        "I03"
+      ],
+      "required_candidate_slice": "真实PostgreSQL多祖先账户原子事务和40并发客户端；不能仅用内存替身",
+      "earliest_candidate_context": "M0预算事务候选",
+      "candidate_ready_at": null,
+      "candidate_ready_receipt": null,
+      "implementation_person_days": null,
+      "environment_refs": [
+        "E0"
+      ],
+      "environment_profile_refs": [
+        "profile-v0"
+      ],
+      "decision_refs": [
+        "decision:D07"
+      ],
+      "estimate_person_days": {
+        "min": 2,
+        "max": 4,
+        "confidence": "rough"
+      },
+      "validation_effort_windows": {
+        "min": {
+          "start": 2,
+          "finish": 4,
+          "duration": 2,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "midpoint": {
+          "start": 3.0,
+          "finish": 6.0,
+          "duration": 3.0,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "max": {
+          "start": 4,
+          "finish": 8,
+          "duration": 4,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        }
+      },
+      "status": "planned_not_executed",
+      "actual": null,
+      "actual_attestation_refs": []
+    },
+    {
+      "verification_ref": "AV11",
+      "title": "恶意代码与报告",
+      "batch": "S0",
+      "resource_owner": "solo_developer_and_tester",
+      "prerequisite_verification_refs": [],
+      "dependency_gates_original": [
+        "D01／D04：冻结本次信任模型和隔离产品；未验证作业类型保持关闭。",
+        "M1 真实不可信输入开放前，本项按相应作业类型通过。"
+      ],
+      "candidate_package_refs": [
+        "I05",
+        "I07"
+      ],
+      "required_candidate_slice": "I05隔离及最小安全渲染切片；不要求先完成整个APG或报告模块",
+      "earliest_candidate_context": "M0隔离及渲染候选",
+      "candidate_ready_at": null,
+      "candidate_ready_receipt": null,
+      "implementation_person_days": null,
+      "environment_refs": [
+        "E2"
+      ],
+      "environment_profile_refs": [
+        "profile-v0"
+      ],
+      "decision_refs": [
+        "decision:D01",
+        "decision:D04"
+      ],
+      "estimate_person_days": {
+        "min": 3,
+        "max": 6,
+        "confidence": "rough"
+      },
+      "validation_effort_windows": {
+        "min": {
+          "start": 4,
+          "finish": 7,
+          "duration": 3,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "midpoint": {
+          "start": 6.0,
+          "finish": 10.5,
+          "duration": 4.5,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "max": {
+          "start": 8,
+          "finish": 14,
+          "duration": 6,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        }
+      },
+      "status": "planned_not_executed",
+      "actual": null,
+      "actual_attestation_refs": []
+    },
+    {
+      "verification_ref": "AV22",
+      "title": "独立审计核验",
+      "batch": "S0",
+      "resource_owner": "solo_developer_and_tester",
+      "prerequisite_verification_refs": [],
+      "dependency_gates_original": [
+        "D10：独立锚定原则现在锁定；冻结候选产品、密钥边界及本事件数配置。",
+        "真实需要该保证的动作开放前通过；不追认历史未保护窗口。"
+      ],
+      "candidate_package_refs": [
+        "I10"
+      ],
+      "required_candidate_slice": "独立权限锚点、序号/检查点/确认回执、未锚窗口和真实篡改注入",
+      "earliest_candidate_context": "M0审计锚点候选",
+      "candidate_ready_at": null,
+      "candidate_ready_receipt": null,
+      "implementation_person_days": null,
+      "environment_refs": [
+        "E1",
+        "E4"
+      ],
+      "environment_profile_refs": [
+        "profile-v0"
+      ],
+      "decision_refs": [
+        "decision:D10"
+      ],
+      "estimate_person_days": {
+        "min": 3,
+        "max": 6,
+        "confidence": "rough"
+      },
+      "validation_effort_windows": {
+        "min": {
+          "start": 7,
+          "finish": 10,
+          "duration": 3,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "midpoint": {
+          "start": 10.5,
+          "finish": 15.0,
+          "duration": 4.5,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "max": {
+          "start": 14,
+          "finish": 20,
+          "duration": 6,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        }
+      },
+      "status": "planned_not_executed",
+      "actual": null,
+      "actual_attestation_refs": []
+    },
+    {
+      "verification_ref": "AV04",
+      "title": "授权过期与撤销传播",
+      "batch": "S1",
+      "resource_owner": "solo_developer_and_tester",
+      "prerequisite_verification_refs": [
+        "AV01"
+      ],
+      "dependency_gates_original": [
+        "D06：本地实验可冻结 TTL=60 秒、最大偏差=2 秒、停止宽限=10 秒；生产数值仍待按驱动选择。",
+        "真实远程作业开放前：需另行验证其停止能力，不能继承本地时限保证。"
+      ],
+      "candidate_package_refs": [
+        "I01",
+        "I02",
+        "I05"
+      ],
+      "required_candidate_slice": "本地有限授权、权威时钟、真实停止观察、不可核实远程替身",
+      "earliest_candidate_context": "M1性质的授权候选，可M0前置",
+      "candidate_ready_at": null,
+      "candidate_ready_receipt": null,
+      "implementation_person_days": null,
+      "environment_refs": [
+        "E1",
+        "E2"
+      ],
+      "environment_profile_refs": [
+        "profile-v0",
+        "profile-grant-local-v0"
+      ],
+      "decision_refs": [
+        "decision:D06"
+      ],
+      "estimate_person_days": {
+        "min": 3,
+        "max": 5,
+        "confidence": "rough"
+      },
+      "validation_effort_windows": {
+        "min": {
+          "start": 10,
+          "finish": 13,
+          "duration": 3,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "midpoint": {
+          "start": 15.0,
+          "finish": 19.0,
+          "duration": 4.0,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "max": {
+          "start": 20,
+          "finish": 25,
+          "duration": 5,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        }
+      },
+      "status": "planned_not_executed",
+      "actual": null,
+      "actual_attestation_refs": []
+    },
+    {
+      "verification_ref": "AV08",
+      "title": "证据上传中断",
+      "batch": "S1",
+      "resource_owner": "solo_developer_and_tester",
+      "prerequisite_verification_refs": [
+        "AV01"
+      ],
+      "dependency_gates_original": [
+        "D08：冻结本实验对象接口、提交语义和合成数据留存配置。",
+        "D11：对账观察与真实删除权限分离。"
+      ],
+      "candidate_package_refs": [
+        "I01",
+        "I04",
+        "I06"
+      ],
+      "required_candidate_slice": "真实blob+DB提交/manifest与I06最小健康准入钩子；正常提交正例健康，不要求完整正式方法支持",
+      "earliest_candidate_context": "M1性质的证据候选，可M0前置",
+      "candidate_ready_at": null,
+      "candidate_ready_receipt": null,
+      "implementation_person_days": null,
+      "environment_refs": [
+        "E0",
+        "E1"
+      ],
+      "environment_profile_refs": [
+        "profile-v0"
+      ],
+      "decision_refs": [
+        "decision:D08",
+        "decision:D11"
+      ],
+      "estimate_person_days": {
+        "min": 2,
+        "max": 4,
+        "confidence": "rough"
+      },
+      "validation_effort_windows": {
+        "min": {
+          "start": 13,
+          "finish": 15,
+          "duration": 2,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "midpoint": {
+          "start": 19.0,
+          "finish": 22.0,
+          "duration": 3.0,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "max": {
+          "start": 25,
+          "finish": 29,
+          "duration": 4,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        }
+      },
+      "status": "planned_not_executed",
+      "actual": null,
+      "actual_attestation_refs": []
+    },
+    {
+      "verification_ref": "AV07",
+      "title": "多级预算与迟到消费",
+      "batch": "S1",
+      "resource_owner": "solo_developer_and_tester",
+      "prerequisite_verification_refs": [
+        "AV06"
+      ],
+      "dependency_gates_original": [
+        "D07：计量单位为本实验固定币种最小单位，价格版本固定，不与 token／计算秒相加。",
+        "D11：查询失败和账务处置不能自动解除未知责任。"
+      ],
+      "candidate_package_refs": [
+        "I03"
+      ],
+      "required_candidate_slice": "五层预留/用量/结算、迟到重复事件、修正和未决责任",
+      "earliest_candidate_context": "M1性质的账务候选，可M0续做",
+      "candidate_ready_at": null,
+      "candidate_ready_receipt": null,
+      "implementation_person_days": null,
+      "environment_refs": [
+        "E0",
+        "E1"
+      ],
+      "environment_profile_refs": [
+        "profile-v0"
+      ],
+      "decision_refs": [
+        "decision:D07",
+        "decision:D11"
+      ],
+      "estimate_person_days": {
+        "min": 2,
+        "max": 4,
+        "confidence": "rough"
+      },
+      "validation_effort_windows": {
+        "min": {
+          "start": 15,
+          "finish": 17,
+          "duration": 2,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "midpoint": {
+          "start": 22.0,
+          "finish": 25.0,
+          "duration": 3.0,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "max": {
+          "start": 29,
+          "finish": 33,
+          "duration": 4,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        }
+      },
+      "status": "planned_not_executed",
+      "actual": null,
+      "actual_attestation_refs": []
+    },
+    {
+      "verification_ref": "AV03",
+      "title": "旧 Worker 回写与网络分区",
+      "batch": "S1",
+      "resource_owner": "solo_developer_and_tester",
+      "prerequisite_verification_refs": [
+        "AV01"
+      ],
+      "dependency_gates_original": [
+        "D03／D06：冻结受试协调与有限授权配置，仅对该 profile 给出结果。",
+        "第二协调实例真实启用前：本项及依赖项须通过。"
+      ],
+      "candidate_package_refs": [
+        "I01",
+        "I02"
+      ],
+      "required_candidate_slice": "两个协调世代、旧写者、持久CAS/fencing和可独立注入的网络分区",
+      "earliest_candidate_context": "M1性质的协调候选，可M0前置",
+      "candidate_ready_at": null,
+      "candidate_ready_receipt": null,
+      "implementation_person_days": null,
+      "environment_refs": [
+        "E0",
+        "E1"
+      ],
+      "environment_profile_refs": [
+        "profile-v0",
+        "profile-grant-local-v0"
+      ],
+      "decision_refs": [
+        "decision:D03",
+        "decision:D06"
+      ],
+      "estimate_person_days": {
+        "min": 3,
+        "max": 5,
+        "confidence": "rough"
+      },
+      "validation_effort_windows": {
+        "min": {
+          "start": 17,
+          "finish": 20,
+          "duration": 3,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "midpoint": {
+          "start": 25.0,
+          "finish": 29.0,
+          "duration": 4.0,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "max": {
+          "start": 33,
+          "finish": 38,
+          "duration": 5,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        }
+      },
+      "status": "planned_not_executed",
+      "actual": null,
+      "actual_attestation_refs": []
+    },
+    {
+      "verification_ref": "AV14",
+      "title": "结论准入不可伪造",
+      "batch": "S2",
+      "resource_owner": "solo_developer_and_tester",
+      "prerequisite_verification_refs": [
+        "AV08",
+        "AV11"
+      ],
+      "dependency_gates_original": [
+        "D08：原始提案和 committed 证据可以核验。",
+        "真实明确结论首次发布前：数据库约束与受信服务门禁均须通过，不以 schema 测试替代。"
+      ],
+      "candidate_package_refs": [
+        "I04",
+        "I05",
+        "I06"
+      ],
+      "required_candidate_slice": "真实受限写角色、证据/充分性/门禁、完整Evaluation及唯一Publication；可信测试CAT夹具",
+      "earliest_candidate_context": "M1性质的正式准入候选，可M0前置",
+      "candidate_ready_at": null,
+      "candidate_ready_receipt": null,
+      "implementation_person_days": null,
+      "environment_refs": [
+        "E0",
+        "E2"
+      ],
+      "environment_profile_refs": [
+        "profile-v0"
+      ],
+      "decision_refs": [
+        "decision:D08"
+      ],
+      "estimate_person_days": {
+        "min": 3,
+        "max": 5,
+        "confidence": "rough"
+      },
+      "validation_effort_windows": {
+        "min": {
+          "start": 20,
+          "finish": 23,
+          "duration": 3,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "midpoint": {
+          "start": 29.0,
+          "finish": 33.0,
+          "duration": 4.0,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "max": {
+          "start": 38,
+          "finish": 43,
+          "duration": 5,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        }
+      },
+      "status": "planned_not_executed",
+      "actual": null,
+      "actual_attestation_refs": []
+    },
+    {
+      "verification_ref": "AV12",
+      "title": "动作范围强制",
+      "batch": "S2",
+      "resource_owner": "solo_developer_and_tester",
+      "prerequisite_verification_refs": [
+        "AV04",
+        "AV11"
+      ],
+      "dependency_gates_original": [
+        "D05：冻结 APG 候选和支持协议；不支持的细粒度动作保持关闭。",
+        "D06：本地有限授权配置冻结。"
+      ],
+      "candidate_package_refs": [
+        "I02",
+        "I05"
+      ],
+      "required_candidate_slice": "有限HTTP APG按最终方法/路径/身份/对象执行；正常动作可达",
+      "earliest_candidate_context": "M1性质的受控代理候选，可M0前置",
+      "candidate_ready_at": null,
+      "candidate_ready_receipt": null,
+      "implementation_person_days": null,
+      "environment_refs": [
+        "E0",
+        "E2"
+      ],
+      "environment_profile_refs": [
+        "profile-v0",
+        "profile-grant-local-v0"
+      ],
+      "decision_refs": [
+        "decision:D05",
+        "decision:D06"
+      ],
+      "estimate_person_days": {
+        "min": 3,
+        "max": 5,
+        "confidence": "rough"
+      },
+      "validation_effort_windows": {
+        "min": {
+          "start": 23,
+          "finish": 26,
+          "duration": 3,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "midpoint": {
+          "start": 33.0,
+          "finish": 37.0,
+          "duration": 4.0,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "max": {
+          "start": 43,
+          "finish": 48,
+          "duration": 5,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        }
+      },
+      "status": "planned_not_executed",
+      "actual": null,
+      "actual_attestation_refs": []
+    },
+    {
+      "verification_ref": "AV13",
+      "title": "APG 对抗准入样例",
+      "batch": "S2",
+      "resource_owner": "solo_developer_and_tester",
+      "prerequisite_verification_refs": [
+        "AV06",
+        "AV12"
+      ],
+      "dependency_gates_original": [
+        "D05／D07：第二 APG 前验证共享配额，不能复制每实例总额度。",
+        "D10：必需代理审计持久性未满足时拒绝动作；锚定结果另由 AV22 验证。"
+      ],
+      "candidate_package_refs": [
+        "I03",
+        "I05",
+        "I10"
+      ],
+      "required_candidate_slice": "双APG共享配额、令牌准入和必需审计持久性；独立锚点由AV22另证",
+      "earliest_candidate_context": "M1性质的APG集成候选，可M0前置",
+      "candidate_ready_at": null,
+      "candidate_ready_receipt": null,
+      "implementation_person_days": null,
+      "environment_refs": [
+        "E0",
+        "E2"
+      ],
+      "environment_profile_refs": [
+        "profile-v0",
+        "profile-grant-local-v0"
+      ],
+      "decision_refs": [
+        "decision:D05",
+        "decision:D07",
+        "decision:D10"
+      ],
+      "estimate_person_days": {
+        "min": 4,
+        "max": 6,
+        "confidence": "rough"
+      },
+      "validation_effort_windows": {
+        "min": {
+          "start": 26,
+          "finish": 30,
+          "duration": 4,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "midpoint": {
+          "start": 37.0,
+          "finish": 42.0,
+          "duration": 5.0,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "max": {
+          "start": 48,
+          "finish": 54,
+          "duration": 6,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        }
+      },
+      "status": "planned_not_executed",
+      "actual": null,
+      "actual_attestation_refs": []
+    },
+    {
+      "verification_ref": "AV05",
+      "title": "取消与完成竞争",
+      "batch": "S2",
+      "resource_owner": "solo_developer_and_tester",
+      "prerequisite_verification_refs": [
+        "AV01",
+        "AV04",
+        "AV08"
+      ],
+      "dependency_gates_original": [
+        "D06：冻结各驱动的取消能力和本地停止 profile。",
+        "M1：真实取消入口开放前运行本项。"
+      ],
+      "candidate_package_refs": [
+        "I01",
+        "I02",
+        "I04",
+        "I06"
+      ],
+      "required_candidate_slice": "取消、真实结束、收尾提交和清理责任已连通，能保留双方竞态事实",
+      "earliest_candidate_context": "M1集成候选",
+      "candidate_ready_at": null,
+      "candidate_ready_receipt": null,
+      "implementation_person_days": null,
+      "environment_refs": [
+        "E0",
+        "E1"
+      ],
+      "environment_profile_refs": [
+        "profile-v0",
+        "profile-grant-local-v0"
+      ],
+      "decision_refs": [
+        "decision:D06"
+      ],
+      "estimate_person_days": {
+        "min": 3,
+        "max": 5,
+        "confidence": "rough"
+      },
+      "validation_effort_windows": {
+        "min": {
+          "start": 30,
+          "finish": 33,
+          "duration": 3,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "midpoint": {
+          "start": 42.0,
+          "finish": 46.0,
+          "duration": 4.0,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "max": {
+          "start": 54,
+          "finish": 59,
+          "duration": 5,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        }
+      },
+      "status": "planned_not_executed",
+      "actual": null,
+      "actual_attestation_refs": []
+    },
+    {
+      "verification_ref": "AV21",
+      "title": "常态对账安全性",
+      "batch": "S2",
+      "resource_owner": "solo_developer_and_tester",
+      "prerequisite_verification_refs": [
+        "AV01",
+        "AV07",
+        "AV08"
+      ],
+      "dependency_gates_original": [
+        "D11：冻结本实验 30 秒扫描和允许修复清单；不能外推为所有来源周期。",
+        "D07／D08：账务与证据事实可核对；日扫描不替代授权到期和危险重跑即时阻断。"
+      ],
+      "candidate_package_refs": [
+        "I11",
+        "I03",
+        "I04"
+      ],
+      "required_candidate_slice": "六域真实台账对账、查询失败与修复分权、未知责任",
+      "earliest_candidate_context": "M1集成对账候选",
+      "candidate_ready_at": null,
+      "candidate_ready_receipt": null,
+      "implementation_person_days": null,
+      "environment_refs": [
+        "E0",
+        "E1"
+      ],
+      "environment_profile_refs": [
+        "profile-v0"
+      ],
+      "decision_refs": [
+        "decision:D07",
+        "decision:D08",
+        "decision:D11"
+      ],
+      "estimate_person_days": {
+        "min": 3,
+        "max": 5,
+        "confidence": "rough"
+      },
+      "validation_effort_windows": {
+        "min": {
+          "start": 33,
+          "finish": 36,
+          "duration": 3,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "midpoint": {
+          "start": 46.0,
+          "finish": 50.0,
+          "duration": 4.0,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "max": {
+          "start": 59,
+          "finish": 64,
+          "duration": 5,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        }
+      },
+      "status": "planned_not_executed",
+      "actual": null,
+      "actual_attestation_refs": []
+    },
+    {
+      "verification_ref": "AV09",
+      "title": "独立安全 Scope",
+      "batch": "S3",
+      "resource_owner": "solo_developer_and_tester",
+      "prerequisite_verification_refs": [
+        "AV01",
+        "AV07",
+        "AV08",
+        "AV14"
+      ],
+      "dependency_gates_original": [
+        "D01：真实 Workspace 与目标接入前确认部署配置；本项只使用获准合成环境。",
+        "M1：无 Project 的安全闭环作为独立验收，不以质量流程代替。"
+      ],
+      "candidate_package_refs": [
+        "I12"
+      ],
+      "required_candidate_slice": "无Project安全资产组的真实接入/权限/预算/证据/准入/报告闭环",
+      "earliest_candidate_context": "M1独立安全闭环候选",
+      "candidate_ready_at": null,
+      "candidate_ready_receipt": null,
+      "implementation_person_days": null,
+      "environment_refs": [
+        "E0",
+        "E2"
+      ],
+      "environment_profile_refs": [
+        "profile-v0"
+      ],
+      "decision_refs": [
+        "decision:D01"
+      ],
+      "estimate_person_days": {
+        "min": 2,
+        "max": 4,
+        "confidence": "rough"
+      },
+      "validation_effort_windows": {
+        "min": {
+          "start": 36,
+          "finish": 38,
+          "duration": 2,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "midpoint": {
+          "start": 50.0,
+          "finish": 53.0,
+          "duration": 3.0,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "max": {
+          "start": 64,
+          "finish": 68,
+          "duration": 4,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        }
+      },
+      "status": "planned_not_executed",
+      "actual": null,
+      "actual_attestation_refs": []
+    },
+    {
+      "verification_ref": "AV15",
+      "title": "能力与报告诚实",
+      "batch": "S3",
+      "resource_owner": "solo_developer_and_tester",
+      "prerequisite_verification_refs": [
+        "AV14"
+      ],
+      "dependency_gates_original": [
+        "D09：模型只有候选权限。",
+        "IMP1 不能作为 M4 全部能力已完成；未验收单元格只展示实验／不足状态。"
+      ],
+      "candidate_package_refs": [
+        "I06",
+        "I07"
+      ],
+      "required_candidate_slice": "能力状态、Claim/覆盖分母与固定报告链路，模型候选权限可用受控替身",
+      "earliest_candidate_context": "M1报告与支持矩阵候选",
+      "candidate_ready_at": null,
+      "candidate_ready_receipt": null,
+      "implementation_person_days": null,
+      "environment_refs": [
+        "E0",
+        "E3"
+      ],
+      "environment_profile_refs": [
+        "profile-v0"
+      ],
+      "decision_refs": [
+        "decision:D09"
+      ],
+      "estimate_person_days": {
+        "min": 3,
+        "max": 5,
+        "confidence": "rough"
+      },
+      "validation_effort_windows": {
+        "min": {
+          "start": 38,
+          "finish": 41,
+          "duration": 3,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "midpoint": {
+          "start": 53.0,
+          "finish": 57.0,
+          "duration": 4.0,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "max": {
+          "start": 68,
+          "finish": 73,
+          "duration": 5,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        }
+      },
+      "status": "planned_not_executed",
+      "actual": null,
+      "actual_attestation_refs": []
+    },
+    {
+      "verification_ref": "AV18",
+      "title": "SQLi 等复核",
+      "batch": "S3",
+      "resource_owner": "solo_developer_and_tester",
+      "prerequisite_verification_refs": [
+        "AV12",
+        "AV14"
+      ],
+      "dependency_gates_original": [
+        "M2：首次正式声明该具体 SQLi 方法支持前完成方法验收。",
+        "D05／D08：动作和证据采集路径在选定环境已验证。",
+        "其他漏洞方法须复制本判据模板并冻结各自样例及要求，不能继承 SQLi 的方法凭证。"
+      ],
+      "candidate_package_refs": [
+        "I13",
+        "I05",
+        "I04",
+        "I06"
+      ],
+      "required_candidate_slice": "单个冻结SQLi方法、服务端查询语义观察和四族24样本×3次；方法CAT另行复核",
+      "earliest_candidate_context": "M2具体方法候选，可前置至M0/M1窄实验",
+      "candidate_ready_at": null,
+      "candidate_ready_receipt": null,
+      "implementation_person_days": null,
+      "environment_refs": [
+        "E2",
+        "E3"
+      ],
+      "environment_profile_refs": [
+        "profile-v0"
+      ],
+      "decision_refs": [
+        "decision:D05",
+        "decision:D08"
+      ],
+      "estimate_person_days": {
+        "min": 4,
+        "max": 7,
+        "confidence": "rough"
+      },
+      "validation_effort_windows": {
+        "min": {
+          "start": 41,
+          "finish": 45,
+          "duration": 4,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "midpoint": {
+          "start": 57.0,
+          "finish": 62.5,
+          "duration": 5.5,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "max": {
+          "start": 73,
+          "finish": 80,
+          "duration": 7,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        }
+      },
+      "status": "planned_not_executed",
+      "actual": null,
+      "actual_attestation_refs": []
+    },
+    {
+      "verification_ref": "AV16",
+      "title": "现行选择与时效",
+      "batch": "S4",
+      "resource_owner": "solo_developer_and_tester",
+      "prerequisite_verification_refs": [
+        "AV14"
+      ],
+      "dependency_gates_original": [
+        "D08：证据版本与来源可读。",
+        "D13：任何实验复用也执行同样时效检查；本项不自动开启复用。"
+      ],
+      "candidate_package_refs": [
+        "I06",
+        "I07"
+      ],
+      "required_candidate_slice": "现行选择CAS、不可变历史、并发选择和可隔离时效时钟",
+      "earliest_candidate_context": "M1选择与时效候选",
+      "candidate_ready_at": null,
+      "candidate_ready_receipt": null,
+      "implementation_person_days": null,
+      "environment_refs": [
+        "E0",
+        "E1"
+      ],
+      "environment_profile_refs": [
+        "profile-v0"
+      ],
+      "decision_refs": [
+        "decision:D08",
+        "decision:D13"
+      ],
+      "estimate_person_days": {
+        "min": 3,
+        "max": 5,
+        "confidence": "rough"
+      },
+      "validation_effort_windows": {
+        "min": {
+          "start": 45,
+          "finish": 48,
+          "duration": 3,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "midpoint": {
+          "start": 62.5,
+          "finish": 66.5,
+          "duration": 4.0,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "max": {
+          "start": 80,
+          "finish": 85,
+          "duration": 5,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        }
+      },
+      "status": "planned_not_executed",
+      "actual": null,
+      "actual_attestation_refs": []
+    },
+    {
+      "verification_ref": "AV17",
+      "title": "Intake 与模型台账",
+      "batch": "S4",
+      "resource_owner": "solo_developer_and_tester",
+      "prerequisite_verification_refs": [
+        "AV11"
+      ],
+      "dependency_gates_original": [
+        "D04：对应解析方式先在受控环境验证。",
+        "D09：外部真实数据发送前核实数据政策，实验不用真实凭据。"
+      ],
+      "candidate_package_refs": [
+        "I05",
+        "I08"
+      ],
+      "required_candidate_slice": "解析限额/来源标签/出站数据政策与模型调用台账；本地供应方替身",
+      "earliest_candidate_context": "M1性质的Intake候选，可M0前置",
+      "candidate_ready_at": null,
+      "candidate_ready_receipt": null,
+      "implementation_person_days": null,
+      "environment_refs": [
+        "E2",
+        "E3"
+      ],
+      "environment_profile_refs": [
+        "profile-v0"
+      ],
+      "decision_refs": [
+        "decision:D04",
+        "decision:D09"
+      ],
+      "estimate_person_days": {
+        "min": 3,
+        "max": 5,
+        "confidence": "rough"
+      },
+      "validation_effort_windows": {
+        "min": {
+          "start": 48,
+          "finish": 51,
+          "duration": 3,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "midpoint": {
+          "start": 66.5,
+          "finish": 70.5,
+          "duration": 4.0,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "max": {
+          "start": 85,
+          "finish": 90,
+          "duration": 5,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        }
+      },
+      "status": "planned_not_executed",
+      "actual": null,
+      "actual_attestation_refs": []
+    },
+    {
+      "verification_ref": "AV02",
+      "title": "血缘与自适应边界",
+      "batch": "S4",
+      "resource_owner": "solo_developer_and_tester",
+      "prerequisite_verification_refs": [
+        "AV01"
+      ],
+      "dependency_gates_original": [
+        "D07：根预算约束在该实验候选中已可原子执行。",
+        "M3 自动派生开放前：先以人工触发验证同一门禁，不提前开放无约束自动化。"
+      ],
+      "candidate_package_refs": [
+        "I01",
+        "I03",
+        "I07"
+      ],
+      "required_candidate_slice": "固定图/派生血缘、根预算与人工触发门禁；自主规划可尚未开放",
+      "earliest_candidate_context": "M1性质的编译及血缘候选，可前置窄实验",
+      "candidate_ready_at": null,
+      "candidate_ready_receipt": null,
+      "implementation_person_days": null,
+      "environment_refs": [
+        "E0",
+        "E3"
+      ],
+      "environment_profile_refs": [
+        "profile-v0"
+      ],
+      "decision_refs": [
+        "decision:D07"
+      ],
+      "estimate_person_days": {
+        "min": 2,
+        "max": 4,
+        "confidence": "rough"
+      },
+      "validation_effort_windows": {
+        "min": {
+          "start": 51,
+          "finish": 53,
+          "duration": 2,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "midpoint": {
+          "start": 70.5,
+          "finish": 73.5,
+          "duration": 3.0,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "max": {
+          "start": 90,
+          "finish": 94,
+          "duration": 4,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        }
+      },
+      "status": "planned_not_executed",
+      "actual": null,
+      "actual_attestation_refs": []
+    },
+    {
+      "verification_ref": "AV19",
+      "title": "人工与设备任务",
+      "batch": "S4",
+      "resource_owner": "solo_developer_and_tester",
+      "prerequisite_verification_refs": [
+        "AV01",
+        "AV04",
+        "AV08"
+      ],
+      "dependency_gates_original": [
+        "D04／D06：真实设备接入时另行选择环境与停止恢复参数。",
+        "M1：人工任务持久状态先验证，专项设备能力未验收不声明支持。"
+      ],
+      "candidate_package_refs": [
+        "I01",
+        "I02",
+        "I04",
+        "I09"
+      ],
+      "required_candidate_slice": "持久人工等待、8计算槽和1设备容量替身、资源恢复观察",
+      "earliest_candidate_context": "M1人工/资源候选",
+      "candidate_ready_at": null,
+      "candidate_ready_receipt": null,
+      "implementation_person_days": null,
+      "environment_refs": [
+        "E0",
+        "E1",
+        "E3"
+      ],
+      "environment_profile_refs": [
+        "profile-v0",
+        "profile-grant-local-v0"
+      ],
+      "decision_refs": [
+        "decision:D04",
+        "decision:D06"
+      ],
+      "estimate_person_days": {
+        "min": 2,
+        "max": 4,
+        "confidence": "rough"
+      },
+      "validation_effort_windows": {
+        "min": {
+          "start": 53,
+          "finish": 55,
+          "duration": 2,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "midpoint": {
+          "start": 73.5,
+          "finish": 76.5,
+          "duration": 3.0,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "max": {
+          "start": 94,
+          "finish": 98,
+          "duration": 4,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        }
+      },
+      "status": "planned_not_executed",
+      "actual": null,
+      "actual_attestation_refs": []
+    },
+    {
+      "verification_ref": "AV20",
+      "title": "人工 SLA",
+      "batch": "S4",
+      "resource_owner": "solo_developer_and_tester",
+      "prerequisite_verification_refs": [
+        "AV19"
+      ],
+      "dependency_gates_original": [
+        "M1：人工流程开放前冻结组织工作日历和通知策略；本 10 分钟 SLA 只是试验配置。",
+        "高风险通知只能走组织已准入通道。"
+      ],
+      "candidate_package_refs": [
+        "I09"
+      ],
+      "required_candidate_slice": "组织日历/时区/暂停/转派/补交与幂等通知；冻结实验SLA",
+      "earliest_candidate_context": "M1流程候选，接AV19",
+      "candidate_ready_at": null,
+      "candidate_ready_receipt": null,
+      "implementation_person_days": null,
+      "environment_refs": [
+        "E0",
+        "E1"
+      ],
+      "environment_profile_refs": [
+        "profile-v0"
+      ],
+      "decision_refs": [],
+      "estimate_person_days": {
+        "min": 2,
+        "max": 3,
+        "confidence": "rough"
+      },
+      "validation_effort_windows": {
+        "min": {
+          "start": 55,
+          "finish": 57,
+          "duration": 2,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "midpoint": {
+          "start": 76.5,
+          "finish": 79.0,
+          "duration": 2.5,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "max": {
+          "start": 98,
+          "finish": 101,
+          "duration": 3,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        }
+      },
+      "status": "planned_not_executed",
+      "actual": null,
+      "actual_attestation_refs": []
+    },
+    {
+      "verification_ref": "AV10",
+      "title": "联合复用",
+      "batch": "S5",
+      "resource_owner": "solo_developer_and_tester",
+      "prerequisite_verification_refs": [
+        "AV09",
+        "AV14",
+        "AV16"
+      ],
+      "dependency_gates_original": [
+        "D13：自动复用默认关闭；本项正例是受控验证，不构成实际启用。",
+        "D13 启用前另附收益／重复测量成本依据，且本项通过。",
+        "D08：来源权限和留存配置明确。"
+      ],
+      "candidate_package_refs": [
+        "I07",
+        "I12"
+      ],
+      "required_candidate_slice": "固定双Run/JointRunBinding与显式事实复用，版本/权限/时效可解析",
+      "earliest_candidate_context": "M1后可受控实验，M3联合出口候选",
+      "candidate_ready_at": null,
+      "candidate_ready_receipt": null,
+      "implementation_person_days": null,
+      "environment_refs": [
+        "E0",
+        "E3"
+      ],
+      "environment_profile_refs": [
+        "profile-v0"
+      ],
+      "decision_refs": [
+        "decision:D08",
+        "decision:D13"
+      ],
+      "estimate_person_days": {
+        "min": 3,
+        "max": 5,
+        "confidence": "rough"
+      },
+      "validation_effort_windows": {
+        "min": {
+          "start": 57,
+          "finish": 60,
+          "duration": 3,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "midpoint": {
+          "start": 79.0,
+          "finish": 83.0,
+          "duration": 4.0,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "max": {
+          "start": 101,
+          "finish": 106,
+          "duration": 5,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        }
+      },
+      "status": "planned_not_executed",
+      "actual": null,
+      "actual_attestation_refs": []
+    },
+    {
+      "verification_ref": "AV23",
+      "title": "部署配置档",
+      "batch": "S5",
+      "resource_owner": "solo_developer_and_tester",
+      "prerequisite_verification_refs": [
+        "AV09",
+        "AV11",
+        "AV13",
+        "AV22"
+      ],
+      "dependency_gates_original": [
+        "D01／D04：选定并冻结本次 Profile 和作业类型。",
+        "DP2／DP3 或新信任域开放前，复制本判据并按新 profile 重新执行，不能继承 DP1 成绩。"
+      ],
+      "candidate_package_refs": [
+        "I00",
+        "I02",
+        "I05",
+        "I10",
+        "I12",
+        "I16"
+      ],
+      "required_candidate_slice": "组合后的DP1部署与身份/执行/网络/证据边界；I16仅最小恢复后身份探针，不要求先完整AV25",
+      "earliest_candidate_context": "M1组合部署候选；不以VM启动代替",
+      "candidate_ready_at": null,
+      "candidate_ready_receipt": null,
+      "implementation_person_days": null,
+      "environment_refs": [
+        "E0",
+        "E2",
+        "E4"
+      ],
+      "environment_profile_refs": [
+        "profile-v0"
+      ],
+      "decision_refs": [
+        "decision:D01",
+        "decision:D04"
+      ],
+      "estimate_person_days": {
+        "min": 4,
+        "max": 7,
+        "confidence": "rough"
+      },
+      "validation_effort_windows": {
+        "min": {
+          "start": 60,
+          "finish": 64,
+          "duration": 4,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "midpoint": {
+          "start": 83.0,
+          "finish": 88.5,
+          "duration": 5.5,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "max": {
+          "start": 106,
+          "finish": 113,
+          "duration": 7,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        }
+      },
+      "status": "planned_not_executed",
+      "actual": null,
+      "actual_attestation_refs": []
+    },
+    {
+      "verification_ref": "AV24",
+      "title": "多形态驱动",
+      "batch": "S6",
+      "resource_owner": "solo_developer_and_tester",
+      "prerequisite_verification_refs": [
+        "AV01",
+        "AV08",
+        "AV14",
+        "AV17"
+      ],
+      "dependency_gates_original": [
+        "M2：各具体驱动和检查方法逐单元格验收；M3：留出项目冻结后才执行自适应出口。",
+        "D04／D09：环境和模型路径条件可核验；未具备设备或平台不扩声明。",
+        "新驱动必须受审部署，不能自行成为管理驱动。"
+      ],
+      "candidate_package_refs": [
+        "I14",
+        "I15"
+      ],
+      "required_candidate_slice": "八入口真实驱动+多轮/跨形态+7留出项目自主规划候选全部就绪",
+      "earliest_candidate_context": "M2八入口、M3自主规划；完整父AV跨两阶段",
+      "candidate_ready_at": null,
+      "candidate_ready_receipt": null,
+      "implementation_person_days": null,
+      "environment_refs": [
+        "E0",
+        "E2",
+        "E3"
+      ],
+      "environment_profile_refs": [
+        "profile-v0"
+      ],
+      "decision_refs": [
+        "decision:D04",
+        "decision:D09"
+      ],
+      "estimate_person_days": {
+        "min": 6,
+        "max": 10,
+        "confidence": "rough"
+      },
+      "validation_effort_windows": {
+        "min": {
+          "start": 64,
+          "finish": 70,
+          "duration": 6,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "midpoint": {
+          "start": 88.5,
+          "finish": 96.5,
+          "duration": 8.0,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "max": {
+          "start": 113,
+          "finish": 123,
+          "duration": 10,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        }
+      },
+      "status": "planned_not_executed",
+      "actual": null,
+      "actual_attestation_refs": []
+    },
+    {
+      "verification_ref": "AV25",
+      "title": "灾备与容量",
+      "batch": "S7",
+      "resource_owner": "solo_developer_and_tester",
+      "prerequisite_verification_refs": [
+        "AV01",
+        "AV03",
+        "AV07",
+        "AV08",
+        "AV21",
+        "AV22",
+        "AV24"
+      ],
+      "dependency_gates_original": [
+        "D12：冻结参考容量与恢复 profile；这些数字是验证配置，不是已实现或用户已确认 SLA。",
+        "D03／D07／D08／D10／D11：恢复依赖可审查；未通过仅记录失败和限制，不改阈值伪造通过。",
+        "M4 运行配置发布前，本项按实际部署重跑；其他硬件或 Profile 不继承本成绩。"
+      ],
+      "candidate_package_refs": [
+        "I16"
+      ],
+      "required_candidate_slice": "冻结构建/部署/备份/外部作业核验/独立负载与目标；正式前置AV24已满足",
+      "earliest_candidate_context": "M3后完整候选，M4发布配置重跑",
+      "candidate_ready_at": null,
+      "candidate_ready_receipt": null,
+      "implementation_person_days": null,
+      "environment_refs": [
+        "E4",
+        "E5"
+      ],
+      "environment_profile_refs": [
+        "profile-v0",
+        "profile-capacity-recovery-v0"
+      ],
+      "decision_refs": [
+        "decision:D03",
+        "decision:D07",
+        "decision:D08",
+        "decision:D10",
+        "decision:D11",
+        "decision:D12"
+      ],
+      "estimate_person_days": {
+        "min": 5,
+        "max": 9,
+        "confidence": "rough"
+      },
+      "validation_effort_windows": {
+        "min": {
+          "start": 70,
+          "finish": 75,
+          "duration": 5,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "midpoint": {
+          "start": 96.5,
+          "finish": 103.5,
+          "duration": 7.0,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        },
+        "max": {
+          "start": 123,
+          "finish": 132,
+          "duration": 9,
+          "axis": "cumulative_validation_person_days_not_project_calendar"
+        }
+      },
+      "status": "planned_not_executed",
+      "actual": null,
+      "actual_attestation_refs": []
+    }
+  ],
+  "environments": [
+    {
+      "id": "E0",
+      "title": "核心事务/状态/证据",
+      "requirements": "profile-v0；真实PG、对象存储、正常目标、健康哨兵；独立Scope和数据快照",
+      "ready_receipt": null
+    },
+    {
+      "id": "E1",
+      "title": "可破坏的故障域",
+      "requirements": "基于各AV原profile叠加专属分区/时钟/对象故障注入；仅原目录指定时使用grant-local；预约类型与profile分开，需时至少双协调世代",
+      "ready_receipt": null
+    },
+    {
+      "id": "E2",
+      "title": "不可信输入/解析/APG",
+      "requirements": "隔离执行域与渲染、受控回调/目标；AV13需两APG实例和共享配额",
+      "ready_receipt": null
+    },
+    {
+      "id": "E3",
+      "title": "方法与多入口目标",
+      "requirements": "SQLi服务端观察器；或八组驱动/受控目标/模型替身/封存留出集；按用途重建",
+      "ready_receipt": null
+    },
+    {
+      "id": "E4",
+      "title": "独立审计与锚点",
+      "requirements": "独立权限/密钥/核验端及专属测试链；不能与业务写权限合并",
+      "ready_receipt": null
+    },
+    {
+      "id": "E5",
+      "title": "灾备与容量独占域",
+      "requirements": "profile-capacity-recovery-v0完整受试部署+负载节点+目标节点+独立锚点；独占",
+      "ready_receipt": null
+    }
+  ],
+  "gate_state_model": [
+    "candidate_config_frozen_for_synthetic_experiment",
+    "technical_experiment_executed",
+    "independent_review_pending_or_complete",
+    "decision_closed_for_real_use"
+  ],
+  "gate_rule": "a production decision closure that requires AV evidence is a postcondition, not an AV precondition; freeze a restricted candidate first",
+  "first_ten_days": [
+    {
+      "relative_workday": 1,
+      "activity": "冻结首个技术纵切、硬件/权限/独立复核缺口；建立R/V/F/环境时间账",
+      "reviewable_output": "范围与依赖清单；最小目标为受控执行+证据+单SQLi方法，不改变M4八入口范围",
+      "work_category": "setup_planning",
+      "status": "planned",
+      "actual": null
+    },
+    {
+      "relative_workday": 2,
+      "activity": "搭建可销毁最小实验域与健康哨兵，固定版本/身份/时钟与费用上限",
+      "reviewable_output": "环境manifest；若资源不足选新实验profile并保留差异，不冒充profile-v0",
+      "work_category": "environment",
+      "status": "planned",
+      "actual": null
+    },
+    {
+      "relative_workday": 3,
+      "activity": "I01持久operation/outbox最小spike",
+      "reviewable_output": "稳定operation_id、真实持久层与可查询受控目标",
+      "work_category": "implementation",
+      "status": "planned",
+      "actual": null
+    },
+    {
+      "relative_workday": 4,
+      "activity": "I01重启/确认丢失/重复投递仪表",
+      "reviewable_output": "可观察资源计数和原句柄；未通过不扩入口",
+      "work_category": "implementation",
+      "status": "planned",
+      "actual": null
+    },
+    {
+      "relative_workday": 5,
+      "activity": "时间盒内做AV01诊断并记录未覆盖判据",
+      "reviewable_output": "原始日志、诊断结果、缺陷及下一步；不承诺1天完成整个AV01",
+      "work_category": "mixed_probe",
+      "status": "planned",
+      "actual": null
+    },
+    {
+      "relative_workday": 6,
+      "activity": "I03真实PG预算事务最小spike",
+      "reviewable_output": "适用祖先账户与统一计量单位；不是内存锁演示",
+      "work_category": "implementation",
+      "status": "planned",
+      "actual": null
+    },
+    {
+      "relative_workday": 7,
+      "activity": "I03并发预留及未知责任仪表",
+      "reviewable_output": "40客户端与可核对账本；正例健康",
+      "work_category": "implementation",
+      "status": "planned",
+      "actual": null
+    },
+    {
+      "relative_workday": 8,
+      "activity": "时间盒内做AV06诊断及失配分析",
+      "reviewable_output": "原始计量、失败注入、缺口和候选选择；未满足全判据不标父AV通过",
+      "work_category": "mixed_probe",
+      "status": "planned",
+      "actual": null
+    },
+    {
+      "relative_workday": 9,
+      "activity": "I05隔离/最小渲染与I10独立锚点做可行性预检",
+      "reviewable_output": "资源/权限/实现差异清单；不承诺一天实现或验收AV11/22",
+      "work_category": "feasibility",
+      "status": "planned",
+      "actual": null
+    },
+    {
+      "relative_workday": 10,
+      "activity": "以实测速度拆R_i、环境与返工WBS，排后两周",
+      "reviewable_output": "每个近期实现切片给区间、依赖与ready定义；更新M0出口预测",
+      "work_category": "reestimate",
+      "status": "planned",
+      "actual": null
+    }
+  ],
+  "parent_AV24_slices": {
+    "AV24A": "8 entries / 32 real fixed executions",
+    "AV24B": "12 agent turns / Web-CLI independence / reviewed new driver",
+    "AV24C": "7 held-out projects / 9 risks / 4 runtime forms / 3 business domains",
+    "effort_total_in_parent_only": [
+      6,
+      10
+    ],
+    "slice_estimates": null,
+    "parent_completion": "all original criteria, prerequisites and compatible frozen candidate bindings satisfied; no partial parent pass"
+  },
+  "execution_status": "not_executed",
+  "actual": null
+}

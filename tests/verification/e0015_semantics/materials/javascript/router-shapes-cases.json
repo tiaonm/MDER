@@ -1,0 +1,74 @@
+[
+  {
+    "case_id": "e0015-js-inline_router",
+    "files": [
+      "inline_router/action_port.js",
+      "inline_router/guard_port.js",
+      "inline_router/mount_port.js",
+      "inline_router/boot_port.js"
+    ],
+    "mechanism": "inline_module_member_constructor_exported_registration_middleware_final_handler",
+    "expectation": "candidate",
+    "rule_id": "native.command",
+    "path": "inline_router/action_port.js",
+    "lines": [
+      6,
+      6
+    ],
+    "requires_model_target": "child_process.exec"
+  },
+  {
+    "case_id": "e0015-js-alias_router",
+    "files": [
+      "alias_router/action_port.js",
+      "alias_router/guard_port.js",
+      "alias_router/mount_port.js",
+      "alias_router/boot_port.js"
+    ],
+    "mechanism": "inline_module_member_constructor_exported_registration_middleware_final_handler",
+    "expectation": "candidate",
+    "rule_id": "native.command",
+    "path": "alias_router/action_port.js",
+    "lines": [
+      6,
+      6
+    ],
+    "requires_model_target": "child_process.exec"
+  },
+  {
+    "case_id": "e0015-js-normal_router",
+    "files": [
+      "normal_router/action_port.js",
+      "normal_router/guard_port.js",
+      "normal_router/mount_port.js",
+      "normal_router/boot_port.js"
+    ],
+    "mechanism": "inline_module_member_constructor_exported_registration_middleware_final_handler",
+    "expectation": "normal_negative",
+    "rule_id": "native.command",
+    "path": "normal_router/action_port.js",
+    "lines": [
+      6,
+      6
+    ],
+    "requires_model_target": "child_process.exec"
+  },
+  {
+    "case_id": "e0015-js-changed_router",
+    "files": [
+      "changed_router/action_port.js",
+      "changed_router/guard_port.js",
+      "changed_router/mount_port.js",
+      "changed_router/boot_port.js"
+    ],
+    "mechanism": "inline_module_member_constructor_exported_registration_middleware_final_handler",
+    "expectation": "gap_control",
+    "rule_id": "native.command",
+    "path": "changed_router/action_port.js",
+    "lines": [
+      6,
+      6
+    ],
+    "forbidden_model_target": "express.request.body.caption"
+  }
+]

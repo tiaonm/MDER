@@ -1,0 +1,103 @@
+{
+  "started_utc": "2026-10-28T13:38:51.8611346Z",
+  "authorization": "User requested removal of AutoAiSRC and its associated local installation.",
+  "actions": [
+    {
+      "kind": "process",
+      "name": "aisrc PID 22912",
+      "result": "stopped and exit confirmed",
+      "utc": "2026-10-28T13:38:52.0166351Z"
+    },
+    {
+      "kind": "container",
+      "name": "autoaisrc-mysql-local",
+      "result": "removed after stopped state was confirmed",
+      "utc": "2026-10-28T13:38:54.4205596Z"
+    },
+    {
+      "kind": "container",
+      "name": "iwebsec-local-lab",
+      "result": "removed after stopped state was confirmed",
+      "utc": "2026-10-28T13:38:54.9715299Z"
+    },
+    {
+      "kind": "volume",
+      "name": "autoaisrc_mysql_local",
+      "result": "removed including local database data",
+      "utc": "2026-10-28T13:38:55.5165221Z"
+    },
+    {
+      "kind": "network",
+      "name": "iwebsec-local-only",
+      "result": "removed",
+      "utc": "2026-10-28T13:38:55.9443004Z"
+    },
+    {
+      "kind": "image",
+      "name": "iwebsec/iwebsec@sha256:73f86d36ed4622bad5456126cd0164c7b081d9b30c0ac4b75eadd4a466a54446",
+      "result": "removed without force or global prune",
+      "utc": "2026-10-28T13:38:57.2533022Z"
+    },
+    {
+      "kind": "image",
+      "name": "mysql:8.0",
+      "result": "removed without force or global prune",
+      "utc": "2026-10-28T13:38:58.2989604Z"
+    },
+    {
+      "kind": "directory",
+      "name": "D:\\AutoAiSRC",
+      "result": "removed including private local configuration and installation helpers",
+      "utc": "2026-10-28T13:38:58.343913Z"
+    },
+    {
+      "kind": "directory",
+      "name": "C:\\Users\\hegua\\Documents\\ChatGPT\\测试\\runtime\\external-tools\\autoaisrc-20261028",
+      "result": "removed including private local configuration and installation helpers",
+      "utc": "2026-10-28T13:38:58.3545882Z"
+    },
+    {
+      "kind": "directory",
+      "name": "C:\\Users\\hegua\\Documents\\ChatGPT\\测试\\runtime\\external-tools\\iwebsec-docker-20261028",
+      "result": "removed including private local configuration and installation helpers",
+      "utc": "2026-10-28T13:38:58.3646511Z"
+    }
+  ],
+  "preserved": [
+    "Original iwebsec VMware VM",
+    "Docker Desktop and its data disk",
+    "Other project source, images and historical review records"
+  ],
+  "completed_utc": "2026-10-28T13:38:58.371104Z",
+  "status": "removed",
+  "verification": {
+    "checked_utc": "2026-10-28T13:40:46.9543095Z",
+    "paths": [
+      {
+        "path": "D:\\AutoAiSRC",
+        "exists": false
+      },
+      {
+        "path": "C:\\Users\\hegua\\Documents\\ChatGPT\\测试\\runtime\\external-tools\\autoaisrc-20261028",
+        "exists": false
+      },
+      {
+        "path": "C:\\Users\\hegua\\Documents\\ChatGPT\\测试\\runtime\\external-tools\\iwebsec-docker-20261028",
+        "exists": false
+      },
+      {
+        "path": "C:\\Users\\hegua\\Documents\\ChatGPT\\测试\\runtime\\external-tools\\remove_autoaisrc_20261028.ps1",
+        "exists": false
+      }
+    ],
+    "owned_process_count": 0,
+    "owned_containers": [],
+    "remaining_volume_names": [],
+    "remaining_network_names": [],
+    "remaining_image_ids": [],
+    "remaining_listeners": [],
+    "remaining_other_image_count": 7,
+    "temporary_cleanup_helper_removed": true,
+    "passed": true
+  }
+}

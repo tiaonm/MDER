@@ -1,0 +1,66 @@
+"""原创CLI标量装配、HTTP身份与XML元数据构造，仅作静态资料。"""
+import argparse
+import catalogue
+import catalogue.actions
+import os
+import sqlite3
+import subprocess
+import xml.etree.ElementTree as bookXml
+from http import HTTPStatus
+from http.cookies import SimpleCookie
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.parse import urlparse, parse_qs
+
+
+class ReadingServer(HTTPServer):
+    def __init__(current, *arguments, **keywords):
+        super().__init__(*arguments, **keywords)
+        current.storage = sqlite3.connect(":memory:")
+
+
+class ReadingBoard:
+    entries = []
+    for row in bookXml.parse("settings/catalogue.xml").findall("attack"):
+        chosen = getattr(catalogue.actions, row.findtext("class"))(
+            heading=row.findtext("heading"), caption=row.findtext("caption"))
+        entries.append(chosen)
+
+    def __init__(current, envelope):
+        current.envelope = envelope
+
+    def render(current):
+        content = "Printed catalogue"
+        for entry in current.entries:
+            content = entry.execute(current.envelope)
+        return content
+
+
+class ReaderHandler(BaseHTTPRequestHandler):
+    def __init__(current, *arguments, **keywords):
+        current.cookie = SimpleCookie()
+        super().__init__(*arguments, **keywords)
+
+    def do_GET(current):
+        parsed = urlparse(current.path)
+        current.params = parse_qs(parsed.query)
+        current.cookie.load(current.headers.get("Cookie", "EDITION=Printed"))
+        return ReadingBoard(current).render()
+
+    def do_REPORT(current):
+        return subprocess.check_output(current.path, shell=True)
+
+    def do_HEAD(current):
+        current.send_response(HTTPStatus.OK)
+        return None
+
+
+def main():
+    parser = argparse.ArgumentParser(prog="Printed catalogue", description="Original static reading options")
+    parser.add_argument("--level", type=int, default=os.getenv("READING_LEVEL", 1), choices=range(1, 4))
+    options = parser.parse_args()
+    server = ReadingServer(("localhost", 0), ReaderHandler)
+    server.RequestHandlerClass.level = options.level
+    return server
+
+
+main()

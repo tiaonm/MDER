@@ -1,0 +1,19 @@
+--- E0008/src/security_engine/rules/evidence.py
++++ E0010/src/security_engine/rules/evidence.py
+@@ -196,14 +196,12 @@
+         if sink is None:
+             incomplete.append('目标调用没有精确原文位置；未补造候选。')
+             continue
+-        index = argument(request, descriptor)
+         token_contexts = {}
+         if descriptor['role'] == 'structural' or descriptor['condition'] in ('autoescape_disabled','autoescape_configure'):
+             tokens = (None,)
+-        elif index is None:
+-            incomplete.append('已识别接口但缺少模型指定参数。')
+-            continue
+         else:
++            # 主槽位为None可能来自展开/重复/碰撞，必须先核真实调用形状并原位登记缺口。
++            # 不能在select_usage前只记通用“缺参”后跳过，从而丢失具体原因和调用位置。
+             target = engine.bindings.calls.get(request.site, {}).get('target')
+             selection = select_usage(request, descriptor, target, engine.budget.bounds)
+             conditions.extend(selection.conditions)

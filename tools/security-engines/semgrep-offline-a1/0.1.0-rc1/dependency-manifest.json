@@ -1,0 +1,173 @@
+{
+  "compatibility_with_fixed_image": "not yet verified by execution",
+  "engine_commit_resolved": false,
+  "engine_reference_tag": "v1.179.0",
+  "executed": false,
+  "files": [
+    {
+      "bytes": 92,
+      "path": "tools/security-engines/semgrep-offline-a1/0.1.0-rc1/licenses/community-repository-LICENSE",
+      "sha256": "1a6466ae5f1c68631bbd13e3f1aa8f380d84219853c08f0456b853fccfacee1d"
+    },
+    {
+      "bytes": 73189,
+      "path": "tools/security-engines/semgrep-offline-a1/0.1.0-rc1/licenses/registry-rules-license.html",
+      "sha256": "09f7b5fd6477b56237e72e298ca33d80ce09d837ba59223c7887e3b373ce94af"
+    },
+    {
+      "bytes": 8265,
+      "path": "tools/security-engines/semgrep-offline-a1/0.1.0-rc1/metachecks.yaml",
+      "sha256": "509de485c4289371be7217060390387062a6ce38fc7a3edc7177f6115e658f8c"
+    },
+    {
+      "bytes": 5643,
+      "path": "tools/security-engines/semgrep-offline-a1/0.1.0-rc1/registry/response.json",
+      "sha256": "33aee39d04b328d68fbdb30decd2975d59fcb511af2546103ce222f5af841747"
+    },
+    {
+      "bytes": 42031,
+      "path": "tools/security-engines/semgrep-offline-a1/0.1.0-rc1/upstream/cli/src/semgrep/commands/scan.py",
+      "sha256": "b618d654d2a3baa421a34d7c5fdaf5e0142c3bf81ec5b407d617860132d94cc0"
+    },
+    {
+      "bytes": 42483,
+      "path": "tools/security-engines/semgrep-offline-a1/0.1.0-rc1/upstream/cli/src/semgrep/config_resolver.py",
+      "sha256": "8077d5ad3b2eed4cca9eacb191a4845a8158acba3d6969c8532da8335012b7cd"
+    },
+    {
+      "bytes": 57561,
+      "path": "tools/security-engines/semgrep-offline-a1/0.1.0-rc1/upstream/cli/src/semgrep/core_runner.py",
+      "sha256": "e02ebf6d3c0827669370e54214d111ead727df006e42179b124fdd590d2ce2de"
+    },
+    {
+      "bytes": 32916,
+      "path": "tools/security-engines/semgrep-offline-a1/0.1.0-rc1/upstream/cli/src/semgrep/rule_lang.py",
+      "sha256": "abb1350b2b2a1fb7dc95653ea52ab8c15471f47f72a57ad6afd4720f66f4056f"
+    },
+    {
+      "bytes": 3454,
+      "path": "tools/security-engines/semgrep-offline-a1/0.1.0-rc1/upstream/cli/src/semgrep/semgrep_core.py",
+      "sha256": "18e30c2a2b03c593bc06485925dceb9fd515f451017a466e0e7d0e23831b9a54"
+    },
+    {
+      "bytes": 26526,
+      "path": "tools/security-engines/semgrep-offline-a1/0.1.0-rc1/upstream/LICENSE",
+      "sha256": "20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331"
+    },
+    {
+      "bytes": 254,
+      "path": "tools/security-engines/semgrep-offline-a1/0.1.0-rc1/upstream/source-ref.json",
+      "sha256": "325bda0cf948a2261f98dbc535df33a17373c3dea4d4715e359a3b08e8b7733f"
+    }
+  ],
+  "id": "semgrep-rule-lints-snapshot/2026-10-31-v1",
+  "license_scope": "Semgrep Rules License v1.0; local internal validation only, no redistribution or service exposure",
+  "metacheck_rules": [
+    {
+      "id": "yaml.semgrep.unsatisfiable.unsatisfiable-rule",
+      "languages": [
+        "yaml"
+      ],
+      "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+      "registry_version": {
+        "origin": "community",
+        "path": "yaml.semgrep.unsatisfiable.unsatisfiable-rule",
+        "r_id": 11082,
+        "rule_id": "x8UW6o",
+        "rv_id": 1028308,
+        "url": "https://semgrep.dev/playground/r/w8TnzGE/yaml.semgrep.unsatisfiable.unsatisfiable-rule",
+        "version_id": "w8TnzGE"
+      }
+    },
+    {
+      "id": "yaml.semgrep.duplicate-id.duplicate-id",
+      "languages": [
+        "yaml"
+      ],
+      "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+      "registry_version": {
+        "origin": "community",
+        "path": "yaml.semgrep.duplicate-id.duplicate-id",
+        "r_id": 11073,
+        "rule_id": "j2UqPW",
+        "rv_id": 1028279,
+        "url": "https://semgrep.dev/playground/r/l4TvrdB/yaml.semgrep.duplicate-id.duplicate-id",
+        "version_id": "l4TvrdB"
+      }
+    },
+    {
+      "id": "yaml.semgrep.missing-language-field.missing-language-field",
+      "languages": [
+        "yaml"
+      ],
+      "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+      "registry_version": {
+        "origin": "community",
+        "path": "yaml.semgrep.missing-language-field.missing-language-field",
+        "r_id": 11079,
+        "rule_id": "NbUA4R",
+        "rv_id": 1028299,
+        "url": "https://semgrep.dev/playground/r/X0Txw7l/yaml.semgrep.missing-language-field.missing-language-field",
+        "version_id": "X0Txw7l"
+      }
+    },
+    {
+      "id": "yaml.semgrep.empty-message.empty-message",
+      "languages": [
+        "yaml"
+      ],
+      "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+      "registry_version": {
+        "origin": "community",
+        "path": "yaml.semgrep.empty-message.empty-message",
+        "r_id": 11075,
+        "rule_id": "9AUOpp",
+        "rv_id": 1028281,
+        "url": "https://semgrep.dev/playground/r/JdTp3QN/yaml.semgrep.empty-message.empty-message",
+        "version_id": "JdTp3QN"
+      }
+    },
+    {
+      "id": "yaml.semgrep.duplicate-pattern.duplicate-pattern",
+      "languages": [
+        "yaml"
+      ],
+      "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+      "registry_version": {
+        "origin": "community",
+        "path": "yaml.semgrep.duplicate-pattern.duplicate-pattern",
+        "r_id": 11074,
+        "rule_id": "10UZG6",
+        "rv_id": 1028280,
+        "url": "https://semgrep.dev/playground/r/YDT26Qq/yaml.semgrep.duplicate-pattern.duplicate-pattern",
+        "version_id": "YDT26Qq"
+      }
+    },
+    {
+      "id": "yaml.semgrep.missing-message-field.missing-message-field",
+      "languages": [
+        "yaml"
+      ],
+      "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+      "registry_version": {
+        "origin": "community",
+        "path": "yaml.semgrep.missing-message-field.missing-message-field",
+        "r_id": 11080,
+        "rule_id": "kxURJG",
+        "rv_id": 1028300,
+        "url": "https://semgrep.dev/playground/r/jQTY6R9/yaml.semgrep.missing-message-field.missing-message-field",
+        "version_id": "jQTY6R9"
+      }
+    }
+  ],
+  "metachecks": {
+    "bytes": 8265,
+    "path": "tools/security-engines/semgrep-offline-a1/0.1.0-rc1/metachecks.yaml",
+    "sha256": "509de485c4289371be7217060390387062a6ce38fc7a3edc7177f6115e658f8c"
+  },
+  "missed": 0,
+  "official_registry": "https://semgrep.dev/c/p/semgrep-rule-lints",
+  "reference_source_pin": "exact SHA256 of downloaded fixed-tag source; no tag immutability claim",
+  "registry_snapshot_sha256": "33aee39d04b328d68fbdb30decd2975d59fcb511af2546103ce222f5af841747",
+  "schema": "d46-offline-a1-dependencies/v1"
+}

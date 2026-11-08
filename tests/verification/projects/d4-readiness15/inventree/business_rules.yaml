@@ -1,0 +1,102 @@
+schema: d4-business-rules/v1
+http_headers:
+  Accept: application/json
+contract:
+  schema_path: /api/schema/
+  document_media_type: application/json
+  schema_query:
+    format: json
+  operation:
+    method: GET
+    path_template: /api/part/{id}/serial-numbers/
+    path: /api/part/3/serial-numbers/
+    identity_ref: operator
+    expected_status: 200
+    source:
+      ref: https://github.com/InvenTree/InvenTree/blob/b9793b0a1fb803f2d2833d58ac77e6020acc5381/src/backend/InvenTree/part/serializers.py
+      sha256: edc5f775a003758bf4e5916d84f6919d80599b5b3b3af41cd7ac1338f71fa0d5
+      locator: PartSerialNumberSerializer.Meta.fields latest,next; latest allow_null;
+        both read_only CharField
+flow:
+  version: 1
+  flow_id: inventree_critical_flow
+  steps:
+  - step_id: initial
+    method: GET
+    path:
+      segments:
+      - /api/stock/
+      - ref: data
+        key: stock_id
+        type: integer
+        minimum: 0
+        maximum: 1000000
+      - /
+    identity_ref: operator
+    expect:
+      status: 200
+      json:
+      - pointer: /quantity
+        equals:
+          ref: data
+          key: initial_quantity
+          type: integer
+          minimum: 0
+          maximum: 1000000
+    source:
+      ref: https://github.com/InvenTree/InvenTree/blob/b9793b0a1fb803f2d2833d58ac77e6020acc5381/src/backend/InvenTree/stock/fixtures/stock.yaml
+      sha256: 9ff5983e590dff32e7393252697e9a79c3af9a76e9757566eee318d2c2dd55c7
+      locator: stock.stockitem pk=1234; fields.part=3; fields.quantity=1234
+  - step_id: count
+    method: POST
+    path: /api/stock/count/
+    identity_ref: operator
+    expect:
+      status: 201
+      json: []
+    source:
+      ref: https://github.com/InvenTree/InvenTree/blob/b9793b0a1fb803f2d2833d58ac77e6020acc5381/src/backend/InvenTree/stock/test_api.py
+      sha256: f8db685563651f05c75367630141a7a35976911ace88b5d0d6b5df4dc37fcd46
+      locator: 'StocktakeTest.test_action: POST api-stock-count items(pk=1234, quantity=10),
+        expected_code=201'
+    body:
+      items:
+      - pk:
+          ref: data
+          key: stock_id
+          type: integer
+          minimum: 0
+          maximum: 1000000
+        quantity:
+          ref: data
+          key: counted_quantity
+          type: integer
+          minimum: 0
+          maximum: 1000000
+  - step_id: persistent
+    method: GET
+    path:
+      segments:
+      - /api/stock/
+      - ref: data
+        key: stock_id
+        type: integer
+        minimum: 0
+        maximum: 1000000
+      - /
+    identity_ref: operator
+    expect:
+      status: 200
+      json:
+      - pointer: /quantity
+        equals:
+          ref: data
+          key: counted_quantity
+          type: integer
+          minimum: 0
+          maximum: 1000000
+    source:
+      ref: https://github.com/InvenTree/InvenTree/blob/b9793b0a1fb803f2d2833d58ac77e6020acc5381/src/backend/InvenTree/stock/tests.py
+      sha256: 049d63d2a6f299ac8152db75807888a6a37f367bdca1d0b0bf00d74f540a6e65
+      locator: 'StockTest.test_stocktake: stocktake replaces quantity; refresh_from_db
+        preserves replacement'

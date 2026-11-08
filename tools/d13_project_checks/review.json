@@ -1,0 +1,25 @@
+{
+  "schema": "d13-source-observations/v1",
+  "revision": "22d924701a6ae2e4cd01e9a15bbaf3946094af65",
+  "kind": "read_only_source_review",
+  "observations": [
+    {
+      "id": "SR-01", "title": "生产部署须覆盖教学签名密钥", "priority": "P1", "status": "conditional_deployment_risk",
+      "observation": "应用先设置教学默认签名配置，实例配置缺失时静默继续；若生产部署未覆盖，会削弱会话可信性。源码事实已核，实际部署配置未验证。",
+      "recommendation": "从受控配置提供独立随机密钥；生产启动时拒绝缺失或教学默认值，建立轮换规则。",
+      "references": [{"path": "flaskr/__init__.py", "line": 9}, {"path": "flaskr/__init__.py", "line": 16}]
+    },
+    {
+      "id": "SR-02", "title": "状态变更需要应用层CSRF防护", "priority": "P1", "status": "conditional_deployment_risk",
+      "observation": "本次审查的写入路由与表单未见CSRF令牌或来源校验，退出路由使用GET；实际风险受浏览器、会话和部署配置影响。",
+      "recommendation": "统一加入经维护的CSRF防护；退出改用受保护的POST；保留登录和作者校验，增加缺少或无效令牌的防御性拒绝回归。",
+      "references": [{"path": "flaskr/auth.py", "line": 112}, {"path": "flaskr/blog.py", "line": 86}, {"path": "flaskr/templates/blog/update.html", "line": 8}]
+    },
+    {
+      "id": "SR-03", "title": "生产会话Cookie策略需要显式设置", "priority": "P2", "status": "configuration_to_verify",
+      "observation": "应用未显式设置Secure和SameSite，实际响应策略未验证；Flask默认启用HttpOnly，不将其误报为缺失。",
+      "recommendation": "HTTPS部署明确设置Secure、HttpOnly及合适的SameSite；核验真实Set-Cookie、TLS和代理配置。",
+      "references": [{"path": "flaskr/__init__.py", "line": 9}]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "b017": {
+    "inconclusive": "inconclusive",
+    "not_executed": "not_run"
+  },
+  "d6": {
+    "命中": "finding",
+    "无法判定": "inconclusive",
+    "未命中": "no_finding",
+    "未执行": "not_run"
+  },
+  "d7": {
+    "confirmed_in_lab": "finding",
+    "inconclusive": "inconclusive",
+    "not_detected": "no_finding",
+    "not_run": "not_run"
+  },
+  "d8": {
+    "confirmed_in_lab": "finding",
+    "inconclusive": "inconclusive",
+    "not_detected": "no_finding",
+    "not_run": "not_run"
+  },
+  "keep_raw_verdict_and_decision_basis": true,
+  "labels": {
+    "finding": "发现",
+    "inconclusive": "无法判定",
+    "no_finding": "本方法未发现",
+    "not_run": "未执行"
+  },
+  "native_evaluation": false,
+  "never_add_component_sample_advisory_or_request_counts": true,
+  "schema": "security-verdict-mapping/v3",
+  "version": "v3"
+}

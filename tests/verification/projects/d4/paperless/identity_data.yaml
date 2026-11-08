@@ -1,0 +1,10 @@
+schema: d4-identity-data/v1
+identities:
+  operator:
+    scheme: basic
+    credential_ref: credential:d4-paperless-operator
+    roles:
+    - superuser
+data:
+  color: '#a6cee3'
+fixtures: []

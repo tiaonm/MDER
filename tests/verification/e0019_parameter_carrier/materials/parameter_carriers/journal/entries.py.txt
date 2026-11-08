@@ -1,0 +1,23 @@
+"""原创阅读条目：分析器只读本资料，不执行命令、查询、文件或网络操作。"""
+import os.path
+import sqlite3
+import subprocess
+import urllib.request
+
+
+class ReadingAction:
+    def execute(current, envelope):
+        return current.preview(envelope)
+
+    def preview(current, envelope):
+        return "Printed reading summary"
+
+
+class SelectedEntry(ReadingAction):
+    def preview(current, envelope):
+        # E0019_ORIGINAL_BODY
+
+
+class PrintedEntry(ReadingAction):
+    def preview(current, envelope):
+        return "Printed catalogue"

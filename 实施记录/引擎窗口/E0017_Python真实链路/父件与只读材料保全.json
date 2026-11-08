@@ -1,0 +1,141 @@
+{
+  "schema": "e0017-frozen-identity-preservation/1",
+  "checked_file_count": 593,
+  "baseline": {
+    "path": "实施记录/引擎窗口/E0017_Python真实链路/readonly-baseline.json",
+    "bytes": 139302,
+    "sha256": "9e953f394e66d15e15ee33455d0870be49bc3e03f9eab3094254d4c1af5c5f77"
+  },
+  "all_refs_rechecked": true,
+  "parent_manifest": {
+    "path": "runtime/security/native-engine/v1/compositions/d145-primary-r1/composition-manifest.json",
+    "bytes": 61820,
+    "sha256": "5124ef75abb73ab646b007a4a27523060a7124ce880ed8f62ce61ff50c6e401c"
+  },
+  "parent_member_count": 412,
+  "E0016_manifest": {
+    "path": "交付文档/引擎窗口/E0016_真实入口与跨文件修订/manifest.json",
+    "bytes": 58881,
+    "sha256": "366b5ddbea50989e8468bf4ca9f265c2bf44638536c5a643a4f0463ec6b96a6e"
+  },
+  "E0016_archive": {
+    "path": "交付文档/引擎窗口/E0016_真实入口与跨文件修订/source.zip",
+    "bytes": 420145,
+    "sha256": "f7bceee6bb103ba43653ac1418dc07af762bf76a4d000b43edf63b4bb191ddf6"
+  },
+  "approved_source_refs": [
+    {
+      "path": "runtime/d144/holdout-private/dsvpwa/source/dsvpwa.py",
+      "bytes": 2526,
+      "sha256": "9e4e754a7f9c5afbc7a50d58df8b750275261a51331b81ba63c1883e0311ccd0"
+    },
+    {
+      "path": "runtime/d144/holdout-private/dsvpwa/source/dsvpwa/__init__.py",
+      "bytes": 217,
+      "sha256": "3d4ae4bf50b67ce783255ae579d0e2a608ce71f21a293ad548823f5935d9aa66"
+    },
+    {
+      "path": "runtime/d144/holdout-private/dsvpwa/source/dsvpwa/attacks.py",
+      "bytes": 23523,
+      "sha256": "9fb10e11a6c2affca2d1ed99602cbee464f728d78f373e9e7dea28f6fd38ce13"
+    },
+    {
+      "path": "runtime/d144/holdout-private/dsvpwa/source/dsvpwa/handlers.py",
+      "bytes": 9743,
+      "sha256": "9f8176d8e89e584707099e21c63ef1a4e6659add59f65702fe1e0d981787e138"
+    },
+    {
+      "path": "runtime/d144/holdout-private/dsvpwa/source/dsvpwa/server.py",
+      "bytes": 1761,
+      "sha256": "00dbcdff9be0e5e5ae19c347dd3e4dec007f5b996fcba4bea91e606dc0532b05"
+    },
+    {
+      "path": "runtime/d145/config-evidence/dsvpwa/attacks.xml",
+      "bytes": 14160,
+      "sha256": "d315bb36fdfe86ee83458219c0d569264f8a345660fd97d4779b0c7c9c6e25f4"
+    },
+    {
+      "path": "runtime/d144/holdout-private/nodebazaar/source/config.js",
+      "bytes": 1475,
+      "sha256": "23c07a27af5ef2f84329690b8261adac1e99b5875b826748e054e334c95d8eef"
+    },
+    {
+      "path": "runtime/d144/holdout-private/nodebazaar/source/db/init.js",
+      "bytes": 2641,
+      "sha256": "65c1c46f1274dafc639512733ca37f0885f9afd7b4942f6ada585269dd68410c"
+    },
+    {
+      "path": "runtime/d144/holdout-private/nodebazaar/source/db/seed-data.js",
+      "bytes": 9274,
+      "sha256": "598e4344c11c0846b8e66dc0009d04c82d4dbefcabea8f28d06109114126a4c8"
+    },
+    {
+      "path": "runtime/d144/holdout-private/nodebazaar/source/middleware/auth.js",
+      "bytes": 1323,
+      "sha256": "15601057c0b31fbed8d5c2a80cb80033c2fe603695ccf0acfee68a84965abfcd"
+    },
+    {
+      "path": "runtime/d144/holdout-private/nodebazaar/source/model/db.js",
+      "bytes": 4836,
+      "sha256": "2f73cb6a224480abadd8f50ca54a69b1f8d3c2e53d1d8a43e103fd0b6ae2ffb2"
+    },
+    {
+      "path": "runtime/d144/holdout-private/nodebazaar/source/model/merge.js",
+      "bytes": 822,
+      "sha256": "49cc5997b3a357dcdb10fd9f7aa48bbce0674ded40d098f25b8a1d8be0ca11af"
+    },
+    {
+      "path": "runtime/d144/holdout-private/nodebazaar/source/routes/account.js",
+      "bytes": 2546,
+      "sha256": "34f230069720d577bdb7869f1cb692c7a2b523058933f830f6f0a03ab593578d"
+    },
+    {
+      "path": "runtime/d144/holdout-private/nodebazaar/source/routes/api/v1.js",
+      "bytes": 2130,
+      "sha256": "bf5f8cfdabb5ac1dbcdd42012181aee85b831b4abad1a595169b75675e7bd7b9"
+    },
+    {
+      "path": "runtime/d144/holdout-private/nodebazaar/source/routes/auth.js",
+      "bytes": 2735,
+      "sha256": "b14fff8da5cd57ac5398a6d1b12b428d4ea51b799f34afd72c9d2c9e28a59a41"
+    },
+    {
+      "path": "runtime/d144/holdout-private/nodebazaar/source/routes/extras.js",
+      "bytes": 1708,
+      "sha256": "33d3f6fa1023d069d3b62c20056c0fc94a29b4523008f3142661ad8e740b7974"
+    },
+    {
+      "path": "runtime/d144/holdout-private/nodebazaar/source/routes/orders.js",
+      "bytes": 3072,
+      "sha256": "785639b254ad24d3be0f58e0b527c2700f52b7018b989184ce540f6d6d0e09e2"
+    },
+    {
+      "path": "runtime/d144/holdout-private/nodebazaar/source/routes/pages.js",
+      "bytes": 2005,
+      "sha256": "488879e6c2a2cf941fd67acc6342a1d218ead0bb947df7e67bd7a78a32f7d7cc"
+    },
+    {
+      "path": "runtime/d144/holdout-private/nodebazaar/source/routes/progress.js",
+      "bytes": 8556,
+      "sha256": "2b16ca82235cc4389062542edf867e879137922d9ce56e58fe0fbb1c7acd4118"
+    },
+    {
+      "path": "runtime/d144/holdout-private/nodebazaar/source/routes/shop.js",
+      "bytes": 3377,
+      "sha256": "b83811f2919a7ac96d154fabab6e0d6c52834e8253b720222d635983132d94b1"
+    },
+    {
+      "path": "runtime/d144/holdout-private/nodebazaar/source/routes/tools.js",
+      "bytes": 2781,
+      "sha256": "905fbad7cff213aa0fd4c2a25d700440e4d0dc19a2ea46b738499bacd3478d98"
+    },
+    {
+      "path": "runtime/d144/holdout-private/nodebazaar/source/server.js",
+      "bytes": 3643,
+      "sha256": "d6b25f7a7b875124743481d5cea46c0caff84098cf7f4610f4c8455d199bdf21"
+    }
+  ],
+  "private_bodies_included": false,
+  "new_independent_materials_read": false,
+  "data_use": "development_regression"
+}

@@ -1,0 +1,22 @@
+{
+  "files": [
+    {
+      "bytes": 2055,
+      "path": "semantic_bridge_cases.json",
+      "sha256": "5f48933bc3e953cc4169b927e71dc951f4fd03dfd35af2277ca8a608371ba660"
+    },
+    {
+      "bytes": 9548,
+      "path": "semantic_bridge_expectations.json",
+      "sha256": "19865a263df384e89e99f022767bb956105bc6cbe9d2241967efed5ef9b5aad6"
+    },
+    {
+      "bytes": 543,
+      "path": "SEMANTIC_BRIDGE_README.md",
+      "sha256": "27f0f52de7b06b3c50b43c0f6bb0aaef725e435c0065140ce6a809680e8579a9"
+    }
+  ],
+  "schema": "e2b.literal-index/1",
+  "self_excluded": true,
+  "source": "E0005 benign originals and D73 independent contracts"
+}

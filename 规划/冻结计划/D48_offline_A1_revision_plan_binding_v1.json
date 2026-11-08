@@ -1,0 +1,99 @@
+{
+  "A2_gate_open": false,
+  "YAML_projections_materialized": false,
+  "actual_new_executable_binding_available": false,
+  "authorizes_execution": false,
+  "capacity_actions_authorized": false,
+  "created_at": "2026-10-31T06:20:02.065683+00:00",
+  "engineering_case_specification": {
+    "bytes": 6807,
+    "path": "规划/冻结计划/D48_offline_A1_engineering_cases_v1.json",
+    "sha256": "700148d84d019a1eafba013ff969cc73c75d5954a7e58587af4872764d360031"
+  },
+  "mapping_plan": {
+    "bytes": 26070,
+    "path": "规划/冻结计划/D48_offline_A1_input_mapping_v1.json",
+    "sha256": "91950cfddcb4bb9c60f5a6b0575e601abdd05f05dd3add51c66258474852eeed"
+  },
+  "method_version_proposed": "offline-a1/0.2.0-rc1",
+  "parent_and_unchanged_input_references": [
+    {
+      "bytes": 31594,
+      "path": "规划/冻结计划/D46_offline_a1_and_archive_binding_v1.json",
+      "sha256": "d3c14f5939f59ce5b3cf3d052dd3b4fec0cdba32b3a0498dfc8bdaddf792aa6b"
+    },
+    {
+      "bytes": 2529,
+      "path": "规划/冻结计划/D47_offline_A1_execution_binding_v1.json",
+      "sha256": "7b68e86b18babddaafa1ec5af52dd825bac3fdb5acdf396191df2dbe3655563a"
+    },
+    {
+      "bytes": 67243,
+      "path": "实施记录/D47_rc2_离线A1结果与引用基线_20261031.json",
+      "sha256": "17959594c9c328091735862d874549cd352d7438b5c86e38d959f192a3edef33"
+    },
+    {
+      "bytes": 270,
+      "path": "runtime/d46/acceptance/a1-27228aeb7e044610bdf4a26d5878fd81/result.json",
+      "sha256": "c38060f9d3b74bb9e4ee6bd9603dc8c2f436c5e9055594ecb7f0c4691e8e0235"
+    },
+    {
+      "bytes": 188,
+      "path": "runtime/d46/acceptance/a1-27228aeb7e044610bdf4a26d5878fd81/native-stdout.json",
+      "sha256": "f5e7874e844be0f11168404ae8f3c4c54c8d522b0f5dd8294ff6b2e50e6df232"
+    },
+    {
+      "bytes": 87,
+      "path": "runtime/d46/acceptance/a1-27228aeb7e044610bdf4a26d5878fd81/native-stderr.log",
+      "sha256": "9d6fb7764a99442f35f064dc17431d6dc88aa66e8f18be9efa6055e23eebb2cd"
+    },
+    {
+      "bytes": 1634,
+      "path": "runtime/d47/acceptance/offline-A1-20261031-v1/adjudication.json",
+      "sha256": "4fb3238cdf45a2209d4146fc2205f7e55141cc3643b55b6afb1c9000a89849c0"
+    },
+    {
+      "bytes": 5595,
+      "path": "tools/d46_offline_a1_inner.py",
+      "sha256": "1982542b1c460e051d03d93a5f839856a4eb9f57d32148de5cbbc7c6d9798465"
+    },
+    {
+      "bytes": 10929,
+      "path": "tools/run_d46_offline_a1.py",
+      "sha256": "f80215cbcec36a39546290035dfc28d02f7bfbf8b5807b48a888025bcba37b39"
+    },
+    {
+      "bytes": 6792,
+      "path": "tools/security-engines/semgrep-offline-a1/0.1.0-rc1/dependency-manifest.json",
+      "sha256": "31f822add94285c0738a7df77179b1a08fe97f596c7009abd19c431d8c5663e7"
+    },
+    {
+      "bytes": 8265,
+      "path": "tools/security-engines/semgrep-offline-a1/0.1.0-rc1/metachecks.yaml",
+      "sha256": "509de485c4289371be7217060390387062a6ce38fc7a3edc7177f6115e658f8c"
+    },
+    {
+      "bytes": 10624,
+      "path": "rules/python-process-crypto/0.1.0-rc1/rules.json",
+      "sha256": "3911052b5dcda196499d80cbf5a239e98b696b3b6f3fbaf5b3efaa5c2fecf0cd"
+    },
+    {
+      "bytes": 11130,
+      "path": "rules/python-process-crypto/0.1.0-rc1/sql.json",
+      "sha256": "df14e1a8b65438f37f9321126b02cdbf593b5cb4a83d6e86748df4ccc8368623"
+    },
+    {
+      "bytes": 9458,
+      "path": "rules/python-process-crypto/0.1.0-rc1/baseline.json",
+      "sha256": "da4b3497901ec4e90f8495b1b974a45d74dcc4e3b7f2d9eebe30f2d1d6e03578"
+    }
+  ],
+  "revision_plan": {
+    "bytes": 7935,
+    "path": "规划/冻结计划/D48_offline_A1_revision_plan_v1.json",
+    "sha256": "de8206dd19f5b4f096e0f0ef75c42f6c3866058e839d89c25d06ae95f158b378"
+  },
+  "schema": "d48-offline-a1-revision-plan-binding/v1",
+  "source_platform_version": "0.25.0rc2",
+  "status": "plan_only_pending_implementation_confirmation"
+}

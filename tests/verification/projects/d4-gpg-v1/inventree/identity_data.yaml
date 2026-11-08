@@ -1,0 +1,66 @@
+schema: d4-identity-data/v1
+identities:
+  operator:
+    scheme: basic
+    credential_ref: credential:d4-inventree-operator
+    roles:
+    - superuser
+data:
+  stock_id: 1234
+  initial_quantity: 1234
+  counted_quantity: 10
+fixtures:
+- path: src/backend/InvenTree/part/fixtures/category.yaml
+  sha256: 70418859ba5381c99c447b1aa3d274905905d2a46fa3085482f8dc3b5dd0b46c
+  source:
+    ref: https://github.com/InvenTree/InvenTree/blob/b9793b0a1fb803f2d2833d58ac77e6020acc5381/src/backend/InvenTree/part/fixtures/category.yaml
+    sha256: 70418859ba5381c99c447b1aa3d274905905d2a46fa3085482f8dc3b5dd0b46c
+    locator: entire original fixture; StockAPITestCase.fixtures
+- path: src/backend/InvenTree/part/fixtures/part.yaml
+  sha256: 04b8c7494f9dbe090639c6c3a87e6249631c9ace66290993c3bb84f039c0d5cc
+  source:
+    ref: https://github.com/InvenTree/InvenTree/blob/b9793b0a1fb803f2d2833d58ac77e6020acc5381/src/backend/InvenTree/part/fixtures/part.yaml
+    sha256: 04b8c7494f9dbe090639c6c3a87e6249631c9ace66290993c3bb84f039c0d5cc
+    locator: entire original fixture; StockAPITestCase.fixtures
+- path: src/backend/InvenTree/part/fixtures/test_templates.yaml
+  sha256: a72085fb38ba85ed20e111a5ffb5c134a1fe6524ec03497ddaac704a3c70b4cd
+  source:
+    ref: https://github.com/InvenTree/InvenTree/blob/b9793b0a1fb803f2d2833d58ac77e6020acc5381/src/backend/InvenTree/part/fixtures/test_templates.yaml
+    sha256: a72085fb38ba85ed20e111a5ffb5c134a1fe6524ec03497ddaac704a3c70b4cd
+    locator: entire original fixture; StockAPITestCase.fixtures
+- path: src/backend/InvenTree/part/fixtures/bom.yaml
+  sha256: 8a2710ef895a9c5b8b11265acdd5f4257a9907cc3dbe63fe720e2e813726643f
+  source:
+    ref: https://github.com/InvenTree/InvenTree/blob/b9793b0a1fb803f2d2833d58ac77e6020acc5381/src/backend/InvenTree/part/fixtures/bom.yaml
+    sha256: 8a2710ef895a9c5b8b11265acdd5f4257a9907cc3dbe63fe720e2e813726643f
+    locator: entire original fixture; StockAPITestCase.fixtures
+- path: src/backend/InvenTree/company/fixtures/company.yaml
+  sha256: b5b1dc7a759efb3651fed40aea1db187fe2a4bee9e0a2c5b3ce28afd6c8c6057
+  source:
+    ref: https://github.com/InvenTree/InvenTree/blob/b9793b0a1fb803f2d2833d58ac77e6020acc5381/src/backend/InvenTree/company/fixtures/company.yaml
+    sha256: b5b1dc7a759efb3651fed40aea1db187fe2a4bee9e0a2c5b3ce28afd6c8c6057
+    locator: entire original fixture; StockAPITestCase.fixtures
+- path: src/backend/InvenTree/stock/fixtures/location.yaml
+  sha256: 2ba43d682eea63518ea63ee341d13843b528333b8670de3886e04881b19c1cfd
+  source:
+    ref: https://github.com/InvenTree/InvenTree/blob/b9793b0a1fb803f2d2833d58ac77e6020acc5381/src/backend/InvenTree/stock/fixtures/location.yaml
+    sha256: 2ba43d682eea63518ea63ee341d13843b528333b8670de3886e04881b19c1cfd
+    locator: entire original fixture; StockAPITestCase.fixtures
+- path: src/backend/InvenTree/company/fixtures/supplier_part.yaml
+  sha256: a6b099621729ad7b6314922ab46652eee00172d160b38094cbd03b34a99d3ee8
+  source:
+    ref: https://github.com/InvenTree/InvenTree/blob/b9793b0a1fb803f2d2833d58ac77e6020acc5381/src/backend/InvenTree/company/fixtures/supplier_part.yaml
+    sha256: a6b099621729ad7b6314922ab46652eee00172d160b38094cbd03b34a99d3ee8
+    locator: entire original fixture; StockAPITestCase.fixtures
+- path: src/backend/InvenTree/stock/fixtures/stock.yaml
+  sha256: 9ff5983e590dff32e7393252697e9a79c3af9a76e9757566eee318d2c2dd55c7
+  source:
+    ref: https://github.com/InvenTree/InvenTree/blob/b9793b0a1fb803f2d2833d58ac77e6020acc5381/src/backend/InvenTree/stock/fixtures/stock.yaml
+    sha256: 9ff5983e590dff32e7393252697e9a79c3af9a76e9757566eee318d2c2dd55c7
+    locator: entire original fixture; StockAPITestCase.fixtures
+- path: src/backend/InvenTree/stock/fixtures/stock_tests.yaml
+  sha256: 634fe0ef87f8fe595d577798461c8acbbfc8edac5e7e1be2461e2c53d266f222
+  source:
+    ref: https://github.com/InvenTree/InvenTree/blob/b9793b0a1fb803f2d2833d58ac77e6020acc5381/src/backend/InvenTree/stock/fixtures/stock_tests.yaml
+    sha256: 634fe0ef87f8fe595d577798461c8acbbfc8edac5e7e1be2461e2c53d266f222
+    locator: entire original fixture; StockAPITestCase.fixtures

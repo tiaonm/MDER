@@ -1,0 +1,69 @@
+{
+  "references": [
+    {
+      "path": "runtime/d126/frozen-inputs.json",
+      "bytes": 32241,
+      "sha256": "52522d27eaca4955b7b79e1d883da2a94d1757cb1711ece7458f50dec8731f67"
+    },
+    {
+      "path": "runtime/d126/grading-oracles.json",
+      "bytes": 10546,
+      "sha256": "0e185ac971b4028d03256b635a9f1b5314a64ce2fe6558513969e4776678921d"
+    }
+  ],
+  "native_parent_manifest_sha256": "21e8757192d6445714a99c8246b40f9e55908355316419d6901507bd669e945b",
+  "native_parent_member": {
+    "bytes": 16506,
+    "path": "security_engine/rules/evidence.py",
+    "sha256": "635bf72bc23aa60ccc20201ebd2b7587bd862a649bd24b90205e651f241b541a"
+  },
+  "selected_oracles": [
+    {
+      "case_sha256": "bcae58d8ec94c84fc396d4ca001938d1886e11736f0193c14e123ea38da7fca3",
+      "cross_file": true,
+      "expected_rules": [
+        "native.path"
+      ],
+      "id": "py-cross-file-path-wrapper",
+      "required_gap_reasons": [
+        "file_path_containment_not_proven"
+      ],
+      "sink": {
+        "line": 2,
+        "model_target": "builtin.open",
+        "path": "helper.py"
+      },
+      "sink_quote": "    return open(file=name, mode=\"r\")",
+      "stratum": "candidate_with_gap"
+    },
+    {
+      "case_sha256": "9150ade2a2ee49429c80fb3ba4ceae631dac8295449beb181853bc00f94da266",
+      "cross_file": false,
+      "expected_rules": [],
+      "id": "py-unsupported-keyword-expansion",
+      "required_gap_reasons": [
+        "usage_argument_shape_unknown"
+      ],
+      "sink": null,
+      "stratum": "gap_only"
+    },
+    {
+      "case_sha256": "bf249b461269e206c00e384f0992957578ed77945d08ce8b989033717bc7d1db",
+      "cross_file": true,
+      "expected_rules": [
+        "native.path"
+      ],
+      "id": "js-commonjs-wrapper",
+      "required_gap_reasons": [
+        "file_path_containment_not_proven"
+      ],
+      "sink": {
+        "line": 2,
+        "model_target": "fs.readFileSync",
+        "path": "helper.js"
+      },
+      "sink_quote": "function load(name) { return fs.readFileSync(name); }",
+      "stratum": "candidate_with_gap"
+    }
+  ]
+}

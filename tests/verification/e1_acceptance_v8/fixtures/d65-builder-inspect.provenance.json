@@ -1,0 +1,12 @@
+{
+  "kind": "recorded D65 real stdout, not a fresh command or proof of present engine readiness",
+  "normalization": "none; raw original bytes copied for positive/negative replay",
+  "schema": "d66-replay-source/1",
+  "source": {
+    "bytes": 1397,
+    "path": "runtime/e1_acceptance_v1/d65-s2-20261101-fd4534f5589b/commands/006.stdout.log",
+    "sha256": "1ff66475546eab321e2c7495282a8a7931a5dc818b38d636c4d4d61a4fd4c70d"
+  },
+  "source_exit_code": 0,
+  "source_required_default_name_gate_passed": false
+}

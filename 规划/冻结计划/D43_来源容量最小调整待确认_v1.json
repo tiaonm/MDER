@@ -1,0 +1,90 @@
+{
+  "D42_actual_binding_sha256": "8fc3e372ffa0afff8ce987f51b240a0afe7d02e8e9dfd287eaa638b802857663",
+  "actions_performed": {
+    "A0": 0,
+    "A1": 0,
+    "A2": 0,
+    "build": 0,
+    "dataset_import": 0,
+    "history_deletion": 0,
+    "platform_lifecycle": 0,
+    "quota_change": 0
+  },
+  "applied": false,
+  "approved": false,
+  "identity_confirmation_policy": {
+    "D42_original_binding_overwritten": false,
+    "affected_source_version_or_binding_changes": "append new actual binding/baseline, explicitly confirm affected actual identities before A0/A1/A2",
+    "capacity_change_approval_is_not_new_binding_approval": true,
+    "frozen_rule_and_model_hashes_must_remain": true
+  },
+  "next_step": "user confirms minimum cap10 to11 plan; then implement capacity revision and freeze affected identities, not automatic acceptance execution",
+  "not_included": [
+    "8 upstream unit execution",
+    "SQL16 execution",
+    "original28 regression",
+    "special lifecycle",
+    "target application",
+    "additional B/C dataset imports"
+  ],
+  "observed": {
+    "declared_workspace_bytes": 3848690,
+    "security_task_count": 22,
+    "snapshot_limit": 50,
+    "snapshots_registered": 10,
+    "task_limit": 50,
+    "upload_limit": 10,
+    "upload_slots_available": 0,
+    "uploads_registered": 10,
+    "workspace_bytes_limit": 524288000
+  },
+  "planned_implementation_if_approved": [
+    "change only upload-count cap and hardcoded full-cap user message; keep byte/snapshot/task limits",
+    "preserve source records/snapshots/results/first failures; no delete/archive/workspace switch or relabelling",
+    "source code change needs new candidate version/source baseline; D42 frozen binding includes product version, so affected binding must be separately appended and shown with actual hashes",
+    "retain new rule pack/config bytes, model24 source bytes, old rule/config/source/oracle/result bytes",
+    "no monkeypatching/in-memory cap override or alternate executor to sidestep this gate",
+    "recheck current quota before any import; any concurrent consumption returns a capacity failure without automatic cap increase"
+  ],
+  "read_only_quota_evidence": {
+    "path": "runtime/d43/quota/gate-20261031-030552-64fa94ef/quota-result.json",
+    "sha256": "38d98b27c44fe620047e166e5ef2de72d79ca11d278259575d4a4bb2f71a3ecb"
+  },
+  "recommended_change": {
+    "current_round_new_dataset_ids": [
+      "python-process-crypto-models-v1"
+    ],
+    "declared_bytes_after_A2": 3855141,
+    "extra_slots": 1,
+    "scope": "same workspace, only one additional upload for current A2 fixed24 source",
+    "unchanged_limits": {
+      "file_bytes": 2097152,
+      "files": 5000,
+      "security_tasks": 50,
+      "snapshots": 50,
+      "source_bytes": 104857600,
+      "workspace_bytes": 524288000
+    },
+    "upload_limit_after": 11,
+    "upload_limit_before": 10
+  },
+  "required_source": {
+    "files": 24,
+    "id": "python-process-crypto-models-v1",
+    "manifest": {
+      "bytes": 26147,
+      "path": "calibration/security-baseline-v1/d42-process-crypto-models.json",
+      "sha256": "d712c1ce104802e0a5f91697282cff67dde33b91e0bdf816adc265ede4016874"
+    },
+    "matching_snapshot_ids": [],
+    "new_declared_bytes": 6451,
+    "new_uploads_needed": 1
+  },
+  "rollback": {
+    "automatic": false,
+    "note": "Restoring cap10 after 11 records exist must retain all 11 records; future admission remains blocked. Never delete history to satisfy a lower cap.",
+    "policy_only_revert_possible": true
+  },
+  "schema": "d43-source-capacity-proposal/v1",
+  "state": "awaiting_user_confirmation"
+}

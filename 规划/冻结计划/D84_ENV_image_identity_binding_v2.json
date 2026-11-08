@@ -1,0 +1,218 @@
+{
+  "date": "2026-11-02",
+  "execution_authority": "Same original native acceptance item and current explicit Edge-unused answer; ordinary engineering adapter repair, no dependency/expectation/resource/scope expansion.",
+  "fixed_input_references": [
+    {
+      "bytes": 6881,
+      "path": "规划/冻结计划/D59_E1_preparation_binding_v1.json",
+      "sha256": "432b459ea21279d937c9d914f4476fb56ace1be3bb2e41124ff831e91c717b70"
+    },
+    {
+      "bytes": 29694,
+      "path": "规划/冻结计划/D59_E1_environment_acceptance_plan_v1.json",
+      "sha256": "e8b2f02d67f28662ed79a9570a5244db2cc7c22a07eb50e7c57fb335f583b714"
+    },
+    {
+      "bytes": 162300,
+      "path": "规划/冻结计划/D59_E1_acceptance_inventory_v1.json",
+      "sha256": "d83037b4052eb9246f1070eeeabe8506271f4a784c3e50fb682495a150d5d0ae"
+    },
+    {
+      "bytes": 18187,
+      "path": "规划/冻结计划/D56_B1_public_package_binding_v1.json",
+      "sha256": "a322a6b514f1678fb6167dca39d2bc5045314389f706d18b471aef8bcf6aedc7"
+    },
+    {
+      "bytes": 23804,
+      "path": "规划/冻结计划/D57_B1_public_package_acceptance_binding_v1.json",
+      "sha256": "07bd6b57c9bcba0774aae79092b5b133e381d1d2e71025c8c9700e9fd32e5249"
+    },
+    {
+      "bytes": 10559,
+      "path": "规划/冻结计划/D58_E1_preparation_binding_v1.json",
+      "sha256": "eeb01e22b9c5425803d306309783575eaf44fcc33b8763eddd8436a6c3e7002f"
+    },
+    {
+      "bytes": 9041,
+      "path": "规划/冻结计划/D58_E1_dependencies_v1.json",
+      "sha256": "957096e20d136bf9dce8b1f6dccae38e5992f9d3f7e1278c9ad136a41ae023a2"
+    },
+    {
+      "bytes": 2616,
+      "path": "规划/冻结计划/D58_E1_resources_v1.json",
+      "sha256": "20e5e01783de95b86531de6052cacd777064f1508c368b1182fbbec20b655f0d"
+    },
+    {
+      "bytes": 27945,
+      "path": "规划/冻结计划/D58_E1_case_plan_v1.json",
+      "sha256": "89ac1c42a3e5cd470037638b66b785f96ac634c01285f395cb04b3dd33653ae3"
+    },
+    {
+      "bytes": 13740,
+      "path": "交付文档/引擎窗口/E0002_E1交接.md",
+      "sha256": "1c2875199c45b8aefd2f550aea25ceaabf2df285c2523e5b9f8e524b61372e51"
+    },
+    {
+      "bytes": 17381,
+      "path": "实施记录/引擎窗口/E0002_E1实现与实际摘要.md",
+      "sha256": "eb513c176f9f616db57ffe71abdc9b0e82e772fed19fd4cc961fb0bfbc477dc5"
+    },
+    {
+      "bytes": 6736,
+      "path": "规划/冻结计划/D66_S2_adapter_binding_v1.json",
+      "sha256": "49527d8c91d2ce64ddaec98dd34de1dab95cbf090d9b087b2f63ac3dc7487728"
+    },
+    {
+      "bytes": 79,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/host-backup/install-settings.json",
+      "sha256": "eebe65d4eb5a8606dd82d6d9d4019a3a1bd1a5e82a226c4344d50caca2b2987b"
+    }
+  ],
+  "member_count": 20,
+  "members": [
+    {
+      "bytes": 619,
+      "path": "execution_profiles/e1_engineering_v5/Dockerfile",
+      "sha256": "7005de0943924012a7dd1e236aee4e380fce3a9e81c004623fd7da8e55a4ae84"
+    },
+    {
+      "bytes": 1705,
+      "path": "execution_profiles/e1_engineering_v5/NOTICE_SCOPE.md",
+      "sha256": "42295d637d5f739d35772ddca4accec43071c85215f1ab55af0f515d6f7b037d"
+    },
+    {
+      "bytes": 2819,
+      "path": "execution_profiles/e1_engineering_v5/profile.json",
+      "sha256": "a96f943f1080d7689e03bdc447ca2c2f6f9e852508a3a05da27f413d4ec2102f"
+    },
+    {
+      "bytes": 209,
+      "path": "execution_profiles/e1_engineering_v5/requirements.lock",
+      "sha256": "4aa6921e7b3c72935afaa182ec0b31ebd50aa2f2cf9be081d79d6eb857ede751"
+    },
+    {
+      "bytes": 4533,
+      "path": "verification/e1_acceptance_v5/README.md",
+      "sha256": "79c346a3a8d401482c24ff6cf5142018b6cc1bf8170911a95d848de2cba84057"
+    },
+    {
+      "bytes": 83,
+      "path": "verification/e1_acceptance_v5/__init__.py",
+      "sha256": "c633a06ba7327e09d0fe911b0384d389feb5bfac668748ea4c2b6eb160c218d8"
+    },
+    {
+      "bytes": 10727,
+      "path": "verification/e1_acceptance_v5/adapter.py",
+      "sha256": "b705361784cacdb72e16cf8dfbe0ec1482d62f399714204654b1591550a988bd"
+    },
+    {
+      "bytes": 9049,
+      "path": "verification/e1_acceptance_v5/case_inventory.json",
+      "sha256": "b7836b6162536b308cb7d0a5559f9ccdd890bf0e616785a5bdf48c68d87a7482"
+    },
+    {
+      "bytes": 69792,
+      "path": "verification/e1_acceptance_v5/collect_once.py",
+      "sha256": "ea310f58e0632fb87cd08cfe8380d414ad55868ed1711eb6e0e7558d1c8308bc"
+    },
+    {
+      "bytes": 507,
+      "path": "verification/e1_acceptance_v5/fixtures/d65-builder-inspect.provenance.json",
+      "sha256": "f5c84b232fa62dffb15617ecfbf9a0b593e70b42769a4dc0782be04ee4cdbe72"
+    },
+    {
+      "bytes": 1397,
+      "path": "verification/e1_acceptance_v5/fixtures/d65-builder-inspect.stdout.txt",
+      "sha256": "1ff66475546eab321e2c7495282a8a7931a5dc818b38d636c4d4d61a4fd4c70d"
+    },
+    {
+      "bytes": 14685,
+      "path": "verification/e1_acceptance_v5/fixtures/namespace-resource-replay.json",
+      "sha256": "eedf8044e0eece935a7345ef02b9f256422f53a928f5b244ba780fa402849a63"
+    },
+    {
+      "bytes": 12846,
+      "path": "verification/e1_acceptance_v5/image_identity.py",
+      "sha256": "65d9668fc63d293a21ba108f852280a0538f4883600555745cdd25435b34567c"
+    },
+    {
+      "bytes": 1982,
+      "path": "verification/e1_acceptance_v5/manage.ps1",
+      "sha256": "5514f9c64655d951c2dbf5cd503987049557ff3b4fa043c5abf742e96a91f23d"
+    },
+    {
+      "bytes": 8458,
+      "path": "verification/e1_acceptance_v5/namespace_resources.py",
+      "sha256": "a6921a3096431f471c308a03bf0a863a867815d6c6b4568814e60864eaab8bbf"
+    },
+    {
+      "bytes": 17582,
+      "path": "verification/e1_acceptance_v5/receipts.py",
+      "sha256": "97f6b6a69814849765cc30e278fc8fd61dec57e50843d61e8f5de747226f9d11"
+    },
+    {
+      "bytes": 12422,
+      "path": "verification/e1_acceptance_v5/test_adapter.py",
+      "sha256": "7161877a1024c51e52f5a04296bae2de072450f6fd6a504e291a49540da38d1c"
+    },
+    {
+      "bytes": 9786,
+      "path": "verification/e1_acceptance_v5/test_image_identity.py",
+      "sha256": "6796965024d2a623b6bd654518139e94937bcdf3fc425c95881fdf21fa11345f"
+    },
+    {
+      "bytes": 3547,
+      "path": "verification/e1_acceptance_v5/test_namespace_resources.py",
+      "sha256": "7049cf70db47d01f0504e5a33465795e0db1f5f6efd7ba31ef5445b37d1d80d4"
+    },
+    {
+      "bytes": 6367,
+      "path": "verification/e1_acceptance_v5/test_supervision.py",
+      "sha256": "c97693dd6bc734c5e6bdbb08a75fe8400cdf1c2a33db919021476c83370dda01"
+    }
+  ],
+  "new_image24_ids": [
+    "verification.e1_acceptance_v5.test_image_identity.ImageIdentityTests.test_i01_OCI_gzip_target_and_config_distinct",
+    "verification.e1_acceptance_v5.test_image_identity.ImageIdentityTests.test_i02_classic_uncompressed",
+    "verification.e1_acceptance_v5.test_image_identity.ImageIdentityTests.test_i03_OCI_plain_layer",
+    "verification.e1_acceptance_v5.test_image_identity.ImageIdentityTests.test_i04_fixed_config_mismatch",
+    "verification.e1_acceptance_v5.test_image_identity.ImageIdentityTests.test_i05_fixed_manifest_mismatch",
+    "verification.e1_acceptance_v5.test_image_identity.ImageIdentityTests.test_i06_compressed_layer_corruption",
+    "verification.e1_acceptance_v5.test_image_identity.ImageIdentityTests.test_i07_uncompressed_diffID_mismatch",
+    "verification.e1_acceptance_v5.test_image_identity.ImageIdentityTests.test_i08_manifest_blob_corruption",
+    "verification.e1_acceptance_v5.test_image_identity.ImageIdentityTests.test_i09_duplicate_archive_member",
+    "verification.e1_acceptance_v5.test_image_identity.ImageIdentityTests.test_i10_path_traversal",
+    "verification.e1_acceptance_v5.test_image_identity.ImageIdentityTests.test_i11_outer_link",
+    "verification.e1_acceptance_v5.test_image_identity.ImageIdentityTests.test_i12_wrong_platform",
+    "verification.e1_acceptance_v5.test_image_identity.ImageIdentityTests.test_i13_missing_config",
+    "verification.e1_acceptance_v5.test_image_identity.ImageIdentityTests.test_i14_inspected_layer_chain_mismatch",
+    "verification.e1_acceptance_v5.test_image_identity.ImageIdentityTests.test_i15_multiple_exported_targets",
+    "verification.e1_acceptance_v5.test_image_identity.ImageIdentityTests.test_i16_unknown_layer_compression",
+    "verification.e1_acceptance_v5.test_image_identity.ImageIdentityTests.test_i17_runtime_configID_positive",
+    "verification.e1_acceptance_v5.test_image_identity.ImageIdentityTests.test_i18_runtime_wrong_association_rejected",
+    "verification.e1_acceptance_v5.test_image_identity.ImageIdentityTests.test_i19_inspected_descriptor_size_mismatch",
+    "verification.e1_acceptance_v5.test_image_identity.ImageIdentityTests.test_i20_classic_pinned_repo_digest_required",
+    "verification.e1_acceptance_v5.test_image_identity.ImageIdentityTests.test_i21_real_metadata_shape_without_config_field",
+    "verification.e1_acceptance_v5.test_image_identity.ImageIdentityTests.test_i22_present_wrong_build_config_rejected",
+    "verification.e1_acceptance_v5.test_image_identity.ImageIdentityTests.test_i23_absent_both_build_proofs_rejected",
+    "verification.e1_acceptance_v5.test_image_identity.ImageIdentityTests.test_i24_build_descriptor_or_iid_mismatch_rejected"
+  ],
+  "parent_binding_raw_sha256": "94326aaa3dbe76c7cf0e4eadfd3a3d4c6dd54239d6583e499019fb2ed07a7fad",
+  "preserved": [
+    "All old ENV versions/results/failures",
+    "D59/B1/E1 source/100/80 methods",
+    "D75 E/M/public sources and gaps",
+    "4GiB/2GiB gates, original budgets and worker isolation"
+  ],
+  "proof_sources": [
+    "runtime/e1_acceptance_v4/d84-materialize-v4-01/build-metadata.json",
+    "runtime/e1_acceptance_v4/d84-materialize-v4-01/worker-image.json",
+    "runtime/e1_acceptance_v4/d84-materialize-v4-01/worker.docker.tar"
+  ],
+  "repair": "Correct actual BuildKit descriptor metadata binding without inventing a missing config field; if config field exists enforce it. All original fixed digests/limits unchanged.",
+  "repair_round": "D84",
+  "schema": "d66-e1-authored-tools/1",
+  "self_excluded": true,
+  "status": "authored_actual_bytes_not_yet_accepted",
+  "tool_version": "0.2.2-rc2"
+}

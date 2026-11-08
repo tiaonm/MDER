@@ -1,0 +1,831 @@
+{
+  "paths": [
+    {
+      "pattern": "original/scope.json",
+      "rule": {
+        "fields": {
+          "analysis_id": {
+            "type": "string"
+          },
+          "authority_ref": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "evidence_origin": {
+            "type": "string"
+          },
+          "formal_expected": {
+            "type": "integer"
+          },
+          "profile_id": {
+            "type": "string"
+          },
+          "schema": {
+            "type": "string"
+          },
+          "source_binding_sha256": {
+            "type": "string"
+          },
+          "target_ref": {
+            "type": "string"
+          },
+          "tool_baseline_sha256": {
+            "type": "string"
+          },
+          "trace_delivery": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "optional": [],
+        "type": "object"
+      }
+    },
+    {
+      "pattern": "original/collection.json",
+      "rule": {
+        "fields": {
+          "aborted_reason": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "analysis_id": {
+            "type": "string"
+          },
+          "finished_at": {
+            "type": "string"
+          },
+          "formal_request_ids": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 4096,
+            "type": "array"
+          },
+          "formal_requests_started": {
+            "type": "integer"
+          },
+          "formal_responses_completed": {
+            "type": "integer"
+          },
+          "readiness_request_ids": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 4096,
+            "type": "array"
+          },
+          "readiness_requests_started": {
+            "type": "integer"
+          },
+          "readiness_responses_completed": {
+            "type": "integer"
+          },
+          "schema": {
+            "type": "string"
+          },
+          "started_at": {
+            "type": "string"
+          }
+        },
+        "optional": [],
+        "type": "object"
+      }
+    },
+    {
+      "pattern": "original/http/*/request.json",
+      "rule": {
+        "fields": {
+          "method": {
+            "type": "string"
+          },
+          "phase": {
+            "type": "string"
+          },
+          "q": {
+            "type": "string"
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "round": {
+            "type": "integer"
+          },
+          "schema": {
+            "type": "string"
+          },
+          "started_at": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "optional": [],
+        "type": "object"
+      }
+    },
+    {
+      "pattern": "original/http/*/response.json",
+      "rule": {
+        "fields": {
+          "body_sha256": {
+            "type": "string"
+          },
+          "bytes_received": {
+            "type": "integer"
+          },
+          "content_type": {
+            "type": "string"
+          },
+          "elapsed_seconds": {
+            "type": "number"
+          },
+          "error": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "finished_at": {
+            "type": "string"
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "schema": {
+            "type": "string"
+          },
+          "status": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stored_body_sha256": {
+            "type": "string"
+          }
+        },
+        "optional": [],
+        "type": "object"
+      }
+    },
+    {
+      "pattern": "original/http/*/body.json",
+      "rule": {
+        "oneOf": [
+          {
+            "fields": {
+              "data": {
+                "items": {
+                  "fields": {
+                    "alternateImages": {
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "items": {
+                            "fields": {
+                              "density": {
+                                "type": "string"
+                              },
+                              "file": {
+                                "type": "string"
+                              },
+                              "format": {
+                                "type": "string"
+                              }
+                            },
+                            "optional": [
+                              "file",
+                              "format",
+                              "density"
+                            ],
+                            "type": "object"
+                          },
+                          "maxItems": 4096,
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "createdAt": {
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "deletedAt": {
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "deluxePrice": {
+                      "type": "number"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "integer"
+                    },
+                    "image": {
+                      "type": "string"
+                    },
+                    "limitPerUser": {
+                      "oneOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "price": {
+                      "type": "number"
+                    },
+                    "updatedAt": {
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "optional": [
+                    "name",
+                    "description",
+                    "image",
+                    "price",
+                    "deluxePrice",
+                    "limitPerUser",
+                    "createdAt",
+                    "updatedAt",
+                    "deletedAt",
+                    "alternateImages"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 4096,
+                "type": "array"
+              },
+              "status": {
+                "type": "string"
+              }
+            },
+            "optional": [],
+            "type": "object"
+          },
+          {
+            "fields": {},
+            "optional": [],
+            "type": "object"
+          }
+        ]
+      }
+    },
+    {
+      "pattern": "original/management/created.json",
+      "rule": {
+        "fields": {
+          "analysis_id": {
+            "type": "string"
+          },
+          "container": {
+            "fields": {
+              "binds": {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 4096,
+                "type": "array"
+              },
+              "cap_drop": {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 4096,
+                "type": "array"
+              },
+              "created": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              },
+              "image_id": {
+                "type": "string"
+              },
+              "image_ref": {
+                "type": "string"
+              },
+              "init": {
+                "type": "boolean"
+              },
+              "internal_network_id": {
+                "type": "string"
+              },
+              "labels": {
+                "fields": {
+                  "b017_run": {
+                    "type": "string"
+                  }
+                },
+                "optional": [],
+                "type": "object"
+              },
+              "memory_bytes": {
+                "type": "integer"
+              },
+              "mounts": {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 4096,
+                "type": "array"
+              },
+              "nano_cpus": {
+                "type": "integer"
+              },
+              "network_mode": {
+                "type": "string"
+              },
+              "pid_mode": {
+                "type": "string"
+              },
+              "pids_limit": {
+                "type": "integer"
+              },
+              "ports": {
+                "items": {
+                  "fields": {
+                    "container_port": {
+                      "type": "integer"
+                    },
+                    "host_ip": {
+                      "type": "string"
+                    },
+                    "host_port": {
+                      "type": "integer"
+                    }
+                  },
+                  "optional": [],
+                  "type": "object"
+                },
+                "maxItems": 4096,
+                "type": "array"
+              },
+              "privileged": {
+                "type": "boolean"
+              },
+              "read_only_root": {
+                "type": "boolean"
+              },
+              "security_opt": {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 4096,
+                "type": "array"
+              },
+              "user": {
+                "type": "string"
+              }
+            },
+            "optional": [],
+            "type": "object"
+          },
+          "network": {
+            "fields": {
+              "driver": {
+                "type": "string"
+              },
+              "endpoints": {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 4096,
+                "type": "array"
+              },
+              "id": {
+                "type": "string"
+              },
+              "internal": {
+                "type": "boolean"
+              },
+              "labels": {
+                "fields": {
+                  "b017_run": {
+                    "type": "string"
+                  }
+                },
+                "optional": [],
+                "type": "object"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "optional": [],
+            "type": "object"
+          },
+          "observed_at": {
+            "type": "string"
+          },
+          "schema": {
+            "type": "string"
+          }
+        },
+        "optional": [],
+        "type": "object"
+      }
+    },
+    {
+      "pattern": "original/management/started.json",
+      "rule": {
+        "fields": {
+          "analysis_id": {
+            "type": "string"
+          },
+          "container": {
+            "fields": {
+              "created": {
+                "type": "string"
+              },
+              "exit_code": {
+                "type": "integer"
+              },
+              "finished_at": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              },
+              "image_id": {
+                "type": "string"
+              },
+              "pid": {
+                "type": "integer"
+              },
+              "running": {
+                "type": "boolean"
+              },
+              "started_at": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              }
+            },
+            "optional": [],
+            "type": "object"
+          },
+          "endpoint_ids": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 4096,
+            "type": "array"
+          },
+          "network_id": {
+            "type": "string"
+          },
+          "observed_at": {
+            "type": "string"
+          },
+          "published_ports": {
+            "items": {
+              "fields": {
+                "container_port": {
+                  "type": "integer"
+                },
+                "host_ip": {
+                  "type": "string"
+                },
+                "host_port": {
+                  "type": "integer"
+                }
+              },
+              "optional": [],
+              "type": "object"
+            },
+            "maxItems": 4096,
+            "type": "array"
+          },
+          "schema": {
+            "type": "string"
+          },
+          "top_lines": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 4096,
+            "type": "array"
+          }
+        },
+        "optional": [],
+        "type": "object"
+      }
+    },
+    {
+      "pattern": "original/management/closure.json",
+      "rule": {
+        "fields": {
+          "analysis_id": {
+            "type": "string"
+          },
+          "application_database_closed": {
+            "type": "null"
+          },
+          "application_pending_transaction": {
+            "type": "null"
+          },
+          "attempts": {
+            "items": {
+              "fields": {
+                "action": {
+                  "type": "string"
+                },
+                "at": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "optional": [],
+              "type": "object"
+            },
+            "maxItems": 4096,
+            "type": "array"
+          },
+          "cleanup_elapsed_seconds": {
+            "type": "number"
+          },
+          "container_create_dispatched": {
+            "type": "boolean"
+          },
+          "container_id": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "container_inspect_not_found": {
+            "type": "boolean"
+          },
+          "container_removed": {
+            "type": "boolean"
+          },
+          "exit_state": {
+            "oneOf": [
+              {
+                "fields": {
+                  "created": {
+                    "type": "string"
+                  },
+                  "exit_code": {
+                    "type": "integer"
+                  },
+                  "finished_at": {
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "image_id": {
+                    "type": "string"
+                  },
+                  "pid": {
+                    "type": "integer"
+                  },
+                  "running": {
+                    "type": "boolean"
+                  },
+                  "started_at": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string"
+                  }
+                },
+                "optional": [],
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "identity_checked_before_signal": {
+            "type": "boolean"
+          },
+          "network_create_dispatched": {
+            "type": "boolean"
+          },
+          "network_id": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "network_inspect_not_found": {
+            "type": "boolean"
+          },
+          "network_removed": {
+            "type": "boolean"
+          },
+          "observed_at": {
+            "type": "string"
+          },
+          "os_independent_verified": {
+            "type": "boolean"
+          },
+          "published_endpoint_absent": {
+            "type": "boolean"
+          },
+          "schema": {
+            "type": "string"
+          },
+          "signal_at": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "signal_dispatched": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "optional": [],
+        "type": "object"
+      }
+    },
+    {
+      "pattern": "original/management/events.jsonl",
+      "rule": {
+        "fields": {
+          "analysis_id": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          },
+          "container_id": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "detail": {
+            "type": "string"
+          },
+          "event": {
+            "type": "string"
+          },
+          "network_id": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "schema": {
+            "type": "string"
+          },
+          "sequence": {
+            "type": "integer"
+          }
+        },
+        "optional": [],
+        "type": "object"
+      }
+    },
+    {
+      "pattern": "original/management/secret-observation.json",
+      "rule": {
+        "fields": {
+          "analysis_id": {
+            "type": "string"
+          },
+          "body_policy": {
+            "type": "string"
+          },
+          "first_disk_handling": {
+            "type": "string"
+          },
+          "header_counts": {
+            "fields": {
+              "authorization_count": {
+                "type": "integer"
+              },
+              "proxy_authorization_count": {
+                "type": "integer"
+              },
+              "set_cookie_count": {
+                "type": "integer"
+              }
+            },
+            "optional": [],
+            "type": "object"
+          },
+          "observed_distinct_scan_values": {
+            "type": "integer"
+          },
+          "schema": {
+            "type": "string"
+          }
+        },
+        "optional": [],
+        "type": "object"
+      }
+    },
+    {
+      "pattern": "original/management/collector-identity.json",
+      "rule": {
+        "fields": {
+          "analysis_id": {
+            "type": "string"
+          },
+          "executable_sha256": {
+            "type": "string"
+          },
+          "pid": {
+            "type": "integer"
+          },
+          "schema": {
+            "type": "string"
+          },
+          "start_token": {
+            "type": "string"
+          }
+        },
+        "optional": [],
+        "type": "object"
+      }
+    }
+  ],
+  "schema": "b017-public-fields/v1"
+}

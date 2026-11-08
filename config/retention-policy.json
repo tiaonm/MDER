@@ -1,0 +1,130 @@
+{
+  "schema": "workspace-retention-policy/1",
+  "id": "workspace-retention/1.0",
+  "archive_root": "D:/ProjectArchives/quality-security-workspace",
+  "minimum_age_hours": 24,
+  "batch_max_bytes": 4294967296,
+  "archive_free_reserve_bytes": 1073741824,
+  "archive_release_prefixes": [
+    "platform-engine-"
+  ],
+  "component_roles": {
+    "platform": {
+      "current": "releases/platform-engine-pipeline-0.35.0rc2",
+      "stable": "releases/platform-engine-evaluation-0.33.0rc1",
+      "rollback": "releases/platform-engine-bridge-0.31.0rc2-verifier2"
+    },
+    "native": {
+      "current": "runtime/security/native-engine/v1/compositions/d120-i2-r1",
+      "stable": "runtime/security/native-engine/v1/compositions/d112-candidate-r4",
+      "rollback": "runtime/security/native-engine/v1/compositions/d111-candidate-r10"
+    }
+  },
+  "keep_hot": [
+    "src",
+    "apps",
+    "tools",
+    "tests",
+    "docs",
+    "config",
+    "env",
+    "targets",
+    "rules",
+    "runtime/security/v1",
+    "runtime/security/ai",
+    "runtime/security/http",
+    "runtime/security/http-capture",
+    "runtime/security/http-retests",
+    "runtime/security/engine-handoffs",
+    "runtime/security/engine-kernel-drafts",
+    "runtime/security/native-engine/v1/installation.json",
+    "runtime/security/native-engine/v1/acceptances",
+    "runtime/d9",
+    "runtime/d15",
+    "runtime/d16",
+    "runtime/d17",
+    "runtime/d18",
+    "runtime/d113",
+    "runtime/d114",
+    "runtime/d115",
+    "runtime/d116",
+    "runtime/d117",
+    "runtime/d118",
+    "runtime/d119",
+    "runtime/d120",
+    "runtime/d121",
+    "_work",
+    "交付文档",
+    "实施记录",
+    "规划",
+    "框架设计",
+    "runtime/security/engine-evaluations",
+    "runtime/d125",
+    "runtime/d126",
+    "releases/platform-engine-I3-0.34.0rc1",
+    "runtime/d127",
+    "runtime/d128",
+    "runtime/d129",
+    "runtime/d130",
+    "runtime/d131",
+    "runtime/d132",
+    "runtime/maintenance/cold-files",
+    "runtime/d133",
+    "runtime/d134",
+    "runtime/d140"
+  ],
+  "open_issue_roots": [
+    "runtime/d120",
+    "releases/platform-engine-source-0.32.0rc1"
+  ],
+  "producer_mode": "content_addressed_delta_only",
+  "unknown_state": "hold",
+  "failed_diagnostics": "keep_until_same_scope_resolution_proof",
+  "historical_documents_are_hot_dependencies": false,
+  "source_or_database_deletion": false,
+  "docker_wsl_proxy_actions": false,
+  "role_identities": [
+    {
+      "component": "platform",
+      "role": "current",
+      "manifest": "releases/platform-engine-pipeline-0.35.0rc2/manifest.json",
+      "sha256": "f78e0cdcb9252ce231298612c899c70b618ac65d31a53c40cb98e2211a66f120",
+      "effect_scope": "D140_engineering_M334_frontend42_Enew96_passed_Elegacy352of356_native_effect_pending_original_4GiB_5s_no_accuracy_admission"
+    },
+    {
+      "component": "platform",
+      "role": "stable",
+      "manifest": "releases/platform-engine-evaluation-0.33.0rc1/manifest.json",
+      "sha256": "6c83a1a6697f9f5b0e1ef5334f811af661f1c8225968361f9b832bab4ddf2d2e",
+      "effect_scope": "D125_retained_source_evaluation_passed_not_independent_admission"
+    },
+    {
+      "component": "platform",
+      "role": "rollback",
+      "manifest": "releases/platform-engine-bridge-0.31.0rc2-verifier2/manifest.json",
+      "sha256": "a3cb1ae46cef3ebdc7c13e083c8480f601a19170c093753162ce1f684a61f719",
+      "effect_scope": "retained_exact_previously_evaluated_scope_not_global_coverage"
+    },
+    {
+      "component": "native",
+      "role": "current",
+      "manifest": "runtime/security/native-engine/v1/compositions/d120-i2-r1/composition-manifest.json",
+      "sha256": "4f6e4125c59d3188e5da1cd1c4e17b4904f38ae9fcbaf028221203ba7a59c010",
+      "effect_scope": "native_pending"
+    },
+    {
+      "component": "native",
+      "role": "stable",
+      "manifest": "runtime/security/native-engine/v1/compositions/d112-candidate-r4/composition-manifest.json",
+      "sha256": "2846f323d41de7c24482eaeaf9aa14037a59f65b5e30e7e5c527c9f949fe663d",
+      "effect_scope": "retained_exact_previously_evaluated_scope_not_global_coverage"
+    },
+    {
+      "component": "native",
+      "role": "rollback",
+      "manifest": "runtime/security/native-engine/v1/compositions/d111-candidate-r10/composition-manifest.json",
+      "sha256": "01758ebf1668f3201ddd17da4bea45dfa0983846d4379626a6a48ba9f3bbd05c",
+      "effect_scope": "retained_exact_previously_evaluated_scope_not_global_coverage"
+    }
+  ]
+}

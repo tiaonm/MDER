@@ -1,0 +1,4 @@
+Project-authored new rules and models: Apache-2.0.
+Legacy baseline/SQL config bytes retained, not revised.
+OWASP reference sources remain GPL-3.0; CPython reference remains PSF-2.0.
+Reference sources are data only, never executed or included as scan inputs.

@@ -1,0 +1,4 @@
+<attacks>
+  <attack><class>SelectedEntry</class><heading>Read a printed edition</heading></attack>
+  <attack><class>PrintedEntry</class><heading>Printed index</heading></attack>
+</attacks>

@@ -1,0 +1,1503 @@
+{
+  "schema_version": "framework-module-code-index/v1",
+  "design_version": "1.3",
+  "generated_at": "2026-10-22T09:10:07.683412+00:00",
+  "index_kind": "design_and_implementation_obligation_not_runtime_acceptance",
+  "path_semantics": {
+    "source_snapshots": "copied_path relative to framework root; source_path is historical workspace metadata",
+    "code_refs": "path relative to original workspace; offline packages do not include runtime sources",
+    "live_code_option": "--require-live-code rejects missing or changed runtime source files",
+    "offline_code_status": "external_code_unavailable_offline"
+  },
+  "baseline_counts": {
+    "core_objects": 15,
+    "core_fields": 251,
+    "formal_objects": 47,
+    "state_dimensions": 7,
+    "state_transitions": 106,
+    "guard_definitions": 40,
+    "combination_predicates": 15,
+    "architecture_verifications": 25,
+    "architecture_criteria": 126,
+    "hard_prerequisite_edges": 48,
+    "invariants": 37,
+    "security_domains": 40,
+    "technical_classes": 24
+  },
+  "source_snapshots": [
+    {
+      "source_id": "core_dictionary",
+      "source_path": "开工包/contracts/core_dictionary.v0.json",
+      "copied_path": "契约快照/core_dictionary.v0.json",
+      "sha256": "b8663f0dd6215d1a75ffb81b335f231beac66284359b213f8904789e24097dcd",
+      "bytes": 252389,
+      "captured_at": "2026-10-22T08:57:59.375657+00:00",
+      "category": "frozen_design_input"
+    },
+    {
+      "source_id": "write_permissions",
+      "source_path": "开工包/contracts/object_write_permissions.v0.json",
+      "copied_path": "契约快照/object_write_permissions.v0.json",
+      "sha256": "baf9c833eff1c24237c7fc8ad939e2b57f534f6e47753d315a42c004d1a815ec",
+      "bytes": 149556,
+      "captured_at": "2026-10-22T08:57:59.375657+00:00",
+      "category": "frozen_design_input"
+    },
+    {
+      "source_id": "state_contract",
+      "source_path": "开工包/contracts/state_contract.v0.json",
+      "copied_path": "契约快照/state_contract.v0.json",
+      "sha256": "f9d78385571b86880bfda64ba35e8cfcece4a5aaf657f0701376c9d0a47af953",
+      "bytes": 229550,
+      "captured_at": "2026-10-22T08:57:59.375657+00:00",
+      "category": "frozen_design_input"
+    },
+    {
+      "source_id": "av_catalog",
+      "source_path": "开工包/contracts/architecture_verifications.v0.json",
+      "copied_path": "契约快照/architecture_verifications.v0.json",
+      "sha256": "d778bcfe4efebd14cd05473e0cc7f581c2b7264d882df19c69f342b73d5ca125",
+      "bytes": 195085,
+      "captured_at": "2026-10-22T08:57:59.375657+00:00",
+      "category": "frozen_design_input"
+    },
+    {
+      "source_id": "historical_schedule",
+      "source_path": "开工包/contracts/single_person_schedule.v0.json",
+      "copied_path": "契约快照/single_person_schedule.v0.json",
+      "sha256": "ca77a475e75caf96ce4b631d3a1cbbc101842ae16e807533ed7a6173a5f8862a",
+      "bytes": 81907,
+      "captured_at": "2026-10-22T08:57:59.375657+00:00",
+      "category": "frozen_design_input"
+    },
+    {
+      "source_id": "rolling_policy",
+      "source_path": "开工包/config/rolling_execution_policy.v1.json",
+      "copied_path": "契约快照/rolling_execution_policy.v1.json",
+      "sha256": "e37da0e9b44c0ac1638dd88710618abf34c665db487e42a993424406019474c2",
+      "bytes": 159076,
+      "captured_at": "2026-10-22T08:57:59.375657+00:00",
+      "category": "frozen_design_input"
+    },
+    {
+      "source_id": "invariants_v12",
+      "source_path": "交付文档/附录/强约束台账.json",
+      "copied_path": "契约快照/invariants.v12.json",
+      "sha256": "21ae109a3927c9a14b7aa8fee91ad51fb2526173a6cdac8322bb117d0f8e38ad",
+      "bytes": 75416,
+      "captured_at": "2026-10-22T08:57:59.375657+00:00",
+      "category": "frozen_design_input"
+    },
+    {
+      "source_id": "invariants_addendum",
+      "source_path": "单人宽版优化/invariants_addendum.json",
+      "copied_path": "契约快照/invariants_addendum.json",
+      "sha256": "8de955f486849be0712dcd8277262673ebac36a28197800f330f9ffca3384248",
+      "bytes": 17981,
+      "captured_at": "2026-10-22T08:57:59.375657+00:00",
+      "category": "frozen_design_input"
+    },
+    {
+      "source_id": "scope_mapping",
+      "source_path": "交付文档/附录/术语与范围映射.json",
+      "copied_path": "契约快照/scope_mapping.v12.json",
+      "sha256": "05ab56222609e24a7daf8069901cfe4311e558d661206aba1033916e9609da37",
+      "bytes": 52472,
+      "captured_at": "2026-10-22T08:57:59.375657+00:00",
+      "category": "frozen_design_input"
+    },
+    {
+      "source_id": "security_catalog",
+      "source_path": "交付文档/附录/信息安全问题总目录与检测规划.md",
+      "copied_path": "契约快照/security_catalog.v12.md",
+      "sha256": "3e0aa01ead8b6c2d99beb928eec6ba27d8173d31a8935b5ba27545f1f82e1111",
+      "bytes": 22350,
+      "captured_at": "2026-10-22T08:57:59.375657+00:00",
+      "category": "frozen_design_input"
+    },
+    {
+      "source_id": "observed_av01_local",
+      "source_path": "开工包/reports/av01_local_candidate.json",
+      "copied_path": "证据快照/av01_local_candidate.json",
+      "sha256": "e53674cc4597b56c40438c049bd29a275e566d9249248bdee9c962893bd8d8b2",
+      "bytes": 65767,
+      "captured_at": "2026-10-22T08:57:59.375657+00:00",
+      "category": "observed_report"
+    },
+    {
+      "source_id": "observed_native_pg",
+      "source_path": "开工包/reports/native_postgresql_component_checks.json",
+      "copied_path": "证据快照/native_postgresql_component_checks.json",
+      "sha256": "17d544ccaa3fca04b87f9a81557fb2b524cb2db78ffd8df93e5552d01300f860",
+      "bytes": 10693,
+      "captured_at": "2026-10-22T08:57:59.375657+00:00",
+      "category": "observed_report"
+    },
+    {
+      "source_id": "observed_python",
+      "source_path": "开工包/reports/python_component_checks.json",
+      "copied_path": "证据快照/python_component_checks.json",
+      "sha256": "974827d6dde32a6f9547f2b580b8b103785c34ac698a973516090950d273cd46",
+      "bytes": 44957,
+      "captured_at": "2026-10-22T08:57:59.375657+00:00",
+      "category": "observed_report"
+    },
+    {
+      "source_id": "observed_optimization",
+      "source_path": "开工包/reports/optimization_component_checks.json",
+      "copied_path": "证据快照/optimization_component_checks.json",
+      "sha256": "0752b6f1ca3c53e6e788d4677529a3ea03819afc3589616c19b601f5b8fc50d6",
+      "bytes": 12807,
+      "captured_at": "2026-10-22T08:57:59.375657+00:00",
+      "category": "observed_report"
+    },
+    {
+      "source_id": "flow_counterexamples",
+      "source_path": "交付文档/附录/流程反例.json",
+      "copied_path": "契约快照/flow_counterexamples.v12.json",
+      "sha256": "4cf4c902ff0c98af634412ef0d2fe1a7e796273bfed9ad1fcedfc27b5478eefc",
+      "bytes": 59653,
+      "captured_at": "2026-10-22T09:10:07.683412+00:00",
+      "category": "frozen_design_input"
+    },
+    {
+      "source_id": "implementation_tiers",
+      "source_path": "交付文档/附录/分级实现矩阵.md",
+      "copied_path": "契约快照/implementation_tiers.v12.md",
+      "sha256": "24d1bcbafd65fdcae1e522fac944b4befaf584aaecb0b06e3007d874409e927d",
+      "bytes": 23432,
+      "captured_at": "2026-10-22T09:10:07.683412+00:00",
+      "category": "frozen_design_input"
+    },
+    {
+      "source_id": "deferred_decisions",
+      "source_path": "交付文档/附录/延期决策.json",
+      "copied_path": "契约快照/deferred_decisions.v12.json",
+      "sha256": "811ac69e00e1d51cb49738757dca45dbccdca48038f8f9b0d543df733409dca5",
+      "bytes": 39378,
+      "captured_at": "2026-10-22T09:10:07.683412+00:00",
+      "category": "frozen_design_input"
+    }
+  ],
+  "original_AV_status": {
+    "catalog_status": "not_executed",
+    "verification_statuses": {
+      "AV01": "not_executed",
+      "AV02": "not_executed",
+      "AV03": "not_executed",
+      "AV04": "not_executed",
+      "AV05": "not_executed",
+      "AV06": "not_executed",
+      "AV07": "not_executed",
+      "AV08": "not_executed",
+      "AV09": "not_executed",
+      "AV10": "not_executed",
+      "AV11": "not_executed",
+      "AV12": "not_executed",
+      "AV13": "not_executed",
+      "AV14": "not_executed",
+      "AV15": "not_executed",
+      "AV16": "not_executed",
+      "AV17": "not_executed",
+      "AV18": "not_executed",
+      "AV19": "not_executed",
+      "AV20": "not_executed",
+      "AV21": "not_executed",
+      "AV22": "not_executed",
+      "AV23": "not_executed",
+      "AV24": "not_executed",
+      "AV25": "not_executed"
+    },
+    "actual_result_count": 0,
+    "runtime_AVs_executed": 0,
+    "AVR_issued_count": 0,
+    "CAT_issued_count": 0,
+    "local_AV01_candidate_passed": true,
+    "local_AV01_original_status": "waiting_environment_and_review",
+    "interpretation": "Original catalog remains unexecuted. A successful local AV01 matrix is a controlled candidate result, not complete original-profile AV01 or credential issuance."
+  },
+  "observed_report_summaries": [
+    {
+      "source_id": "observed_av01_local",
+      "summary": {
+        "kind": "AV01_approved_local_candidate",
+        "passed": true,
+        "profile": "av01-local-windows-v1",
+        "original_AV01_status": "waiting_environment_and_review",
+        "runtime_AVs_executed": 0,
+        "attestations_issued": 0,
+        "base_deliveries": 1000,
+        "retry_deliveries": 20,
+        "real_resource_count": 110,
+        "real_business_effect_count": 100,
+        "base_original_handle_recoveries": 900,
+        "server_version": "PostgreSQL 16.15, compiled by Visual C++ build 1944, 64-bit"
+      },
+      "interpretation": "Observed snapshot only; not proof of complete AV/CAT acceptance."
+    },
+    {
+      "source_id": "observed_native_pg",
+      "summary": {
+        "kind": "native_postgresql_adapter_component_checks",
+        "passed": true,
+        "generated_at": "2026-10-22T07:32:44.290973+00:00",
+        "runtime_AVs_executed": 0,
+        "attestations_issued": 0,
+        "tests_run": 45,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "server_version": "PostgreSQL 16.15, compiled by Visual C++ build 1944, 64-bit"
+      },
+      "interpretation": "Observed snapshot only; not proof of complete AV/CAT acceptance."
+    },
+    {
+      "source_id": "observed_python",
+      "summary": {
+        "kind": "python_component_checks",
+        "passed": false,
+        "generated_at": "2026-10-22T07:28:26.254174+00:00",
+        "runtime_AVs_executed": 0,
+        "attestations_issued": 0,
+        "tests_run": 147,
+        "failures": 0,
+        "errors": 8,
+        "skipped": 44
+      },
+      "interpretation": "Observed snapshot only; not proof of complete AV/CAT acceptance."
+    },
+    {
+      "source_id": "observed_optimization",
+      "summary": {
+        "kind": "single_person_optimization_component_checks",
+        "passed": true,
+        "generated_at": "2026-10-22T08:00:40.055795+00:00",
+        "runtime_AVs_executed": 0,
+        "attestations_issued": 0,
+        "tests_run": 75,
+        "tests_executed": 73,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 2,
+        "coverage_complete": false
+      },
+      "interpretation": "Observed snapshot only; not proof of complete AV/CAT acceptance."
+    }
+  ],
+  "impl_status_vocabulary": [
+    "已实现",
+    "受控候选",
+    "接口骨架",
+    "待实现"
+  ],
+  "status_semantics": [
+    "impl_status judges the responsibility in this module; presence of a file is not implementation proof.",
+    "verification_status is an observed scope-limited summary, not a complete AV pass.",
+    "code refs are external captured source identities; live validation and offline consistency are reported separately."
+  ],
+  "modules": [
+    {
+      "module_id": "MOD01",
+      "name": "入口与控制API",
+      "owner_code": "api_gateway",
+      "responsibility": "承接身份后的命令/查询、范围选择和入口参数校验；当前只有本地CLI与AV01窄HTTPS入口。",
+      "code_refs": [
+        {
+          "path": "开工包/run_starter.py",
+          "sha256": "c34358113082231a1e634380a4f022aceae3ee6540d5b70dc6ad79d68a78bfdc",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/cli.py",
+          "sha256": "751a3138483b6a3f8a26f7c090165caa2c7dc76ed9a4838f8384b5f5dfb657cf",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/av01_gateway.py",
+          "sha256": "0f361e21905ba235809dfb41e0ca70b62e3c81fe62b1c5e27d8c577f4d5010dc",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        }
+      ],
+      "impl_status": "受控候选",
+      "verification_status": "本地CLI组件已测；产品控制API未形成",
+      "AV_refs": [
+        "AV09",
+        "AV17",
+        "AV23"
+      ],
+      "INV_refs": [
+        "INV01",
+        "INV24",
+        "INV26"
+      ],
+      "verification_evidence_refs": [
+        "observed_python",
+        "observed_av01_local"
+      ],
+      "limitations": [
+        "CLI文件存在不等于完整产品API、账户系统或UI；AV01路由只服务固定候选。"
+      ]
+    },
+    {
+      "module_id": "MOD02",
+      "name": "身份范围与写权限",
+      "owner_code": "identity_scope_service",
+      "responsibility": "区分认证主体与提交actor，按Scope、对象、操作、字段及CAS执行写权限；47对象配置默认为拒绝。",
+      "code_refs": [
+        {
+          "path": "开工包/src/quality_security_starter/auth/policy.py",
+          "sha256": "8cb37abc1ce8f5019c39be302107915b6bc8c64d09b18da94b159ccbcaea1ce1",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/config/object_write_permissions.json",
+          "sha256": "f7fdab17a033dbe92213d07759e791ec53ac988e787ff92bfbfb9d57294be902",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/config/database_role_owner_manifest.json",
+          "sha256": "e789fa2f37fb747714c9f22d6ccfffede90a47f3c3d4842f1958167727763483",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/integration.py",
+          "sha256": "04e921b2e6d766408b59703f0fae8355d6c6bc2f09ebfc888ca61d956c190237",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/av01_security.py",
+          "sha256": "eace1ec914c1d87f4adb37c0c9096542558c92da01bfff542b87f8534620dcc7",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/tests/test_permissions.py",
+          "sha256": "600c4f9913852ecd4739c6c072eedde7020339e1a1696ddf56e9163b23ac15c9",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        }
+      ],
+      "impl_status": "受控候选",
+      "verification_status": "权限组件与AV01真实mTLS候选；生产IAM和47服务登录未验收",
+      "AV_refs": [
+        "AV04",
+        "AV09",
+        "AV12",
+        "AV13",
+        "AV14",
+        "AV23"
+      ],
+      "INV_refs": [
+        "INV01",
+        "INV06",
+        "INV11",
+        "INV26"
+      ],
+      "verification_evidence_refs": [
+        "observed_python",
+        "observed_native_pg",
+        "observed_av01_local"
+      ],
+      "limitations": [
+        "Python权限库不等于数据库登录授权；role manifest不证明47服务登录已绑定。",
+        "仅AV01候选已连接真实证书与Scope映射。"
+      ]
+    },
+    {
+      "module_id": "MOD03",
+      "name": "项目资产与指纹",
+      "owner_code": "target_service",
+      "responsibility": "接入项目/软件/系统目标，固定资产快照、版本、归属、漂移及数据敏感度。",
+      "code_refs": [
+        {
+          "path": "开工包/sql/000_support_keys.sql",
+          "sha256": "562ac66adf59664ad6ca883be5f9a0043d2e6cebe47b99b3012cf511ef6565a1",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/sql/001_core_objects.sql",
+          "sha256": "6610ead2280a37ebbfe380d9ed346ccc4181a9c67353bb858090d9d7ff80ca76",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        }
+      ],
+      "impl_status": "接口骨架",
+      "verification_status": "只有核心字典/支持键与部分冻结字段，未执行项目识别验收",
+      "AV_refs": [
+        "AV02",
+        "AV09",
+        "AV10",
+        "AV16",
+        "AV17"
+      ],
+      "INV_refs": [
+        "INV01",
+        "INV02",
+        "INV24"
+      ],
+      "verification_evidence_refs": [],
+      "limitations": [
+        "SQL中的支持键与TargetSnapshot字段不是完整Intake、仓库分析或目标指纹服务。"
+      ]
+    },
+    {
+      "module_id": "MOD04",
+      "name": "双轨测试规划",
+      "owner_code": "plan_service",
+      "responsibility": "分别形成项目测试计划与系统安全评估计划，并支持联合复用；按项目类型、风险和能力生成固定执行图。",
+      "code_refs": [],
+      "impl_status": "待实现",
+      "verification_status": "未实现自动项目规划、人工审批计划及自适应派生服务",
+      "AV_refs": [
+        "AV02",
+        "AV10",
+        "AV12",
+        "AV15",
+        "AV16",
+        "AV24"
+      ],
+      "INV_refs": [
+        "INV03",
+        "INV15",
+        "INV16",
+        "INV17",
+        "INV18",
+        "INV27",
+        "INV31"
+      ],
+      "verification_evidence_refs": [],
+      "limitations": [
+        "PlanRevision等数据契约已设计；没有能按电商、智能体或其他软件类型生成/执行完整测试计划的服务。"
+      ]
+    },
+    {
+      "module_id": "MOD05",
+      "name": "能力方法目录与工具适配",
+      "owner_code": "capability_registry",
+      "responsibility": "管理方法版本、能力适用域、CheckDefinition与工具驱动，维护来源知识及范围承诺。",
+      "code_refs": [],
+      "impl_status": "待实现",
+      "verification_status": "目录与映射属于设计义务；没有多引擎/八形态实际驱动",
+      "AV_refs": [
+        "AV10",
+        "AV12",
+        "AV15",
+        "AV18",
+        "AV24"
+      ],
+      "INV_refs": [
+        "INV10",
+        "INV15",
+        "INV17",
+        "INV25",
+        "INV27",
+        "INV31",
+        "INV32"
+      ],
+      "verification_evidence_refs": [],
+      "limitations": [
+        "40安全域/24技术类是范围规划，不是已具备40域检测能力。",
+        "SQLi方法复核、供应链扫描、性能/对话等具体引擎均待接入。"
+      ]
+    },
+    {
+      "module_id": "MOD06",
+      "name": "固定执行图与状态编排",
+      "owner_code": "orchestrator",
+      "responsibility": "管理Run/Task/Attempt及七维状态，固定血缘、版本、幂等、fencing与终态修改路径。",
+      "code_refs": [
+        {
+          "path": "开工包/src/quality_security_starter/state/engine.py",
+          "sha256": "17403ab4df6f08e9ff34ed6df1420ae2e8e5c0d954373109d3b0d59b583a81da",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/state/predicates.py",
+          "sha256": "1b5cefe5a705d2cf6507b00bc7e778932ff82c46acfa7b4f36e3fe03e14c0305",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/state/ports.py",
+          "sha256": "f883709f304847845b5214cbaf9d2848fa218cf264842dd35c7c76971583b6b7",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/state/postgres_repository.py",
+          "sha256": "064be55e8f10dd20732186327f2cc37a576cf75e4abddd742e6c4eeddc95ac02",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/tests/test_state.py",
+          "sha256": "a26fbe8077b26ae1f0363e66d5a0ea55175e5a7327d26a84b2013bc02dcc2116",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/tests/test_postgres_state_integration.py",
+          "sha256": "aa122f7dcfa9d30aa3afd3b621f2d611e529f1dcbfce5c9e5ec1f7b782a10fef",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        }
+      ],
+      "impl_status": "受控候选",
+      "verification_status": "106路由/40守卫/15组合谓词已有求值器与候选持久化，通用事实端口默认拒绝",
+      "AV_refs": [
+        "AV01",
+        "AV02",
+        "AV03",
+        "AV04",
+        "AV05",
+        "AV19",
+        "AV20",
+        "AV21"
+      ],
+      "INV_refs": [
+        "INV04",
+        "INV05",
+        "INV12",
+        "INV19",
+        "INV21",
+        "INV26"
+      ],
+      "verification_evidence_refs": [
+        "observed_python",
+        "observed_native_pg"
+      ],
+      "limitations": [
+        "原生UoW只支持已有核心Attempt的普通迁移，非全47对象通用编排。",
+        "正式completed/cancelled、收尾和终态纠正依赖真实证明，保持关闭。"
+      ]
+    },
+    {
+      "module_id": "MOD07",
+      "name": "操作网关与Supervisor",
+      "owner_code": "supervisor",
+      "responsibility": "将operation身份、一次启动claim、外部资源观察、未知恢复及Supervisor登记绑定到真实Attempt。",
+      "code_refs": [
+        {
+          "path": "开工包/src/quality_security_starter/operations.py",
+          "sha256": "5d4e8b3a411552f039851ee53841c91c183972c506281f22da2d66ee15ed5137",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/postgres_operations.py",
+          "sha256": "5cb843f3739ec670a52dbecb04e0e7f787072ab48d46d7713cbc8c729d9b8b56",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/av01_supervisor.py",
+          "sha256": "346f6686e1db4f8be32e0109e6d151a65aacd36fbab97abbef8d08d6c16f611f",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/av01_provider.py",
+          "sha256": "65c490f208cf91d3d05fbbba5fb3753d9a99b72a102df1117378a498e434df81",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/tests/test_operations.py",
+          "sha256": "619d95527bf3aa03df66612d784df5b50b0a9069716784f72855aee69ef06721",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        }
+      ],
+      "impl_status": "受控候选",
+      "verification_status": "AV01本地HTTPS独立进程及真实资源/业务副作用矩阵成功",
+      "AV_refs": [
+        "AV01",
+        "AV03",
+        "AV05",
+        "AV12",
+        "AV21"
+      ],
+      "INV_refs": [
+        "INV05",
+        "INV06",
+        "INV08",
+        "INV10",
+        "INV21",
+        "INV26"
+      ],
+      "verification_evidence_refs": [
+        "observed_native_pg",
+        "observed_av01_local"
+      ],
+      "limitations": [
+        "通用Provider与外部目标未接；AV01只允许固定local_effect_counter。",
+        "查不到/查询失败不允许再start；跨世代灾备恢复另属AV03/25。"
+      ]
+    },
+    {
+      "module_id": "MOD08",
+      "name": "执行环境与Sandbox",
+      "owner_code": "execution_environment_service",
+      "responsibility": "提供不可信执行隔离、网络/文件/进程边界、镜像与资源限制，承接不同测试驱动。",
+      "code_refs": [
+        {
+          "path": "开工包/src/quality_security_starter/harness/lab.py",
+          "sha256": "36dde1d2d59c4843116a5026e4595c526fbe3c098789f0994382fc832ee67b44",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/lab/compose.json",
+          "sha256": "e5defa05d04fec74f913fc88ed33071139b05eba0971ae5fd0c5c1b93279078d",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/lab/environment_profiles.json",
+          "sha256": "018e89463791af44b5c0ebc0b43fd807202fd7d040562631d50541307a86ce33",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        }
+      ],
+      "impl_status": "接口骨架",
+      "verification_status": "只有受限本地实验环境控制；没有生产Sandbox或任意用户代码执行",
+      "AV_refs": [
+        "AV11",
+        "AV13",
+        "AV23",
+        "AV24"
+      ],
+      "INV_refs": [
+        "INV09",
+        "INV11",
+        "INV23",
+        "INV28"
+      ],
+      "verification_evidence_refs": [],
+      "limitations": [
+        "Compose只有PostgreSQL服务，不是完整平台拓扑。",
+        "本地文件计数器及白名单实验目录不是恶意代码Sandbox；AV11待实现。"
+      ]
+    },
+    {
+      "module_id": "MOD09",
+      "name": "凭证与授权租约",
+      "owner_code": "grant_service",
+      "responsibility": "管理动作级授权、持有者、世代、期限、撤销和凭据最小暴露。",
+      "code_refs": [
+        {
+          "path": "开工包/src/quality_security_starter/av01_security.py",
+          "sha256": "eace1ec914c1d87f4adb37c0c9096542558c92da01bfff542b87f8534620dcc7",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/av01_store.py",
+          "sha256": "970ab2663e0b22ea1c6a68b34f285bc5eb2431ab0ce7c0c75f19cb6bcb69d8e7",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/sql/006_av01_runtime.sql",
+          "sha256": "2d239e30470044e46276d783070ce61eddfd80b046d0fda06fb34e5b9d0d62a6",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        }
+      ],
+      "impl_status": "受控候选",
+      "verification_status": "AV01已使用真实Grant/Lease、签名能力与执行点复核；完整AV04未通过",
+      "AV_refs": [
+        "AV03",
+        "AV04",
+        "AV09",
+        "AV12",
+        "AV13",
+        "AV23"
+      ],
+      "INV_refs": [
+        "INV06",
+        "INV11",
+        "INV23"
+      ],
+      "verification_evidence_refs": [
+        "observed_native_pg",
+        "observed_av01_local"
+      ],
+      "limitations": [
+        "仅固定AV01动作与本地600秒Grant/3600秒Lease配置；不代表通用续租或全部撤销传播场景。"
+      ]
+    },
+    {
+      "module_id": "MOD10",
+      "name": "资源预算与计量",
+      "owner_code": "budget_service",
+      "responsibility": "对适用预算层级原子预留/结算，未知消费保留责任，支持迟到和修正。",
+      "code_refs": [
+        {
+          "path": "开工包/src/quality_security_starter/av01_store.py",
+          "sha256": "970ab2663e0b22ea1c6a68b34f285bc5eb2431ab0ce7c0c75f19cb6bcb69d8e7",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/sql/006_av01_runtime.sql",
+          "sha256": "2d239e30470044e46276d783070ce61eddfd80b046d0fda06fb34e5b9d0d62a6",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/tests/test_postgres_av01_integration.py",
+          "sha256": "943a436b96d3bbbf6f8f6ce86b77d35deb6f5405ae057f966bc35b4638828ae6",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        }
+      ],
+      "impl_status": "受控候选",
+      "verification_status": "AV01五层start_unit预留/签名回执结算已实测；完整多单位预算未验收",
+      "AV_refs": [
+        "AV02",
+        "AV06",
+        "AV07",
+        "AV21",
+        "AV25"
+      ],
+      "INV_refs": [
+        "INV07",
+        "INV08",
+        "INV29"
+      ],
+      "verification_evidence_refs": [
+        "observed_native_pg",
+        "observed_av01_local"
+      ],
+      "limitations": [
+        "窗口、多计量单位、完整迟到消费及修正治理待实现；不能据AV01代替AV06/07。"
+      ]
+    },
+    {
+      "module_id": "MOD11",
+      "name": "证据存储与提交",
+      "owner_code": "evidence_service",
+      "responsibility": "管理Artifact staging/commit、来源观察、EvidenceSet成员、摘要与收尾凭据。",
+      "code_refs": [
+        {
+          "path": "开工包/sql/001_core_objects.sql",
+          "sha256": "6610ead2280a37ebbfe380d9ed346ccc4181a9c67353bb858090d9d7ff80ca76",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/sql/003_mutation_guards.sql",
+          "sha256": "f9c13cda7084472ec207b6ad95c5f027b960a059414b0e460d218530eb8607cb",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/state/ports.py",
+          "sha256": "f883709f304847845b5214cbaf9d2848fa218cf264842dd35c7c76971583b6b7",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        }
+      ],
+      "impl_status": "接口骨架",
+      "verification_status": "字段/约束存在；真实字节提交、来源和成员resolver未接，正式提交关闭",
+      "AV_refs": [
+        "AV05",
+        "AV08",
+        "AV10",
+        "AV14",
+        "AV21"
+      ],
+      "INV_refs": [
+        "INV12",
+        "INV14",
+        "INV21",
+        "INV24"
+      ],
+      "verification_evidence_refs": [],
+      "limitations": [
+        "AV01原始日志/签名供应方回执不是通用EvidenceSet/Artifact正式提交能力。",
+        "未知事实保持拒绝，不能传UUID/布尔值假装committed。"
+      ]
+    },
+    {
+      "module_id": "MOD12",
+      "name": "正式Evaluation准入",
+      "owner_code": "admission_service",
+      "responsibility": "隔离候选Proposal与正式Evaluation/Publication，核实能力、授权、充分性和判据后写入正式结论。",
+      "code_refs": [
+        {
+          "path": "开工包/src/quality_security_starter/auth/policy.py",
+          "sha256": "8cb37abc1ce8f5019c39be302107915b6bc8c64d09b18da94b159ccbcaea1ce1",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/sql/003_mutation_guards.sql",
+          "sha256": "f9c13cda7084472ec207b6ad95c5f027b960a059414b0e460d218530eb8607cb",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/assurance/models.py",
+          "sha256": "13ea71626d20b0eb33e6ad07ce9f7665e3f5ebd5a6b4873b294ef4205d10d835",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        }
+      ],
+      "impl_status": "接口骨架",
+      "verification_status": "写权限和数据库拒绝边界已落，实际证据准入/签发端口未接",
+      "AV_refs": [
+        "AV08",
+        "AV14",
+        "AV18",
+        "AV19"
+      ],
+      "INV_refs": [
+        "INV13",
+        "INV14",
+        "INV17",
+        "INV19",
+        "INV26",
+        "INV33"
+      ],
+      "verification_evidence_refs": [],
+      "limitations": [
+        "Proposal/Evaluation/Publication保持不同写入者；权限允许不等于事实充分。",
+        "正式准入、AVR/CAT签发当前关闭。"
+      ]
+    },
+    {
+      "module_id": "MOD13",
+      "name": "报告与结论发布",
+      "owner_code": "report_service",
+      "responsibility": "生成基于固定版本证据的覆盖报告、现行结论和对外发布记录，保留历史及分母。",
+      "code_refs": [],
+      "impl_status": "待实现",
+      "verification_status": "产品报告/现行选择/发布服务未实现；本地复核材料另属MOD19",
+      "AV_refs": [
+        "AV02",
+        "AV10",
+        "AV15",
+        "AV16",
+        "AV20",
+        "AV24"
+      ],
+      "INV_refs": [
+        "INV16",
+        "INV18",
+        "INV24",
+        "INV25",
+        "INV27",
+        "INV33"
+      ],
+      "verification_evidence_refs": [],
+      "limitations": [
+        "不能将Dossier或本地JSON检查报告包装为已发布的项目质量/系统安全验收报告。"
+      ]
+    },
+    {
+      "module_id": "MOD14",
+      "name": "核心数据与持久化",
+      "owner_code": "storage_adapter",
+      "responsibility": "维护15核心对象及支持键DDL、组合引用、不可变/CAS约束和候选事务存储。",
+      "code_refs": [
+        {
+          "path": "开工包/ddl/generate_ddl.py",
+          "sha256": "b35ae5e4ed23d5d7fc0843853d0531ac88c35cc856ec4275e8c7c7ee21b70c11",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/ddl/schema_manifest.json",
+          "sha256": "e32f0ee783340887307c9192ae9396e18364a31cee5dccafaff59df6d7c66197",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/sql/001_core_objects.sql",
+          "sha256": "6610ead2280a37ebbfe380d9ed346ccc4181a9c67353bb858090d9d7ff80ca76",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/sql/002_composite_references.sql",
+          "sha256": "520a6522135e57924904e124db9c039535a5e37d6c9a231a86ed489005da3117",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/sql/003_mutation_guards.sql",
+          "sha256": "f9c13cda7084472ec207b6ad95c5f027b960a059414b0e460d218530eb8607cb",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/postgres.py",
+          "sha256": "f2bbd26c8d8aa14394625fc845e8ed47f3a271252067f84af850d9e5ab7c9457",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/migrations.py",
+          "sha256": "5fe7a94b7c782728677649103bc1054b74de9c74d1f0c257d768d4f2905e2126",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/state/postgres_repository.py",
+          "sha256": "064be55e8f10dd20732186327f2cc37a576cf75e4abddd742e6c4eeddc95ac02",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        }
+      ],
+      "impl_status": "受控候选",
+      "verification_status": "原生PostgreSQL16.15的45项组件检查成功；通用Python报告仍有独立失败",
+      "AV_refs": [
+        "AV01",
+        "AV02",
+        "AV03",
+        "AV05",
+        "AV06",
+        "AV07",
+        "AV08",
+        "AV14"
+      ],
+      "INV_refs": [
+        "INV03",
+        "INV05",
+        "INV07",
+        "INV08",
+        "INV12",
+        "INV26"
+      ],
+      "verification_evidence_refs": [
+        "observed_native_pg",
+        "observed_python"
+      ],
+      "limitations": [
+        "15对象251字段是字典/DDL范围；47对象不是47套已完成业务服务。",
+        "保留默认拒绝边界和迁移摘要防漂移，生产运维/完整持久化范围未验收。"
+      ]
+    },
+    {
+      "module_id": "MOD15",
+      "name": "领域事件与Outbox",
+      "owner_code": "event_service",
+      "responsibility": "将核心状态、追加事件、幂等回执与outbox同事务提交，并在提交后投递与去重。",
+      "code_refs": [
+        {
+          "path": "开工包/src/quality_security_starter/outbox.py",
+          "sha256": "e23afe2b28e0e02be7bd4eda29bd1a09c4e923af341726cd200d4547bdb5dea6",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/state/postgres_repository.py",
+          "sha256": "064be55e8f10dd20732186327f2cc37a576cf75e4abddd742e6c4eeddc95ac02",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/sql/005_av01_durability.sql",
+          "sha256": "eea579f727e4fda4f7dce876d4bf9d7ea656f1990693591c62103187b909db26",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/tests/test_postgres_outbox_integration.py",
+          "sha256": "348617276b0324876e10789415374505d140e26fefea094c55716d74b5c20989",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        }
+      ],
+      "impl_status": "受控候选",
+      "verification_status": "AV01候选同事务/outbox失确认重投已实测",
+      "AV_refs": [
+        "AV01",
+        "AV03",
+        "AV21",
+        "AV22"
+      ],
+      "INV_refs": [
+        "INV05",
+        "INV20",
+        "INV21",
+        "INV26"
+      ],
+      "verification_evidence_refs": [
+        "observed_native_pg",
+        "observed_av01_local"
+      ],
+      "limitations": [
+        "没有据此完成完整领域事件目录、生产消息集群或独立审计锚定。"
+      ]
+    },
+    {
+      "module_id": "MOD16",
+      "name": "审计保留与治理",
+      "owner_code": "audit_retention_service",
+      "responsibility": "独立审计锚定、保留/legal hold、例外与签发撤销治理；清理和重放分权。",
+      "code_refs": [],
+      "impl_status": "待实现",
+      "verification_status": "正式独立审计/保留治理服务未接入；物理删除保持关闭",
+      "AV_refs": [
+        "AV08",
+        "AV11",
+        "AV21",
+        "AV22",
+        "AV23",
+        "AV25"
+      ],
+      "INV_refs": [
+        "INV11",
+        "INV20",
+        "INV21",
+        "INV26",
+        "INV30"
+      ],
+      "verification_evidence_refs": [],
+      "limitations": [
+        "数据库事件和本地hash_manifest不是独立审计锚点。",
+        "AV22独立核验、legal hold治理与正式签发撤销待实现。"
+      ]
+    },
+    {
+      "module_id": "MOD17",
+      "name": "可靠性与恢复",
+      "owner_code": "recovery_controller",
+      "responsibility": "确保恢复前隔离、外部新世代确认、未知责任对账，再开放外部动作；验证容量和RPO/RTO。",
+      "code_refs": [
+        {
+          "path": "开工包/src/quality_security_starter/harness/lab.py",
+          "sha256": "36dde1d2d59c4843116a5026e4595c526fbe3c098789f0994382fc832ee67b44",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/harness/ports.py",
+          "sha256": "fcf7aacba82cdcbcb6c853a0e0410d2bf37f3687c4b93a610f2a67760f823d91",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/harness/filesystem.py",
+          "sha256": "ce40fbe485d9f41e36dbdcea5099738e7000c9f914608f8e55af381cf756504c",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/lab/environment_profiles.json",
+          "sha256": "018e89463791af44b5c0ebc0b43fd807202fd7d040562631d50541307a86ce33",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        }
+      ],
+      "impl_status": "接口骨架",
+      "verification_status": "本地快照与恢复屏障协议存在；外部新世代控制器和AV25未实现",
+      "AV_refs": [
+        "AV03",
+        "AV21",
+        "AV22",
+        "AV25"
+      ],
+      "INV_refs": [
+        "INV05",
+        "INV08",
+        "INV20",
+        "INV21",
+        "INV22",
+        "INV25",
+        "INV28",
+        "INV29",
+        "INV30",
+        "INV36"
+      ],
+      "verification_evidence_refs": [],
+      "limitations": [
+        "恢复默认保留外部动作屏障；缺实际quiescence/新世代receipt时不能宣称已恢复。",
+        "AV01进程重启成功不等于跨世代灾备、容量或RPO/RTO通过。"
+      ]
+    },
+    {
+      "module_id": "MOD18",
+      "name": "验证Harness与故障注入",
+      "owner_code": "verification_harness",
+      "responsibility": "复用重复投递/丢ACK、时间偏移、文件故障、线程屏障、备份恢复及真实网络/世代控制端口。",
+      "code_refs": [
+        {
+          "path": "开工包/src/quality_security_starter/harness/faults.py",
+          "sha256": "0078640fb35f7a67b66894de031810d076cd2288325d248b0a97c408e199569d",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/harness/clock.py",
+          "sha256": "6f9f5f6002b1978fce48358b62c4152c2c57fbce9df2277e93ecbeb2382a0968",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/harness/filesystem.py",
+          "sha256": "ce40fbe485d9f41e36dbdcea5099738e7000c9f914608f8e55af381cf756504c",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/harness/barrier.py",
+          "sha256": "8740fe586760d34e8ff322e056bd40c6689e60b7eb3c2e1ca4abab90ebca5b05",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/harness/lab.py",
+          "sha256": "36dde1d2d59c4843116a5026e4595c526fbe3c098789f0994382fc832ee67b44",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/harness/ports.py",
+          "sha256": "fcf7aacba82cdcbcb6c853a0e0410d2bf37f3687c4b93a610f2a67760f823d91",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/tests/test_harness.py",
+          "sha256": "999fa2208da9c593a1c5025fe9dea25a44d2c8aaee74f4ac2cb7987aa97a0996",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        }
+      ],
+      "impl_status": "受控候选",
+      "verification_status": "标准库刺激器与安全本地文件操作有组件回归；真实网络控制器缺失",
+      "AV_refs": [
+        "AV01",
+        "AV03",
+        "AV04",
+        "AV05",
+        "AV06",
+        "AV07",
+        "AV08",
+        "AV13",
+        "AV21",
+        "AV22",
+        "AV25"
+      ],
+      "INV_refs": [
+        "INV05",
+        "INV06",
+        "INV07",
+        "INV08",
+        "INV12",
+        "INV20",
+        "INV22",
+        "INV25",
+        "INV29",
+        "INV34",
+        "INV35",
+        "INV36"
+      ],
+      "verification_evidence_refs": [
+        "observed_optimization"
+      ],
+      "limitations": [
+        "NetworkGenerationHarness仅依赖端口，未绑定真实partition/generation controller时抛AdapterUnavailable。",
+        "Barrier是单Python进程线程刺激，不是双APG/多进程共享数据库验证。",
+        "600秒重建目标未测量；Compose只有PG；2个文件权限相关测试跳过不能计执行通过。"
+      ]
+    },
+    {
+      "module_id": "MOD19",
+      "name": "分范围证据与独立复核",
+      "owner_code": "assurance_service",
+      "responsibility": "生成真实判据子集与精确排除清单、绑定四份上下文；校验可信人工动作、复核边界并导出本地材料。",
+      "code_refs": [
+        {
+          "path": "开工包/src/quality_security_starter/assurance/models.py",
+          "sha256": "13ea71626d20b0eb33e6ad07ce9f7665e3f5ebd5a6b4873b294ef4205d10d835",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/assurance/catalog.py",
+          "sha256": "8c680238ed8501903059e8fc9bfc063b452e668ef67969a9d2179505ed614972",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/assurance/validation.py",
+          "sha256": "fadf9584a4f86b2bae7ba5366ed3e8b3e44b00433f5f470db62d09bcb7e90ed5",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/assurance/dossier.py",
+          "sha256": "5dcf903831e41d18effa8ac3c9cc28b2bae9ddf39a434b9278cc85d64cec67f9",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/tests/test_assurance.py",
+          "sha256": "4548969e9d8efa50e223002ffcebef0642691999f63755ea10af01dddc59d164",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/docs/分范围证据与复核.md",
+          "sha256": "eda78209333ada225b3d92a572a47c188425e31d003e7187b64292b67ae49d78",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        }
+      ],
+      "impl_status": "受控候选",
+      "verification_status": "validator/dossier组件已测；真实人工确认/组织授权独立复核和签发服务未接",
+      "AV_refs": [
+        "AV14",
+        "AV15",
+        "AV16",
+        "AV17",
+        "AV18",
+        "AV22",
+        "AV24"
+      ],
+      "INV_refs": [
+        "INV04",
+        "INV13",
+        "INV14",
+        "INV15",
+        "INV17",
+        "INV24",
+        "INV25",
+        "INV32",
+        "INV33",
+        "INV34",
+        "INV37"
+      ],
+      "verification_evidence_refs": [
+        "observed_optimization"
+      ],
+      "limitations": [
+        "默认draft_pending_human_confirmation；受信人工确认后可为scoped_technical_result_pending_review；受授权独立真人复核后仅为reviewed_scoped_technical_record。",
+        "这些是可计算状态，不代表本次已发生真实人工动作；当前CLI仅生成草稿。",
+        "真实HumanConfirmationPort/ReviewPort/Issuer未接；UnconfiguredIssuer总拒绝，AVR/CAT引用为空。",
+        "导出仅是材料包，replay_readiness=not_assessed_requires_bound_reproduction_recipe；配方模板draft/not_frozen，不执行命令。"
+      ]
+    },
+    {
+      "module_id": "MOD20",
+      "name": "单人滚动计划与工时",
+      "owner_code": "workflow_service",
+      "responsibility": "维护风险spike、共享实验/逐判据结果、候选就绪门槛，以及共享成本只计一次的真实工时台账。",
+      "code_refs": [
+        {
+          "path": "开工包/src/quality_security_starter/workflow/policy.py",
+          "sha256": "169e4cc4bab4c9bc90045000b5da6c3f8bfd94404c765d2991a23130ef54228c",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/workflow/ledger.py",
+          "sha256": "9681dad8b30ead55c3cc8634a227317a8a9455a2f9325341a9c7ec456dc0c179",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/workflow/experiment.py",
+          "sha256": "ae7a69cafd37799a7463d30eacb9d1b5ad87b61a577b4516ff3e8fe7112dcb23",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/workflow/cli.py",
+          "sha256": "82a59da461758e2a627a15572d6f3a6458ea16920037392f910e0314e1d0f16c",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/config/rolling_execution_policy.v1.json",
+          "sha256": "e37da0e9b44c0ac1638dd88710618abf34c665db487e42a993424406019474c2",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/config/work_ledger.template.json",
+          "sha256": "9cb32282f63d777f31679eea2565080dedc281292ce452bbf34f54219d8d89cb",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/tests/test_workflow_experiment.py",
+          "sha256": "ef11d77deda1d7969df5a52dc4e54646e01940451e835f46f45b1b8e8d2fb620",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        }
+      ],
+      "impl_status": "受控候选",
+      "verification_status": "规划/工时/实验绑定组件已测；新oracle仍为草案，真实执行端口未接",
+      "AV_refs": [
+        "AV03",
+        "AV13",
+        "AV22",
+        "AV24",
+        "AV25"
+      ],
+      "INV_refs": [
+        "INV25",
+        "INV29",
+        "INV30",
+        "INV34",
+        "INV35"
+      ],
+      "verification_evidence_refs": [
+        "observed_optimization"
+      ],
+      "limitations": [
+        "S0–S7仅历史资源参考；滚动顺序不删除48条原硬依赖或126判据。",
+        "AI实际runner、人工freeze authority和durable invocation journal未配置时拒绝执行；不发送客户消息。",
+        "600秒环境目标/优化后工期假设未测量。"
+      ]
+    },
+    {
+      "module_id": "MOD21",
+      "name": "产品界面与运维",
+      "owner_code": "product_operations",
+      "responsibility": "提供项目测试中心、安全中心、联合验收、任务复核和部署运维界面。",
+      "code_refs": [],
+      "impl_status": "待实现",
+      "verification_status": "未形成产品UI、生产管理面或完整部署拓扑",
+      "AV_refs": [
+        "AV09",
+        "AV11",
+        "AV19",
+        "AV20",
+        "AV23",
+        "AV24",
+        "AV25"
+      ],
+      "INV_refs": [
+        "INV01",
+        "INV09",
+        "INV11",
+        "INV23",
+        "INV28",
+        "INV30"
+      ],
+      "verification_evidence_refs": [],
+      "limitations": [
+        "本地CLI、Compose PG和AV01窄HTTPS端点不构成完整产品界面/生产运维。"
+      ]
+    },
+    {
+      "module_id": "MOD22",
+      "name": "AV01受控候选实验",
+      "owner_code": "av01_candidate_owner",
+      "responsibility": "在已批准本地profile上验证固定文件副作用目标、真实身份/Grant/Lease/预算、启动恢复与新Attempt隔离。",
+      "code_refs": [
+        {
+          "path": "开工包/src/quality_security_starter/av01_gateway.py",
+          "sha256": "0f361e21905ba235809dfb41e0ca70b62e3c81fe62b1c5e27d8c577f4d5010dc",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/av01_security.py",
+          "sha256": "eace1ec914c1d87f4adb37c0c9096542558c92da01bfff542b87f8534620dcc7",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/av01_transport.py",
+          "sha256": "a20aed9159b87e30782776f08d1782584c1eb7734f568cf6da2778a59be6e457",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/av01_store.py",
+          "sha256": "970ab2663e0b22ea1c6a68b34f285bc5eb2431ab0ce7c0c75f19cb6bcb69d8e7",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/av01_supervisor.py",
+          "sha256": "346f6686e1db4f8be32e0109e6d151a65aacd36fbab97abbef8d08d6c16f611f",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/src/quality_security_starter/av01_provider.py",
+          "sha256": "65c490f208cf91d3d05fbbba5fb3753d9a99b72a102df1117378a498e434df81",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/sql/006_av01_runtime.sql",
+          "sha256": "2d239e30470044e46276d783070ce61eddfd80b046d0fda06fb34e5b9d0d62a6",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/tools/run_av01_local.py",
+          "sha256": "d18987162859a5ffde6e3f2442c2067e876c9407f4287b40823805aecb6cbf32",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/tools/verify_av01_local_evidence.py",
+          "sha256": "dc2c20c8ad37d856ef1c590c23e0549fa1f0f3ee52510ebdb2575a4c2336768a",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        },
+        {
+          "path": "开工包/implementation_contracts/av01_local.v1.json",
+          "sha256": "e795746e3a53662a05896aaf8b320ee7791b91a9ccd964912794385cd0ed1728",
+          "origin_available": true,
+          "captured_at": "2026-10-22T08:57:59.375657+00:00"
+        }
+      ],
+      "impl_status": "受控候选",
+      "verification_status": "本地100×10/10发送者矩阵成功；原profile/独立复核仍待提供",
+      "AV_refs": [
+        "AV01"
+      ],
+      "INV_refs": [
+        "INV05",
+        "INV06",
+        "INV07",
+        "INV08",
+        "INV10",
+        "INV11",
+        "INV25",
+        "INV26",
+        "INV29",
+        "INV32"
+      ],
+      "verification_evidence_refs": [
+        "observed_av01_local",
+        "observed_native_pg"
+      ],
+      "limitations": [
+        "真实运行记录为av01-local-windows-v1，非原6 Linux实例/30vCPU/56GiB的profile-v0。",
+        "1000基础投递、20 retry投递、110真实资源、100业务副作用、900句柄恢复属于该局部矩阵。",
+        "无任意用户脚本/外部扫描目标；无独立正式复核；Windows掉电/目录持久化未认证。",
+        "本地candidate passed=true不能改写25完整AV的not_executed或签发AVR/CAT。"
+      ]
+    }
+  ],
+  "owner_code_semantics": "Logical accountable module owner, not an automatic object-write, database-login or formal-admission grant. Frozen object writer contracts remain authoritative.",
+  "traceability_counts": {
+    "original_counterexamples": 12,
+    "additional_counterexamples": 6,
+    "total_counterexamples": 18,
+    "implementation_tier_domains": 13,
+    "deferred_decisions": 13
+  }
+}

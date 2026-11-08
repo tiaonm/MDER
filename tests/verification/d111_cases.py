@@ -1,0 +1,60 @@
+"""48 inert authored sources. They are parsed as bytes, never imported/run."""
+
+
+def cases():
+    rows = []
+    def add(name, body, expected, intro="const express = require('express');\n", reason=''):
+        rows.append({'id': 'D111-' + str(len(rows)+1).zfill(2), 'path': 'd111/' + name + '.js',
+                     'text': intro + body + '\n', 'expected_rules': sorted(expected), 'reason': reason})
+    mg = "const mongoose = require('mongoose'); const Users = mongoose.model('User');\n"
+    mc = "const mongo = require('mongodb'); const client = new mongo.MongoClient('fixed'); const col = client.db('fixed').collection('items');\n"
+    add('mongo_raw_filter', mc+"function view(req,res){ col.find(req.body); }", ['native.nosql'])
+    add('mongo_field_raw', mc+"function view(req,res){ col.find({name:req.body.name}); }", ['native.nosql'])
+    add('mongoose_field_raw', mg+"function view(req,res){ Users.find({name:req.body.name}); }", ['native.nosql'])
+    add('mongo_constant', mc+"function view(req,res){ col.find({name:'fixed'}); }", [])
+    add('mongoose_numeric', mg+"function view(req,res){ Users.find({age:Number(req.body.age)}); }", [])
+    add('mongo_parseint', mc+"function view(req,res){ col.find({age:parseInt(req.query.age,10)}); }", [])
+    add('mongo_string', mc+"function view(req,res){ col.find({name:String(req.body.name)}); }", [])
+    add('mongo_where_string_not_safe', mc+"function view(req,res){ col.find({$where:'value == '+String(req.query.value)}); }", ['native.nosql'])
+    add('mongo_where_raw', mc+"function view(req,res){ col.find({$where:`value == ${req.query.value}`}); }", ['native.nosql'])
+    add('mongo_where_numeric', mc+"function view(req,res){ col.find({$where:`value == ${Number(req.query.value)}`}); }", [])
+    add('mongo_fixed_filter_update_data', mc+"function view(req,res){ col.updateOne({id:1},{$set:req.body}); }", [])
+    add('mongo_route_string', mc+"function view(req,res){ col.find({name:req.params.name}); }", [])
+    add('mongo_route_code', mc+"function view(req,res){ col.find({$where:req.params.name}); }", ['native.nosql'])
+    add('unknown_find', "function view(req,res){ const col=req.service; col.find(req.body); }", [])
+    add('shadow_model', mg+"function view(req,res){ const Users={find:function(x){}}; Users.find(req.body); }", [])
+    add('overwritten_model_member', mg+"Users.find = function(x){}; function view(req,res){ Users.find(req.body); }", [])
+    add('aliased_member_override', mg+"const alias=Users; alias.find=function(x){}; function view(req,res){Users.find(req.body);}", [])
+    add('unreachable_nosql', mc+"function view(req,res){ return; col.find(req.body); }", [])
+    add('mongodb_callback', "const mongo=require('mongodb'); mongo.MongoClient.connect('fixed',function(err,db){function view(req,res){db.collection('items').find(req.body);}});", ['native.nosql'])
+    add('other_callback', "const other=require('other'); other.connect('fixed',function(err,db){function view(req,res){db.collection('items').find(req.body);}});", [])
+    add('local_dao', "const mongo=require('mongodb'); function DAO(db){const col=db.collection('items');this.lookup=function(value){col.find({$where:`field > ${value}`});};} mongo.MongoClient.connect('fixed',function(err,db){const dao=new DAO(db);function view(req,res){dao.lookup(req.query.value);}});", ['native.nosql'])
+    add('local_dao_numeric', "const mongo=require('mongodb'); function DAO(db){const col=db.collection('items');this.lookup=function(value){col.find({$where:`field > ${value}`});};} mongo.MongoClient.connect('fixed',function(err,db){const dao=new DAO(db);function view(req,res){dao.lookup(Number(req.query.value));}});", [])
+    add('dao_method_replaced', "const mongo=require('mongodb'); function DAO(db){const col=db.collection('items');this.lookup=function(value){col.find({$where:value});};} mongo.MongoClient.connect('fixed',function(err,db){const dao=new DAO(db);dao.lookup=function(x){};function view(req,res){dao.lookup(req.query.value);}});", [])
+    add('console_before_query', mg+"function view(req,res){console.log(req.body); Users.find({name:req.body.name});}", ['native.nosql'])
+    add('swig_body', "const swig=require('swig'); function view(req,res){swig.compile(req.body.template);}", ['native.template'])
+    add('swig_context_not_body', "const swig=require('swig'); function view(req,res){swig.render('Hello {{name}}',{locals:{name:req.body.name}});}", [])
+    add('nunjucks_body', "const nj=require('nunjucks'); function view(req,res){nj.renderString(req.body.template,{name:'fixed'});}", ['native.template'])
+    add('nunjucks_context', "const nj=require('nunjucks'); function view(req,res){nj.renderString('Hello {{name}}',{name:req.body.name});}", [])
+    add('nunjucks_file_not_body', "const nj=require('nunjucks'); function view(req,res){nj.render('fixed.html',{name:req.body.name});}", [])
+    add('ejs_body', "const ejs=require('ejs'); function view(req,res){ejs.render(req.body.template,{name:'fixed'});}", ['native.template'])
+    add('ejs_context', "const ejs=require('ejs'); function view(req,res){ejs.render('Hello <%= name %>',{name:req.body.name});}", [])
+    add('pug_body', "const pug=require('pug'); function view(req,res){pug.compile(req.query.template);}", ['native.template'])
+    add('handlebars_body', "const h=require('handlebars'); function view(req,res){h.compile(req.body.template);}", ['native.template'])
+    add('template_html_escape_not_code_clean', "const ejs=require('ejs');const esc=require('escape-html');function view(req,res){ejs.compile(esc(req.body.template));}", ['native.template'])
+    add('unknown_template', "const engine=require('other');function view(req,res){engine.compile(req.body.template);}", [])
+    add('shadow_template', "const nj=require('nunjucks');function view(req,res){const nj={renderString:function(x){}};nj.renderString(req.body.template);}", [])
+    add('swig_escape_off', "const swig=require('swig');swig.setDefaults({autoescape:false});", ['native.templateescape'])
+    add('swig_escape_on', "const swig=require('swig');swig.setDefaults({autoescape:true});", [])
+    add('swig_escape_default', "const swig=require('swig');swig.setDefaults({cache:false});", [])
+    add('swig_escape_unknown', "const swig=require('swig');function view(req,res){swig.setDefaults({autoescape:req.body.flag});}", [])
+    add('swig_escape_number_not_false', "const swig=require('swig');swig.setDefaults({autoescape:0});", [])
+    add('swig_environment_false', "const swig=require('swig');const env=new swig.Swig({autoescape:false});", ['native.templateescape'])
+    add('nunjucks_environment_false', "const nj=require('nunjucks');const env=new nj.Environment(null,{autoescape:false});", ['native.templateescape'])
+    add('nunjucks_environment_true', "const nj=require('nunjucks');const env=new nj.Environment(null,{autoescape:true});", [])
+    add('nunjucks_environment_body', "const nj=require('nunjucks');const env=new nj.Environment(null,{autoescape:true});function view(req,res){env.renderString(req.body.template);}", ['native.template'])
+    add('swig_environment_body', "const swig=require('swig');const env=new swig.Swig({autoescape:true});function view(req,res){env.render(req.body.template);}", ['native.template'])
+    add('express_fixed_view_context', "function view(req,res){res.render('fixed',{name:req.body.name});}", [])
+    add('local_template_wrapper', "const nj=require('nunjucks');function compile(value){return nj.compile(value);}function view(req,res){compile(req.body.template);}", ['native.template'])
+    assert len(rows)==48
+    return rows

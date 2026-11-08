@@ -1,0 +1,29 @@
+[
+  {
+    "case_id": "e0016-capture-const-path-input",
+    "path": "capture_const_base/route.js",
+    "files": ["capture_const_base/route.js"],
+    "lines": [10, 10],
+    "mechanism": "stable_module_const_scalar_capture",
+    "expectation": "candidate",
+    "rule_id": "native.path"
+  },
+  {
+    "case_id": "e0016-capture-const-fixed-path",
+    "path": "capture_const_normal/route.js",
+    "files": ["capture_const_normal/route.js"],
+    "lines": [10, 10],
+    "mechanism": "stable_module_const_nearby_fixed_destination",
+    "expectation": "normal_negative",
+    "rule_id": "native.path"
+  },
+  {
+    "case_id": "e0016-capture-shadowed-path-member",
+    "path": "capture_shadow_guard/route.js",
+    "files": ["capture_shadow_guard/route.js"],
+    "lines": [10, 10],
+    "mechanism": "captured_const_does_not_prove_shadowed_api",
+    "expectation": "gap_control",
+    "rule_id": "native.path"
+  }
+]

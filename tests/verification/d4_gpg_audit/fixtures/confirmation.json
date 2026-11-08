@@ -1,0 +1,12 @@
+{
+  "answer": "按第11节有限候选推进（推荐）",
+  "platform_baseline_sha256": "8c7a543276fb7896e042483fa8d8161a278685d3370a599e76a2f188f2c3cb53",
+  "question_item_id": "[\"request_user_input_async\",\"call_0279b7e5c0f744ea89d193e1e4f80070\",0]",
+  "recorded_at": "2026-10-24T11:13:22.832650+00:00",
+  "schema": "d4-design-confirmation/v1",
+  "scope": "Only gpg and required official original-Debian dependencies, exact frozen inputs; original Python/source/lock/oracle unchanged; new environment ref and independent DB/scopes/roots, both projects from scratch on unchanged RC7.",
+  "section": 11,
+  "source": "direct user reply to request_user_input_async",
+  "specification_sha256": "a9e4554948ef74d2d66b232e352f918fdffb2edd38ff1a77aad89c3df94c88e4",
+  "state": "confirmed"
+}

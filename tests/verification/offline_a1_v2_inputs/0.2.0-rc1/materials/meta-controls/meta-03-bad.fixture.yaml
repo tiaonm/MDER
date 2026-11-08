@@ -1,0 +1,5 @@
+rules:
+- id: CTRL.3
+  message: tool-validation control
+  pattern: print(...)
+  severity: WARNING

@@ -1,0 +1,32 @@
+"""原创HTTP查询→普通包装→配置条目第二实参链，仅作静态资料。"""
+import journal
+import journal.entries
+import xml.etree.ElementTree as readingXml
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.parse import urlparse, parse_qs
+
+
+class ReadingBoard:
+    entries = []
+    for row in readingXml.parse("settings/reading.xml").findall("attack"):
+        selected = getattr(journal.entries, row.findtext("class"))()
+        entries.append(selected)
+
+    def __init__(current, envelope):
+        current.envelope = envelope
+
+    def render(current):
+        content = "Printed index"
+        for entry in current.entries:
+            content = entry.execute(current.envelope)
+        return content
+
+
+class ReadingHandler(BaseHTTPRequestHandler):
+    def do_GET(current):
+        parsed = urlparse(current.path)
+        current.params = parse_qs(parsed.query)
+        return ReadingBoard(current).render()
+
+
+server = HTTPServer(("localhost", 0), ReadingHandler)

@@ -1,0 +1,32 @@
+{
+  "AI_called": false,
+  "SD12_BE018_retained": true,
+  "actual_closeout": {
+    "bytes": 15440,
+    "path": "runtime/d107/completion-repair-20261103-v1/actual-closeout.json",
+    "sha256": "ddf6e42a94fc06d25e235738a0d2cb99e507751c3fba96a47055cd3cf67974f5"
+  },
+  "author_release": {
+    "bytes": 2816,
+    "path": "engine_revisions/e2b_completion_0_1_0_rc1/release.json",
+    "sha256": "255e409374624bd9c25536375ac5ef11a4a0c9d1b70a82e7c1c68858475f82a4"
+  },
+  "binding": {
+    "bytes": 21442,
+    "path": "runtime/d107/completion-repair-20261103-v1/binding-r2.json",
+    "sha256": "042b83683c2884157236f16ff67c1b107b8d705860d422557fb388bab73116f5"
+  },
+  "host_engineering": 32,
+  "new_native_positives_negatives": 8,
+  "old_material_mutable": false,
+  "original_groups": {
+    "R2-E": 48,
+    "R2-M": 8,
+    "R2-O": 36,
+    "R2-P": 96
+  },
+  "platform_integration_claimed": false,
+  "production_admitted": false,
+  "schema": "e2b.completion-acceptance/1",
+  "wire_schemas_unchanged": true
+}

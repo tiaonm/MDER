@@ -1,0 +1,187 @@
+{
+  "approval_sha256": "697c724abaf84d3ad36b3225052c966d9ac83de22b7a2e8a084653ae5b86033d",
+  "observation": {
+    "schema": "d8-stage2-closed-export-failure-observation/v1",
+    "at": "2026-10-25T13:49:12.234959+00:00",
+    "batch_root": "C:\\Users\\hegua\\Documents\\ChatGPT\\测试\\runtime\\d8\\local-windows-stage2\\batch-20261025T134602Z-5b0ba31e",
+    "processes": [
+      {
+        "pid": 21804,
+        "start_token": "134374095623920584",
+        "original_gone": true
+      },
+      {
+        "pid": 14124,
+        "start_token": "134374095629414431",
+        "original_gone": true
+      },
+      {
+        "pid": 20708,
+        "start_token": "134374095631169884",
+        "original_gone": true
+      },
+      {
+        "pid": 16764,
+        "start_token": "134374095627477427",
+        "original_gone": true
+      }
+    ],
+    "jobs": [
+      {
+        "job_ref": "Local\\d8-ee6403a9d2de4fe2ba84328c",
+        "absent": true,
+        "error": 2
+      },
+      {
+        "job_ref": "Local\\d8-ea55d2f04cd8426cb791b20c",
+        "absent": true,
+        "error": 2
+      },
+      {
+        "job_ref": "Local\\d8-9fb019b4d2664a8ab2c53c5d",
+        "absent": true,
+        "error": 2
+      }
+    ],
+    "listeners": [],
+    "case_private_exists": false,
+    "batch_private_exists": false,
+    "closure": {
+      "account_seed_unchanged": true,
+      "analysis_id": "d8-v-d5feb515f4ee",
+      "attempts": [
+        {
+          "action": "observe",
+          "at": "2026-10-25T13:46:05.077542+00:00",
+          "outcome": "confirmed",
+          "resource_ref": "windows-pid:14124:134374095629414431",
+          "role": "target"
+        },
+        {
+          "action": "observe",
+          "at": "2026-10-25T13:46:05.077542+00:00",
+          "outcome": "confirmed",
+          "resource_ref": "windows-pid:20708:134374095631169884",
+          "role": "collector"
+        }
+      ],
+      "collector_public_scan_passed": true,
+      "collector_secret_slots_released": true,
+      "confirmed": true,
+      "container_domain": "not_applicable",
+      "container_network": "not_applicable",
+      "container_resource_removal": "not_applicable",
+      "evidence_origin": "controlled_run",
+      "finished_at": "2026-10-25T13:46:05.077542+00:00",
+      "instance_nonce": "0c52ecda37a6ee3cc38229d8cf535122",
+      "pending_transaction": false,
+      "private_materials_removed": true,
+      "processes": [
+        {
+          "control_stop_recorded": true,
+          "descendants_absent": true,
+          "endpoint_absent": true,
+          "exit_code": 0,
+          "exit_intent_recorded": true,
+          "exited": true,
+          "job_empty": true,
+          "job_ref": "Local\\d8-ea55d2f04cd8426cb791b20c",
+          "original_process_gone": true,
+          "pid": 14124,
+          "resource_ref": "windows-pid:14124:134374095629414431",
+          "role": "target",
+          "start_token": "134374095629414431",
+          "streams_closed": true
+        },
+        {
+          "control_stop_recorded": true,
+          "descendants_absent": true,
+          "endpoint_absent": true,
+          "exit_code": 0,
+          "exit_intent_recorded": true,
+          "exited": true,
+          "job_empty": true,
+          "job_ref": "Local\\d8-9fb019b4d2664a8ab2c53c5d",
+          "original_process_gone": true,
+          "pid": 20708,
+          "resource_ref": "windows-pid:20708:134374095631169884",
+          "role": "collector",
+          "start_token": "134374095631169884",
+          "streams_closed": true
+        }
+      ],
+      "profile_id": "d8-local-windows-v2",
+      "schema": "d8-local-final-closure/v1",
+      "target_database_closed": true,
+      "temporary_files_absent": true
+    },
+    "new_business_actions": 0,
+    "lock_sha256": "56ff9c267e900208e51a1555dc474be2f44bb0c714883a10fdb04585ee669503",
+    "files": {
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/batch-journal.jsonl": "7c07ce33ceec8b687f99215997f6dafe494b54fd354b76a23974a708b71452e9",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/failure.json": "e1b45e74d623079908f3c29e8bad86db9a6c47db0aa75a4526cf0a48890dec59",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/controller-journal.jsonl": "271a6ddbf425945f335cae47492819252d08a305bb051a99ae66ee4e9682ae11",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/evaluation.json": "7248ec4d37d1018c392a3151bc792736e10b0f76ef1712f2d6486fc3aa2b97d5",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/failure.json": "d821af0c2da7a31fee93a9518bf7449a958299e577ade8fa73c2ff6f70bb3172",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/capture-index.json": "c7c19fd8b8e049b4be920e70e5fb0f563d2e2c98ff87a5f8aefb9f1ca3113b12",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/closure.json": "ac1816fb99ac02cad3cf5f1c9e6a71fcc405146f9d213e2ca08ecfda82d0199a",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/literal-scan.json": "c6e09f6b797c8b34f31c71d3a11c44184a489a6f7e21b4f113953c7480f4a409",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/scope.json": "a3b759eb7a608b2bc8b80c1d61ec8e13d9a3bafe04597cfcb6c1e5266a5b0601",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/collection.json": "065f72b87343ce8dafaeba456e8f85b3302fda9a7331034808b72f1a3edd40f2",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/inputs/binding.json": "ee52059ed98eeb857152b76e896dcdb216464f4b2e6bbc9681172b4d9e9c37ed",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/inputs/business_rules.yaml": "1cfd34628a9fdd8ec9b5210c2908180a372170824e916066e71a77443cbfbe23",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/inputs/identity_data.yaml": "a0e23bd2310d01494bc2065eb33bdaffdb8a832ba994aabc97fcb48a3b3ba025",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/inputs/profile.json": "751416e9b94043b8082b80a66f091ace622c06eeb46ff776d681e8bde088e317",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/inputs/source-baseline.json": "73d8dbed1834ef1f95e2831fa1ad0c911aff3f34d7a14a1476875fbd78cc4df3",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/inputs/source-lineage.json": "2677b466abfde9a25d70d500b2ecd73578b98f44120f4adce926e6638ee28346",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/inputs/startup.yaml": "cb364311d3bae1f680ed620812a43e35e926213edd63eedfa9f4469503c4729b",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/management/channel-proof.json": "98b860b8b2422ad50c60b214096892140db79b4e3372f03cd3887d1c907236ca",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/management/delivery-control.json": "23d615949481eb8ee3d919b441fab210eb0a340e5c736ffa9ba01fc2facf9616",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/management/identities.json": "df5e4d3356df2ec1a015e990528b645597e5cc1a1da5955c459c599a95bd1825",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/management/target-closed.json": "91966b1e4939dc8344380feeb3ae48c93fe6d181fd995a259ba46833db649be3",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/session/audit.jsonl": "1f8c434048c2fd9f3203dc40c86097103cccbb245092f659985f6b74d0b344d5",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/0acd5106f20d4dbf93df04fe7b6fa0ef/body.bin": "9b4e3864d5357d6b071be6fae16564cacbf5a5a1fce8a19a8750e7e245f45429",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/0acd5106f20d4dbf93df04fe7b6fa0ef/observation.json": "1e0d89421b5a37bd4a54b53a7c40ec276018b4d5e362cc7231feadb3d94a46f2",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/0d001ddc41664f538673cb364a105f8e/body.bin": "c7ec4ce0deae227fbaa6bed1a7926662209ebb783cd754447af4108432b5c75a",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/0d001ddc41664f538673cb364a105f8e/observation.json": "666d3991f7a05f99c0116124bcf0f404b056632e93b71560d42515beecb85af5",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/118b69fa4fe348259c8a1700e859b6df/body.bin": "a21ab80c40cf778b352c53234fbfb2dfbbc038d70790dac265d72cb483912077",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/118b69fa4fe348259c8a1700e859b6df/observation.json": "08c9486f0fa4a1cf5ca8ca1550994332fdbb00a99412b2be55d835631dcfb37b",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/19ff12f74582418faa5967001080590d/body.bin": "49dd7d02cb000fbfdb933cab00bf4f70cecbfcaabda837e4c3b1a5c07e1bab5d",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/19ff12f74582418faa5967001080590d/observation.json": "d71f19f6684ee80473de44a7d929fd080793cf7a276e0e03d293485e51f30b0b",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/2619bf5534c34001939b5f9e3c6deee3/body.bin": "ee3ea9345caf32f6397b013d0275b366c5a79888b7f6d528ea82e59c24f060c2",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/2619bf5534c34001939b5f9e3c6deee3/observation.json": "c88fd5849fec54b90a95f82344637ff413e43a82a845bd0bc88ed456c48638f7",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/2eec2534a36e42ecbe15c7485943e90d/body.bin": "34c5def544b9fe4904fc3981339205603587a0f4f4add2a49f7d9a9938575789",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/2eec2534a36e42ecbe15c7485943e90d/observation.json": "99f394160400f1ad975ea6b5ea1c596c2f53ab21c6992331ea0c970348ca52ee",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/2f6db629e6784924be6fb3bf5469a2a1/body.bin": "319dc13f1e52a97c477061dab4baf35a72d8a3017fd4ba6a0fe5bff959c8de26",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/2f6db629e6784924be6fb3bf5469a2a1/observation.json": "f055073eee9b974134a04584eabfc86966d972ec6027a50ea61095b02d0bd5b2",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/396432f173ec4f6a9fa5229f49a66b4a/body.bin": "b6f0cf4b342478012937cb391e1593f5819ea58855092de845542950e567bf06",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/396432f173ec4f6a9fa5229f49a66b4a/observation.json": "3f00700ea93ddec97279934e8b4f9bdde31cb3fdbec956407b8970a0ba368158",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/47dbbb96b2fe4af68b2681dadef3bbd6/body.bin": "25a4d9de6602030a6466bdf2b5ace52ac1a544d5bd36046197cd01fd31a83ca0",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/47dbbb96b2fe4af68b2681dadef3bbd6/observation.json": "15e11b071d83d56a5ee28827984e7a85b6bd2a0bb8918f2354081242d04d340b",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/4a2c2d8f831247d8a5c015a612c316f9/body.bin": "70ee3d96b67c2002cf827d8d80e4d9421d0ddbc66abbfb5e4e0dff73aacd9c00",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/4a2c2d8f831247d8a5c015a612c316f9/observation.json": "5bc7384ca864710485674dd408399a6221e3651e0c63b7621703c1cf57cae7cf",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/4b1c02574f0e4c1da6df95141afd2764/body.bin": "6f5889331a74b87592d4a9238c092921b2ecb9ac0a1d5610e03a6f666807ba11",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/4b1c02574f0e4c1da6df95141afd2764/observation.json": "9b88a9991196365be527406701bfbe852c122335365e585f1a11227af9b2cf20",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/5c90411e5fbb465381030b242b31b5ba/body.bin": "b97d8c6882439c4c8d3ee560e84223eca6dbebc4bee27d1c31e9741eb103cbaa",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/5c90411e5fbb465381030b242b31b5ba/observation.json": "094461e47c3a33b2dfa383d2dc9d6bec550cea5437cbecfa27ae19e58a96fd77",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/6c9c5acc75c34c12a26084d29c57c0bc/body.bin": "34d6609600eeb5d5523872c6b7c3acad14978c755129bb6a34183e634993ad22",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/6c9c5acc75c34c12a26084d29c57c0bc/observation.json": "e9bec44c4e3b67ed24b77d784394e40c7ec8335610ffebf29394bce006c650a6",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/8e69d903fdba4509bed46771264eab60/body.bin": "173d952412b5a27756bf63fb1d47a9b5045b3a282c3ed985a30166af971a1762",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/8e69d903fdba4509bed46771264eab60/observation.json": "99e9a8ad0d2c9d296bba8899db7192b9f68a04878768fbbf332827842b549d85",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/9574a3e82b50492993957818849bd9cd/body.bin": "d05b3c0cf6206077d6d5f70d234b9f83b473c2447b06dbd576e0e2992158d710",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/9574a3e82b50492993957818849bd9cd/observation.json": "182fb65cce9b5c6fc5c4cfb2a3f2e37815c0773d2309358641ead2a14ff3e159",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/961195bebefe43d2b77b4d4d9092fa2d/body.bin": "7e13d26f09cd29a5855f9291544b778e9a901e2d3589ba768fbe1d62cc35cfea",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/961195bebefe43d2b77b4d4d9092fa2d/observation.json": "af54109e36e73967bcced459e376e0b68bc2845566795cdb0f0115308a3700bb",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/9ecf05ff76c54e45b5238a51eb373719/body.bin": "2716dce066d6f6e296c19da1c6e7ce9da79b43f6117736b562fe8b678e0552f8",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/9ecf05ff76c54e45b5238a51eb373719/observation.json": "1a68cd8bdb5d2c200c908e779b88bbb930c4b905cdbcf4bc928074bb3553715b",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/bedaf45b81e9428f951be472bd5932d1/body.bin": "4aab4e5b1c41eccdac41faee9d4f06dbc832ed218d15c4fbdae794f2f9bde9d0",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/bedaf45b81e9428f951be472bd5932d1/observation.json": "89907a6917b5f2ff6cc31df756dbd2c3c54f6c14f902e966c87fe53ce9a1f822",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/bf8678675d2c408ab83c707358edeab7/body.bin": "60d0678d2e62971b43666df08b2f76e0664c08c3665b7cba45bbc40963416b8e",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/bf8678675d2c408ab83c707358edeab7/observation.json": "2889cbf5609757c298649f8ed26c9feb9089f970a95920f45341bac71b22902b",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/c4dfb2daa2da4ecab1ff5a00ea4dd436/body.bin": "695371d454de0ed1db2fd9e5e4557e5e959eeba842f9c668de29dc39287de93b",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/c4dfb2daa2da4ecab1ff5a00ea4dd436/observation.json": "9644b1c764a027c233679f496c8421ff86ba5a9ab0670c10831c5dbe908f54e6",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/cde6191cd0d444a0b6c9401a223ace17/body.bin": "925940027dad001298dd97dd6c30d3bc0aaa01093245e3ac76f2501b86ebb65e",
+      "runtime/d8/local-windows-stage2/batch-20261025T134602Z-5b0ba31e/d8-v-d5feb515f4ee/case/original/http/cde6191cd0d444a0b6c9401a223ace17/observation.json": "66b2f74fc5e8c86b5fdedc9816a577ec44a328a3c0c057d032741c7c55416040"
+    }
+  }
+}

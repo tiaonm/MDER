@@ -1,0 +1,209 @@
+schema: d4-business-rules/v1
+http_headers:
+  Accept: application/json; version=9
+contract:
+  schema_path: /api/schema/
+  document_media_type: application/json
+  schema_query:
+    format: json
+  operation:
+    method: GET
+    path_template: /api/statistics/
+    path: /api/statistics/
+    identity_ref: operator
+    expected_status: 200
+    source:
+      ref: https://github.com/paperless-ngx/paperless-ngx/blob/c5bb5b237baffa6cf2d9077265ba0d2a413a4bcc/src/documents/views.py
+      sha256: 65c72556a1ab8a55c5edacbfc1468b3bdd723acd4d6cb541b0861e51c2964157
+      locator: StatisticsView @extend_schema_view get.responses[(200,application/json)]=OpenApiTypes.OBJECT
+flow:
+  version: 1
+  flow_id: paperless_critical_flow
+  steps:
+  - step_id: create
+    method: POST
+    path: /api/tags/
+    identity_ref: operator
+    expect:
+      status: 201
+      json:
+      - pointer: /name
+        equals:
+          concat:
+          - d4-
+          - ref: run_id
+          max_length: 64
+      - pointer: /color
+        equals:
+          ref: data
+          key: color
+          type: string
+          min_length: 7
+          max_length: 7
+    source:
+      ref: https://github.com/paperless-ngx/paperless-ngx/blob/c5bb5b237baffa6cf2d9077265ba0d2a413a4bcc/src/documents/tests/test_api_documents.py
+      sha256: 690a6997752a140043c40ebdb2aeffde763a97c052b4ad41d712dfac4a586402
+      locator: 'TestDocumentApi.test_tag_color_default: POST /api/tags/ 201, persisted
+        default color #a6cee3; original modern serializer color field'
+    body:
+      name:
+        concat:
+        - d4-
+        - ref: run_id
+        max_length: 64
+      color:
+        ref: data
+        key: color
+        type: string
+        min_length: 7
+        max_length: 7
+  - step_id: read
+    method: GET
+    path:
+      segments:
+      - /api/tags/
+      - ref: response
+        step_id: create
+        pointer: /id
+        type: integer
+        minimum: 1
+        maximum: 2147483647
+      - /
+    identity_ref: operator
+    expect:
+      status: 200
+      json:
+      - pointer: /name
+        equals:
+          concat:
+          - d4-
+          - ref: run_id
+          max_length: 64
+      - pointer: /color
+        equals:
+          ref: data
+          key: color
+          type: string
+          min_length: 7
+          max_length: 7
+    source:
+      ref: https://github.com/paperless-ngx/paperless-ngx/blob/c5bb5b237baffa6cf2d9077265ba0d2a413a4bcc/src/documents/views.py
+      sha256: 65c72556a1ab8a55c5edacbfc1468b3bdd723acd4d6cb541b0861e51c2964157
+      locator: 'TagViewSet(ModelViewSet): original retrieve/update/destroy methods;
+        permission IsAuthenticated,PaperlessObjectPermissions'
+  - step_id: rename
+    method: PATCH
+    path:
+      segments:
+      - /api/tags/
+      - ref: response
+        step_id: create
+        pointer: /id
+        type: integer
+        minimum: 1
+        maximum: 2147483647
+      - /
+    identity_ref: operator
+    expect:
+      status: 200
+      json:
+      - pointer: /name
+        equals:
+          concat:
+          - d4-renamed-
+          - ref: run_id
+          max_length: 64
+      - pointer: /color
+        equals:
+          ref: data
+          key: color
+          type: string
+          min_length: 7
+          max_length: 7
+    source:
+      ref: https://github.com/paperless-ngx/paperless-ngx/blob/c5bb5b237baffa6cf2d9077265ba0d2a413a4bcc/src/documents/views.py
+      sha256: 65c72556a1ab8a55c5edacbfc1468b3bdd723acd4d6cb541b0861e51c2964157
+      locator: 'TagViewSet(ModelViewSet): original retrieve/update/destroy methods;
+        permission IsAuthenticated,PaperlessObjectPermissions'
+    body:
+      name:
+        concat:
+        - d4-renamed-
+        - ref: run_id
+        max_length: 64
+  - step_id: persistent
+    method: GET
+    path:
+      segments:
+      - /api/tags/
+      - ref: response
+        step_id: create
+        pointer: /id
+        type: integer
+        minimum: 1
+        maximum: 2147483647
+      - /
+    identity_ref: operator
+    expect:
+      status: 200
+      json:
+      - pointer: /name
+        equals:
+          concat:
+          - d4-renamed-
+          - ref: run_id
+          max_length: 64
+      - pointer: /color
+        equals:
+          ref: data
+          key: color
+          type: string
+          min_length: 7
+          max_length: 7
+    source:
+      ref: https://github.com/paperless-ngx/paperless-ngx/blob/c5bb5b237baffa6cf2d9077265ba0d2a413a4bcc/src/documents/views.py
+      sha256: 65c72556a1ab8a55c5edacbfc1468b3bdd723acd4d6cb541b0861e51c2964157
+      locator: 'TagViewSet(ModelViewSet): original retrieve/update/destroy methods;
+        permission IsAuthenticated,PaperlessObjectPermissions'
+  - step_id: delete
+    method: DELETE
+    path:
+      segments:
+      - /api/tags/
+      - ref: response
+        step_id: create
+        pointer: /id
+        type: integer
+        minimum: 1
+        maximum: 2147483647
+      - /
+    identity_ref: operator
+    expect:
+      status: 204
+      json: []
+    source:
+      ref: https://github.com/paperless-ngx/paperless-ngx/blob/c5bb5b237baffa6cf2d9077265ba0d2a413a4bcc/src/documents/views.py
+      sha256: 65c72556a1ab8a55c5edacbfc1468b3bdd723acd4d6cb541b0861e51c2964157
+      locator: 'TagViewSet(ModelViewSet): original retrieve/update/destroy methods;
+        permission IsAuthenticated,PaperlessObjectPermissions'
+  - step_id: absent
+    method: GET
+    path:
+      segments:
+      - /api/tags/
+      - ref: response
+        step_id: create
+        pointer: /id
+        type: integer
+        minimum: 1
+        maximum: 2147483647
+      - /
+    identity_ref: operator
+    expect:
+      status: 404
+      json: []
+    source:
+      ref: https://github.com/paperless-ngx/paperless-ngx/blob/c5bb5b237baffa6cf2d9077265ba0d2a413a4bcc/src/documents/views.py
+      sha256: 65c72556a1ab8a55c5edacbfc1468b3bdd723acd4d6cb541b0861e51c2964157
+      locator: 'TagViewSet(ModelViewSet): original retrieve/update/destroy methods;
+        permission IsAuthenticated,PaperlessObjectPermissions'

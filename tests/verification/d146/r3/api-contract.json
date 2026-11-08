@@ -1,0 +1,30 @@
+{
+  "schema": "d146-r3-sqlite-cursor-api-mapping/1",
+  "version": "sqlite-cursor-acceptance/0.1.0-rc1",
+  "phases": ["targeted", "full-effect"],
+  "project": "dsvpwa",
+  "case_ids": ["dsvpwa-sql-id-text", "dsvpwa-sql-password-text"],
+  "rule_id": "native.sql",
+  "additional_api": "sqlite3.cursor.execute",
+  "sink_model_id": "e-dev.sqlite-query",
+  "source_model_id": "e-i3.httpserver-parameters",
+  "source_target_prefix": "http.server.request.parameters",
+  "rule_pack": "e-development-mechanisms/0.2.4-rc1",
+  "live_revision": "e0019-i3",
+  "replay_revision": "e0018-i3",
+  "parent_composition_ref": {"path": "runtime/security/native-engine/v1/compositions/d146-r2-primary-r1/composition-manifest.json", "bytes": 62106, "sha256": "8ef32ddc1e12fb245db876efbbc4ad6dc447f751036bab4b8fd629aca1ce545b"},
+  "requirements_ref": {"path": "runtime/d145/target-requirements.json", "bytes": 1949, "sha256": "a9a818fd5b0211b02dc3376bc116bcf3ce003bc461301df3bff5beddef936b7a"},
+  "dataset_ref": {"path": "runtime/d145/development-datasets/dsvpwa.json", "bytes": 62342, "sha256": "bb612c5217d6880459a0be0b2de3f7ef41b1911fd3e2d25f80bb245ca1d317e2"},
+  "rules_ref": {"path": "runtime/security/native-engine/v1/compositions/d146-r2-primary-r1/rules/e-development-mechanisms/0.2.4-rc1/rules.json", "bytes": 1917, "sha256": "ddf0cc68c96ff58c8359d4399a7644cac76882508b2cf8bfd31ff9a8bbd0a1ec"},
+  "models_ref": {"path": "runtime/security/native-engine/v1/compositions/d146-r2-primary-r1/rules/e-development-mechanisms/0.2.4-rc1/models.json", "bytes": 23800, "sha256": "939ac3361ea43d1ca1aff37f99c0ea1532d7ccc89135734e90354c341ef94190"},
+  "legacy_comparator_ref": {"path": "tests/verification/d145/comparator.py", "bytes": 20528, "sha256": "3ec8a584836c2a1d3fb6ee7d804e755f02d8d1037d108048e3945141d7e80ef3"},
+  "api_identity_rewritten": false,
+  "historical_grade_rewritten": false,
+  "candidate_only": true,
+  "security_confirmation": false,
+  "official_references": [
+    {"url": "https://docs.python.org/3.12/library/sqlite3.html#sqlite3.Cursor.execute", "basis": "Python 3.12 sqlite3.Cursor.execute接受SQL语句及独立绑定参数；本映射只登记该具体API。"},
+    {"url": "https://docs.python.org/3.12/library/sqlite3.html#sqlite3.Connection.execute", "basis": "Connection.execute是创建Cursor后调用其execute的便捷方法；两者身份仍分开保留。"},
+    {"url": "https://peps.python.org/pep-0249/#cursor-methods", "basis": "DB-API 2.0定义Cursor.execute(operation, parameters)协议；不证明任何同名方法属于该协议。"}
+  ]
+}

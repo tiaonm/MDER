@@ -1,0 +1,15 @@
+{
+  "schema": "d7-identity-data/v1",
+  "authorization_ref": "runtime/d7/approvals/d7-v1/approval.json",
+  "operator": "user-authorized D7 lab operator",
+  "business_identity": "no login in private synthetic fixture",
+  "data_origin": "D7 synthetic seed only",
+  "ssh": {
+    "host": "192.168.199.130",
+    "port": 22,
+    "user": "root",
+    "host_key_fingerprint": "SHA256:ZXTHZrn4NmEEiDyvbuG02LZEJsAXh0XKMiD1EGYoy2w",
+    "identity_file_ref": "env:D7_SSH_KEY",
+    "known_hosts_file_ref": "env:D7_KNOWN_HOSTS"
+  }
+}

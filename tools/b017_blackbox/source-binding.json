@@ -1,0 +1,32 @@
+{
+  "actual_files": {
+    "juice-shop/build/routes/search.js": {
+      "bytes": 5187,
+      "layer": "blobs/sha256/fe5791b8a9ff5ebb4dc6bc154acd479ff2973dd5f9ea0528cf2c332040d330f0",
+      "layer_index": 23,
+      "sha256": "3a6c532695096249c413f7510b9b42e1eb6e72c3affaef3e92bffed2b0d73f4e"
+    },
+    "juice-shop/package.json": {
+      "bytes": 7299,
+      "layer": "blobs/sha256/fe5791b8a9ff5ebb4dc6bc154acd479ff2973dd5f9ea0528cf2c332040d330f0",
+      "layer_index": 23,
+      "sha256": "81771ac97016ceb8f24fb79ffd24751a90a189c1cbfa6625680142880aedf99c"
+    }
+  },
+  "config_digest": "sha256:40606cfb23b8937b60c1cab5a5980362e0a372223c1f86f6c3e68c1b003a823c",
+  "image_ref": "bkimminich/juice-shop@sha256:590a451634fe564eff575ecb353a0e67ed6b3abef77005b223281663abda867e",
+  "image_size": 530931984,
+  "index_digest": "sha256:cea5a4af4aacee498c491491af0408934ec81d004035c0a02ef3e54395e3bf27",
+  "local_image_id": "sha256:590a451634fe564eff575ecb353a0e67ed6b3abef77005b223281663abda867e",
+  "local_image_id_semantics": "Docker29 containerd store exposes platform manifest digest as image Id, distinct from OCI config digest",
+  "oci_revision": "f189f52",
+  "platform_digest": "sha256:590a451634fe564eff575ecb353a0e67ed6b3abef77005b223281663abda867e",
+  "revision_resolution_response_sha256": "8d3d38213c0976abd86e0e4d24f4bfc7707c08366c511f19a4ec5639fd5bfcdb",
+  "revision_resolution_url": "https://github.com/juice-shop/juice-shop/commit/f189f521266f42c6bd05884468292000cee852ed",
+  "revision_resolved": "f189f521266f42c6bd05884468292000cee852ed",
+  "schema": "b017-source-binding/v1",
+  "source_time": "2026-10-26T09:47:09.543016+00:00",
+  "source_url": "https://github.com/juice-shop/juice-shop",
+  "target_ref": "owasp-juice-shop",
+  "version": "20.3.0"
+}

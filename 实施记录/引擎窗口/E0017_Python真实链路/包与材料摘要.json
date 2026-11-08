@@ -1,0 +1,187 @@
+{
+  "candidate_name": "e0017-i3",
+  "production_binding": {
+    "schema": "e0017-production-member-binding/1",
+    "members": [
+      {
+        "path": "engine_revisions/e0017_python_flow_rc1/security_engine/rules/engine.py",
+        "bytes": 19670,
+        "sha256": "1adafbd4ecd33a8db12e87a036fd94f13ba90ff3c7bcb49b3b1fcfb77e8b7748"
+      },
+      {
+        "path": "engine_revisions/e0017_python_flow_rc1/security_engine/rules/python_builtins.py",
+        "bytes": 3307,
+        "sha256": "ba1c87527464eb295a01fdda3a82ac90aaa3010cba0a59e240fd0cabf674d2c6"
+      },
+      {
+        "path": "engine_revisions/e0017_python_flow_rc1/security_engine/rules/python_dispatch.py",
+        "bytes": 35627,
+        "sha256": "f9b6b8b0f7ed7e8d5f10e4481aff458cbfad4e99f1800aaa1795e2f0ced0e5fc"
+      },
+      {
+        "path": "engine_revisions/e0017_python_flow_rc1/security_engine/rules/python_http.py",
+        "bytes": 31357,
+        "sha256": "11d6c0266c1f0546a422b94fa5f4b05555a966cea1cfb00f5c60f6ab4eadc2d3"
+      },
+      {
+        "path": "engine_revisions/e0017_python_flow_rc1/security_engine/rules/python_instances.py",
+        "bytes": 5565,
+        "sha256": "ed17c27893d1128037e9a39869370c2656748b460cb96de5f2f02aed88ec0e10"
+      }
+    ]
+  },
+  "production_members_sha256": "9d799b8898c2662a9c490d75d0a4975e2c98903e164cb849cf984c2b39db2b40",
+  "production_mapping": [
+    {
+      "archive_path": "engine_revisions/e0017_python_flow_rc1/security_engine/rules/engine.py",
+      "composition_path": "security_engine/rules/engine.py",
+      "role": "production",
+      "parent_sha256": "e1cefc735fc4131cffe0c582e6aa969d3bbacb678284acd82a289a3f861addc9"
+    },
+    {
+      "archive_path": "engine_revisions/e0017_python_flow_rc1/security_engine/rules/python_builtins.py",
+      "composition_path": "security_engine/rules/python_builtins.py",
+      "role": "production",
+      "parent_sha256": null
+    },
+    {
+      "archive_path": "engine_revisions/e0017_python_flow_rc1/security_engine/rules/python_dispatch.py",
+      "composition_path": "security_engine/rules/python_dispatch.py",
+      "role": "production",
+      "parent_sha256": "6481078594c23525bb671dc986d06f2acadded6ac0385f47a556f3b661f0b67c"
+    },
+    {
+      "archive_path": "engine_revisions/e0017_python_flow_rc1/security_engine/rules/python_http.py",
+      "composition_path": "security_engine/rules/python_http.py",
+      "role": "production",
+      "parent_sha256": "c0659f84d3bb82a005f12059036265b56769dacb92fc85d160f0d4af4ada9e8a"
+    },
+    {
+      "archive_path": "engine_revisions/e0017_python_flow_rc1/security_engine/rules/python_instances.py",
+      "composition_path": "security_engine/rules/python_instances.py",
+      "role": "production",
+      "parent_sha256": null
+    }
+  ],
+  "explicit_pack_inherited": [
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d145-primary-r1/rules/e-development-mechanisms/0.2.4-rc1/rules.json",
+      "bytes": 1917,
+      "sha256": "ddf0cc68c96ff58c8359d4399a7644cac76882508b2cf8bfd31ff9a8bbd0a1ec"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d145-primary-r1/rules/e-development-mechanisms/0.2.4-rc1/models.json",
+      "bytes": 23800,
+      "sha256": "939ac3361ea43d1ca1aff37f99c0ea1532d7ccc89135734e90354c341ef94190"
+    }
+  ],
+  "final_author": {
+    "count": 77,
+    "source_map": {
+      "path": "实施记录/引擎窗口/E0017_Python真实链路/准确源码轻量验证-final-author-01.json",
+      "bytes": 23427,
+      "sha256": "be42e6d8204a178a94812d7c2f48b78c97bf462360bec0cd746065a6960b3c56"
+    },
+    "run": {
+      "path": "实施记录/引擎窗口/E0017_Python真实链路/run-final-author-01.json",
+      "bytes": 1620,
+      "sha256": "1074df96b764e2726ddda1d7cc620168ae39a97d8f879af427e180b421fb58b7"
+    },
+    "log": {
+      "path": "实施记录/引擎窗口/E0017_Python真实链路/unit-final-author-01.log",
+      "bytes": 17193,
+      "sha256": "6acd601aaca8983a2fb48d57ffb145fd2ebf75b6f1b33e3548e3c6aa4e73e5c9"
+    }
+  },
+  "prior_E0016": {
+    "count": 140,
+    "source_map": {
+      "path": "实施记录/引擎窗口/E0017_Python真实链路/准确源码轻量验证-final-prior-E16-01.json",
+      "bytes": 25213,
+      "sha256": "bacf770fb2dd292cf8230a7a9b829f784230aa3f90023438ec2e05aeab4c4fb1"
+    },
+    "run": {
+      "path": "实施记录/引擎窗口/E0017_Python真实链路/run-final-prior-E16-01.json",
+      "bytes": 2241,
+      "sha256": "3f819e3b81d8464362302afd0123f065ada2ea4c160d55a4120a96205eedca28"
+    },
+    "log": {
+      "path": "实施记录/引擎窗口/E0017_Python真实链路/unit-final-prior-E16-01.log",
+      "bytes": 28982,
+      "sha256": "0c391a61446dd9ccf0cdcb930ac487f01ea2d0ee5b0cc2a3549140fafd7bfa06"
+    }
+  },
+  "prior_E0015": {
+    "count": 77,
+    "source_map": {
+      "path": "实施记录/引擎窗口/E0017_Python真实链路/准确源码轻量验证-prior-E15-01.json",
+      "bytes": 24698,
+      "sha256": "444dfa3ef85e74dc84e836962809becd3b8f138a84cf8ffc03f14beed5b16b90"
+    },
+    "run": {
+      "path": "实施记录/引擎窗口/E0017_Python真实链路/run-prior-E15-01.json",
+      "bytes": 1937,
+      "sha256": "e49f21ca1b3fb62c7ce0be2a94d4eaafd5591fd7e637fdcfdbd779d9038edbfe"
+    },
+    "log": {
+      "path": "实施记录/引擎窗口/E0017_Python真实链路/unit-prior-E15-01.log",
+      "bytes": 15709,
+      "sha256": "fc37f5079dc82de71c759e0c7edcca59359d5c280b1e505b40b5a231b48cd72f"
+    }
+  },
+  "native_counts": {
+    "positive": 4,
+    "normal": 4,
+    "unsupported_guard": 4
+  },
+  "retained_failures": [
+    {
+      "label": "integrated-01",
+      "run": {
+        "path": "实施记录/引擎窗口/E0017_Python真实链路/run-integrated-01.json",
+        "bytes": 1616,
+        "sha256": "a766331127ba9ebe1d185ae5303a8acb4c54ac50fcee46f9e5a5149628539a97"
+      },
+      "log": {
+        "path": "实施记录/引擎窗口/E0017_Python真实链路/unit-integrated-01.log",
+        "bytes": 11230,
+        "sha256": "cf1008b7f7cfd6b02243941a52c5fa5c62e00bc435860b83462a96331ef3338a"
+      },
+      "count": 47,
+      "failures": 1,
+      "errors": 0
+    },
+    {
+      "label": "namespace-01",
+      "run": {
+        "path": "实施记录/引擎窗口/E0017_Python真实链路/run-namespace-01.json",
+        "bytes": 1772,
+        "sha256": "fecbb0cc08dc0b1f76e1a86f841e666b6690b24686e65520a9b14abd8a0b2586"
+      },
+      "log": {
+        "path": "实施记录/引擎窗口/E0017_Python真实链路/unit-namespace-01.log",
+        "bytes": 20480,
+        "sha256": "338b228a32c9c975612d8b4ff2b8f2733f3949f365a634bce177edc150a27114"
+      },
+      "count": 34,
+      "failures": 2,
+      "errors": 0
+    },
+    {
+      "label": "parent-shape-01",
+      "run": {
+        "path": "实施记录/引擎窗口/E0017_Python真实链路/run-parent-shape-01.json",
+        "bytes": 1777,
+        "sha256": "1803d3321456c6f03f9df6a47f8270c7deb6e0db91a43b45f417975183693a49"
+      },
+      "log": {
+        "path": "实施记录/引擎窗口/E0017_Python真实链路/unit-parent-shape-01.log",
+        "bytes": 16237,
+        "sha256": "f8433ef2acfddf403ed8aa5ad5c0c838344f4ac5a97cf807f7f7d10bd5353bf0"
+      },
+      "count": 33,
+      "failures": 11,
+      "errors": 0
+    }
+  ]
+}

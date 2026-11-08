@@ -1,0 +1,53 @@
+{
+  "schema": "e-frozen-preflight-inputs/1",
+  "root": "C:\\Users\\hegua\\Documents\\ChatGPT\\测试",
+  "purpose": "G-EVIDENCE/G-RETEST frozen I3 wiring engineering only",
+  "worker": {
+    "path": "tools/native_i2_v1/worker.py",
+    "sha256": "bd78820dfa245bab123406d0f29423853033a780166e4c3f63f3e4c9bdf7f5bf",
+    "same_as_frozen_D120": true
+  },
+  "parent_manifest_sha256": "4f6e4125c59d3188e5da1cd1c4e17b4904f38ae9fcbaf028221203ba7a59c010",
+  "I3_manifest_sha256": "1e760cecd9494bb71dec62e42782081e2298725540bef7ffb5d9c248efff0a77",
+  "I3_archive_sha256": "43984aea0e3547480e8f03ff860e1350b9c9e32844d1b4157f4119c291306adf",
+  "files": [
+    {
+      "path": "tests/verification/security_engine_v2/e0009/__init__.py",
+      "bytes": 89,
+      "sha256": "f0f10dfe03bb2c4fa9407c09fae1c35fbd2d3382c6c789ef51f6eab6b6b4a86a"
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0009/frozen_projection.py",
+      "bytes": 5267,
+      "sha256": "13666018fbb55acd3cf11694921af9ff6c21ae13843d7c7414c6366ed69be9c6"
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0009/check_frozen_wiring.py",
+      "bytes": 4687,
+      "sha256": "573d33755474589fc28a5d12ff86004cc19acba43d3e71da15587c8b330f5bcb"
+    },
+    {
+      "path": "runtime/e0009-i3-host/preflight-01/result.json",
+      "bytes": 18975,
+      "sha256": "f369775dbae1d1a0540a93a7821282186273d7008dbdfc1f3895b62de753fb3a"
+    },
+    {
+      "path": "runtime/e0009-i3-host/preflight-01/process.json",
+      "bytes": 716,
+      "sha256": "3a3e399dbbb35eb15d574fb1e52ee4944a30a7beade867f61ea02a3c8c6a6b7f"
+    },
+    {
+      "path": "runtime/e0009-i3-host/preflight-01/stdout-stderr.log",
+      "bytes": 630,
+      "sha256": "8d308080a1c3bc51e6bb8b23d9035d8f808ca231a69ef56e9c665f9ea809d0fa"
+    }
+  ],
+  "loaded_frozen_modules": 70,
+  "controls_passed": 3,
+  "actual_lowering_state": "blocked",
+  "analysis_cases_executed": 0,
+  "algorithm_changes": [],
+  "runtime_guard_modified": false,
+  "native_acceptance": false,
+  "no_direct_lowerer_fallback": true
+}

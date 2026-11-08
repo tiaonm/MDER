@@ -1,0 +1,11 @@
+"""原创阅读目录资料；只作为静态输入，不实际打开文件。"""
+
+
+class PrintedEntry:
+    def preview(current, envelope):
+        return "Printed reading index"
+
+
+class DigitalEntry:
+    def preview(current, envelope):
+        return open(envelope.params["note"][0])

@@ -1,0 +1,1303 @@
+--- D146-R3/security_engine/rules/bindings.py
++++ engine_revisions/e0020_parameter_identity_rc1/security_engine/rules/bindings.py
+@@ -516,6 +516,10 @@
+     def transform(self):
+         from .parameter_bindings import MODEL as PARAMETER_MODEL, ParameterBindings
+         parameter_bindings = ParameterBindings(self)
++        from .python_slots import SlotBindings
++        from .library_bindings import LibraryBindings
++        slot_bindings = SlotBindings(self)
++        library_bindings = LibraryBindings(self, slot_bindings)
+ 
+         def closed_capture(value, consumer, scope, seen=()):
+             """只重求获准纯标量初始化；静态const索引本身不证明任意call纯。"""
+@@ -589,6 +593,19 @@
+                 # an arbitrary unbound global. Operations on it remain unknown
+                 # unless separately modelled (filter/save/construct may throw).
+                 return replace(value, kind='rule_object', name='django.model')
++            if fn.language == 'python':
++                # 私有运算协议保留原顺序各求一次；未知比较仍沿原副作用路径。
++                comparisons = {'Eq', 'NotEq', 'Lt', 'LtE', 'Gt', 'GtE', 'Is', 'IsNot', 'In', 'NotIn'}
++                operators = value.labels if value.kind == 'compare_chain' else (value.name,)
++                if (value.kind in ('binary', 'compare_chain') and len(value.args) >= 2
++                        and len(operators) == len(value.args) - 1 and all(op in comparisons for op in operators)):
++                    return replace(value, kind='rule_python_compare', name='', labels=operators,
++                                   args=tuple(expr(argument, fn) for argument in value.args))
++                if (value.kind == 'call' and len(value.args) == 1 and value.args[0].kind == 'field'
++                        and value.args[0].name == 'keys' and len(value.args[0].args) == 1
++                        and parameter_bindings.container(value.args[0].args[0], fn)):
++                    return replace(value, kind='rule_parameter_keys', name='', labels=(),
++                                   args=(expr(value.args[0].args[0], fn),))
+             if not guard and fn.language == 'python':
+                 access = parameter_bindings.access(value, fn)
+                 if access is not None:
+@@ -613,6 +630,17 @@
+                     # 已有运行值，不重放initializer或把重赋后的值重新铸为新参数容器。
+                     return replace(value, kind='rule_parameter_container', name='', atom=None,
+                                    args=(expr(value, fn, guard=True),), labels=('parse_qs', container_identity))
++            if fn.language == 'python':
++                # guard也只按已证plain/stdlib身份读值；不重复执行字段初始化或目标函数。
++                plan = library_bindings.plan(value, fn) or slot_bindings.plan(value, fn)
++                if plan is not None:
++                    self.entry_conditions.setdefault(fn.id, set()).update(plan.conditions)
++                    if plan.kind == 'rule_library_value' and plan.labels == ('library-v1', 'morsel_value'):
++                        # 当前只闭合Cookie成功值为内建str的协议，未建立内容source映射；
++                        # 将这一限制保在已有公开gap投影，不能把无具名候选说成安全。
++                        self.usage_gaps.append((value.origin, fn.id, value.id, 'cookie_content_provenance_unresolved'))
++                    return replace(value, kind=plan.kind, name=plan.name, labels=plan.labels, atom=plan.atom,
++                                   args=tuple(expr(argument, fn) for argument in plan.arguments))
+             if not guard and value.kind in ('field', 'optional_field', 'call'):
+                 target = self.qualify(value.args[0], fn, scope) if value.kind == 'call' and value.args else self.qualify(value, fn, scope)
+                 model = self.catalogue.resolve(fn.language, target or '', roles={'source'})
+--- D146-R3/security_engine/rules/engine.py
++++ engine_revisions/e0020_parameter_identity_rc1/security_engine/rules/engine.py
+@@ -52,6 +52,15 @@
+         if not self.normal:
+             # 规则专用节点也必须遵守已发生的确定异常，不能造来源/模型值复活正常路径。
+             return super().eval(expr, depth)
++        if self.fn.language == 'python':
++            # 各私有协议独立核实际值/状态，失败保原未知效果，不清points或escape。
++            from .slot_values import evaluate_slot
++            from .parameter_ops import evaluate_parameter_ops
++            from .library_values import evaluate_library
++            for evaluator in (evaluate_slot, evaluate_parameter_ops, evaluate_library):
++                value = evaluator(self, expr, depth)
++                if value is not None:
++                    return value
+         if expr.kind in ('rule_parameter_container', 'rule_parameter_access'):
+             # 只消费绑定器注入的已证查询参数节点；getter默认与逐层索引的正常/异常
+             # 分支由受限纯核处理，不把普通dict/headers或未知对象统一转成字符串。
+--- D146-R3/security_engine/rules/library_bindings.py
++++ engine_revisions/e0020_parameter_identity_rc1/security_engine/rules/library_bindings.py
+@@ -0,0 +1,333 @@
++"""必要stdlib普通值协议的静态证明；不执行库、不增加正式模型或按项目命名。"""
++from dataclasses import dataclass
++
++from security_engine.semantics.ir import stable_id
++
++
++@dataclass(frozen=True)
++class LibraryPlan:
++    kind: str
++    arguments: tuple
++    labels: tuple
++    name: str = ''
++    atom: object = None
++    conditions: tuple = ()
++
++
++class LibraryBindings:
++    def __init__(self, bindings, slots):
++        self.b, self.h, self.slots = bindings, bindings.python_http, slots
++        self.integrity, self.cli_facts = {}, None
++        from .xml_scalar_fields import XmlScalarFields
++        self.xml_fields = XmlScalarFields(bindings, slots)
++
++    def _root(self, expression):
++        while expression.kind == 'field' and expression.args:
++            expression = expression.args[0]
++        return expression
++
++    def _imported_root(self, expression, fn, package):
++        root, owner, seen = expression, fn, set()
++        # alias=http.cookies之类解析后仍是field；必须再次剥字段并追别名，
++        # 直到真实import单元，不能因别名解析结果不是name就漏掉模块逃逸。
++        for _ in range(16):
++            key = (owner.id, root.id)
++            if key in seen:
++                return False
++            seen.add(key)
++            plain = self._root(root)
++            resolved, next_owner = self._alias(plain, owner)
++            if resolved is plain:
++                root, owner = plain, next_owner
++                break
++            root, owner = resolved, next_owner
++        if root.kind != 'name':
++            return False
++        cell = self.b.resolver.cell(owner.id, root.name, self.b.scopes.get(root.id, owner.id))
++        spec = self.b.imports.get(cell)
++        return spec is not None and (spec.module or '').split('.')[0] == package
++
++    def intact_library(self, target):
++        """源码内同包、模块成员写/动态setattr或模块传出，均不沿stdlib标签猜协议。"""
++        if target in self.integrity:
++            return self.integrity[target]
++        first = target.split('.')[0]
++        if any(path == first + '.py' or path.startswith(first + '/') for path in self.b.units):
++            self.integrity[target] = False
++            return False
++        good = True
++        for fn in self.b.program.functions:
++            if fn.language != 'python':
++                continue
++            for statement in self.b.statements(fn.body):
++                self.b.budget.poll()
++                for assigned in statement.targets:
++                    if assigned.kind == 'field':
++                        role = self.b.qualify(self._root(assigned), fn) or ''
++                        # http.server.request等是内部实例角色，不是stdlib模块；普通
++                        # 请求字段写不能被误当http模块monkeypatch。
++                        if (role == first or role.startswith(first + '.')) and self._imported_root(assigned, fn, first):
++                            good = False
++                for value in self.h._expressions(statement):
++                    if value.kind != 'call' or not value.args:
++                        continue
++                    for argument in value.args[1:]:
++                        role = self.b.qualify(argument, fn) or ''
++                        # 受同一写入门保护的os.name是内建str值，不携模块身份；
++                        # 将该值传给open/print不等于把os模块或可变函数对象传出。
++                        if ((role == first or role.startswith(first + '.')) and role != 'os.name'
++                                and self._imported_root(argument, fn, first)):
++                            good = False
++        self.integrity[target] = good
++        return good
++
++    def _alias(self, expression, fn, seen=frozenset()):
++        if expression.kind != 'name' or len(seen) >= 16:
++            return expression, fn
++        cell = self.b.resolver.cell(fn.id, expression.name, self.b.scopes.get(expression.id, fn.id))
++        rows = self.b.definitions.get(cell, ())
++        if (cell in seen or len(rows) != 1 or rows[0][0] not in ('assign', 'declare')
++                or rows[0][1] is None):
++            return expression, fn
++        return self._alias(rows[0][1], self.b.functions[rows[0][2]], seen | {cell})
++
++    def cookie_role(self, expression, fn, seen=frozenset()):
++        """仅精确SimpleCookie构造/唯一普通__init__字段与它的item/value链。"""
++        if expression is None or len(seen) >= 16:
++            return None
++        key = (fn.id, expression.id)
++        if key in seen:
++            return None
++        seen = seen | {key}
++        resolved, owner = self._alias(expression, fn)
++        if resolved is not expression:
++            return self.cookie_role(resolved, owner, seen)
++        if expression.kind == 'call' and len(expression.args) == 1:
++            target = self.b.qualify(expression.args[0], fn)
++            if target == 'http.cookies.SimpleCookie' and self.intact_library(target):
++                return target
++        if expression.kind != 'field' or not expression.args:
++            return None
++        field = self.h._field(expression)
++        if not expression.name and len(expression.args) == 2:
++            if self.cookie_role(expression.args[0], fn, seen) == 'http.cookies.SimpleCookie':
++                return 'http.cookies.Morsel'
++        if field == 'value' and self.cookie_role(expression.args[0], fn, seen) == 'http.cookies.Morsel':
++            return 'str'
++        classes = self.h.dispatch.request_classes(expression.args[0], fn) if self.h.dispatch else ()
++        if not classes or not field or not self.h.request_field_intact(expression.args[0], field, expression, fn):
++            return None
++        for identity in classes:
++            rows = self.h.field_writes.get((identity, field), ())
++            if len(rows) != 1:
++                return None
++            value, fid, _statement = rows[0]
++            owner = self.b.functions[fid]
++            if (owner.name != '__init__' or value.kind != 'call' or len(value.args) != 1
++                    or self.b.qualify(value.args[0], owner) != 'http.cookies.SimpleCookie'
++                    or not self.intact_library('http.cookies.SimpleCookie')):
++                return None
++        return 'http.cookies.SimpleCookie'
++
++    def _parser(self, expression, fn):
++        value, owner = self._alias(expression, fn)
++        if (owner.id != fn.id or value.kind != 'call' or not value.args
++                or self.b.qualify(value.args[0], owner) != 'argparse.ArgumentParser'
++                or not self.intact_library('argparse.ArgumentParser')):
++            return None
++        labels = value.labels or ('',) * (len(value.args) - 1)
++        if (len(labels) != len(value.args) - 1
++                or any(label not in ('prog', 'description', 'epilog', 'add_help', 'allow_abbrev') for label in labels)
++                or any(arg.kind != 'literal' or not arg.atom or arg.atom[0] not in ('str', 'bool')
++                       for arg in value.args[1:])):
++            return None
++        return value.id
++
++    @staticmethod
++    def _argument(call, label):
++        labels = call.labels or ('',) * (len(call.args) - 1)
++        if len(labels) != len(call.args) - 1 or labels.count(label) != 1:
++            return None
++        return call.args[1 + labels.index(label)]
++
++    def _default_builtin(self, expression, fn):
++        if expression is None:
++            return True
++        if expression.kind == 'literal':
++            return bool(expression.atom and expression.atom[0] in ('int', 'str'))
++        # argparse仅对字符串default应用type；未知任意对象default不自动变成int。
++        if (expression.kind == 'call' and len(expression.args) in (2, 3)
++                and self.b.qualify(expression.args[0], fn) == 'os.getenv'
++                and self.intact_library('os.getenv') and not any(expression.labels)):
++            # getenv无fallback可返回None，argparse不会把这个None自动转换为int。
++            return len(expression.args) == 3 and self._default_builtin(expression.args[2], fn)
++        return False
++
++    def _choices_builtin(self, expression, fn):
++        # 自定义choices可能执行__contains__/迭代协议；只承认有限内建整数值。
++        if expression is None:
++            return True
++        if expression.kind in ('array', 'set'):
++            values = expression.args
++        elif (expression.kind == 'call' and 2 <= len(expression.args) <= 4
++                and expression.args[0].kind == 'name' and expression.args[0].name == 'range'
++                and self.b.resolver.cell(fn.id, 'range').startswith('external#') and not any(expression.labels)):
++            values = expression.args[1:]
++        else:
++            return False
++        return bool(values) and len(values) <= 128 and all(value.kind == 'literal' and value.atom
++            and value.atom[0] == 'int' and type(value.atom[1]) is int and value.atom[1].bit_length() <= 128
++            for value in values)
++
++    def _namespace_type(self, expression, fn):
++        if expression.kind != 'field' or not expression.name or not expression.args:
++            return None
++        namespace, owner = self._alias(expression.args[0], fn)
++        if (namespace.kind != 'call' or len(namespace.args) != 1
++                or namespace.args[0].kind != 'field' or namespace.args[0].name != 'parse_args'):
++            return None
++        parser = namespace.args[0].args[0]
++        identity = self._parser(parser, owner)
++        if identity is None:
++            return None
++        direct_calls = {statement.expressions[0].id for statement in owner.body
++                        if statement.kind == 'eval' and len(statement.expressions) == 1}
++        direct_parse = any(statement.kind in ('assign', 'declare') and len(statement.expressions) == 1
++                           and statement.expressions[0].id == namespace.id for statement in owner.body)
++        if not direct_parse:
++            return None
++        use = expression.origin.point('start_byte')
++        for statement in self.b.statements(owner.body):
++            before = statement.origin.point('end_byte')
++            if type(use) is not int or type(before) is not int:
++                return None
++            if before > use:
++                continue
++            for target in statement.targets:
++                if target.kind == 'field' and target.args:
++                    root, _ = self._alias(self._root(target), owner)
++                    if root.id == namespace.id:
++                        return None  # Namespace普通字段先行覆写不能继承parse_args旧类型。
++            for call in self.h._expressions(statement):
++                if call.kind == 'call' and any(self._alias(arg, owner)[0].id == namespace.id for arg in call.args[1:]):
++                    return None  # Namespace传给未知协议后不再由原parser标签担保字段类型。
++        rows, escaped = [], False
++        for statement in self.b.statements(owner.body):
++            for call in self.h._expressions(statement):
++                self.b.budget.poll()
++                if call.kind != 'call' or not call.args:
++                    continue
++                callee = call.args[0]
++                if callee.kind == 'field' and callee.args and self._parser(callee.args[0], owner) == identity:
++                    if callee.name not in ('add_argument', 'parse_args'):
++                        escaped = True
++                    if callee.name == 'add_argument':
++                        rows.append(call)
++                if any(self._parser(arg, owner) == identity for arg in call.args[1:] if arg.kind == 'name'):
++                    escaped = True
++        selected = []
++        for row in rows:
++            positional = [arg for arg, label in zip(row.args[1:], row.labels or ('',) * (len(row.args) - 1)) if not label]
++            if not positional or any(p.kind != 'literal' or not p.atom or p.atom[0] != 'str' for p in positional):
++                return None
++            names = [p.atom[1] for p in positional]
++            explicit = self._argument(row, 'dest')
++            dest = explicit.atom[1] if explicit is not None and explicit.kind == 'literal' and explicit.atom and explicit.atom[0] == 'str' else None
++            if explicit is not None and dest is None:
++                return None
++            long = next((name for name in names if name.startswith('--')), None)
++            dest = dest or (long[2:].replace('-', '_') if long else None)
++            if dest != expression.name:
++                continue
++            before, after = row.origin.point('end_byte'), namespace.origin.point('start_byte')
++            if row.id not in direct_calls or type(before) is not int or type(after) is not int or before > after:
++                return None  # 条件注册或parse_args之后的注册不能反向证明已有Namespace。
++            converter = self._argument(row, 'type')
++            default, required = self._argument(row, 'default'), self._argument(row, 'required')
++            required_true = (required is not None and required.kind == 'literal' and required.atom == ('bool', True))
++            if (converter is None or converter.kind != 'name' or converter.name != 'int'
++                    or not self.b.resolver.cell(owner.id, 'int').startswith('external#')
++                    or self._argument(row, 'action') is not None or self._argument(row, 'nargs') is not None
++                    or self._argument(row, 'const') is not None
++                    or (default is None and not required_true)
++                    or not self._default_builtin(default, owner)
++                    or not self._choices_builtin(self._argument(row, 'choices'), owner)):
++                return None
++            selected.append(row)
++        if escaped or len(selected) != 1:
++            return None
++        return 'int'
++
++    def _cli(self):
++        if self.cli_facts is not None:
++            return self.cli_facts
++        facts, ambiguous = {}, set()
++        for fn in self.b.program.functions:
++            if fn.language != 'python':
++                continue
++            for statement in self.b.statements(fn.body):
++                self.b.budget.poll()
++                if len(statement.targets) != 1:
++                    continue
++                target = statement.targets[0]
++                if target.kind != 'field' or not target.name or not target.args:
++                    continue
++                owner = target.args[0]
++                handler = None
++                if owner.kind == 'field' and owner.name == 'RequestHandlerClass' and owner.args:
++                    server, server_fn = self._alias(owner.args[0], fn)
++                    if server.kind == 'call' and len(server.args) >= 3 and server_fn.id == fn.id:
++                        server_cls = self.h.class_of(server.args[0], fn)
++                        external = self.b.qualify(server.args[0], fn)
++                        valid_server = (self.h.family(server_cls) == 'server' if server_cls in self.h.classes
++                            else external in ('http.server.HTTPServer', 'http.server.ThreadingHTTPServer'))
++                        if valid_server:
++                            handler = self.h.class_of(server.args[2], fn)
++                elif owner.kind == 'name':
++                    handler = self.h.class_of(owner, fn)
++                if handler not in self.h.classes:
++                    continue
++                key = (handler, target.name)
++                typ = (self._namespace_type(statement.expressions[0], fn)
++                       if statement.kind == 'assign' and len(statement.expressions) == 1 else None)
++                if typ is None or key in facts:
++                    ambiguous.add(key)
++                else:
++                    facts[key] = typ
++        self.cli_facts = {key: value for key, value in facts.items() if key not in ambiguous}
++        return self.cli_facts
++
++    def plan(self, expression, fn):
++        if fn.language != 'python':
++            return None
++        if expression.kind == 'field' and expression.args:
++            role = self.cookie_role(expression, fn)
++            if role == 'http.cookies.SimpleCookie' and expression.name:
++                return self.slots.create_plan(expression, fn, mode='object', role=role)
++            if not expression.name and len(expression.args) == 2 and role == 'http.cookies.Morsel':
++                return LibraryPlan('rule_library_value', expression.args, ('library-v1', 'cookie_item'))
++            if expression.name == 'value' and role == 'str':
++                return LibraryPlan('rule_library_value', expression.args, ('library-v1', 'morsel_value'))
++            classes = self.h.dispatch.request_classes(expression.args[0], fn) if self.h.dispatch else ()
++            if classes and expression.name:
++                kinds = {self._cli().get((identity, expression.name)) for identity in classes}
++                if len(kinds) == 1 and None not in kinds:
++                    return self.slots.create_plan(expression, fn, mode='scalar', role=next(iter(kinds)))
++            if self.b.qualify(expression, fn) == 'os.name' and self.intact_library('os.name'):
++                return LibraryPlan('rule_library_value', expression.args, ('library-v1', 'os_name'))
++            metadata = self.xml_fields.plan(expression, fn)
++            if metadata is not None:
++                return metadata
++        if expression.kind != 'call' or not expression.args or any(expression.labels):
++            return None
++        target = self.b.qualify(expression.args[0], fn)
++        if target == 're.sub' and len(expression.args) == 4 and self.intact_library(target):
++            return LibraryPlan('rule_library_value', (self._root(expression.args[0]), *expression.args[1:]),
++                               ('library-v1', 're_sub'))
++        if target == 'http.cookies.SimpleCookie' and len(expression.args) == 1 and self.intact_library(target):
++            return LibraryPlan('rule_library_value', (self._root(expression.args[0]),), ('library-v1', 'cookie_new'))
++        callee = expression.args[0]
++        if (callee.kind == 'field' and callee.name == 'load' and len(expression.args) == 2
++                and self.cookie_role(callee.args[0], fn) == 'http.cookies.SimpleCookie'):
++            return LibraryPlan('rule_library_value', (callee.args[0], expression.args[1]), ('library-v1', 'cookie_load'))
++        return None
+--- D146-R3/security_engine/rules/library_values.py
++++ engine_revisions/e0020_parameter_identity_rc1/security_engine/rules/library_values.py
+@@ -0,0 +1,106 @@
++"""已证明stdlib协议的受限值效果：只计算抽象值，不调用正则/CLI/HTTP实现。"""
++from dataclasses import replace
++
++from security_engine.semantics.domain import Atom, HeapObject, Value
++from security_engine.semantics.ir import stable_id
++from security_engine.semantics.transfer import combine
++
++
++def _str(value):
++    return value.types == frozenset(('str',)) and not value.points and not value.functions
++
++
++def _cookie(evaluator, value, role):
++    if (value.types != frozenset(('object', role)) or value.functions or not value.points
++            or '*' in value.points or len(value.points) > evaluator.bounds.points_to):
++        return False
++    heap = dict(evaluator.state.heap)
++    if role.endswith('Morsel') and not any(address.startswith('cookie_morsel.') for address in value.points):
++        return False
++    for address in value.points:
++        evaluator.budget.poll()
++        if not address.startswith(('plain_slot_object.', 'cookie_object.', 'cookie_morsel.')):
++            return False
++        obj = heap.get(address)
++        if obj is None or not obj.plain or obj.escaped or obj.unknown_field is not None or obj.fields:
++            return False
++    return True
++
++
++def _object(evaluator, expression, role, parent_addresses=()):
++    # 同站点继承的脏对象不重置；Morsel地址同时关联原jar，不能换id洗净。
++    address = stable_id('cookie_object' if role.endswith('SimpleCookie') else 'cookie_morsel',
++                        expression.id, *sorted(parent_addresses))
++    previous = dict(evaluator.state.heap).get(address)
++    if previous is not None and (not previous.plain or previous.escaped or previous.unknown_field is not None or previous.fields):
++        return evaluator.unknown_effect('cookie_runtime_identity_or_escape_unknown')
++    if previous is None:
++        evaluator.state = evaluator.state.object(address, HeapObject(plain=True, singleton=False))
++    points = frozenset((address, *parent_addresses))
++    if len(points) > evaluator.bounds.points_to:
++        return evaluator.unknown_effect('cookie_alias_points_widened')
++    return Value(points=points, types=frozenset(('object', role)))
++
++
++def evaluate_library(evaluator, expression, depth=0):
++    """只消费绑定器证明的私有节点；未知实参仍走原副作用路径，不宽松转字符串。"""
++    if (expression.kind != 'rule_library_value' or evaluator.fn.language != 'python'
++            or not evaluator.normal):
++        return None
++    labels = expression.labels
++    mode = labels[1] if len(labels) == 2 and labels[0] == 'library-v1' else None
++    counts = {'os_name': 1, 'cookie_new': 1, 'cookie_item': 2, 'morsel_value': 1,
++              'cookie_load': 2, 're_sub': 4}
++    values, roots = [], []
++    for argument in expression.args:
++        values.append(evaluator.eval(argument, depth + 1)); roots.append(argument.id)
++        if not evaluator.normal:
++            return evaluator.record(expression, Value.unknown('library_argument_raised'), roots)
++    if mode not in counts or len(values) != counts[mode]:
++        return evaluator.record(expression, evaluator.unknown_effect('library_protocol_shape_unknown', values), roots)
++    if mode == 'os_name':
++        # 不读取宿主os.name；本引擎ABI支持的CPython平台两种结果都保留。
++        value = Value(constants=frozenset((Atom('str', 'posix'), Atom('str', 'nt'))), types=frozenset(('str',)))
++    elif mode == 'cookie_new':
++        evaluator.may_raise('stdlib_cookie_normal_construction_assumed')
++        value = _object(evaluator, expression, 'http.cookies.SimpleCookie')
++    elif mode == 'cookie_item':
++        jar, key = values
++        if not _cookie(evaluator, jar, 'http.cookies.SimpleCookie') or not _str(key):
++            value = evaluator.unknown_effect('cookie_item_receiver_or_key_unknown', values)
++        else:
++            # 内容存在与否不是类型证明：普通成功item才返回Morsel，缺键异常独立保留。
++            evaluator.may_raise('cookie_key_may_be_missing')
++            value = _object(evaluator, expression, 'http.cookies.Morsel', jar.points)
++            value = replace(value, sources=jar.sources | {'*'},
++                            unknowns=value.unknowns | {'cookie_content_provenance_unresolved'})
++    elif mode == 'morsel_value':
++        if not _cookie(evaluator, values[0], 'http.cookies.Morsel'):
++            value = evaluator.unknown_effect('cookie_morsel_identity_or_escape_unknown', values)
++        else:
++            # 本轮只闭合成功值的内建类型；不把cookie内容未建模说成无来源或安全。
++            value = Value(sources=values[0].sources | {'*'}, types=frozenset(('str',)),
++                          unknowns=values[0].unknowns | {'cookie_content_provenance_unresolved'})
++    elif mode == 'cookie_load':
++        if not _cookie(evaluator, values[0], 'http.cookies.SimpleCookie') or not _str(values[1]):
++            value = evaluator.unknown_effect('cookie_load_protocol_unknown', values)
++        else:
++            # 精确SimpleCookie加载字符串只改本jar内容，不改变其成功item为Morsel的协议；
++            # 解析失败仍可发生，不执行load、也不声明任一key必存在。
++            evaluator.may_raise('cookie_load_may_raise')
++            value = Value.literal('null', None)
++    else:
++        _guard, pattern, replacement, text = values
++        constant_strings = lambda item: (item.constants is not None and bool(item.constants)
++            and len(item.constants) <= evaluator.bounds.constants
++            and all(atom.kind == 'str' and type(atom.value) is str and len(atom.value) <= 4096
++                    for atom in item.constants))
++        if (not all(_str(item) for item in (pattern, replacement, text))
++                or not constant_strings(pattern) or not constant_strings(replacement)):
++            # callable replacement、自定义pattern/bytes、未知receiver继续不透明，不能借名跳过。
++            value = evaluator.unknown_effect('regex_sub_protocol_unknown', values[1:])
++        else:
++            evaluator.may_raise('regex_sub_may_raise')
++            combined = combine((pattern, replacement, text), evaluator.bounds)
++            value = replace(combined, constants=None, types=frozenset(('str',)), guarantees=frozenset())
++    return evaluator.record(expression, value, roots)
+--- D146-R3/security_engine/rules/parameter_ops.py
++++ engine_revisions/e0020_parameter_identity_rc1/security_engine/rules/parameter_ops.py
+@@ -0,0 +1,243 @@
++"""已证参数字典只读操作与Python内建比较；不执行项目对象协议。"""
++from dataclasses import replace
++import math
++
++from security_engine.semantics.domain import Atom, HeapObject, Value
++from security_engine.semantics.ir import stable_id
++from security_engine.semantics.transfer import binary
++from .parameter_values import MAP_TYPES, _intact_map
++
++
++VIEW_TYPES = frozenset(('object', 'python.parameter_keys_view'))
++SCALARS = frozenset(('int', 'float', 'bool', 'null', 'str', 'bytes'))
++NUMBERS = frozenset(('int', 'float', 'bool'))
++OPS = frozenset(('Eq', 'NotEq', 'Lt', 'LtE', 'Gt', 'GtE', 'Is', 'IsNot', 'In', 'NotIn'))
++
++
++def _bool(values, constants=None, reason=None):
++    # 比较是控制依赖，不把参与比较的请求source伪装为布尔结果的数据来源。
++    unknowns = frozenset(reason for value in values for reason in value.unknowns)
++    if reason:
++        unknowns |= {reason}
++    return Value(constants=constants, types=frozenset(('bool',)), unknowns=unknowns)
++
++
++def _scalar(value):
++    return bool(value.types) and value.types <= SCALARS and not value.points and not value.functions
++
++
++def _atoms(value, bounds):
++    if not value.constants or len(value.constants) > bounds.constants:
++        return None
++    types = {'int': int, 'float': float, 'bool': bool, 'null': type(None), 'str': str, 'bytes': bytes}
++    for atom in value.constants:
++        if atom.kind not in types or type(atom.value) is not types[atom.kind]:
++            return None
++        if atom.kind in ('str', 'bytes') and len(atom.value) > 4096:
++            return None
++        if atom.kind == 'int' and atom.value.bit_length() > 4096:
++            return None
++        if atom.kind == 'float' and not math.isfinite(atom.value):
++            return None
++    return tuple(value.constants)
++
++
++def _set_of_strings(evaluator, value):
++    # 父transfer的内建set使用plain=False；只认本引擎allocation地址及全部内建str元素，
++    # 不把任意不可见set、用户hash/eq或被扰动的集合当作纯比较。
++    if (value.types != frozenset(('set',)) or value.functions or not value.points or '*' in value.points
++            or len(value.points) > evaluator.bounds.points_to):
++        return False
++    heap = dict(evaluator.state.heap)
++    for address in value.points:
++        evaluator.budget.poll()
++        obj = heap.get(address)
++        if (not address.startswith('allocation.') or obj is None or obj.plain or obj.escaped
++                or obj.unknown_field is not None or len(obj.fields) > evaluator.bounds.fields):
++            return False
++        names = sorted((name for name, _ in obj.fields if name.isdecimal()), key=int)
++        if names != [str(index) for index in range(len(obj.fields))]:
++            return False
++        for _name, member in obj.fields:
++            atoms = _atoms(member, evaluator.bounds)
++            if (member.types != frozenset(('str',)) or member.points or member.functions
++                    or atoms is None or any(atom.kind != 'str' for atom in atoms)):
++                return False
++    return True
++
++
++def _keys_intact(evaluator, value):
++    if (value.types != VIEW_TYPES or value.functions or not value.points or '*' in value.points
++            or len(value.points) > evaluator.bounds.points_to):
++        return False
++    heap, markers, maps = dict(evaluator.state.heap), [], set()
++    for address in value.points:
++        if address.startswith('parameter_keys.'):
++            markers.append(address)
++        elif address.startswith('parameter_map.'):
++            maps.add(address)
++        else:
++            return False
++    if not markers or not maps:
++        return False
++    reached = set()
++    for address in markers:
++        evaluator.budget.poll()
++        obj = heap.get(address)
++        if (obj is None or not obj.plain or obj.escaped or obj.unknown_field is not None
++                or len(obj.fields) != 1 or obj.fields[0][0] != '$map'):
++            return False
++        source = obj.fields[0][1]
++        if not _intact_map(evaluator, source) or not source.points <= maps:
++            return False
++        reached.update(source.points)
++    return reached == maps
++
++
++def _fallback(evaluator, op, left, right):
++    # 不支持的真实值仍沿旧运算/副作用，不重放任何已求值表达式，不给自定义对象免疫。
++    value = binary(op, left, right, 'python', evaluator.bounds)
++    if value.unknowns:
++        value = evaluator.unknown_effect('operator_effect_unknown', (value,))
++    return value
++
++
++def _comparison(evaluator, op, left, right):
++    values = (left, right)
++    if op in ('Is', 'IsNot'):
++        # Python身份运算不可重载；不根据int/str常量或分配site猜宿主intern身份。
++        a, b = _atoms(left, evaluator.bounds), _atoms(right, evaluator.bounds)
++        constants = None
++        if a and b and all(atom.kind in ('null', 'bool') for atom in (*a, *b)):
++            constants = frozenset(Atom('bool', (x.value is y.value) != (op == 'IsNot')) for x in a for y in b)
++        return _bool(values, constants)
++    if op in ('In', 'NotIn') and _intact_map(evaluator, right) and _scalar(left):
++        # parse_qs只含内建字符串键，内建不可变键的查找不调用项目__contains__/hash。
++        # 具体字符串是否存在仍未知；有限非字符串标量则确定缺失。
++        atoms = _atoms(left, evaluator.bounds)
++        absent = atoms is not None and all(atom.kind != 'str' for atom in atoms)
++        constants = frozenset((Atom('bool', op == 'NotIn'),)) if absent else None
++        return _bool(values, constants)
++    if op in ('Eq', 'NotEq') and ((_keys_intact(evaluator, left) and _set_of_strings(evaluator, right))
++                                  or (_keys_intact(evaluator, right) and _set_of_strings(evaluator, left))):
++        # 这里只承诺两边均为内建键集合；未知请求键不能据期待集合推成真。
++        return _bool(values)
++    if not _scalar(left) or not _scalar(right):
++        return _fallback(evaluator, op, left, right)
++    if op not in OPS:
++        return _fallback(evaluator, op, left, right)
++    valid, invalid = False, False
++    for a in left.types:
++        for b in right.types:
++            evaluator.budget.poll()
++            allowed = (op in ('Eq', 'NotEq') or
++                       op in ('Lt', 'LtE', 'Gt', 'GtE') and (a in NUMBERS and b in NUMBERS or a == b and a in ('str', 'bytes')) or
++                       op in ('In', 'NotIn') and (a == b == 'str' or b == 'bytes' and a in ('bytes', 'int', 'bool')))
++            valid |= allowed
++            invalid |= not allowed
++    if invalid:
++        evaluator.may_raise('python_comparison_type_error', certain=not valid)
++    if not valid or not evaluator.normal:
++        return Value.unknown('python_comparison_type_error')
++    a, b = _atoms(left, evaluator.bounds), _atoms(right, evaluator.bounds)
++    results, errors = set(), set()
++    if a is not None and b is not None:
++        for x in a:
++            for y in b:
++                evaluator.budget.poll()
++                av, bv = x.value, y.value
++                try:
++                    result = (av == bv if op == 'Eq' else av != bv if op == 'NotEq' else
++                              av < bv if op == 'Lt' else av <= bv if op == 'LtE' else
++                              av > bv if op == 'Gt' else av >= bv if op == 'GtE' else
++                              av in bv if op == 'In' else av not in bv)
++                    results.add(Atom('bool', result))
++                except TypeError:
++                    errors.add('python_comparison_type_error')
++                except ValueError:
++                    errors.add('python_comparison_value_error')
++        for reason in sorted(errors):
++            evaluator.may_raise(reason, certain=not results)
++        if not evaluator.normal:
++            return Value.unknown('python_comparison_abrupt')
++        constants = frozenset(results) if len(results) <= evaluator.bounds.constants else None
++        return _bool(values, constants)
++    if op in ('In', 'NotIn') and 'bytes' in right.types and left.types & NUMBERS:
++        evaluator.may_raise('python_comparison_value_error')  # 未知字节整数可能超出0..255。
++    return _bool(values)
++
++
++def _chain(evaluator, expression, left, index, depth, parents):
++    evaluator.budget.poll(depth=depth)
++    argument = expression.args[index + 1]
++    right = evaluator.eval(argument, depth + 1)
++    parents.append(argument.id)
++    if not evaluator.normal:
++        return Value.unknown('comparison_arguments_raised')
++    value = _comparison(evaluator, expression.labels[index], left, right)
++    if not evaluator.normal or index + 1 == len(expression.labels):
++        return value
++    if value.points or value.functions or not value.types or not value.types <= SCALARS:
++        # 不支持的富比较可返回任意对象；链式比较还会调用它的truth协议。
++        # 不能因旧binary合并了一个int类型就忽略其TOP points/自定义__bool__。
++        evaluator.unknown_effect('truthiness_effect_unknown', (value,))
++    if not evaluator.normal:
++        return Value.unknown('comparison_truth_raised')
++    choice = value.truth('python')
++    if choice is False:
++        return value
++    if choice is True:
++        return _chain(evaluator, expression, right, index + 1, depth + 1, parents)
++    # 未知比较有false短路与true续算两条路；后续确定异常只结束true路，不复活该路。
++    before = evaluator.state
++    branch = type(evaluator)(evaluator.fn, evaluator.resolver, evaluator.registry, evaluator.budget,
++                             before, evaluator.scope, evaluator.context, evaluator.invoke, evaluator.evidence)
++    tail = _chain(branch, expression, right, index + 1, depth + 1, parents)
++    evaluator.exceptional = evaluator.exceptional.join(branch.exceptional, evaluator.bounds)
++    evaluator.state = before.join(branch.state, evaluator.bounds) if branch.normal else before
++    # Python链式比较的false分支返回比较结果本身；只有已证bool才可缩成False。
++    # 自定义富比较的未知对象必须原样保留，不能借后续纯比较把它改成精确布尔。
++    short = (_bool((value,), frozenset((Atom('bool', False),)))
++             if value.types == frozenset(('bool',)) and not value.points and not value.functions else value)
++    return short.join(tail, evaluator.bounds) if branch.normal else short
++
++
++def evaluate_parameter_ops(evaluator, expression, depth=0):
++    """消费绑定器私有节点；输入表达式按源顺序一次求值，输出不扩大公开协议。"""
++    kind = expression.kind
++    if kind not in ('rule_parameter_contains', 'rule_parameter_keys', 'rule_python_compare') or evaluator.fn.language != 'python':
++        return None
++    if not evaluator.normal:
++        return None
++    valid = (kind == 'rule_parameter_contains' and len(expression.args) == 2 and expression.labels in (('In',), ('NotIn',)) or
++             kind == 'rule_parameter_keys' and len(expression.args) == 1 and not expression.labels or
++             kind == 'rule_python_compare' and len(expression.args) >= 2 and len(expression.labels) == len(expression.args) - 1
++             and all(op in OPS for op in expression.labels))
++    if not valid:
++        values, parents = [], []
++        for argument in expression.args:
++            values.append(evaluator.eval(argument, depth + 1)); parents.append(argument.id)
++            if not evaluator.normal:
++                break
++        value = evaluator.unknown_effect('parameter_operation_shape_unknown', values) if evaluator.normal else Value.unknown('parameter_operation_arguments_raised')
++        return evaluator.record(expression, value, parents)
++    first = evaluator.eval(expression.args[0], depth + 1)
++    parents = [expression.args[0].id]
++    if not evaluator.normal:
++        return evaluator.record(expression, Value.unknown('parameter_operation_arguments_raised'), parents)
++    if kind in ('rule_parameter_contains', 'rule_python_compare'):
++        return evaluator.record(expression, _chain(evaluator, expression, first, 0, depth + 1, parents), parents)
++    if not _intact_map(evaluator, first):
++        return evaluator.record(expression, evaluator.unknown_effect('parameter_keys_receiver_unknown', (first,)), parents)
++    address = stable_id('parameter_keys', evaluator.fn.id, evaluator.context, expression.id)
++    points = first.points | {address}
++    if len(points) > evaluator.bounds.points_to:
++        return evaluator.record(expression, evaluator.unknown_effect('parameter_keys_population_unknown', (first,)), parents)
++    obj = HeapObject(fields=(('$map', first),), plain=True)
++    old = dict(evaluator.state.heap).get(address)
++    if old is not None:
++        obj = replace(old.join(obj, evaluator.bounds), singleton=False)
++    evaluator.state = evaluator.state.object(address, obj)
++    # 父havoc只追直接points，故view也保守携带backing-map地址；opaque(view)必须撤销两者。
++    value = Value(points=frozenset(points), types=VIEW_TYPES)
++    return evaluator.record(expression, value, parents)
+--- D146-R3/security_engine/rules/python_slots.py
++++ engine_revisions/e0020_parameter_identity_rc1/security_engine/rules/python_slots.py
+@@ -0,0 +1,204 @@
++"""普通Python字段的私有静态计划；只消费已证类/HTTP关系，不按字段拼写猜值。"""
++from dataclasses import dataclass
++import math
++
++from security_engine.semantics.ir import stable_id
++from .python_http import HANDLER_BASES, SERVER_BASES, INSTANCE_PREFIX, REQUEST
++
++
++DB_OBJECTS = frozenset(('sqlite3.connection', 'sqlite3.cursor', 'dbapi.connection', 'dbapi.cursor'))
++
++
++def scalar_types(role):
++    """私有标量型采用有界规范并集；nullable事实不能在字段读取时偷偷删None。"""
++    if type(role) is not str or len(role) > 64:
++        return None
++    kinds = role.split('|')
++    allowed = {'str', 'int', 'float', 'bool', 'null'}
++    return (frozenset(kinds) if 1 <= len(kinds) <= 3 and set(kinds) <= allowed
++            and kinds == sorted(set(kinds)) else None)
++
++
++@dataclass(frozen=True)
++class SlotPlan:
++    """arguments保留真实receiver和静态纯literal，不重放__init__/项目调用。"""
++    arguments: tuple
++    labels: tuple
++    conditions: tuple
++    kind: str = 'rule_plain_slot'
++    name: str = ''
++    atom: object = None
++
++
++def _literal(expression):
++    if expression.kind != 'literal' or not expression.atom or len(expression.atom) != 2:
++        return False
++    kind, value = expression.atom
++    return ((kind == 'str' and type(value) is str and len(value) <= 4096)
++            or (kind == 'int' and type(value) is int and value.bit_length() <= 4096)
++            or (kind == 'float' and type(value) is float and math.isfinite(value))
++            or (kind == 'bool' and type(value) is bool) or (kind == 'null' and value is None))
++
++
++class SlotBindings:
++    """有限普通类字段/HTTP服务器链接；未知继承、descriptor和先行写均不授计划。"""
++    def __init__(self, bindings):
++        self.b = bindings
++
++    def _lineage(self, identity, field):
++        h, result, seen = self.b.python_http, [], set()
++        while identity is not None and len(seen) < 16:
++            self.b.budget.poll()
++            if identity in seen or identity not in h.classes:
++                return None
++            seen.add(identity)
++            cls = h.classes[identity]
++            if (not cls.plain_instance or (identity, '*') in h.blocked_fields
++                    or (identity, field) in h.blocked_fields):
++                return None
++            result.append(identity)
++            base = h.bases.get(identity)
++            if base is None:
++                return tuple(result)
++            owner = self.b.functions[cls.owner]
++            parent = h.class_of(base, owner)
++            if parent is None:
++                target = self.b.qualify(base, owner)
++                # 只给现有已证HTTP普通继承协议留口；未知第三方基类可改变descriptor。
++                return tuple(result) if target in HANDLER_BASES | SERVER_BASES and h.family(identity) else None
++            identity = parent
++        return None
++
++    def _classes(self, receiver, function):
++        h = self.b.python_http
++        role = h.role(receiver, function)
++        if role == REQUEST:
++            classes = h.dispatch.request_classes(receiver, function) if h.dispatch is not None else ()
++            if not classes and receiver.kind == 'name':
++                cell = self.b.resolver.cell(function.id, receiver.name, self.b.scopes.get(receiver.id, function.id))
++                identity = h.receiver_classes.get(cell)
++                classes = (identity,) if identity in h.handler_servers else ()
++            return tuple(sorted(set(classes))), REQUEST
++        if h.dispatch is not None:
++            classes = h.dispatch._classes(role)
++            if classes:
++                return tuple(sorted(set(classes))), role
++        identity = h.instance_class(receiver, function)
++        return ((identity,), INSTANCE_PREFIX + identity) if identity in h.classes else ((), None)
++
++    def _definition(self, lineage, field):
++        """实例单一普通初始化写优先；否则沿已知继承找直接literal类字段。"""
++        h = self.b.python_http
++        rows = [row for identity in lineage for row in h.field_writes.get((identity, field), ())]
++        if rows:
++            if len(rows) != 1:
++                return None
++            value, owner, statement = rows[0]
++            fn = self.b.functions[owner]
++            if fn.name != '__init__' or statement not in fn.body:
++                return None
++            # 已完成__init__正常前提不包含return/raise之后的不可达赋值。
++            if any(part.kind in ('return', 'throw') for part in fn.body[:fn.body.index(statement)]):
++                return None
++            if _literal(value):
++                return 'literal', value
++            role = self.b.qualify(value, fn)
++            if role in DB_OBJECTS and value.kind == 'call':
++                model = self.b.catalogue.resolve('python', self.b.qualify(value.args[0], fn) or '',
++                                                 roles={'constructor'}) if value.args else None
++                if model is not None and model.get('returns_class') == role:
++                    return 'object', role
++            return None
++        for identity in lineage:
++            cls = h.classes[identity]
++            assigned = [statement for statement in cls.body.body
++                        if any(target.kind == 'name' and target.name == field for target in statement.targets)]
++            if not assigned:
++                continue
++            if (len(assigned) != 1 or assigned[0].kind not in ('assign', 'declare')
++                    or len(assigned[0].targets) != 1 or len(assigned[0].expressions) != 1
++                    or not _literal(assigned[0].expressions[0])):
++                return None
++            return 'literal', assigned[0].expressions[0]
++        return None
++
++    def create_plan(self, expression, function, *, mode, role, atom=None):
++        """供另一已闭合私有事实生产者请求字段；本方法不猜CLI/XML/Cookie来源。
++
++        调用者必须先证明唯一精确外部字段装配。这里仍独立核receiver全类族、
++        普通继承、无descriptor和先行写；只接受有限内建标量及精确stdlib Cookie，
++        不支持任意对象role通配或项目可执行代码。
++        """
++        h = getattr(self.b, 'python_http', None)
++        supported = ((mode == 'scalar' and scalar_types(role) is not None)
++                     or (mode == 'object' and role == 'http.cookies.SimpleCookie'))
++        if (not supported or atom is not None
++                or h is None or function.language != 'python' or expression.kind != 'field'
++                or not expression.name or len(expression.args) != 1):
++            return None
++        field, receiver = h._field(expression), expression.args[0]
++        if not field or field.startswith('__'):
++            return None
++        classes, receiver_role = self._classes(receiver, function)
++        if not classes or len(classes) > 16 or not h.request_field_intact(receiver, field, expression, function):
++            return None
++        for identity in classes:
++            lineage = self._lineage(identity, field)
++            if lineage is None:
++                return None
++            for owner in lineage:
++                # 精确外部赋值不应被借用来把一个已声明方法/未知descriptor当标量。
++                cls = h.classes[owner]
++                if any(getattr(node, 'name', None) == field for node in cls.syntax.body):
++                    return None
++        authority = stable_id('python_slot_authority', mode, role, field, *classes)
++        conditions = tuple(sorted(set(h.conditions(expression, function)) | {
++            '字段类型由另一已闭合的精确私有装配事实提供；初始化、异常与动态改写仍须复核。'}))
++        return SlotPlan((receiver,), ('slot-v1', mode, role, authority, field, receiver_role or '', *classes), conditions)
++
++    def plan(self, expression, function):
++        b, h = self.b, getattr(self.b, 'python_http', None)
++        if (h is None or function.language != 'python' or expression.kind != 'field'
++                or not expression.name or len(expression.args) != 1):
++            return None
++        field = h._field(expression)
++        if not field or field.startswith('__'):
++            return None
++        # 只有真正的dot单receiver读取属于普通属性；即使[]键是字面字符串，
++        # 也可能调用__getitem__或确定TypeError，不得借普通字段协议绕过。
++        receiver = expression.args[0]
++        classes, receiver_role = self._classes(receiver, function)
++        if not classes or len(classes) > 16 or not h.request_field_intact(receiver, field, expression, function):
++            return None
++        lineages = [self._lineage(identity, field) for identity in classes]
++        if any(lineage is None for lineage in lineages):
++            return None
++        result_role, literals = None, ()
++        actual_role = h.role(expression, function)
++        if receiver_role == REQUEST and field == 'server':
++            if actual_role and (actual_role.startswith(INSTANCE_PREFIX) or actual_role == 'http.server.instance'):
++                result_role = actual_role
++        elif actual_role == REQUEST + '.parameters':
++            # 仅作为原参数carrier的真实字段guard；绝不在这里生产source或map authority。
++            from .parameter_bindings import ParameterBindings
++            if ParameterBindings(b).container(expression, function):
++                result_role = 'python.http_parameter_storage'
++        if result_role is None:
++            definitions = [self._definition(lineage, field) for lineage in lineages]
++            if any(item is None for item in definitions):
++                return None
++            if all(kind == 'object' for kind, _value in definitions):
++                roles = {value for _kind, value in definitions}
++                if len(roles) != 1:
++                    return None
++                result_role = next(iter(roles))
++            elif all(kind == 'literal' for kind, _value in definitions):
++                literals = tuple(value for _kind, value in definitions)
++            else:
++                return None
++        mode = 'object' if result_role else 'literal'
++        role = result_role or 'scalar'
++        authority = stable_id('python_slot_authority', mode, role, field, *classes)
++        conditions = tuple(sorted(set(h.conditions(expression, function)) | {
++            '普通字段仅在明确普通类、正常初始化/静态赋值及无动态改写的正常读取分支适用；未执行项目。'}))
++        return SlotPlan((receiver, *literals), ('slot-v1', mode, role, authority, field, receiver_role or '', *classes), conditions)
+--- D146-R3/security_engine/rules/slot_values.py
++++ engine_revisions/e0020_parameter_identity_rc1/security_engine/rules/slot_values.py
+@@ -0,0 +1,84 @@
++"""已证普通字段的私有值语义；真实receiver只求一次，脏状态绝不重新铸干净对象。"""
++from dataclasses import replace
++
++from security_engine.semantics.domain import HeapObject, Value
++from security_engine.semantics.ir import stable_id
++from security_engine.semantics.transfer import combine
++from .python_slots import scalar_types
++
++
++_BENIGN_STATE_CONDITIONS = frozenset(('closed_module_capture_initialization_assumed',
++    'python_module_file_context_assumed', 'python_module_name_context_assumed'))
++_SCALARS = frozenset(('str', 'bytes', 'int', 'float', 'bool', 'null', 'undefined', 'unbound', 'tdz', 'array', 'function'))
++
++
++def _unknown(evaluator, expression, reason, values, roots):
++    # 失败继续走原副作用/可能异常路径，来源和points的TOP不因有静态角色而被删除。
++    return evaluator.record(expression, evaluator.unknown_effect(reason, tuple(values)), roots)
++
++
++def evaluate_slot(evaluator, expression, depth=0):
++    """消费SlotBindings唯一私有节点；不是一般对象属性读取或未知接收者类型推断。"""
++    if expression.kind != 'rule_plain_slot' or evaluator.fn.language != 'python' or not evaluator.normal:
++        return None
++    labels = expression.labels
++    valid = (len(labels) >= 7 and labels[0] == 'slot-v1' and labels[1] in ('object', 'literal', 'scalar')
++             and not expression.name and expression.atom is None and expression.args
++             and type(labels[3]) is str and labels[3].startswith('python_slot_authority.')
++             and len(labels[3]) == len('python_slot_authority.') + 64
++             and all(character in '0123456789abcdef' for character in labels[3].split('.')[-1])
++             and type(labels[2]) is str and bool(labels[2])
++             and type(labels[4]) is str and bool(labels[4]) and type(labels[5]) is str and bool(labels[5])
++             and all(type(cid) is str and cid for cid in labels[6:])
++             and (len(expression.args) == 1 if labels[1] in ('object', 'scalar') else len(expression.args) >= 2)
++             and (scalar_types(labels[2]) is not None if labels[1] == 'scalar' else True))
++    if not valid:
++        return _unknown(evaluator, expression, 'plain_slot_shape_unknown', (), ())
++    receiver = evaluator.eval(expression.args[0], depth + 1)
++    roots = [expression.args[0].id]
++    if not evaluator.normal:
++        return evaluator.record(expression, Value.unknown('plain_slot_receiver_raised'), roots)
++    if (receiver.unknowns or '*' in receiver.sources or receiver.functions or receiver.resumable
++            or receiver.init != frozenset(('value',)) or receiver.types & _SCALARS
++            or receiver.constants is not None or '*' in receiver.points
++            or evaluator.state.unknowns - _BENIGN_STATE_CONDITIONS):
++        return _unknown(evaluator, expression, 'plain_slot_receiver_or_prior_effect_unknown', (receiver,), roots)
++    # 静态普通实例协议允许尚未具象化的open-entry参数，但显式不同对象类型不被覆盖。
++    expected = {labels[5], *('python.instance.' + identity for identity in labels[6:])}
++    actual = receiver.types - {'object'}
++    # 已知may类型必须全部被静态类全集覆盖；仅存在一个匹配类型不能证明其余
++    # joined分支也遵守该slot协议，更不能把另一已知类静默收窄成已证接收者。
++    if actual and not actual <= expected:
++        return _unknown(evaluator, expression, 'plain_slot_receiver_type_mismatch', (receiver,), roots)
++    heap = dict(evaluator.state.heap)
++    for address in receiver.points:
++        evaluator.budget.poll()
++        obj = heap.get(address)
++        if obj is None or not obj.plain or obj.escaped or obj.unknown_field is not None:
++            return _unknown(evaluator, expression, 'plain_slot_receiver_heap_unknown', (receiver,), roots)
++    # 有真实字段值时优先消费原状态；绝不以声明初始化覆盖此前实际写入或非正常值。
++    actual_fields = [dict(heap[address].fields).get(labels[4]) for address in receiver.points]
++    if actual_fields and any(value is not None for value in actual_fields):
++        if any(value is None for value in actual_fields):
++            return _unknown(evaluator, expression, 'plain_slot_runtime_field_incomplete', (receiver,), roots)
++        return evaluator.record(expression, combine(actual_fields, evaluator.bounds), roots)
++    evaluator.may_raise('plain_slot_normal_initialization_assumed')
++    if labels[1] == 'scalar':
++        return evaluator.record(expression, Value(types=scalar_types(labels[2])), roots)
++    if labels[1] == 'literal':
++        values = []
++        for literal in expression.args[1:]:
++            if literal.kind != 'literal' or literal.atom is None:
++                return _unknown(evaluator, expression, 'plain_slot_literal_shape_unknown', (receiver,), roots)
++            values.append(evaluator.eval(literal, depth + 1)); roots.append(literal.id)
++            if not evaluator.normal:
++                return evaluator.record(expression, Value.unknown('plain_slot_literal_raised'), roots)
++        return evaluator.record(expression, combine(values, evaluator.bounds), roots)
++    address = stable_id('plain_slot_object', labels[3])
++    old = heap.get(address)
++    if old is not None and (not old.plain or old.escaped or old.unknown_field is not None or old.fields):
++        return _unknown(evaluator, expression, 'plain_slot_result_identity_or_escape_unknown', (receiver,), roots)
++    if old is None:
++        evaluator.state = evaluator.state.object(address, HeapObject(plain=True, singleton=False))
++    value = Value(points=frozenset((address,)), types=frozenset(('object', labels[2])))
++    return evaluator.record(expression, value, roots)
+--- D146-R3/security_engine/rules/xml_scalar_fields.py
++++ engine_revisions/e0020_parameter_identity_rc1/security_engine/rules/xml_scalar_fields.py
+@@ -0,0 +1,246 @@
++"""已批准XML登记构造形参到普通字段的标量型证明，不读取路径或执行ElementTree。"""
++import ast
++from dataclasses import dataclass, replace
++import re
++
++
++_CHILD = re.compile(r'[A-Za-z_][A-Za-z_0-9.-]{0,127}\Z')
++
++
++@dataclass(frozen=True)
++class XmlScalarProof:
++    role: str
++    classes: tuple
++    conditions: tuple
++
++
++class XmlScalarFields:
++    """只消费当前FiniteDispatch已经发布的registry与准确Selection，绝不另选XML。"""
++    def __init__(self, bindings, slots):
++        self.b, self.h, self.slots = bindings, bindings.python_http, slots
++        self._facts = None
++
++    def _xml_intact(self):
++        b = self.b
++        if any(path == 'xml.py' or path.startswith('xml/') for path in b.units):
++            return False
++        api = getattr(b, 'api_mutations', None)
++        if api is not None and any(api.modified(target) for target in (
++                'xml.etree.ElementTree.parse', 'xml.etree.ElementTree.Element',
++                'xml.etree.ElementTree.Element.findtext', 'xml.etree.ElementTree.Element.findall')):
++            return False
++        # 已批准parse路径仍不授权把stdlib模块传给未知callee后继续假定原方法。
++        for fn in b.program.functions:
++            if fn.language != 'python':
++                continue
++            for statement in b.statements(fn.body):
++                for value in self.h._expressions(statement):
++                    b.budget.poll()
++                    if value.kind == 'call':
++                        for arg in value.args[1:]:
++                            role = b.qualify(arg, fn) or ''
++                            if role == 'xml' or role.startswith('xml.etree.ElementTree'):
++                                return False
++        return True
++
++    @staticmethod
++    def _constant(node):
++        if isinstance(node, ast.Constant):
++            if type(node.value) is str and len(node.value) <= 4096:
++                return frozenset(('str',))
++            if node.value is None:
++                return frozenset(('null',))
++        return None
++
++    def _argument_type(self, node, loop_name):
++        constant = self._constant(node)
++        if constant is not None:
++            return constant
++        if (not isinstance(node, ast.Call) or node.keywords or len(node.args) not in (1, 2)
++                or not isinstance(node.func, ast.Attribute) or node.func.attr != 'findtext'
++                or not isinstance(node.func.value, ast.Name) or node.func.value.id != loop_name
++                or not isinstance(node.args[0], ast.Constant) or type(node.args[0].value) is not str
++                or _CHILD.fullmatch(node.args[0].value) is None):
++            return None
++        # Selection只保类引用，不保metadata正文。无default时None必须作为可能值留下，
++        # 即便开发资料某次确有该字段，也不能将这条通用保证收窄成str。
++        if len(node.args) == 1:
++            return frozenset(('null', 'str'))
++        return frozenset(('str',)) if self._constant(node.args[1]) == frozenset(('str',)) else None
++
++    def _parameter_types(self, function, factory, loop_name):
++        parameters = function.parameters[1:]
++        if (not function.parameters or any(p.kind not in ('positional', 'positional_only', 'keyword_only')
++                                           for p in function.parameters)
++                or any(isinstance(arg, ast.Starred) for arg in factory.args)):
++            return None
++        keywords = {}
++        for keyword in factory.keywords:
++            if keyword.arg is None or keyword.arg in keywords:
++                return None
++            keywords[keyword.arg] = keyword.value
++        positional, mapped, used = list(factory.args), {}, set()
++        for parameter in parameters:
++            self.b.budget.poll()
++            if parameter.kind != 'keyword_only' and positional:
++                if parameter.name in keywords:
++                    return None
++                supplied = positional.pop(0)
++                kinds = self._argument_type(supplied, loop_name)
++            elif parameter.name in keywords and parameter.kind != 'positional_only':
++                used.add(parameter.name)
++                kinds = self._argument_type(keywords[parameter.name], loop_name)
++            elif parameter.default is not None and parameter.default.kind == 'literal' and parameter.default.atom:
++                kind, value = parameter.default.atom
++                kinds = (frozenset((kind,)) if kind in ('str', 'null')
++                         and (type(value) is str and len(value) <= 4096 or kind == 'null' and value is None) else None)
++            else:
++                return None
++            if kinds is None:
++                return None
++            mapped[parameter.name] = kinds
++        return mapped if not positional and set(keywords) == used else None
++
++    def _init(self, identity):
++        dispatch = self.h.dispatch
++        fid = dispatch._method(identity, '__init__')
++        fn = self.b.functions.get(fid)
++        if fn is None or not fn.parameters:
++            return None
++        receiver = fn.parameters[0].name
++        parameters = {p.name for p in fn.parameters[1:]}
++        # 不把任意__init__当字段搬运器：仅普通、直接、无分支的形参/字面赋值。
++        for statement in fn.body:
++            self.b.budget.poll()
++            if (statement.kind == 'eval' and len(statement.expressions) == 1
++                    and statement.expressions[0].kind == 'literal'):
++                continue
++            if (statement.kind != 'assign' or len(statement.targets) != 1 or len(statement.expressions) != 1
++                    or statement.body or statement.alternate or statement.handlers or statement.cleanup):
++                return None
++            target, value = statement.targets[0], statement.expressions[0]
++            if (target.kind != 'field' or not target.args or target.args[0].kind != 'name'
++                    or target.args[0].name != receiver or self.h._field(target) is None
++                    or not (value.kind == 'literal' or value.kind == 'name' and value.name in parameters)):
++                return None
++        return fn
++
++    def _factory(self, owner, field, token, family, selection):
++        """复核唯一append对应的已批准factory；loop row不能被重绑、传出或伪造成元素。"""
++        dispatch = self.h.dispatch
++        expected_classes = tuple(sorted(dispatch._classes(family)))
++        matches = []
++        for loop in owner.syntax.body:
++            self.b.budget.poll()
++            if (not isinstance(loop, ast.For) or not isinstance(loop.target, ast.Name)
++                    or len(loop.body) != 2 or dispatch._selection(owner.body, loop) != selection):
++                continue
++            assignment, appended = loop.body
++            if (not isinstance(assignment, ast.Assign) or len(assignment.targets) != 1
++                    or not isinstance(assignment.targets[0], ast.Name) or assignment.targets[0].id == loop.target.id
++                    or not isinstance(assignment.value, ast.Call)
++                    or not isinstance(assignment.value.func, ast.Call)):
++                continue
++            factory, dynamic = assignment.value, assignment.value.func
++            if (not isinstance(dynamic.func, ast.Name) or dynamic.func.id != 'getattr' or dynamic.keywords
++                    or len(dynamic.args) != 2 or not self.b.resolver.cell(owner.body.id, 'getattr').startswith('external#')):
++                continue
++            selector = dynamic.args[1]
++            if (not isinstance(selector, ast.Call) or selector.keywords or len(selector.args) != 1
++                    or not isinstance(selector.args[0], ast.Constant) or selector.args[0].value != 'class'
++                    or not isinstance(selector.func, ast.Attribute) or selector.func.attr != 'findtext'
++                    or not isinstance(selector.func.value, ast.Name) or selector.func.value.id != loop.target.id):
++                continue
++            call = appended.value if isinstance(appended, ast.Expr) else None
++            if (not isinstance(call, ast.Call) or call.keywords or len(call.args) != 1
++                    or not isinstance(call.func, ast.Attribute) or call.func.attr != 'append'
++                    or not isinstance(call.func.value, ast.Name) or call.func.value.id != field
++                    or not isinstance(call.args[0], ast.Name) or call.args[0].id != assignment.targets[0].id):
++                continue
++            path = dispatch._module(owner.body, dynamic.args[0])
++            if path not in self.b.units:
++                continue
++            classes = tuple(sorted(self.h.cells.get(self.b.units[path].module_id + '#' + name, '')
++                                   for name in selection.classes))
++            if classes != expected_classes or not classes or any(not identity for identity in classes):
++                continue
++            matches.append((factory, loop.target.id, classes, path))
++        return matches[0] if len(matches) == 1 else None
++
++    def _collect(self):
++        if self._facts is not None:
++            return self._facts
++        self._facts = {}
++        dispatch = self.h.dispatch
++        if dispatch is None or not dispatch.converged or not self._xml_intact():
++            return self._facts
++        rows, duplicated = {}, set()
++        for (owner_id, field), token in dispatch.registry_fields.items():
++            self.b.budget.poll()
++            registered = dispatch.registries.get(token)
++            owner = self.h.classes.get(owner_id)
++            if registered is None or owner is None:
++                continue
++            family, selection = registered
++            if selection not in self.b.xml_selections:
++                continue
++            factory = self._factory(owner, field, token, family, selection)
++            if factory is None:
++                continue
++            call, loop_name, classes, path = factory
++            for identity in classes:
++                if identity in rows:
++                    duplicated.add(identity)
++                    continue
++                fn = self._init(identity)
++                kinds = self._parameter_types(fn, call, loop_name) if fn is not None else None
++                if kinds is None:
++                    duplicated.add(identity)
++                    continue
++                condition = ('XML普通字段参数仅来自已批准配置' + selection.logical_path + '，SHA256=' + selection.sha256
++                    + '；已发布registry=' + token + '，factory来源=' + owner.path + '，SHA256='
++                    + self.b.units[owner.path].source.sha256 + '；类模块=' + path
++                    + '，SHA256=' + self.b.units[path].source.sha256 + '；只保证内建str/None形状，不证明内容或运行可达。')
++                rows[identity] = (fn, kinds, condition)
++        # 另一显式构造不是本registry的已证实例，不能让开放方法入口继承原参数假设。
++        for fn in self.b.program.functions:
++            for statement in self.b.statements(fn.body):
++                for call in self.h._expressions(statement):
++                    self.b.budget.poll()
++                    if call.kind == 'call' and call.args:
++                        identity = self.h.class_of(call.args[0], fn)
++                        if identity in rows:
++                            duplicated.add(identity)
++        self._facts = {identity: row for identity, row in rows.items() if identity not in duplicated}
++        return self._facts
++
++    def proof(self, expression, function):
++        if expression.kind != 'field' or not expression.name or len(expression.args) != 1:
++            return None
++        classes, _role = self.slots._classes(expression.args[0], function)
++        field = self.h._field(expression)
++        if not classes or not field:
++            return None
++        facts, kinds, conditions = self._collect(), set(), set()
++        for identity in classes:
++            fact = facts.get(identity)
++            lineage = self.slots._lineage(identity, field)
++            if fact is None or lineage is None:
++                return None
++            fn, parameters, condition = fact
++            writes = [row for owner in lineage for row in self.h.field_writes.get((owner, field), ())]
++            if len(writes) != 1:
++                return None
++            value, owner, _statement = writes[0]
++            if owner != fn.id or value.kind != 'name' or value.name not in parameters:
++                return None
++            kinds.update(parameters[value.name]); conditions.add(condition)
++        role = '|'.join(sorted(kinds))
++        return XmlScalarProof(role, tuple(classes), tuple(sorted(conditions)))
++
++    def plan(self, expression, function):
++        proof = self.proof(expression, function)
++        if proof is None:
++            return None
++        plan = self.slots.create_plan(expression, function, mode='scalar', role=proof.role)
++        return replace(plan, conditions=tuple(sorted(set(plan.conditions) | set(proof.conditions)))) if plan else None

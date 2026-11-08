@@ -1,0 +1,29 @@
+{
+  "environment": "Windows CPython3.12.3, env/d2, serial, -X utf8 -B",
+  "command_scope": "seven explicit E0007 unittest modules",
+  "final_log": "实施记录/引擎窗口/E0007_连续补齐/unit-all-03.log",
+  "tests_run": 184,
+  "passed": 184,
+  "failures": 0,
+  "module_counts": {
+    "test_links": 45,
+    "test_capabilities": 27,
+    "test_models": 22,
+    "test_experience": 34,
+    "test_evaluation": 33,
+    "test_m_adapter": 22,
+    "test_source_syntax": 1
+  },
+  "authored_production_sources_syntax_parsed": 16,
+  "native_cases_authored": 15,
+  "native_cases_run": 0,
+  "full_rule_engine_run": false,
+  "native_acceptance": "not_run",
+  "independent_evaluation": "not_run",
+  "live_approved_experience": "not_consumed",
+  "failures_retained": [
+    "unit-link-order-01.log",
+    "unit-cjs-capture-01.log"
+  ],
+  "model_calls": 0
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "d7-startup/v1",
+  "target_ref": "d7_sqlite_items",
+  "image": "sha256:3c4d812a6efe003770aafbdba65f9c1960ba8234ab23a133934205a70bdcda77",
+  "method_ref": "d7-sqli-boolean-sqlite-v1",
+  "source_snapshots": {
+    "normal": "fixtures/normal.py",
+    "vulnerable": "fixtures/vulnerable.py",
+    "fixed": "fixtures/fixed.py"
+  },
+  "transport": "dedicated_internal_docker_network",
+  "port": 8080,
+  "database_mode": "readonly"
+}

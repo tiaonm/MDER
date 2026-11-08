@@ -1,0 +1,13 @@
+{
+  "id": "experience-source-write/0.1.0-rc1",
+  "status": "draft_not_published",
+  "files": [
+    {
+      "path": "recipe.json",
+      "bytes": 664,
+      "sha256": "ac869a7fa4d2d0d3aa35e123db82cda04820dd3d09320106b827b0af78763003"
+    }
+  ],
+  "source_execution": false,
+  "security_confirmation": false
+}

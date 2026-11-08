@@ -1,0 +1,531 @@
+{
+  "D60_not_run_or_modified": true,
+  "D60_parent_binding_sha256": "92a124707bb89397fbc604419f1e9f3b0c8bf5fed46539469602b43c210309ef",
+  "Docker_readonly_health_inventory_calls": 12,
+  "S2_invocations": 0,
+  "data_and_history_no_deletion_migration_reset_prune": true,
+  "date": "2026-11-01",
+  "desktop_start_invocations": 1,
+  "excluded_live_outputs": [
+    "runtime/d64/docker-host-path-20261101-041115bdd0/start-v2/launcher.stderr.log",
+    "runtime/d64/docker-host-path-20261101-041115bdd0/start-v2/launcher.stdout.log"
+  ],
+  "expected_dynamic_updates": 2,
+  "file_identity_rule": "raw bytes of each member; live sources explicitly excluded and snapshot separately; binding has no self-reference, its raw SHA reported outside it",
+  "helper_sha256": "657dd24f0aa6fdd8f048fbf94dc60c8f47db6e546c26c1215a00b6b40eeed831",
+  "helper_version": "docker-desktop-host-entry/2",
+  "known_old_unchanged": 1034,
+  "live_output_snapshot_manifest": {
+    "bytes": 1128,
+    "path": "runtime/d64/docker-host-path-20261101-041115bdd0/sealed-launcher-output/manifest.json",
+    "sha256": "c5e300d18b3f7a1a367a63ca28b87377a83e29866c137e235da65f859531979c"
+  },
+  "member_count": 100,
+  "members": [
+    {
+      "bytes": 10266,
+      "path": "DEVELOPMENT.md",
+      "sha256": "8a739fa7e39f41e320f88cd07f721eb7147a1f134c2a8d60eb88848f25832c96"
+    },
+    {
+      "bytes": 294,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/GUI-observation.json",
+      "sha256": "04af13e95d5fe22ea3fc03975ca057c31824f721a30d740e6caf0e1adcd68e58"
+    },
+    {
+      "bytes": 199973,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/before-identities.json",
+      "sha256": "8c9bb0b2ee851afe22ff3d98a0a2930a3aba19e37b94b9e36a26bee41b3c89d9"
+    },
+    {
+      "bytes": 9996,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/before/DEVELOPMENT.md",
+      "sha256": "8f6c24928479f601d04a5065b325c7047b7a2bcd4b29c143397c4702d78747ad"
+    },
+    {
+      "bytes": 104581,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/before/规划/路线.md",
+      "sha256": "6fcbb0317e2794d1aa04f691ac3c2c74436460b3e46127d899de8d8ec1ec1ac9"
+    },
+    {
+      "bytes": 70604,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/docker-engine-running.png",
+      "sha256": "ac89a4e76c29817f53c573c6c9dd216409a1e95bcf2e705317eff9f58a69c983"
+    },
+    {
+      "bytes": 121,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/fresh-observer-exit.json",
+      "sha256": "c795225f8f84b004d568455fa7bc84d61d40c3a24a978737cc0a98b08cbb1957"
+    },
+    {
+      "bytes": 764,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/fresh-observer-invocation.json",
+      "sha256": "55a7110bd08b705213aa819b462360699f78cb0535a9d4042623680475940609"
+    },
+    {
+      "bytes": 0,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/fresh-observer.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 842,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/fresh-observer.stdout.log",
+      "sha256": "90869e2a32ee225db60b8458b8f4b368973a716ece8b2de3836b6cc34dcee840"
+    },
+    {
+      "bytes": 654,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/fresh-observer/commands/01.process.json",
+      "sha256": "c75114b365c7e813b56efe32b876f80bb298919aecd9ea361eb2aa0010d3a01c"
+    },
+    {
+      "bytes": 0,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/fresh-observer/commands/01.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 44,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/fresh-observer/commands/01.stdout.log",
+      "sha256": "0d1284cdbf15f9de9be8524a923374e8dffede3d62a65a022b0c8f58bfaa26b7"
+    },
+    {
+      "bytes": 637,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/fresh-observer/commands/02.process.json",
+      "sha256": "5d7f3ea7507d151ba74e8b811bf64ac479bcbb5e1fe6dda6b6a3bef9a8bcf03a"
+    },
+    {
+      "bytes": 0,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/fresh-observer/commands/02.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1148,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/fresh-observer/commands/02.stdout.log",
+      "sha256": "e179156f105c459739b28fb09d53523323472491e8a3521453a5f242704ea6e1"
+    },
+    {
+      "bytes": 816,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/fresh-observer/commands/03.process.json",
+      "sha256": "ff2a5b1064a24d2fd3b5b2d9102bdb85d3285f0717775c54ba6486234a847740"
+    },
+    {
+      "bytes": 0,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/fresh-observer/commands/03.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 90,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/fresh-observer/commands/03.stdout.log",
+      "sha256": "da2d669d287751d92ab587c61b1e597474dc76fb090bbaaa51ba7499fbf6415e"
+    },
+    {
+      "bytes": 663,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/fresh-observer/commands/04.process.json",
+      "sha256": "86235db6ee8e1cf8724028c3a28d63f2b274b63e63f99528cba9fcdec8c9ee31"
+    },
+    {
+      "bytes": 0,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/fresh-observer/commands/04.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5857,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/fresh-observer/commands/04.stdout.log",
+      "sha256": "e618fdcd965d02e5b6c0ef7591380311f6a8201d9d4ceeb1f0acb4aa2f4113c2"
+    },
+    {
+      "bytes": 677,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/fresh-observer/commands/05.process.json",
+      "sha256": "75b38cc192a1db11e4364a6df88914fdd1b228addf1db41cd93a4f6d40a9e43a"
+    },
+    {
+      "bytes": 0,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/fresh-observer/commands/05.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/fresh-observer/commands/05.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 643,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/fresh-observer/commands/06.process.json",
+      "sha256": "0083b91656d81c7133bfbd96bab72b1dbd2fa9cbcd6dab28df616688bc0e5635"
+    },
+    {
+      "bytes": 0,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/fresh-observer/commands/06.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/fresh-observer/commands/06.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 184,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/fresh-observer/engine-projection.json",
+      "sha256": "240ecb93776b461e1b25edaeeae2fb2ab648cfc75ca13e0423f9420d240e1c1d"
+    },
+    {
+      "bytes": 8005,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/fresh-observer/existing-inventory.json",
+      "sha256": "de88447791521417447173dfa0f8378c6924023d1dbfd46d2c61180f4c05b8d3"
+    },
+    {
+      "bytes": 576,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/fresh-observer/host-and-file-binding.json",
+      "sha256": "3da00da79b757bf57f3af5d0fcd31818e49542d27fd9c98e055c2c84a1dd26b6"
+    },
+    {
+      "bytes": 0,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/fresh-observer/launcher-host-log-appended.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 931,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/fresh-observer/result.json",
+      "sha256": "bd10d5a260a0431b873c982f221ecc66ede1d4c1cc8fb7a3aceccb4d6374006f"
+    },
+    {
+      "bytes": 110,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/fresh-observer/started.once.json",
+      "sha256": "3676fe41e2adcb6c6a64f8469338ef74ad2d01840e41468abe41798de23b7080"
+    },
+    {
+      "bytes": 1681,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/fresh-observer/version-projection.json",
+      "sha256": "f07f20f22b7e261b3d51d826fd99e41cb0c77a4dbe38f4df9c7b093b6b4b4b34"
+    },
+    {
+      "bytes": 846,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/helper-invocation.json",
+      "sha256": "b7cfbf6f408a2c40c2f6e73d70d93f7007066f0266ea6d9fc3655ea859267e5e"
+    },
+    {
+      "bytes": 875,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/helper-v2-invocation.json",
+      "sha256": "61aba9c7ce20a1e4d967bb8803342b4e1eee1d89931619d06f99b85fb4eda0d7"
+    },
+    {
+      "bytes": 3328,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/host-after-preservation.json",
+      "sha256": "220928ded466ab4ca334369615f3cd6835488c9ee92f9160e632b273bc5939ad"
+    },
+    {
+      "bytes": 1168,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/host-backup/Docker-Desktop-uninstall-before.reg",
+      "sha256": "19ab64d7c7739c677227e5f22a6ecc54c0decb9be22a4f80592f896fc9c39d94"
+    },
+    {
+      "bytes": 2386,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/host-backup/backup-manifest.json",
+      "sha256": "697c9a7637b74aa2ac42c023655195eeadde9d02be03c4f4a17acb42c59fac1c"
+    },
+    {
+      "bytes": 918,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/host-backup/desktop.lnk",
+      "sha256": "c61185214e650b01197c0c52cd391d1469ca5e15531708eac0e2cf69c0a629bb"
+    },
+    {
+      "bytes": 79,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/host-backup/install-settings.json",
+      "sha256": "eebe65d4eb5a8606dd82d6d9d4019a3a1bd1a5e82a226c4344d50caca2b2987b"
+    },
+    {
+      "bytes": 5897,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/host-backup/launcher-before.log",
+      "sha256": "2cb8973c85c82f915820dddb3600d72d0e6914d6a5d7c95213cbdf2394dc48d8"
+    },
+    {
+      "bytes": 41,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/host-backup/reg-export.log",
+      "sha256": "155b9050dfb212920a3d2c1522833120bff0bf4486317f353b37fb1af551f23c"
+    },
+    {
+      "bytes": 226,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/host-backup/settings-store.json",
+      "sha256": "521008896a07a187e4db9b5b88b6c7df30da574cfe5a36fcd5a47edb6e7c6f39"
+    },
+    {
+      "bytes": 891,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/host-backup/start-menu.lnk",
+      "sha256": "d99c44dca943b37c349d935267103c4d2b0c3c9d9f2ec4cbc00d16fbbb03a43a"
+    },
+    {
+      "bytes": 167,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/host-entry-exit.json",
+      "sha256": "140508fc5c13263f653231e80b974563a11e6ae1e2d563140e18574a4b8a21d4"
+    },
+    {
+      "bytes": 169,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/host-entry-v2-exit.json",
+      "sha256": "fabd106d786697f8de69f925c5bdde4dcc332af8cc0955aebbc25e582bda4bbe"
+    },
+    {
+      "bytes": 0,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/host-entry-v2.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 924,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/host-entry-v2.stdout.log",
+      "sha256": "d7fdf72575fecf98051a70c139aff04dc3b01b69fa6dea3b3a855e9ac30b0e38"
+    },
+    {
+      "bytes": 450,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/host-entry.stderr.log",
+      "sha256": "d352e502ba7c9561224e2415ab4165f8d25b651974118146381ebc5cd1afa64a"
+    },
+    {
+      "bytes": 0,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/host-entry.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1168,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/installation-after.reg",
+      "sha256": "19ab64d7c7739c677227e5f22a6ecc54c0decb9be22a4f80592f896fc9c39d94"
+    },
+    {
+      "bytes": 3075,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/observed-result.json",
+      "sha256": "50906602211a21bade27b6b2fa999904ec600a920168492e07e21c3f93685815"
+    },
+    {
+      "bytes": 1163,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/preservation-end.json",
+      "sha256": "22417b228deb4e3e78438a7393fc98abdc094936d14065761399f18ff58e8a69"
+    },
+    {
+      "bytes": 800,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/preservation-literal-review.json",
+      "sha256": "92aa14c7e7d28e6fa4dccc3d383a31ba40da364b131634c8b20b5c487df272da"
+    },
+    {
+      "bytes": 12081,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/previous-repair-and-launcher-log-reading.txt",
+      "sha256": "03f92f69bb4efb76cfe27c73ced949e96f996ec9f59aa75ac38c768f11d07513"
+    },
+    {
+      "bytes": 41,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/reg-export-after.log",
+      "sha256": "155b9050dfb212920a3d2c1522833120bff0bf4486317f353b37fb1af551f23c"
+    },
+    {
+      "bytes": 7704,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/registry-host-inspection.txt",
+      "sha256": "3e8188055a957937c41f54cbcaab06c850bf54988802ad55fc3391bec1ff79c4"
+    },
+    {
+      "bytes": 342,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/restricted-guard-expectation.json",
+      "sha256": "3fcfdf23adcc34b1e2c447bd736118b6e4d7e44f9c752cae9ae8e8057aa45115"
+    },
+    {
+      "bytes": 339,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/restricted-guard-result.json",
+      "sha256": "81b0d03a2eb25e56b4c88238224c1c7159691a90c857db3cfd8d20f728dbfe21"
+    },
+    {
+      "bytes": 172,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/restricted-guard.stderr.log",
+      "sha256": "7b014c58c195ad4f63ad08d6c9a6bad2721169d3c5b6a93eb49974a7cd95cee7"
+    },
+    {
+      "bytes": 0,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/restricted-guard.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 11291,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/revisions/host-entry-v1-original.ps1",
+      "sha256": "775cf75bbc6f9cde682cf542fc2e91a885eb3e63676ac0b9553b3e457a48aac8"
+    },
+    {
+      "bytes": 833,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/scope.json",
+      "sha256": "93d26ad92dad7007d4f08c39ac04c25397d0832519d1a40562a0495aa2d84ca7"
+    },
+    {
+      "bytes": 242,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/sealed-launcher-output/launcher.stderr.log",
+      "sha256": "e88faaf5abf12b4a77e14c5937dd4c226b244fa6198ef8cdbeaae3562306da86"
+    },
+    {
+      "bytes": 0,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/sealed-launcher-output/launcher.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1128,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/sealed-launcher-output/manifest.json",
+      "sha256": "c5e300d18b3f7a1a367a63ca28b87377a83e29866c137e235da65f859531979c"
+    },
+    {
+      "bytes": 654,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/start-v2/commands/01.process.json",
+      "sha256": "cfb67d1249325fb2385e1b0444b96b0d41d25d73bab551ce71deb56e6eb47128"
+    },
+    {
+      "bytes": 0,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/start-v2/commands/01.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 44,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/start-v2/commands/01.stdout.log",
+      "sha256": "0d1284cdbf15f9de9be8524a923374e8dffede3d62a65a022b0c8f58bfaa26b7"
+    },
+    {
+      "bytes": 636,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/start-v2/commands/02.process.json",
+      "sha256": "bcabfca2792b30ad8c44dde018ac288f996477ffbb28866241d622081ff59838"
+    },
+    {
+      "bytes": 0,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/start-v2/commands/02.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1148,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/start-v2/commands/02.stdout.log",
+      "sha256": "e179156f105c459739b28fb09d53523323472491e8a3521453a5f242704ea6e1"
+    },
+    {
+      "bytes": 815,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/start-v2/commands/03.process.json",
+      "sha256": "35c2008e44a5301418a391e398bca5a430afc111cb93f997ea89abb85882183c"
+    },
+    {
+      "bytes": 0,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/start-v2/commands/03.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 90,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/start-v2/commands/03.stdout.log",
+      "sha256": "da2d669d287751d92ab587c61b1e597474dc76fb090bbaaa51ba7499fbf6415e"
+    },
+    {
+      "bytes": 663,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/start-v2/commands/04.process.json",
+      "sha256": "4aca88122c4a3b2e0dd6dc51b3bff40f3a4d01c5a0d9717630fa7322ad3bff2f"
+    },
+    {
+      "bytes": 0,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/start-v2/commands/04.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5857,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/start-v2/commands/04.stdout.log",
+      "sha256": "e618fdcd965d02e5b6c0ef7591380311f6a8201d9d4ceeb1f0acb4aa2f4113c2"
+    },
+    {
+      "bytes": 677,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/start-v2/commands/05.process.json",
+      "sha256": "d59e2bc2507ee1d71feb6229cfed819573d39d4048eae0db85b2f7d301181e80"
+    },
+    {
+      "bytes": 0,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/start-v2/commands/05.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/start-v2/commands/05.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 642,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/start-v2/commands/06.process.json",
+      "sha256": "65e7e85d171ec89e714578199f2d41e83477b19b524b39c0b2d382461118db65"
+    },
+    {
+      "bytes": 0,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/start-v2/commands/06.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/start-v2/commands/06.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 184,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/start-v2/engine-projection.json",
+      "sha256": "240ecb93776b461e1b25edaeeae2fb2ab648cfc75ca13e0423f9420d240e1c1d"
+    },
+    {
+      "bytes": 8005,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/start-v2/existing-inventory.json",
+      "sha256": "de88447791521417447173dfa0f8378c6924023d1dbfd46d2c61180f4c05b8d3"
+    },
+    {
+      "bytes": 574,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/start-v2/host-and-file-binding.json",
+      "sha256": "d74ce49617fedb51b11439a3103221c573ea5092f7c92539ce619e7f84fbef04"
+    },
+    {
+      "bytes": 325,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/start-v2/launcher-host-log-appended.log",
+      "sha256": "40b334453e4a7a2e1fb6344d265663b53e770f728ac37f0caa5905296ab5fc32"
+    },
+    {
+      "bytes": 201,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/start-v2/launcher-start.json",
+      "sha256": "92f25fa19c2221484d4b4c2f4ece99f461e4e7f31195e72e22019e97f896aded"
+    },
+    {
+      "bytes": 1019,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/start-v2/result.json",
+      "sha256": "1e051321be4574101241c2769ec48e01dbecc40c65390fcacf5f036c80eacb8f"
+    },
+    {
+      "bytes": 108,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/start-v2/started.once.json",
+      "sha256": "fda96aff667150f7af64bfebb1caef8fe092a20985247a61b0270ca9c24c6275"
+    },
+    {
+      "bytes": 1681,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/start-v2/version-projection.json",
+      "sha256": "f07f20f22b7e261b3d51d826fd99e41cb0c77a4dbe38f4df9c7b093b6b4b4b34"
+    },
+    {
+      "bytes": 335,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/user-request.txt",
+      "sha256": "e858071ddaeeefeebd2ee8d01b49ba9e1bbe757f6bf23fcc21d353849f919cce"
+    },
+    {
+      "bytes": 11498,
+      "path": "tools/ops/Start-DockerDesktop-Verified.ps1",
+      "sha256": "657dd24f0aa6fdd8f048fbf94dc60c8f47db6e546c26c1215a00b6b40eeed831"
+    },
+    {
+      "bytes": 2634,
+      "path": "交付文档/D64_Docker启动结果与下一步.md",
+      "sha256": "4b6c534853bffa0cba829cf8fcbd19c3c4204f3e13c2db936b81b9d1a107f422"
+    },
+    {
+      "bytes": 1936,
+      "path": "实施记录/D64_Docker宿主启动修复任务卡.md",
+      "sha256": "c19288a63fad51f7f3f2afa9030864933ce88d0b272d8e649b397ebf31b6ff88"
+    },
+    {
+      "bytes": 10311,
+      "path": "实施记录/D64_Docker宿主启动修复验收记录.md",
+      "sha256": "59757f48d8fc74de64482337986596d65facff6fed9f0e368209a70ba99063cc"
+    },
+    {
+      "bytes": 106951,
+      "path": "规划/路线.md",
+      "sha256": "40217c03ebb2efc37e4c7484580b75f6941f08879da08625db0e0c39dd0b8c5c"
+    }
+  ],
+  "persistent_host_configuration_changes": false,
+  "run_id": "docker-host-path-20261101-041115bdd0",
+  "schema": "d64-docker-host-repair-binding/1",
+  "scope_limit": "host entry and running Linux evidence only; no OS reboot or Docker-upgrade claim",
+  "status": "host_entry_repaired_linux_engine_running_S2_not_run"
+}

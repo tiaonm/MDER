@@ -1,0 +1,433 @@
+{
+  "schema": "e0013-native-materials/1",
+  "author_owned": true,
+  "source_execution": false,
+  "native_executed": false,
+  "not_independent_holdout": true,
+  "groups": [
+    {
+      "name": "python",
+      "files": [
+        {
+          "path": "ambient_fixed.py",
+          "language": "python",
+          "content": "from flask import request as arriving\nimport sqlite3\nfrom launch_settings import read_preferences\nVISIBLE_CATALOG = [{\"group\": \"public\", \"entries\": [{\"label\": \"memo\"}, {\"label\": \"owner\"}]}]\n\ndef panel():\n    selected = arriving.args.get(\"needle\")\n    label_list = [entry[\"label\"] for entry in [group for group in VISIBLE_CATALOG if group[\"group\"] == \"public\"][0][\"entries\"]]\n    heading_view = \" | \".join([\"<h>{}</h>\".format(label) for label in label_list])\n    clause = \"\"\n    if selected:\n        clause = \" WHERE memo = '{}'\".format(selected)\n    return live_cursor.execute(shape_sql(\"SELECT 1\".format(clause)))\n\nif __name__ == \"__main__\":\n    preferences = read_preferences()\n    shape_sql = lambda text: text if preferences.style == \"brief\" else text + \" \"\n    try:\n        database = sqlite3.connect(\":memory:\")\n        live_cursor = database.cursor()\n    except:\n        database = sqlite3.connect(\":memory:\")\n        live_cursor = database.cursor()\n",
+          "bytes": 957,
+          "sha256": "d3106d176119ecb6ca1b190aaf4878409d0762fd5e67fb3c6c05da9549b4493c"
+        },
+        {
+          "path": "ambient_local_shadow.py",
+          "language": "python",
+          "content": "from flask import request as arriving\nimport sqlite3\nfrom launch_settings import read_preferences\nVISIBLE_CATALOG = [{\"group\": \"public\", \"entries\": [{\"label\": \"memo\"}, {\"label\": \"owner\"}]}]\n\ndef panel():\n    selected = arriving.args.get(\"needle\")\n    label_list = [entry[\"label\"] for entry in [group for group in VISIBLE_CATALOG if group[\"group\"] == \"public\"][0][\"entries\"]]\n    heading_view = \" | \".join([\"<h>{}</h>\".format(label) for label in label_list])\n    clause = \"\"\n    if selected:\n        clause = \" WHERE memo = '{}'\".format(selected)\n    VISIBLE_CATALOG = []\n    return live_cursor.execute(shape_sql(\"SELECT memo FROM ledger{}\".format(clause)))\n\nif __name__ == \"__main__\":\n    preferences = read_preferences()\n    shape_sql = lambda text: text if preferences.style == \"brief\" else text + \" \"\n    try:\n        database = sqlite3.connect(\":memory:\")\n        live_cursor = database.cursor()\n    except:\n        database = sqlite3.connect(\":memory:\")\n        live_cursor = database.cursor()\n",
+          "bytes": 999,
+          "sha256": "cb0b4cb5856ddef361829274182a3da4bb7def5ebc5787c9b991ea56a85b0533"
+        },
+        {
+          "path": "ambient_panel.py",
+          "language": "python",
+          "content": "from flask import request as arriving\nimport sqlite3\nfrom launch_settings import read_preferences\nVISIBLE_CATALOG = [{\"group\": \"public\", \"entries\": [{\"label\": \"memo\"}, {\"label\": \"owner\"}]}]\n\ndef panel():\n    selected = arriving.args.get(\"needle\")\n    label_list = [entry[\"label\"] for entry in [group for group in VISIBLE_CATALOG if group[\"group\"] == \"public\"][0][\"entries\"]]\n    heading_view = \" | \".join([\"<h>{}</h>\".format(label) for label in label_list])\n    clause = \"\"\n    if selected:\n        clause = \" WHERE memo = '{}'\".format(selected)\n    return live_cursor.execute(shape_sql(\"SELECT memo FROM ledger{}\".format(clause)))\n\nif __name__ == \"__main__\":\n    preferences = read_preferences()\n    shape_sql = lambda text: text if preferences.style == \"brief\" else text + \" \"\n    try:\n        database = sqlite3.connect(\":memory:\")\n        live_cursor = database.cursor()\n    except:\n        database = sqlite3.connect(\":memory:\")\n        live_cursor = database.cursor()\n",
+          "bytes": 974,
+          "sha256": "3f37a20ecfef1aadaa3efe5b5ee923a1f26cf346827c8f5527b388f61b9a8e7b"
+        },
+        {
+          "path": "ambient_undeclared.py",
+          "language": "python",
+          "content": "from flask import request as arriving\nimport sqlite3\nfrom launch_settings import read_preferences\n\ndef panel():\n    selected = arriving.args.get(\"needle\")\n    label_list = [entry[\"label\"] for entry in [group for group in VISIBLE_CATALOG if group[\"group\"] == \"public\"][0][\"entries\"]]\n    heading_view = \" | \".join([\"<h>{}</h>\".format(label) for label in label_list])\n    clause = \"\"\n    if selected:\n        clause = \" WHERE memo = '{}'\".format(selected)\n    return live_cursor.execute(shape_sql(\"SELECT memo FROM ledger{}\".format(clause)))\n\nif __name__ == \"__main__\":\n    preferences = read_preferences()\n    shape_sql = lambda text: text if preferences.style == \"brief\" else text + \" \"\n    try:\n        database = sqlite3.connect(\":memory:\")\n        live_cursor = database.cursor()\n    except:\n        database = sqlite3.connect(\":memory:\")\n        live_cursor = database.cursor()\n",
+          "bytes": 882,
+          "sha256": "d59be42ce2253a50d1dca3e7a6eb5b3ae6fa9e9523ac524bd72c75cf646f04b7"
+        }
+      ],
+      "cases": [
+        {
+          "id": "python-complex-ambient-display-closure",
+          "path": "ambient_panel.py",
+          "mechanism": "模块可变聚合的前置嵌套推导与展示未知保留；main配置闭包条件及两层format通过原摘要传播实际SQL来源",
+          "start_line": 13,
+          "end_line": 13,
+          "candidate_expected": true,
+          "purpose": "positive",
+          "rule_id": "native.sql",
+          "case_files": [
+            "ambient_panel.py"
+          ],
+          "requires_model_target": "dbapi.cursor.execute"
+        },
+        {
+          "id": "python-complex-fixed-sql-unused-input",
+          "path": "ambient_fixed.py",
+          "mechanism": "同样前置展示及未知闭包配置不使未使用format实参成为查询文本来源",
+          "start_line": 13,
+          "end_line": 13,
+          "candidate_expected": false,
+          "purpose": "normal",
+          "rule_id": "native.sql",
+          "case_files": [
+            "ambient_fixed.py"
+          ],
+          "requires_model_target": "dbapi.cursor.execute"
+        },
+        {
+          "id": "python-complex-local-shadow-unbound",
+          "path": "ambient_local_shadow.py",
+          "mechanism": "当前函数后续同名赋值保留前置确定未绑定异常，不能借模块聚合初始化未知复活正常路径",
+          "start_line": 14,
+          "end_line": 14,
+          "candidate_expected": false,
+          "purpose": "unsupported_guard",
+          "rule_id": "native.sql",
+          "case_files": [
+            "ambient_local_shadow.py"
+          ]
+        },
+        {
+          "id": "python-complex-undeclared-not-ancestor",
+          "path": "ambient_undeclared.py",
+          "mechanism": "根本未声明的外部名称不是缺失祖先环境，不得因此恢复前置异常后的查询调用",
+          "start_line": 12,
+          "end_line": 12,
+          "candidate_expected": false,
+          "purpose": "unsupported_guard",
+          "rule_id": "native.sql",
+          "case_files": [
+            "ambient_undeclared.py"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "javascript",
+      "files": [
+        {
+          "path": "alias_router/action_port.js",
+          "language": "javascript",
+          "content": "var launchText = require(\"node:child_process\").exec;\nfunction finishedView(problem, renderedPage, extraPage) { return renderedPage; }\nmodule.exports.readRecords = function(incomingRecord, outgoingPage) {\n  var rawPiece = incomingRecord.body.caption;\n  var assembledText = \"printf %s \" + rawPiece;\n  return launchText(assembledText, finishedView);\n};\n",
+          "bytes": 350,
+          "sha256": "b510c044e85712e4f42f21666ec78666ca469bc6328ecf604791b7bae7c8d4e9"
+        },
+        {
+          "path": "alias_router/boot_port.js",
+          "language": "javascript",
+          "content": "var viewApplication = require(\"express\")();\nvar attachCatalogue = require(\"./mount_port\");\nviewApplication.use(\"/documents\", attachCatalogue());\n",
+          "bytes": 145,
+          "sha256": "15215d80b2914043e8cf764ae7770733eb8a940ba815706ff3518a5ce6732fcb"
+        },
+        {
+          "path": "alias_router/guard_port.js",
+          "language": "javascript",
+          "content": "module.exports.allowView = function(envelope, documentPanel, continueStep) {\n  return continueStep();\n};\n",
+          "bytes": 105,
+          "sha256": "2f95d1c5ed213e8de1dde0eaa466b6d1189bebcf7bd51abda816388636307286"
+        },
+        {
+          "path": "alias_router/mount_port.js",
+          "language": "javascript",
+          "content": "var constructMount = require(\"express\").Router;\nvar dispatchLedger = constructMount();\nvar sectionActions = require(\"./action_port\");\nvar gatekeeper = require(\"./guard_port\");\nmodule.exports = function attachMount() {\n  dispatchLedger.post(\"/catalogue-view\", gatekeeper.allowView, sectionActions.readRecords);\n  return dispatchLedger;\n};\n",
+          "bytes": 338,
+          "sha256": "612a2c422cfa076efce67a181fb6c2d143b9cd2dbcc4141d4b2182ce296f2ef7"
+        },
+        {
+          "path": "changed_router/action_port.js",
+          "language": "javascript",
+          "content": "var launchText = require(\"node:child_process\").exec;\nfunction finishedView(problem, renderedPage, extraPage) { return renderedPage; }\nmodule.exports.readRecords = function(incomingRecord, outgoingPage) {\n  var rawPiece = incomingRecord.body.caption;\n  var assembledText = \"printf %s \" + rawPiece;\n  return launchText(assembledText, finishedView);\n};\n",
+          "bytes": 350,
+          "sha256": "b510c044e85712e4f42f21666ec78666ca469bc6328ecf604791b7bae7c8d4e9"
+        },
+        {
+          "path": "changed_router/boot_port.js",
+          "language": "javascript",
+          "content": "var viewApplication = require(\"express\")();\nvar attachCatalogue = require(\"./mount_port\");\nviewApplication.use(\"/documents\", attachCatalogue());\n",
+          "bytes": 145,
+          "sha256": "15215d80b2914043e8cf764ae7770733eb8a940ba815706ff3518a5ce6732fcb"
+        },
+        {
+          "path": "changed_router/guard_port.js",
+          "language": "javascript",
+          "content": "module.exports.allowView = function(envelope, documentPanel, continueStep) {\n  return continueStep();\n};\n",
+          "bytes": 105,
+          "sha256": "2f95d1c5ed213e8de1dde0eaa466b6d1189bebcf7bd51abda816388636307286"
+        },
+        {
+          "path": "changed_router/mount_port.js",
+          "language": "javascript",
+          "content": "var dispatchLedger = require(\"express\").Router();\nvar sectionActions = require(\"./action_port\");\nvar gatekeeper = require(\"./guard_port\");\nrequire(\"express\").Router.prototype.post = \"changed\";\nmodule.exports = function attachMount() {\n  dispatchLedger.post(\"/catalogue-view\", gatekeeper.allowView, sectionActions.readRecords);\n  return dispatchLedger;\n};\n",
+          "bytes": 355,
+          "sha256": "f0fbc1769509d5a8b970dd36747b6d7a17119660b5c8958fb88be1a85d065a4b"
+        },
+        {
+          "path": "inline_router/action_port.js",
+          "language": "javascript",
+          "content": "var launchText = require(\"node:child_process\").exec;\nfunction finishedView(problem, renderedPage, extraPage) { return renderedPage; }\nmodule.exports.readRecords = function(incomingRecord, outgoingPage) {\n  var rawPiece = incomingRecord.body.caption;\n  var assembledText = \"printf %s \" + rawPiece;\n  return launchText(assembledText, finishedView);\n};\n",
+          "bytes": 350,
+          "sha256": "b510c044e85712e4f42f21666ec78666ca469bc6328ecf604791b7bae7c8d4e9"
+        },
+        {
+          "path": "inline_router/boot_port.js",
+          "language": "javascript",
+          "content": "var viewApplication = require(\"express\")();\nvar attachCatalogue = require(\"./mount_port\");\nviewApplication.use(\"/documents\", attachCatalogue());\n",
+          "bytes": 145,
+          "sha256": "15215d80b2914043e8cf764ae7770733eb8a940ba815706ff3518a5ce6732fcb"
+        },
+        {
+          "path": "inline_router/guard_port.js",
+          "language": "javascript",
+          "content": "module.exports.allowView = function(envelope, documentPanel, continueStep) {\n  return continueStep();\n};\n",
+          "bytes": 105,
+          "sha256": "2f95d1c5ed213e8de1dde0eaa466b6d1189bebcf7bd51abda816388636307286"
+        },
+        {
+          "path": "inline_router/mount_port.js",
+          "language": "javascript",
+          "content": "var dispatchLedger = require(\"express\").Router();\nvar sectionActions = require(\"./action_port\");\nvar gatekeeper = require(\"./guard_port\");\nmodule.exports = function attachMount() {\n  dispatchLedger.post(\"/catalogue-view\", gatekeeper.allowView, sectionActions.readRecords);\n  return dispatchLedger;\n};\n",
+          "bytes": 301,
+          "sha256": "ddee58bb9b0c1c9b245d5dea37ef0457aaf8147df091451977fcbcf5fdac01c4"
+        },
+        {
+          "path": "may_capsule/capsule_bundle.js",
+          "language": "javascript",
+          "content": "var TextDb = require(\"sequelize\");\nvar diskListing = require(\"node:fs\");\nvar pathTools = require(\"node:path\");\nif (process.env.CONNECTION_HINT) {\n  var connectionCapsule = new TextDb(process.env.CONNECTION_HINT);\n} else {\n  var connectionCapsule = new TextDb(\"catalogue\", \"guest\", \"disabled\", {dialect: \"mysql\"});\n}\nconnectionCapsule.authenticate().then(function() { return \"observed\"; });\nconnectionCapsule.sync().then(function() { return \"prepared\"; });\nvar catalogBundle = {};\ndiskListing.readdirSync(__dirname).filter(function(entryLabel) {\n  return entryLabel.length > 2;\n}).forEach(function(entryLabel) {\n  var loadedShape = connectionCapsule.import(pathTools.join(__dirname, entryLabel));\n  catalogBundle[loadedShape.name] = loadedShape;\n});\nObject.keys(catalogBundle).forEach(function(entryLabel) {\n  if (\"relateWith\" in catalogBundle[entryLabel]) {\n    catalogBundle[entryLabel].relateWith(catalogBundle);\n  }\n});\ncatalogBundle.channel = connectionCapsule;\ncatalogBundle.Kit = TextDb;\nmodule.exports = catalogBundle;\n",
+          "bytes": 1026,
+          "sha256": "abbf446c9c8bf508dfc5fbc92c1e8e20e6fba912d8b02cf000206ef6f9679c02"
+        },
+        {
+          "path": "may_capsule/capsule_handler.js",
+          "language": "javascript",
+          "content": "var repositoryBucket = require(\"./capsule_bundle\");\nmodule.exports.present = function(viewInput, viewOutput) {\n  var piece = viewInput.body.caption;\n  var statementText = \"SELECT 1 AS \" + piece;\n  var queryOptions = {replacements: [piece]};\n  return repositoryBucket.channel.query(statementText, queryOptions).then(function(resultSet) { return resultSet; });\n};\n",
+          "bytes": 362,
+          "sha256": "23462759d86fe11cba54fb16c3a2cf6f234224cb10ff6f9da1fcd8dee6f10621"
+        },
+        {
+          "path": "may_capsule/capsule_mount.js",
+          "language": "javascript",
+          "content": "var ledgerMount = require(\"express\").Router();\nvar viewerActions = require(\"./capsule_handler\");\nmodule.exports = function publishMount() {\n  ledgerMount.post(\"/captions\", viewerActions.present);\n  return ledgerMount;\n};\n",
+          "bytes": 221,
+          "sha256": "c79f492c88b4b14b5359bf119f34fbfeb3296394add94c98615effd4491257b6"
+        },
+        {
+          "path": "may_field_changed/capsule_bundle.js",
+          "language": "javascript",
+          "content": "var TextDb = require(\"sequelize\");\nvar diskListing = require(\"node:fs\");\nvar pathTools = require(\"node:path\");\nif (process.env.CONNECTION_HINT) {\n  var connectionCapsule = new TextDb(process.env.CONNECTION_HINT);\n} else {\n  var connectionCapsule = new TextDb(\"catalogue\", \"guest\", \"disabled\", {dialect: \"mysql\"});\n}\nconnectionCapsule.authenticate().then(function() { return \"observed\"; });\nconnectionCapsule.sync().then(function() { return \"prepared\"; });\nvar catalogBundle = {};\ndiskListing.readdirSync(__dirname).filter(function(entryLabel) {\n  return entryLabel.length > 2;\n}).forEach(function(entryLabel) {\n  var loadedShape = connectionCapsule.import(pathTools.join(__dirname, entryLabel));\n  catalogBundle[loadedShape.name] = loadedShape;\n});\nObject.keys(catalogBundle).forEach(function(entryLabel) {\n  if (\"relateWith\" in catalogBundle[entryLabel]) {\n    catalogBundle[entryLabel].relateWith(catalogBundle);\n  }\n});\ncatalogBundle.channel = connectionCapsule;\ncatalogBundle.Kit = TextDb;\ncatalogBundle.channel = {};\nmodule.exports = catalogBundle;\n",
+          "bytes": 1054,
+          "sha256": "afd7054999430a0d27075e01bbd5ab9be24788038ca1ce710a1369ff9f814ab3"
+        },
+        {
+          "path": "may_field_changed/capsule_handler.js",
+          "language": "javascript",
+          "content": "var repositoryBucket = require(\"./capsule_bundle\");\nmodule.exports.present = function(viewInput, viewOutput) {\n  var piece = viewInput.body.caption;\n  var statementText = \"SELECT 1 AS \" + piece;\n  var queryOptions = {replacements: [piece]};\n  return repositoryBucket.channel.query(statementText, queryOptions).then(function(resultSet) { return resultSet; });\n};\n",
+          "bytes": 362,
+          "sha256": "23462759d86fe11cba54fb16c3a2cf6f234224cb10ff6f9da1fcd8dee6f10621"
+        },
+        {
+          "path": "may_field_changed/capsule_mount.js",
+          "language": "javascript",
+          "content": "var ledgerMount = require(\"express\").Router();\nvar viewerActions = require(\"./capsule_handler\");\nmodule.exports = function publishMount() {\n  ledgerMount.post(\"/captions\", viewerActions.present);\n  return ledgerMount;\n};\n",
+          "bytes": 221,
+          "sha256": "c79f492c88b4b14b5359bf119f34fbfeb3296394add94c98615effd4491257b6"
+        },
+        {
+          "path": "may_normal/capsule_bundle.js",
+          "language": "javascript",
+          "content": "var TextDb = require(\"sequelize\");\nvar diskListing = require(\"node:fs\");\nvar pathTools = require(\"node:path\");\nif (process.env.CONNECTION_HINT) {\n  var connectionCapsule = new TextDb(process.env.CONNECTION_HINT);\n} else {\n  var connectionCapsule = new TextDb(\"catalogue\", \"guest\", \"disabled\", {dialect: \"mysql\"});\n}\nconnectionCapsule.authenticate().then(function() { return \"observed\"; });\nconnectionCapsule.sync().then(function() { return \"prepared\"; });\nvar catalogBundle = {};\ndiskListing.readdirSync(__dirname).filter(function(entryLabel) {\n  return entryLabel.length > 2;\n}).forEach(function(entryLabel) {\n  var loadedShape = connectionCapsule.import(pathTools.join(__dirname, entryLabel));\n  catalogBundle[loadedShape.name] = loadedShape;\n});\nObject.keys(catalogBundle).forEach(function(entryLabel) {\n  if (\"relateWith\" in catalogBundle[entryLabel]) {\n    catalogBundle[entryLabel].relateWith(catalogBundle);\n  }\n});\ncatalogBundle.channel = connectionCapsule;\ncatalogBundle.Kit = TextDb;\nmodule.exports = catalogBundle;\n",
+          "bytes": 1026,
+          "sha256": "abbf446c9c8bf508dfc5fbc92c1e8e20e6fba912d8b02cf000206ef6f9679c02"
+        },
+        {
+          "path": "may_normal/capsule_handler.js",
+          "language": "javascript",
+          "content": "var repositoryBucket = require(\"./capsule_bundle\");\nmodule.exports.present = function(viewInput, viewOutput) {\n  var piece = viewInput.body.caption;\n  var statementText = \"SELECT ? AS heading\";\n  var queryOptions = {replacements: [piece]};\n  return repositoryBucket.channel.query(statementText, queryOptions).then(function(resultSet) { return resultSet; });\n};\n",
+          "bytes": 361,
+          "sha256": "2cc552278a9bf56a11dd03477a853c378ef506207dab343febedab39c0fc9b4a"
+        },
+        {
+          "path": "may_normal/capsule_mount.js",
+          "language": "javascript",
+          "content": "var ledgerMount = require(\"express\").Router();\nvar viewerActions = require(\"./capsule_handler\");\nmodule.exports = function publishMount() {\n  ledgerMount.post(\"/captions\", viewerActions.present);\n  return ledgerMount;\n};\n",
+          "bytes": 221,
+          "sha256": "c79f492c88b4b14b5359bf119f34fbfeb3296394add94c98615effd4491257b6"
+        },
+        {
+          "path": "may_query_changed/capsule_bundle.js",
+          "language": "javascript",
+          "content": "var TextDb = require(\"sequelize\");\nvar diskListing = require(\"node:fs\");\nvar pathTools = require(\"node:path\");\nif (process.env.CONNECTION_HINT) {\n  var connectionCapsule = new TextDb(process.env.CONNECTION_HINT);\n} else {\n  var connectionCapsule = new TextDb(\"catalogue\", \"guest\", \"disabled\", {dialect: \"mysql\"});\n}\nconnectionCapsule.query = \"changed\";\nconnectionCapsule.authenticate().then(function() { return \"observed\"; });\nconnectionCapsule.sync().then(function() { return \"prepared\"; });\nvar catalogBundle = {};\ndiskListing.readdirSync(__dirname).filter(function(entryLabel) {\n  return entryLabel.length > 2;\n}).forEach(function(entryLabel) {\n  var loadedShape = connectionCapsule.import(pathTools.join(__dirname, entryLabel));\n  catalogBundle[loadedShape.name] = loadedShape;\n});\nObject.keys(catalogBundle).forEach(function(entryLabel) {\n  if (\"relateWith\" in catalogBundle[entryLabel]) {\n    catalogBundle[entryLabel].relateWith(catalogBundle);\n  }\n});\ncatalogBundle.channel = connectionCapsule;\ncatalogBundle.Kit = TextDb;\nmodule.exports = catalogBundle;\n",
+          "bytes": 1063,
+          "sha256": "20642d5b12dffd98b82c12783715da773b9d3f0c34fe41dd6dc4a1c297177e3d"
+        },
+        {
+          "path": "may_query_changed/capsule_handler.js",
+          "language": "javascript",
+          "content": "var repositoryBucket = require(\"./capsule_bundle\");\nmodule.exports.present = function(viewInput, viewOutput) {\n  var piece = viewInput.body.caption;\n  var statementText = \"SELECT 1 AS \" + piece;\n  var queryOptions = {replacements: [piece]};\n  return repositoryBucket.channel.query(statementText, queryOptions).then(function(resultSet) { return resultSet; });\n};\n",
+          "bytes": 362,
+          "sha256": "23462759d86fe11cba54fb16c3a2cf6f234224cb10ff6f9da1fcd8dee6f10621"
+        },
+        {
+          "path": "may_query_changed/capsule_mount.js",
+          "language": "javascript",
+          "content": "var ledgerMount = require(\"express\").Router();\nvar viewerActions = require(\"./capsule_handler\");\nmodule.exports = function publishMount() {\n  ledgerMount.post(\"/captions\", viewerActions.present);\n  return ledgerMount;\n};\n",
+          "bytes": 221,
+          "sha256": "c79f492c88b4b14b5359bf119f34fbfeb3296394add94c98615effd4491257b6"
+        },
+        {
+          "path": "normal_router/action_port.js",
+          "language": "javascript",
+          "content": "var launchText = require(\"node:child_process\").exec;\nfunction finishedView(problem, renderedPage, extraPage) { return renderedPage; }\nmodule.exports.readRecords = function(incomingRecord, outgoingPage) {\n  var rawPiece = \"reference-title\";\n  var assembledText = \"printf %s \" + rawPiece;\n  return launchText(assembledText, finishedView);\n};\n",
+          "bytes": 340,
+          "sha256": "bf0db84d8dbc8ca8069ca006e4b972343dc4a47e70680ec138c31685201a2869"
+        },
+        {
+          "path": "normal_router/boot_port.js",
+          "language": "javascript",
+          "content": "var viewApplication = require(\"express\")();\nvar attachCatalogue = require(\"./mount_port\");\nviewApplication.use(\"/documents\", attachCatalogue());\n",
+          "bytes": 145,
+          "sha256": "15215d80b2914043e8cf764ae7770733eb8a940ba815706ff3518a5ce6732fcb"
+        },
+        {
+          "path": "normal_router/guard_port.js",
+          "language": "javascript",
+          "content": "module.exports.allowView = function(envelope, documentPanel, continueStep) {\n  return continueStep();\n};\n",
+          "bytes": 105,
+          "sha256": "2f95d1c5ed213e8de1dde0eaa466b6d1189bebcf7bd51abda816388636307286"
+        },
+        {
+          "path": "normal_router/mount_port.js",
+          "language": "javascript",
+          "content": "var dispatchLedger = require(\"express\").Router();\nvar sectionActions = require(\"./action_port\");\nvar gatekeeper = require(\"./guard_port\");\nmodule.exports = function attachMount() {\n  dispatchLedger.post(\"/catalogue-view\", gatekeeper.allowView, sectionActions.readRecords);\n  return dispatchLedger;\n};\n",
+          "bytes": 301,
+          "sha256": "ddee58bb9b0c1c9b245d5dea37ef0457aaf8147df091451977fcbcf5fdac01c4"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0015-js-inline_router",
+          "path": "inline_router/action_port.js",
+          "mechanism": "inline_module_member_constructor_exported_registration_middleware_final_handler",
+          "start_line": 6,
+          "end_line": 6,
+          "candidate_expected": true,
+          "purpose": "positive",
+          "rule_id": "native.command",
+          "case_files": [
+            "inline_router/action_port.js",
+            "inline_router/guard_port.js",
+            "inline_router/mount_port.js",
+            "inline_router/boot_port.js"
+          ],
+          "requires_model_target": "child_process.exec"
+        },
+        {
+          "id": "e0015-js-alias_router",
+          "path": "alias_router/action_port.js",
+          "mechanism": "inline_module_member_constructor_exported_registration_middleware_final_handler",
+          "start_line": 6,
+          "end_line": 6,
+          "candidate_expected": true,
+          "purpose": "positive",
+          "rule_id": "native.command",
+          "case_files": [
+            "alias_router/action_port.js",
+            "alias_router/guard_port.js",
+            "alias_router/mount_port.js",
+            "alias_router/boot_port.js"
+          ],
+          "requires_model_target": "child_process.exec"
+        },
+        {
+          "id": "e0015-js-normal_router",
+          "path": "normal_router/action_port.js",
+          "mechanism": "inline_module_member_constructor_exported_registration_middleware_final_handler",
+          "start_line": 6,
+          "end_line": 6,
+          "candidate_expected": false,
+          "purpose": "normal",
+          "rule_id": "native.command",
+          "case_files": [
+            "normal_router/action_port.js",
+            "normal_router/guard_port.js",
+            "normal_router/mount_port.js",
+            "normal_router/boot_port.js"
+          ],
+          "requires_model_target": "child_process.exec"
+        },
+        {
+          "id": "e0015-js-changed_router",
+          "path": "changed_router/action_port.js",
+          "mechanism": "inline_module_member_constructor_exported_registration_middleware_final_handler",
+          "start_line": 6,
+          "end_line": 6,
+          "candidate_expected": false,
+          "purpose": "unsupported_guard",
+          "rule_id": "native.command",
+          "case_files": [
+            "changed_router/action_port.js",
+            "changed_router/guard_port.js",
+            "changed_router/mount_port.js",
+            "changed_router/boot_port.js"
+          ],
+          "forbidden_model_target": "express.request.body.caption"
+        },
+        {
+          "id": "e0015-js-may_capsule",
+          "path": "may_capsule/capsule_handler.js",
+          "mechanism": "approved_constructor_branch_unknown_io_dynamic_loader_explicit_field_relative_router_query",
+          "start_line": 6,
+          "end_line": 6,
+          "candidate_expected": true,
+          "purpose": "positive",
+          "rule_id": "native.sql",
+          "case_files": [
+            "may_capsule/capsule_bundle.js",
+            "may_capsule/capsule_handler.js",
+            "may_capsule/capsule_mount.js"
+          ],
+          "requires_model_target": "hypothesis.sequelize.instance.query"
+        },
+        {
+          "id": "e0015-js-may_normal",
+          "path": "may_normal/capsule_handler.js",
+          "mechanism": "approved_constructor_branch_unknown_io_dynamic_loader_explicit_field_relative_router_query",
+          "start_line": 6,
+          "end_line": 6,
+          "candidate_expected": false,
+          "purpose": "normal",
+          "rule_id": "native.sql",
+          "case_files": [
+            "may_normal/capsule_bundle.js",
+            "may_normal/capsule_handler.js",
+            "may_normal/capsule_mount.js"
+          ],
+          "requires_model_target": "hypothesis.sequelize.instance.query"
+        },
+        {
+          "id": "e0015-js-may_query_changed",
+          "path": "may_query_changed/capsule_handler.js",
+          "mechanism": "approved_constructor_branch_unknown_io_dynamic_loader_explicit_field_relative_router_query",
+          "start_line": 6,
+          "end_line": 6,
+          "candidate_expected": false,
+          "purpose": "unsupported_guard",
+          "rule_id": "native.sql",
+          "case_files": [
+            "may_query_changed/capsule_bundle.js",
+            "may_query_changed/capsule_handler.js",
+            "may_query_changed/capsule_mount.js"
+          ],
+          "forbidden_model_target": "hypothesis.sequelize.instance.query"
+        },
+        {
+          "id": "e0015-js-may_field_changed",
+          "path": "may_field_changed/capsule_handler.js",
+          "mechanism": "approved_constructor_branch_unknown_io_dynamic_loader_explicit_field_relative_router_query",
+          "start_line": 6,
+          "end_line": 6,
+          "candidate_expected": false,
+          "purpose": "unsupported_guard",
+          "rule_id": "native.sql",
+          "case_files": [
+            "may_field_changed/capsule_bundle.js",
+            "may_field_changed/capsule_handler.js",
+            "may_field_changed/capsule_mount.js"
+          ],
+          "forbidden_model_target": "hypothesis.sequelize.instance.query"
+        }
+      ]
+    }
+  ]
+}

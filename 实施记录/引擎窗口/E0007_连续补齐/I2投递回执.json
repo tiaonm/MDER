@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-05",
+  "recipient_chat": "依据文档开展开发",
+  "delivery": "send_message_to_thread_returned_success",
+  "recipient_acceptance": "not_yet_observed",
+  "immutable_directory": "C:/Users/hegua/Documents/ChatGPT/测试/交付文档/引擎窗口/E0007_I2/",
+  "manifest_sha256": "91627191045812d312985a3c6d8ca13a13198f2dc40e2947e5471c0f8bf2c8bb",
+  "source_zip_sha256": "945eda2a5caaa4c9e255ef60107a7855fc07f83562adb810500cab7c6145c1c6",
+  "production_members_sha256": "d3aadb72ee8b7aef0e872d5a7fcd29b996b37d21133bfb47e2b8a98752259213",
+  "final_lightweight_tests": 184,
+  "native_acceptance": "not_run",
+  "independent_evaluation": "not_run",
+  "priority_cr": "CR-E0007-02",
+  "public_wire_changes": false
+}

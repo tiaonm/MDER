@@ -1,0 +1,19 @@
+{
+  "controller_pid": 18512,
+  "files": {
+    "runtime/d8/baselines/d8-local-0.1.0rc2.json": "a2845d4682f68577c4f26ec6a505b7fff3788d6ff6e60b1e91758719b6e8c447",
+    "runtime/d8/local-windows/active.lock": "cffdbf7778e9b506486640f65c3fbbb0cb5681b07d08381df73d52357f81805e",
+    "runtime/d8/local-windows/d8-local-v-20261025T122546Z-f6bbf3af/controller-journal.jsonl": "5d612a9c290afb7148a43d5c16b5b3cc7417bd8ce55df8888a3055394b992b52",
+    "runtime/d8/local-windows/d8-local-v-20261025T122546Z-f6bbf3af/failure.json": "13b701beba2d2ca90a59f6c61493f956df9feb601efee0b719271d2203880ef8",
+    "runtime/d8/local-windows/d8-local-v-20261025T122546Z-f6bbf3af/private/probe/journal.jsonl": "d23621e9dac8bc27faf518a10a17036a0f6842df6bf4ca6e1d4c76a5ef92f3bc",
+    "runtime/d8/local-windows/d8-local-v-20261025T122546Z-f6bbf3af/private/probe/scan.json": "2b7f869ab0c87ee729611fe21d0624d2214505f04dfcd09b67f99f5877befb80"
+  },
+  "original_baseline": "runtime/d8/baselines/d8-local-0.1.0rc2.json",
+  "original_baseline_sha256": "a2845d4682f68577c4f26ec6a505b7fff3788d6ff6e60b1e91758719b6e8c447",
+  "original_release": "releases/d8-local-0.1.0rc2",
+  "original_run": "runtime/d8/local-windows/d8-local-v-20261025T122546Z-f6bbf3af",
+  "private_verifier_sha256": "e23fa63475268a3cf789882fd061aa195ed39ecc905e9c2b8fb4a13478551ce1",
+  "probe_pid": 8656,
+  "schema": "d8-local-prebootstrap-resolution/v1",
+  "target_pid": 27660
+}

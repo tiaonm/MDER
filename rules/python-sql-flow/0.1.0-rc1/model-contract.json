@@ -1,0 +1,47 @@
+{
+  "documentation": "https://docs.semgrep.dev/writing-rules/data-flow/taint-mode/advanced",
+  "keyed_flow": "same constructor/object, syntactically identical section/key, one write; no arbitrary API set/get model",
+  "limitations": [
+    "多次写同键不建模；别名、动态键、分支和跨函数不保证。",
+    "CE多语句传播、f-string模式兼容待1.179.0实测；不依据名称、文件或预期标签补命中。",
+    "references不进入扫描输入、不导入；db_sqlite模块顶层有建库语句，严禁执行。"
+  ],
+  "references": [
+    {
+      "bytes": 423,
+      "executed": false,
+      "license": "GPL-3.0",
+      "path": "references/separate_request.py",
+      "sha256": "89db71030f136a205b52ea1aecec7ffb596efca2721ef91522eea4b2075814a4",
+      "url": "https://raw.githubusercontent.com/OWASP-Benchmark/BenchmarkPython/f1291485808b66e20ddb6b01b10dc71b3df8c8ba/helpers/separate_request.py"
+    },
+    {
+      "bytes": 1826,
+      "executed": false,
+      "license": "GPL-3.0",
+      "path": "references/db_sqlite.py",
+      "sha256": "24f852d86bce0ccb0752202ee7736e0c60ad21b637ac5032e001cf888f9d6283",
+      "url": "https://raw.githubusercontent.com/OWASP-Benchmark/BenchmarkPython/f1291485808b66e20ddb6b01b10dc71b3df8c8ba/helpers/db_sqlite.py"
+    },
+    {
+      "bytes": 53789,
+      "executed": false,
+      "license": "PSF-2.0",
+      "path": "references/configparser.py",
+      "sha256": "8d822edd41d1085e0c697f1926f3f98e5c7889b4072361ae88726464b37f6460",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.12.10/Lib/configparser.py"
+    }
+  ],
+  "schema": "python-sql-model-contract/v1",
+  "sink": "sqlite3.connect or pinned helpers.db_sqlite.get_connection -> cursor -> execute/executemany/executescript first argument only",
+  "validation": "not_executed",
+  "wrapper": {
+    "constructor": "helpers.separate_request.request_wrapper(flask.request)",
+    "not_source": "get_safe_value returns constant bar in pinned implementation",
+    "sources": [
+      "get_form_parameter",
+      "get_query_parameter",
+      "get_cookie"
+    ]
+  }
+}

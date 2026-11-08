@@ -1,0 +1,332 @@
+{
+  "cases": [
+    {
+      "cwe": "CWE-78",
+      "end_line": 63,
+      "expected": true,
+      "expected_source": {
+        "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+        "file_sha256": "6396f37c97cfd0c018db3d8750095ce6c678a083f83620cfb3e88fe27a46bb0c",
+        "kind": "upstream-csv",
+        "line": 166,
+        "test_id": "BenchmarkTest00165"
+      },
+      "id": "owasp-benchmarktest00165",
+      "path": "owasp/testcode/BenchmarkTest00165.py",
+      "reason": "上游原标签；规则映射在运行前固定。完整文件作为该测试单元，未启动应用。",
+      "rule_ids": [
+        "PY.PROCESS.SHELL-001",
+        "PY.PROCESS.SHELL-ARGV-002",
+        "PY.PROCESS.MODELED-FLOW-003"
+      ],
+      "start_line": 1,
+      "stratum": "owasp-upstream-labels"
+    },
+    {
+      "cwe": "CWE-78",
+      "end_line": 64,
+      "expected": true,
+      "expected_source": {
+        "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+        "file_sha256": "6396f37c97cfd0c018db3d8750095ce6c678a083f83620cfb3e88fe27a46bb0c",
+        "kind": "upstream-csv",
+        "line": 167,
+        "test_id": "BenchmarkTest00166"
+      },
+      "id": "owasp-benchmarktest00166",
+      "path": "owasp/testcode/BenchmarkTest00166.py",
+      "reason": "上游原标签；规则映射在运行前固定。完整文件作为该测试单元，未启动应用。",
+      "rule_ids": [
+        "PY.PROCESS.SHELL-001",
+        "PY.PROCESS.SHELL-ARGV-002",
+        "PY.PROCESS.MODELED-FLOW-003"
+      ],
+      "start_line": 1,
+      "stratum": "owasp-upstream-labels"
+    },
+    {
+      "cwe": "CWE-78",
+      "end_line": 69,
+      "expected": false,
+      "expected_source": {
+        "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+        "file_sha256": "6396f37c97cfd0c018db3d8750095ce6c678a083f83620cfb3e88fe27a46bb0c",
+        "kind": "upstream-csv",
+        "line": 351,
+        "test_id": "BenchmarkTest00350"
+      },
+      "id": "owasp-benchmarktest00350",
+      "path": "owasp/testcode/BenchmarkTest00350.py",
+      "reason": "上游原标签；规则映射在运行前固定。完整文件作为该测试单元，未启动应用。",
+      "rule_ids": [
+        "PY.PROCESS.SHELL-001",
+        "PY.PROCESS.SHELL-ARGV-002",
+        "PY.PROCESS.MODELED-FLOW-003"
+      ],
+      "start_line": 1,
+      "stratum": "owasp-upstream-labels"
+    },
+    {
+      "cwe": "CWE-78",
+      "end_line": 67,
+      "expected": false,
+      "expected_source": {
+        "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+        "file_sha256": "6396f37c97cfd0c018db3d8750095ce6c678a083f83620cfb3e88fe27a46bb0c",
+        "kind": "upstream-csv",
+        "line": 513,
+        "test_id": "BenchmarkTest00512"
+      },
+      "id": "owasp-benchmarktest00512",
+      "path": "owasp/testcode/BenchmarkTest00512.py",
+      "reason": "上游原标签；规则映射在运行前固定。完整文件作为该测试单元，未启动应用。",
+      "rule_ids": [
+        "PY.PROCESS.SHELL-001",
+        "PY.PROCESS.SHELL-ARGV-002",
+        "PY.PROCESS.MODELED-FLOW-003"
+      ],
+      "start_line": 1,
+      "stratum": "owasp-upstream-labels"
+    },
+    {
+      "cwe": "CWE-328",
+      "end_line": 76,
+      "expected": true,
+      "expected_source": {
+        "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+        "file_sha256": "6396f37c97cfd0c018db3d8750095ce6c678a083f83620cfb3e88fe27a46bb0c",
+        "kind": "upstream-csv",
+        "line": 55,
+        "test_id": "BenchmarkTest00054"
+      },
+      "id": "owasp-benchmarktest00054",
+      "path": "owasp/testcode/BenchmarkTest00054.py",
+      "reason": "上游原标签；规则映射在运行前固定。完整文件作为该测试单元，未启动应用。",
+      "rule_ids": [
+        "PY.CRYPTO.WEAK-001",
+        "PY.CRYPTO.HASHLIB-NEW-002"
+      ],
+      "start_line": 1,
+      "stratum": "owasp-upstream-labels"
+    },
+    {
+      "cwe": "CWE-328",
+      "end_line": 77,
+      "expected": true,
+      "expected_source": {
+        "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+        "file_sha256": "6396f37c97cfd0c018db3d8750095ce6c678a083f83620cfb3e88fe27a46bb0c",
+        "kind": "upstream-csv",
+        "line": 58,
+        "test_id": "BenchmarkTest00057"
+      },
+      "id": "owasp-benchmarktest00057",
+      "path": "owasp/testcode/BenchmarkTest00057.py",
+      "reason": "上游原标签；规则映射在运行前固定。完整文件作为该测试单元，未启动应用。",
+      "rule_ids": [
+        "PY.CRYPTO.WEAK-001",
+        "PY.CRYPTO.HASHLIB-NEW-002"
+      ],
+      "start_line": 1,
+      "stratum": "owasp-upstream-labels"
+    },
+    {
+      "cwe": "CWE-328",
+      "end_line": 72,
+      "expected": false,
+      "expected_source": {
+        "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+        "file_sha256": "6396f37c97cfd0c018db3d8750095ce6c678a083f83620cfb3e88fe27a46bb0c",
+        "kind": "upstream-csv",
+        "line": 56,
+        "test_id": "BenchmarkTest00055"
+      },
+      "id": "owasp-benchmarktest00055",
+      "path": "owasp/testcode/BenchmarkTest00055.py",
+      "reason": "上游原标签；规则映射在运行前固定。完整文件作为该测试单元，未启动应用。",
+      "rule_ids": [
+        "PY.CRYPTO.WEAK-001",
+        "PY.CRYPTO.HASHLIB-NEW-002"
+      ],
+      "start_line": 1,
+      "stratum": "owasp-upstream-labels"
+    },
+    {
+      "cwe": "CWE-328",
+      "end_line": 74,
+      "expected": false,
+      "expected_source": {
+        "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+        "file_sha256": "6396f37c97cfd0c018db3d8750095ce6c678a083f83620cfb3e88fe27a46bb0c",
+        "kind": "upstream-csv",
+        "line": 57,
+        "test_id": "BenchmarkTest00056"
+      },
+      "id": "owasp-benchmarktest00056",
+      "path": "owasp/testcode/BenchmarkTest00056.py",
+      "reason": "上游原标签；规则映射在运行前固定。完整文件作为该测试单元，未启动应用。",
+      "rule_ids": [
+        "PY.CRYPTO.WEAK-001",
+        "PY.CRYPTO.HASHLIB-NEW-002"
+      ],
+      "start_line": 1,
+      "stratum": "owasp-upstream-labels"
+    }
+  ],
+  "engine": "semgrep-ce",
+  "expected_rule_pack_sha256": "3723fec40535931c0e3883cfc039272771866a4f95fd634dd9d2a27b8dfd932a",
+  "file_origins": {
+    "owasp/testcode/BenchmarkTest00054.py": {
+      "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+      "local_path": "calibration/security-baseline-v1/third-party/owasp-python-f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00054.py",
+      "origin": "OWASP-Benchmark/BenchmarkPython"
+    },
+    "owasp/testcode/BenchmarkTest00055.py": {
+      "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+      "local_path": "calibration/security-baseline-v1/third-party/owasp-python-f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00055.py",
+      "origin": "OWASP-Benchmark/BenchmarkPython"
+    },
+    "owasp/testcode/BenchmarkTest00056.py": {
+      "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+      "local_path": "calibration/security-baseline-v1/third-party/owasp-python-f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00056.py",
+      "origin": "OWASP-Benchmark/BenchmarkPython"
+    },
+    "owasp/testcode/BenchmarkTest00057.py": {
+      "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+      "local_path": "calibration/security-baseline-v1/third-party/owasp-python-f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00057.py",
+      "origin": "OWASP-Benchmark/BenchmarkPython"
+    },
+    "owasp/testcode/BenchmarkTest00165.py": {
+      "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+      "local_path": "calibration/security-baseline-v1/third-party/owasp-python-f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00165.py",
+      "origin": "OWASP-Benchmark/BenchmarkPython"
+    },
+    "owasp/testcode/BenchmarkTest00166.py": {
+      "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+      "local_path": "calibration/security-baseline-v1/third-party/owasp-python-f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00166.py",
+      "origin": "OWASP-Benchmark/BenchmarkPython"
+    },
+    "owasp/testcode/BenchmarkTest00350.py": {
+      "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+      "local_path": "calibration/security-baseline-v1/third-party/owasp-python-f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00350.py",
+      "origin": "OWASP-Benchmark/BenchmarkPython"
+    },
+    "owasp/testcode/BenchmarkTest00512.py": {
+      "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+      "local_path": "calibration/security-baseline-v1/third-party/owasp-python-f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00512.py",
+      "origin": "OWASP-Benchmark/BenchmarkPython"
+    }
+  },
+  "id": "owasp-python-process-crypto-eight-v1",
+  "limitations": [
+    "00166 unique loss point not experimentally isolated",
+    "new package/adapter/models not authored or CE-validated",
+    "same-function bounded containers only; no aliases/dynamic keys/multi-write/loops/cross-file/cross-function guarantee",
+    "only listed subprocess.run/interpreter pairs; no arbitrary wrappers, PowerShell or extra subprocess APIs",
+    "literal hashlib.new algorithms only; not all weak cryptography, contexts or aliases",
+    "actual project accuracy, runtime reachability, exploitability and Windows execution unverified"
+  ],
+  "name": "原上游进程/摘要8单元",
+  "reference_files": [
+    {
+      "bytes": 45094,
+      "path": "calibration/security-baseline-v1/third-party/owasp-python-f1291485808b66e20ddb6b01b10dc71b3df8c8ba/expectedresults-0.1.csv",
+      "sha256": "6396f37c97cfd0c018db3d8750095ce6c678a083f83620cfb3e88fe27a46bb0c"
+    },
+    {
+      "bytes": 35149,
+      "path": "calibration/security-baseline-v1/third-party/owasp-python-f1291485808b66e20ddb6b01b10dc71b3df8c8ba/LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "bytes": 2079,
+      "path": "calibration/security-baseline-v1/third-party/owasp-python-f1291485808b66e20ddb6b01b10dc71b3df8c8ba/README.md",
+      "sha256": "1c8fa4662051425f6aa360ebb13c61383ad41826541f81658806fa35d892ed46"
+    },
+    {
+      "bytes": 979,
+      "path": "verification/fixtures/d26_semgrep/README.md",
+      "sha256": "8aeff8eaacc96543f07559d10be06937a0a0f820ae597875e8df4d04e70ae154"
+    },
+    {
+      "bytes": 44255,
+      "path": "规划/冻结计划/D41_process_crypto_revision_v1.json",
+      "sha256": "2b3397f5f99fcb23da66c9f7fe333ef192b0257850c812339702b4d71c24efee"
+    },
+    {
+      "bytes": 11886,
+      "path": "规划/冻结计划/D41_process_crypto_models_v1.json",
+      "sha256": "15ddc9430f25550f76da50713e50e3bb541607eecbaf1d54148d57d859d5c02c"
+    },
+    {
+      "bytes": 24755,
+      "path": "rules/python-process-crypto/0.1.0-rc1/model-contract.json",
+      "sha256": "2c05fe5ecae060340b6291e56763af27ab90cbfd4c6a9bb007e7845fdcb0eda9"
+    }
+  ],
+  "references": [
+    {
+      "kind": "D41 frozen plan",
+      "sha256": "2b3397f5f99fcb23da66c9f7fe333ef192b0257850c812339702b4d71c24efee"
+    }
+  ],
+  "schema": "security-calibration-dataset/v1",
+  "scope": "fixed-source-candidates-not-runtime-execution",
+  "selection": {
+    "active_configs": [
+      "rules.json",
+      "baseline.json"
+    ],
+    "not_unbiased_sample": true
+  },
+  "source_files": [
+    {
+      "bytes": 2202,
+      "path": "owasp/testcode/BenchmarkTest00054.py",
+      "sha256": "a044f00dc96ee8031ed7b9787e72e523e7c0d986abf610a2415ca59ff4e04173"
+    },
+    {
+      "bytes": 2154,
+      "path": "owasp/testcode/BenchmarkTest00055.py",
+      "sha256": "2bab66f9210adf8060290a5c1a8df49b30acd5d8a03d9972ba650cc4a2f7ada4"
+    },
+    {
+      "bytes": 2196,
+      "path": "owasp/testcode/BenchmarkTest00056.py",
+      "sha256": "1146d921d217c539b8c591f4d60dbfc91c82ebfbc8d3beab1843199e01e86d34"
+    },
+    {
+      "bytes": 2205,
+      "path": "owasp/testcode/BenchmarkTest00057.py",
+      "sha256": "9c218ea29a77aab845a18c190e279d688d67b58167e44aadb88c61c760035ba7"
+    },
+    {
+      "bytes": 1664,
+      "path": "owasp/testcode/BenchmarkTest00165.py",
+      "sha256": "11ed0026305523bca64fc4b16190f59e84074a9ff266a64c884ec9b2839457fb"
+    },
+    {
+      "bytes": 1764,
+      "path": "owasp/testcode/BenchmarkTest00166.py",
+      "sha256": "54ada57a1c31ebd7b19e93833bad94d85f9d01e73364b5a1b0a3f7d3ecda922d"
+    },
+    {
+      "bytes": 1920,
+      "path": "owasp/testcode/BenchmarkTest00350.py",
+      "sha256": "52eeea7199c73ff35fdb3e260ed647337df16f962f40a7e5b2e2854eed3c6476"
+    },
+    {
+      "bytes": 1901,
+      "path": "owasp/testcode/BenchmarkTest00512.py",
+      "sha256": "6fea4f65eb817b5051660be2a3cdc3378356fc7a8aab31dda3cf8cc3b2f4015d"
+    }
+  ],
+  "strata": [
+    {
+      "expected_units": 12,
+      "id": "owasp-upstream-labels",
+      "name": "OWASP原标签有限子集"
+    }
+  ],
+  "version": "1.0.0"
+}

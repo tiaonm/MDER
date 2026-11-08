@@ -1,0 +1,40 @@
+[
+  {
+    "case_id": "python-complex-ambient-display-closure",
+    "files": ["ambient_panel.py"],
+    "mechanism": "模块可变聚合的前置嵌套推导与展示未知保留；main配置闭包条件及两层format通过原摘要传播实际SQL来源",
+    "expectation": "candidate",
+    "rule_id": "native.sql",
+    "path": "ambient_panel.py",
+    "lines": [13, 13],
+    "requires_model_target": "dbapi.cursor.execute"
+  },
+  {
+    "case_id": "python-complex-fixed-sql-unused-input",
+    "files": ["ambient_fixed.py"],
+    "mechanism": "同样前置展示及未知闭包配置不使未使用format实参成为查询文本来源",
+    "expectation": "normal_negative",
+    "rule_id": "native.sql",
+    "path": "ambient_fixed.py",
+    "lines": [13, 13],
+    "requires_model_target": "dbapi.cursor.execute"
+  },
+  {
+    "case_id": "python-complex-local-shadow-unbound",
+    "files": ["ambient_local_shadow.py"],
+    "mechanism": "当前函数后续同名赋值保留前置确定未绑定异常，不能借模块聚合初始化未知复活正常路径",
+    "expectation": "gap_control",
+    "rule_id": "native.sql",
+    "path": "ambient_local_shadow.py",
+    "lines": [14, 14]
+  },
+  {
+    "case_id": "python-complex-undeclared-not-ancestor",
+    "files": ["ambient_undeclared.py"],
+    "mechanism": "根本未声明的外部名称不是缺失祖先环境，不得因此恢复前置异常后的查询调用",
+    "expectation": "gap_control",
+    "rule_id": "native.sql",
+    "path": "ambient_undeclared.py",
+    "lines": [12, 12]
+  }
+]

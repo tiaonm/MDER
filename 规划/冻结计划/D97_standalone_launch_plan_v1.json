@@ -1,0 +1,54 @@
+{
+  "schema": "d97-one-shot-independent-D90-plan/1",
+  "version": "d90-standalone/0.1.0-rc1",
+  "root": "C:\\Users\\hegua\\Documents\\ChatGPT\\测试",
+  "output": "runtime/d97/standalone-run-01",
+  "author_sha256": "2c1f630a6e125da37435586a98c95f81239b8282598dbdb8e53162357d0ebb50",
+  "current_user_preparation_confirmation": "那就按照你这个想法来",
+  "user_double_click_is_explicit_launch_original_D90_authority_still_required": true,
+  "prior_native_authority_ref": {
+    "path": "runtime/d90/i19-concentrated-20261102-v1/scope.json",
+    "bytes": 2322,
+    "sha256": "dce938d3e5c5d0931c008d847ff45713139f2cb34a7132791ec27f328461fad0"
+  },
+  "minimum_windows_RAM_bytes": 4294967296,
+  "method_limit_ms": 5000,
+  "prior_D90_builds": 0,
+  "D90_build_cap": 2,
+  "prior_D90_Docker": 8,
+  "D90_Docker_cap": 90,
+  "cumulative_prior_builds": 11,
+  "cumulative_build_cap": 13,
+  "cumulative_prior_Docker": 506,
+  "cumulative_Docker_cap": 588,
+  "phases": [
+    "Materialize",
+    "Public100",
+    "Engine80"
+  ],
+  "phase_Docker_caps": {
+    "Materialize": 24,
+    "Public100": 12,
+    "Engine80": 12
+  },
+  "maximum_builds_in_this_one_shot": 1,
+  "second_repair_build_not_automatically_used": true,
+  "wait_for_Codex_exit_seconds": 600,
+  "outer_timeout_seconds": {
+    "Materialize": 1230,
+    "Public100": 330,
+    "Engine80": 1230
+  },
+  "Docker_executable": "D:\\Docker\\Desktop\\resources\\bin\\docker.exe",
+  "expected_engine_ID": "122e73fd-ea6b-4c86-bebc-d6a353be94d8",
+  "saved_materialize_plan": "runtime/d90/i19-concentrated-20261102-v1/d90-materialize-v18-01-plan.json",
+  "original_D90_approval": "runtime/e1_acceptance_v18/approvals/d90-adapter-materialize-v18-01.json",
+  "future_native_approval": "runtime/e1_acceptance_v18/approvals/d97-public100-engine80-v18-01.json",
+  "original_inventory": "规划/冻结计划/D59_E1_acceptance_inventory_v1.json",
+  "old_comparison": "runtime/d89/e1-native-continuation-20261102-v1/unit-comparison.json",
+  "no_global_configuration_restart_kills_installation_models_platform_targets_or_capacity": true,
+  "no_D90_278_or_Adapter32_rerun": true,
+  "no_automatic_retry": true,
+  "outer_log_directory_changes_only_not_frozen_native_argv_or_method_changes": true,
+  "independent_actual_Codex_exit_survival_not_yet_exercised": true
+}

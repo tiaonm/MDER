@@ -1,0 +1,5 @@
+Copyright 2026 the project contributors.
+The rules.json and manifest.json in this directory are original project work,
+distributed under Apache-2.0. No semgrep-rules files were copied.
+Semgrep and other third-party components retain their own licenses.
+Reference documents explain the syntax; they are not bundled third-party rules.

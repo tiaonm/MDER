@@ -1,0 +1,17 @@
+{
+  "schema": "native-rule-package-manifest/v1",
+  "version": "0.1.2-rc1",
+  "previous": "native-source/0.1.1-rc1",
+  "files": [
+    {
+      "path": "rules.json",
+      "bytes": 3491,
+      "sha256": "ada269f6df4453f7c5324aa9135525eeef1839a9155b44f42ae1f44e3bb9d543"
+    },
+    {
+      "path": "models.json",
+      "bytes": 19956,
+      "sha256": "45441d463c9289b4e5331fbe7c6a3566402689e850455c4e0178cf647ac7e87e"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quality-security-workspace"
+version = "0.38.0rc1"
+description = "Maintained product console, protocol and analysis packages"
+requires-python = ">=3.12,<3.13"
+
+[tool.setuptools]
+py-modules = ["workspace_layout"]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+product_console = ["static/*", "security/*.mjs", "*.json"]
+engine_protocol = ["schemas/*.json"]
+"engine_protocol.semantic" = ["schemas/*.json"]

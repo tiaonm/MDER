@@ -1,0 +1,44 @@
+{
+  "kind": "framework_document_snapshot_consistency",
+  "generated_at": "2026-10-22T09:16:14.496356+00:00",
+  "passed": true,
+  "errors": [],
+  "warnings": [],
+  "baseline_counts": {
+    "core_objects": 15,
+    "core_fields": 251,
+    "formal_objects": 47,
+    "state_dimensions": 7,
+    "state_transitions": 106,
+    "guard_definitions": 40,
+    "combination_predicates": 15,
+    "architecture_verifications": 25,
+    "architecture_criteria": 126,
+    "hard_prerequisite_edges": 48,
+    "invariants": 37,
+    "security_domains": 40,
+    "technical_classes": 24
+  },
+  "traceability_counts": {
+    "original_counterexamples": 12,
+    "additional_counterexamples": 6,
+    "total_counterexamples": 18,
+    "implementation_tier_domains": 13,
+    "deferred_decisions": 13
+  },
+  "module_count": 22,
+  "local_links_checked": 26,
+  "live_code_required": true,
+  "live_code_files_checked": 60,
+  "external_code_status": "live_code_hashes_checked",
+  "external_code_unavailable_paths": [],
+  "original_source_drift_paths": [],
+  "runtime_AVs_executed_by_this_check": 0,
+  "attestations_issued_by_this_check": 0,
+  "limitations": [
+    "Only document navigation, frozen snapshots, indices, references and available source hashes are checked.",
+    "File existence or a matching hash does not prove capability implementation or runtime behavior.",
+    "Component reports and successful local AV01 candidate observations are not complete original-profile AV acceptance.",
+    "No runtime AV, target scan, credential signing, AI invocation or customer communication is performed."
+  ]
+}

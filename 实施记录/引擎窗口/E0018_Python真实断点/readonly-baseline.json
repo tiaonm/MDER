@@ -1,0 +1,2337 @@
+{
+  "schema": "e0018-readonly-preimages/1",
+  "root": "C:/Users/hegua/Documents/ChatGPT/测试",
+  "parent_sha256": "92966d1a13f51184916a5f084b22aaaffc42be1223f19c165c7c03c68f1f2576",
+  "files": [
+    {
+      "path": "engine_revisions/e0017_python_flow_rc1/security_engine/rules/engine.py",
+      "bytes": 19670,
+      "sha256": "1adafbd4ecd33a8db12e87a036fd94f13ba90ff3c7bcb49b3b1fcfb77e8b7748"
+    },
+    {
+      "path": "engine_revisions/e0017_python_flow_rc1/security_engine/rules/python_builtins.py",
+      "bytes": 3307,
+      "sha256": "ba1c87527464eb295a01fdda3a82ac90aaa3010cba0a59e240fd0cabf674d2c6"
+    },
+    {
+      "path": "engine_revisions/e0017_python_flow_rc1/security_engine/rules/python_dispatch.py",
+      "bytes": 35627,
+      "sha256": "f9b6b8b0f7ed7e8d5f10e4481aff458cbfad4e99f1800aaa1795e2f0ced0e5fc"
+    },
+    {
+      "path": "engine_revisions/e0017_python_flow_rc1/security_engine/rules/python_http.py",
+      "bytes": 31357,
+      "sha256": "11d6c0266c1f0546a422b94fa5f4b05555a966cea1cfb00f5c60f6ab4eadc2d3"
+    },
+    {
+      "path": "engine_revisions/e0017_python_flow_rc1/security_engine/rules/python_instances.py",
+      "bytes": 5565,
+      "sha256": "ed17c27893d1128037e9a39869370c2656748b460cb96de5f2f02aed88ec0e10"
+    },
+    {
+      "path": "runtime/d146/readback-20261107-201917-01/verification.json",
+      "bytes": 2136,
+      "sha256": "3ed2d94a86052945906925604880eea2a2c9e8eb6eaf4b38117c83a3702705b5"
+    },
+    {
+      "path": "runtime/d146/readback-20261107-201917-01/调用关系变化.json",
+      "bytes": 8332,
+      "sha256": "32f82e88e3a5cf4d590babe553fff7edad2818fcc7e14884589d760717e105ef"
+    },
+    {
+      "path": "runtime/d146/run-20261107-201917-843c3b/result.json",
+      "bytes": 2372,
+      "sha256": "1e37bdaae9deb34ec703911b6ff0500faf9e905f002acf84fca89a2912baa50a"
+    },
+    {
+      "path": "runtime/d146/run-native-targeted-43660671b2/projects/dsvpwa/job/inventory.json",
+      "bytes": 1019,
+      "sha256": "4ca23578dcbf382e7dc461ad3d9af1a696101646bb21106df38a687dc000cc8b"
+    },
+    {
+      "path": "runtime/d146/run-native-targeted-43660671b2/projects/dsvpwa/job/job.json",
+      "bytes": 1322,
+      "sha256": "bcce8e4510c860232bb81c7eaac7741047a5234735013fb65eb5944fc6137c8c"
+    },
+    {
+      "path": "runtime/d146/run-native-targeted-43660671b2/projects/dsvpwa/job/source/db/attacks.xml",
+      "bytes": 14160,
+      "sha256": "d315bb36fdfe86ee83458219c0d569264f8a345660fd97d4779b0c7c9c6e25f4"
+    },
+    {
+      "path": "runtime/d146/run-native-targeted-43660671b2/projects/dsvpwa/job/source/dsvpwa.py",
+      "bytes": 2526,
+      "sha256": "9e4e754a7f9c5afbc7a50d58df8b750275261a51331b81ba63c1883e0311ccd0"
+    },
+    {
+      "path": "runtime/d146/run-native-targeted-43660671b2/projects/dsvpwa/job/source/dsvpwa/__init__.py",
+      "bytes": 217,
+      "sha256": "3d4ae4bf50b67ce783255ae579d0e2a608ce71f21a293ad548823f5935d9aa66"
+    },
+    {
+      "path": "runtime/d146/run-native-targeted-43660671b2/projects/dsvpwa/job/source/dsvpwa/attacks.py",
+      "bytes": 23523,
+      "sha256": "9fb10e11a6c2affca2d1ed99602cbee464f728d78f373e9e7dea28f6fd38ce13"
+    },
+    {
+      "path": "runtime/d146/run-native-targeted-43660671b2/projects/dsvpwa/job/source/dsvpwa/handlers.py",
+      "bytes": 9743,
+      "sha256": "9f8176d8e89e584707099e21c63ef1a4e6659add59f65702fe1e0d981787e138"
+    },
+    {
+      "path": "runtime/d146/run-native-targeted-43660671b2/projects/dsvpwa/job/source/dsvpwa/server.py",
+      "bytes": 1761,
+      "sha256": "00dbcdff9be0e5e5ae19c347dd3e4dec007f5b996fcba4bea91e606dc0532b05"
+    },
+    {
+      "path": "runtime/d146/run-native-targeted-43660671b2/projects/dsvpwa/job/static-context-inputs.json",
+      "bytes": 521,
+      "sha256": "71fb102821833346f0a02a14fe4ff705137858e5f2e8451e72007fddc500cd2e"
+    },
+    {
+      "path": "runtime/d146/run-native-targeted-43660671b2/projects/dsvpwa/normalized.json",
+      "bytes": 942518,
+      "sha256": "6b3b5be95ababe0dff94062711d67df078542051ac39be5d4be9309cd55506d9"
+    },
+    {
+      "path": "runtime/d146/run-native-targeted-43660671b2/projects/dsvpwa/project-analysis.json",
+      "bytes": 886362,
+      "sha256": "a97e4b93c0ff5094b8756ed9f9a258b27ab436e10abaf8429c544190003fe0cc"
+    },
+    {
+      "path": "runtime/d146/run-native-targeted-43660671b2/projects/dsvpwa/raw.json",
+      "bytes": 56917,
+      "sha256": "a3408abb17317f164fedf92eeeff890903e678be36ec399d07b92bfeb5069ef6"
+    },
+    {
+      "path": "runtime/d146/run-native-targeted-43660671b2/projects/dsvpwa/request.json",
+      "bytes": 3214,
+      "sha256": "2ed22ff1a7d31985f0529d0a88596b16587f6ea5575b005e501764992e246738"
+    },
+    {
+      "path": "runtime/d146/run-native-targeted-43660671b2/projects/dsvpwa/source-provenance.json",
+      "bytes": 2061,
+      "sha256": "417ee9715d4dcfd02499dc2162104f1185f567ebfafd987d10af52f15c199212"
+    },
+    {
+      "path": "runtime/d146/run-native-targeted-43660671b2/projects/dsvpwa/stderr.log",
+      "bytes": 396479,
+      "sha256": "4c5dcf7b623bb194e465727908e1303f42d4237c0dc34135e68872866d676e5d"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/composition-manifest.json",
+      "bytes": 62103,
+      "sha256": "92966d1a13f51184916a5f084b22aaaffc42be1223f19c165c7c03c68f1f2576"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/context-manifest.json",
+      "bytes": 25144,
+      "sha256": "67254a7f6d257be477cb412d0889041a40dfa191b95934b05510a31b3b8d1b32"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/README.md",
+      "bytes": 7609,
+      "sha256": "be2cc22b172190375531350bbcf30537a1892843a659c00a2b82023db0abea7a"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/__init__.py",
+      "bytes": 4534,
+      "sha256": "4246e2cfa668c0463a811e7b7e894d489d991d6c2f51c92da3224b643a9c8f50"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/artifacts.py",
+      "bytes": 19683,
+      "sha256": "21405e84deafb80b3145cf541036624f09b9dd1d3f5d6da660ae2d01497588e6"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/bindings.py",
+      "bytes": 2355,
+      "sha256": "6ef0cc4357691dc6b5bfc37de4d3bf296a522019d06bea5c2a5a5d8be24a09e4"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/cancellation.py",
+      "bytes": 5399,
+      "sha256": "c756e13c689dff8debe73c9bcdfa9b310081b676e736e6fcda4115a8156ea6a7"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/canonical.py",
+      "bytes": 9596,
+      "sha256": "c70703ad400cb1f4877c711f1d65ca8b758321295dee85d0a722570814ba7164"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/coverage.py",
+      "bytes": 9882,
+      "sha256": "7ab4789d0cdb5d3772195e243b6361b68e464583d90df7210e49877f802cc62f"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/errors.py",
+      "bytes": 1199,
+      "sha256": "1323690520412754d1fbf23aaa2b68bb8fdba74bbd41e460ec80a03705c49237"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/events.py",
+      "bytes": 10387,
+      "sha256": "9feb59107569e90996015f0cd37e8cbfb88ac0b3dce2141f098359517da75c4c"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/facts.py",
+      "bytes": 13628,
+      "sha256": "cc3511c3f9a73a637e4887d9af8c54f608f56b75d9e133c13b5a721282770038"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/jobs.py",
+      "bytes": 11080,
+      "sha256": "c0edf37b6cc5492a06ec4e876aace0592441c41724783096a2defe5019396e7a"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/project/__init__.py",
+      "bytes": 11237,
+      "sha256": "55c78ec46573e2809da7841fdeb3e5b9106f4df0290bdb3c989c0b2d7c8e123a"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/project/redaction.py",
+      "bytes": 654,
+      "sha256": "1972ddb4b31a1c5d0eaa20347711f201651eb776cc0465bf073c24c4ff096d80"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/references.py",
+      "bytes": 8147,
+      "sha256": "3f0f0685bd5ee8b7c30af56f22b0c59a3cd43b84ddf64c6250f1ad80f4c5f246"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/rules/__init__.py",
+      "bytes": 8848,
+      "sha256": "65c2c795b7eeddd19c9171d42612e0d8a558d9e6d5912bd983a8344153b3fabf"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/schema_registry.py",
+      "bytes": 20626,
+      "sha256": "2385277c3a52df9aff0ad4c9a2ca2bb77ed4af288ddb445b304c9d9d2219938e"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/schemas/README.md",
+      "bytes": 1247,
+      "sha256": "7d0617ed6d18d4458a80008c3c8d3c372e5f07c7eb73aa4e19f34b09a5199f18"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/schemas/definitions.json",
+      "bytes": 54207,
+      "sha256": "1ec274ab96657350faab86e93b00df249c7156c4a63d5d8ae1567066401b33bc"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/schemas/index.json",
+      "bytes": 5504,
+      "sha256": "9abb3c14de4101580f53eb106338a17251c769402e9f87c4c6725b7ebef9b157"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/semantic/README.md",
+      "bytes": 8542,
+      "sha256": "1da6513362e15e5aa6c7657f99fb0974b3904a1076dd81ba6e5feba7ac5bdaee"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/semantic/__init__.py",
+      "bytes": 2684,
+      "sha256": "defab77b25ab326932445a12264d5bdb1c5e88294f0101d367a52f02bdf70528"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/semantic/admission.py",
+      "bytes": 9462,
+      "sha256": "5d46fcd0694a717b0b84a785c10f8ba80ec158fbf6d8ceee564be12a7a077724"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/semantic/artifacts.py",
+      "bytes": 13533,
+      "sha256": "87338b67096bc4eeb2de89400a519cc4b9b2b9d9ea94d0e01af9469b5089c968"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/semantic/cancellation.py",
+      "bytes": 6169,
+      "sha256": "ec42f108a2f6fe34cb75f5910323bce0aa3c095a4c3067be17da816f40f02009"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/semantic/coverage.py",
+      "bytes": 9595,
+      "sha256": "3272231fb616f352825fe28c52f912ca4b103d7a97e215998f6e2110cfa07e48"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/semantic/errors.py",
+      "bytes": 1705,
+      "sha256": "ee58d37b06f1b9fd7861193abc0919471dd90317658cd9b0c56c6274bc1b1186"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/semantic/events.py",
+      "bytes": 4152,
+      "sha256": "63743af15102bd1118181eb690707c85430cfdb7f5690dd4664c6e8db625dbfa"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/semantic/evidence.py",
+      "bytes": 18156,
+      "sha256": "943eca804e953e19289bde157b6556cc8afc757e3ac6a3fa8a41e88911c7f6d8"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/semantic/legacy_b1.py",
+      "bytes": 7464,
+      "sha256": "aea330f5bd97c2f807e3cc5291d72830e1a4f0428e2e89b3064cdbe5aa81c32a"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/semantic/manifests.py",
+      "bytes": 2525,
+      "sha256": "ba2b8051a7337363845693882fc977b985c745470be9c6346fdd92d5d6124d16"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/semantic/models.py",
+      "bytes": 3738,
+      "sha256": "f9bdd9765848aa7131f9a475f813f8e014bdd407085bf2c99d6e919d6c7ad295"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/semantic/records.py",
+      "bytes": 4609,
+      "sha256": "f6676ab8291f9c5981bbe554312cd0b308ddc7168167107a841718d68692c7f4"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/semantic/references.py",
+      "bytes": 9506,
+      "sha256": "b49e6ed5465e0e741b19156b82ba914414f8394c199d45bec251dea88016afdf"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/semantic/schema_registry.py",
+      "bytes": 12317,
+      "sha256": "01de2c14653433106650d2b9ce4b41bf6753c9f50ea76e433214165ffc92fe6e"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/semantic/schemas/README.md",
+      "bytes": 1199,
+      "sha256": "abf80d37ffa08951ee761773ca569e77f192e453723042f1547b8ac96b174fdb"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/semantic/schemas/definitions.json",
+      "bytes": 61368,
+      "sha256": "532555ff2fdabc34841b1d81e04878742423e25cbbb9df7ee071426a24e148a7"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/semantic/schemas/index.json",
+      "bytes": 6319,
+      "sha256": "de027cb08b48f4762e3c39849de5596ee99efd815db8d7e1c46ed3937caa523f"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/semantic/versions.py",
+      "bytes": 3699,
+      "sha256": "6d4ec373b1212bb6b4dbb8cf402a4f040dad7f337d039dc9c63435cc6deb4b64"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/semantic_revision1/README.md",
+      "bytes": 644,
+      "sha256": "478c1e30f1965c7549cb7943597d3f9932c086e0a8f92e211ec6a7d15dc6e610"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/semantic_revision1/__init__.py",
+      "bytes": 2372,
+      "sha256": "9b6935832f85e681903b8dbfa17f240ac0c5a2f22110d60a173f0fb1208ae76e"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/semantic_revision1/artifacts.py",
+      "bytes": 8296,
+      "sha256": "d2096128ee93a2f3ffc85f3661b8319083adafd05ad39e9ec2d7271f499b15f4"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/semantic_revision1/evidence.py",
+      "bytes": 19496,
+      "sha256": "65236336f58de35f0937a7933e9bcb84340f00b40a1bc25a78e26fa77e4d916c"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/semantic_revision1/versions.py",
+      "bytes": 300,
+      "sha256": "052b695632642c0b37c1a842a557d96cdeed3ce90a4bb0539c30ff517b07bd2d"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/semantic_revision2/README.md",
+      "bytes": 1055,
+      "sha256": "31cd3db7c6b173760d880253d2e5ea7a9c55c9c5d3bf72a0e745a6be7f525dc8"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/semantic_revision2/__init__.py",
+      "bytes": 2444,
+      "sha256": "f962e463700fa23fc21a4b5b867ee20eeda78766b207d95a8b4a448b71c552dd"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/semantic_revision2/artifacts.py",
+      "bytes": 8296,
+      "sha256": "d2096128ee93a2f3ffc85f3661b8319083adafd05ad39e9ec2d7271f499b15f4"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/semantic_revision2/evidence.py",
+      "bytes": 20821,
+      "sha256": "5a5cef7ea46cc8604c540f98160abefcf2ab6410006a0c820d79b607c0724231"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/semantic_revision2/versions.py",
+      "bytes": 214,
+      "sha256": "85adff20e365c03931618c81dd8449f274a18dff9cdf72503a953b8bd8071eca"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/sources.py",
+      "bytes": 15510,
+      "sha256": "3baa5fbc8c4ca49e073bcabc9379bb3ae6d8953670115df5132a04f128ac1a48"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_protocol/versions.py",
+      "bytes": 1394,
+      "sha256": "407133849252ba803b702073ee7f8143f07aaf93eb404144b9ceba138c993f74"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_revisions/e1_runtimeperf_0_1_0_rc10/artifacts.py",
+      "bytes": 19683,
+      "sha256": "21405e84deafb80b3145cf541036624f09b9dd1d3f5d6da660ae2d01497588e6"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_revisions/e1_runtimeperf_0_1_0_rc10/canonical.py",
+      "bytes": 9596,
+      "sha256": "c70703ad400cb1f4877c711f1d65ca8b758321295dee85d0a722570814ba7164"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_revisions/e1_runtimeperf_0_1_0_rc10/engine_artifacts.py",
+      "bytes": 12889,
+      "sha256": "d8783bf54a3f5f69bdd2baff5881e421da68b13a3c05b2bc13fa64a137748f4b"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_revisions/e1_runtimeperf_0_1_0_rc10/facts.py",
+      "bytes": 13628,
+      "sha256": "cc3511c3f9a73a637e4887d9af8c54f608f56b75d9e133c13b5a721282770038"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_revisions/e1_runtimeperf_0_1_0_rc10/fixture_support.py",
+      "bytes": 15818,
+      "sha256": "d2544381c137c081a93a2b58ed94ac6d41d1a03c0e2f5d05e8e9f653e7a449c4"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_revisions/e1_runtimeperf_0_1_0_rc10/ir_syntax.py",
+      "bytes": 6095,
+      "sha256": "9f7f515fc8a7fe01f3c050b8ae6143b125be3735797acb2973107f7d2885715c"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_revisions/e1_runtimeperf_0_1_0_rc10/javascript.py",
+      "bytes": 21560,
+      "sha256": "1a275125493baae6778faf5d1c2522c57735a12bb4c141108d7b8f2c68f898a0"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_revisions/e1_runtimeperf_0_1_0_rc10/release.json",
+      "bytes": 4777,
+      "sha256": "cb39ca91e662a0cc92169fc77d1c840b93fd48201ee5a66394fea65d771aeb2f"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_revisions/e1_runtimeperf_0_1_0_rc10/schema_registry.py",
+      "bytes": 20626,
+      "sha256": "2385277c3a52df9aff0ad4c9a2ca2bb77ed4af288ddb445b304c9d9d2219938e"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_revisions/e1_runtimeperf_0_1_0_rc10/source.py",
+      "bytes": 5520,
+      "sha256": "6ed3e1d35351459439119d7eda4a6b0882a6ba3ee2116124e3d82757db507b7b"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_revisions/e1_runtimeperf_0_1_0_rc10/sources.py",
+      "bytes": 15510,
+      "sha256": "3baa5fbc8c4ca49e073bcabc9379bb3ae6d8953670115df5132a04f128ac1a48"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/engine_revisions/e1_runtimeperf_0_1_0_rc9/schema_registry.py",
+      "bytes": 16216,
+      "sha256": "4987e5f99f97efa5a5acc97b6cce2dfe3bfbdde3b4bd86bbddb5af85f4d746c7"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/execution_profiles/e1_engineering_v18/Dockerfile",
+      "bytes": 620,
+      "sha256": "3fe8687a9c5744fa2bcb98f16e61c80046ab21009f84aae289a68f0e99fdc65d"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/execution_profiles/e1_engineering_v18/NOTICE_SCOPE.md",
+      "bytes": 1706,
+      "sha256": "a4390fbefc5710c1446fff654c124616a14028f468227050ec2968936ab1bfb5"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/execution_profiles/e1_engineering_v18/profile.json",
+      "bytes": 2822,
+      "sha256": "807f41c19b494c0cfec9e04edeada95e7f673aa6580d87f19d607c70feb47f9d"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/execution_profiles/e1_engineering_v18/requirements.lock",
+      "bytes": 209,
+      "sha256": "4aa6921e7b3c72935afaa182ec0b31ebd50aa2f2cf9be081d79d6eb857ede751"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/execution_profiles/e2_semantic_bridge_v2/Dockerfile",
+      "bytes": 988,
+      "sha256": "d21aee98cff56f7f3d2e09e64cd9b364e28d481e81d2b647998b13e9451660f7"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/execution_profiles/e2_semantic_bridge_v2/NOTICE_SCOPE.md",
+      "bytes": 1250,
+      "sha256": "c746f43feb2dfa3e3771061ad582d21d56b5c8683c6dd751dd794f6e094421fd"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/execution_profiles/e2_semantic_bridge_v2/materials.lock.json",
+      "bytes": 1729,
+      "sha256": "f8becd01938d9ad14782f50256bb7d1bad166db360ee916ad7183d312dd6c517"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/execution_profiles/e2_semantic_bridge_v2/profile.json",
+      "bytes": 2499,
+      "sha256": "d3f480997a72e6bbabb14ead19f4daf43045fd9c65dafe770dbc333e0bfa0969"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/revision-baselines/engine_protocol/artifacts.py",
+      "bytes": 17070,
+      "sha256": "c5ca4b53ad91855daeac2430975fbff9ff0fed6246306ceb0a65aeeeeb98d66f"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/revision-baselines/engine_protocol/canonical.py",
+      "bytes": 4864,
+      "sha256": "191471b45eb1dd2f5058dce59c4be05465eaf26d6b1bcc25baa24ed06964ba85"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/revision-baselines/engine_protocol/facts.py",
+      "bytes": 12364,
+      "sha256": "9a3b24b27c9f3d6d8bf743384f03cecfaa57547b02c2de3288168d6d417c7d02"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/revision-baselines/engine_protocol/schema_registry.py",
+      "bytes": 8793,
+      "sha256": "9ada9bfb974d70c255dde790c0bd441d3acd99bab379b5ce8cbae2a91669fc45"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/revision-baselines/engine_protocol/sources.py",
+      "bytes": 15291,
+      "sha256": "067c9b26791c90753a0a877eb7c743f53cf5e593c8ea11a46975283f005c8f82"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/revision-baselines/security_engine/artifacts.py",
+      "bytes": 12252,
+      "sha256": "6164508a31d4b570dd75648a06c1bec62bb11fb1490e15221c1aa85829706cf8"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/revision-baselines/security_engine/frontends/javascript.py",
+      "bytes": 20542,
+      "sha256": "95bb82b2d8b027a05598a4c8be08ea86b67c9266ecff9bf8dd68333ed9af2988"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/revision-baselines/security_engine/ir/syntax.py",
+      "bytes": 5852,
+      "sha256": "c4c82fe05f8908c336e7176a57ca578d88d689ab64bef1d0d204bb9ee50219b7"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/revision-baselines/security_engine/source.py",
+      "bytes": 4485,
+      "sha256": "7bb26dcde09ee03a4c2f5793bc4d2f27ba24cc08545944be4c16336bcccb098f"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/revision-baselines/verification/security_engine_v2/support.py",
+      "bytes": 15564,
+      "sha256": "60f70a406e36641f602222e449f4fe51b7a6648dc81bd13b046a9ba1a2196648"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/e-development-mechanisms/0.1.0-rc1/models.json",
+      "bytes": 5056,
+      "sha256": "867347f15144fde7345c285814607531969c8f398ea78e83b2476f2aeb87b13a"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/e-development-mechanisms/0.1.0-rc1/rules.json",
+      "bytes": 1330,
+      "sha256": "48ed061bb29dbf92193a1482b5a281d98958b3e6e79902980d1dcef6a8273979"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/e-development-mechanisms/0.2.0-rc1/models.json",
+      "bytes": 15822,
+      "sha256": "62496ef678c95e5314e102a55f533c9242fb3a5e60f615cb4cf6b8557184b620"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/e-development-mechanisms/0.2.0-rc1/rules.json",
+      "bytes": 1917,
+      "sha256": "fd9f419c84b5e91938f1558bea9a9213d18e95ef679dce93ee7f4054b3851fb9"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/e-development-mechanisms/0.2.1-rc1/models.json",
+      "bytes": 18303,
+      "sha256": "1724303e01ccef151e91ef7637a7111bad0d8a9b6ec8db3e5868f9ff4a105b4e"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/e-development-mechanisms/0.2.1-rc1/rules.json",
+      "bytes": 1917,
+      "sha256": "c31c223f1353a05b5c31ccbe34fc4c85c178468a4c655b552e159cab4f2ccc57"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/e-development-mechanisms/0.2.2-rc1/models.json",
+      "bytes": 18994,
+      "sha256": "e414267c382a571ac8fe26948f4ed5015e567caa817fa912a8040300bafcd97d"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/e-development-mechanisms/0.2.2-rc1/rules.json",
+      "bytes": 1917,
+      "sha256": "2d56fcf8ff661f1427fdb2b5175066a7bc0c33d00a818bab5faa6975faea2cce"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/e-development-mechanisms/0.2.3-rc1/models.json",
+      "bytes": 19362,
+      "sha256": "93043a61f4ca57a27f60bad8b24ad737c8b9a2c8a8e2a708ae69093625783527"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/e-development-mechanisms/0.2.3-rc1/rules.json",
+      "bytes": 1917,
+      "sha256": "bfd4e31e5fe2c7ce1f306b7987d89a4e91d66af8d8a2301298c640de4c20644e"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/e-development-mechanisms/0.2.4-rc1/models.json",
+      "bytes": 23800,
+      "sha256": "939ac3361ea43d1ca1aff37f99c0ea1532d7ccc89135734e90354c341ef94190"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/e-development-mechanisms/0.2.4-rc1/rules.json",
+      "bytes": 1917,
+      "sha256": "ddf0cc68c96ff58c8359d4399a7644cac76882508b2cf8bfd31ff9a8bbd0a1ec"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/native-source/0.1.0-rc1/README.md",
+      "bytes": 3562,
+      "sha256": "cb821cebb23c124cc2aeb0729525cef4ba3ac5314d36a59104a3e719779fb10d"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/native-source/0.1.0-rc1/manifest.json",
+      "bytes": 840,
+      "sha256": "0085e17f136ac5a0dcda53064fc57debfeab35b1ba014d61f2b216e3a02d0a0f"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/native-source/0.1.0-rc1/models.json",
+      "bytes": 18881,
+      "sha256": "189fa344617ae302db29d6ab261139d83ff3f5e7f18835c4b83fef80a65bbe9e"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/native-source/0.1.0-rc1/rules.json",
+      "bytes": 3349,
+      "sha256": "6fdc598c9389b5241e42bf86b08a8cfeea4711b6f676ea84fe0f30ba22b7dab8"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/native-source/0.1.1-rc1/README.md",
+      "bytes": 719,
+      "sha256": "907866f45ef026645f355932b8da25f5cbbe3ff9820664f40c706d3e8d20c1bc"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/native-source/0.1.1-rc1/manifest.json",
+      "bytes": 471,
+      "sha256": "dbede0f8e713b082cb8d42520c85612f0b8492c9d42056de4df92c41f48a0463"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/native-source/0.1.1-rc1/models.json",
+      "bytes": 19956,
+      "sha256": "917f58e4fe7aa347c7da953da90be8d9730bf84d12fc78b4e12ca0de9e0be2c1"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/native-source/0.1.1-rc1/rules.json",
+      "bytes": 3491,
+      "sha256": "eeef529325d85ccca8f3b795b8ed7d8fb42d43d50f7ece981b993dfba5856a1b"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/native-source/0.1.2-rc2/README.md",
+      "bytes": 731,
+      "sha256": "4413caf764f259ca34fbd2c27a0d546d88bfbec88ec997b800e2d7fb5f1c155c"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/native-source/0.1.2-rc2/manifest.json",
+      "bytes": 271,
+      "sha256": "b51b441a678342270c6f2a18ec428b63d8f702c955715efd19d56f4b460b4e76"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/native-source/0.1.2-rc2/models.json",
+      "bytes": 20276,
+      "sha256": "05c8c475c4341c58704802c0457b7c67e5ba331bc91e3d985802694667d2556f"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/native-source/0.1.2-rc2/rules.json",
+      "bytes": 3491,
+      "sha256": "7c94508ee5913f1980aafc28238572d054b0f33002c24908f8cb5d91df1775e3"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/native-source/0.1.3-rc1/README.md",
+      "bytes": 612,
+      "sha256": "b4a830cab20b256a4a8136506eaf89b597511520ab5def80573473cff069d763"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/native-source/0.1.3-rc1/manifest.json",
+      "bytes": 351,
+      "sha256": "e5eb736b26cc1c02b623a630986d8670b4135c782e67e279022a6e89b986dca7"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/native-source/0.1.3-rc1/models.json",
+      "bytes": 25645,
+      "sha256": "e572b74e8a4b9e586c6ebfbf5bd107dd4a4d68cf623767bf73ddfb594e001b2d"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/native-source/0.1.3-rc1/rules.json",
+      "bytes": 5082,
+      "sha256": "1b0d5a75b0b8371bb095a2c7454b3cd21ddf7ab8bdc572801ea493bcbf394e67"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/native-source/0.1.3-rc2/README.md",
+      "bytes": 871,
+      "sha256": "a0e4acbd08664f89acb010982cffc2696045d3ff36e6a15aceb1df8df4701ca5"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/native-source/0.1.3-rc2/manifest.json",
+      "bytes": 351,
+      "sha256": "c3f00776f8ae5cd4557a0815f54db80b264ff0a09dee4655dc94444d3a2e197e"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/native-source/0.1.3-rc2/models.json",
+      "bytes": 26995,
+      "sha256": "44b6247f72eb6a2d7a6770e1f83ed7a7fb3034d41954408ffab0b2f04c3c0d19"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/native-source/0.1.3-rc2/rules.json",
+      "bytes": 5082,
+      "sha256": "e2fdc1e49c954516f384d61acf0c4e000e9dda414169c367ad012672b56242a2"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/native-source/0.1.3-rc3/README.md",
+      "bytes": 1103,
+      "sha256": "417a6ffb7f9b7fd428b7bbbb298e34830725db017b1488c9ecd6c0bf5c3191dd"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/native-source/0.1.3-rc3/manifest.json",
+      "bytes": 353,
+      "sha256": "7fabd43efbf4010c41d6da84b0c9bcf93c8d53548cbecd6a53acd489275ed66a"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/native-source/0.1.3-rc3/models.json",
+      "bytes": 26997,
+      "sha256": "4d33428bb037fccdc1e885db9489e183dcb8315cb32fcefe937138f9703829c8"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/native-source/0.1.3-rc3/rules.json",
+      "bytes": 5084,
+      "sha256": "0e9601d0a0e17a8859eb0795267c44422ac02317b2e2d76230f27277eb5ce8f7"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/native-source/0.2.0-rc1/README.md",
+      "bytes": 337,
+      "sha256": "067c314c37cbda3fae472fa911ebacd70d8a10c2af298751be28229abb5db16e"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/native-source/0.2.0-rc1/manifest.json",
+      "bytes": 353,
+      "sha256": "f39b58db309c0ea1fb9b00e75f69bbf41d10164ee7467d1890be0d29e9ab9123"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/native-source/0.2.0-rc1/models.json",
+      "bytes": 26997,
+      "sha256": "bdd1d0b4c91d3c6cb2c8ab58acdc8b42d5583bc3bd733341d7b65fab7d8120bb"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/rules/native-source/0.2.0-rc1/rules.json",
+      "bytes": 5084,
+      "sha256": "d439d0b103edaf849b641b91bba74053f9101b49a6f37a64b46d6af6169903fd"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/runtime/d59/preparation/d59-e1-plan-20261101-v1/before/DEVELOPMENT.md",
+      "bytes": 9983,
+      "sha256": "476fd34d61ec961b8e2e0aa7b42b1953e2b18de04066f84dcf1e6468ac9afef0"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/runtime/d59/preparation/d59-e1-plan-20261101-v1/before/规划/路线.md",
+      "bytes": 94459,
+      "sha256": "a692a998d78d181fd64e8dd0d905bc23166177c515aebba32a29cc661a7c64f8"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/runtime/d59/preparation/d59-e1-plan-20261101-v1/input-identities.json",
+      "bytes": 174358,
+      "sha256": "cb25bcdda779436ec7b9286a999e31e42f899548e70c8caa7e69e71f0fe783f9"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/runtime/d59/preparation/d59-e1-plan-20261101-v1/preservation.json",
+      "bytes": 1673,
+      "sha256": "66451a126ce6333f23bda0387622b6961e246086acdf7efa725427897fed4dfd"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/runtime/d59/preparation/d59-e1-plan-20261101-v1/source-observations.json",
+      "bytes": 1211,
+      "sha256": "1f4d0056452c7bc5d8798b86d2e41e0911927e6bde83b0f6054b4786d3feb228"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/runtime/d64/docker-host-path-20261101-041115bdd0/host-backup/install-settings.json",
+      "bytes": 79,
+      "sha256": "eebe65d4eb5a8606dd82d6d9d4019a3a1bd1a5e82a226c4344d50caca2b2987b"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/runtime/d88/i19-material-deadline-20261102-v1/explicit-confirmation.json",
+      "bytes": 891,
+      "sha256": "1e055f8adbe086ab0e64c955206b21fb50ac1f3eda10ffc2b7f896efdb0101e0"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/runtime/d88/i19-material-deadline-20261102-v1/scope-amendment-01.json",
+      "bytes": 1357,
+      "sha256": "6cf57d7115f2154dbea0ae67a084925a593b5fe1fa6809492c0425c30091d1b2"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/runtime/d88/i19-material-deadline-20261102-v1/scope.json",
+      "bytes": 1478,
+      "sha256": "8ee6989782a01e3115258945f6678370b5d0dab5d7117e001511a6d55b7c22b6"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/runtime/d90/i19-concentrated-20261102-v1/scope.json",
+      "bytes": 2322,
+      "sha256": "dce938d3e5c5d0931c008d847ff45713139f2cb34a7132791ec27f328461fad0"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/README.md",
+      "bytes": 9601,
+      "sha256": "2611f0df829219d16ebe2932cd3126b148c3bbcf9420196289d015e82eb0d0cc"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/THIRD_PARTY_NOTICES.md",
+      "bytes": 21260,
+      "sha256": "6aaaf37f2a432e24aa671c92e3b42607440ea79eba3aa0e4670a03a60cfc4bc5"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/__init__.py",
+      "bytes": 207,
+      "sha256": "2319681352f4aea5034cefbdf875b6a63e7e4dd967cd5a5b51bf57a76839eb32"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/artifacts.py",
+      "bytes": 12889,
+      "sha256": "d8783bf54a3f5f69bdd2baff5881e421da68b13a3c05b2bc13fa64a137748f4b"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/boundary.py",
+      "bytes": 10451,
+      "sha256": "ca888104c18b71b5f04ab4dc2d370d25f4f2eddddb649c843c480caa3e2a20c9"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/development/__init__.py",
+      "bytes": 92,
+      "sha256": "d3bbba7df1bb005b21ed4225411917f8972514a08b10a4cf6d9ad9c658e8c2c5"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/development/catalogue.py",
+      "bytes": 4378,
+      "sha256": "d694e4b2eaa96dbce31ea102d2b5d384b98ab6e4ded4bce6a244db7f3f43ea09"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/development/catalogue_i3.py",
+      "bytes": 15260,
+      "sha256": "e67f11a24d2aa35101f9058b91f2979597fb7a84336da76188c7e7acb8b07398"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/diagnostics.py",
+      "bytes": 18094,
+      "sha256": "e8c41dc3dd040a6cccf9bf612818bc76549fe1186378dc8000ee410436411497"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/experience/__init__.py",
+      "bytes": 550,
+      "sha256": "a179f1884aa0169e108c0cc506b8c2e2d5ddab310117c6a5459bbe59778caaad"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/experience/compiler.py",
+      "bytes": 5396,
+      "sha256": "d658b815abb12c0d517cab548baf5f99887b9d0339a64088f18fb08abf4024d8"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/experience/evaluation.py",
+      "bytes": 10136,
+      "sha256": "df40fc22c78815f73693fbd0fe0a083a1204cc6f1dc4ed3b5185ed209baa231c"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/experience/m_adapter.py",
+      "bytes": 6317,
+      "sha256": "fa5946212ae17948a8312dc09225b7edd5d9ec0d73ca7cd1e205e39134465754"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/experience/types.py",
+      "bytes": 6848,
+      "sha256": "1fbd8896e9fe6c423302d931d99aa69a245b5f25da177a564f9c0d8770a82ee5"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/frontends/__init__.py",
+      "bytes": 83,
+      "sha256": "529c960d908a2354a07fbd32da5a9163f0f67e158db6623d17e55e5f9692266e"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/frontends/base.py",
+      "bytes": 1817,
+      "sha256": "6fe02626842ace7a2e1c05ce558701e7e6e3ab6aebe2b879202d7c11f400b10d"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/frontends/javascript.py",
+      "bytes": 21560,
+      "sha256": "1a275125493baae6778faf5d1c2522c57735a12bb4c141108d7b8f2c68f898a0"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/frontends/python.py",
+      "bytes": 10792,
+      "sha256": "b5ae7c949497dc313b3a72071b92ab64eb081b8417dfb81775417078ac5771e7"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/index/__init__.py",
+      "bytes": 83,
+      "sha256": "2c13b64e707df397fe8789d3fdf4b36edc19cd840f29fd50be788f03da987872"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/index/dependencies.py",
+      "bytes": 7448,
+      "sha256": "5aaa220821c9175ea3c4ee9e32f05a2ee416eed9f65b5ad0037822d680bbfe8e"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/index/project.py",
+      "bytes": 14337,
+      "sha256": "5bdd45239be9529fdc75abe8bfec67bdb41de111798539388774625b4f05fc8b"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/ir/__init__.py",
+      "bytes": 81,
+      "sha256": "b89717092f7776e2349f4099ee647c331524c0f95d878183e31ecae9e2a618eb"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/ir/syntax.py",
+      "bytes": 6095,
+      "sha256": "9f7f515fc8a7fe01f3c050b8ae6143b125be3735797acb2973107f7d2885715c"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/limits.py",
+      "bytes": 5622,
+      "sha256": "ff9cf5d31a91c0cee9f2880d09d9686846ad6aa46964d5ffab2d322b3b70f525"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/project/__init__.py",
+      "bytes": 102,
+      "sha256": "14579ad81280c3b7dc6ef5c81adbe81c7c3322fb5cbe39636173584afd867e4e"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/project/build.py",
+      "bytes": 11959,
+      "sha256": "95138ede483e98bfbdf2ea9a9832aa2d99f8927664318c158d44acfb82a218aa"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/project/context.py",
+      "bytes": 3894,
+      "sha256": "77ccf13c058a987f18b2792fc37c8bcc8a6b0276d07b977ddd8f76d1fa329b11"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/project/planner.py",
+      "bytes": 5489,
+      "sha256": "e6e6fd02184d935570731c0f24cbd53e08eeb62413b599a010dd9b3ec4e88173"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/rules/__init__.py",
+      "bytes": 165,
+      "sha256": "f900b71bad2196dd6a8a8a71325165841af15cb6872e8d1bb89bf627f053f26e"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/rules/api_mutations.py",
+      "bytes": 2183,
+      "sha256": "8150a0bcef04b5e164a61f363ac2c94b154fcecf771c179f73739acb14c102ca"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/rules/arguments.py",
+      "bytes": 1756,
+      "sha256": "ad76f95745cc3bc979b4c7afbe7aea1a9be427edee5cbc9ecc01cf60aeeaafbd"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/rules/bindings.py",
+      "bytes": 51475,
+      "sha256": "b2f8a8ddd0274f41b87e1e431fcbce000a02270f71b3e634776ccf8a29b525ec"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/rules/capabilities.py",
+      "bytes": 8686,
+      "sha256": "7f7ef4a497ebecfa383e6ef65209b8e9cd84c88684b53a648ccebff7ead4083e"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/rules/catalog.py",
+      "bytes": 4480,
+      "sha256": "3ac48794addd95009f63f0a42e5a1a89146ea7c5a94a8c3a8d2c202629daa00c"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/rules/commonjs.py",
+      "bytes": 12925,
+      "sha256": "c6c0f7096ffdcec4bea2cf032776ea05838c1ac3f462bc8d0ab99881301c3cad"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/rules/commonjs_objects.py",
+      "bytes": 21926,
+      "sha256": "b031415b77f39541a47cf849f722ae960c548e80ef54a760ef42fdcc31266291"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/rules/config_inputs.py",
+      "bytes": 7356,
+      "sha256": "e31b53e6f5389813ee7f442c35386e7c9c7e4c9c210adfaf1e45ddf38f1fc578"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/rules/engine.py",
+      "bytes": 19670,
+      "sha256": "1adafbd4ecd33a8db12e87a036fd94f13ba90ff3c7bcb49b3b1fcfb77e8b7748"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/rules/evidence.py",
+      "bytes": 27695,
+      "sha256": "18c8c6b26d996c2836f933bb63f6c73da64efcf2632c7816f4f41e9ff0784bb0"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/rules/framework.py",
+      "bytes": 5573,
+      "sha256": "201f0af8f80da21a9f06f8de563cc9bc43154f4e83c9845decb96433b276fb69"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/rules/js_links.py",
+      "bytes": 14928,
+      "sha256": "7b601de0ef40e374fca68e263ccc8e2ddb581ae42bbae0a3030a3ada5e15b0d6"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/rules/js_trivia.py",
+      "bytes": 9065,
+      "sha256": "25c9d3158fa84697233af576f12a3ef23f217a85e2f54a309800f81bb4910c46"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/rules/path_effects.py",
+      "bytes": 2925,
+      "sha256": "20e694cb0cc41ead36d4cb059617cc311ca98e41f628a6af43a71c197a1b3b37"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/rules/possible_receivers.py",
+      "bytes": 6950,
+      "sha256": "3d8cec13a7eb1fda170443dbfd07db2cb4fc98e8d65b9c6069c55b3154c30703"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/rules/python_builtins.py",
+      "bytes": 3307,
+      "sha256": "ba1c87527464eb295a01fdda3a82ac90aaa3010cba0a59e240fd0cabf674d2c6"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/rules/python_dispatch.py",
+      "bytes": 35627,
+      "sha256": "f9b6b8b0f7ed7e8d5f10e4481aff458cbfad4e99f1800aaa1795e2f0ced0e5fc"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/rules/python_http.py",
+      "bytes": 31357,
+      "sha256": "11d6c0266c1f0546a422b94fa5f4b05555a966cea1cfb00f5c60f6ab4eadc2d3"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/rules/python_instances.py",
+      "bytes": 5565,
+      "sha256": "ed17c27893d1128037e9a39869370c2656748b460cb96de5f2f02aed88ec0e10"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/rules/python_relations.py",
+      "bytes": 15456,
+      "sha256": "decf3dd14e108c54c96e77bf3f5420c4d29cc5330ce9f1cd2dca6bc87d3a2a29"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/rules/runner.py",
+      "bytes": 8269,
+      "sha256": "0b97ee9cf9de0bcd3919696187ebf60c632236103a416123bee2934fbc8c4afb"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/rules/solver.py",
+      "bytes": 5667,
+      "sha256": "e11d496e6a7c14079a07f4437452b508c92a91c5ee23b9bbc26c37a0a489d55f"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/rules/stdlib_values.py",
+      "bytes": 6619,
+      "sha256": "d94505c7b4575af7b1665693852ef6b2e2513ab13e3629a8795333f3ca4568d5"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/rules/string_effects.py",
+      "bytes": 3538,
+      "sha256": "51cd639927cf1b6b2eb21a0e571236b26c294450a7cc79cb29a7a9f163cb5954"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/rules/usage_arguments.py",
+      "bytes": 6974,
+      "sha256": "2c647aafc16cbfb997f978f15716c41ec375e8daf5cd28bdfa31329412caec69"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/rules/worker.py",
+      "bytes": 3296,
+      "sha256": "f8b8a95e89df5a20b3c0bc085a25fc8cdb28463b80e259e1e554d16755595dd3"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/semantics/BRIDGE_README.md",
+      "bytes": 568,
+      "sha256": "0cd427bd3df3acc9fa9f7c47e90a523b58f5c616a52f21928e9e5fef5c0ffc7f"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/semantics/README.md",
+      "bytes": 10958,
+      "sha256": "2a1ca2afd66590689b1ead1607582443039ac0aa22c3a098c8597d0564df0bc1"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/semantics/__init__.py",
+      "bytes": 242,
+      "sha256": "66f7d0e31cc8497cc4e81e758dabecd748d31fc8cc10a1021a224a8e9124c01c"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/semantics/artifacts.py",
+      "bytes": 41709,
+      "sha256": "dbf16e8e4805f97367fd1a7570dc33247de33d8b0fb98f6cb8af899b31fc79fe"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/semantics/bindings.py",
+      "bytes": 12898,
+      "sha256": "68a216a822db3b8eb89cd16a2ae5eddd643a736f251645b6f3e13fa34236d2b8"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/semantics/boundary.py",
+      "bytes": 7834,
+      "sha256": "49f49428763d6d97e9bc213a1e3176d05aca2d3e553e57f16f77ccf95c1a3b0f"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/semantics/bridge_types.py",
+      "bytes": 3718,
+      "sha256": "bbaec044bff1858d97c9583b6a189a8f86a6c80857062b40150e65f9a134557c"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/semantics/bridge_versions.py",
+      "bytes": 643,
+      "sha256": "91941d621c3063db9a2ca3f0e7301e61600b965f64c2f080dd9bee5efb77aec1"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/semantics/calls.py",
+      "bytes": 4061,
+      "sha256": "7ad2cf9f9274cb4a09ef8e60ae143992dcc3138970d7f2e0861e528ffdec6035"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/semantics/cfg.py",
+      "bytes": 13667,
+      "sha256": "2fc8b38a2b125a32196e7857bdb93b2d510c93602d0a6191aef6541b32682529"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/semantics/closeout.py",
+      "bytes": 5717,
+      "sha256": "9f49bc6398b74c2b4ce584712567ebe17b97259fe37132f9357d78c2f123fb12"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/semantics/completion.py",
+      "bytes": 3279,
+      "sha256": "0621921ca9adb11381016e1b145d6fe5a175171ce18847d6f9c2f32536e95c12"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/semantics/domain.py",
+      "bytes": 9434,
+      "sha256": "e56e85f0cc623ef976c82a9589f66842685207519de44470e731e0638ec4173d"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/semantics/identity_bridge.py",
+      "bytes": 3993,
+      "sha256": "96607a6218d99be6346e2d741f977d47a99decbbf7959d2c6428afddb575caa6"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/semantics/invalidation.py",
+      "bytes": 8732,
+      "sha256": "76d4dbc36aab2aa0fff2fc2aef206c43298b209c442ca52130e1ba5494a2c23b"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/semantics/ir.py",
+      "bytes": 5507,
+      "sha256": "6c470bd90e9be6f8b74e260115067463982d95db23316601220a5c845b22055a"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/semantics/limits.py",
+      "bytes": 7979,
+      "sha256": "6a039cd8437e18e88efef385652f7ef1d6c75c8883a554167dea233c431a9d32"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/semantics/lowering/__init__.py",
+      "bytes": 85,
+      "sha256": "60c8f2c6a5611c9ca48e353c2c3407a9aa709ee7710e889b28a99a1ba8a9aa4d"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/semantics/lowering/common.py",
+      "bytes": 4656,
+      "sha256": "d21a4c725ed187c560e622724d7fa4b029c10733e48a18fb6a9e837e2ed854bb"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/semantics/lowering/javascript.py",
+      "bytes": 24967,
+      "sha256": "2b62f0bba77253a436a1129a3502c7678c73a7e545c884f3f180cb070cdd16d5"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/semantics/lowering/javascript_native_v1.py",
+      "bytes": 24967,
+      "sha256": "2b62f0bba77253a436a1129a3502c7678c73a7e545c884f3f180cb070cdd16d5"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/semantics/lowering/python.py",
+      "bytes": 17874,
+      "sha256": "c51634034b9e52ff5f64c128787b24056a749c599a9429b6423653a5afe125f7"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/semantics/models.py",
+      "bytes": 3825,
+      "sha256": "0ddfd4c3e7969ba9c1339f89c4c03be04d6c266f071d094cf697e78bedcd2002"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/semantics/solver.py",
+      "bytes": 6036,
+      "sha256": "c1787143ea15351ac5a27c0810f664a65b5956a589abad562946b05c720d00d7"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/semantics/static_exports.py",
+      "bytes": 15680,
+      "sha256": "a5ab721771ade7d0a1374a95b1aca20e7e7b22cea6727b5cdf0a7671419cb79d"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/semantics/summaries.py",
+      "bytes": 27320,
+      "sha256": "544aa5d2833173063e5c1a3b24abb1f1a37cb239b3865ca84e010f4dac58b9df"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/semantics/summaries_e2b_v1.py",
+      "bytes": 10206,
+      "sha256": "34190066236d3a11285b1079eb7fde5fb6070cc52519742f193563692427062f"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/semantics/transfer.py",
+      "bytes": 40062,
+      "sha256": "c343f166f97c009acb3754955a6548f8a8063fc58ad014f5a409e75b477b332a"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/semantics/versions.py",
+      "bytes": 640,
+      "sha256": "0674f4c58eb405b14b1458bf80151207b8599e27aed700971def97c5c58dd406"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/semantics/witness.py",
+      "bytes": 4592,
+      "sha256": "0582afc6af174e3a41941c74c976c46d93b05c78cd0814dc4a820ca9f70a4d44"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/semantics/worker.py",
+      "bytes": 10685,
+      "sha256": "e0dd0cb651f37b498f33be793d71c5fbabdb7ab1e7f6df4f41a2fd6290b7af24"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/source.py",
+      "bytes": 5520,
+      "sha256": "6ed3e1d35351459439119d7eda4a6b0882a6ba3ee2116124e3d82757db507b7b"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/versions.py",
+      "bytes": 1022,
+      "sha256": "14eaf3dc5e8003eba64084c960a56748a9b31dfa79beda0794ac9d919e39d8d3"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/security_engine/worker.py",
+      "bytes": 15588,
+      "sha256": "f79a40c9b462d768ab0d032efad6737a9444fe50b11303e88cd0a738fb9fec15"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/tools/e2b_native_v4/__init__.py",
+      "bytes": 72,
+      "sha256": "bbb34e339aeca26773c654d1ecae2e6cbc2fcff80d9b01c3648e4caff68da07e"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/tools/e2b_native_v4/bootstrap_abi.py",
+      "bytes": 4148,
+      "sha256": "c327e9390382f381690aff1f9dcc04a162ce920a1242b02c782a0303c240aca3"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/tools/e2b_native_v4/common.py",
+      "bytes": 4667,
+      "sha256": "6cd63eeff22ddf8b9801c23b0f31523c9964134128696c24e2507150e9fcaaa6"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/tools/e2b_native_v4/driver.py",
+      "bytes": 23344,
+      "sha256": "effee9fc4beff9679ac8758f97aa383463e0e40440ceb29680b54190f31e8bc3"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/tools/e2b_native_v4/materials.py",
+      "bytes": 12415,
+      "sha256": "02ab647deb7baf75c4bc241b7570ff0fb1717d862534fad0411734550ceffdc1"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/tools/e2b_native_v4/repair-source.json",
+      "bytes": 531,
+      "sha256": "4fb95b599a684020659af58545eaa2016a7671ebcb64cbc6d1ad546cf7a6c387"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/tools/native_i2_v1/worker.py",
+      "bytes": 8005,
+      "sha256": "bd78820dfa245bab123406d0f29423853033a780166e4c3f63f3e4c9bdf7f5bf"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/tools/native_i3_v1/worker.py",
+      "bytes": 8436,
+      "sha256": "e76f93c663e1817f7e29702dcc63b4b2eb6d2ab52f029f107b453e4db91765ad"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/tools/native_i3_v2/worker.py",
+      "bytes": 8436,
+      "sha256": "cf6387735a412d1635aaf96be81761dc7b02679cbad00c9ac8e24d400b1fb94c"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/tools/native_i3_v3/worker.py",
+      "bytes": 8436,
+      "sha256": "9d4c6e966b29517d44570d916330e5b99e78acdc4dd4e6cf9cc7fd250ee78e64"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/tools/native_i3_v4/diagnostics.py",
+      "bytes": 16687,
+      "sha256": "4a754b0c932679a043ccc399638f554eee13f166809b4e23df17b54c95c9eade"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/tools/native_i3_v4/worker.py",
+      "bytes": 11440,
+      "sha256": "ae375aff994c8607a98516cbcccb7d93b7a0e4c0d6fbe04ad00833d22e2b82b3"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/tools/native_i3_v5/__init__.py",
+      "bytes": 62,
+      "sha256": "177c8c1858fb7972571909f9f77eedb344bab7f36460d989cdbeba74d798eab9"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/tools/native_i3_v5/diagnostics.py",
+      "bytes": 870,
+      "sha256": "e73c0b0cfb8c1ceb9ec80f0b8aae1fc9ba4fe70965a727d588b8a54ed7c86632"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/tools/native_i3_v5/worker.py",
+      "bytes": 10743,
+      "sha256": "ef6b4dbaef4783803bec513502382803d89cd83445af2b5e827efcf30787ed9d"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e1_acceptance_v18/README.md",
+      "bytes": 2088,
+      "sha256": "9fe5e53c68473efd162f2409389c14f2df07aaa8e9f70dbd9bebcb13c3fcf43f"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e1_acceptance_v18/__init__.py",
+      "bytes": 84,
+      "sha256": "92eec553f7afea68b31e27467837f38c2f0e56a7b4f060f1f87e46a3c28e1b8a"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e1_acceptance_v18/adapter.py",
+      "bytes": 10727,
+      "sha256": "b705361784cacdb72e16cf8dfbe0ec1482d62f399714204654b1591550a988bd"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e1_acceptance_v18/case_inventory.json",
+      "bytes": 9090,
+      "sha256": "29ee0cee7d175388b958a5f3cea8188cef0732bb71c507f4332091729c59b396"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e1_acceptance_v18/collect_once.py",
+      "bytes": 71320,
+      "sha256": "1f6dbaa363807af6474f06c9ed56d3ab0c1fc1aadc0550d6e692c728c03d2244"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e1_acceptance_v18/fixtures/d65-builder-inspect.provenance.json",
+      "bytes": 507,
+      "sha256": "f5c84b232fa62dffb15617ecfbf9a0b593e70b42769a4dc0782be04ee4cdbe72"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e1_acceptance_v18/fixtures/d65-builder-inspect.stdout.txt",
+      "bytes": 1397,
+      "sha256": "1ff66475546eab321e2c7495282a8a7931a5dc818b38d636c4d4d61a4fd4c70d"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e1_acceptance_v18/fixtures/namespace-resource-replay.json",
+      "bytes": 14685,
+      "sha256": "eedf8044e0eece935a7345ef02b9f256422f53a928f5b244ba780fa402849a63"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e1_acceptance_v18/image_identity.py",
+      "bytes": 12846,
+      "sha256": "65d9668fc63d293a21ba108f852280a0538f4883600555745cdd25435b34567c"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e1_acceptance_v18/manage.ps1",
+      "bytes": 1982,
+      "sha256": "5514f9c64655d951c2dbf5cd503987049557ff3b4fa043c5abf742e96a91f23d"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e1_acceptance_v18/namespace_resources.py",
+      "bytes": 8460,
+      "sha256": "4f4ad142adf3d7b5d228e70b26f2d46ef92f1ac423e1e6ddf8bb6b2c4d8bfcab"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e1_acceptance_v18/public_identity.py",
+      "bytes": 1532,
+      "sha256": "16da8d098fb5d892eaf34e6b5e66e83906a054c98737f82641d2f08818d0ecdc"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e1_acceptance_v18/receipts.py",
+      "bytes": 19090,
+      "sha256": "5a5b19592371843f4b347c08d3a736c0e67e6c8578ca327f024325bd79d98999"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e1_acceptance_v18/sampling.py",
+      "bytes": 2986,
+      "sha256": "212a88b4f8fc6c70bf4f4909bbbaa940aa5148c20aca90c8b2259175f5ab17ab"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e1_acceptance_v18/source_revision.py",
+      "bytes": 5931,
+      "sha256": "d46193d3e97c2fa45257b5ffb7fa9c2714e3d475e8cd2d00597b0186da2c725b"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e1_acceptance_v18/test_adapter.py",
+      "bytes": 12428,
+      "sha256": "bace0b05558e4eca39bcb713ab3802712a88ec6b342c6f6f2fd73ec4c590bd86"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e1_acceptance_v18/test_d88_codec_boundaries.py",
+      "bytes": 5454,
+      "sha256": "46e5cba4823ce9ba89b15c1537ac7ab9355d45ec4031bb72bebe6deaabdde71e"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e1_acceptance_v18/test_d88_final_hotpaths.py",
+      "bytes": 7248,
+      "sha256": "2633ecb3275ede7337c0c5c967a2fc9fffc891741c0de8bd317d6469f2f8d92f"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e1_acceptance_v18/test_d88_guards.py",
+      "bytes": 13664,
+      "sha256": "759dd2366fc7551ed9daaa79a8cd6e07f702892f51cbc50b1cad4a1972ba575d"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e1_acceptance_v18/test_d90_compiled_dispatch.py",
+      "bytes": 9694,
+      "sha256": "0ddfe36906d39cf64eab3220e7061646f15747231a8e2e0d65bc56467367b620"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e1_acceptance_v18/test_fast_codec.py",
+      "bytes": 5904,
+      "sha256": "ceae6e24d715d6f2e66560dbd78892ccfa8e706d5ad48231217e76b8e0209ca4"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e1_acceptance_v18/test_image_identity.py",
+      "bytes": 9786,
+      "sha256": "6796965024d2a623b6bd654518139e94937bcdf3fc425c95881fdf21fa11345f"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e1_acceptance_v18/test_namespace_resources.py",
+      "bytes": 3549,
+      "sha256": "152373424e9c5a572592c3f005a53ab0ce8556091ec58d3a1291ae2ed4769f4b"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e1_acceptance_v18/test_native_slices.py",
+      "bytes": 4176,
+      "sha256": "33803e6f097f8c02274d6b69e58aa2cdf0cbfce9011c70af65eacd84c94b812b"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e1_acceptance_v18/test_public_identity.py",
+      "bytes": 3250,
+      "sha256": "dddb10071d92573ddebd358e2cfa90c813db8775521b3fa4880b36ad72793821"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e1_acceptance_v18/test_sampling.py",
+      "bytes": 2956,
+      "sha256": "2cb74be3da4ec7475cae5df3d179a217c127bc5362a03aff1eeba22a2cb3c262"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e1_acceptance_v18/test_source_revision.py",
+      "bytes": 3249,
+      "sha256": "38474e77ff1af404b51c332fbeaf0435a3ef04194570afadd57f5a2ec4cc4944"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e1_acceptance_v18/test_span_boundaries.py",
+      "bytes": 1952,
+      "sha256": "bc7481880ccfa8b981709aeae134536d826a43d9e2cd7a14e2f7c9bdd7bcc26b"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e1_acceptance_v18/test_structural_replay.py",
+      "bytes": 8329,
+      "sha256": "b56699ea07778dc7ac8bdb7af4474d1f3d31b583c7ca771e1dd6126c523e4829"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e1_acceptance_v18/test_supervision.py",
+      "bytes": 6368,
+      "sha256": "bb72c29f7468275f4f0145531ddc61c67bc70e0b3ca0ae158b48e6d6d58345ae"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e1_acceptance_v18/test_validation_runtime.py",
+      "bytes": 11190,
+      "sha256": "543f17afa83242bd2ed45435e5c148a3cf7074fe52d364216935f54b1de5a29c"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e2b_acceptance_v2/README.md",
+      "bytes": 1860,
+      "sha256": "77fcb9de9c860470196b793b136e878e6d9f645b9b836f88a4b0d202c3cccb22"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e2b_acceptance_v2/__init__.py",
+      "bytes": 145,
+      "sha256": "c757eb2fe75146b13c50eb44ea0e17eaed4e324b7f3e162d36299a9ba9d552ee"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e2b_acceptance_v2/case_inventory.json",
+      "bytes": 74235,
+      "sha256": "7859fb4a5c6e040622a636db6e823f420e2e951cf3090418279833345aaff0ef"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e2b_acceptance_v2/fixtures/supervision_cases.json",
+      "bytes": 1929,
+      "sha256": "0593be496228744e90b52d17364a4c39b05eaad2c727cd2c55f61f0586b78dcb"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e2b_acceptance_v2/fixtures/supervision_worker.py",
+      "bytes": 2284,
+      "sha256": "e1b8cc1982659edc9170654a77c0f0a640cd1fd435edee8dc59e2252edb448f2"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e2b_acceptance_v2/policy.py",
+      "bytes": 10461,
+      "sha256": "079b58bfe450034395ddcee91a3d41777804384a056fa3188a06fcc8258cad9e"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e2b_acceptance_v2/receipts.py",
+      "bytes": 28132,
+      "sha256": "2f349c5aaae57a8f462829af8e6b4a19ca83c5f643bbcfd55ec05b986f3a57f8"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e2b_acceptance_v2/repair_checks.py",
+      "bytes": 6406,
+      "sha256": "df07a13161889db1e35835e849b32a8eff8aa9512c13086d4996cc64d611e382"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e2b_acceptance_v2/resources.py",
+      "bytes": 25214,
+      "sha256": "30101414fa319d83adceafbc9e7ede505900a1814638bd219b1e0f99104a5f7f"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e2b_acceptance_v2/run_once.py",
+      "bytes": 29044,
+      "sha256": "6a2d6ace7993851e939196079841779e835c787c2ee1d0685ce8ba57355997b1"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e2b_acceptance_v2/test_contracts.py",
+      "bytes": 6489,
+      "sha256": "e4c48c487a57ae5c867b7450431cffd5c671253cde50d65be25e8b4d92374eb7"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/e2b_acceptance_v2/test_native.py",
+      "bytes": 2741,
+      "sha256": "07c8e2860bcdaac3beddb6eea568f5118c20bb9e0026e95c7ec9f3f2699a891f"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/engine_protocol_v2/README.md",
+      "bytes": 2685,
+      "sha256": "9f71a8623034284467722b8ee12ee0ff188e847b0a82a818faa3080ba6714655"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/engine_protocol_v2/__init__.py",
+      "bytes": 94,
+      "sha256": "d0bf0428911c24286c1448dd3fb4b39a1dc1728db75c809bde9ce8d58c9b52f2"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/engine_protocol_v2/case-inventory.json",
+      "bytes": 12600,
+      "sha256": "4995fb032a398eb6288ec5843f87499d12a49f42f5a51826ab8df88a72244752"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/engine_protocol_v2/fixtures/authority.json",
+      "bytes": 1148,
+      "sha256": "627e4d09929628dec2f86cb5844bb199811e79597992e2d119febbcd6db660fd"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/engine_protocol_v2/fixtures/bundle_members/out/j.s.fixture/a.s.fixture/coverage.json",
+      "bytes": 3699,
+      "sha256": "d1a9082de4e706ffac232a2eb28b975e2f6ea727ab2048b69af43bb10d03cd01"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/engine_protocol_v2/fixtures/bundle_members/out/j.s.fixture/a.s.fixture/diagnostic.directory.json",
+      "bytes": 403,
+      "sha256": "9e7e4b95c23c58e1da7bc352959ef66670db32715f7bec09f9a910cbf2ba8609"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/engine_protocol_v2/fixtures/bundle_members/out/j.s.fixture/a.s.fixture/edge.00000.jsonl",
+      "bytes": 2046,
+      "sha256": "499bddcf040c4a133b29188690fc832eaa674ba5195900c832f8b530e4392e99"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/engine_protocol_v2/fixtures/bundle_members/out/j.s.fixture/a.s.fixture/edge.directory.json",
+      "bytes": 656,
+      "sha256": "bb986b08f395b9ed4803d954b4e8f76dff8856e9b85ad9a54a2ae5764563c09d"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/engine_protocol_v2/fixtures/bundle_members/out/j.s.fixture/a.s.fixture/header.json",
+      "bytes": 4080,
+      "sha256": "fea0fd836afd4773b546b250378e581c19b0bb56498e6e2b164c027c0a96cf40"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/engine_protocol_v2/fixtures/bundle_members/out/j.s.fixture/a.s.fixture/index.00000.jsonl",
+      "bytes": 412,
+      "sha256": "e9ffd82735da2bae4e21d926e0e17d7a785bfdaa7cfec2cba7a8015b8a9cba87"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/engine_protocol_v2/fixtures/bundle_members/out/j.s.fixture/a.s.fixture/index.directory.json",
+      "bytes": 653,
+      "sha256": "00e00771d5d52e4317e3ab4311378c7d4aca7622e0bf9439a29276b4e48d7893"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/engine_protocol_v2/fixtures/bundle_members/out/j.s.fixture/a.s.fixture/node.00000.jsonl",
+      "bytes": 1780,
+      "sha256": "397427b414ed83d9d2f48b2bc00d5a40fbff7194a4c7987602cc56f17fd7b822"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/engine_protocol_v2/fixtures/bundle_members/out/j.s.fixture/a.s.fixture/node.directory.json",
+      "bytes": 643,
+      "sha256": "e7b9c3974e91b37d02496a5da4600e40c5220921bac3a8b7c110c49031ab5fbb"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/engine_protocol_v2/fixtures/bundle_members/out/j.s.fixture/a.s.fixture/result.json",
+      "bytes": 6519,
+      "sha256": "70468e1df22c5469ab31d70c7403cde08299f14e8703ad44472bfab3b622f1f8"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/engine_protocol_v2/fixtures/cancel-request.json",
+      "bytes": 386,
+      "sha256": "deb124277a720df13883f26f0bb2ef961b2fe976d8825e55d95b76a451a7258f"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/engine_protocol_v2/fixtures/canonical-vectors.json",
+      "bytes": 2678,
+      "sha256": "d95e2a9c801d53f3cdc6a9ec9a9d53e844c5d838102d0f53d8e2956c35d9e3dd"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/engine_protocol_v2/fixtures/coordinate-input.json",
+      "bytes": 10428,
+      "sha256": "9fcb9004657596c2ee46b89bb975886be445c9d4cd71fbaa103e75694bccddc6"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/engine_protocol_v2/fixtures/fixture-index.json",
+      "bytes": 3380,
+      "sha256": "e99a2d2a1bbada862068109bf7823f66ed9ae9aa831f8ce5ae00bca6b1bc8c96"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/engine_protocol_v2/fixtures/golden-projection.json",
+      "bytes": 38592,
+      "sha256": "c0c93f213d8498f25d52922398b2fd322b6199200f62e638e60c30c64bfd903e"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/engine_protocol_v2/fixtures/identities/fixture.engine.txt",
+      "bytes": 81,
+      "sha256": "2b953516ea0b8b6751e39f899f14c9d87e13167b5fd1724ad619f68344fd39c9"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/engine_protocol_v2/fixtures/identities/fixture.license.txt",
+      "bytes": 82,
+      "sha256": "4e5c86e4ef56b3cbcc8801f0184b5c90537f62134dc1fe5da4c598fb49455abe"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/engine_protocol_v2/fixtures/identities/fixture.python.txt",
+      "bytes": 81,
+      "sha256": "2f78e53d9bec4dc92bd9ee5319eee21a3a28d269581fc82cbdd07ea1bedc0288"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/engine_protocol_v2/fixtures/index-input.json",
+      "bytes": 10180,
+      "sha256": "4ee9aeabf6e043a0f779a11ec2c5a10014fee0c71e0b48aff847bc56a9c9fc3c"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/engine_protocol_v2/fixtures/normal-events.jsonl",
+      "bytes": 16313,
+      "sha256": "549811710e77a0c2ec9b2f75a7fe8bfed038ed08e2ad5b5673d9617b2164a7fe"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/engine_protocol_v2/fixtures/source-vectors.json",
+      "bytes": 1676,
+      "sha256": "dad6d7c53869dfccb1ffee5752d4dedb737bc0069a8287b4b2b94348426fd093"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/engine_protocol_v2/fixtures/sources/coordinates.py",
+      "bytes": 24,
+      "sha256": "559dc2fc8136af5a39f14cd7a485d5c33562305c8fe60af77bf7194e0a65fa2b"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/engine_protocol_v2/fixtures/sources/sample.py",
+      "bytes": 6,
+      "sha256": "9e26bf369911c45c243c684147b23fc9e1dcfcf257d299a1c632016a6fcd33f4"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/engine_protocol_v2/support.py",
+      "bytes": 6760,
+      "sha256": "e7fd715496d2a8ab8eee3f7a2ce3117628a5f921f7f6f742b9ecffb2fc87e16c"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/engine_protocol_v2/test_b1_contract.py",
+      "bytes": 30136,
+      "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/README.md",
+      "bytes": 3711,
+      "sha256": "1affe1ca19654c1404303966f4c1cac9015883141418bf3285ad311c3f4f8a31"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/__init__.py",
+      "bytes": 89,
+      "sha256": "737364ff00a438533a9c74c1eed7cfcf22a48cdebd2453326c9828235494300a"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/e0007/__init__.py",
+      "bytes": 93,
+      "sha256": "e6577677ae6147126ed5e471d2432f3a5139b811353eb6698db87c7b7d013fa1"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/e0007/experience_support.py",
+      "bytes": 1043,
+      "sha256": "545fef251eb61ed8d05fbfb2b95161502833e0cb2a6b1cb2c42f1800a083e398"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/e0007/native_cases.json",
+      "bytes": 10217,
+      "sha256": "de80a613f315a8bbff0fd3badad4c90ae1b35e2cc644d4106050c4b01b93c5d8"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/e0007/support.py",
+      "bytes": 4029,
+      "sha256": "e1edfb6b4fd652062bfb948019358272089398f773f4ad24b79932de66ea54ad"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/e0007/test_capabilities.py",
+      "bytes": 9676,
+      "sha256": "d96bbc201ebf6be4927f39568a8874981e9a92c39b32faaa425393e4d799ac2a"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/e0007/test_evaluation.py",
+      "bytes": 8973,
+      "sha256": "a2004504b47a57a80cfc17c04cd7945186478ba1177894f1cd621f1924c6a43f"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/e0007/test_experience.py",
+      "bytes": 8154,
+      "sha256": "d4201d4f9d62beceef05451d8256d9f09e966cfccc007e0291d83fee176bdaff"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/e0007/test_links.py",
+      "bytes": 14087,
+      "sha256": "4490e2f4df0fd9048a7d7c3a03bbd2558c367e6245e6a0d3bdf59174592251de"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/e0007/test_m_adapter.py",
+      "bytes": 8421,
+      "sha256": "255921af4b99557a4f9981ccf00cd28cf5a56f15ebafa4cf887ed106ce9232f0"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/e0007/test_models.py",
+      "bytes": 7645,
+      "sha256": "8122e9eaad82d935d1e1046773dee9ff94bb667f13769e8b5040a0731f956194"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/e0007/test_source_syntax.py",
+      "bytes": 1062,
+      "sha256": "42984e1997540e8a526fb68c6950b94aeff14bd7448dd5400a512cc0a7a9c808"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/e0008/__init__.py",
+      "bytes": 78,
+      "sha256": "bbf0589be5c27c7fb36f50fa889693ed39aff93a8f2377319449b7949aa3ac26"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/e0008/native_cases.json",
+      "bytes": 15352,
+      "sha256": "9df70a8f18c2a408d7f079201ea782bc18e332870e48b26c936042760fe35f04"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/e0008/test_bindings_i3.py",
+      "bytes": 13115,
+      "sha256": "0ebb7902962c083b07c3939332bcc8c747c500f111214b53f327dfd2d561e10e"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/e0008/test_candidates_i3.py",
+      "bytes": 7514,
+      "sha256": "d7f5b9837e9718bbd5797572e2c7387021dbe79adf36433b550fe06bb4c38057"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/e0008/test_catalogue_i3.py",
+      "bytes": 6488,
+      "sha256": "4b1c55fa3df6c42dcf19f6c02d1cb991adbf21cd426b152135e3904e44dcf184"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/e0008/test_effects_i3.py",
+      "bytes": 4548,
+      "sha256": "0365e07cd81fda9c96cea76f191f00f1bfc067774769f493a9b4240bf52f7c06"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/e0008/test_source_syntax.py",
+      "bytes": 1597,
+      "sha256": "eeb3549c61be90540f4fc13ac6ec14affc81621bf84914b05a6821998e9fe26c"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/e0008/test_usage_arguments.py",
+      "bytes": 10301,
+      "sha256": "c878f724c7c9074ac84fce8b9a8516aad2e046efa09281fd3ebd7262dec65af8"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/fixtures/README.md",
+      "bytes": 2584,
+      "sha256": "b11ba327e07bb67624b033d85d205d6bd51b66357c02866d6a56ef37854fb12e"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/fixtures/SEMANTICS_README.md",
+      "bytes": 4294,
+      "sha256": "6fd6ab2720a403e86b650ee2068c54e7507a4e09ba3de30f7e4a92061ea0a82c"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/fixtures/SEMANTIC_BRIDGE_README.md",
+      "bytes": 543,
+      "sha256": "27f0f52de7b06b3c50b43c0f6bb0aaef725e435c0065140ce6a809680e8579a9"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/fixtures/cases.json",
+      "bytes": 87000,
+      "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/fixtures/expectations.json",
+      "bytes": 26518,
+      "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/fixtures/fixture-index.json",
+      "bytes": 1156,
+      "sha256": "015cb90afa61d806e9cae3eb52550ed6e57fcb50154828e50a79f0720a8086e9"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/fixtures/semantic_bridge_cases.json",
+      "bytes": 2055,
+      "sha256": "5f48933bc3e953cc4169b927e71dc951f4fd03dfd35af2277ca8a608371ba660"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/fixtures/semantic_bridge_expectations.json",
+      "bytes": 9548,
+      "sha256": "19865a263df384e89e99f022767bb956105bc6cbe9d2241967efed5ef9b5aad6"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/fixtures/semantic_bridge_fixture_index.json",
+      "bytes": 636,
+      "sha256": "f4d1984e39bdcf0456e6e429c5306ce15df3ec15c49f243ab26bb9a22c99ab35"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/fixtures/semantic_cases.json",
+      "bytes": 13711,
+      "sha256": "d24aee2b7007821e2954cf153343a59262e2e2f44d3431d9b9cac6a88d4c03cc"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/fixtures/semantic_expectations.json",
+      "bytes": 5468,
+      "sha256": "6ed3835e1bc56b084b10ec4409db8f94cc62ca39275787eb2a643bfa0ed67aa8"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/fixtures/semantic_fixture_index.json",
+      "bytes": 23885,
+      "sha256": "040d784b2792178a43cc8048a1d025f84a1e9dba36de1a91c1d677de1535ce46"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/support.py",
+      "bytes": 15818,
+      "sha256": "d2544381c137c081a93a2b58ed94ac6d41d1a03c0e2f5d05e8e9f653e7a449c4"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/support_semantic_bridge.py",
+      "bytes": 18958,
+      "sha256": "80be9d9b5244074ed8be0c1e18a06705cf00914736932acc0bba7e0d09afef5e"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/support_semantic_bridge_continuation.py",
+      "bytes": 2173,
+      "sha256": "77791e96a2f5476f06f8b9531221b209c046d7755169d4546837422347c5306a"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/support_semantics.py",
+      "bytes": 5132,
+      "sha256": "190a656216d2b3ba0cdc510458563962ede926cf835023d7cfa4ea9c9bf5c031"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/test_boundary.py",
+      "bytes": 9042,
+      "sha256": "beb8a4db31fac4efd6a4cd153af4e6eb2c063307765ce13983098eed719ec8da"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/test_frontends.py",
+      "bytes": 8136,
+      "sha256": "8625423be8283f79a046d327ed61dc577fe78d1f69238f37cc8244101e7d1dc1"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/test_index.py",
+      "bytes": 9507,
+      "sha256": "2533fa0fa60659bb2b732432463c2aef2e9dfbe5a33f25c2e240568ff6ee2ce5"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/test_semantic_boundary.py",
+      "bytes": 3666,
+      "sha256": "b520362190413a4ce99456845b9b242bb3add83625d3231e0b85488692fe019a"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/test_semantic_bridge_artifacts.py",
+      "bytes": 2922,
+      "sha256": "cfe6bff9a0bc0faef605054c04b7809b8461638336ea1c536e62992eab07e6f0"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/test_semantic_bridge_control.py",
+      "bytes": 2172,
+      "sha256": "969c9287e68e61cae346c270d16897baa6225630a7ea2aee5d3c42669f32dc58"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/test_semantic_bridge_coverage.py",
+      "bytes": 3380,
+      "sha256": "5caa8e8f4a5134b26f35da258d385222d8bf6592c527304c5f265e88a7ae5673"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/test_semantic_bridge_events.py",
+      "bytes": 3690,
+      "sha256": "b49ec627154b777d80800b93a1ecf5651eb51289d9ae7375db419ed3113b90c0"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/test_semantic_bridge_identity.py",
+      "bytes": 4192,
+      "sha256": "03f3df67e2bbe689b616cd7fca6777982002f7967b18481f72ec87365e266a9f"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/test_semantic_bridge_inputs.py",
+      "bytes": 4921,
+      "sha256": "ff6e0fdfc86fd75a43c8f675fa1bf551678787ef6f71c96c98609d257f5ab530"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/test_semantic_bridge_integration.py",
+      "bytes": 2002,
+      "sha256": "dfa7ae0d049d5c9f03375229c5073910871779b93ce3ed917510de1fdad24091"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/test_semantic_calls.py",
+      "bytes": 11979,
+      "sha256": "ffec8eaf19eabd97ebe54fe680d819ab2f30e70ec22b2e352bc79beac8cae42a"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/test_semantic_cfg.py",
+      "bytes": 7614,
+      "sha256": "46ec971f6d848d3759d6573f11200efc4dd9c35ec63728328a87773bf981d732"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/test_semantic_domain.py",
+      "bytes": 6294,
+      "sha256": "f0257c7079564465639d5c405fb8a7ac13793b58834e0bbe806558bed1311d42"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/test_semantic_incremental.py",
+      "bytes": 7141,
+      "sha256": "98f5cd827de44d8460410c82fe1ce0192c6dc74d44e0ddf52b8baba3b18d93a7"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/test_semantic_lowering.py",
+      "bytes": 6658,
+      "sha256": "2a88b07b1de20d70d68f3c21ba93576cf8e75ec5d22406bdcc3e11d2bc15f6fd"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/test_semantic_solver.py",
+      "bytes": 5152,
+      "sha256": "5dd732086e1da74078e78150f100d5fbf904215c1f2fa01562d16c6b71c5c5f7"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/security_engine_v2/test_sources.py",
+      "bytes": 7106,
+      "sha256": "68d44e133702cc245ff2c7dfea6dedd8538c6c18870b0c1886b83f3678806fbe"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/semantic_protocol_v1/__init__.py",
+      "bytes": 72,
+      "sha256": "10b10a4d7236f11f8cc0236a74f5bc4c9d22af9c76fd57eef44420c4adcd8e48"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/semantic_protocol_v1/fixtures/README.md",
+      "bytes": 1380,
+      "sha256": "19ecd93f441c9a49a9a5044027822a6c531ca8b41f8f34df563793c28802d656"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/semantic_protocol_v1/fixtures/benign_sources.json",
+      "bytes": 5288,
+      "sha256": "35f7182a3a52a29fe43d2c950e004aed336c18d4486ef2f271c4a8ff9c9537d1"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/semantic_protocol_v1/fixtures/vectors.json",
+      "bytes": 10583,
+      "sha256": "e005a900d973b2c64ce63ff37b42274e018dd10ffe3c1cd18bc3e9c431071def"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/semantic_protocol_v1/fixtures/wire-negative.bin",
+      "bytes": 4674,
+      "sha256": "c6a3c8550f0aff77fb98c709a0a2e49079bf8f97bc04edfeff9360e207d6ed89"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/semantic_protocol_v1/fixtures/wire-positive.jsonl",
+      "bytes": 4792,
+      "sha256": "98c99f4770718a0a6b72be6f01e0654d98a86ff5ebe7b96a559d3e19c71ea285"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/semantic_protocol_v1/support.py",
+      "bytes": 24248,
+      "sha256": "f0cfdfe519b872503d5027c77b3d995a22ea4439418f9082b2028ca398803944"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/semantic_protocol_v1/test_admission.py",
+      "bytes": 2672,
+      "sha256": "9b4841b816255f796d3c0e2c9ece9c9cfbda6dbad2ceb2647e54cd1559a53b04"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/semantic_protocol_v1/test_artifacts.py",
+      "bytes": 3417,
+      "sha256": "21a601117909eea19ae8c33d5572bb0de86c6aebe2ad37c38cdb5d2d0e62fe86"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/semantic_protocol_v1/test_bytes.py",
+      "bytes": 3758,
+      "sha256": "d6f5d86254406d6a9ba3f92daaf8cb649f697365152ab76955ef305efc07f94f"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/semantic_protocol_v1/test_cancellation.py",
+      "bytes": 3378,
+      "sha256": "d078514bee3fa30157990f62e243767b2271ad998a0b32781e35564f18c7822e"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/semantic_protocol_v1/test_coverage.py",
+      "bytes": 3363,
+      "sha256": "e6ff825ed9e43cdd0e312a76b2afa6d35612917f50abdc2bdae2c73ad8dfa417"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/semantic_protocol_v1/test_events.py",
+      "bytes": 3941,
+      "sha256": "163a907dac54c27f88aa33eb15c85e3d61d489dbbfa26395969919377d876143"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/semantic_protocol_v1/test_evidence.py",
+      "bytes": 3812,
+      "sha256": "567b96cba772761263bacbef23ad73535cb977d3a73574cd85502004d85e1731"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/semantic_protocol_v1/test_identity.py",
+      "bytes": 2372,
+      "sha256": "9a179b64f0beab4dba4be6f3c899dc315c299aea9ffc324363e102378126a4e2"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/semantic_protocol_v1/test_legacy.py",
+      "bytes": 3233,
+      "sha256": "0b72e3beb837be2c6f8c0b6c2c87ab29ecd0db606f789dd2f2cf69ed53413d4f"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/semantic_protocol_v1/test_models.py",
+      "bytes": 1922,
+      "sha256": "be61304ad1f4f0bb934a470f0f72772166cb9341c6cf7b25c5323c104590f701"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/semantic_protocol_v1/test_no_side_effects.py",
+      "bytes": 2779,
+      "sha256": "dfb2c98517656baacb221bce9d1f73e1d32b3fd65d28dfc3fb3af796fb7bc7f5"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/semantic_protocol_v1/test_references.py",
+      "bytes": 2924,
+      "sha256": "67d016f1012d8e76438abfc5f33773d75f4da99fb418333814a8af2dd8d71182"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/semantic_revision1/__init__.py",
+      "bytes": 73,
+      "sha256": "037ad4004712ea37178560a92e09cf627c82e80ef0f4afd3c9b27b6e725050ac"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/semantic_revision1/support.py",
+      "bytes": 3970,
+      "sha256": "c0e9a8c39f91b3e03d8dbad16f896e0e5199773c54d7e02a6ce46d8e532938c9"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/semantic_revision1/test_closure.py",
+      "bytes": 5031,
+      "sha256": "47eb0992e00d5e5262c4e890596b41f6e9204ce60b2ac38deef5b7bae9b0272d"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/test_d106_reforder.py",
+      "bytes": 4053,
+      "sha256": "c740cc0d24190d90bcff0095a5e99ecf131d2580cf0d083133459291d7638edc"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/verification/test_d107_completion.py",
+      "bytes": 14034,
+      "sha256": "c62d4e419d43de34b0d7cf62d6371132706fe6c2ce0e8cc5853c674cb949ee00"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/交付文档/D59_E1计划确认与并行下一步.md",
+      "bytes": 3619,
+      "sha256": "bb07724d682ad13cdf4ea1d89942e66337daacef4e52d4cdb6b3ee90bbe3568c"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/交付文档/D59_E2准备任务说明.md",
+      "bytes": 7453,
+      "sha256": "13d3ee2d7c68361cc3c98703aab22df3945bff740cabf99c8fc54f85f53ba6f1"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/交付文档/D69_B2公共包交接.md",
+      "bytes": 5166,
+      "sha256": "55aaafb1390965c8b23a37f2e7f3084ca64ca416280c627f264789990822ff8b"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/交付文档/引擎窗口/E0002_E1交接.md",
+      "bytes": 13740,
+      "sha256": "1c2875199c45b8aefd2f550aea25ceaabf2df285c2523e5b9f8e524b61372e51"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/交付文档/引擎窗口/E0004_E2交接.md",
+      "bytes": 6124,
+      "sha256": "f413008923d73787028647c81301e768548d28e8b741f71933b336f525e1a1e4"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/实施记录/D59_E1环境验收与E2并行准备任务卡.md",
+      "bytes": 3934,
+      "sha256": "8c72e1283e258aff252318a17601cd5f1360033d7caeb386a7fc30634900f155"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/实施记录/D59_E1环境验收计划交付记录_20261101.md",
+      "bytes": 7158,
+      "sha256": "3c9420aa48d3f6eb0a01c22576d472baa1ce513125eb29e406f221877fa7d153"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/实施记录/D69_B2公共语义包实现任务卡.md",
+      "bytes": 1683,
+      "sha256": "e3a5c98ff0fd26d06ee26115b1f236d4db44843f54cb9c8de5bec1c153c7888e"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/实施记录/D69_B2实现与实际摘要.md",
+      "bytes": 37158,
+      "sha256": "273d3aa75bbc366b4be10c5778cb2266376b434da97c99cde40e113c58c56777"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/实施记录/引擎窗口/E0002_E1实现与实际摘要.md",
+      "bytes": 17381,
+      "sha256": "eb513c176f9f616db57ffe71abdc9b0e82e772fed19fd4cc961fb0bfbc477dc5"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/实施记录/引擎窗口/E0002_E1实现任务卡.md",
+      "bytes": 2177,
+      "sha256": "41343cf255ea58ee40190448f7347a1065c928940f01c026a373257b61515c12"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/实施记录/引擎窗口/E0003_E2增量文件与接口提案.md",
+      "bytes": 36716,
+      "sha256": "5003743db3e4d3e0c08080112e8e6e078d55b463d48ef549a0261826f4448985"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/实施记录/引擎窗口/E0003_E2语义分析设计.md",
+      "bytes": 39891,
+      "sha256": "6369adc32a7f36bca8af26b70adb7bccfb1e074253a26b2b55e70769711c67ef"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/实施记录/引擎窗口/E0004_E2实现与实际摘要.md",
+      "bytes": 15334,
+      "sha256": "c0d4c273581e665ec1b52c0a3dafcb5651829064660a3fd49765decda80dd1de"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/实施记录/引擎窗口/E0004_E2实现任务卡.md",
+      "bytes": 1867,
+      "sha256": "7a0ada7c5269d46db41762fbb2e910478fdcb5effcad0eeafb42c36399fb4553"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/规划/冻结计划/D56_B1_public_package_binding_v1.json",
+      "bytes": 18187,
+      "sha256": "a322a6b514f1678fb6167dca39d2bc5045314389f706d18b471aef8bcf6aedc7"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/规划/冻结计划/D57_B1_public_package_acceptance_binding_v1.json",
+      "bytes": 23804,
+      "sha256": "07bd6b57c9bcba0774aae79092b5b133e381d1d2e71025c8c9700e9fd32e5249"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/规划/冻结计划/D58_E1_case_plan_v1.json",
+      "bytes": 27945,
+      "sha256": "89ac1c42a3e5cd470037638b66b785f96ac634c01285f395cb04b3dd33653ae3"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/规划/冻结计划/D58_E1_dependencies_v1.json",
+      "bytes": 9041,
+      "sha256": "957096e20d136bf9dce8b1f6dccae38e5992f9d3f7e1278c9ad136a41ae023a2"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/规划/冻结计划/D58_E1_preparation_binding_v1.json",
+      "bytes": 10559,
+      "sha256": "eeb01e22b9c5425803d306309783575eaf44fcc33b8763eddd8436a6c3e7002f"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/规划/冻结计划/D58_E1_resources_v1.json",
+      "bytes": 2616,
+      "sha256": "20e5e01783de95b86531de6052cacd777064f1508c368b1182fbbec20b655f0d"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/规划/冻结计划/D59_E1_acceptance_inventory_v1.json",
+      "bytes": 162300,
+      "sha256": "d83037b4052eb9246f1070eeeabe8506271f4a784c3e50fb682495a150d5d0ae"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/规划/冻结计划/D59_E1_environment_acceptance_plan_v1.json",
+      "bytes": 29694,
+      "sha256": "e8b2f02d67f28662ed79a9570a5244db2cc7c22a07eb50e7c57fb335f583b714"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/规划/冻结计划/D59_E1_preparation_binding_v1.json",
+      "bytes": 6881,
+      "sha256": "432b459ea21279d937c9d914f4476fb56ace1be3bb2e41124ff831e91c717b70"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/规划/冻结计划/D66_S2_adapter_binding_v1.json",
+      "bytes": 6736,
+      "sha256": "49527d8c91d2ce64ddaec98dd34de1dab95cbf090d9b087b2f63ac3dc7487728"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/规划/冻结计划/D88_E1_runtimeperf_ENV_binding_v5.json",
+      "bytes": 43912,
+      "sha256": "cf7ac9d9815b496b88418c35c96fe2dcceddd9f3b149bb8ce89d087530fe898b"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/规划/冻结计划/D90_E1_runtimeperf_ENV_binding_v1.json",
+      "bytes": 49399,
+      "sha256": "2c1f630a6e125da37435586a98c95f81239b8282598dbdb8e53162357d0ebb50"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-primary-r1/规划/第二版_E1运行环境物化与验收计划_v1.md",
+      "bytes": 19559,
+      "sha256": "0cac2c404e0ef2bbe5345702afe4fcd69f11a178868388378c72460510aeb6fe"
+    },
+    {
+      "path": "tests/verification/e0017_python_flow/__init__.py",
+      "bytes": 66,
+      "sha256": "72493b3e2c059d7d0ebdb79803bbcf3792a6db4ab8725d388b3be8bc9d1d4e48"
+    },
+    {
+      "path": "tests/verification/e0017_python_flow/frozen_projection.py",
+      "bytes": 2008,
+      "sha256": "d2e1a5dd56fe5dc012b2d888f66b513b40d90caabc306970aba02757120ba3da"
+    },
+    {
+      "path": "tests/verification/e0017_python_flow/materials/namespace_dispatcher.py.txt",
+      "bytes": 772,
+      "sha256": "2da7ed773708b5be8a3ffba86155202f6ad506c75540cdc5d61f7ae8ad7cc3bb"
+    },
+    {
+      "path": "tests/verification/e0017_python_flow/materials/namespace_tasks.py.txt",
+      "bytes": 371,
+      "sha256": "78025f76e17bcbb576db994ed35cf2c561f25c44f86ecf8d8cd4fdbcf7b5aed9"
+    },
+    {
+      "path": "tests/verification/e0017_python_flow/materials/real_shapes/reviewkit.py",
+      "bytes": 132,
+      "sha256": "8ab6481c93c39b6e7e2a78b200453d1addc1812ddf3c888bd1f8877ebf4ee9b3"
+    },
+    {
+      "path": "tests/verification/e0017_python_flow/materials/real_shapes/reviewkit/__init__.py",
+      "bytes": 112,
+      "sha256": "3213c86c394b3a2750744d721c451e4b64d6c67f7680e86624fd0e800654a183"
+    },
+    {
+      "path": "tests/verification/e0017_python_flow/materials/real_shapes/reviewkit/activities.py",
+      "bytes": 1262,
+      "sha256": "aabdbd17004e7602b19ae08d30a9403832c1e245046bb80245a82130eebff24b"
+    },
+    {
+      "path": "tests/verification/e0017_python_flow/materials/real_shapes/reviewkit/render.py",
+      "bytes": 1820,
+      "sha256": "46ca1a711f8c4c37363b50477d04502fa28f8597683ec2dd7c5f0019a37eea83"
+    },
+    {
+      "path": "tests/verification/e0017_python_flow/materials/real_shapes/settings/catalogue.xml",
+      "bytes": 644,
+      "sha256": "7e41dba44bdf088fac0a9cb6c7d9ef3e7c012246ffcb3e88ab4f0a658599baef"
+    },
+    {
+      "path": "tests/verification/e0017_python_flow/native-expectation-notes.json",
+      "bytes": 545,
+      "sha256": "6056f22c0354adafbe06119373cdaf669d4fa7c32900e4d17da58653f1719ade"
+    },
+    {
+      "path": "tests/verification/e0017_python_flow/native-materials.json",
+      "bytes": 42799,
+      "sha256": "91102de34e65905711442b594d35060da0c50067fdfa420c74d2972696dcb104"
+    },
+    {
+      "path": "tests/verification/e0017_python_flow/prepare_native_materials.py",
+      "bytes": 2835,
+      "sha256": "1888819f1fa1101f661b2fbed579390592fb1fc4db33dd7eb5a5a5a428cb2b85"
+    },
+    {
+      "path": "tests/verification/e0017_python_flow/prepare_real_shape_materials.py",
+      "bytes": 6655,
+      "sha256": "728ee25973d776a5bd9323b76287f682c90d8e8fee2a8a3b6c54bfbf40b248db"
+    },
+    {
+      "path": "tests/verification/e0017_python_flow/run_author.py",
+      "bytes": 3097,
+      "sha256": "004bdb4c29708e60ab372e6a7771f742dc4106e119c44cb43619c3815057fe35"
+    },
+    {
+      "path": "tests/verification/e0017_python_flow/test_flow_guards.py",
+      "bytes": 8349,
+      "sha256": "48cee6ef8d329c0daf128cec1411d80c267c2a5bb85d9b0a6a95305243a7e19a"
+    },
+    {
+      "path": "tests/verification/e0017_python_flow/test_instance_controls.py",
+      "bytes": 5247,
+      "sha256": "180ddf8bc1e20a530ac2351305fc58c6633fcadc044fa36c6f3b5cd3f0ab16c7"
+    },
+    {
+      "path": "tests/verification/e0017_python_flow/test_integrated_getattr.py",
+      "bytes": 8423,
+      "sha256": "fc3f2cce15ce499595229c283e687b32eb87f2c59be5d5d1a981a59be583ab34"
+    },
+    {
+      "path": "tests/verification/e0017_python_flow/test_integrated_wrapper.py",
+      "bytes": 3691,
+      "sha256": "8b6abcc9889fcccb6a417ab26362b5a96b66795fd67b56b8db84603f1f42a179"
+    },
+    {
+      "path": "tests/verification/e0017_python_flow/test_materials.py",
+      "bytes": 3957,
+      "sha256": "91e4179b512514ac7a80082b38ada35bced4bdbbf96ad3e20be19f7fd4475b23"
+    },
+    {
+      "path": "tests/verification/e0017_python_flow/test_namespace_dispatch.py",
+      "bytes": 9099,
+      "sha256": "c85294cf9b6d3fcad04c2ad0060365b0c440f59ea657e3defed28fc8cfabe4b4"
+    },
+    {
+      "path": "tests/verification/e0017_python_flow/test_python_builtins.py",
+      "bytes": 8564,
+      "sha256": "16f6a8a5cbbcafab4fc0db2b7009c7cccd6095bfc6d26929b93d2467cf973e9b"
+    },
+    {
+      "path": "tests/verification/e0017_python_flow/test_real_shapes.py",
+      "bytes": 21663,
+      "sha256": "7d330f1de18207e5640478876f8b1165c01ad8b4b2cccb97cebb2d364e30c10c"
+    },
+    {
+      "path": "tests/verification/e0017_python_flow/test_receiver_partition.py",
+      "bytes": 3626,
+      "sha256": "52ac6dfbb7f0e5318299848077fe2d56b40b8c902b476a43a6e5cc7ab9d20526"
+    },
+    {
+      "path": "交付文档/引擎窗口/E0017_Python真实链路/E0017_交接与复验说明.md",
+      "bytes": 3635,
+      "sha256": "30d052ae50f049d0fbf616e3914c11e3d815e429bff59e0fafbb1d7fdfdd752a"
+    },
+    {
+      "path": "交付文档/引擎窗口/E0017_Python真实链路/manifest.json",
+      "bytes": 32320,
+      "sha256": "4fc584265dfcb8428ab82796eca66923907ba1a8b192b1fade469bb81c8f315f"
+    },
+    {
+      "path": "交付文档/引擎窗口/E0017_Python真实链路/native-expectation-notes.json",
+      "bytes": 545,
+      "sha256": "6056f22c0354adafbe06119373cdaf669d4fa7c32900e4d17da58653f1719ade"
+    },
+    {
+      "path": "交付文档/引擎窗口/E0017_Python真实链路/native-materials.json",
+      "bytes": 42799,
+      "sha256": "91102de34e65905711442b594d35060da0c50067fdfa420c74d2972696dcb104"
+    },
+    {
+      "path": "交付文档/引擎窗口/E0017_Python真实链路/source.zip",
+      "bytes": 234451,
+      "sha256": "d4942502babc5ef555e5d04906ee25be4ba040ab43aeff18a8f9709cacfc5103"
+    }
+  ]
+}

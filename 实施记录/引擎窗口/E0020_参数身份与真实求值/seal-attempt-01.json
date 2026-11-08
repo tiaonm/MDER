@@ -1,0 +1,9 @@
+{
+  "source": "exec_command returned output, chunk c56bf2; no native or project source execution",
+  "command": "env/d2/Scripts/python.exe -X utf8 -B 实施记录/引擎窗口/E0020_参数身份与真实求值/封存增量.py",
+  "exit_code": 1,
+  "failure": "new sealing script still used prior builder module name",
+  "handoff_outputs_written": false,
+  "production_changed": false,
+  "original_failure_retained": true
+}

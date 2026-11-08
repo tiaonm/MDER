@@ -1,0 +1,2 @@
+"""原创包标签；不改写子模块或配置条目。"""
+label = "Reading collection"

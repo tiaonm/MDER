@@ -1,0 +1,78 @@
+{
+  "SD12_and_BE018_retained": true,
+  "base_binding": {
+    "bytes": 16107,
+    "path": "runtime/d106/reforder-integration-20261103-v1/binding-host-runtime.json",
+    "sha256": "c21ec0adfdd28f8342650baf685ed76883d1bb6896455eb3b048d80a7f8694b8"
+  },
+  "files": [
+    {
+      "bytes": 6036,
+      "path": "engine_revisions/e2b_completion_0_1_0_rc1/solver.py",
+      "sha256": "c1787143ea15351ac5a27c0810f664a65b5956a589abad562946b05c720d00d7"
+    },
+    {
+      "bytes": 41709,
+      "path": "engine_revisions/e2b_completion_0_1_0_rc1/artifacts.py",
+      "sha256": "dbf16e8e4805f97367fd1a7570dc33247de33d8b0fb98f6cb8af899b31fc79fe"
+    },
+    {
+      "bytes": 28132,
+      "path": "tools/e2b_completion_v1/receipts.py",
+      "sha256": "2f349c5aaae57a8f462829af8e6b4a19ca83c5f643bbcfd55ec05b986f3a57f8"
+    },
+    {
+      "bytes": 2444,
+      "path": "engine_protocol/semantic_revision2/__init__.py",
+      "sha256": "f962e463700fa23fc21a4b5b867ee20eeda78766b207d95a8b4a448b71c552dd"
+    },
+    {
+      "bytes": 8296,
+      "path": "engine_protocol/semantic_revision2/artifacts.py",
+      "sha256": "d2096128ee93a2f3ffc85f3661b8319083adafd05ad39e9ec2d7271f499b15f4"
+    },
+    {
+      "bytes": 20821,
+      "path": "engine_protocol/semantic_revision2/evidence.py",
+      "sha256": "5a5cef7ea46cc8604c540f98160abefcf2ab6410006a0c820d79b607c0724231"
+    },
+    {
+      "bytes": 1055,
+      "path": "engine_protocol/semantic_revision2/README.md",
+      "sha256": "31cd3db7c6b173760d880253d2e5ea7a9c55c9c5d3bf72a0e745a6be7f525dc8"
+    },
+    {
+      "bytes": 214,
+      "path": "engine_protocol/semantic_revision2/versions.py",
+      "sha256": "85adff20e365c03931618c81dd8449f274a18dff9cdf72503a953b8bd8071eca"
+    },
+    {
+      "bytes": 3279,
+      "path": "engine_revisions/e2b_completion_0_1_0_rc1/completion.py",
+      "sha256": "0621921ca9adb11381016e1b145d6fe5a175171ce18847d6f9c2f32536e95c12"
+    },
+    {
+      "bytes": 14034,
+      "path": "verification/test_d107_completion.py",
+      "sha256": "c62d4e419d43de34b0d7cf62d6371132706fe6c2ce0e8cc5853c674cb949ee00"
+    }
+  ],
+  "host32_result": {
+    "bytes": 6058,
+    "path": "runtime/d107/completion-repair-20261103-v1/engineering-03/method-results.json",
+    "sha256": "4afe3d70f99c3b212d39e46cc5f9620e14a596c3b00a335f845c58e574ecc1d9"
+  },
+  "native_status": "not_yet_executed",
+  "old_components_retained": true,
+  "original_methods_samples_oracles_unchanged": true,
+  "public_validator_component": "0.1.2-rc1",
+  "runtime_security_confirmation": false,
+  "schema": "e2b.completion-release/1",
+  "scope": {
+    "bytes": 1924,
+    "path": "runtime/d107/completion-repair-20261103-v1/scope.json",
+    "sha256": "71789ebcb7c3dc10fcee337f6c1bb425e5bcf1cfad31327347852248a3cd3795"
+  },
+  "version": "e2b-completion/0.1.0-rc1",
+  "wire_unchanged": "1.1.0-rc1"
+}

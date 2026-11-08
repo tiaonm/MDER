@@ -1,0 +1,17 @@
+{
+  "schema": "security-engine-handoffs/1",
+  "increments": [
+    {
+      "manifest": "交付文档/引擎窗口/E0007_I1/manifest.json",
+      "archive": "交付文档/引擎窗口/E0007_I1/source.zip",
+      "manifest_sha256": "4981bf9ab24f89aa2e709fa2cbc6279baad1f440970f3fbdc14ceae811100785",
+      "archive_sha256": "016cfbb69f2349c068e613763362905917b437f041e0ec09621fd60fbd9e70bb"
+    },
+    {
+      "manifest": "交付文档/引擎窗口/E0007_I2/manifest.json",
+      "archive": "交付文档/引擎窗口/E0007_I2/source.zip",
+      "manifest_sha256": "91627191045812d312985a3c6d8ca13a13198f2dc40e2947e5471c0f8bf2c8bb",
+      "archive_sha256": "945eda2a5caaa4c9e255ef60107a7855fc07f83562adb810500cab7c6145c1c6"
+    }
+  ]
+}

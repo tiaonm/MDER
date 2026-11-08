@@ -1,0 +1,156 @@
+{
+  "CR04_overall_closed": false,
+  "existing_SD29_SD30_gap": "helper counters/latched poll assertions do not exercise control exceptions at summary publication or round-entry catch sites",
+  "findings": [
+    {
+      "E0004_changed_this_round": false,
+      "classification": "source_control_flow_conflict_not_runtime_reproduced",
+      "contract": "D62 control stop reason must remain distinct; stop must not become a free solving/publication pass",
+      "finding": "broad BudgetStop catches can misclassify cancelled/job_deadline from poll as a publication/round limit and may write/process another summary during cancellation closeout",
+      "id": "CR04-F01",
+      "paired_ranges": [
+        [
+          93,
+          106
+        ],
+        [
+          150,
+          161
+        ],
+        [
+          167,
+          178
+        ]
+      ],
+      "paired_source": "security_engine/semantics/limits.py",
+      "priority": "P1",
+      "ranges": [
+        [
+          376,
+          386
+        ],
+        [
+          421,
+          428
+        ]
+      ],
+      "required_followup": "preserve reason, rethrow control stops, close only budget-specific affected units; add injection at actual Engine.process publication and start_round boundaries, not only Budget.poll test",
+      "source": "security_engine/semantics/summaries.py"
+    },
+    {
+      "E0004_changed_this_round": false,
+      "classification": "deterministic_identity_risk_static_only",
+      "contract": "same frozen typed input must have canonical public identities; private display repr is not a wire hash",
+      "finding": "stable_id uses str(object); solve key includes Value instances containing frozensets, with no specified canonical set serialization",
+      "id": "CR04-F02",
+      "paired_ranges": [
+        [
+          429,
+          432
+        ]
+      ],
+      "paired_source": "security_engine/semantics/summaries.py",
+      "priority": "P1_before_public_or_cache_identity_use",
+      "ranges": [
+        [
+          21,
+          27
+        ]
+      ],
+      "required_followup": "canonical typed encoding and explicit set ordering or explicit public remap; fresh isolated-process/permutation checks later; never claim environment PYTHONHASHSEED is honored under -I",
+      "source": "security_engine/semantics/ir.py"
+    },
+    {
+      "classification": "declared_implementation_difference_not_accepted_as_equivalent",
+      "finding": "E cumulative reservations differ from the D62 simultaneous-live graph budget; can become partial earlier, and count observations are not OS peak-memory evidence",
+      "id": "CR04-F03",
+      "paired_ranges": [
+        [
+          114,
+          120
+        ]
+      ],
+      "paired_source": "规划/第二版_E0003_CR裁定与E2分段安排.md",
+      "priority": "P1_before_profile_admission",
+      "ranges": [
+        [
+          126,
+          133
+        ]
+      ],
+      "required_followup": "keep implementation accounting field, approved plan deviation and capability matching; no live-equivalence claim, no silent acceptance or limit increase",
+      "source": "security_engine/semantics/limits.py"
+    },
+    {
+      "classification": "integration_closeout_gap_requires_caller_supervisor",
+      "finding": "initial contexts and invalid-source setup precede the run() try block; early BudgetStop may escape without PrivateResult",
+      "id": "CR04-F04",
+      "priority": "P1_before_E2_run",
+      "ranges": [
+        [
+          398,
+          406
+        ]
+      ],
+      "required_followup": "M wrapper freezes inventory before library call and maps typed early stop to honest not_run/partial/failed and exit responsibility; do not invent an empty successful result",
+      "source": "security_engine/semantics/summaries.py"
+    },
+    {
+      "classification": "evidence_edge_precision_followup_not_proven_defect",
+      "finding": "depth increments on bool(step.summary_refs); public contract must prove which edge enters which summary, not infer exact transition from a node-wide boolean",
+      "id": "CR04-F05",
+      "priority": "P2_before_precise_witness_admission",
+      "ranges": [
+        [
+          62,
+          90
+        ]
+      ],
+      "required_followup": "edge-specific transition proofs or explicit unresolved expansion gap; depth5 remains explanation-only, no solver depth truncation",
+      "source": "security_engine/semantics/witness.py"
+    }
+  ],
+  "input_binding": "d7d160b7f0180ee2198f61ef4e4f65fab20365525a0be491e033c5c02d539ab1",
+  "kind": "AI M manual source review, not execution or independent human audit",
+  "no_new_source_modified_or_methods_run": true,
+  "primary_reference_urls": [
+    "https://docs.python.org/3.12/library/stdtypes.html#set-types-set-frozenset",
+    "https://docs.python.org/3.12/using/cmdline.html#envvar-PYTHONHASHSEED"
+  ],
+  "schema": "d68-e0004-manual-source-review/1",
+  "source_consistent_but_not_runtime_passed": [
+    "per-function shared publication dict and separate started/completed counters",
+    "old==new no publication; State.definitions and Summary proof/display fields compare=False",
+    "counter guard before 65th increment; shared IN/summary callers",
+    "SCC member reservation before body with no refund/reset path in those methods",
+    "depth bound appears in witness not the solve worklist; context overflow counts within eight",
+    "cooperative wall/file polling is not native or OS hard-stop evidence"
+  ],
+  "source_original_refs": [
+    {
+      "bytes": 5507,
+      "path": "security_engine/semantics/ir.py",
+      "sha256": "6c470bd90e9be6f8b74e260115067463982d95db23316601220a5c845b22055a"
+    },
+    {
+      "bytes": 7979,
+      "path": "security_engine/semantics/limits.py",
+      "sha256": "6a039cd8437e18e88efef385652f7ef1d6c75c8883a554167dea233c431a9d32"
+    },
+    {
+      "bytes": 27320,
+      "path": "security_engine/semantics/summaries.py",
+      "sha256": "544aa5d2833173063e5c1a3b24abb1f1a37cb239b3865ca84e010f4dac58b9df"
+    },
+    {
+      "bytes": 4592,
+      "path": "security_engine/semantics/witness.py",
+      "sha256": "0582afc6af174e3a41941c74c976c46d93b05c78cd0814dc4a820ca9f70a4d44"
+    },
+    {
+      "bytes": 24042,
+      "path": "规划/第二版_E0003_CR裁定与E2分段安排.md",
+      "sha256": "a25197dc2c45d56db173a0d6274f50108796e90c740bf3c82d3fc22b513f79ac"
+    }
+  ]
+}

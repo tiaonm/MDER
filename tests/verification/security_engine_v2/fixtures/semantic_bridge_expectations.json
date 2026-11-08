@@ -1,0 +1,208 @@
+{
+  "expectations": {
+    "BE001": {
+      "contract": "D69 canonical seed only, never private repr/ID.",
+      "record_prefix": "unit.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE002": {
+      "contract": "Exactly two isolated -I processes/set permutations give equal typed keys/IDs; changed ordered input changes identity.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE003": {
+      "contract": "Sort declared semantic sets only; keep program/context/edge order.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE004": {
+      "contract": "Scope/source/model/budget/implementation changes invalidate identity; no cache reuse.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE005": {
+      "contract": "Explicit bool/int/text/null/finite-float atoms; signed zero/kind remain distinct.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE006": {
+      "contract": "Reject unsupported private key types; no str/repr fallback.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE007": {
+      "contract": "Exact analyze Job and full current engineering plan/context required.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE008": {
+      "contract": "Never relabel B1 index Job or old wire.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE009": {
+      "contract": "Same digest/wrong attempt or absent grant/commit denied before source use.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE010": {
+      "contract": "Candidate only for engineering; missing production admission denied.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE011": {
+      "contract": "Exact dependency/license/current model revision checked; no auto-upgrade.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE012": {
+      "contract": "Actual empty bundle accepted, omission/unapproved effect denied.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE013": {
+      "contract": "Actual raw digest and B1 source view before native lowering.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE014": {
+      "contract": "Real Python/JS UTF8/BOM/CRLF positions preserve original bytes.",
+      "literal_spans": {
+        "unicode.js": [
+          9,
+          14
+        ],
+        "unicode.py": [
+          3,
+          4
+        ]
+      },
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE015": {
+      "contract": "Same path in different snapshots cannot alias; current source grant exact.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE016": {
+      "contract": "Missing bytes/token/anchor cannot be guessed into precise origin.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE017": {
+      "contract": "No fake index Job, ambient path search or source-program execution.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE018": {
+      "contract": "Parse/lower failure remains in file denominator; unknown function count not zero.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE019": {
+      "contract": "Consistent private unit/CFG/summary/proof -> closed B2 record IDs.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE020": {
+      "contract": "Page/line/member caps and duplicate IDs/paths reject with original kept.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE021": {
+      "contract": "External fact needs original bodies/directory/current grant+commit, not ID alone.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE022": {
+      "contract": "Control/SCC loops allowed; cyclic self-support evidence denied.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE023": {
+      "contract": "Missing edge-specific transition remains gap, not fabricated exact witness.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE024": {
+      "contract": "Seed->IDs->pages->directory->header->result, no back-reference/self-member; actual bytes checked.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE025": {
+      "contract": "Population before constructor/lowering, including unstarted files.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE026": {
+      "contract": "Partial/failed lowering keeps lower-bound/unknown function denominator.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE027": {
+      "contract": "complete/partial/failed/not_run partitions and counters match actual records.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE028": {
+      "contract": "cumulative_reservation_shared requires explicit current trusted engineering deviation; not live mode.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE029": {
+      "contract": "Actual revised core shares 64 publications and 8 started rounds across contexts; no free restart.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE030": {
+      "contract": "Depth5 is explanation limit, not solving cutoff; unknown callees retained.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE031": {
+      "contract": "Inject cancelled at actual Engine.process publication catch; reason preserved/no more semantic publication.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE032": {
+      "contract": "Inject job_deadline at actual publication site, not merely Budget.poll; no state-limit relabel.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE033": {
+      "contract": "Inject cancelled at actual start_round catch; no free sealed process pass.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE034": {
+      "contract": "Actual start_round deadline keeps started/completed counts; no new transfer.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE035": {
+      "contract": "Early stop yields honest population/checkpoint/result or failure, never empty success.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE036": {
+      "contract": "Only bounded metadata closeout after latch; no new source/model/transfer/summary work.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE037": {
+      "contract": "Separate job/attempt/stream seq and producer; cross-feed rejected.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE038": {
+      "contract": "Canonical UTF8 JSONL/line/total caps; malformed tail/unknown fields reject.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE039": {
+      "contract": "One terminal; no post-terminal events or auto-continuation.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE040": {
+      "contract": "EOF/finished does not prove OS exit or commit; absence stays unknown.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE041": {
+      "contract": "Duplicate cancel/nonce/deadline preserves one-way latch and exact reason.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE042": {
+      "contract": "Fixed population partitions; finalization_decision never authorizes DB commit.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE043": {
+      "contract": "Actual fixed Python lowerer/revised core -> closed bundle from benign bytes; do not execute source.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE044": {
+      "contract": "Actual pinned JS binding/grammar ABI -> typed bundle; no mock parser.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE045": {
+      "contract": "Current authorized multi-file/import refs closed; no same-name guessing.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE046": {
+      "contract": "Actual parse/unsupported/early stop preserves population/gaps; no empty complete bundle.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE047": {
+      "contract": "Explicit real bytes reader cannot use stale/revoked grants or uncommitted external material.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    },
+    "BE048": {
+      "contract": "Explicit engineering import/worker has no production activation, ambient source paths, model/network or target execution.",
+      "source": "D73 fixed case plan; not generated from subject output"
+    }
+  },
+  "schema": "e2b.literal-expectations/1"
+}

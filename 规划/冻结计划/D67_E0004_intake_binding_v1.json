@@ -1,0 +1,259 @@
+{
+  "CR04_algorithm_and_resources_independent_acceptance": "not_done",
+  "D66_Adapter32_S2_or_100_80": 0,
+  "D66_author_sha256_still": "49527d8c91d2ce64ddaec98dd34de1dab95cbf090d9b087b2f63ac3dc7487728",
+  "E0004_full33_bytes": 308297,
+  "E0004_full33_count": 33,
+  "E0004_full33_sha256": "d7d160b7f0180ee2198f61ef4e4f65fab20365525a0be491e033c5c02d539ab1",
+  "E2B_E3_permission": false,
+  "date": "2026-11-01",
+  "expected_dynamic_updates": 2,
+  "file_identity_rule": "raw member bytes; binding self excluded; external raw SHA and post-binding receipt separately retained",
+  "known_before_count": 1251,
+  "known_unchanged": 1249,
+  "member_count": 47,
+  "members": [
+    {
+      "bytes": 10552,
+      "path": "DEVELOPMENT.md",
+      "sha256": "f2974de0e2ff4000de16dcab9ebacc0ef00c572ca33a777020c795daa02b33e7"
+    },
+    {
+      "bytes": 20570,
+      "path": "runtime/d67/e0004-intake-20261101-v1/E0004-identity-receipt.json",
+      "sha256": "0b7000bc032144c893e006ad9b111bbd45c9539adcae4664418ccbbadb186389"
+    },
+    {
+      "bytes": 243614,
+      "path": "runtime/d67/e0004-intake-20261101-v1/before-identities.json",
+      "sha256": "1976f394d5b3c84f32312a659c6b586981c644d47b4a9aa5bad7c3f63e9a8ac6"
+    },
+    {
+      "bytes": 10375,
+      "path": "runtime/d67/e0004-intake-20261101-v1/before/DEVELOPMENT.md",
+      "sha256": "007661b77cb3ee35ef10e407bc0eb50fdfa36bb6c5ddff7a6215a939395c16a5"
+    },
+    {
+      "bytes": 111808,
+      "path": "runtime/d67/e0004-intake-20261101-v1/before/规划/路线.md",
+      "sha256": "8e20d42361b5b21bafe8aa101cd577645397ae86c30d69827a5bc982c73f788c"
+    },
+    {
+      "bytes": 9048,
+      "path": "runtime/d67/e0004-intake-20261101-v1/fixed52-identity-comparison.json",
+      "sha256": "b5151a54a75d43fb73cfd50fece3635ab5953e19b79528e3c440b06cc08e8aff"
+    },
+    {
+      "bytes": 296,
+      "path": "runtime/d67/e0004-intake-20261101-v1/material-byte-counts.json",
+      "sha256": "657b5e63ed095b498f0587b97d2822c35db1c5f74f9783547695a789dc0f2178"
+    },
+    {
+      "bytes": 412,
+      "path": "runtime/d67/e0004-intake-20261101-v1/metadata-reading-note.txt",
+      "sha256": "79fe441b8dd70ab02510a57b935e2156a58fbaacf6ed7b77e01898171d32342a"
+    },
+    {
+      "bytes": 1086,
+      "path": "runtime/d67/e0004-intake-20261101-v1/preservation-end.json",
+      "sha256": "e5ceb8e6c4cc7286e79f04bc880a1284387e9b51b2454453e32d8b0916c078a4"
+    },
+    {
+      "bytes": 913,
+      "path": "runtime/d67/e0004-intake-20261101-v1/scope.json",
+      "sha256": "6bb9d782dff90db81aba2072c2dad245a2d3cc9525d14b35f53049ef32ccf6a1"
+    },
+    {
+      "bytes": 10958,
+      "path": "security_engine/semantics/README.md",
+      "sha256": "2a1ca2afd66590689b1ead1607582443039ac0aa22c3a098c8597d0564df0bc1"
+    },
+    {
+      "bytes": 242,
+      "path": "security_engine/semantics/__init__.py",
+      "sha256": "66f7d0e31cc8497cc4e81e758dabecd748d31fc8cc10a1021a224a8e9124c01c"
+    },
+    {
+      "bytes": 10678,
+      "path": "security_engine/semantics/bindings.py",
+      "sha256": "77d381bbceb108f5ee649b5ee432b9ee77489510f7793d6f1e399a8cec025a71"
+    },
+    {
+      "bytes": 4061,
+      "path": "security_engine/semantics/calls.py",
+      "sha256": "7ad2cf9f9274cb4a09ef8e60ae143992dcc3138970d7f2e0861e528ffdec6035"
+    },
+    {
+      "bytes": 13667,
+      "path": "security_engine/semantics/cfg.py",
+      "sha256": "2fc8b38a2b125a32196e7857bdb93b2d510c93602d0a6191aef6541b32682529"
+    },
+    {
+      "bytes": 8566,
+      "path": "security_engine/semantics/domain.py",
+      "sha256": "a950add54660aacb5b3820a29aee9e60ae46d311f84e3b8ad90aeb980132a69d"
+    },
+    {
+      "bytes": 8732,
+      "path": "security_engine/semantics/invalidation.py",
+      "sha256": "76d4dbc36aab2aa0fff2fc2aef206c43298b209c442ca52130e1ba5494a2c23b"
+    },
+    {
+      "bytes": 5507,
+      "path": "security_engine/semantics/ir.py",
+      "sha256": "6c470bd90e9be6f8b74e260115067463982d95db23316601220a5c845b22055a"
+    },
+    {
+      "bytes": 7979,
+      "path": "security_engine/semantics/limits.py",
+      "sha256": "6a039cd8437e18e88efef385652f7ef1d6c75c8883a554167dea233c431a9d32"
+    },
+    {
+      "bytes": 85,
+      "path": "security_engine/semantics/lowering/__init__.py",
+      "sha256": "60c8f2c6a5611c9ca48e353c2c3407a9aa709ee7710e889b28a99a1ba8a9aa4d"
+    },
+    {
+      "bytes": 4656,
+      "path": "security_engine/semantics/lowering/common.py",
+      "sha256": "d21a4c725ed187c560e622724d7fa4b029c10733e48a18fb6a9e837e2ed854bb"
+    },
+    {
+      "bytes": 23750,
+      "path": "security_engine/semantics/lowering/javascript.py",
+      "sha256": "46e8d8347f1b7b129eab01e119a39567c12a54e87274d75782dae8abddaed03e"
+    },
+    {
+      "bytes": 15391,
+      "path": "security_engine/semantics/lowering/python.py",
+      "sha256": "232a03d8ffa6d4663641aa4bf5ffa54a959f174a9d419392addcd881a510ced8"
+    },
+    {
+      "bytes": 3825,
+      "path": "security_engine/semantics/models.py",
+      "sha256": "0ddfd4c3e7969ba9c1339f89c4c03be04d6c266f071d094cf697e78bedcd2002"
+    },
+    {
+      "bytes": 5113,
+      "path": "security_engine/semantics/solver.py",
+      "sha256": "1d9651fabf20b77c860334fddc88757b53f254dfe8989ab2be6142b372e4b824"
+    },
+    {
+      "bytes": 27320,
+      "path": "security_engine/semantics/summaries.py",
+      "sha256": "544aa5d2833173063e5c1a3b24abb1f1a37cb239b3865ca84e010f4dac58b9df"
+    },
+    {
+      "bytes": 31882,
+      "path": "security_engine/semantics/transfer.py",
+      "sha256": "7368665c5fa5f1b868e3fbe9832068d5a4645b75f27cfb5a0540ade93111f2fb"
+    },
+    {
+      "bytes": 640,
+      "path": "security_engine/semantics/versions.py",
+      "sha256": "0674f4c58eb405b14b1458bf80151207b8599e27aed700971def97c5c58dd406"
+    },
+    {
+      "bytes": 4592,
+      "path": "security_engine/semantics/witness.py",
+      "sha256": "0582afc6af174e3a41941c74c976c46d93b05c78cd0814dc4a820ca9f70a4d44"
+    },
+    {
+      "bytes": 4294,
+      "path": "verification/security_engine_v2/fixtures/SEMANTICS_README.md",
+      "sha256": "6fd6ab2720a403e86b650ee2068c54e7507a4e09ba3de30f7e4a92061ea0a82c"
+    },
+    {
+      "bytes": 13711,
+      "path": "verification/security_engine_v2/fixtures/semantic_cases.json",
+      "sha256": "d24aee2b7007821e2954cf153343a59262e2e2f44d3431d9b9cac6a88d4c03cc"
+    },
+    {
+      "bytes": 5468,
+      "path": "verification/security_engine_v2/fixtures/semantic_expectations.json",
+      "sha256": "6ed3835e1bc56b084b10ec4409db8f94cc62ca39275787eb2a643bfa0ed67aa8"
+    },
+    {
+      "bytes": 23885,
+      "path": "verification/security_engine_v2/fixtures/semantic_fixture_index.json",
+      "sha256": "040d784b2792178a43cc8048a1d025f84a1e9dba36de1a91c1d677de1535ce46"
+    },
+    {
+      "bytes": 5132,
+      "path": "verification/security_engine_v2/support_semantics.py",
+      "sha256": "190a656216d2b3ba0cdc510458563962ede926cf835023d7cfa4ea9c9bf5c031"
+    },
+    {
+      "bytes": 11979,
+      "path": "verification/security_engine_v2/test_semantic_calls.py",
+      "sha256": "ffec8eaf19eabd97ebe54fe680d819ab2f30e70ec22b2e352bc79beac8cae42a"
+    },
+    {
+      "bytes": 7614,
+      "path": "verification/security_engine_v2/test_semantic_cfg.py",
+      "sha256": "46ec971f6d848d3759d6573f11200efc4dd9c35ec63728328a87773bf981d732"
+    },
+    {
+      "bytes": 6294,
+      "path": "verification/security_engine_v2/test_semantic_domain.py",
+      "sha256": "f0257c7079564465639d5c405fb8a7ac13793b58834e0bbe806558bed1311d42"
+    },
+    {
+      "bytes": 7141,
+      "path": "verification/security_engine_v2/test_semantic_incremental.py",
+      "sha256": "98f5cd827de44d8460410c82fe1ce0192c6dc74d44e0ddf52b8baba3b18d93a7"
+    },
+    {
+      "bytes": 6658,
+      "path": "verification/security_engine_v2/test_semantic_lowering.py",
+      "sha256": "2a88b07b1de20d70d68f3c21ba93576cf8e75ec5d22406bdcc3e11d2bc15f6fd"
+    },
+    {
+      "bytes": 5152,
+      "path": "verification/security_engine_v2/test_semantic_solver.py",
+      "sha256": "5dd732086e1da74078e78150f100d5fbf904215c1f2fa01562d16c6b71c5c5f7"
+    },
+    {
+      "bytes": 2374,
+      "path": "交付文档/D67_E0004接收决定与下一步.md",
+      "sha256": "e33186b52f74d7b003c3f5baadd15bb5a97140fc4651acfd3b7d66f64a6cde2b"
+    },
+    {
+      "bytes": 6124,
+      "path": "交付文档/引擎窗口/E0004_E2交接.md",
+      "sha256": "f413008923d73787028647c81301e768548d28e8b741f71933b336f525e1a1e4"
+    },
+    {
+      "bytes": 7217,
+      "path": "实施记录/D67_E0004作者制品接收记录.md",
+      "sha256": "fc7b96f8d32190fa0bca89020e986d5234591ea57703b5a5c14b2702ea59b553"
+    },
+    {
+      "bytes": 1641,
+      "path": "实施记录/D67_E0004接收任务卡.md",
+      "sha256": "93121a7a21663549d0a93b2e923eb0815d33ef5d3756874c6dc41a1185c8d4c8"
+    },
+    {
+      "bytes": 15334,
+      "path": "实施记录/引擎窗口/E0004_E2实现与实际摘要.md",
+      "sha256": "c0d4c273581e665ec1b52c0a3dafcb5651829064660a3fd49765decda80dd1de"
+    },
+    {
+      "bytes": 1867,
+      "path": "实施记录/引擎窗口/E0004_E2实现任务卡.md",
+      "sha256": "7a0ada7c5269d46db41762fbb2e910478fdcb5effcad0eeafb42c36399fb4553"
+    },
+    {
+      "bytes": 114168,
+      "path": "规划/路线.md",
+      "sha256": "b3edb8d2042bddc69327144d0a62f0837d2f3b65117e6c56af7ee67cb2522f94"
+    }
+  ],
+  "method_declarations_only": 36,
+  "old_E1_B1_E0003_fixed_identity_count": 52,
+  "public_semantic_package_delivered": false,
+  "schema": "d67-e0004-author-intake-binding/1",
+  "source_dependency_Docker_or_service_changes": false,
+  "status": "author_identity_received_only_not_tested_or_integrated",
+  "test_discovery_or_runs": 0
+}

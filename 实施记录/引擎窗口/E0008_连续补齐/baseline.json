@@ -1,0 +1,143 @@
+{
+  "working_root": "C:\\Users\\hegua\\Documents\\ChatGPT\\测试",
+  "parent_I2_manifest_sha256": "91627191045812d312985a3c6d8ca13a13198f2dc40e2947e5471c0f8bf2c8bb",
+  "parent_I2_archive_sha256": "945eda2a5caaa4c9e255ef60107a7855fc07f83562adb810500cab7c6145c1c6",
+  "parent_I2_production_members_sha256": "d3aadb72ee8b7aef0e872d5a7fcd29b996b37d21133bfb47e2b8a98752259213",
+  "M_I2_native_parent": "C:\\Users\\hegua\\Documents\\ChatGPT\\测试\\runtime\\security\\native-engine\\v1\\compositions\\d120-i2-r1\\composition-manifest.json",
+  "M_I2_native_parent_sha256": "4f6e4125c59d3188e5da1cd1c4e17b4904f38ae9fcbaf028221203ba7a59c010",
+  "I2_production_preimages": [
+    {
+      "path": "src/security_engine/development/__init__.py",
+      "role": "production",
+      "bytes": 92,
+      "sha256": "d3bbba7df1bb005b21ed4225411917f8972514a08b10a4cf6d9ad9c658e8c2c5"
+    },
+    {
+      "path": "src/security_engine/development/catalogue.py",
+      "role": "production",
+      "bytes": 4378,
+      "sha256": "d694e4b2eaa96dbce31ea102d2b5d384b98ab6e4ded4bce6a244db7f3f43ea09"
+    },
+    {
+      "path": "src/security_engine/experience/__init__.py",
+      "role": "production",
+      "bytes": 550,
+      "sha256": "a179f1884aa0169e108c0cc506b8c2e2d5ddab310117c6a5459bbe59778caaad"
+    },
+    {
+      "path": "src/security_engine/experience/compiler.py",
+      "role": "production",
+      "bytes": 5396,
+      "sha256": "d658b815abb12c0d517cab548baf5f99887b9d0339a64088f18fb08abf4024d8"
+    },
+    {
+      "path": "src/security_engine/experience/evaluation.py",
+      "role": "production",
+      "bytes": 10136,
+      "sha256": "df40fc22c78815f73693fbd0fe0a083a1204cc6f1dc4ed3b5185ed209baa231c"
+    },
+    {
+      "path": "src/security_engine/experience/m_adapter.py",
+      "role": "production",
+      "bytes": 6317,
+      "sha256": "fa5946212ae17948a8312dc09225b7edd5d9ec0d73ca7cd1e205e39134465754"
+    },
+    {
+      "path": "src/security_engine/experience/types.py",
+      "role": "production",
+      "bytes": 6848,
+      "sha256": "1fbd8896e9fe6c423302d931d99aa69a245b5f25da177a564f9c0d8770a82ee5"
+    },
+    {
+      "path": "src/security_engine/project/build.py",
+      "role": "production",
+      "bytes": 10181,
+      "sha256": "3550fe9a82727a815fa4b1b2c4ef07c21d614b362b7ba6483e01e5571813fbac"
+    },
+    {
+      "path": "src/security_engine/rules/arguments.py",
+      "role": "production",
+      "bytes": 1756,
+      "sha256": "ad76f95745cc3bc979b4c7afbe7aea1a9be427edee5cbc9ecc01cf60aeeaafbd"
+    },
+    {
+      "path": "src/security_engine/rules/bindings.py",
+      "role": "production",
+      "bytes": 22998,
+      "sha256": "cdca82c774526404ea915dc6f0158bc81f4bf54ec7feebd87429ebc5f4e29ff8"
+    },
+    {
+      "path": "src/security_engine/rules/capabilities.py",
+      "role": "production",
+      "bytes": 8635,
+      "sha256": "e56ea95fde429b8a3385e05b686f128d4fe5a067512a58bd5b148abfd8cf5265"
+    },
+    {
+      "path": "src/security_engine/rules/commonjs.py",
+      "role": "production",
+      "bytes": 10856,
+      "sha256": "7e5879e8b5140730e32a44e62529745e68bf8c02124ca28767b1f000945565b1"
+    },
+    {
+      "path": "src/security_engine/rules/engine.py",
+      "role": "production",
+      "bytes": 10999,
+      "sha256": "7b140331c996abacf166b85cdced1b211f56ffec5cad6b8417e5ecdaa2b3f56d"
+    },
+    {
+      "path": "src/security_engine/rules/evidence.py",
+      "role": "production",
+      "bytes": 15855,
+      "sha256": "3307e572bb1ff9a2628c7396ed5a51e3838545ac63d81fe2d424cbbe96760e1b"
+    },
+    {
+      "path": "src/security_engine/semantics/bindings.py",
+      "role": "production",
+      "bytes": 12329,
+      "sha256": "e3b44350495222a2d4fbea55274a5f1e812c5b281abbc6d7e836e2ae9f8dd0d4"
+    },
+    {
+      "path": "src/security_engine/semantics/static_exports.py",
+      "role": "production",
+      "bytes": 11210,
+      "sha256": "f8a9cf10c969dc6ed34053fea8dcad2943527da904ec1e9a05a6c6e1e55fa1ed"
+    }
+  ],
+  "additional_preimages": [
+    {
+      "path": "src/security_engine/project/build.py",
+      "bytes": 10181,
+      "sha256": "3550fe9a82727a815fa4b1b2c4ef07c21d614b362b7ba6483e01e5571813fbac"
+    },
+    {
+      "path": "src/security_engine/rules/arguments.py",
+      "bytes": 1756,
+      "sha256": "ad76f95745cc3bc979b4c7afbe7aea1a9be427edee5cbc9ecc01cf60aeeaafbd"
+    },
+    {
+      "path": "src/security_engine/rules/bindings.py",
+      "bytes": 22998,
+      "sha256": "cdca82c774526404ea915dc6f0158bc81f4bf54ec7feebd87429ebc5f4e29ff8"
+    },
+    {
+      "path": "src/security_engine/rules/capabilities.py",
+      "bytes": 8635,
+      "sha256": "e56ea95fde429b8a3385e05b686f128d4fe5a067512a58bd5b148abfd8cf5265"
+    },
+    {
+      "path": "src/security_engine/rules/engine.py",
+      "bytes": 10999,
+      "sha256": "7b140331c996abacf166b85cdced1b211f56ffec5cad6b8417e5ecdaa2b3f56d"
+    },
+    {
+      "path": "src/security_engine/rules/evidence.py",
+      "bytes": 15855,
+      "sha256": "3307e572bb1ff9a2628c7396ed5a51e3838545ac63d81fe2d424cbbe96760e1b"
+    },
+    {
+      "path": "src/security_engine/rules/js_links.py",
+      "bytes": 9598,
+      "sha256": "c28fe8aaecb06a85d538f97b7ef628bf2d32df14772d79753ba666d290fd100e"
+    }
+  ]
+}

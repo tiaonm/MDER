@@ -1,0 +1,248 @@
+{
+  "validation_type": "static_contract_predicate_fixture_evaluation",
+  "scope": "Only evaluate authored AST against synthetic fixture fields; no trusted resolver, live state transition, database, engine or AV runtime was tested.",
+  "runtime_status": "not_executed",
+  "actual_attestations_issued": 0,
+  "results": [
+    {
+      "case_id": "ST01",
+      "static_ast_expected_match": true,
+      "derived_decision": "reject",
+      "derived_failed_or_indeterminate": [
+        "SC01"
+      ],
+      "expected": {
+        "decision": "reject",
+        "violated_predicate_ids": [
+          "SC01"
+        ]
+      }
+    },
+    {
+      "case_id": "ST02",
+      "static_ast_expected_match": true,
+      "derived_decision": "accept",
+      "derived_failed_or_indeterminate": [],
+      "expected": {
+        "decision": "accept",
+        "violated_predicate_ids": []
+      }
+    },
+    {
+      "case_id": "ST03",
+      "static_ast_expected_match": true,
+      "derived_decision": "reject",
+      "derived_failed_or_indeterminate": [
+        "SC02"
+      ],
+      "expected": {
+        "decision": "reject",
+        "violated_predicate_ids": [
+          "SC02"
+        ]
+      }
+    },
+    {
+      "case_id": "ST04",
+      "static_ast_expected_match": true,
+      "derived_decision": "accept",
+      "derived_failed_or_indeterminate": [],
+      "expected": {
+        "decision": "accept",
+        "violated_predicate_ids": []
+      }
+    },
+    {
+      "case_id": "ST05",
+      "static_ast_expected_match": true,
+      "derived_decision": "accept",
+      "derived_failed_or_indeterminate": [],
+      "expected": {
+        "decision": "accept",
+        "violated_predicate_ids": []
+      }
+    },
+    {
+      "case_id": "ST06",
+      "static_ast_expected_match": true,
+      "derived_decision": "reject",
+      "derived_failed_or_indeterminate": [
+        "SC06"
+      ],
+      "expected": {
+        "decision": "reject",
+        "violated_predicate_ids": [
+          "SC06"
+        ]
+      }
+    },
+    {
+      "case_id": "ST07",
+      "static_ast_expected_match": true,
+      "derived_decision": "accept",
+      "derived_failed_or_indeterminate": [],
+      "expected": {
+        "decision": "accept",
+        "violated_predicate_ids": []
+      }
+    },
+    {
+      "case_id": "ST08",
+      "static_ast_expected_match": true,
+      "derived_decision": "reject",
+      "derived_failed_or_indeterminate": [
+        "SC03"
+      ],
+      "expected": {
+        "decision": "reject",
+        "violated_predicate_ids": [
+          "SC03"
+        ]
+      }
+    },
+    {
+      "case_id": "ST09",
+      "static_ast_expected_match": true,
+      "derived_decision": "accept",
+      "derived_failed_or_indeterminate": [],
+      "expected": {
+        "decision": "accept",
+        "violated_predicate_ids": []
+      }
+    },
+    {
+      "case_id": "ST10",
+      "static_ast_expected_match": true,
+      "derived_decision": "reject",
+      "derived_failed_or_indeterminate": [
+        "SC07"
+      ],
+      "expected": {
+        "decision": "reject",
+        "violated_predicate_ids": [
+          "SC07"
+        ]
+      }
+    },
+    {
+      "case_id": "ST11",
+      "static_ast_expected_match": true,
+      "derived_decision": "accept",
+      "derived_failed_or_indeterminate": [],
+      "expected": {
+        "decision": "accept",
+        "violated_predicate_ids": []
+      }
+    },
+    {
+      "case_id": "ST12",
+      "static_ast_expected_match": true,
+      "derived_decision": "reject",
+      "derived_failed_or_indeterminate": [
+        "SC09"
+      ],
+      "expected": {
+        "decision": "reject",
+        "violated_predicate_ids": [
+          "SC09"
+        ]
+      }
+    },
+    {
+      "case_id": "ST13",
+      "static_ast_expected_match": true,
+      "derived_decision": "reject",
+      "derived_failed_or_indeterminate": [
+        "SC10"
+      ],
+      "expected": {
+        "decision": "reject",
+        "violated_predicate_ids": [
+          "SC10"
+        ]
+      }
+    },
+    {
+      "case_id": "ST14",
+      "static_ast_expected_match": true,
+      "derived_decision": "reject",
+      "derived_failed_or_indeterminate": [
+        "SC11"
+      ],
+      "expected": {
+        "decision": "reject",
+        "violated_predicate_ids": [
+          "SC11"
+        ]
+      }
+    },
+    {
+      "case_id": "ST15",
+      "static_ast_expected_match": true,
+      "derived_decision": "reject",
+      "derived_failed_or_indeterminate": [
+        "SC12"
+      ],
+      "expected": {
+        "decision": "reject",
+        "violated_predicate_ids": [
+          "SC12"
+        ]
+      }
+    },
+    {
+      "case_id": "ST16",
+      "static_ast_expected_match": true,
+      "derived_decision": "accept",
+      "derived_failed_or_indeterminate": [],
+      "expected": {
+        "decision": "accept",
+        "violated_predicate_ids": []
+      }
+    },
+    {
+      "case_id": "ST17",
+      "static_ast_expected_match": true,
+      "derived_decision": "accept",
+      "derived_failed_or_indeterminate": [],
+      "expected": {
+        "decision": "accept",
+        "violated_predicate_ids": []
+      }
+    },
+    {
+      "case_id": "ST18",
+      "static_ast_expected_match": true,
+      "derived_decision": "accept",
+      "derived_failed_or_indeterminate": [],
+      "expected": {
+        "decision": "accept",
+        "violated_predicate_ids": []
+      }
+    },
+    {
+      "case_id": "ST19",
+      "static_ast_expected_match": true,
+      "derived_decision": "accept",
+      "derived_failed_or_indeterminate": [],
+      "expected": {
+        "decision": "accept",
+        "violated_predicate_ids": []
+      }
+    },
+    {
+      "case_id": "ST20",
+      "static_ast_expected_match": true,
+      "derived_decision": "reject",
+      "derived_failed_or_indeterminate": [
+        "G21"
+      ],
+      "expected": {
+        "decision": "reject",
+        "violated_predicate_ids": [
+          "G21"
+        ]
+      }
+    }
+  ]
+}

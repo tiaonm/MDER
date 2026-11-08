@@ -1,0 +1,101 @@
+{
+  "D48_plan_binding_sha256": "9a5f58aadebc354c33f19ae7c522d3365abc5a1920f1e132b4339e393a481fa4",
+  "engineering_methods": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N06",
+    "N07",
+    "N08",
+    "N09",
+    "N10",
+    "N11",
+    "N12",
+    "N13",
+    "N14",
+    "N15",
+    "N16",
+    "N17",
+    "N18",
+    "N19",
+    "N20",
+    "N21",
+    "N22",
+    "N23",
+    "N24"
+  ],
+  "engineering_methods_run": 0,
+  "mapping_helper_used_only_to_materialize_requested_data": true,
+  "method_version": "0.2.0-rc1",
+  "modules": [
+    {
+      "bytes": 92,
+      "path": "tools/offline_a1_v2/__init__.py",
+      "sha256": "e1f3996873d08941e5a18625c5093040a99391c8252af48df9ee24303adcead1"
+    },
+    {
+      "bytes": 2352,
+      "path": "tools/offline_a1_v2/artifacts.py",
+      "sha256": "59d66e2870118ca63ba47bab4409004c1c8eae9b6782c3de3c9c625e8a61fa5e"
+    },
+    {
+      "bytes": 3291,
+      "path": "tools/offline_a1_v2/common.py",
+      "sha256": "6c784c62c9d9062ee63a2b938ecc492ad39be2374f70c968987978647980f50b"
+    },
+    {
+      "bytes": 7033,
+      "path": "tools/offline_a1_v2/inside.py",
+      "sha256": "3049400cc34698fd368d7307fe01414a56aa984ff8dc450a6bc8c5f2298f1a33"
+    },
+    {
+      "bytes": 1185,
+      "path": "tools/offline_a1_v2/isolation.py",
+      "sha256": "6dc7ab25ebfcdf31d0c90e941124ab1f5e57bb705a0d2d93d2574c15b02dddcc"
+    },
+    {
+      "bytes": 6170,
+      "path": "tools/offline_a1_v2/mapping.py",
+      "sha256": "61be22615315b0df071e147e62e4c35ab0d77bf53cda3efa42ed40cd628d0893"
+    },
+    {
+      "bytes": 9080,
+      "path": "tools/offline_a1_v2/materialize.py",
+      "sha256": "bb8b66edee834fa3e5453f1945e9692cc15032d037ca0dec61ef21872dd20a8d"
+    },
+    {
+      "bytes": 8972,
+      "path": "tools/offline_a1_v2/owner.py",
+      "sha256": "13f1a1a65759a5cb7ea0fabd729c1a97e41fae5dd1bd69e8189addb7510f8efa"
+    },
+    {
+      "bytes": 4010,
+      "path": "tools/offline_a1_v2/run_engineering.py",
+      "sha256": "ee3e64fffdb7a8d8a7e92051dfd2df9e18d80acbf6c34ef14b668445c78cb8bf"
+    },
+    {
+      "bytes": 9031,
+      "path": "tools/offline_a1_v2/test_engineering.py",
+      "sha256": "974158d9e536bc50f9c738ef7af21ffceb0cf6856d7bbe6f4db8c3595a4f956c"
+    },
+    {
+      "bytes": 6844,
+      "path": "tools/offline_a1_v2/verdict.py",
+      "sha256": "d1ca1c7167e7d4dcffbc80420aeaf6c10b36a2f27cd2d4bafec1a9353c82f073"
+    }
+  ],
+  "owners_or_tests_imported_or_invoked": false,
+  "schema": "offline-a1-actual-module-manifest/v2",
+  "source_structure_AST_read_only": true,
+  "source_tree_sha256": "8a2a09bf7446c6aa00ec1b86796401a3bc3bd1063eefc5a0bb5e4fe442ec958b"
+}

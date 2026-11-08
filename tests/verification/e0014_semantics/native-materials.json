@@ -1,0 +1,667 @@
+{
+  "schema": "e0013-native-materials/1",
+  "author_owned": true,
+  "source_execution": false,
+  "native_executed": false,
+  "not_independent_holdout": true,
+  "groups": [
+    {
+      "name": "python",
+      "files": [
+        {
+          "path": "conditional_query.py",
+          "language": "python",
+          "content": "\"\"\"原创静态分析资料；不运行应用、连接或SQL。\"\"\"\nfrom flask import request as incoming\nfrom deployment_config import backend\n\nif __name__ == \"__main__\":\n    if backend == \"embedded\":\n        import sqlite3 as storage\n    if backend == \"service\":\n        import psycopg2 as storage\n    preserve = lambda value: value if backend else value + \" \"\n    try:\n        connection = storage.connect(\"development\")\n        cursor = connection.cursor()\n    except:\n        connection = storage.connect(\"fallback\")\n        cursor = connection.cursor()\n    if incoming.args[\"alternative\"]:\n        chosen = incoming.args[\"query\"]\n    else:\n        chosen = \"1\"\n    cursor.execute(preserve(\"SELECT {}\".format(chosen)))\n",
+          "bytes": 723,
+          "sha256": "13a162c01718fa5b58078a8b3eb194c7df6eccae3f83edee546ae603d46bcad2"
+        },
+        {
+          "path": "dynamic_wrapper.py",
+          "language": "python",
+          "content": "\"\"\"唯一函数身份不代表返回值透明；未知方法不能借原实参直接补支撑。\"\"\"\nfrom flask import request as incoming\nimport sqlite3\n\npreserve = lambda value: value.unknown_transform()\ndef lookup():\n    connection = sqlite3.connect(\"development\")\n    return connection.execute(preserve(\"SELECT {}\".format(incoming.args[\"query\"])))\n",
+          "bytes": 351,
+          "sha256": "66de761c7a7253b61c577a9a07163bb3e61c49328d5ed6bdbf8740f8358601a9"
+        },
+        {
+          "path": "fixed_query.py",
+          "language": "python",
+          "content": "\"\"\"固定SQL与独立绑定参数的原创正常对照；仅供静态分析。\"\"\"\nfrom flask import request as incoming\nfrom deployment_config import backend\n\nif backend == \"embedded\":\n    import sqlite3 as storage\nif backend == \"service\":\n    import psycopg2 as storage\npreserve = lambda value: value if backend else value + \" \"\ndef lookup():\n    try:\n        connection = storage.connect(\"development\")\n        cursor = connection.cursor()\n    except:\n        connection = storage.connect(\"fallback\")\n        cursor = connection.cursor()\n    return cursor.execute(\"SELECT item FROM records WHERE id = ?\", (preserve(incoming.args[\"item\"]),))\n",
+          "bytes": 643,
+          "sha256": "dc40e15fbe3509e2e373178a499d56918a54251adc51ea8c08fb63cffd4e34de"
+        },
+        {
+          "path": "lambda_overwrite.py",
+          "language": "python",
+          "content": "\"\"\"同名包装器两次赋值不得任取透明版本，未知方法保持缺口。\"\"\"\nfrom flask import request as incoming\nimport sqlite3\n\npreserve = lambda value: value\npreserve = lambda value: value.unknown_transform()\ndef lookup():\n    connection = sqlite3.connect(\"development\")\n    return connection.execute(preserve(\"SELECT {}\".format(incoming.args[\"query\"])))\n",
+          "bytes": 370,
+          "sha256": "bc9cba194fb8ea5cd4cbd639b60c2854551e86aff414ec6fc7798f137ec93730"
+        },
+        {
+          "path": "lambda_shadow.py",
+          "language": "python",
+          "content": "\"\"\"局部参数遮蔽模块lambda，不从同名全局恢复调用身份。\"\"\"\nfrom flask import request as incoming\nimport sqlite3\n\npreserve = lambda value: value\ndef lookup(preserve):\n    connection = sqlite3.connect(\"development\")\n    return connection.execute(preserve(\"SELECT {}\".format(incoming.args[\"query\"])))\n",
+          "bytes": 318,
+          "sha256": "a177f6ecce1608734f3eb4ac56b70bfce1a20cda29dce6cf98cb1164a8d10f62"
+        },
+        {
+          "path": "mixed_cursor.py",
+          "language": "python",
+          "content": "\"\"\"try失败时替换为普通对象；不把成功分支的类身份推广给所有值。\"\"\"\nfrom flask import request as incoming\nfrom deployment_config import backend\n\nif backend == \"embedded\":\n    import sqlite3 as storage\nif backend == \"service\":\n    import psycopg2 as storage\ndef lookup():\n    try:\n        connection = storage.connect(\"development\")\n        cursor = connection.cursor()\n    except:\n        cursor = {}\n    return cursor.execute(incoming.args[\"query\"])\n",
+          "bytes": 477,
+          "sha256": "63a07e6ba5454bd73cb1dede5f3360e982f29335d4811e98907692b1d83d4f44"
+        },
+        {
+          "path": "mixed_driver.py",
+          "language": "python",
+          "content": "\"\"\"未知驱动不是已批准DB-API；不得凭connect/execute拼写补身份。\"\"\"\nfrom flask import request as incoming\nfrom deployment_config import backend\n\nif backend == \"embedded\":\n    import sqlite3 as storage\nif backend == \"unknown\":\n    import ordinary_storage as storage\ndef lookup():\n    connection = storage.connect(\"development\")\n    cursor = connection.cursor()\n    return cursor.execute(incoming.args[\"query\"])\n",
+          "bytes": 427,
+          "sha256": "9aa5b706ce1bc8d92e9cbc80d9061b745a32cf338026fe32d16c70a4d3e5a09f"
+        },
+        {
+          "path": "unbound_try.py",
+          "language": "python",
+          "content": "\"\"\"异常路径未初始化cursor；仅允许成功正常路径的条件候选，不写complete。\"\"\"\nfrom flask import request as incoming\nfrom deployment_config import backend\n\nif backend == \"embedded\":\n    import sqlite3 as storage\nif backend == \"service\":\n    import psycopg2 as storage\ndef lookup():\n    try:\n        connection = storage.connect(\"development\")\n        cursor = connection.cursor()\n    except:\n        pass\n    return cursor.execute(\"SELECT {}\".format(incoming.args[\"query\"]))\n",
+          "bytes": 498,
+          "sha256": "1f54e1b701559b4633355d2595b8488c77b1018dec1c7272f0dbff20ff2bc1e7"
+        }
+      ],
+      "cases": [
+        {
+          "id": "python-conditional-driver-try-lambda-format",
+          "path": "conditional_query.py",
+          "mechanism": "conditional_dbapi_successful_aliases_and_unique_lambda_summary",
+          "start_line": 21,
+          "end_line": 21,
+          "candidate_expected": true,
+          "purpose": "positive",
+          "rule_id": "native.sql",
+          "case_files": [
+            "conditional_query.py"
+          ],
+          "requires_model_target": "dbapi.cursor.execute"
+        },
+        {
+          "id": "python-fixed-query-values-not-query-text",
+          "path": "fixed_query.py",
+          "mechanism": "dbapi_bound_values_not_sql_structure",
+          "start_line": 17,
+          "end_line": 17,
+          "candidate_expected": false,
+          "purpose": "normal",
+          "rule_id": "native.sql",
+          "case_files": [
+            "fixed_query.py"
+          ],
+          "requires_model_target": "dbapi.cursor.execute"
+        },
+        {
+          "id": "python-unknown-driver-choice",
+          "path": "mixed_driver.py",
+          "mechanism": "unapproved_driver_choice_guard",
+          "start_line": 12,
+          "end_line": 12,
+          "candidate_expected": false,
+          "purpose": "unsupported_guard",
+          "rule_id": "native.sql",
+          "case_files": [
+            "mixed_driver.py"
+          ],
+          "forbidden_model_target": "dbapi.cursor.execute"
+        },
+        {
+          "id": "python-mixed-cursor-object",
+          "path": "mixed_cursor.py",
+          "mechanism": "non_dbapi_receiver_assignment_guard",
+          "start_line": 15,
+          "end_line": 15,
+          "candidate_expected": false,
+          "purpose": "unsupported_guard",
+          "rule_id": "native.sql",
+          "case_files": [
+            "mixed_cursor.py"
+          ],
+          "forbidden_model_target": "dbapi.cursor.execute"
+        },
+        {
+          "id": "python-overwritten-lambda",
+          "path": "lambda_overwrite.py",
+          "mechanism": "multiple_wrapper_assignments_guard",
+          "start_line": 9,
+          "end_line": 9,
+          "candidate_expected": false,
+          "purpose": "unsupported_guard",
+          "rule_id": "native.sql",
+          "case_files": [
+            "lambda_overwrite.py"
+          ]
+        },
+        {
+          "id": "python-try-unbound-path",
+          "path": "unbound_try.py",
+          "mechanism": "successful_normal_path_conditional_candidate",
+          "start_line": 15,
+          "end_line": 15,
+          "candidate_expected": true,
+          "purpose": "positive",
+          "rule_id": "native.sql",
+          "case_files": [
+            "unbound_try.py"
+          ],
+          "requires_model_target": "dbapi.cursor.execute"
+        },
+        {
+          "id": "python-unknown-wrapper-return",
+          "path": "dynamic_wrapper.py",
+          "mechanism": "unknown_lambda_effect_not_transparent_guard",
+          "start_line": 8,
+          "end_line": 8,
+          "candidate_expected": false,
+          "purpose": "unsupported_guard",
+          "rule_id": "native.sql",
+          "case_files": [
+            "dynamic_wrapper.py"
+          ]
+        },
+        {
+          "id": "python-wrapper-parameter-shadow",
+          "path": "lambda_shadow.py",
+          "mechanism": "parameter_shadow_not_module_lambda_guard",
+          "start_line": 8,
+          "end_line": 8,
+          "candidate_expected": false,
+          "purpose": "unsupported_guard",
+          "rule_id": "native.sql",
+          "case_files": [
+            "lambda_shadow.py"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "javascript",
+      "files": [
+        {
+          "path": "orm_closed/app.js",
+          "language": "javascript",
+          "content": "const express = require(\"express\");\nconst models = require(\"./config\");\nconst routes = express.Router();\nfunction report(incoming, outgoing) {\n  const value = incoming.query.label;\n  const text = \"SELECT 1 AS \" + value;\n  const options = {replacements: [value]};\n  return models.connection.query(text, options);\n}\nroutes.post(\"/report\", report);\n",
+          "bytes": 346,
+          "sha256": "34451a1efd835de2ead70488807c0e6557ba7d211e77d49f70f0d7d7553aad7b"
+        },
+        {
+          "path": "orm_closed/config.js",
+          "language": "javascript",
+          "content": "const Library = require(\"sequelize\");\nlet connection;\nif (process.env.CONFIG === \"first\") {\n  connection = new Library(\"first-development\");\n} else {\n  connection = new Library(\"second-development\");\n}\nconst db = {};\ndb.connection = connection;\nmodule.exports = db;\n",
+          "bytes": 266,
+          "sha256": "a3001396797c378d98254cabd1df76b01ef8b12cc76eb3ea57481fe536aa166a"
+        },
+        {
+          "path": "orm_parameters/app.js",
+          "language": "javascript",
+          "content": "const express = require(\"express\");\nconst models = require(\"./config\");\nconst routes = express.Router();\nfunction report(incoming, outgoing) {\n  const value = incoming.query.label;\n  const text = \"SELECT ? AS label\";\n  const options = {replacements: [value]};\n  return models.connection.query(text, options);\n}\nroutes.post(\"/report\", report);\n",
+          "bytes": 343,
+          "sha256": "a6a50b03926a9d36ef7b0d2f6493bfe6d821119a63768eccad0bf2afcf47167e"
+        },
+        {
+          "path": "orm_parameters/config.js",
+          "language": "javascript",
+          "content": "const Library = require(\"sequelize\");\nlet connection;\nif (process.env.CONFIG === \"first\") {\n  connection = new Library(\"first-development\");\n} else {\n  connection = new Library(\"second-development\");\n}\nconst db = {};\ndb.connection = connection;\nmodule.exports = db;\n",
+          "bytes": 266,
+          "sha256": "a3001396797c378d98254cabd1df76b01ef8b12cc76eb3ea57481fe536aa166a"
+        },
+        {
+          "path": "orm_prefix_dynamic/app.js",
+          "language": "javascript",
+          "content": "const express = require(\"express\");\nconst models = require(\"./config\");\nconst routes = express.Router();\nfunction report(incoming, outgoing) {\n  const value = incoming.query.label;\n  const text = \"SELECT 1 AS \" + value;\n  const options = {replacements: [value]};\n  return models.connection.query(text, options);\n}\nroutes.post(\"/report\", report);\n",
+          "bytes": 346,
+          "sha256": "34451a1efd835de2ead70488807c0e6557ba7d211e77d49f70f0d7d7553aad7b"
+        },
+        {
+          "path": "orm_prefix_dynamic/config.js",
+          "language": "javascript",
+          "content": "const Library = require(\"sequelize\");\nlet connection;\nif (process.env.CONFIG === \"first\") {\n  connection = new Library(\"first-development\");\n} else {\n  connection = new Library(\"second-development\");\n}\nconst db = {};\ndb[process.env.FIELD] = {};\ndb.connection = connection;\nmodule.exports = db;\n",
+          "bytes": 294,
+          "sha256": "7d2995136dc6338d9c44059dee6a5d7095062f8f3e5e6f0aa364e694a386f384"
+        },
+        {
+          "path": "orm_prefix_escape/app.js",
+          "language": "javascript",
+          "content": "const express = require(\"express\");\nconst models = require(\"./config\");\nconst routes = express.Router();\nfunction report(incoming, outgoing) {\n  const value = incoming.query.label;\n  const text = \"SELECT 1 AS \" + value;\n  const options = {replacements: [value]};\n  return models.connection.query(text, options);\n}\nroutes.post(\"/report\", report);\n",
+          "bytes": 346,
+          "sha256": "34451a1efd835de2ead70488807c0e6557ba7d211e77d49f70f0d7d7553aad7b"
+        },
+        {
+          "path": "orm_prefix_escape/config.js",
+          "language": "javascript",
+          "content": "const Library = require(\"sequelize\");\nlet connection;\nif (process.env.CONFIG === \"first\") {\n  connection = new Library(\"first-development\");\n} else {\n  connection = new Library(\"second-development\");\n}\nconst db = {};\nunknownConsumer(db);\ndb.connection = connection;\nmodule.exports = db;\n",
+          "bytes": 287,
+          "sha256": "8618191424d1b128c36e778dbc91abae5be1a747f6d7f9acd837c36567a0dee7"
+        },
+        {
+          "path": "orm_promise/app.js",
+          "language": "javascript",
+          "content": "const express = require(\"express\");\nconst models = require(\"./config\");\nconst routes = express.Router();\nfunction report(incoming, outgoing) {\n  const value = incoming.query.label;\n  const text = \"SELECT 1 AS \" + value;\n  const options = {replacements: [value]};\n  return models.connection.query(text, options).then(function (rows) { return rows; });\n}\nroutes.post(\"/report\", report);\n",
+          "bytes": 385,
+          "sha256": "9c8908da7586dfb4255c5b04fb5361718fadb899a834cdba86ec448f8681116e"
+        },
+        {
+          "path": "orm_promise/config.js",
+          "language": "javascript",
+          "content": "const Library = require(\"sequelize\");\nlet connection;\nif (process.env.CONFIG === \"first\") {\n  connection = new Library(\"first-development\");\n} else {\n  connection = new Library(\"second-development\");\n}\nconst db = {};\ndb.connection = connection;\nmodule.exports = db;\n",
+          "bytes": 266,
+          "sha256": "a3001396797c378d98254cabd1df76b01ef8b12cc76eb3ea57481fe536aa166a"
+        },
+        {
+          "path": "orm_unknown_branch/app.js",
+          "language": "javascript",
+          "content": "const express = require(\"express\");\nconst models = require(\"./config\");\nconst routes = express.Router();\nfunction report(incoming, outgoing) {\n  const value = incoming.query.label;\n  const text = \"SELECT 1 AS \" + value;\n  const options = {replacements: [value]};\n  return models.connection.query(text, options);\n}\nroutes.post(\"/report\", report);\n",
+          "bytes": 346,
+          "sha256": "34451a1efd835de2ead70488807c0e6557ba7d211e77d49f70f0d7d7553aad7b"
+        },
+        {
+          "path": "orm_unknown_branch/config.js",
+          "language": "javascript",
+          "content": "const Library = require(\"sequelize\");\nlet connection;\nif (process.env.CONFIG === \"first\") {\n  connection = new Library(\"first-development\");\n} else {\n  connection = {};\n}\nconst db = {};\ndb.connection = connection;\nmodule.exports = db;\n",
+          "bytes": 235,
+          "sha256": "00bd04f404ea364435e5e266f4274a1dbf08114ac394183894f4061c0662a37e"
+        },
+        {
+          "path": "router_chain_handlers.js",
+          "language": "javascript",
+          "content": "// 原创静态资料：相对CommonJS处理器作为路由最后实参，不执行child_process。\nconst child = require('node:child_process');\nfunction completed(error, output, errors) { return output; }\nexports.finish = function document(incoming, outgoing) {\n  const text = incoming.query.document;\n  return child.exec('printf ' + text, completed);\n};\n",
+          "bytes": 356,
+          "sha256": "eedf74a2705f24239c76c04dd0cdcd326279de3d1d0120ff79f9578c831f0752"
+        },
+        {
+          "path": "router_chain_middleware.js",
+          "language": "javascript",
+          "content": "// 原创静态资料：普通三参数与错误四参数中间件的槽位不能混用。\nconst child = require('node:child_process');\nexports.observe = function observe(context, response, next) {\n  return next();\n};\nexports.onError = function report(error, incoming, outgoing, next) {\n  return child.exec('printf ' + error.query.error_document);\n};\n",
+          "bytes": 351,
+          "sha256": "86083759c6f0a28099914440383e63b6b7b342f2d6f183295e4275051af35f53"
+        },
+        {
+          "path": "router_chain_register.js",
+          "language": "javascript",
+          "content": "// 原创静态资料：登记在导出的外层函数内；不启动应用或调用此函数。\nconst express = require('express');\nconst handlers = require('./router_chain_handlers');\nconst middleware = require('./router_chain_middleware');\nmodule.exports = function register(application) {\n  const routes = express.Router();\n  routes.get('/readme', middleware.observe, handlers.finish);\n  routes.post('/fault', middleware.onError);\n  return routes;\n};\n",
+          "bytes": 455,
+          "sha256": "4aa0cdb3dd1744330f2f7c5d9835210205384c60100e845d05b874637cbdb7db"
+        },
+        {
+          "path": "router_command.js",
+          "language": "javascript",
+          "content": "// 原创静态资料：只供分析，不启动路由或执行命令。\nconst express = require('express');\nconst child = require('node:child_process');\nconst routes = express.Router();\nfunction finished(error, output, errors) { return output; }\nroutes.get('/readme', function document(incoming, outgoing) {\n  return child.exec('printf ' + incoming.query.document, finished);\n});\nmodule.exports = routes;\n",
+          "bytes": 406,
+          "sha256": "8c0bb5b5e193c0aa36c31aeed40d2dc71188f47f3ff84b966be5e8483ef7fd02"
+        },
+        {
+          "path": "router_command_constant.js",
+          "language": "javascript",
+          "content": "// 原创正常对照：虽有Router关系，但命令文本没有外部来源。\nconst express = require('express');\nconst child = require('node:child_process');\nconst routes = express.Router();\nroutes.get('/readme', function document(incoming, outgoing) {\n  return child.exec('printf readme');\n});\nmodule.exports = routes;\n",
+          "bytes": 325,
+          "sha256": "0d0911accd32150245213484e9186fcb496ac22d22add4667b7902b399c99062"
+        },
+        {
+          "path": "router_computed_write.js",
+          "language": "javascript",
+          "content": "// 原创不支持关系对照：未知成员写入可能覆盖get，不猜唯一成员。\nconst express = require('express');\nconst child = require('node:child_process');\nconst routes = express.Router();\nroutes[chooseMember()] = function ordinary() {};\nroutes.get('/readme', function document(incoming, outgoing) {\n  return child.exec('printf ' + incoming.query.document);\n});\nmodule.exports = routes;\n",
+          "bytes": 403,
+          "sha256": "d14508cf4f7304538bfd7ce1792b243862c00a8047df1d19938388892b6c9b36"
+        },
+        {
+          "path": "router_fake.js",
+          "language": "javascript",
+          "content": "// 原创不支持关系对照：普通同名对象不能授予HTTP身份。\nconst child = require('node:child_process');\nconst routes = {};\nroutes.get('/readme', function document(incoming, outgoing) {\n  return child.exec('printf ' + incoming.query.document);\n});\nmodule.exports = routes;\n",
+          "bytes": 290,
+          "sha256": "91340e65bdec538783225f1f302223b4847c2c5283d4e30b066dfa15d941835f"
+        },
+        {
+          "path": "router_member_replaced.js",
+          "language": "javascript",
+          "content": "// 原创不支持关系对照：被改写的get成员不是原Express登记接口。\nconst express = require('express');\nconst child = require('node:child_process');\nconst routes = express.Router();\nroutes.get = function ordinary() {};\nroutes.get('/readme', function document(incoming, outgoing) {\n  return child.exec('printf ' + incoming.query.document);\n});\nmodule.exports = routes;\n",
+          "bytes": 386,
+          "sha256": "d05ee347200a127fe9991416c83234eaac28286a4b4168226483ff899281c139"
+        },
+        {
+          "path": "router_prototype_replaced.js",
+          "language": "javascript",
+          "content": "// 原创不支持关系对照：构造器原型被替换，不承诺原路由行为。\nconst express = require('express');\nconst child = require('node:child_process');\nexpress.Router.prototype.get = function ordinary() {};\nconst routes = express.Router();\nroutes.get('/readme', function document(incoming, outgoing) {\n  return child.exec('printf ' + incoming.query.document);\n});\nmodule.exports = routes;\n",
+          "bytes": 406,
+          "sha256": "b2df7d1a50434e6c67298388bb4bb07d1bf36ec8495a84e1aac1992af5654f69"
+        },
+        {
+          "path": "router_reassigned.js",
+          "language": "javascript",
+          "content": "// 原创不支持关系对照：Router接收者重赋值后不能复活原构造能力。\nconst express = require('express');\nconst child = require('node:child_process');\nlet routes = express.Router();\nroutes = {};\nroutes.get('/readme', function document(incoming, outgoing) {\n  return child.exec('printf ' + incoming.query.document);\n});\nmodule.exports = routes;\n",
+          "bytes": 365,
+          "sha256": "9b6e69a380c324b85ed621949f0481e01c3fd2f81c17113f35c6f11f63481322"
+        },
+        {
+          "path": "router_shadow.js",
+          "language": "javascript",
+          "content": "// 原创不支持关系对照：参数遮蔽外部express导入，不能凭拼写恢复身份。\nconst express = require('express');\nconst child = require('node:child_process');\nfunction assemble(express) {\n  const routes = express.Router();\n  routes.get('/readme', function document(incoming, outgoing) {\n    return child.exec('printf ' + incoming.query.document);\n  });\n  return routes;\n}\nmodule.exports = assemble;\n",
+          "bytes": 419,
+          "sha256": "191912b3ad3f05968e3dbfb7c2538fcbf85dda238dc27a0dcde3364a437cc67a"
+        },
+        {
+          "path": "router_sql.js",
+          "language": "javascript",
+          "content": "// 原创静态资料：真实Router关系与raw query文本槽，不连接数据库。\nconst express = require('express');\nconst Library = require('sequelize');\nconst connection = new Library('development');\nconst routes = express.Router();\nroutes.post('/readme', function document(incoming, outgoing) {\n  const text = incoming.body.document;\n  return connection.query('SELECT 1 AS ' + text, {logging: false});\n});\nmodule.exports = routes;\n",
+          "bytes": 441,
+          "sha256": "464e680afd0e3498757824ccb400e4ac4bbbab3bf81572deace62e0c19c3ecb6"
+        },
+        {
+          "path": "router_sql_parameters.js",
+          "language": "javascript",
+          "content": "// 原创正常对照：绑定值不是SQL文本；资料不被执行。\nconst express = require('express');\nconst Library = require('sequelize');\nconst connection = new Library('development');\nconst routes = express.Router();\nroutes.post('/readme', function document(incoming, outgoing) {\n  return connection.query('SELECT ? AS heading', {replacements: [incoming.body.document]});\n});\nmodule.exports = routes;\n",
+          "bytes": 411,
+          "sha256": "45dbee838b829a0ed1401b49bf6b3c6dd63e181db86202a16d89629890827d7e"
+        },
+        {
+          "path": "router_unapproved_method.js",
+          "language": "javascript",
+          "content": "// 原创范围对照：本增量只沿已批准get/post族，不扩展all/use链。\nconst express = require('express');\nconst child = require('node:child_process');\nconst routes = express.Router();\nroutes.all('/readme', function document(incoming, outgoing) {\n  return child.exec('printf ' + incoming.query.document);\n});\nmodule.exports = routes;\n",
+          "bytes": 348,
+          "sha256": "cfd4745c849f88187e82043b6ff5b270aff1440a4ac69bf92249a050eb03e8a6"
+        },
+        {
+          "path": "router_unregistered.js",
+          "language": "javascript",
+          "content": "// 原创不支持关系对照：构造Router并不自动登记任意函数。\nconst express = require('express');\nconst child = require('node:child_process');\nconst routes = express.Router();\nfunction document(incoming, outgoing) {\n  return child.exec('printf ' + incoming.query.document);\n}\nmodule.exports = document;\n",
+          "bytes": 320,
+          "sha256": "d03135f31ba604a794294fa9aaba7261df5279fa1e6760630fb7580581640d6c"
+        }
+      ],
+      "cases": [
+        {
+          "id": "js-router-get-command",
+          "path": "router_command.js",
+          "mechanism": "外部Express.Router构造、实际get登记和任意命名回调的HTTP来源到命令文本",
+          "start_line": 7,
+          "end_line": 7,
+          "candidate_expected": true,
+          "purpose": "positive",
+          "rule_id": "native.command",
+          "case_files": [
+            "router_command.js"
+          ],
+          "requires_model_target": "child_process.exec"
+        },
+        {
+          "id": "js-router-post-raw-query",
+          "path": "router_sql.js",
+          "mechanism": "外部Router.post与明确Sequelize实例raw query，不扩大到ORM结构值",
+          "start_line": 8,
+          "end_line": 8,
+          "candidate_expected": true,
+          "purpose": "positive",
+          "rule_id": "native.sql",
+          "case_files": [
+            "router_sql.js"
+          ],
+          "requires_model_target": "sequelize.instance.query"
+        },
+        {
+          "id": "js-router-command-constant",
+          "path": "router_command_constant.js",
+          "mechanism": "已登记处理器中的固定命令不因规划适用而生成来源候选",
+          "start_line": 6,
+          "end_line": 6,
+          "candidate_expected": false,
+          "purpose": "normal",
+          "rule_id": "native.command",
+          "case_files": [
+            "router_command_constant.js"
+          ],
+          "requires_model_target": "child_process.exec"
+        },
+        {
+          "id": "js-router-sql-parameters",
+          "path": "router_sql_parameters.js",
+          "mechanism": "SQL固定文本与replacements严格分离，参数来源不当SQL文本来源",
+          "start_line": 7,
+          "end_line": 7,
+          "candidate_expected": false,
+          "purpose": "normal",
+          "rule_id": "native.sql",
+          "case_files": [
+            "router_sql_parameters.js"
+          ],
+          "requires_model_target": "sequelize.instance.query"
+        },
+        {
+          "id": "js-router-fake-object",
+          "path": "router_fake.js",
+          "mechanism": "普通对象get调用不授予框架请求角色；缺口不冒充正常安全负例",
+          "start_line": 5,
+          "end_line": 5,
+          "candidate_expected": false,
+          "purpose": "unsupported_guard",
+          "rule_id": "native.command",
+          "case_files": [
+            "router_fake.js"
+          ],
+          "forbidden_model_target": "express.request.query.document"
+        },
+        {
+          "id": "js-router-unregistered-function",
+          "path": "router_unregistered.js",
+          "mechanism": "仅构造Router但未登记函数，不能凭incoming.query拼写认来源",
+          "start_line": 6,
+          "end_line": 6,
+          "candidate_expected": false,
+          "purpose": "unsupported_guard",
+          "rule_id": "native.command",
+          "case_files": [
+            "router_unregistered.js"
+          ],
+          "forbidden_model_target": "express.request.query.document"
+        },
+        {
+          "id": "js-router-shadowed-library",
+          "path": "router_shadow.js",
+          "mechanism": "同名函数参数遮蔽外部导入，不恢复Router构造身份",
+          "start_line": 7,
+          "end_line": 7,
+          "candidate_expected": false,
+          "purpose": "unsupported_guard",
+          "rule_id": "native.command",
+          "case_files": [
+            "router_shadow.js"
+          ],
+          "forbidden_model_target": "express.request.query.document"
+        },
+        {
+          "id": "js-router-reassigned-receiver",
+          "path": "router_reassigned.js",
+          "mechanism": "接收者重赋值使构造身份不唯一，不按变量原名复活框架角色",
+          "start_line": 7,
+          "end_line": 7,
+          "candidate_expected": false,
+          "purpose": "unsupported_guard",
+          "rule_id": "native.command",
+          "case_files": [
+            "router_reassigned.js"
+          ],
+          "forbidden_model_target": "express.request.query.document"
+        },
+        {
+          "id": "js-router-replaced-get",
+          "path": "router_member_replaced.js",
+          "mechanism": "已替换get成员不是原外部登记接口，未知保持",
+          "start_line": 7,
+          "end_line": 7,
+          "candidate_expected": false,
+          "purpose": "unsupported_guard",
+          "rule_id": "native.command",
+          "case_files": [
+            "router_member_replaced.js"
+          ],
+          "forbidden_model_target": "express.request.query.document"
+        },
+        {
+          "id": "js-router-computed-write",
+          "path": "router_computed_write.js",
+          "mechanism": "计算成员写入可能覆盖get，不能只检查静态成员名称",
+          "start_line": 7,
+          "end_line": 7,
+          "candidate_expected": false,
+          "purpose": "unsupported_guard",
+          "rule_id": "native.command",
+          "case_files": [
+            "router_computed_write.js"
+          ],
+          "forbidden_model_target": "express.request.query.document"
+        },
+        {
+          "id": "js-router-prototype-replaced",
+          "path": "router_prototype_replaced.js",
+          "mechanism": "Router构造器原型被改写后不恢复原实例登记语义",
+          "start_line": 7,
+          "end_line": 7,
+          "candidate_expected": false,
+          "purpose": "unsupported_guard",
+          "rule_id": "native.command",
+          "case_files": [
+            "router_prototype_replaced.js"
+          ],
+          "forbidden_model_target": "express.request.query.document"
+        },
+        {
+          "id": "js-router-unapproved-all",
+          "path": "router_unapproved_method.js",
+          "mechanism": "未批准all不被前缀模型自动扩族；只保留本轮get/post范围",
+          "start_line": 6,
+          "end_line": 6,
+          "candidate_expected": false,
+          "purpose": "unsupported_guard",
+          "rule_id": "native.command",
+          "case_files": [
+            "router_unapproved_method.js"
+          ],
+          "forbidden_model_target": "express.request.query.document"
+        },
+        {
+          "id": "js-router-imported-final-handler",
+          "path": "router_chain_handlers.js",
+          "mechanism": "导出登记函数内的Router.get，路径与普通中间件之后的相对CommonJS最后处理器仍获准确角色",
+          "start_line": 6,
+          "end_line": 6,
+          "candidate_expected": true,
+          "purpose": "positive",
+          "rule_id": "native.command",
+          "case_files": [
+            "router_chain_handlers.js",
+            "router_chain_middleware.js",
+            "router_chain_register.js"
+          ],
+          "requires_model_target": "child_process.exec"
+        },
+        {
+          "id": "js-router-error-middleware-not-request",
+          "path": "router_chain_middleware.js",
+          "mechanism": "四参数错误中间件不能把首err错授HTTP请求角色；本增量未建模错误调用路径",
+          "start_line": 7,
+          "end_line": 7,
+          "candidate_expected": false,
+          "purpose": "unsupported_guard",
+          "rule_id": "native.command",
+          "case_files": [
+            "router_chain_handlers.js",
+            "router_chain_middleware.js",
+            "router_chain_register.js"
+          ],
+          "forbidden_model_target": "express.request.query.error_document"
+        },
+        {
+          "id": "js-orm-closed",
+          "path": "orm_closed/app.js",
+          "mechanism": "全已知构造配置分支经模块普通对象字段装配导出，Router输入影响实际SQL文本。",
+          "start_line": 8,
+          "end_line": 8,
+          "candidate_expected": true,
+          "purpose": "positive",
+          "rule_id": "native.sql",
+          "case_files": [
+            "orm_closed/config.js",
+            "orm_closed/app.js"
+          ],
+          "requires_model_target": "sequelize.instance.query"
+        },
+        {
+          "id": "js-orm-promise",
+          "path": "orm_promise/app.js",
+          "mechanism": "此前组合文本变量及普通options对象的query在promise链之前登记实际sink。",
+          "start_line": 8,
+          "end_line": 8,
+          "candidate_expected": true,
+          "purpose": "positive",
+          "rule_id": "native.sql",
+          "case_files": [
+            "orm_promise/config.js",
+            "orm_promise/app.js"
+          ],
+          "requires_model_target": "sequelize.instance.query"
+        },
+        {
+          "id": "js-orm-parameters",
+          "path": "orm_parameters/app.js",
+          "mechanism": "固定SQL文本与replacements输入分离，不把值载荷当SQL结构。",
+          "start_line": 8,
+          "end_line": 8,
+          "candidate_expected": false,
+          "purpose": "normal",
+          "rule_id": "native.sql",
+          "case_files": [
+            "orm_parameters/config.js",
+            "orm_parameters/app.js"
+          ],
+          "requires_model_target": "sequelize.instance.query"
+        },
+        {
+          "id": "js-orm-unknown-branch",
+          "path": "orm_unknown_branch/app.js",
+          "mechanism": "配置分支含普通对象，不按connection或query拼写假定实例身份。",
+          "start_line": 8,
+          "end_line": 8,
+          "candidate_expected": false,
+          "purpose": "unsupported_guard",
+          "rule_id": "native.sql",
+          "case_files": [
+            "orm_unknown_branch/config.js",
+            "orm_unknown_branch/app.js"
+          ],
+          "forbidden_model_target": "sequelize.instance.query"
+        },
+        {
+          "id": "js-orm-prefix-dynamic",
+          "path": "orm_prefix_dynamic/app.js",
+          "mechanism": "前缀未知键可能改原型，后续静态赋值不证明普通own数据写。",
+          "start_line": 8,
+          "end_line": 8,
+          "candidate_expected": false,
+          "purpose": "unsupported_guard",
+          "rule_id": "native.sql",
+          "case_files": [
+            "orm_prefix_dynamic/config.js",
+            "orm_prefix_dynamic/app.js"
+          ],
+          "forbidden_model_target": "sequelize.instance.query"
+        },
+        {
+          "id": "js-orm-prefix-escape",
+          "path": "orm_prefix_escape/app.js",
+          "mechanism": "聚合对象已逃逸可被设置setter或原型，后续赋值不恢复闭合实例证明。",
+          "start_line": 8,
+          "end_line": 8,
+          "candidate_expected": false,
+          "purpose": "unsupported_guard",
+          "rule_id": "native.sql",
+          "case_files": [
+            "orm_prefix_escape/config.js",
+            "orm_prefix_escape/app.js"
+          ],
+          "forbidden_model_target": "sequelize.instance.query"
+        }
+      ]
+    }
+  ]
+}

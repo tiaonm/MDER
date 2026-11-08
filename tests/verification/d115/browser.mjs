@@ -1,0 +1,50 @@
+import {createRequire} from 'node:module';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+const require=createRequire(import.meta.url);
+const {chromium}=require('C:/Users/hegua/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const dir=path.resolve(process.argv[2]),target=JSON.parse(await fs.readFile(path.join(dir,'browser-target.json'),'utf8'));
+const checks=[],errors=[],posts=[];let browser;
+function check(name,ok,detail=null){checks.push({name,ok:!!ok,detail});if(!ok)throw Error(name);}
+try{
+  browser=await chromium.launch({channel:'msedge',headless:true,args:['--disable-background-networking']});
+  const page=await browser.newPage({viewport:{width:1440,height:1000}});
+  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(r.method()==='POST')posts.push(r.url());});
+  await page.goto(target.origin+'/security',{waitUntil:'networkidle',timeout:60000});
+  await page.getByRole('button').filter({hasText:target.project_name}).click();
+  const ai=page.getByRole('region',{name:'AI审查与经验'});
+  await ai.locator('summary').filter({hasText:/^经验库/}).waitFor({timeout:60000});
+  await ai.locator('summary').filter({hasText:/^经验库/}).click();
+  const py=ai.locator('.ai-experience').filter({hasText:target.py_title});
+  const node=ai.locator('.ai-experience').filter({hasText:target.node_title});
+  await py.waitFor();
+  check('conditional_hint_approved',(await py.locator('h4').innerText()).includes('已审核提示'));
+  check('node_risk_proposal_rejected',(await node.locator('h4').innerText()).includes('已否决'));
+  check('delegated_origin_not_human_approval',(await py.locator('.ai-review-origin').innerText()).includes('委托源码复核（非独立人工结论）'));
+  check('actual_review_note_visible',(await py.innerText()).includes('D114源码复核'));
+  check('normal_exceptions_visible',(await py.innerText()).includes('普通数据文件'));
+  check('rejection_not_confirmed_false_positive',(await node.innerText()).includes('不判为误报'));
+  check('withdraw_action_available',await py.getByRole('button',{name:'撤回，停止后续复用'}).count()===1);
+  await ai.locator('.ai-experience-history summary').click();
+  check('original_and_review_history_visible',await ai.locator('.ai-experience-history article').count()===4);
+  check('old_pending_version_retained',(await ai.locator('.ai-experience-history').innerText()).includes('第1版 · 待确认'));
+  check('history_read_only',await ai.locator('.ai-experience-history button').count()===0);
+  await ai.locator('.ai-experience-history summary').click();
+  await ai.locator('.ai-context input').first().check();
+  await ai.getByRole('button',{name:'生成本次获准材料预览'}).click();
+  await ai.locator('.ai-preview').waitFor({timeout:60000});
+  check('preview_includes_one_admitted_hint',(await ai.locator('.ai-preview p').first().innerText()).includes('1条审核经验'));
+  check('preview_does_not_implicitly_send',await ai.getByRole('button',{name:'开始本次AI审查'}).isDisabled());
+  await ai.getByRole('combobox',{name:'AI运行历史'}).selectOption(target.latest_ai_job);
+  await ai.getByRole('heading',{name:'已完成（仍为候选）',exact:true}).waitFor({timeout:60000});
+  check('old_ai_results_still_visible',await ai.locator('.ai-finding').count()>0);
+  check('no_model_job_or_review_post_from_opening_ui',!posts.some(x=>/\/projects\/[^/]+\/ai$|\/experiences\/[^/]+\/review$/.test(x)));
+  await py.scrollIntoViewIfNeeded();await page.screenshot({path:path.join(dir,'experience-review.png'),fullPage:false,animations:'disabled'});
+  await fs.writeFile(path.join(dir,'visible-review.txt'),await ai.innerText());
+  await page.setViewportSize({width:800,height:900});
+  check('narrow_viewport_no_horizontal_overflow',await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+  check('no_page_errors',errors.length===0,errors);
+  await fs.writeFile(path.join(dir,'browser-result.json'),JSON.stringify({ok:true,checks,posts,errors,actual_retained_data:true},null,2));
+}catch(e){
+  await fs.writeFile(path.join(dir,'browser-result.json'),JSON.stringify({ok:false,checks,posts,errors,error:String(e)},null,2));process.exitCode=1;
+}finally{if(browser)await browser.close();}

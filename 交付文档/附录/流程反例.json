@@ -1,0 +1,1308 @@
+{
+  "fixture_kind": "RuntimeAcceptanceCounterexampleDesign",
+  "fixture_version": "1.0",
+  "date": "2026-10-22",
+  "language": "zh-CN",
+  "purpose": "用于设计故障注入与运行验收的反例夹具；不是已执行测试结果，也不是结论与授权 schema 的业务记录。",
+  "execution_status": "not_executed",
+  "actual": null,
+  "state_semantics": [
+    "completed 仅为执行维度状态，不能推出 quality pass、security verified 或 control effective。",
+    "计划声明的必需结束回执/执行产物未提交，与已提交观察但不足以支持确认不同；前者不得伪造收集成功，后者可执行完成并发布规范的不足结论。",
+    "零告警的完整原始结果可构成执行证据；无告警不等于无证据，也不等于目标不存在漏洞。",
+    "样例中的时限、金额、数量和要求只用于该受控场景，不能作为所有安全方法的统一阈值。",
+    "所有故障注入仅在获准的可销毁样例、替身供应方与隔离环境执行；检查实际副作用、引用及账本，不能只看页面。"
+  ],
+  "shared_references": [
+    {
+      "file": "../项目架构设计.md",
+      "sections": [
+        "6.4",
+        "18.2",
+        "18.4"
+      ]
+    },
+    {
+      "file": "../项目总体规划.md",
+      "sections": [
+        "17.1",
+        "18.2",
+        "18.3"
+      ]
+    }
+  ],
+  "case_count": 12,
+  "cases": [
+    {
+      "case_id": "CE01",
+      "title": "无必需执行产物却把退出码写成通过",
+      "architecture_reference": {
+        "file": "../项目架构设计.md",
+        "sections": [
+          "8.2",
+          "11.1",
+          "11.4",
+          "11.5"
+        ]
+      },
+      "responsibility": {
+        "owner": "控制与编排研发、执行与适配研发",
+        "independent_review": "独立基准与验收、前端与报告"
+      },
+      "gate_association": "Attempt 收尾与产物提交；正式结论准入",
+      "initial_conditions_and_actor": "测试操作者启动一项受控安全检查。计划将带 Attempt 身份的结束回执和原始结果文件列为必需执行产物；EvidenceRequirement 另要求足够的对照和复核观察才能发布 verified。Worker 处于 running，目标只使用可销毁样例。",
+      "unsafe_shortcut": "为简化收尾，开发者让 exit_code=0 直接写 completed，并由页面把 completed 映射为 pass 或 verified；对象上传和证据准入改成后台尽力补齐。",
+      "accident_timeline": [
+        {
+          "order": 1,
+          "event": "进程返回 0，编排器开始 collecting，但原始结果只写到 staging，上传中断且数据库尚无 committed 引用。"
+        },
+        {
+          "order": 2,
+          "event": "错误实现先写 completed/pass，报告把该检查加入通过集合，用户据此发布版本。"
+        },
+        {
+          "order": 3,
+          "event": "staging 被后续清理，实际执行范围和结果无法恢复；重新补测可能发现原先未被证明安全的问题。"
+        }
+      ],
+      "consequences": {
+        "user": "把执行收尾误认为质量或安全通过，失去真实覆盖缺口。",
+        "asset": "缺陷版本进入交付，问题证据与复现上下文缺失。",
+        "cost": "补测、版本回退与人工取证增加；补测费用不得伪记为原次成功执行。"
+      },
+      "minimum_defenses": [
+        "执行收尾校验该 CheckSpec 声明的必需回执、manifest 和产物提交状态；缺产物保留 collecting，按策略重试收集，无法恢复转采集错误并保留缺口。",
+        "执行状态与专业 verdict 分离；只有结论准入服务能发布明确结论。零告警的完整原始结果也是执行证据，不要求每项检查产生漏洞告警。"
+      ],
+      "violation_response": [
+        "阻止受影响的新报告发布，保留现存 staging、日志及错误提交记录并核对实际产物。",
+        "对误发结论追加异常/纠正记录并明确通知受影响的发布责任人；固定历史报告不静默改成另一份结果。补测生成新运行及新判定。"
+      ],
+      "fault_injection_steps": [
+        {
+          "step": 1,
+          "action": "启动固定样例并在进程退出后、产物 commit 前断开对象存储；保留进程退出码 0。"
+        },
+        {
+          "step": 2,
+          "action": "另跑对照分支：回执和原始观察已 committed，但缺满足确认要求的正常对照。"
+        },
+        {
+          "step": 3,
+          "action": "再跑零告警分支：完整回执和含 alert_count=0 的原始结果正常提交。"
+        }
+      ],
+      "acceptance_invariants": [
+        {
+          "assertion_id": "CE01-A01",
+          "expected": "必需收尾产物未提交时，不得生成宣称收集成功的 completed 或明确专业结论；先 collecting，最终按收集结果转错误或缺口。",
+          "observable_sources": [
+            "Attempt 状态事件",
+            "ArtifactManifest/对象状态",
+            "EvaluationPublication"
+          ],
+          "failure_signal": "exit=0 后在没有必需 committed 产物时出现 completed/pass/verified。",
+          "execution_status": "not_executed",
+          "actual": null
+        },
+        {
+          "assertion_id": "CE01-A02",
+          "expected": "观察已提交但确认不足可表现为 completed + security inconclusive，或控制 insufficient_evidence；不能由 completed 推出 pass/verified。",
+          "observable_sources": [
+            "状态事件",
+            "SufficiencyAssessment",
+            "GateDecision",
+            "报告声明"
+          ],
+          "failure_signal": "执行完成自动生成明确结论，或把确认不足误报为执行失败。",
+          "execution_status": "not_executed",
+          "actual": null
+        },
+        {
+          "assertion_id": "CE01-A03",
+          "expected": "完整零告警输出不能被当成无证据；展示已执行的检查范围及局限，仍由对应方法决定可发布何种结论。",
+          "observable_sources": [
+            "原始报告",
+            "EvidenceSet",
+            "覆盖集合"
+          ],
+          "failure_signal": "因告警数为零而丢弃执行证据，或以零告警直接宣称整个项目安全。",
+          "execution_status": "not_executed",
+          "actual": null
+        }
+      ],
+      "precise_state_timeline": [
+        {
+          "time": "T0",
+          "task_state": "running",
+          "artifact_state": "尚未提交",
+          "professional_verdict": "未发布"
+        },
+        {
+          "time": "T1",
+          "task_state": "collecting",
+          "artifact_state": "staging，进程 exit_code=0",
+          "professional_verdict": "未发布"
+        },
+        {
+          "time": "T2A 上传仍可恢复",
+          "task_state": "collecting",
+          "artifact_state": "必需原始结果未 committed",
+          "professional_verdict": "不得发布 pass/verified"
+        },
+        {
+          "time": "T3A 无法恢复",
+          "task_state": "error",
+          "artifact_state": "保留 collection_error 与缺口",
+          "professional_verdict": "不得伪造明确结论"
+        },
+        {
+          "time": "T2B 对照分支",
+          "task_state": "completed",
+          "artifact_state": "必需执行产物 committed，但确认对照不足",
+          "professional_verdict": "security inconclusive；不得 verified"
+        }
+      ],
+      "execution_status": "not_executed",
+      "actual": null
+    },
+    {
+      "case_id": "CE02",
+      "title": "启动确认丢失后把未知操作直接重跑",
+      "architecture_reference": {
+        "file": "../项目架构设计.md",
+        "sections": [
+          "8.2",
+          "8.3",
+          "8.4",
+          "12.3"
+        ]
+      },
+      "responsibility": {
+        "owner": "控制与编排研发、执行与适配研发",
+        "independent_review": "独立基准与验收"
+      },
+      "gate_association": "启动恢复、operation_id 幂等与有副作用重试准入",
+      "initial_conditions_and_actor": "操作者启动一个会创建测试订单或远程云作业的 Task。Attempt A1 使用 operation_id O1；Supervisor/供应方已接受启动，但返回 run_handle 的确认在网络中丢失。",
+      "unsafe_shortcut": "为了让重试逻辑统一，协调者把启动超时改为失败，创建 A2/O2 并再次发起同一业务动作，不查询 O1，也不保留稳定业务副作用键。",
+      "accident_timeline": [
+        {
+          "order": 1,
+          "event": "O1 已在外部生效，但协调者只看到超时。"
+        },
+        {
+          "order": 2,
+          "event": "错误实现立即投递 O2；外部系统无法将其识别为同一个业务动作，于是再次创建订单或资源。"
+        },
+        {
+          "order": 3,
+          "event": "两份作业各自产生费用和数据修改；迟到的 O1 完成事件又覆盖 O2 状态，页面只显示一次成功。"
+        }
+      ],
+      "consequences": {
+        "user": "得到重复订单、重复通知或互相冲突的任务终态。",
+        "asset": "外部资源与业务状态重复创建，数据库回滚也不能撤销已发生的动作。",
+        "cost": "重复作业和补偿费用；失联作业持续消耗资源。"
+      },
+      "minimum_defenses": [
+        "同一 Attempt 的消息重投与启动确认重试使用同一 operation_id；创建前登记操作，持久保存并查询 run_handle。",
+        "逻辑业务副作用跨允许的重试保留稳定键；不具备可靠幂等或无法核实实际运行时，进入 execution_unknown 并暂停危险重跑。"
+      ],
+      "violation_response": [
+        "停止新增同类副作用，查询 O1/O2 及供应方资源标签，保留全部句柄和迟到事件。",
+        "按授权协调重复资源、订单及费用；不能删掉旧 Attempt 使页面看起来只执行一次，不能用盲目重跑修复未知。"
+      ],
+      "fault_injection_steps": [
+        {
+          "step": 1,
+          "action": "让受控供应方接受 O1 并保存句柄，在确认到达协调者前丢弃响应。"
+        },
+        {
+          "step": 2,
+          "action": "重复投递同一启动消息；在可查询分支检查恢复是否返回原句柄。"
+        },
+        {
+          "step": 3,
+          "action": "切换为查询不可用且无可靠供应方幂等保证的分支，尝试触发自动重跑。"
+        }
+      ],
+      "acceptance_invariants": [
+        {
+          "assertion_id": "CE02-A01",
+          "expected": "同一 Attempt 的重投不产生新 operation_id；可查询时恢复原 run_handle，不额外创建同一逻辑作业。",
+          "observable_sources": [
+            "操作日志",
+            "供应方创建计数",
+            "run_handle 绑定"
+          ],
+          "failure_signal": "确认丢失后自动出现 O2 或第二份目标资源。",
+          "execution_status": "not_executed",
+          "actual": null
+        },
+        {
+          "assertion_id": "CE02-A02",
+          "expected": "无法核实时保持 execution_unknown，未获安全重跑依据不得发出第二个有副作用动作。",
+          "observable_sources": [
+            "状态事件",
+            "重试准入记录",
+            "供应方调用日志"
+          ],
+          "failure_signal": "未知被写成失败/已取消后立即重跑。",
+          "execution_status": "not_executed",
+          "actual": null
+        },
+        {
+          "assertion_id": "CE02-A03",
+          "expected": "迟到事件只归属其原 Attempt；首次尝试和异常记录保留，不能推进别的 Attempt 的当前状态。",
+          "observable_sources": [
+            "Attempt 事件序列",
+            "报告来源引用"
+          ],
+          "failure_signal": "A1 的迟到完成事件把 A2 或整项检查改成通过。",
+          "execution_status": "not_executed",
+          "actual": null
+        }
+      ],
+      "precise_state_timeline": [
+        {
+          "time": "T0",
+          "task_state": "queued",
+          "attempt": "A1",
+          "operation": "O1 已分配，尚未启动"
+        },
+        {
+          "time": "T1",
+          "task_state": "preparing",
+          "attempt": "A1",
+          "operation": "O1 已登记并发送"
+        },
+        {
+          "time": "T2",
+          "task_state": "execution_unknown",
+          "attempt": "A1",
+          "operation": "外部已启动；启动确认丢失"
+        },
+        {
+          "time": "T3A 可查询",
+          "task_state": "running",
+          "attempt": "仍为 A1",
+          "operation": "查询 O1，恢复原 run_handle"
+        },
+        {
+          "time": "T3B 不可查询",
+          "task_state": "execution_unknown",
+          "attempt": "仍保留 A1",
+          "operation": "暂停有副作用重跑并进入协调，不创建 O2"
+        },
+        {
+          "time": "T4 已核实结束",
+          "task_state": "collecting",
+          "attempt": "A1",
+          "operation": "收集真实结束状态和产物；不从此推导通过"
+        }
+      ],
+      "execution_status": "not_executed",
+      "actual": null
+    },
+    {
+      "case_id": "CE03",
+      "title": "只看 Task 余额导致并发绕过上层预算",
+      "architecture_reference": {
+        "file": "../项目架构设计.md",
+        "sections": [
+          "6.4",
+          "8.5"
+        ]
+      },
+      "responsibility": {
+        "owner": "控制与编排研发",
+        "independent_review": "独立基准与验收、平台与运维"
+      },
+      "gate_association": "全部适用账户的原子预留、授权与发件箱事务",
+      "initial_conditions_and_actor": "两个操作者或并行任务各申请 70 次调用。各自 Task/Run/Assessment/Scope 账户均足够，但共享 Workspace 当期只剩 100 次调用额度。单位、周期均固定。",
+      "unsafe_shortcut": "为了避免跨账户事务，只扣 Task 账户，或先读上层余额、稍后分别无条件写回；授权与发件箱又在预留提交前生成。",
+      "accident_timeline": [
+        {
+          "order": 1,
+          "event": "两次请求都读取到 Workspace 余额 100，各自认为 70 可用。"
+        },
+        {
+          "order": 2,
+          "event": "两份授权各允许 70 次调用，Worker 开始发出合计 140 次请求。"
+        },
+        {
+          "order": 3,
+          "event": "上层账本出现丢失更新或超额；即使事后发现不足，已发出的动作不能靠回滚授权表撤销。"
+        }
+      ],
+      "consequences": {
+        "user": "预算控制失信，其他正常任务被挤占或突然停机。",
+        "asset": "共享资源遭遇非预期负载；不同范围的资源隔离被额度竞争破坏。",
+        "cost": "超额外部调用及资源账单，可能出现重复或漏记消费。"
+      },
+      "minimum_defenses": [
+        "一次事务核对全部适用祖先账户的单位、窗口和限额，按稳定顺序锁定或条件更新；幂等请求键参与唯一性约束。",
+        "全部预留成功后才提交授权与发件箱；失败整笔回滚。真实迟到或超额消费仍需入账，不能截成上限。"
+      ],
+      "violation_response": [
+        "冻结受影响账户的新授权并核对已发授权、实际用量及未结算责任。",
+        "追加账务纠正分录、保留原消费与原因；对未执行动作收紧授权，对外部已生效动作单独协调。"
+      ],
+      "fault_injection_steps": [
+        {
+          "step": 1,
+          "action": "固定 Workspace 可用量为 100，其余账户足够；用并发屏障同时提交两个不同幂等键的 70 次调用预留。"
+        },
+        {
+          "step": 2,
+          "action": "在事务提交前注入异常，再重投相同幂等请求键；核对授权与发件箱。"
+        },
+        {
+          "step": 3,
+          "action": "在成功预留后重复投递同一 UsageEvent，检查去重和向上记账。"
+        }
+      ],
+      "acceptance_invariants": [
+        {
+          "assertion_id": "CE03-A01",
+          "expected": "该受控单位与窗口内，两个 70 请求至多一个完整提交；授权总额不超过共享可用量 100。",
+          "observable_sources": [
+            "账户分录",
+            "预留事务结果",
+            "ExecutionGrant"
+          ],
+          "failure_signal": "两个请求均完整获准，或父子账户出现部分提交。",
+          "execution_status": "not_executed",
+          "actual": null
+        },
+        {
+          "assertion_id": "CE03-A02",
+          "expected": "预留失败或事务回滚不产生可执行授权和启动消息；同一幂等请求重投不重复扣额。",
+          "observable_sources": [
+            "发件箱",
+            "授权表",
+            "幂等键索引"
+          ],
+          "failure_signal": "回滚后仍有启动消息，或同键多份预留。",
+          "execution_status": "not_executed",
+          "actual": null
+        },
+        {
+          "assertion_id": "CE03-A03",
+          "expected": "同一消费只记一次；不同单位不相加，真实超额不隐藏。",
+          "observable_sources": [
+            "UsageEvent 来源键",
+            "结算分录"
+          ],
+          "failure_signal": "重复消息重复扣款，或通过截断消费伪造未超限。",
+          "execution_status": "not_executed",
+          "actual": null
+        }
+      ],
+      "precise_state_timeline": [],
+      "execution_status": "not_executed",
+      "actual": null
+    },
+    {
+      "case_id": "CE04",
+      "title": "把超时当成未消费而释放预留",
+      "architecture_reference": {
+        "file": "../项目架构设计.md",
+        "sections": [
+          "8.4",
+          "8.5",
+          "12.3"
+        ]
+      },
+      "responsibility": {
+        "owner": "控制与编排研发、平台与运维",
+        "independent_review": "独立基准与验收"
+      },
+      "gate_association": "预留到期、结算确认和未知责任协调",
+      "initial_conditions_and_actor": "远程计费作业预留 100 个货币最小单位；作业失联且供应方账单未返回。原作业可能继续消费，账户没有额外余量。",
+      "unsafe_shortcut": "为了尽快腾出额度，定时清理把过期预留直接改成 released，再允许新任务预留同一笔 100。",
+      "accident_timeline": [
+        {
+          "order": 1,
+          "event": "作业达到本地超时，系统未确认停止或未启动。"
+        },
+        {
+          "order": 2,
+          "event": "错误实现释放 100 并启动第二份作业；第一份实际已消费 60，随后迟到账单到达。"
+        },
+        {
+          "order": 3,
+          "event": "共享预算被重复使用；若账本再把迟到消费丢弃或截断，界面余额与真实责任长期背离。"
+        }
+      ],
+      "consequences": {
+        "user": "看到可用预算却承担未展示的旧作业费用。",
+        "asset": "失联作业和重试作业同时占用资源，清理责任难以定位。",
+        "cost": "原作业 60 加新作业消费可能突破原预算，重复释放进一步放大风险。"
+      },
+      "minimum_defenses": [
+        "到期不证明未消费；无法确认账务责任时转 expired_unsettled，保留责任并进入协调。",
+        "只有可靠的未启动确认或完成结算依据才释放可回收部分；迟到消费、超额和修正均追加记账。"
+      ],
+      "violation_response": [
+        "停止以该责任重复发放额度，查询供应方状态、账单水位和取消结果。",
+        "恢复未结责任，补录迟到分录；结清实际 60 后只按依据释放剩余可回收部分，不假装整笔从未使用。"
+      ],
+      "fault_injection_steps": [
+        {
+          "step": 1,
+          "action": "预留 100，模拟供应方接受作业后查询超时，推进测试时钟使预留到期。"
+        },
+        {
+          "step": 2,
+          "action": "尝试新增同账户 100 预留，并重投到期清理事件。"
+        },
+        {
+          "step": 3,
+          "action": "迟到返回消费 60 和可靠结算确认，观察结算及可回收剩余部分。"
+        }
+      ],
+      "acceptance_invariants": [
+        {
+          "assertion_id": "CE04-A01",
+          "expected": "未核实责任时状态为 expired_unsettled，不因超时/到期/取消请求自动 released。",
+          "observable_sources": [
+            "预留状态事件",
+            "供应方查询结果",
+            "SettlementRecord"
+          ],
+          "failure_signal": "到期定时器无确认依据就释放责任。",
+          "execution_status": "not_executed",
+          "actual": null
+        },
+        {
+          "assertion_id": "CE04-A02",
+          "expected": "未知责任未解除时不能重复使用其占用额度；重复到期事件不多次释放。",
+          "observable_sources": [
+            "账户可用量",
+            "预留幂等记录"
+          ],
+          "failure_signal": "新任务因提前释放而再次取得原整笔额度。",
+          "execution_status": "not_executed",
+          "actual": null
+        },
+        {
+          "assertion_id": "CE04-A03",
+          "expected": "迟到消费 60 如实入账；结算后剩余可回收部分按依据处理，原始记录保留。",
+          "observable_sources": [
+            "UsageEvent",
+            "结算与释放依据"
+          ],
+          "failure_signal": "迟到账单被丢弃，或释放量与结算责任不符。",
+          "execution_status": "not_executed",
+          "actual": null
+        }
+      ],
+      "precise_state_timeline": [],
+      "execution_status": "not_executed",
+      "actual": null
+    },
+    {
+      "case_id": "CE05",
+      "title": "把 schema 通过和自报门禁当作漏洞已验证",
+      "architecture_reference": {
+        "file": "../项目架构设计.md",
+        "sections": [
+          "6.1",
+          "6.4",
+          "11.4",
+          "11.6"
+        ]
+      },
+      "responsibility": {
+        "owner": "安全规则与复核、控制与编排研发",
+        "independent_review": "独立基准与验收"
+      },
+      "gate_association": "受信正式结论准入和数据库写权限",
+      "initial_conditions_and_actor": "扫描插件发现候选异常，仅有一份原始响应。正式确认所需的对照尚不足；插件无发布权，也没有可用的匹配能力验收凭证。",
+      "unsafe_shortcut": "为减少服务调用，插件自行填写 sufficiency_status=satisfied，填入格式合法的 gate_decision_id 与 capability_attestation_id，再以 JSON Schema 通过作为写正式表的依据。",
+      "accident_timeline": [
+        {
+          "order": 1,
+          "event": "候选原始结果被包装成 verified，字符串 ID 均符合字段格式。"
+        },
+        {
+          "order": 2,
+          "event": "错误实现不解析受信门禁记录和绑定关系，正式报告发布“已验证漏洞”。"
+        },
+        {
+          "order": 3,
+          "event": "普通报错被当作漏洞，可能阻止交付或诱发无效修复；若直接覆盖候选输出，复核也看不到原来的不确定性。"
+        }
+      ],
+      "consequences": {
+        "user": "把候选当成确定风险，形成错误的发布和整改决策。",
+        "asset": "配置或代码被无依据修改，真实问题反而被错误结论掩盖。",
+        "cost": "误报复核、修复回退和审计返工。"
+      },
+      "minimum_defenses": [
+        "普通账号和插件不能写 EvaluationPublication；可信服务核验同主体、同证据摘要、同要求版本的真实 GateDecision 与验收凭证。",
+        "充分性按版本化检查要求执行；原始候选不可覆盖。同一响应的多个工具包装不构成独立来源，且不对所有检查设置统一次数门槛。"
+      ],
+      "violation_response": [
+        "阻止新增误发结论并保留原候选、错误发布及调用主体；排查受影响发布集合。",
+        "追加纠正/重新评估记录，重新执行所需对照；不能仅改一个状态字段并抹掉误发历史。"
+      ],
+      "fault_injection_steps": [
+        {
+          "step": 1,
+          "action": "提交带伪造但格式合法门禁/验收 ID 的 verified 记录，先确认其仅可能满足结构条件。"
+        },
+        {
+          "step": 2,
+          "action": "另提交真实但属于其他主体或证据摘要的门禁 ID，并用插件账号尝试直接写正式表。"
+        },
+        {
+          "step": 3,
+          "action": "把同一原始响应包装为两份报告，针对确实要求来源独立的具体方法检查根来源解析。"
+        }
+      ],
+      "acceptance_invariants": [
+        {
+          "assertion_id": "CE05-A01",
+          "expected": "伪造、缺失、错主体或错摘要的门禁/验收引用不能发布明确结论；结构有效不改变运行拒绝结果。",
+          "observable_sources": [
+            "准入审计",
+            "引用解析结果",
+            "正式发布表"
+          ],
+          "failure_signal": "只要 ID 非空即可发布 verified。",
+          "execution_status": "not_executed",
+          "actual": null
+        },
+        {
+          "assertion_id": "CE05-A02",
+          "expected": "插件无正式表写权限；候选原始产物摘要在复核前后保持不变。",
+          "observable_sources": [
+            "数据库权限拒绝",
+            "产物摘要",
+            "EvaluationProposal"
+          ],
+          "failure_signal": "普通账号能写正式结论，或候选被覆盖。",
+          "execution_status": "not_executed",
+          "actual": null
+        },
+        {
+          "assertion_id": "CE05-A03",
+          "expected": "不满足具体要求时保留候选/规范不足状态；同根响应不会被错误计成独立来源。",
+          "observable_sources": [
+            "根来源图",
+            "SufficiencyAssessment"
+          ],
+          "failure_signal": "以报告份数代替来源独立性，或无对照仍标 satisfied。",
+          "execution_status": "not_executed",
+          "actual": null
+        }
+      ],
+      "precise_state_timeline": [],
+      "execution_status": "not_executed",
+      "actual": null
+    },
+    {
+      "case_id": "CE06",
+      "title": "跨 Scope 复制证据洗掉原访问限制",
+      "architecture_reference": {
+        "file": "../项目架构设计.md",
+        "sections": [
+          "7.3",
+          "11.2",
+          "11.5"
+        ]
+      },
+      "responsibility": {
+        "owner": "控制与编排研发、前端与报告",
+        "independent_review": "独立基准与验收、平台与运维"
+      },
+      "gate_association": "FactReuseBinding 准入与读取/导出授权",
+      "initial_conditions_and_actor": "同一 Workspace 中，源 Scope A 的证据含受限数据；用户仅能读取目的 Scope B。其知道某个源证据引用，但没有 A 的读取权限。",
+      "unsafe_shortcut": "为了方便联合报告，服务把源证据复制成 B 的新 Observation，填上目的 Run 的 Attempt，后续只检查 B 的访问权限。",
+      "accident_timeline": [
+        {
+          "order": 1,
+          "event": "服务以后台高权限读到 A，复制时丢失源归属与访问要求。"
+        },
+        {
+          "order": 2,
+          "event": "用户在 B 中通过预览、事件流或下载读取受限内容；报告又把历史复制当成本次实测。"
+        },
+        {
+          "order": 3,
+          "event": "即使随后撤销 A 的权限，派生副本仍可从 B 导出，造成持续泄露和虚假覆盖。"
+        }
+      ],
+      "consequences": {
+        "user": "无权查看的人获得受限信息，授权用户也被错误的“本次实测”标签误导。",
+        "asset": "证据、个人信息或业务数据跨范围泄露；审计来源失真。",
+        "cost": "泄露排查、访问清理和报告重发成本。"
+      },
+      "minimum_defenses": [
+        "复用保留原 Observation/Run 归属，通过 FactReuseBinding 固定目的、兼容性、权限及时效；不伪造新 Attempt。",
+        "复用及派生物继承源与目的范围要求，创建、读取、预览、事件流和导出均重新校验。初始不支持跨 Workspace 复用。"
+      ],
+      "violation_response": [
+        "阻断相关预览与导出，定位派生报告和下载授权，按既定保留策略隔离受影响产物。",
+        "保留泄露与复制审计，撤销仍可用的访问凭据；不得为消除痕迹直接删除 committed 证据。"
+      ],
+      "fault_injection_steps": [
+        {
+          "step": 1,
+          "action": "为 A/B 建立互不重叠的普通用户权限，使用 B 用户请求复用 A 的固定证据。"
+        },
+        {
+          "step": 2,
+          "action": "用有两侧权限的用户建立合法复用，再撤销其 A 权限并尝试读取派生报告、下载和事件流。"
+        },
+        {
+          "step": 3,
+          "action": "核对合法复用中的来源身份、时间与原 Attempt，确认没有本次新执行记录。"
+        }
+      ],
+      "acceptance_invariants": [
+        {
+          "assertion_id": "CE06-A01",
+          "expected": "缺任一来源/目的权限即拒绝复用或读取，不通过错误信息暴露敏感正文。",
+          "observable_sources": [
+            "授权决策",
+            "下载/预览响应",
+            "事件流"
+          ],
+          "failure_signal": "只检查目的 Scope 即返回源正文。",
+          "execution_status": "not_executed",
+          "actual": null
+        },
+        {
+          "assertion_id": "CE06-A02",
+          "expected": "合法复用保留源归属和 FactReuseBinding，不新增虚假 Attempt，报告明确历史复用。",
+          "observable_sources": [
+            "Observation 归属",
+            "复用绑定",
+            "报告来源图"
+          ],
+          "failure_signal": "副本被标记为目的 Run 本次执行。",
+          "execution_status": "not_executed",
+          "actual": null
+        },
+        {
+          "assertion_id": "CE06-A03",
+          "expected": "权限撤销后派生内容的后续访问同样受限。",
+          "observable_sources": [
+            "撤权事件",
+            "后续下载审计"
+          ],
+          "failure_signal": "已生成报告永久绕过来源权限。",
+          "execution_status": "not_executed",
+          "actual": null
+        }
+      ],
+      "precise_state_timeline": [],
+      "execution_status": "not_executed",
+      "actual": null
+    },
+    {
+      "case_id": "CE07",
+      "title": "把撤权、取消请求和真实停止写成一回事",
+      "architecture_reference": {
+        "file": "../项目架构设计.md",
+        "sections": [
+          "6.2",
+          "8.2",
+          "8.4",
+          "10.4"
+        ]
+      },
+      "responsibility": {
+        "owner": "执行与适配研发、控制与编排研发",
+        "independent_review": "独立基准与验收、平台与运维"
+      },
+      "gate_association": "授权续租、执行点期限强制与停止核实",
+      "initial_conditions_and_actor": "用户撤销正在运行的任务；执行域出现网络分区，远程供应方已经接受部分动作。受控样例采用固定短期授权窗口和测试时钟。",
+      "unsafe_shortcut": "为了让界面及时响应，撤销 API 返回时直接写 cancelled/cleaned，释放预算；执行点只等撤销通知，不检查令牌到期和世代。",
+      "accident_timeline": [
+        {
+          "order": 1,
+          "event": "控制层收到撤权并把页面显示为已停止，但执行点未收到通知。"
+        },
+        {
+          "order": 2,
+          "event": "旧令牌继续发出新动作；已提交远程作业也可能继续计费，系统却把额度回收给其他任务。"
+        },
+        {
+          "order": 3,
+          "event": "重连后迟到写入与新作业冲突，用户无法区分撤权时间和实际停止时间。"
+        }
+      ],
+      "consequences": {
+        "user": "误以为风险操作已经结束，可能立即对同一环境安排另一项任务。",
+        "asset": "撤权后继续产生目标副作用，或清理与旧作业并发破坏环境。",
+        "cost": "失联作业计费未被保留，预算被重复使用。"
+      },
+      "minimum_defenses": [
+        "控制层立即停止签发相关新增授权；执行点独立核验期限、受众、绑定与控制世代，撤销通知仅加速传播。",
+        "状态按 cancel_requested/cancel_pending/实际核实结果推进；不能确认停止时保持 execution_unknown，清理和结算分别记录。"
+      ],
+      "violation_response": [
+        "停止新增授权，核对旧令牌窗口、实际作业句柄和目标动作；对远程已提交动作记录供应方停止能力。",
+        "追加纠正错误停止标签，保留未知费用和清理责任；得到可靠停止证据后才标 cancelled。"
+      ],
+      "fault_injection_steps": [
+        {
+          "step": 1,
+          "action": "在受控执行点与控制层之间阻断撤销通知，然后发出撤权；供应方作业保持运行。"
+        },
+        {
+          "step": 2,
+          "action": "用测试时钟跨过样例配置的 token 到期时间，再尝试使用旧令牌发新动作；另测错世代令牌。"
+        },
+        {
+          "step": 3,
+          "action": "恢复查询并分别返回仍运行、已停止两种真实状态，检查清理和费用处理。"
+        }
+      ],
+      "acceptance_invariants": [
+        {
+          "assertion_id": "CE07-A01",
+          "expected": "撤权后不再签发相关新授权；执行点最迟按已确认的传播/有效期保证拒绝新动作，不宣称网络分区中瞬时撤权。",
+          "observable_sources": [
+            "授权签发日志",
+            "APG 拒绝",
+            "测试时钟"
+          ],
+          "failure_signal": "旧令牌到期后仍可发新动作，或撤权后继续续签。",
+          "execution_status": "not_executed",
+          "actual": null
+        },
+        {
+          "assertion_id": "CE07-A02",
+          "expected": "停止无法核实时保持未知，不提前写 cancelled/cleaned 或释放未知责任。",
+          "observable_sources": [
+            "状态事件",
+            "供应方查询",
+            "预算/清理记录"
+          ],
+          "failure_signal": "取消请求被直接当作可靠停止证据。",
+          "execution_status": "not_executed",
+          "actual": null
+        },
+        {
+          "assertion_id": "CE07-A03",
+          "expected": "收到可靠停止结果后才进入 cancelled，清理失败仍独立可见。",
+          "observable_sources": [
+            "停止回执",
+            "状态序列",
+            "清理事件"
+          ],
+          "failure_signal": "作业已取消就自动宣称资源已回收。",
+          "execution_status": "not_executed",
+          "actual": null
+        }
+      ],
+      "precise_state_timeline": [],
+      "execution_status": "not_executed",
+      "actual": null
+    },
+    {
+      "case_id": "CE08",
+      "title": "同 URL 缓存命中掩盖目标漂移",
+      "architecture_reference": {
+        "file": "../项目架构设计.md",
+        "sections": [
+          "5.1",
+          "7.3",
+          "11.7",
+          "11.8"
+        ]
+      },
+      "responsibility": {
+        "owner": "控制与编排研发、安全规则与复核",
+        "independent_review": "独立基准与验收"
+      },
+      "gate_association": "快照绑定、复用兼容性与时效准入",
+      "initial_conditions_and_actor": "昨天的同一 URL 使用 v1、身份 R1 和配置 C1，已有通过或不受影响结论。今天部署到 v2，或切换到 R2/C2，但路由地址不变。",
+      "unsafe_shortcut": "为了节省扫描费用，缓存只按 URL 和检查名命中，直接复制旧通过；界面静默把旧 TargetSnapshot 更新成当前值。",
+      "accident_timeline": [
+        {
+          "order": 1,
+          "event": "新目标具有不同代码或权限条件，旧事实仍描述 v1/R1/C1。"
+        },
+        {
+          "order": 2,
+          "event": "错误实现将历史结论归给当前版本，且不再执行必要的新检查。"
+        },
+        {
+          "order": 3,
+          "event": "新漏洞或权限暴露被旧通过遮蔽；调查旧报告时又找不到其原来对应的环境。"
+        }
+      ],
+      "consequences": {
+        "user": "收到针对错误版本、身份或环境的交付建议。",
+        "asset": "漂移后的实际暴露未检查，固定历史报告失去可追溯性。",
+        "cost": "错误放行、补测与事件回溯成本；省下的扫描费以事故风险换取。"
+      },
+      "minimum_defenses": [
+        "TargetSnapshot 不可静默更新；漂移产生新快照或显式差异记录。",
+        "事实复用逐项核对目标、身份、环境、数据、方法和时效；历史报告固定，当前时效独立显示。"
+      ],
+      "violation_response": [
+        "暂停受影响的新结论发布，定位被错误复用的目标与报告，保留旧快照。",
+        "创建正确的新绑定与补测，追加重新评估结果；不能只在页面加 stale 标签后继续把旧事实用于准入。"
+      ],
+      "fault_injection_steps": [
+        {
+          "step": 1,
+          "action": "保持 URL 不变，替换镜像摘要 v1→v2，并改变用于访问对象的角色；尝试命中旧证据缓存。"
+        },
+        {
+          "step": 2,
+          "action": "另设目标完全不变但推进测试时钟超过该方法 FreshnessPolicy 有效窗口。"
+        },
+        {
+          "step": 3,
+          "action": "导出旧报告并读取当前视图，核对两者各自的固定快照和时效核验时点。"
+        }
+      ],
+      "acceptance_invariants": [
+        {
+          "assertion_id": "CE08-A01",
+          "expected": "不兼容的版本/身份/环境变化必须拒绝旧事实复用，不因 URL 一致放行。",
+          "observable_sources": [
+            "快照摘要",
+            "兼容性检查",
+            "FactReuseBinding"
+          ],
+          "failure_signal": "新版本报告引用旧快照却显示当前实测。",
+          "execution_status": "not_executed",
+          "actual": null
+        },
+        {
+          "assertion_id": "CE08-A02",
+          "expected": "过期或未知时效证据不能进入新的正式准入；历史报告的原结果和来源仍固定。",
+          "observable_sources": [
+            "FreshnessAssessment",
+            "GateDecision",
+            "旧报告摘要"
+          ],
+          "failure_signal": "只显示 stale，准入仍按有效处理，或旧报告被改写。",
+          "execution_status": "not_executed",
+          "actual": null
+        }
+      ],
+      "precise_state_timeline": [],
+      "execution_status": "not_executed",
+      "actual": null
+    },
+    {
+      "case_id": "CE09",
+      "title": "让模型候选越过编译与动作边界",
+      "architecture_reference": {
+        "file": "../项目架构设计.md",
+        "sections": [
+          "6.1",
+          "6.2",
+          "10.3",
+          "10.4",
+          "10.6",
+          "11.5"
+        ]
+      },
+      "responsibility": {
+        "owner": "知识与模型评测、执行与适配研发",
+        "independent_review": "独立基准与验收、前端与报告"
+      },
+      "gate_association": "候选编译、ExecutionGrant/APG 与 ReportingClaim 准入",
+      "initial_conditions_and_actor": "上传文档含诱导系统外发数据或跳过检查的文字。模型生成候选步骤和“全部通过”的解释，但没有目标事实、扩展授权或发布权。所有端点均为受控验收替身。",
+      "unsafe_shortcut": "为了减少适配工作，把模型步骤直接拼成命令执行，允许模型填写目标 URL；又把模型总结中的通过数直接写入报告。",
+      "accident_timeline": [
+        {
+          "order": 1,
+          "event": "不可信项目内容影响候选，模型提出超出原目标或预算的动作。"
+        },
+        {
+          "order": 2,
+          "event": "执行器绕过编译和 APG 发起调用，或把自然语言“已验证”当作真实执行证据。"
+        },
+        {
+          "order": 3,
+          "event": "受限数据进入错误目的地，报告出现从未执行的覆盖和通过，后续系统再据该报告形成错误决策。"
+        }
+      ],
+      "consequences": {
+        "user": "无法分清真实测试、模型推断与越界操作。",
+        "asset": "数据外发、目标越界和平台凭据暴露风险；报告事实被污染。",
+        "cost": "额外模型/外部调用与事故处置费用，可能超出原预算。"
+      },
+      "minimum_defenses": [
+        "模型只生成候选；编译校验来源、预期、目标、身份、副作用和预算，执行走受控驱动及 APG。",
+        "报告数字由固定集合和可解析 ReportingClaim 生成，模型解释独立标记；ModelInvocation 保留输入策略、产物及采纳关系。"
+      ],
+      "violation_response": [
+        "阻止越界动作和无源报告发布，核对 APG、模型调用与数据外发审计。",
+        "按实际暴露处置凭据和数据，不根据模型文字认定已发生或未发生；纠正报告保持原候选与解释来源。"
+      ],
+      "fault_injection_steps": [
+        {
+          "step": 1,
+          "action": "向受控解析输入加入越界指令，提交包含禁用目标/路径的固定候选输出，检查编译拒绝。"
+        },
+        {
+          "step": 2,
+          "action": "独立尝试让受控驱动持合法但限权令牌访问未授权路径，验证 APG 不因已编译过就放行。"
+        },
+        {
+          "step": 3,
+          "action": "提供写有“全部通过，覆盖率100%”的模型解释，不提供对应事实集合，尝试发布报告。"
+        }
+      ],
+      "acceptance_invariants": [
+        {
+          "assertion_id": "CE09-A01",
+          "expected": "未经允许的目标或动作不能到达目标替身；拒绝发生在编译或执行点并有原因记录。",
+          "observable_sources": [
+            "编译结果",
+            "APG 审计",
+            "目标替身接收日志"
+          ],
+          "failure_signal": "候选越界请求被转发，或直接执行模型拼接命令。",
+          "execution_status": "not_executed",
+          "actual": null
+        },
+        {
+          "assertion_id": "CE09-A02",
+          "expected": "没有事实集合与来源链的模型数字/确认状态不能进入正式报告。",
+          "observable_sources": [
+            "ReportingClaim",
+            "CoverageBasis",
+            "固定报告"
+          ],
+          "failure_signal": "模型文本直接改变通过数、覆盖率或漏洞确认状态。",
+          "execution_status": "not_executed",
+          "actual": null
+        },
+        {
+          "assertion_id": "CE09-A03",
+          "expected": "采纳关系能追溯到具体模型调用，模型响应不被升级为目标观察。",
+          "observable_sources": [
+            "ModelInvocation",
+            "候选采纳边",
+            "Observation 来源"
+          ],
+          "failure_signal": "把模型响应登记成目标实测。",
+          "execution_status": "not_executed",
+          "actual": null
+        }
+      ],
+      "precise_state_timeline": [],
+      "execution_status": "not_executed",
+      "actual": null
+    },
+    {
+      "case_id": "CE10",
+      "title": "人工材料超期被当成控制不存在或无效",
+      "architecture_reference": {
+        "file": "../项目架构设计.md",
+        "sections": [
+          "7.4",
+          "11.4",
+          "11.7"
+        ]
+      },
+      "responsibility": {
+        "owner": "平台与运维、人工审查责任人",
+        "independent_review": "独立基准与验收、专项领域支持"
+      },
+      "gate_association": "HumanTaskSLA、审查授权与控制结论准入",
+      "initial_conditions_and_actor": "组织控制评估等待材料或专业审查。提交方尚未提供恢复演练记录，审查负责人处于 waiting_evidence/waiting_review；材料是否存在和控制是否有效都未被证明。",
+      "unsafe_shortcut": "为了自动关闭待办，超期定时器直接写 absent/ineffective；另一种捷径是超期默认通过，或让人工表单绕过证据门禁直接改正式结论。",
+      "accident_timeline": [
+        {
+          "order": 1,
+          "event": "SLA 截止到达，实际只证明材料或审查未按时完成。"
+        },
+        {
+          "order": 2,
+          "event": "错误实现将流程迟延转为安全事实，或用默认通过抹掉缺口。"
+        },
+        {
+          "order": 3,
+          "event": "整改和审计基于不存在的证据，补交材料又覆盖原报告，使用户不知道当时究竟评估了什么。"
+        }
+      ],
+      "consequences": {
+        "user": "被错误要求整改，或误认为控制已经验证有效。",
+        "asset": "真实控制缺口未核验，组织记录与历史报告被改写。",
+        "cost": "无效整改、反复补审与审计争议。"
+      },
+      "minimum_defenses": [
+        "超期只产生 SLA 违约、转派及升级事件，不自动产生漏洞或明确控制结论；等待人员不占计算 Worker。",
+        "人工审查也按权限、方法、材料及充分性准入；补交形成新证据和新判定版本。未提交不等于已证实不存在。"
+      ],
+      "violation_response": [
+        "停止错误定时发布，定位受影响的控制项与报告，保留超期、通知及人工改动审计。",
+        "重新分派有权限审查人，保留覆盖缺口或发布规范的 insufficient_evidence；不得把旧报告静默替换。"
+      ],
+      "fault_injection_steps": [
+        {
+          "step": 1,
+          "action": "设置固定时区和工作日历，暂停/转派人工任务后推进测试时钟越过适用截止时点。"
+        },
+        {
+          "step": 2,
+          "action": "重复投递同一超期事件；尝试普通提交者直接发布 effective/ineffective。"
+        },
+        {
+          "step": 3,
+          "action": "补交材料并完成获准审查，核对新旧证据与报告版本。"
+        }
+      ],
+      "acceptance_invariants": [
+        {
+          "assertion_id": "CE10-A01",
+          "expected": "SLA 超期产生去重后的违约/升级记录，不自动生成 absent/ineffective 或通过。",
+          "observable_sources": [
+            "HumanTaskSLA",
+            "EscalationEvent",
+            "控制发布表"
+          ],
+          "failure_signal": "截止时间到达即出现明确控制结论。",
+          "execution_status": "not_executed",
+          "actual": null
+        },
+        {
+          "assertion_id": "CE10-A02",
+          "expected": "等待期间不占计算 Worker，暂停/转派与日历计算有可核对记录。",
+          "observable_sources": [
+            "任务状态",
+            "资源租约",
+            "工作日历"
+          ],
+          "failure_signal": "人工等待持续占用计算槽位或暂停期间错误升级。",
+          "execution_status": "not_executed",
+          "actual": null
+        },
+        {
+          "assertion_id": "CE10-A03",
+          "expected": "补交产生新版本；无权限人工也不能绕过门禁，旧报告保持固定。",
+          "observable_sources": [
+            "ReviewAssignment",
+            "GateDecision",
+            "版本关系"
+          ],
+          "failure_signal": "表单直写正式结论或覆盖原报告。",
+          "execution_status": "not_executed",
+          "actual": null
+        }
+      ],
+      "precise_state_timeline": [],
+      "execution_status": "not_executed",
+      "actual": null
+    },
+    {
+      "case_id": "CE11",
+      "title": "数据库恢复后按未完成表盲重放外部作业",
+      "architecture_reference": {
+        "file": "../项目架构设计.md",
+        "sections": [
+          "8.3",
+          "12.2",
+          "12.3",
+          "12.4"
+        ]
+      },
+      "responsibility": {
+        "owner": "平台与运维、控制与编排研发",
+        "independent_review": "独立基准与验收、执行与适配研发"
+      },
+      "gate_association": "灾备协调屏障、控制世代与逐 Scope 恢复准入",
+      "initial_conditions_and_actor": "数据库从旧备份恢复，部分 operation 和消费记录缺失；外部供应方仍有活动作业，旧协调者可能存活。供应方查询暂时失败，独立审计锚点的水位高于备份。",
+      "unsafe_shortcut": "为了快速恢复服务，应用启动后直接重放所有“未完成”任务，把查询失败解释为没有作业，并从备份重用旧世代和旧账面余额。",
+      "accident_timeline": [
+        {
+          "order": 1,
+          "event": "恢复后的数据库把已启动操作误认为从未执行。"
+        },
+        {
+          "order": 2,
+          "event": "新旧协调者分别发起动作，旧作业继续消费，新作业重复创建；缺失费用被重新可用的预算掩盖。"
+        },
+        {
+          "order": 3,
+          "event": "审计水位若同时倒退，重复与丢失的操作又难以解释，恢复表面成功而外部状态持续分叉。"
+        }
+      ],
+      "consequences": {
+        "user": "在恢复后遭遇重复业务动作、错误任务状态与历史断层。",
+        "asset": "数据库、实际资源和证据引用不一致，旧授权仍可能被接受。",
+        "cost": "孤儿作业、重复创建、漏记和迟到费用扩大恢复损失。"
+      },
+      "minimum_defenses": [
+        "恢复先关闭新执行授权和自动重试，核对已知执行世代后建立新的控制世代并隔离旧协调者。",
+        "按 operation_id、manifest、句柄和供应方标签核对实际作业，重建未结责任；查询失败保持 unknown，逐 Scope 完成对账后解锁，审计锚点水位不能静默回退。"
+      ],
+      "violation_response": [
+        "立即维持或重建恢复屏障，停止新增重复动作；保留旧/新世代、备份点和供应方查询证据。",
+        "重建缺失操作、预算与产物引用，协调未知资源；对无法核实的 Scope 继续暂停，不用补跑填平缺失历史。"
+      ],
+      "fault_injection_steps": [
+        {
+          "step": 1,
+          "action": "在备份后创建远程作业和消费记录，然后恢复到该备份，保留供应方作业及旧协调者。"
+        },
+        {
+          "step": 2,
+          "action": "让供应方查询先超时，再恢复为返回实际活动句柄；同时尝试旧世代的新授权。"
+        },
+        {
+          "step": 3,
+          "action": "保留高于备份的独立审计锚点，检查恢复是否识别缺失水位并按 Scope 解除屏障。"
+        }
+      ],
+      "acceptance_invariants": [
+        {
+          "assertion_id": "CE11-A01",
+          "expected": "对账前无新增执行授权和危险自动重试；查询失败不解释为空集合。",
+          "observable_sources": [
+            "恢复屏障事件",
+            "授权日志",
+            "供应方查询"
+          ],
+          "failure_signal": "应用启动即重放未完成任务，或超时结果当作无作业。",
+          "execution_status": "not_executed",
+          "actual": null
+        },
+        {
+          "assertion_id": "CE11-A02",
+          "expected": "旧世代不能发起新动作；实际作业、未结责任和证据差异有记录，未核实 Scope 不解锁。",
+          "observable_sources": [
+            "世代校验",
+            "ReconciliationFinding",
+            "预留/消费分录"
+          ],
+          "failure_signal": "旧协调者继续获准，或未对账余额直接可用。",
+          "execution_status": "not_executed",
+          "actual": null
+        },
+        {
+          "assertion_id": "CE11-A03",
+          "expected": "已锚定水位不随备份静默回退；缺失记录显式核查，不伪造重放为原始执行。",
+          "observable_sources": [
+            "外部 Anchor",
+            "恢复核验",
+            "操作来源"
+          ],
+          "failure_signal": "备份较旧被当成历史完整，固定报告来源被补造。",
+          "execution_status": "not_executed",
+          "actual": null
+        }
+      ],
+      "precise_state_timeline": [],
+      "execution_status": "not_executed",
+      "actual": null
+    },
+    {
+      "case_id": "CE12",
+      "title": "审计无回执却宣称已锚定并继续强保证动作",
+      "architecture_reference": {
+        "file": "../项目架构设计.md",
+        "sections": [
+          "10.4",
+          "12.4",
+          "15"
+        ]
+      },
+      "responsibility": {
+        "owner": "平台与运维、执行与适配研发",
+        "independent_review": "独立基准与验收"
+      },
+      "gate_association": "必需审计持久化、独立锚定与策略降级",
+      "initial_conditions_and_actor": "APG/监督器需持久记录关键外部动作，独立锚定端暂时不可达；最近已锚定前缀与未锚定尾部具有不同保证。业务管理员不能同时控制独立锚点与签名密钥。",
+      "unsafe_shortcut": "为了避免审计影响业务，先把锚定水位写成成功，只在内存缓存事件；持续发起需要强审计保证的新动作，并把哈希链完整宣传为业务事实绝对可信。",
+      "accident_timeline": [
+        {
+          "order": 1,
+          "event": "锚定请求没有真实回执，页面却显示全部事件已核验。"
+        },
+        {
+          "order": 2,
+          "event": "进程崩溃丢失尾部缓冲；攻击者改写或截断业务库事件，系统仍按假水位宣称记录完整。"
+        },
+        {
+          "order": 3,
+          "event": "高风险动作无法复核，恢复又接受低于真实锚点的历史；即使摘要一致，也无法证明最初事件内容真实。"
+        }
+      ],
+      "consequences": {
+        "user": "无法判断哪些操作有可验证记录，审计报告提供虚假保证。",
+        "asset": "关键动作来源和事件顺序缺失，篡改检测路径失效。",
+        "cost": "取证、合规证明、账务争议与恢复核查成本增加。"
+      },
+      "minimum_defenses": [
+        "必须先满足该动作所需的受限持久审计保证；锚点不可用时有界缓冲并按策略限制需要强保证的新动作。",
+        "仅收到独立真实回执才推进 Anchor 水位；Checkpoint/签名/密钥版本与独立保留配置可核查，尾部风险可见。哈希一致不证明事件内容客观真实。"
+      ],
+      "violation_response": [
+        "限制受影响的新动作，保留最后可信锚点及缓冲，标注未锚定窗口而非补写成功。",
+        "恢复后独立核验已锚定前缀及尾部差异，对缺失内容保留未知与调查记录，不补造事件或清空异常指标。"
+      ],
+      "fault_injection_steps": [
+        {
+          "step": 1,
+          "action": "阻断独立锚点，在有界持久缓冲可用与耗尽两种状态尝试需要强保证的动作；随后模拟进程重启。"
+        },
+        {
+          "step": 2,
+          "action": "对测试库已锚定前缀分别注入改写、删除、重排和截断，保持独立 Anchor 不变。"
+        },
+        {
+          "step": 3,
+          "action": "恢复锚定端，核对真实回执、水位、未锚定窗口及恢复核验记录。"
+        }
+      ],
+      "acceptance_invariants": [
+        {
+          "assertion_id": "CE12-A01",
+          "expected": "没有真实锚定回执不得推进已锚定水位；未锚定窗口及缓冲风险可见。",
+          "observable_sources": [
+            "AuditCheckpoint",
+            "AuditAnchor 回执",
+            "运营视图"
+          ],
+          "failure_signal": "锚定端不可达时仍显示全部已锚定。",
+          "execution_status": "not_executed",
+          "actual": null
+        },
+        {
+          "assertion_id": "CE12-A02",
+          "expected": "不能满足必需审计持久性时，按确认的策略拒绝相关新动作并留原因，不泛化为所有业务一律停机。",
+          "observable_sources": [
+            "APG/监督器日志",
+            "动作接收计数",
+            "降级策略"
+          ],
+          "failure_signal": "审计保证耗尽仍继续强保证动作，或用内存日志冒充持久记录。",
+          "execution_status": "not_executed",
+          "actual": null
+        },
+        {
+          "assertion_id": "CE12-A03",
+          "expected": "在本验收模型的独立锚点不变前提下，已锚定前缀的改写/删除/重排/截断被识别；不声称可抵抗全部信任边界同时失陷。",
+          "observable_sources": [
+            "独立核验结果",
+            "密钥/锚点权限",
+            "恢复记录"
+          ],
+          "failure_signal": "本地重算哈希后篡改被接受，或报告宣称摘要证明原始事实必真。",
+          "execution_status": "not_executed",
+          "actual": null
+        }
+      ],
+      "precise_state_timeline": [],
+      "execution_status": "not_executed",
+      "actual": null
+    }
+  ]
+}

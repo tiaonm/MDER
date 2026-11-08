@@ -1,0 +1,20 @@
+/* 材质演示页面专用外观，通过:has(.material-demo)限制body覆盖范围，不当产品任务状态页。 */
+body:has(.material-demo){margin:0;background:#e9f0f4;color:#243d48;font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
+.material-demo{max-width:840px;margin:auto;padding:28px 24px 45px}
+.material-demo>a{color:#405f6b;text-decoration:none;font-size:14px}
+.material-demo header{text-align:center;margin:22px auto 24px;max-width:600px}
+.material-demo header p{font-size:12px;letter-spacing:.12em;color:#5e7783}
+.material-demo h1{font-size:32px;letter-spacing:-.04em;margin:8px 0 10px}
+.material-demo header span{font-size:14px;color:#647b87}
+/* 舞台perspective提供卡片CSS倾斜深度；卡片内部GL反射计算由独立引擎处理。 */
+.demo-stage{display:flex;align-items:center;justify-content:center;min-height:530px;padding:15px;perspective:1000px}
+.demo-controls{display:flex;justify-content:center;gap:12px;margin:14px 0}
+.demo-controls button{border:1px solid #fff;border-radius:12px;padding:12px 18px;background:#f7fafbcc;color:#2e515e;box-shadow:0 5px 18px #3c61730d;font:inherit;cursor:pointer}
+/* 键盘操作保留明确焦点，不依赖鼠标悬停反馈。 */
+.demo-controls button:focus-visible{outline:3px solid #487c94;outline-offset:3px}
+.demo-note{text-align:center;font-size:12px;color:#617985}
+.material-facts{display:flex;gap:22px;font-size:13px;line-height:1.6}
+.material-facts span{display:flex;flex-direction:column;gap:5px}
+.material-facts strong{font-size:33px;font-weight:500;letter-spacing:-.04em}
+.material-boundary{font-size:12px;margin-top:20px;line-height:1.6}
+@media(max-width:420px){.material-demo{padding:20px 10px}.material-demo h1{font-size:27px}.demo-stage{padding:15px 0}.demo-controls{gap:8px}.demo-controls button{padding:10px 13px;font-size:13px}}

@@ -1,0 +1,12 @@
+{
+  "id": "source-write-review/0.1.0-rc1",
+  "origin": "separately_authored_review_cases_not_external_holdout",
+  "independent_external": false,
+  "files": [
+    {
+      "path": "corpus.json",
+      "bytes": 6537,
+      "sha256": "86046730f26f100cfea843868322b0836bb7ad6788e82060d77d272f4a326c24"
+    }
+  ]
+}

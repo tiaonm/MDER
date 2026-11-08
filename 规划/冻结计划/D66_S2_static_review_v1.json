@@ -1,0 +1,176 @@
+{
+  "Docker_calls_tests_builds_services_or_models": 0,
+  "all_remaining_runtime_gates_passed": false,
+  "mode": "manual source and official interface review, not execution or tool self-check",
+  "official_sources": [
+    "https://docs.docker.com/reference/cli/docker/buildx/inspect/",
+    "https://docs.docker.com/reference/cli/docker/buildx/build/",
+    "https://docs.docker.com/reference/cli/docker/context/inspect/"
+  ],
+  "old_D65_failure_retained": true,
+  "rows": [
+    {
+      "author_action": "fixed in independent selected policy and bounded complete text projection",
+      "finding_or_contract": "D65 actual desktop-linux versus old hard-coded default",
+      "id": "R01",
+      "planned_cases": "a01-a14",
+      "remaining_limit": "fresh CLI and 32 methods not run",
+      "source_location": "adapter.py; collect_once.py:host_preflight",
+      "stage": "builder name/driver/node"
+    },
+    {
+      "author_action": "all Docker vectors scoped; inspect exact name; build same --builder",
+      "finding_or_contract": "old inspect and build both inherited global selection",
+      "id": "R02",
+      "planned_cases": "a15-a23",
+      "remaining_limit": "no global switch or create, actual compatibility not run",
+      "source_location": "adapter.py:native_argv/inspect_args/build_args",
+      "stage": "ambient context and builder drift"
+    },
+    {
+      "author_action": "strict text format version, real D65 raw replay and provenance authored",
+      "finding_or_contract": "official inspect interface specifies named text output; do not invent --format JSON",
+      "id": "R03",
+      "planned_cases": "a01-a14",
+      "remaining_limit": "unknown future layout rejected rather than guessed",
+      "source_location": "fixtures; adapter.py:builder_projection",
+      "stage": "inspect formatting capability"
+    },
+    {
+      "author_action": "per-resource observation persisted before threshold; strict mem/df projections",
+      "finding_or_contract": "old final preflight receipt existed only after all gates passed",
+      "id": "R04",
+      "planned_cases": "a24-a28",
+      "remaining_limit": "Windows4GiB/Linux2GiB/disk thresholds unchanged; current resource values unknown",
+      "source_location": "collect_once.py:host_resources; adapter.py:record_resource",
+      "stage": "resource failure evidence"
+    },
+    {
+      "author_action": "fixed references retained; only own host suites independently versioned",
+      "finding_or_contract": "B1/E1/D59 identities must not be redefined",
+      "id": "R05",
+      "planned_cases": "a31-a32",
+      "remaining_limit": "public100/engine80 IDs and expected sources remain original",
+      "source_location": "receipts.py:load_inputs; case_inventory.json",
+      "stage": "fixed inputs and original expected suites"
+    },
+    {
+      "author_action": "reused SHA/length/no-redirect/RECORD/notice gates",
+      "finding_or_contract": "two pinned hosts/artifacts, no extras or dependency resolution",
+      "id": "R06",
+      "planned_cases": "original runtime gates retained",
+      "remaining_limit": "no wheel downloaded or license acceptance claimed",
+      "source_location": "collect_once.py:acquire_wheel/inspect_wheel",
+      "stage": "wheel acquisition and exact bytes"
+    },
+    {
+      "author_action": "reused exact one pull at most and pinned config/amd64 checks",
+      "finding_or_contract": "cache miss is not any CLI error",
+      "id": "R07",
+      "planned_cases": "original runtime gates retained",
+      "remaining_limit": "compressed material budget retained; complete Docker transport unknown",
+      "source_location": "collect_once.py:materialize",
+      "stage": "base acquisition"
+    },
+    {
+      "author_action": "versioned v2 sources and new author JSON selected; old fixed materials retained",
+      "finding_or_contract": "copy exact selected members, not entire workspace",
+      "id": "R08",
+      "planned_cases": "a31-a32",
+      "remaining_limit": "no E2 work, host env, credentials or unrelated runtime included",
+      "source_location": "collect_once.py:context_inputs; receipts.py:load_author",
+      "stage": "minimal build context"
+    },
+    {
+      "author_action": "new recipe entrypoint v2, pinned FROM/lock, explicit builder and old bounds",
+      "finding_or_contract": "one explicit selected existing builder; offline RUN dependencies",
+      "id": "R09",
+      "planned_cases": "a20/a31",
+      "remaining_limit": "actual build output, iid and metadata remain unverified",
+      "source_location": "Dockerfile; collect_once.py:materialize",
+      "stage": "build recipe and output"
+    },
+    {
+      "author_action": "retained config/hash/diffID/bounded archive gates without claiming modern format compatibility",
+      "finding_or_contract": "loaded image config and actual saved layer bytes must close",
+      "id": "R10",
+      "planned_cases": "original runtime gates retained",
+      "remaining_limit": "actual archive format/layer encoding needs first real archive; unsupported format stops",
+      "source_location": "collect_once.py:archive_identity",
+      "stage": "image/archive identity"
+    },
+    {
+      "author_action": "retained exact ABI13-15/15 and nonroot/readonly/cgroup observations",
+      "finding_or_contract": "native wheel versions, ABI and actual cgroups/uid must be read",
+      "id": "R11",
+      "planned_cases": "original runtime gates retained",
+      "remaining_limit": "no actual vendor import/native parse or isolation acceptance",
+      "source_location": "collect_once.py:worker_main/isolation/abi_facts",
+      "stage": "ABI and isolation"
+    },
+    {
+      "author_action": "actual CPython/vendor/dpkg/copyright evidence and missing-stop policy retained",
+      "finding_or_contract": "source notices do not replace installed originals",
+      "id": "R12",
+      "planned_cases": "original runtime gates retained",
+      "remaining_limit": "actual installed notices may be incomplete, no fabricated legal/SBOM pass",
+      "source_location": "collect_once.py:abi_facts; NOTICE_SCOPE.md",
+      "stage": "actual license coverage"
+    },
+    {
+      "author_action": "existing ownership/config/stop/wait/rm/absence gates retained",
+      "finding_or_contract": "original CID/labels/image and actual exit/removal only",
+      "id": "R13",
+      "planned_cases": "H01-H08 separately; original gates",
+      "remaining_limit": "no container created, cleanup not applicable this author round",
+      "source_location": "collect_once.py:container_once",
+      "stage": "owned container lifecycle"
+    },
+    {
+      "author_action": "shared strict operation decoding used by saved-run replay",
+      "finding_or_contract": "new --context prefix breaks old argv fixed-index recognition",
+      "id": "R14",
+      "planned_cases": "a22-a23",
+      "remaining_limit": "unscoped or foreign context source cannot silently count as new-parent evidence",
+      "source_location": "adapter.py:command_operation; collect_once.py:verify_saved_run",
+      "stage": "scoped prefix and parent replay"
+    },
+    {
+      "author_action": "shared scoped operation decoding used by cleanup_unknown; attempted calls recorded",
+      "finding_or_contract": "lost create response and timed-out build/pull remain uncertain",
+      "id": "R15",
+      "planned_cases": "a29-a30",
+      "remaining_limit": "a killed CLI is not daemon completion; no broader cleanup",
+      "source_location": "adapter.py:cleanup_unknown; collect_once.py:host_main",
+      "stage": "unknown resource/daemon responsibility"
+    },
+    {
+      "author_action": "same 5 Docker preflight calls; normal cached16/pull18, bounded described failure tail at most22; hard cap24 retained",
+      "finding_or_contract": "selected context must not add unbounded discovery or retries",
+      "id": "R16",
+      "planned_cases": "a27 plus retained runtime counter",
+      "remaining_limit": "counts are static branch accounting, not execution performance or all external daemon behavior",
+      "source_location": "profile.json; Docker/ProcessRunner/container_once",
+      "stage": "command and time budgets"
+    },
+    {
+      "author_action": "host entry rejects empty/redirected LOCALAPPDATA; no startup fallback",
+      "finding_or_contract": "D64 host installation visibility lesson",
+      "id": "R17",
+      "planned_cases": "entry guard authored",
+      "remaining_limit": "OS may block before script; such block is not a passed script negative test",
+      "source_location": "collect_once.py:host_main",
+      "stage": "real host versus redirected view"
+    },
+    {
+      "author_action": "keep actual df read and fail; do not guess another path, boot another environment or lower thresholds",
+      "finding_or_contract": "DockerRootDir may not be visible in existing distribution namespace",
+      "id": "R18",
+      "planned_cases": "a24-a28 for projections only",
+      "remaining_limit": "current filesystem visibility, available RAM and disk must still be observed in S2",
+      "source_location": "collect_once.py:host_resources",
+      "stage": "WSL namespace and physical resources"
+    }
+  ],
+  "schema": "d66-manual-source-review/1"
+}

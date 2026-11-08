@@ -1,0 +1,123 @@
+{
+  "CLI_argv_contract": [
+    "scan",
+    "--oss-only",
+    "--strict",
+    "--config=<fixed-six-metachecks-local>",
+    "--json",
+    "--metrics=off",
+    "--disable-version-check",
+    "--disable-nosem",
+    "--no-git-ignore",
+    "--no-rewrite-rule-ids",
+    "--x-ignore-semgrepignore-files",
+    "--jobs=1",
+    "<explicit exact 15 YAML paths, no dot/glob/directory/auto/registry>"
+  ],
+  "actual_new_YAML_sha256": null,
+  "actual_new_tool_code_sha256": null,
+  "all_current_execution_budgets_zero": true,
+  "capacity_plan_unrelated_and_not_approved": true,
+  "commands_run_order": "after confirmed actual binding and engineering32 pass: exact-source/schema/YAML identity preflight, 3 normal direct checks, 13 expected parser rejections, 1 meta source-scan; fail/unknown immediately stops remaining steps; intended matching parser rejections are controls, not operational failure",
+  "confirmed_defect": "D46 verdict ignores native no-valid-YAML evidence and treats exit0 plus empty arrays as full validation. Preserve original passed=true and D47 final false separately.",
+  "coverage_limits": "tool-config grammar and six-lint activation only; no proof all dataflow branches, real-project vulnerability detection, 24-model accuracy or original FN repair. Main/probe/fixture counts are separate.",
+  "engineering_cases": {
+    "bytes": 6807,
+    "path": "规划/冻结计划/D48_offline_A1_engineering_cases_v1.json",
+    "sha256": "700148d84d019a1eafba013ff969cc73c75d5954a7e58587af4872764d360031"
+  },
+  "evidence_requirements": [
+    "per-command intent, bound argv, byte digests, native stdout and stderr including expected errors, native codes and untruncated capture",
+    "per-file mapping and both-loader typed equality; no projected digest supplied from an expectation",
+    "native per-rule probe rejection identity/path, meta matched pair/span set and actual scanned target paths; cannot substitute request manifest counts",
+    "whole-resource original full ID/exit/removal/absence and bounded helper release; unknown responsibility blocks acceptance",
+    "engineering JUnit separate from real A1 component receipts; parser controls and meta fixtures never counted as user project tests",
+    "old owner true and D47 final false retained, new method verdict separate; no legacy ledger deletion or result correction in place"
+  ],
+  "execution_authorized": false,
+  "fixed_engine_image": "semgrep/semgrep@sha256:cab19964e6c93019934252a9cd591d9b27df1e5b5d1734b26f4069ae51c295f8",
+  "gates": [
+    {
+      "id": "I",
+      "meaning": "approve D48 plan for implementation only; no execution",
+      "status": "awaiting user confirmation"
+    },
+    {
+      "id": "II",
+      "meaning": "implement new version and materialize inputs, pin diagnostics/serializer and actual artifact hashes; unresolved witness/interface blocks freeze",
+      "status": "not reached"
+    },
+    {
+      "id": "III",
+      "meaning": "user confirms actual executable artifact binding and proposed new budget; engineering32 first; only after pass run one admitted A1 method with <=17 commands",
+      "status": "not authorized"
+    },
+    {
+      "id": "IV",
+      "meaning": "report native originals/final adjudication/cleanup; A2 remains closed until real accepted A1 and separate A2 plan/binding/confirmation",
+      "status": "not authorized"
+    }
+  ],
+  "id": "d48-offline-a1-revision/v1",
+  "implementation_complete": false,
+  "implementation_outputs_to_freeze": [
+    "new owner/inner/mapping/verdict code under a new versioned namespace; do not patch D46 tools",
+    "32 engineering test implementations and fixtures",
+    "serializer exact distribution/version and file hashes",
+    "3 normal YAML projections, 13 exactly-one-leaf parser probes, 12 meta controls; exact bytes/SHA256/typed-tree identities and line ranges",
+    "fixed-version native diagnostic field/type/exit mapping and CLI argv/output contract; missing native IDs/paths cannot be filled from local labels",
+    "new input lock/profile/budget/append-only ledger contract and receipt-to-final-verdict consumer; old D47 verdict remains fail",
+    "actual executable artifact binding including transitive helpers, dependency/license provenance, old failure replay refs and D47 parent result"
+  ],
+  "input_filter_cause": "JSON filenames are the leading hypothesis, not a source-confirmed root cause; revised acceptance must independently prove real processing rather than rely on that hypothesis.",
+  "mapping": {
+    "bytes": 26070,
+    "path": "规划/冻结计划/D48_offline_A1_input_mapping_v1.json",
+    "sha256": "91950cfddcb4bb9c60f5a6b0575e601abdd05f05dd3add51c66258474852eeed"
+  },
+  "metacheck_processing_proof": "one fixed-CE CLI source scan with unchanged six metachecks on explicit 3 normal projections+12 good/bad tool-YAML fixtures; native JSON scanned set exactly all 15 and expected six (metacheck_id,bad_fixture_path) pairs nonempty, each at least one raw occurrence with valid span. Good and normal targets have zero findings; no other pair, error, skip or missing original allowed.",
+  "new_container_profile": "security-offline-rule-validation/v2",
+  "new_method_version": "offline-a1/0.2.0-rc1",
+  "no_vacuous_success": "owner cannot trust inner passed flag; final consumer rebuilds verdict from losslessly captured native originals, all 3/13/6/15 evidence sets, binding/run IDs, budget and full cleanup. Any conflict fails closed.",
+  "normal_native_contract": "one check_rules call per normal .yaml config with fixed six metachecks, full-schema and typed equivalence first; exit0, complete output, no errors/findings/skip/ERROR/fatal/no-valid-input diagnostics; all originals remain immutable",
+  "old_method_preserved": "d46-offline-a1/0.1.0-rc1",
+  "platform_source_version_unchanged": "0.25.0rc2",
+  "proposed_budget": {
+    "A0_runs_max": 0,
+    "A1_admission_max": 1,
+    "A1_container_create_start_max": 1,
+    "A1_top_level_method_runs_max": 1,
+    "A2_runs_max": 0,
+    "CLI_internal_process_count": "not represented by 17; fixed CLI may create its own core/schema children; constrained by same 128 PID/2CPU/1536MiB profile, 60s CLI and 240s inner wall limit; record observable child/argv diagnostics without inventing a count",
+    "CLI_timeout_seconds": 60,
+    "SQL16_max": 0,
+    "approved": false,
+    "automatic_retries": 0,
+    "builds_max": 0,
+    "capacity_actions_max": 0,
+    "direct_check_rules_normal_max": 3,
+    "direct_check_rules_probe_max": 13,
+    "direct_command_timeout_seconds": 10,
+    "engineering28_capacity8_rerun_max": 0,
+    "engineering_cases_expected": 32,
+    "engineering_engine_calls_max": 0,
+    "engineering_suite_runs_max": 1,
+    "host_evidence_budget_bytes": 201326592,
+    "inner_total_seconds_max": 240,
+    "metacheck_CLI_source_scan_max": 1,
+    "minimum_free_host_bytes": 536870912,
+    "network_pull_max": 0,
+    "original28_regression_max": 0,
+    "outer_attach_timeout_seconds": 300,
+    "platform_start_stop_max": 0,
+    "special_lifecycle_max": 0,
+    "target_starts_max": 0,
+    "top_level_tool_command_max": 17,
+    "upstream8_max": 0
+  },
+  "reason_no_actual_implementation_hash": "D48 is plan freeze only; next implementation must supply actual byte hashes and ask confirmation before any execution",
+  "rule_processing_proof": "thirteen derived exactly-one-pattern-leaf-invalid companions, one per original rule ID; same fixed core/parser path must return the expected structured parser/invalid-pattern rejection with native rule ID and probe path. Generic stderr/timeout/nonzero exit or local expected labels alone are insufficient. All 13 required.",
+  "runtime_profile": "same fixed image, network none, read-only root and staged inputs, UID65532, cap-drop ALL/no-new-privileges, 2CPU/1536MiB/128PID, tmpfs256MiB noexec, no ports/socket, pull never, no platform/target action",
+  "schema": "d48-offline-a1-revision-plan/v1",
+  "status": "frozen_plan_only_pending_confirmation"
+}

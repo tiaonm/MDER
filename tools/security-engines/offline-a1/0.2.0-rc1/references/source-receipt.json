@@ -1,0 +1,8 @@
+{
+  "url": "https://raw.githubusercontent.com/semgrep/semgrep/v1.179.0/cli/src/semgrep/semgrep_interfaces/semgrep_output_v1.py",
+  "bytes": 502534,
+  "sha256": "a82a43a19017cf8708f7d2646437bb04e34cc994a73743d0957c93e7876c3cc0",
+  "retrieved_at": "2026-10-31T06:25:50.343687+00:00",
+  "executed_or_imported": false,
+  "purpose": "fixed-version native output type reference only"
+}

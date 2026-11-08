@@ -1,0 +1,58 @@
+schema: d4-startup/v1
+profile: d4-linux-private-v1
+target_ref: target:d4:inventree
+instance_ref: 96d25dae-832e-5341-b84c-db2b29ff839d
+snapshot:
+  source_ref: https://github.com/InvenTree/InvenTree
+  revision: b9793b0a1fb803f2d2833d58ac77e6020acc5381
+  tree_sha256: 3c170b5f91bec5fe519a7d473da68c192568422500a62636859ea37683f73c7c
+environment_ref: environment:d4-inventree-py312-v1
+cwd: src/backend/InvenTree
+initialize:
+- script: manage.py
+  sha256: 343a89b914322d6e038e3af06cbcf38d98315dc0a3dde52eb414fc144b86f833
+  argv:
+  - migrate
+  - --noinput
+- script: manage.py
+  sha256: 343a89b914322d6e038e3af06cbcf38d98315dc0a3dde52eb414fc144b86f833
+  argv:
+  - loaddata
+  - category
+  - part
+  - test_templates
+  - bom
+  - company
+  - location
+  - supplier_part
+  - stock
+  - stock_tests
+- script: manage.py
+  sha256: 343a89b914322d6e038e3af06cbcf38d98315dc0a3dde52eb414fc144b86f833
+  argv:
+  - createsuperuser
+  - --noinput
+serve:
+  script: manage.py
+  sha256: 343a89b914322d6e038e3af06cbcf38d98315dc0a3dde52eb414fc144b86f833
+  argv:
+  - runserver
+  - 127.0.0.1:18786
+  - --noreload
+pytest:
+  paths:
+  - stock/test_api.py::StocktakeTest::test_action
+  plugins:
+  - django
+  timeout_seconds: 600
+readiness:
+  path: /api/stock/1234/
+  status: 200
+  identity_ref: operator
+  attempts: 5
+  timeout_seconds: 5
+  interval_seconds: 15
+timeouts:
+  run_seconds: 1800
+  request_seconds: 60
+  stop_seconds: 15

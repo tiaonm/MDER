@@ -1,0 +1,66 @@
+{
+  "schema": "d100-standalone-launcher-delivery/2",
+  "version": "d90-standalone/0.2.0-rc1",
+  "core_ref": {
+    "path": "规划/冻结计划/D100_standalone_launcher_core_v2.json",
+    "bytes": 20482,
+    "sha256": "01e010d9032cb52f4e32657a4766fbab9ee6a5d5268b190f17992ddce27a43c6"
+  },
+  "entry_ref": {
+    "path": "Run-D90-Standalone-v2.cmd",
+    "bytes": 1230,
+    "sha256": "f9613dc801f051c43c4809c3d332d7e8d447d50e0e8eb7559e19b4c3d6d13cd1"
+  },
+  "files": [
+    {
+      "path": "规划/冻结计划/D100_standalone_launcher_core_v2.json",
+      "bytes": 20482,
+      "sha256": "01e010d9032cb52f4e32657a4766fbab9ee6a5d5268b190f17992ddce27a43c6"
+    },
+    {
+      "path": "Run-D90-Standalone-v2.cmd",
+      "bytes": 1230,
+      "sha256": "f9613dc801f051c43c4809c3d332d7e8d447d50e0e8eb7559e19b4c3d6d13cd1"
+    },
+    {
+      "path": "实施记录/D100_验收记录.md",
+      "bytes": 4926,
+      "sha256": "e25109b103222ece78eed8860660b9246051ca7ced14a33c621eb3825abca952"
+    },
+    {
+      "path": "交付文档/D100_独立启动器v2与操作.md",
+      "bytes": 3063,
+      "sha256": "2b906da94909306841d449f008288ce049aa89da069acc1c40f4290c33758644"
+    },
+    {
+      "path": "runtime/d100/standalone-preparation-20261102-v2/entry-retirement.json",
+      "bytes": 917,
+      "sha256": "e70224c7923cdf8115950485ff6c1cb0e78246e73ab1f3968781e9d245e05aaf"
+    },
+    {
+      "path": "runtime/d100/standalone-preparation-20261102-v2/retire-intent.json",
+      "bytes": 462,
+      "sha256": "cf2eacd4c336bf91ac6da77dddabdc91e133759e257e4c37cf8e9f5b5b7768a6"
+    },
+    {
+      "path": "runtime/d100/standalone-preparation-20261102-v2/launcher-engineering-plan.json",
+      "bytes": 838,
+      "sha256": "acc969c372849514e7ebfbff336f9b7a3e9cf0c5f179fe182ed18b969c1b173f"
+    },
+    {
+      "path": "runtime/d100/standalone-preparation-20261102-v2/final-static-readback.json",
+      "bytes": 1243,
+      "sha256": "7672b2e951831bab9a780f6601f7e87ed4f3d3e2dba2465ddc9fce8cc433ed90"
+    },
+    {
+      "path": "runtime/d100/standalone-preparation-20261102-v2/static-freeze.json",
+      "bytes": 1550,
+      "sha256": "bc0c5ec35ee562fab8524ef7545d733cecccb172fa9ee09c645c350d2d978bdd"
+    }
+  ],
+  "old_daily_entry_removed_only_after_byte_backup": true,
+  "old_results_and_v1_sources_retained": true,
+  "engineering52_not_run": true,
+  "native_runs_not_started": true,
+  "next": "One explicitly approved launcher52 engineering run, no native commands; only after accepted may the user launch the frozen original D90 chain."
+}

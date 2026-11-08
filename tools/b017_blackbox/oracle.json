@@ -1,0 +1,13 @@
+{
+  "expected_candidate": true,
+  "expected_normalized_code": "inconclusive",
+  "false_positive_rate": null,
+  "independent_review": false,
+  "independent_sample_truth": "source-described-positive-search-input",
+  "miss_rate": null,
+  "negative_project_denominator": null,
+  "real_project_denominator": 1,
+  "schema": "b017-oracle/v1",
+  "truth_source": "https://github.com/juice-shop/juice-shop/blob/f189f521266f42c6bd05884468292000cee852ed/routes/search.ts",
+  "truth_usage": "post-run comparison only; never fills missing runtime trace"
+}

@@ -1,0 +1,982 @@
+{
+  "schema": "se.function_model_pack/1",
+  "id": "e-development-mechanisms",
+  "version": "0.2.0-rc1",
+  "license": "CC0-1.0",
+  "models": [
+    {
+      "id": "e-i3.django-input",
+      "language": "python",
+      "targets": [
+        "django.request.GET",
+        "django.request.POST"
+      ],
+      "match": "prefix",
+      "role": "source",
+      "rule": null,
+      "argument": 0,
+      "keywords": [],
+      "condition": "always",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": []
+    },
+    {
+      "id": "e-dev.flask-input",
+      "language": "python",
+      "targets": [
+        "flask.request.args",
+        "flask.request.form",
+        "flask.request.json"
+      ],
+      "match": "prefix",
+      "role": "source",
+      "rule": null,
+      "argument": 0,
+      "keywords": [],
+      "condition": "always",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": []
+    },
+    {
+      "id": "e-i3.express-input",
+      "language": "javascript",
+      "targets": [
+        "express.request.query",
+        "express.request.body",
+        "express.request.params"
+      ],
+      "match": "prefix",
+      "role": "source",
+      "rule": null,
+      "argument": 0,
+      "keywords": [],
+      "condition": "always",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": []
+    },
+    {
+      "id": "e-dev.express-application",
+      "language": "javascript",
+      "targets": [
+        "express"
+      ],
+      "match": "exact",
+      "role": "constructor",
+      "rule": null,
+      "argument": 0,
+      "keywords": [],
+      "condition": "always",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": "express.application",
+      "sanitizes": [],
+      "references": []
+    },
+    {
+      "id": "e-dev.express-route",
+      "language": "javascript",
+      "targets": [
+        "express.application.get",
+        "express.application.post"
+      ],
+      "match": "exact",
+      "role": "route",
+      "rule": null,
+      "argument": 0,
+      "keywords": [],
+      "condition": "always",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": []
+    },
+    {
+      "id": "e-dev.sqlite-connection",
+      "language": "python",
+      "targets": [
+        "sqlite3.connect"
+      ],
+      "match": "exact",
+      "role": "constructor",
+      "rule": null,
+      "argument": 0,
+      "keywords": [],
+      "condition": "always",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": "sqlite3.connection",
+      "sanitizes": [],
+      "references": []
+    },
+    {
+      "id": "e-dev.sqlite-cursor",
+      "language": "python",
+      "targets": [
+        "sqlite3.connection.cursor"
+      ],
+      "match": "exact",
+      "role": "constructor",
+      "rule": null,
+      "argument": 0,
+      "keywords": [],
+      "condition": "always",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": "sqlite3.cursor",
+      "sanitizes": [],
+      "references": []
+    },
+    {
+      "id": "e-dev.sqlite-query",
+      "language": "python",
+      "targets": [
+        "sqlite3.cursor.execute"
+      ],
+      "match": "exact",
+      "role": "sink",
+      "rule": "native.sql",
+      "argument": 0,
+      "keywords": [],
+      "condition": "query_text",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": []
+    },
+    {
+      "id": "e-dev.pg-pool",
+      "language": "javascript",
+      "targets": [
+        "pg.Pool"
+      ],
+      "match": "exact",
+      "role": "constructor",
+      "rule": null,
+      "argument": 0,
+      "keywords": [],
+      "condition": "always",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": "pg.Pool",
+      "sanitizes": [],
+      "references": []
+    },
+    {
+      "id": "e-dev.pg-query",
+      "language": "javascript",
+      "targets": [
+        "pg.Pool.query"
+      ],
+      "match": "exact",
+      "role": "sink",
+      "rule": "native.sql",
+      "argument": 0,
+      "keywords": [],
+      "condition": "query_text",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": []
+    },
+    {
+      "id": "e-dev.requests-url",
+      "language": "python",
+      "targets": [
+        "requests.get",
+        "requests.post"
+      ],
+      "match": "exact",
+      "role": "sink",
+      "rule": "native.ssrf",
+      "argument": 0,
+      "keywords": [
+        "url"
+      ],
+      "condition": "always",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": []
+    },
+    {
+      "id": "e-dev.fetch-url",
+      "language": "javascript",
+      "targets": [
+        "builtin.fetch"
+      ],
+      "match": "exact",
+      "role": "sink",
+      "rule": "native.ssrf",
+      "argument": 0,
+      "keywords": [],
+      "condition": "always",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": []
+    },
+    {
+      "id": "e-dev.python-process",
+      "language": "python",
+      "targets": [
+        "subprocess.run"
+      ],
+      "match": "exact",
+      "role": "sink",
+      "rule": "native.command",
+      "argument": 0,
+      "keywords": [
+        "args"
+      ],
+      "condition": "shell_true",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": []
+    },
+    {
+      "id": "e-dev.node-command",
+      "language": "javascript",
+      "targets": [
+        "child_process.exec"
+      ],
+      "match": "exact",
+      "role": "sink",
+      "rule": "native.command",
+      "argument": 0,
+      "keywords": [],
+      "condition": "always",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": []
+    },
+    {
+      "id": "e-dev.node-process",
+      "language": "javascript",
+      "targets": [
+        "child_process.execFile"
+      ],
+      "match": "exact",
+      "role": "sink",
+      "rule": "native.command",
+      "argument": 0,
+      "keywords": [],
+      "condition": "shell_true",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": []
+    },
+    {
+      "id": "e-dev.python-url-decode",
+      "language": "python",
+      "targets": [
+        "urllib.parse.unquote",
+        "urllib.parse.unquote_plus"
+      ],
+      "match": "exact",
+      "role": "flow",
+      "rule": null,
+      "argument": 0,
+      "keywords": [
+        "string"
+      ],
+      "condition": "always",
+      "returns_from": [
+        0
+      ],
+      "returns_type": "str",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": []
+    },
+    {
+      "id": "e-dev.javascript-url-decode",
+      "language": "javascript",
+      "targets": [
+        "builtin.decodeURIComponent"
+      ],
+      "match": "exact",
+      "role": "flow",
+      "rule": null,
+      "argument": 0,
+      "keywords": [],
+      "condition": "always",
+      "returns_from": [
+        0
+      ],
+      "returns_type": "str",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": []
+    },
+    {
+      "id": "e-i3.django-route",
+      "language": "python",
+      "targets": [
+        "django.urls.path",
+        "django.urls.re_path",
+        "django.conf.urls.url"
+      ],
+      "match": "exact",
+      "role": "route",
+      "rule": null,
+      "argument": 0,
+      "keywords": [],
+      "condition": "always",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": [
+        "https://docs.djangoproject.com/en/5.2/topics/http/urls/"
+      ]
+    },
+    {
+      "id": "e-i3.flask-extra-input",
+      "language": "python",
+      "targets": [
+        "flask.request.values",
+        "flask.request.headers"
+      ],
+      "match": "prefix",
+      "role": "source",
+      "rule": null,
+      "argument": 0,
+      "keywords": [],
+      "condition": "always",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": [
+        "https://flask.palletsprojects.com/en/stable/api/#flask.Request"
+      ]
+    },
+    {
+      "id": "e-i3.flask-json-input",
+      "language": "python",
+      "targets": [
+        "flask.request.get_json"
+      ],
+      "match": "exact",
+      "role": "source",
+      "rule": null,
+      "argument": 0,
+      "keywords": [],
+      "condition": "always",
+      "returns_from": [],
+      "returns_type": "object",
+      "returns_class": "flask.request.json",
+      "sanitizes": [],
+      "references": [
+        "https://flask.palletsprojects.com/en/stable/api/#flask.Request.get_json"
+      ]
+    },
+    {
+      "id": "e-i3.django-extra-input",
+      "language": "python",
+      "targets": [
+        "django.request.headers",
+        "django.request.body"
+      ],
+      "match": "prefix",
+      "role": "source",
+      "rule": null,
+      "argument": 0,
+      "keywords": [],
+      "condition": "always",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": [
+        "https://docs.djangoproject.com/en/5.2/ref/request-response/"
+      ]
+    },
+    {
+      "id": "e-i3.express-header-input",
+      "language": "javascript",
+      "targets": [
+        "express.request.headers"
+      ],
+      "match": "prefix",
+      "role": "source",
+      "rule": null,
+      "argument": 0,
+      "keywords": [],
+      "condition": "always",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": [
+        "https://expressjs.com/en/4x/api.html#req.headers"
+      ]
+    },
+    {
+      "id": "e-i3.express-header-getter",
+      "language": "javascript",
+      "targets": [
+        "express.request.get",
+        "express.request.header"
+      ],
+      "match": "exact",
+      "role": "source",
+      "rule": null,
+      "argument": 0,
+      "keywords": [],
+      "condition": "always",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": [
+        "https://expressjs.com/en/4x/api.html#req.get"
+      ]
+    },
+    {
+      "id": "e-i3.requests-request",
+      "language": "python",
+      "targets": [
+        "requests.request"
+      ],
+      "match": "exact",
+      "role": "sink",
+      "rule": "native.ssrf",
+      "argument": 1,
+      "keywords": [
+        "url"
+      ],
+      "condition": "always",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": [
+        "https://requests.readthedocs.io/en/latest/api/#requests.request"
+      ]
+    },
+    {
+      "id": "e-i3.requests-session",
+      "language": "python",
+      "targets": [
+        "requests.Session"
+      ],
+      "match": "exact",
+      "role": "constructor",
+      "rule": null,
+      "argument": 0,
+      "keywords": [],
+      "condition": "always",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": "requests.Session",
+      "sanitizes": [],
+      "references": [
+        "https://requests.readthedocs.io/en/latest/api/#requests.Session"
+      ]
+    },
+    {
+      "id": "e-i3.requests-session-verb",
+      "language": "python",
+      "targets": [
+        "requests.Session.get",
+        "requests.Session.post"
+      ],
+      "match": "exact",
+      "role": "sink",
+      "rule": "native.ssrf",
+      "argument": 0,
+      "keywords": [
+        "url"
+      ],
+      "condition": "always",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": [
+        "https://requests.readthedocs.io/en/latest/api/#requests.Session"
+      ]
+    },
+    {
+      "id": "e-i3.requests-session-request",
+      "language": "python",
+      "targets": [
+        "requests.Session.request"
+      ],
+      "match": "exact",
+      "role": "sink",
+      "rule": "native.ssrf",
+      "argument": 1,
+      "keywords": [
+        "url"
+      ],
+      "condition": "always",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": [
+        "https://requests.readthedocs.io/en/latest/api/#requests.Session.request"
+      ]
+    },
+    {
+      "id": "e-i3.node-http-destination",
+      "language": "javascript",
+      "targets": [
+        "http.request",
+        "http.get",
+        "https.request",
+        "https.get"
+      ],
+      "match": "exact",
+      "role": "sink",
+      "rule": "native.ssrf",
+      "argument": 0,
+      "keywords": [],
+      "condition": "always",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": [
+        "https://nodejs.org/docs/latest-v20.x/api/http.html#httprequestoptions-callback"
+      ]
+    },
+    {
+      "id": "e-i3.sqlite-connection-query",
+      "language": "python",
+      "targets": [
+        "sqlite3.connection.execute"
+      ],
+      "match": "exact",
+      "role": "sink",
+      "rule": "native.sql",
+      "argument": 0,
+      "keywords": [],
+      "condition": "query_text",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": [
+        "https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.execute"
+      ]
+    },
+    {
+      "id": "e-i3.pg-client",
+      "language": "javascript",
+      "targets": [
+        "pg.Client"
+      ],
+      "match": "exact",
+      "role": "constructor",
+      "rule": null,
+      "argument": 0,
+      "keywords": [],
+      "condition": "always",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": "pg.Client",
+      "sanitizes": [],
+      "references": [
+        "https://node-postgres.com/apis/client"
+      ]
+    },
+    {
+      "id": "e-i3.pg-client-query",
+      "language": "javascript",
+      "targets": [
+        "pg.Client.query"
+      ],
+      "match": "exact",
+      "role": "sink",
+      "rule": "native.sql",
+      "argument": 0,
+      "keywords": [],
+      "condition": "query_text",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": [
+        "https://node-postgres.com/apis/client"
+      ]
+    },
+    {
+      "id": "e-i3.python-open-path",
+      "language": "python",
+      "targets": [
+        "builtin.open",
+        "builtins.open",
+        "io.open"
+      ],
+      "match": "exact",
+      "role": "sink",
+      "rule": "native.path",
+      "argument": 0,
+      "keywords": [
+        "file"
+      ],
+      "condition": "always",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": [
+        "https://docs.python.org/3/library/functions.html#open"
+      ]
+    },
+    {
+      "id": "e-i3.pathlib-path",
+      "language": "python",
+      "targets": [
+        "pathlib.Path"
+      ],
+      "match": "exact",
+      "role": "constructor",
+      "rule": null,
+      "argument": 0,
+      "keywords": [],
+      "condition": "always",
+      "returns_from": [
+        0
+      ],
+      "returns_type": "object",
+      "returns_class": "pathlib.Path",
+      "sanitizes": [],
+      "references": [
+        "https://docs.python.org/3/library/pathlib.html#pathlib.Path"
+      ]
+    },
+    {
+      "id": "e-i3.pathlib-file-use",
+      "language": "python",
+      "targets": [
+        "pathlib.Path.open",
+        "pathlib.Path.read_text",
+        "pathlib.Path.read_bytes",
+        "pathlib.Path.write_text",
+        "pathlib.Path.write_bytes"
+      ],
+      "match": "exact",
+      "role": "sink",
+      "rule": "native.path",
+      "argument": 0,
+      "keywords": [],
+      "condition": "always",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": [
+        "https://docs.python.org/3/library/pathlib.html"
+      ]
+    },
+    {
+      "id": "e-i3.pathlib-compose",
+      "language": "python",
+      "targets": [
+        "pathlib.Path.joinpath"
+      ],
+      "match": "exact",
+      "role": "flow",
+      "rule": null,
+      "argument": 0,
+      "keywords": [],
+      "condition": "always",
+      "returns_from": [],
+      "returns_type": "object",
+      "returns_class": "pathlib.Path",
+      "sanitizes": [],
+      "references": [
+        "https://docs.python.org/3/library/pathlib.html"
+      ]
+    },
+    {
+      "id": "e-i3.pathlib-normalize",
+      "language": "python",
+      "targets": [
+        "pathlib.Path.resolve",
+        "pathlib.Path.absolute",
+        "pathlib.Path.expanduser"
+      ],
+      "match": "exact",
+      "role": "flow",
+      "rule": null,
+      "argument": 0,
+      "keywords": [],
+      "condition": "always",
+      "returns_from": [
+        0
+      ],
+      "returns_type": "object",
+      "returns_class": "pathlib.Path",
+      "sanitizes": [],
+      "references": [
+        "https://docs.python.org/3/library/pathlib.html"
+      ]
+    },
+    {
+      "id": "e-i3.python-path-compose",
+      "language": "python",
+      "targets": [
+        "os.path.join",
+        "posixpath.join",
+        "ntpath.join"
+      ],
+      "match": "exact",
+      "role": "flow",
+      "rule": null,
+      "argument": 0,
+      "keywords": [],
+      "condition": "always",
+      "returns_from": [],
+      "returns_type": "str",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": [
+        "https://docs.python.org/3/library/os.path.html#os.path.join"
+      ]
+    },
+    {
+      "id": "e-i3.python-path-normalize",
+      "language": "python",
+      "targets": [
+        "os.path.normpath",
+        "os.path.abspath",
+        "os.path.realpath",
+        "posixpath.normpath",
+        "posixpath.abspath",
+        "posixpath.realpath",
+        "ntpath.normpath",
+        "ntpath.abspath",
+        "ntpath.realpath"
+      ],
+      "match": "exact",
+      "role": "flow",
+      "rule": null,
+      "argument": 0,
+      "keywords": [],
+      "condition": "always",
+      "returns_from": [
+        0
+      ],
+      "returns_type": "str",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": [
+        "https://docs.python.org/3/library/os.path.html"
+      ]
+    },
+    {
+      "id": "e-i3.flask-send-file",
+      "language": "python",
+      "targets": [
+        "flask.send_file"
+      ],
+      "match": "exact",
+      "role": "sink",
+      "rule": "native.path",
+      "argument": 0,
+      "keywords": [
+        "path_or_file"
+      ],
+      "condition": "always",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": [
+        "https://flask.palletsprojects.com/en/stable/api/#flask.send_file"
+      ]
+    },
+    {
+      "id": "e-i3.flask-directory-file",
+      "language": "python",
+      "targets": [
+        "flask.send_from_directory"
+      ],
+      "match": "exact",
+      "role": "sink",
+      "rule": "native.path",
+      "argument": 0,
+      "keywords": [
+        "directory"
+      ],
+      "condition": "always",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": [
+        "https://flask.palletsprojects.com/en/stable/api/#flask.send_from_directory"
+      ]
+    },
+    {
+      "id": "e-i3.node-file-path",
+      "language": "javascript",
+      "targets": [
+        "fs.readFile",
+        "fs.readFileSync",
+        "fs.writeFile",
+        "fs.writeFileSync",
+        "fs.appendFile",
+        "fs.appendFileSync",
+        "fs.open",
+        "fs.openSync",
+        "fs.createReadStream",
+        "fs.createWriteStream"
+      ],
+      "match": "exact",
+      "role": "sink",
+      "rule": "native.path",
+      "argument": 0,
+      "keywords": [],
+      "condition": "always",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": [
+        "https://nodejs.org/api/fs.html"
+      ]
+    },
+    {
+      "id": "e-i3.node-promises-file-path",
+      "language": "javascript",
+      "targets": [
+        "fs.promises.readFile",
+        "fs.promises.writeFile",
+        "fs.promises.appendFile",
+        "fs.promises.open",
+        "fs/promises.readFile",
+        "fs/promises.writeFile",
+        "fs/promises.appendFile",
+        "fs/promises.open"
+      ],
+      "match": "exact",
+      "role": "sink",
+      "rule": "native.path",
+      "argument": 0,
+      "keywords": [],
+      "condition": "always",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": [
+        "https://nodejs.org/api/fs.html#promises-api"
+      ]
+    },
+    {
+      "id": "e-i3.node-path-compose",
+      "language": "javascript",
+      "targets": [
+        "path.join",
+        "path.resolve",
+        "path.posix.join",
+        "path.posix.resolve",
+        "path.win32.join",
+        "path.win32.resolve"
+      ],
+      "match": "exact",
+      "role": "flow",
+      "rule": null,
+      "argument": 0,
+      "keywords": [],
+      "condition": "always",
+      "returns_from": [],
+      "returns_type": "str",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": [
+        "https://nodejs.org/api/path.html"
+      ]
+    },
+    {
+      "id": "e-i3.node-path-normalize",
+      "language": "javascript",
+      "targets": [
+        "path.normalize",
+        "path.posix.normalize",
+        "path.win32.normalize"
+      ],
+      "match": "exact",
+      "role": "flow",
+      "rule": null,
+      "argument": 0,
+      "keywords": [],
+      "condition": "always",
+      "returns_from": [
+        0
+      ],
+      "returns_type": "str",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": [
+        "https://nodejs.org/api/path.html#pathnormalizepath"
+      ]
+    },
+    {
+      "id": "e-i3.express-send-file",
+      "language": "javascript",
+      "targets": [
+        "express.response.sendFile"
+      ],
+      "match": "exact",
+      "role": "sink",
+      "rule": "native.path",
+      "argument": 0,
+      "keywords": [],
+      "condition": "always",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": [
+        "https://expressjs.com/en/4x/api.html#res.sendFile"
+      ]
+    },
+    {
+      "id": "e-i3.express-download",
+      "language": "javascript",
+      "targets": [
+        "express.response.download"
+      ],
+      "match": "exact",
+      "role": "sink",
+      "rule": "native.path",
+      "argument": 0,
+      "keywords": [],
+      "condition": "always",
+      "returns_from": [],
+      "returns_type": "unknown",
+      "returns_class": null,
+      "sanitizes": [],
+      "references": [
+        "https://expressjs.com/en/4x/api.html#res.download"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,404 @@
+{
+  "schema": "d4-database-audit/v1",
+  "profile": "d4-linux-private-v1",
+  "executed": true,
+  "started_at": "2026-10-24T09:50:04.419588Z",
+  "scope_ids": [
+    "7133684c-76c8-439a-94a8-431a1e5bcee2"
+  ],
+  "run_ids": [
+    "28f094bb-0d90-48ee-a72e-881b70473b71",
+    "b314c105-2b1d-45e6-afa3-e9cd19226a02"
+  ],
+  "checks": [
+    {
+      "name": "frozen_platform_complete_files_match_original_baseline",
+      "run_id": null,
+      "status": "passed",
+      "detail": {
+        "baseline_sha256": "8c7a543276fb7896e042483fa8d8161a278685d3370a599e76a2f188f2c3cb53",
+        "platform_files_checked": 46
+      },
+      "elapsed_seconds": 0.013693
+    },
+    {
+      "name": "audit_transaction_is_repeatable_read_and_read_only",
+      "run_id": null,
+      "status": "passed",
+      "detail": {
+        "ro": "on",
+        "isolation": "repeatable read"
+      },
+      "elapsed_seconds": 0.00064
+    },
+    {
+      "name": "control_role_has_no_superuser_or_ddl_privilege",
+      "run_id": null,
+      "status": "passed",
+      "detail": {
+        "rolsuper": false,
+        "rolcreatedb": false,
+        "rolcreaterole": false,
+        "rolbypassrls": false,
+        "schema_create": false,
+        "database_create": false
+      },
+      "elapsed_seconds": 0.00141
+    },
+    {
+      "name": "d4_immutable_tables_deny_mutating_privileges",
+      "run_id": null,
+      "status": "passed",
+      "detail": {
+        "d4_projects": false,
+        "d4_actions": false,
+        "d4_unknowns": false,
+        "d3_progress": false,
+        "d3_cancellations": false,
+        "original_d2_immutable_row_triggers_present": true
+      },
+      "elapsed_seconds": 0.007222
+    },
+    {
+      "name": "requested_runs_exist_in_explicit_scopes_and_d4_profile",
+      "run_id": null,
+      "status": "passed",
+      "detail": {
+        "requested": 2,
+        "scoped_d4_runs": 2,
+        "scope_ids": [
+          "7133684c-76c8-439a-94a8-431a1e5bcee2"
+        ]
+      },
+      "elapsed_seconds": 4e-06
+    },
+    {
+      "name": "no_unresolved_run_is_hidden_in_selected_scopes",
+      "run_id": null,
+      "status": "passed",
+      "detail": {
+        "all_scoped_runs_terminal": true
+      },
+      "elapsed_seconds": 0.002879
+    },
+    {
+      "name": "run_manifest_profile_scope_and_original_release_bound",
+      "run_id": "28f094bb-0d90-48ee-a72e-881b70473b71",
+      "status": "passed",
+      "detail": {
+        "manifest_sha256": "143785addfe7e1bc33d244288fc44b67dbee33b82f2f8705e0b9f5ffc4542334",
+        "execution_baseline_sha256": "8c7a543276fb7896e042483fa8d8161a278685d3370a599e76a2f188f2c3cb53",
+        "execution_platform_version": "0.4.0rc7"
+      },
+      "elapsed_seconds": 0.000182
+    },
+    {
+      "name": "one_task_one_attempt_and_active_parent_operation_chain",
+      "run_id": "28f094bb-0d90-48ee-a72e-881b70473b71",
+      "status": "passed",
+      "detail": {
+        "tasks": 1,
+        "attempts": 1,
+        "active_attempt_matches": true
+      },
+      "elapsed_seconds": 0.001312
+    },
+    {
+      "name": "closed_run_task_attempt_operation_states_and_deadline_mirror",
+      "run_id": "28f094bb-0d90-48ee-a72e-881b70473b71",
+      "status": "passed",
+      "detail": {
+        "execution_state": "completed",
+        "cleanup_state": "cleaned"
+      },
+      "elapsed_seconds": 8e-06
+    },
+    {
+      "name": "event_cas_versions_contiguous_and_match_entity_projection",
+      "run_id": "28f094bb-0d90-48ee-a72e-881b70473b71",
+      "status": "passed",
+      "detail": {
+        "four_entity_event_sequences_contiguous": true
+      },
+      "elapsed_seconds": 0.004052
+    },
+    {
+      "name": "registered_revisions_and_plans_bind_original_complete_release",
+      "run_id": "28f094bb-0d90-48ee-a72e-881b70473b71",
+      "status": "passed",
+      "detail": null,
+      "elapsed_seconds": 0.00781
+    },
+    {
+      "name": "stable_operation_claim_and_unique_frozen_action_order",
+      "run_id": "28f094bb-0d90-48ee-a72e-881b70473b71",
+      "status": "passed",
+      "detail": {
+        "claimed": true,
+        "charged_actions": 1,
+        "units": {
+          "start_unit": 1
+        }
+      },
+      "elapsed_seconds": 0.000811
+    },
+    {
+      "name": "signed_resolved_receipt_binds_original_pid_starttime_listener_and_real_cleanup",
+      "run_id": "28f094bb-0d90-48ee-a72e-881b70473b71",
+      "status": "passed",
+      "detail": {
+        "receipt_sha256": "cb33368a9e479f58075565404304e60a5674050ef7ef3c6eae6427516dddaad4",
+        "resources": 1,
+        "cleanup_confirmed": true,
+        "cancel_acknowledged": false
+      },
+      "elapsed_seconds": 0.003871
+    },
+    {
+      "name": "unknown_liability_is_not_hidden_and_closed_target_lock_is_released",
+      "run_id": "28f094bb-0d90-48ee-a72e-881b70473b71",
+      "status": "passed",
+      "detail": {
+        "target_lock_released": true,
+        "unknown_record": false
+      },
+      "elapsed_seconds": 0.001519
+    },
+    {
+      "name": "final_outcome_uses_committed_service_event_order_g12",
+      "run_id": "28f094bb-0d90-48ee-a72e-881b70473b71",
+      "status": "passed",
+      "detail": {
+        "outcome": "completed",
+        "ended_seq": 10,
+        "cancel_seq": null
+      },
+      "elapsed_seconds": 0.002176
+    },
+    {
+      "name": "five_levels_two_units_use_exact_action_ledger_and_settle_once",
+      "run_id": "28f094bb-0d90-48ee-a72e-881b70473b71",
+      "status": "passed",
+      "detail": {
+        "reservation_count": 10,
+        "units_charged_at_each_level": {
+          "start_unit": 1,
+          "http_request_unit": 0
+        },
+        "all_settled": true
+      },
+      "elapsed_seconds": 0.001005
+    },
+    {
+      "name": "observation_index_resolves_committed_same_scope_attempt_target_source",
+      "run_id": "28f094bb-0d90-48ee-a72e-881b70473b71",
+      "status": "passed",
+      "detail": {
+        "observation_id": "ec673b65-8ec6-4404-86b5-ce7c413aff10",
+        "committed_at": "2026-10-24T09:39:58.687126+00:00"
+      },
+      "elapsed_seconds": 0.000701
+    },
+    {
+      "name": "original_signed_intake_and_committed_manifest_all_file_bytes_match",
+      "run_id": "28f094bb-0d90-48ee-a72e-881b70473b71",
+      "status": "passed",
+      "detail": {
+        "manifest_sha256": "246c6e25b50cd4c3ab23b73d8c5d7ba11306981c4a6d3394a2d2a1eaffdbf5e9",
+        "files_verified": 5,
+        "placement_is_not_the_commit_authority": true
+      },
+      "elapsed_seconds": 0.007347
+    },
+    {
+      "name": "completion_artifact_set_versions_uploads_have_same_scope_original_bytes",
+      "run_id": "28f094bb-0d90-48ee-a72e-881b70473b71",
+      "status": "passed",
+      "detail": {
+        "artifacts_committed": 5,
+        "completion_manifest_matches_original_receipt": true
+      },
+      "elapsed_seconds": 0.007888
+    },
+    {
+      "name": "run_manifest_profile_scope_and_original_release_bound",
+      "run_id": "b314c105-2b1d-45e6-afa3-e9cd19226a02",
+      "status": "passed",
+      "detail": {
+        "manifest_sha256": "b75d0708653e04805d855c3a475d2d859b38dd24169752ffe16462469cf48390",
+        "execution_baseline_sha256": "8c7a543276fb7896e042483fa8d8161a278685d3370a599e76a2f188f2c3cb53",
+        "execution_platform_version": "0.4.0rc7"
+      },
+      "elapsed_seconds": 0.000173
+    },
+    {
+      "name": "one_task_one_attempt_and_active_parent_operation_chain",
+      "run_id": "b314c105-2b1d-45e6-afa3-e9cd19226a02",
+      "status": "passed",
+      "detail": {
+        "tasks": 1,
+        "attempts": 1,
+        "active_attempt_matches": true
+      },
+      "elapsed_seconds": 0.001056
+    },
+    {
+      "name": "closed_run_task_attempt_operation_states_and_deadline_mirror",
+      "run_id": "b314c105-2b1d-45e6-afa3-e9cd19226a02",
+      "status": "passed",
+      "detail": {
+        "execution_state": "error",
+        "cleanup_state": "cleaned"
+      },
+      "elapsed_seconds": 8e-06
+    },
+    {
+      "name": "event_cas_versions_contiguous_and_match_entity_projection",
+      "run_id": "b314c105-2b1d-45e6-afa3-e9cd19226a02",
+      "status": "passed",
+      "detail": {
+        "four_entity_event_sequences_contiguous": true
+      },
+      "elapsed_seconds": 0.004165
+    },
+    {
+      "name": "registered_revisions_and_plans_bind_original_complete_release",
+      "run_id": "b314c105-2b1d-45e6-afa3-e9cd19226a02",
+      "status": "passed",
+      "detail": null,
+      "elapsed_seconds": 0.005245
+    },
+    {
+      "name": "stable_operation_claim_and_unique_frozen_action_order",
+      "run_id": "b314c105-2b1d-45e6-afa3-e9cd19226a02",
+      "status": "passed",
+      "detail": {
+        "claimed": true,
+        "charged_actions": 1,
+        "units": {
+          "start_unit": 1
+        }
+      },
+      "elapsed_seconds": 0.00062
+    },
+    {
+      "name": "signed_resolved_receipt_binds_original_pid_starttime_listener_and_real_cleanup",
+      "run_id": "b314c105-2b1d-45e6-afa3-e9cd19226a02",
+      "status": "passed",
+      "detail": {
+        "receipt_sha256": "71af7a5f92c87929dcab5fc6dc5565d6e0556544f8008d8b9905c2a7678089eb",
+        "resources": 1,
+        "cleanup_confirmed": true,
+        "cancel_acknowledged": false
+      },
+      "elapsed_seconds": 0.003193
+    },
+    {
+      "name": "unknown_liability_is_not_hidden_and_closed_target_lock_is_released",
+      "run_id": "b314c105-2b1d-45e6-afa3-e9cd19226a02",
+      "status": "passed",
+      "detail": {
+        "target_lock_released": true,
+        "unknown_record": false
+      },
+      "elapsed_seconds": 0.001057
+    },
+    {
+      "name": "final_outcome_uses_committed_service_event_order_g12",
+      "run_id": "b314c105-2b1d-45e6-afa3-e9cd19226a02",
+      "status": "passed",
+      "detail": {
+        "outcome": "error",
+        "ended_seq": 12,
+        "cancel_seq": null
+      },
+      "elapsed_seconds": 0.001005
+    },
+    {
+      "name": "five_levels_two_units_use_exact_action_ledger_and_settle_once",
+      "run_id": "b314c105-2b1d-45e6-afa3-e9cd19226a02",
+      "status": "passed",
+      "detail": {
+        "reservation_count": 10,
+        "units_charged_at_each_level": {
+          "start_unit": 1,
+          "http_request_unit": 0
+        },
+        "all_settled": true
+      },
+      "elapsed_seconds": 0.000872
+    },
+    {
+      "name": "observation_index_resolves_committed_same_scope_attempt_target_source",
+      "run_id": "b314c105-2b1d-45e6-afa3-e9cd19226a02",
+      "status": "passed",
+      "detail": {
+        "observation_id": "227d0bfe-2329-4ef2-b974-f1e927261050",
+        "committed_at": "2026-10-24T09:40:06.363922+00:00"
+      },
+      "elapsed_seconds": 0.000785
+    },
+    {
+      "name": "original_signed_intake_and_committed_manifest_all_file_bytes_match",
+      "run_id": "b314c105-2b1d-45e6-afa3-e9cd19226a02",
+      "status": "passed",
+      "detail": {
+        "manifest_sha256": "ec99af36ea9e70683cfe458ed91e169ea9c23e6eefa91d591812bf5ce5d92e8f",
+        "files_verified": 1,
+        "placement_is_not_the_commit_authority": true
+      },
+      "elapsed_seconds": 0.002854
+    },
+    {
+      "name": "completion_artifact_set_versions_uploads_have_same_scope_original_bytes",
+      "run_id": "b314c105-2b1d-45e6-afa3-e9cd19226a02",
+      "status": "passed",
+      "detail": {
+        "artifacts_committed": 1,
+        "completion_manifest_matches_original_receipt": true
+      },
+      "elapsed_seconds": 0.002663
+    },
+    {
+      "name": "all_scoped_budget_accounts_match_action_ledgers_and_remaining_reservations",
+      "run_id": null,
+      "status": "passed",
+      "detail": {
+        "accounts_verified": 14,
+        "scoped_runs_in_aggregate": 2,
+        "includes_unsettled_responsibility": true
+      },
+      "elapsed_seconds": 0.011146
+    }
+  ],
+  "limitations": [
+    "Self-check without independent review; observation only, no quality/security judgment.",
+    "Read-only database snapshot and committed bytes; historical signed OS facts do not independently inspect live processes.",
+    "No TLS, target requests, cancellation stimulus or privilege mutation is performed; those need separate real runs.",
+    "Unresolved scoped runs remain visible and prevent this audit from meeting the completion exit."
+  ],
+  "runs": [
+    {
+      "run_id": "28f094bb-0d90-48ee-a72e-881b70473b71",
+      "workspace_id": "47101d3b-07eb-4b78-82c1-7f56139b7a6b",
+      "scope_id": "7133684c-76c8-439a-94a8-431a1e5bcee2",
+      "entry": "pytest",
+      "execution_state": "completed",
+      "cleanup_state": "cleaned"
+    },
+    {
+      "run_id": "b314c105-2b1d-45e6-afa3-e9cd19226a02",
+      "workspace_id": "47101d3b-07eb-4b78-82c1-7f56139b7a6b",
+      "scope_id": "7133684c-76c8-439a-94a8-431a1e5bcee2",
+      "entry": "openapi",
+      "execution_state": "error",
+      "cleanup_state": "cleaned"
+    }
+  ],
+  "unresolved_scoped_runs": [],
+  "finished_at": "2026-10-24T09:50:05.295140Z",
+  "machine_elapsed_seconds": 0.875556,
+  "checks_passed": 33,
+  "checks_failed": 0,
+  "exit_satisfied": true
+}

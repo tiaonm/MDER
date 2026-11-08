@@ -1,0 +1,7 @@
+rules:
+- id: CTRL.4
+  languages:
+  - python
+  message: ''
+  pattern: print(...)
+  severity: WARNING

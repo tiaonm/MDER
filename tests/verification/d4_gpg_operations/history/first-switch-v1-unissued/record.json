@@ -1,0 +1,11 @@
+{
+  "schema": "d4-first-switch-unissued-source-history/v1",
+  "recorded_at": "2026-10-24T11:58:38.744118+00:00",
+  "source_sha256": {
+    "retire_first.py": "80c9f309b02898147c1459700dfe4375a103700a6fe45e0d7ec99b40ad4abd3a",
+    "start_second_bound.py": "f5389c44bed50ffe968577515921ae59f5c6d4f8f4c528b33632b9c5412be4ef"
+  },
+  "used_for_shutdown": false,
+  "used_for_startup": false,
+  "reason": "Producer schema duplicated gpg-v1; detected before mutation, new external source files replace the unissued candidate."
+}

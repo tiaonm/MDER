@@ -1,0 +1,33 @@
+{
+  "analyzer": "bounded-python-ast-source-write/1",
+  "code_suffixes": [
+    ".py",
+    ".pyw"
+  ],
+  "id": "python-request-code-write",
+  "language": "python",
+  "limits": {
+    "ast_nodes": 20000,
+    "file_bytes": 262144
+  },
+  "schema": "experience-rule-recipe/1",
+  "security_confirmation": false,
+  "semantics": "conditional_candidate_only",
+  "sink_models": [
+    "builtins.open.write",
+    "pathlib.Path.write_text",
+    "pathlib.Path.write_bytes"
+  ],
+  "source_execution": false,
+  "source_models": [
+    "django.request-fields",
+    "flask.request-fields"
+  ],
+  "version": "0.1.0-rc1",
+  "write_mode_flags": [
+    "w",
+    "a",
+    "x",
+    "+"
+  ]
+}

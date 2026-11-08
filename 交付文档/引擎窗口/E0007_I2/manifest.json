@@ -1,0 +1,343 @@
+{
+  "schema": "e-engine-author-increment/1",
+  "increment": "E0007-I2",
+  "created_at": "2026-11-04T17:51:32.473308+00:00",
+  "cumulative_after": "E0007-I1",
+  "supersedes_i1_production_overlay": true,
+  "immutable_after_handoff": true,
+  "working_root": "C:\\Users\\hegua\\Documents\\ChatGPT\\测试",
+  "platform_source_reference": "0.30.0rc1",
+  "expected_parent_composition_sha256": "2846f323d41de7c24482eaeaf9aa14037a59f65b5e30e7e5c527c9f949fe663d",
+  "production_count": 16,
+  "production_members_sha256": "d3aadb72ee8b7aef0e872d5a7fcd29b996b37d21133bfb47e2b8a98752259213",
+  "development_test_material_count": 11,
+  "archive": {
+    "path": "source.zip",
+    "bytes": 132030,
+    "sha256": "945eda2a5caaa4c9e255ef60107a7855fc07f83562adb810500cab7c6145c1c6"
+  },
+  "members": [
+    {
+      "path": "src/security_engine/development/__init__.py",
+      "role": "production",
+      "bytes": 92,
+      "sha256": "d3bbba7df1bb005b21ed4225411917f8972514a08b10a4cf6d9ad9c658e8c2c5"
+    },
+    {
+      "path": "src/security_engine/development/catalogue.py",
+      "role": "production",
+      "bytes": 4378,
+      "sha256": "d694e4b2eaa96dbce31ea102d2b5d384b98ab6e4ded4bce6a244db7f3f43ea09"
+    },
+    {
+      "path": "src/security_engine/experience/__init__.py",
+      "role": "production",
+      "bytes": 550,
+      "sha256": "a179f1884aa0169e108c0cc506b8c2e2d5ddab310117c6a5459bbe59778caaad"
+    },
+    {
+      "path": "src/security_engine/experience/compiler.py",
+      "role": "production",
+      "bytes": 5396,
+      "sha256": "d658b815abb12c0d517cab548baf5f99887b9d0339a64088f18fb08abf4024d8"
+    },
+    {
+      "path": "src/security_engine/experience/evaluation.py",
+      "role": "production",
+      "bytes": 10136,
+      "sha256": "df40fc22c78815f73693fbd0fe0a083a1204cc6f1dc4ed3b5185ed209baa231c"
+    },
+    {
+      "path": "src/security_engine/experience/m_adapter.py",
+      "role": "production",
+      "bytes": 6317,
+      "sha256": "fa5946212ae17948a8312dc09225b7edd5d9ec0d73ca7cd1e205e39134465754"
+    },
+    {
+      "path": "src/security_engine/experience/types.py",
+      "role": "production",
+      "bytes": 6848,
+      "sha256": "1fbd8896e9fe6c423302d931d99aa69a245b5f25da177a564f9c0d8770a82ee5"
+    },
+    {
+      "path": "src/security_engine/project/build.py",
+      "role": "production",
+      "bytes": 10181,
+      "sha256": "3550fe9a82727a815fa4b1b2c4ef07c21d614b362b7ba6483e01e5571813fbac"
+    },
+    {
+      "path": "src/security_engine/rules/arguments.py",
+      "role": "production",
+      "bytes": 1756,
+      "sha256": "ad76f95745cc3bc979b4c7afbe7aea1a9be427edee5cbc9ecc01cf60aeeaafbd"
+    },
+    {
+      "path": "src/security_engine/rules/bindings.py",
+      "role": "production",
+      "bytes": 22998,
+      "sha256": "cdca82c774526404ea915dc6f0158bc81f4bf54ec7feebd87429ebc5f4e29ff8"
+    },
+    {
+      "path": "src/security_engine/rules/capabilities.py",
+      "role": "production",
+      "bytes": 8635,
+      "sha256": "e56ea95fde429b8a3385e05b686f128d4fe5a067512a58bd5b148abfd8cf5265"
+    },
+    {
+      "path": "src/security_engine/rules/commonjs.py",
+      "role": "production",
+      "bytes": 10856,
+      "sha256": "7e5879e8b5140730e32a44e62529745e68bf8c02124ca28767b1f000945565b1"
+    },
+    {
+      "path": "src/security_engine/rules/engine.py",
+      "role": "production",
+      "bytes": 10999,
+      "sha256": "7b140331c996abacf166b85cdced1b211f56ffec5cad6b8417e5ecdaa2b3f56d"
+    },
+    {
+      "path": "src/security_engine/rules/evidence.py",
+      "role": "production",
+      "bytes": 15855,
+      "sha256": "3307e572bb1ff9a2628c7396ed5a51e3838545ac63d81fe2d424cbbe96760e1b"
+    },
+    {
+      "path": "src/security_engine/semantics/bindings.py",
+      "role": "production",
+      "bytes": 12329,
+      "sha256": "e3b44350495222a2d4fbea55274a5f1e812c5b281abbc6d7e836e2ae9f8dd0d4"
+    },
+    {
+      "path": "src/security_engine/semantics/static_exports.py",
+      "role": "production",
+      "bytes": 11210,
+      "sha256": "f8a9cf10c969dc6ed34053fea8dcad2943527da904ec1e9a05a6c6e1e55fa1ed"
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0007/__init__.py",
+      "role": "development_test_or_material",
+      "bytes": 93,
+      "sha256": "e6577677ae6147126ed5e471d2432f3a5139b811353eb6698db87c7b7d013fa1"
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0007/experience_support.py",
+      "role": "development_test_or_material",
+      "bytes": 1043,
+      "sha256": "545fef251eb61ed8d05fbfb2b95161502833e0cb2a6b1cb2c42f1800a083e398"
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0007/native_cases.json",
+      "role": "development_test_or_material",
+      "bytes": 10217,
+      "sha256": "de80a613f315a8bbff0fd3badad4c90ae1b35e2cc644d4106050c4b01b93c5d8"
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0007/support.py",
+      "role": "development_test_or_material",
+      "bytes": 4029,
+      "sha256": "e1edfb6b4fd652062bfb948019358272089398f773f4ad24b79932de66ea54ad"
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0007/test_capabilities.py",
+      "role": "development_test_or_material",
+      "bytes": 9676,
+      "sha256": "d96bbc201ebf6be4927f39568a8874981e9a92c39b32faaa425393e4d799ac2a"
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0007/test_evaluation.py",
+      "role": "development_test_or_material",
+      "bytes": 8973,
+      "sha256": "a2004504b47a57a80cfc17c04cd7945186478ba1177894f1cd621f1924c6a43f"
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0007/test_experience.py",
+      "role": "development_test_or_material",
+      "bytes": 8154,
+      "sha256": "d4201d4f9d62beceef05451d8256d9f09e966cfccc007e0291d83fee176bdaff"
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0007/test_links.py",
+      "role": "development_test_or_material",
+      "bytes": 14087,
+      "sha256": "4490e2f4df0fd9048a7d7c3a03bbd2558c367e6245e6a0d3bdf59174592251de"
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0007/test_m_adapter.py",
+      "role": "development_test_or_material",
+      "bytes": 8421,
+      "sha256": "255921af4b99557a4f9981ccf00cd28cf5a56f15ebafa4cf887ed106ce9232f0"
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0007/test_models.py",
+      "role": "development_test_or_material",
+      "bytes": 7645,
+      "sha256": "8122e9eaad82d935d1e1046773dee9ff94bb667f13769e8b5040a0731f956194"
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0007/test_source_syntax.py",
+      "role": "development_test_or_material",
+      "bytes": 1062,
+      "sha256": "42984e1997540e8a526fb68c6950b94aeff14bd7448dd5400a512cc0a7a9c808"
+    },
+    {
+      "path": "交付文档/引擎窗口/E0007_I2/交接.md",
+      "role": "handoff_document",
+      "bytes": 5630,
+      "sha256": "ed6aea5e42b8487cbb7598affa56878c5fed6b7c4739a0f192067cc6446903a6"
+    },
+    {
+      "path": "交付文档/引擎窗口/E0007_I2/接口与迁移.md",
+      "role": "handoff_document",
+      "bytes": 7685,
+      "sha256": "8be0713681ef2f35cfe4b1ff76ca344310830a78d35d82812b4ba8c4dcb56dcf"
+    },
+    {
+      "path": "交付文档/引擎窗口/E0007_I2/支持矩阵与未运行资料.md",
+      "role": "handoff_document",
+      "bytes": 4826,
+      "sha256": "4ed95150838ac6ae17b665c6f4bfd1f4e2d2a23187bc1d04cef60bdd2b1d37a8"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0007_连续补齐/baseline.json",
+      "role": "author_record",
+      "bytes": 1865,
+      "sha256": "e0becb7e2b25414012719f9e4bdc6f6cabb06592b381ddf99dfba428f4e2f974"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0007_连续补齐/unit-all-01.log",
+      "role": "lightweight_log",
+      "bytes": 29021,
+      "sha256": "d633e765793df086141a8f843aaa4b821c5366dab836a4260316e46eaa103c46"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0007_连续补齐/unit-all-02.log",
+      "role": "lightweight_log",
+      "bytes": 29227,
+      "sha256": "a203be71391af4864fd3d698cf601471db55169bf79931262162d91774a96f8c"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0007_连续补齐/unit-all-03.log",
+      "role": "lightweight_log",
+      "bytes": 30502,
+      "sha256": "e858c033f6d0c3090fcb258be4f90aea003eccfb45bdbbb4d84e4c094fcae418"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0007_连续补齐/unit-capabilities-01.log",
+      "role": "lightweight_log",
+      "bytes": 8897,
+      "sha256": "303c1ee14c547d80ec3ccfbf745dbc9114cff65a19047c1d2e63bc019778f943"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0007_连续补齐/unit-cjs-capture-01.log",
+      "role": "lightweight_log",
+      "bytes": 928,
+      "sha256": "92050543a6b305713051bc1811b65315c01c108855a4e98641d0249eeb0eeb38"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0007_连续补齐/unit-cjs-capture-02.log",
+      "role": "lightweight_log",
+      "bytes": 124,
+      "sha256": "3f49651a61b4b66054ce10dd5ecfa66962fa05baa14b4cdf9da32d3597e6e905"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0007_连续补齐/unit-experience-01.log",
+      "role": "lightweight_log",
+      "bytes": 11866,
+      "sha256": "68e597a5d7b1a79d5a80852faa2a19b4a88ef777e431746050cefbc7f822afd2"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0007_连续补齐/unit-link-order-01.log",
+      "role": "lightweight_log",
+      "bytes": 5471,
+      "sha256": "100008f383c8643778e2c31c8b76aede43cfd0d18de5a2947f8a964f00d9fd7d"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0007_连续补齐/unit-link-order-02.log",
+      "role": "lightweight_log",
+      "bytes": 184,
+      "sha256": "6c1ed7d539b2e788d3c93f166fe4c055775bedc0a5fd250a7751a1a5cc0dc4e0"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0007_连续补齐/unit-links-01.log",
+      "role": "lightweight_log",
+      "bytes": 4318,
+      "sha256": "1365c5f9f86e0722518d36491613cddfd07acee14858aeb34745bcde9d13204f"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0007_连续补齐/unit-links-02.log",
+      "role": "lightweight_log",
+      "bytes": 4956,
+      "sha256": "666542ba4754c006d0cc9c6c600d1fa801c3cef78d126daaca8e75cd7b31e8fb"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0007_连续补齐/unit-mechanisms-01.log",
+      "role": "lightweight_log",
+      "bytes": 12454,
+      "sha256": "e05ea0d5fa76f61f7603a24d91ccc1eb2352d2c61df0ffefe019fb7e92d256fc"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0007_连续补齐/任务卡.md",
+      "role": "author_record",
+      "bytes": 3262,
+      "sha256": "df6c1c11bc77281788409a3387bcbf1b5658f3393f778a52b4db3a90ea783bba"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0007_连续补齐/实施与验证记录.md",
+      "role": "author_record",
+      "bytes": 5598,
+      "sha256": "bba30c4336cc4afba39717e5b8063a1272ddec7bb4196fa20d4b80ed753296f8"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0007_连续补齐/最终轻量验证摘要.json",
+      "role": "author_record",
+      "bytes": 842,
+      "sha256": "378e9f31fea61f9c7c9b1253f0d1c5f06503c66da8abe008df63094131004d6f"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0007_连续补齐/父组合前像对照.json",
+      "role": "author_record",
+      "bytes": 3081,
+      "sha256": "9e6813c2fbb8990efc66e0059b601392585cbbe802083becb040b343aa26e4eb"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0007_连续补齐/维护源码差异.patch",
+      "role": "author_record",
+      "bytes": 77093,
+      "sha256": "f16dca468756527765c498169b7104b0d2ef3f98ffb3a5e29f704eef345765da"
+    }
+  ],
+  "validation": {
+    "environment": "Windows CPython3.12.3, env/d2, serial, -X utf8 -B",
+    "command_scope": "seven explicit E0007 unittest modules",
+    "final_log": "实施记录/引擎窗口/E0007_连续补齐/unit-all-03.log",
+    "tests_run": 184,
+    "passed": 184,
+    "failures": 0,
+    "module_counts": {
+      "test_links": 45,
+      "test_capabilities": 27,
+      "test_models": 22,
+      "test_experience": 34,
+      "test_evaluation": 33,
+      "test_m_adapter": 22,
+      "test_source_syntax": 1
+    },
+    "authored_production_sources_syntax_parsed": 16,
+    "native_cases_authored": 15,
+    "native_cases_run": 0,
+    "full_rule_engine_run": false,
+    "native_acceptance": "not_run",
+    "independent_evaluation": "not_run",
+    "live_approved_experience": "not_consumed",
+    "failures_retained": [
+      "unit-link-order-01.log",
+      "unit-cjs-capture-01.log"
+    ],
+    "model_calls": 0
+  },
+  "public_wire_changes": false,
+  "formal_rule_pack_changes": false,
+  "production_admission": false,
+  "parent_preimages_syntax_equal": true,
+  "kernel_note": "E production binding is not the full native composition or an independent-evaluation receipt; M must bind all actual execution/recipe/model members."
+}

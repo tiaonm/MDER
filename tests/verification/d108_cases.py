@@ -1,0 +1,66 @@
+"""Authored ordinary-source controls; no server, payloads or source execution."""
+
+
+def cases():
+    rows=[]
+    def add(name,lang,text,wanted):
+        rows.append({'id':name,'path':name+('.py' if lang=='python' else '.js'),'language':lang,'text':text,'expected_rules':sorted(wanted)})
+    py='from flask import request\n'
+    pyinput='    value = request.args.get("value")\n'
+    def python(name,imports,body,wanted,source=True):
+        add(name,'python',py+imports+'\ndef handle():\n'+(pyinput if source else '')+''.join('    '+s+'\n' for s in body),wanted)
+    python('py_sql','import sqlite3\ndb=sqlite3.connect("local.db")',['db.execute("SELECT name FROM entries WHERE name = " + value)'],['native.sql'])
+    python('py_sql_parameterized','import sqlite3\ndb=sqlite3.connect("local.db")',['db.execute("SELECT name FROM entries WHERE name = ?", (value,))'],[])
+    python('py_command','import os',['os.system(value)'],['native.command'])
+    python('py_shell','import subprocess',['subprocess.run(value, shell=True)'],['native.command'])
+    python('py_argv','import subprocess',['subprocess.run(["local-tool", value], shell=False)'],[])
+    python('py_eval','',['eval(value)'],['native.code'])
+    python('py_path','',['open(value)'],['native.path'])
+    python('py_path_normalization','import os.path',['open(os.path.normpath(value))'],['native.path'])
+    python('py_ssrf','import requests',['requests.get(value)'],['native.ssrf'])
+    python('py_ssrf_method_arg','import requests',['requests.request("GET", value)'],['native.ssrf'])
+    python('py_ssrf_method_safe','import requests',['requests.request(value, "https://example.invalid/")'],[])
+    python('py_html','from markupsafe import Markup',['Markup(value)'],['native.html'])
+    python('py_html_escaped','from markupsafe import Markup, escape',['Markup(escape(value))'],[])
+    python('py_deserialize','import pickle',['pickle.loads(value)'],['native.deserialize'])
+    python('py_crypto','import hashlib',['hashlib.md5(b"ordinary")'],['native.crypto'],False)
+    python('py_crypto_nonsecurity','import hashlib',['hashlib.md5(b"ordinary", usedforsecurity=False)'],[],False)
+    python('py_constant','import os',['os.system("local-tool --help")'],[])
+    python('py_reassigned','import os',['value = "local-tool --help"','os.system(value)'],[])
+    python('py_alias','import os as system',['run=system.system','run(value)'],['native.command'])
+    python('py_shadow','import os',['os = object()','os.system(value)'],[])
+    python('py_local_eval','',['def eval(arg):','    return arg','eval(value)'],[])
+    python('py_numeric','import sqlite3\ndb=sqlite3.connect("local.db")',['db.execute("SELECT name FROM entries WHERE id = " + str(int(value)))'],[])
+    python('py_wrapper','import os\ndef passthrough(item):\n    return item',['os.system(passthrough(value))'],['native.command'])
+    python('py_dead_branch','import os',['if False:','    os.system(value)'],[])
+    python('py_branch','import os',['if request.args.get("switch"):','    os.system(value)'],['native.command'])
+    python('py_sql_keyword','from django.db import connection\ndb=connection.cursor()',['db.execute(sql="SELECT name FROM entries WHERE name = " + value)'],['native.sql'])
+    python('py_sql_invalid_keyword','import sqlite3\ndb=sqlite3.connect("local.db")',['db.execute(sql="SELECT name FROM entries WHERE name = " + value)'],[])
+    add('py_bom_crlf','python',b'\xef\xbb\xbf'+(py+'import os\n# \u4f4d\u7f6e\ndef handle():\n'+pyinput+'    os.system(value)\n').replace('\n','\r\n').encode(),['native.command'])
+    js='const express = require("express");\n'
+    def javascript(name,imports,body,wanted):
+        add(name,'javascript',js+imports+'\nconst app=express();\napp.get("/items", (req,res)=>{\n const value=req.query.value;\n'+''.join(' '+s+'\n' for s in body)+'});\n',wanted)
+    javascript('js_command','const cp=require("node:child_process");',['cp.exec(value);'],['native.command'])
+    javascript('js_shell','const cp=require("child_process");',['cp.spawn("local-tool", [value], {shell:true});'],['native.command'])
+    javascript('js_argv','const cp=require("child_process");',['cp.spawn("local-tool", [value], {shell:false});'],[])
+    javascript('js_eval','',['eval(value);'],['native.code'])
+    javascript('js_path','const fs=require("node:fs");',['fs.readFile(value, ()=>{});'],['native.path'])
+    javascript('js_path_normalization','const fs=require("fs");const path=require("path");',['fs.readFile(path.normalize(value), ()=>{});'],['native.path'])
+    javascript('js_ssrf','',['fetch(value);'],['native.ssrf'])
+    javascript('js_html','',['res.send(value);'],['native.html'])
+    javascript('js_html_escaped','const escape=require("escape-html");',['res.send(escape(value));'],[])
+    javascript('js_deserialize','const serial=require("node-serialize");',['serial.unserialize(value);'],['native.deserialize'])
+    javascript('js_crypto','const crypto=require("node:crypto");',['crypto.createHash("md5");'],['native.crypto'])
+    javascript('js_crypto_safe','const crypto=require("crypto");',['crypto.createHash("sha256");'],[])
+    javascript('js_sql','const {Pool}=require("pg");const db=new Pool();',['db.query("SELECT name FROM entries WHERE name = " + value);'],['native.sql'])
+    javascript('js_sql_parameterized','const {Pool}=require("pg");const db=new Pool();',['db.query("SELECT name FROM entries WHERE name = $1", [value]);'],[])
+    javascript('js_constant','const cp=require("child_process");',['cp.exec("local-tool --help");'],[])
+    javascript('js_shadow','const cp=require("child_process");',['const cp={exec(x){return x;}};','cp.exec(value);'],[])
+    javascript('js_alias','const cp=require("child_process");',['const run=cp.exec;run(value);'],['native.command'])
+    javascript('js_destructured_alias','const {exec:run}=require("child_process");',['run(value);'],['native.command'])
+    javascript('js_destructured_shadow','const {exec:run}=require("child_process");',['const run=(x)=>x;run(value);'],[])
+    javascript('js_wrapper','const cp=require("child_process");function same(x){return x;}',['cp.exec(same(value));'],['native.command'])
+    javascript('js_dead_branch','const cp=require("child_process");',['if(false){cp.exec(value);}'],[])
+    javascript('js_local_eval','',['function eval(x){return x;}','eval(value);'],[])
+    javascript('js_numeric','const {Pool}=require("pg");const db=new Pool();',['db.query("SELECT name FROM entries WHERE id = " + String(parseInt(value,10)));'],[])
+    return rows

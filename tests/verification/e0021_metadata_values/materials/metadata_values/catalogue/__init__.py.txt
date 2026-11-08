@@ -1,0 +1,2 @@
+"""原创目录包身份；子模块由显式导入标识。"""
+label = "Reading catalogue"

@@ -1,0 +1,7 @@
+{
+  "commit": null,
+  "pin_method": "exact downloaded content SHA256, not tag immutability",
+  "reason": "unauthenticated GitHub tag metadata API rate limited; API not retried",
+  "retrieved_at": "2026-10-31T05:34:41.726220+00:00",
+  "tag": "v1.179.0"
+}

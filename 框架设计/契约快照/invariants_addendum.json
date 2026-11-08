@@ -1,0 +1,455 @@
+{
+  "schema_version": "single-person-invariant-addendum-v1",
+  "baseline": "v1.2 INV01-31 unchanged",
+  "status": "design_and_component_constraints_not_full_AV_execution",
+  "invariants": [
+    {
+      "invariant_id": "INV32",
+      "title": "上游证据不能代替本地集成事实",
+      "extends": [
+        "INV04",
+        "INV06",
+        "INV08",
+        "INV17"
+      ],
+      "rule": "UpstreamAttestation只描述上游版本、配置、假设及公开观察；本地事务边界、完整事务重试、幂等键、失败传播、外部副作用及租约/世代集成须以本地原始证据验证。",
+      "consequence_ref": "CE13",
+      "minimal_guard": "对照确切版本和配置，为每个采用的上游声明列local integration checks与证据摘要；缺本地检查时保持not_verified。",
+      "on_violation": "版本或假设不匹配时停止以该引用准入新动作，记录不适用原因，重跑受影响本地判据，不修改旧证据。",
+      "verification_refs": [
+        "AV03",
+        "AV05",
+        "AV06",
+        "AV13",
+        "AV21",
+        "AV25"
+      ],
+      "component_verification_refs": [
+        "assurance.validate_record",
+        "tests/test_assurance.py"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "expected_slot": "expected:AVR:AV03:profile-not-yet-frozen",
+          "issued_ref": null
+        },
+        {
+          "kind": "expected_slot",
+          "expected_slot": "expected:AVR:AV05:profile-not-yet-frozen",
+          "issued_ref": null
+        },
+        {
+          "kind": "expected_slot",
+          "expected_slot": "expected:AVR:AV06:profile-not-yet-frozen",
+          "issued_ref": null
+        },
+        {
+          "kind": "expected_slot",
+          "expected_slot": "expected:AVR:AV13:profile-not-yet-frozen",
+          "issued_ref": null
+        },
+        {
+          "kind": "expected_slot",
+          "expected_slot": "expected:AVR:AV21:profile-not-yet-frozen",
+          "issued_ref": null
+        },
+        {
+          "kind": "expected_slot",
+          "expected_slot": "expected:AVR:AV25:profile-not-yet-frozen",
+          "issued_ref": null
+        }
+      ],
+      "cases": [
+        "CE13"
+      ],
+      "implementation_semantics": "additive constraint; component coverage does not issue AVR/CAT"
+    },
+    {
+      "invariant_id": "INV33",
+      "title": "范围记录、正式凭证与声明保持一致",
+      "extends": [
+        "INV13",
+        "INV17",
+        "INV18",
+        "INV25"
+      ],
+      "rule": "coverage_scope的已覆盖判据与excluded覆盖声明AV的完整判据宇宙且不交叠；未复核记录使用ScopedVerificationRecord，正式CAT须有受权独立复核和签发。小能力可独立完成，不自动完成父AV；不得通过排除该能力必需的健康/故障/修复对照或证据真实性前置来放开正式准入。",
+      "consequence_ref": "CE14",
+      "minimal_guard": "声明强制列covered/excluded/profile/environment/build与review状态，其他AV列unassessed；新范围新不可变记录，superseded由追加事件建立。",
+      "on_violation": "发现范围夸大时停止发布该声明，保留原记录并追加纠正与受影响清单；待签发引用不得提升为真实凭证。",
+      "verification_refs": [
+        "AV14",
+        "AV15",
+        "AV16",
+        "AV18",
+        "AV24"
+      ],
+      "component_verification_refs": [
+        "assurance.validate_record",
+        "assurance.plan_claim",
+        "tests/test_assurance.py"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "expected_slot": "expected:AVR:AV14:profile-not-yet-frozen",
+          "issued_ref": null
+        },
+        {
+          "kind": "expected_slot",
+          "expected_slot": "expected:AVR:AV15:profile-not-yet-frozen",
+          "issued_ref": null
+        },
+        {
+          "kind": "expected_slot",
+          "expected_slot": "expected:AVR:AV16:profile-not-yet-frozen",
+          "issued_ref": null
+        },
+        {
+          "kind": "expected_slot",
+          "expected_slot": "expected:AVR:AV18:profile-not-yet-frozen",
+          "issued_ref": null
+        },
+        {
+          "kind": "expected_slot",
+          "expected_slot": "expected:AVR:AV24:profile-not-yet-frozen",
+          "issued_ref": null
+        }
+      ],
+      "cases": [
+        "CE14"
+      ],
+      "implementation_semantics": "additive constraint; component coverage does not issue AVR/CAT"
+    },
+    {
+      "invariant_id": "INV34",
+      "title": "人工冻结oracle先于AI执行与人工判定",
+      "extends": [
+        "INV15",
+        "INV17",
+        "INV26"
+      ],
+      "rule": "每次实验须绑定先于执行的人工oracle冻结记录；AI可实现夹具、执行与整理，不修改当次oracle、不决定通过、不签发凭证。运行后改变判据只能生成新版本并重跑。",
+      "consequence_ref": "CE15",
+      "minimal_guard": "冻结摘要、输入/候选/profile及人工身份留痕；代理执行写ModelInvocation，人工判定与独立复核另存。JSON声明human不等于身份认证。",
+      "on_violation": "oracle缺失、未冻结或摘要变化时不得启动正式实验；已产生结果标invalidated_oracle_binding，保存日志，新建实验，不补填较早时间冒充预冻结。",
+      "verification_refs": [
+        "AV15",
+        "AV17",
+        "AV18",
+        "AV24"
+      ],
+      "component_verification_refs": [
+        "assurance.validate_record",
+        "workflow.experiment.BatchExperimentRunner",
+        "tests/test_assurance.py",
+        "tests/test_workflow_experiment.py"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "expected_slot": "expected:AVR:AV15:profile-not-yet-frozen",
+          "issued_ref": null
+        },
+        {
+          "kind": "expected_slot",
+          "expected_slot": "expected:AVR:AV17:profile-not-yet-frozen",
+          "issued_ref": null
+        },
+        {
+          "kind": "expected_slot",
+          "expected_slot": "expected:AVR:AV18:profile-not-yet-frozen",
+          "issued_ref": null
+        },
+        {
+          "kind": "expected_slot",
+          "expected_slot": "expected:AVR:AV24:profile-not-yet-frozen",
+          "issued_ref": null
+        }
+      ],
+      "cases": [
+        "CE15"
+      ],
+      "implementation_semantics": "additive constraint; component coverage does not issue AVR/CAT"
+    },
+    {
+      "invariant_id": "INV35",
+      "title": "合批共享实验、不合并判据与结果",
+      "extends": [
+        "INV17",
+        "INV25",
+        "INV26",
+        "INV30"
+      ],
+      "rule": "原25AV的126判据及48硬依赖保持不变；合批只共享环境、输入与注入，逐判据各有oracle/观察/结果。spike不是父AV验收，也不放宽正式前置。",
+      "consequence_ref": "CE16",
+      "minimal_guard": "experiment_id绑定冻结输入与注入，criterion_id分别映射artifact/healthy control；无可观测事实标blocked或unknown，不用共享批次pass复制结果。",
+      "on_violation": "任一必需正例失败即停止推导依赖它的判据；保留其他已观察事实，不把同批全pass，也不删除失败行。",
+      "verification_refs": [
+        "AV03",
+        "AV04",
+        "AV05",
+        "AV06",
+        "AV07",
+        "AV08",
+        "AV14",
+        "AV19",
+        "AV20"
+      ],
+      "component_verification_refs": [
+        "workflow.load_execution_policy",
+        "workflow.summarize_ledger",
+        "单人宽版优化/validate_policy.py"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "expected_slot": "expected:AVR:AV03:profile-not-yet-frozen",
+          "issued_ref": null
+        },
+        {
+          "kind": "expected_slot",
+          "expected_slot": "expected:AVR:AV04:profile-not-yet-frozen",
+          "issued_ref": null
+        },
+        {
+          "kind": "expected_slot",
+          "expected_slot": "expected:AVR:AV05:profile-not-yet-frozen",
+          "issued_ref": null
+        },
+        {
+          "kind": "expected_slot",
+          "expected_slot": "expected:AVR:AV06:profile-not-yet-frozen",
+          "issued_ref": null
+        },
+        {
+          "kind": "expected_slot",
+          "expected_slot": "expected:AVR:AV07:profile-not-yet-frozen",
+          "issued_ref": null
+        },
+        {
+          "kind": "expected_slot",
+          "expected_slot": "expected:AVR:AV08:profile-not-yet-frozen",
+          "issued_ref": null
+        },
+        {
+          "kind": "expected_slot",
+          "expected_slot": "expected:AVR:AV14:profile-not-yet-frozen",
+          "issued_ref": null
+        },
+        {
+          "kind": "expected_slot",
+          "expected_slot": "expected:AVR:AV19:profile-not-yet-frozen",
+          "issued_ref": null
+        },
+        {
+          "kind": "expected_slot",
+          "expected_slot": "expected:AVR:AV20:profile-not-yet-frozen",
+          "issued_ref": null
+        }
+      ],
+      "cases": [
+        "CE16"
+      ],
+      "implementation_semantics": "additive constraint; component coverage does not issue AVR/CAT"
+    },
+    {
+      "invariant_id": "INV36",
+      "title": "快照恢复先隔离、再取得外部新世代",
+      "extends": [
+        "INV04",
+        "INV06",
+        "INV08",
+        "INV21",
+        "INV24"
+      ],
+      "rule": "恢复快照只恢复受控实验状态；不得恢复快照内旧授权、旧租约或旧世代后直接开放动作。受试环境先quarantine，再经快照外的受信屏障确认身份、世代、外部作业与未决责任。",
+      "consequence_ref": "CE17",
+      "minimal_guard": "恢复绑定project/image/config及dump哈希；先停止旧实例、禁出站与新start，保留未决账务；无受信quiescence/recovery adapter保持关闭。",
+      "on_violation": "发现旧写者仍可写或外部责任不明时停止切换，维持unknown/quarantine并保存外部枚举，不为达10分钟目标省略屏障。",
+      "verification_refs": [
+        "AV03",
+        "AV21",
+        "AV23",
+        "AV25"
+      ],
+      "component_verification_refs": [
+        "lab/labctl.py",
+        "harness.NetworkGenerationHarness",
+        "tests/test_harness.py"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "expected_slot": "expected:AVR:AV03:profile-not-yet-frozen",
+          "issued_ref": null
+        },
+        {
+          "kind": "expected_slot",
+          "expected_slot": "expected:AVR:AV21:profile-not-yet-frozen",
+          "issued_ref": null
+        },
+        {
+          "kind": "expected_slot",
+          "expected_slot": "expected:AVR:AV23:profile-not-yet-frozen",
+          "issued_ref": null
+        },
+        {
+          "kind": "expected_slot",
+          "expected_slot": "expected:AVR:AV25:profile-not-yet-frozen",
+          "issued_ref": null
+        }
+      ],
+      "cases": [
+        "CE17"
+      ],
+      "implementation_semantics": "additive constraint; component coverage does not issue AVR/CAT"
+    },
+    {
+      "invariant_id": "INV37",
+      "title": "复核以身份、授权、独立性和实际重演为依据",
+      "extends": [
+        "INV13",
+        "INV17",
+        "INV20",
+        "INV26"
+      ],
+      "rule": "客户可以成为复核来源，须核验复核者身份、组织授权、利益冲突、对实现的独立性、具体范围/profile与复现证据。客户签字字段、同人换账号及模型结论不能自动产生独立复核。",
+      "consequence_ref": "CE18",
+      "minimal_guard": "复核包包含不可变镜像/构建摘要、复现脚本、原始日志、判据对照及hashmanifest；仅受信ReviewPort解析回执，签发仍由受权Issuer完成。",
+      "on_violation": "身份/授权/独立性或证据不满足时维持pending，展示理由并允许继续无该依赖的研发；撤销或范围变化追加事件，不改旧签名内容。",
+      "verification_refs": [
+        "AV14",
+        "AV15",
+        "AV18",
+        "AV22",
+        "AV24",
+        "AV25"
+      ],
+      "component_verification_refs": [
+        "assurance.build_dossier",
+        "assurance.ReviewPort",
+        "tests/test_assurance.py"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "expected_slot": "expected:AVR:AV14:profile-not-yet-frozen",
+          "issued_ref": null
+        },
+        {
+          "kind": "expected_slot",
+          "expected_slot": "expected:AVR:AV15:profile-not-yet-frozen",
+          "issued_ref": null
+        },
+        {
+          "kind": "expected_slot",
+          "expected_slot": "expected:AVR:AV18:profile-not-yet-frozen",
+          "issued_ref": null
+        },
+        {
+          "kind": "expected_slot",
+          "expected_slot": "expected:AVR:AV22:profile-not-yet-frozen",
+          "issued_ref": null
+        },
+        {
+          "kind": "expected_slot",
+          "expected_slot": "expected:AVR:AV24:profile-not-yet-frozen",
+          "issued_ref": null
+        },
+        {
+          "kind": "expected_slot",
+          "expected_slot": "expected:AVR:AV25:profile-not-yet-frozen",
+          "issued_ref": null
+        }
+      ],
+      "cases": [
+        "CE18"
+      ],
+      "implementation_semantics": "additive constraint; component coverage does not issue AVR/CAT"
+    }
+  ],
+  "counterexamples": [
+    {
+      "case_id": "CE13",
+      "invariant_ids": [
+        "INV32"
+      ],
+      "accident_chain": [
+        "团队引用数据库可串行化说明，省掉应用的完整事务重试及外部副作用观察。",
+        "应用只重试最后一条SQL，先前外部start已生效，重试又创建资源。",
+        "上游事务性质成立，本地集成错误仍造成重复副作用与预算失真。"
+      ],
+      "required_regression": "对照确切版本和配置，为每个采用的上游声明列local integration checks与证据摘要；缺本地检查时保持not_verified。",
+      "actual_runtime_reproduction": null
+    },
+    {
+      "case_id": "CE14",
+      "invariant_ids": [
+        "INV33"
+      ],
+      "accident_chain": [
+        "SQLi布尔型三个判据自测成功，导出报告却省略并发和WebSocket排除项。",
+        "客户据此把有限方法用于未覆盖的接口和负载，并当作已独立验收。",
+        "未检测到的问题被当成安全保证，历史事实也被升级成完整能力。"
+      ],
+      "required_regression": "声明强制列covered/excluded/profile/environment/build与review状态，其他AV列unassessed；新范围新不可变记录，superseded由追加事件建立。",
+      "actual_runtime_reproduction": null
+    },
+    {
+      "case_id": "CE15",
+      "invariant_ids": [
+        "INV34"
+      ],
+      "accident_chain": [
+        "AI运行失败后把超时阈值从2秒改成20秒，并重写预期文件。",
+        "原始日志没变，自动报告却把失败改为通过。",
+        "团队失去失败信号，能力声明由模型自洽文字而非冻结标准决定。"
+      ],
+      "required_regression": "冻结摘要、输入/候选/profile及人工身份留痕；代理执行写ModelInvocation，人工判定与独立复核另存。JSON声明human不等于身份认证。",
+      "actual_runtime_reproduction": null
+    },
+    {
+      "case_id": "CE16",
+      "invariant_ids": [
+        "INV35"
+      ],
+      "accident_chain": [
+        "证据上传与结论准入共用一批实验，上传存储失效，所有准入请求都被拒绝。",
+        "批次只检查了拒绝计数，未检查健康准入正例，整体标为pass。",
+        "AV08实际失败，AV14也无法证明正确准入；全拒绝被误当成安全保证。"
+      ],
+      "required_regression": "experiment_id绑定冻结输入与注入，criterion_id分别映射artifact/healthy control；无可观测事实标blocked或unknown，不用共享批次pass复制结果。",
+      "actual_runtime_reproduction": null
+    },
+    {
+      "case_id": "CE17",
+      "invariant_ids": [
+        "INV36"
+      ],
+      "accident_chain": [
+        "本地恢复旧快照时同时恢复了grant与控制世代，原Worker仍在执行。",
+        "恢复后的实例与旧实例都认为自己获准，分别创建外部资源。",
+        "数据库内部一致也无法避免两个世代的副作用，账本丢掉快照之后的未知消费。"
+      ],
+      "required_regression": "恢复绑定project/image/config及dump哈希；先停止旧实例、禁出站与新start，保留未决账务；无受信quiescence/recovery adapter保持关闭。",
+      "actual_runtime_reproduction": null
+    },
+    {
+      "case_id": "CE18",
+      "invariant_ids": [
+        "INV37"
+      ],
+      "accident_chain": [
+        "客户业务联系人在JSON里填reviewed=true，没有安全团队授权也没有重演记录。",
+        "平台把该布尔值直接换成正式CAT，并用于新方法准入。",
+        "未知主体代签使独立复核失效，未经验证的能力获得正式发布权限。"
+      ],
+      "required_regression": "复核包包含不可变镜像/构建摘要、复现脚本、原始日志、判据对照及hashmanifest；仅受信ReviewPort解析回执，签发仍由受权Issuer完成。",
+      "actual_runtime_reproduction": null
+    }
+  ],
+  "runtime_AVs_executed_by_this_addendum": 0,
+  "attestations_issued": 0
+}

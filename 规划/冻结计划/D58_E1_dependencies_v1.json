@@ -1,0 +1,185 @@
+{
+  "abi_contract": {
+    "actual_wheel_ABI_checked": false,
+    "binding_source_max_compatible": 15,
+    "binding_source_min_compatible": 13,
+    "future_required_checks": [
+      "exact wheel hashes/metadata/notices",
+      "loaded binding min/max 13/15",
+      "loaded grammar ABI 15",
+      "benign ESM/CommonJS/JSX parse and original byte spans",
+      "public-package contracts on CPython3.12.16"
+    ],
+    "grammar_source_generator": "0.25.8",
+    "grammar_source_language_abi": 15,
+    "mismatch": "do not silently choose another wheel/version or coerce; report blocked and retain originals",
+    "static_source_range_contains_grammar_abi": true
+  },
+  "baseline": "E1-D58/1",
+  "client_date": "2026-11-01",
+  "current_execution_budget": 0,
+  "dependency_policy": {
+    "mandatory_transitive_python_distributions": 0,
+    "no_Windows_wheel_fallback": true,
+    "no_additional_python_graph_yaml_sdk_db_or_vector_dependencies": true,
+    "no_automatic_resolution_or_upgrade": true,
+    "no_extras": true,
+    "no_sdist_build": true,
+    "redistribution_or_production_approval": false,
+    "separate_worker_environment_required": true,
+    "source_license_review_is_not_actual_wheel_or_OS_notice_closure": true,
+    "third_party_runtime_distributions": 2
+  },
+  "engine_version_not_authored_yet": true,
+  "planned_engine_version": "0.1.0-rc1",
+  "primary_worker_target": {
+    "CPython_source_LICENSE": {
+      "bytes": 13936,
+      "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/cpython-tag-LICENSE.txt",
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+    },
+    "D57_existing_env_not_modified_or_approved_as_new_worker": true,
+    "base_amd64_manifest_digest": "sha256:623674a14ef93d052bb9b0de4dbf5f28eb578a35263838941cc8aa43213c1487",
+    "base_config_digest": "sha256:37ccb536022bb36c4570856b55ebfa85bf07827e3c2fa3eba37f0dac62eebc05",
+    "base_config_metadata": {
+      "bytes": 5684,
+      "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/python-amd64-config.json",
+      "sha256": "37ccb536022bb36c4570856b55ebfa85bf07827e3c2fa3eba37f0dac62eebc05"
+    },
+    "base_index_digest": "sha256:e697c81897302a4c4333bade000d98038fbb21eb064f8ee1fd42d02ebcd9d337",
+    "base_manifest_metadata": {
+      "bytes": 1752,
+      "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/python-amd64-manifest.json",
+      "sha256": "623674a14ef93d052bb9b0de4dbf5f28eb578a35263838941cc8aa43213c1487"
+    },
+    "config_metadata_hash_matches_declared_digest": true,
+    "final_custom_worker_digest": null,
+    "final_custom_worker_status": "not built; M must freeze actual recipe/code/wheel notices/SBOM/digest after separately authorized materialization, before running engine tests",
+    "image_layers_not_downloaded_or_verified": true,
+    "license": "Python Software Foundation License Version 2 plus retained historical/incorporated component notices",
+    "lineage": "Docker Official Image python:3.12.16-slim-bookworm",
+    "manifest_metadata_hash_matches_declared_digest": true,
+    "platform": "linux/amd64",
+    "python": "CPython 3.12.16",
+    "python_syntax_target": "3.8-3.12 via explicit feature_version, best-effort grammar only; not old-version runtime compatibility",
+    "release_url": "https://www.python.org/downloads/release/python-31216/",
+    "source_archive_name": "Python-3.12.16.tar.xz",
+    "source_archive_publisher_sha256": "b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c",
+    "source_archive_url": "https://www.python.org/ftp/python/3.12.16/Python-3.12.16.tar.xz"
+  },
+  "public_package": {
+    "D57_acceptance_not_transferred_to_new_worker": true,
+    "D57_interpreter": "Windows x64 CPython 3.12.3",
+    "baseline": "B1-D56/1",
+    "engineering_receipt": {
+      "bytes": 23804,
+      "path": "规划/冻结计划/D57_B1_public_package_acceptance_binding_v1.json",
+      "sha256": "07bd6b57c9bcba0774aae79092b5b133e381d1d2e71025c8c9700e9fd32e5249"
+    },
+    "external_dependencies": [],
+    "name": "engine_protocol",
+    "package_file_set_sha256": "a576d666fc92c2e6057a4daa34f83984735ac70319963566329b134d82e9f61c",
+    "source_binding": {
+      "bytes": 18187,
+      "path": "规划/冻结计划/D56_B1_public_package_binding_v1.json",
+      "sha256": "a322a6b514f1678fb6167dca39d2bc5045314389f706d18b471aef8bcf6aedc7"
+    },
+    "version": "0.1.0-rc1",
+    "wire": "1.0.0-rc1"
+  },
+  "schema": "d58-e1-dependency-decisions/v1",
+  "source_identities": {
+    "embedded_core_header": {
+      "bytes": 47452,
+      "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/embedded-core-api.h.txt",
+      "sha256": "937c5389713f99318ac7adbdb3a95e9976bbd211e35e37ed5df878f29aa86c30"
+    },
+    "embedded_core_notice": {
+      "bytes": 1085,
+      "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/embedded-core-LICENSE.txt",
+      "sha256": "5f9cf9fb6acb1972b35ae29119ce563bb60ec097656bc4b69b9bac2d04c7a147"
+    },
+    "grammar_header_prefix_not_full_parser_hash": {
+      "bytes": 4096,
+      "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/grammar-fixed-parser-header-prefix.txt",
+      "sha256": "effb17a6b2cdbe1a3aafc81ac4cac62afa0de87bb5b7db84a51cf44cb3376239"
+    },
+    "javascript_annotated_tag_object": "f76aea6aa47322ea5c208c9c2e67f4a350d554f3",
+    "javascript_peeled_commit": "44c892e0be055ac465d5eeddae6d3e194424e7de",
+    "py_tree_sitter_commit": "e2a5b21449c30c6a4fb49a55567a4699c3271f10",
+    "tree_sitter_embedded_core_commit": "da6fe9beb4f7f67beb75914ca8e0d48ae48d6406"
+  },
+  "source_receipts": [
+    {
+      "bytes": 2115,
+      "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/fetch-observations.json",
+      "sha256": "5abdcfdb02512db66d90a575f29f7527da48bedd2f1785a38d118ed779e8bde9"
+    },
+    {
+      "bytes": 5346,
+      "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/approved-fetch-observations.json",
+      "sha256": "650484aa9e0d43289dcded1e81381ef8d866bdc92bcd04e685410333be8f6f19"
+    },
+    {
+      "bytes": 3739,
+      "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/exact-source-observations.json",
+      "sha256": "f0d08b3f9980bee2d6d7d2ef017cae0a0abb42c65964c0a156d539e20f355926"
+    },
+    {
+      "bytes": 3842,
+      "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/license-and-source-text-observations.json",
+      "sha256": "ad59e7ae910cae397129b5c9176c4fd271b5f0080eb5eea0d9f0924fbafd1404"
+    }
+  ],
+  "status": "frozen_preparation_requires_user_E1_approval_not_runtime_ready",
+  "third_party_wheels": [
+    {
+      "artifact_url": "https://files.pythonhosted.org/packages/39/d1/b95f545e9fc5001b8a78636ef942a4e4e536580caa6a99e73dd0a02e87aa/tree_sitter-0.25.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "extras_selected": [],
+      "file": "tree_sitter-0.25.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "installed_or_loaded": false,
+      "license": "MIT",
+      "local_binary_downloaded_or_verified": false,
+      "metadata_requires_dist": [
+        "sphinx~=8.1; extra == \"docs\"",
+        "sphinx-book-theme; extra == \"docs\"",
+        "tree-sitter-html>=0.23.2; extra == \"tests\"",
+        "tree-sitter-javascript>=0.23.1; extra == \"tests\"",
+        "tree-sitter-json>=0.24.8; extra == \"tests\"",
+        "tree-sitter-python>=0.23.6; extra == \"tests\"",
+        "tree-sitter-rust>=0.23.2; extra == \"tests\""
+      ],
+      "name": "tree-sitter",
+      "notice_text": {
+        "bytes": 1088,
+        "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/binding-LICENSE.txt",
+        "sha256": "1af0790543fffac99dd3bd290bf83ca963f4f8029065eb6f35638f4df863ae8e"
+      },
+      "publisher_bytes": 635418,
+      "publisher_sha256": "b43a9e4c89d4d0839de27cd4d6902d33396de700e9ff4c5ab7631f277a85ead9",
+      "requires_python": ">=3.10",
+      "version": "0.25.2"
+    },
+    {
+      "artifact_url": "https://files.pythonhosted.org/packages/5f/c4/7da74ecdcd8a398f88bd003a87c65403b5fe0e958cdd43fbd5fd4a398fcf/tree_sitter_javascript-0.25.0-cp310-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+      "extras_selected": [],
+      "file": "tree_sitter_javascript-0.25.0-cp310-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+      "installed_or_loaded": false,
+      "license": "MIT",
+      "local_binary_downloaded_or_verified": false,
+      "metadata_requires_dist": [
+        "tree-sitter~=0.24; extra == \"core\""
+      ],
+      "name": "tree-sitter-javascript",
+      "notice_text": {
+        "bytes": 1080,
+        "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/grammar-fixed-LICENSE.txt",
+        "sha256": "2e0110e07abef7c2548b26ec9d6969775617ca539a0dc8dbeeb14d6452c711d1"
+      },
+      "publisher_bytes": 99728,
+      "publisher_sha256": "9dc04ba91fc8583344e57c1f1ed5b2c97ecaaf47480011b92fbeab8dda96db75",
+      "requires_python": ">=3.10",
+      "version": "0.25.0"
+    }
+  ]
+}

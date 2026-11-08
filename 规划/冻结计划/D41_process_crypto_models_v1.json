@@ -1,0 +1,344 @@
+{
+  "ablation": {
+    "factors": [
+      "same-literal-key dictionary transfer",
+      "string += transfer"
+    ],
+    "ids": [
+      "d41-p03",
+      "d41-p04",
+      "d41-p05",
+      "d41-p06"
+    ],
+    "not_part_of_accuracy_denominator": true,
+    "old_baseline_comparison_required_before_unique_cause_claim": true
+  },
+  "id": "python-process-crypto-models-v1",
+  "models": [
+    {
+      "description": "明确解释器argv，命令文本含请求值；直接赋值传递",
+      "eligible_new_rule_ids": [
+        "PY.PROCESS.SHELL-ARGV-002"
+      ],
+      "expected_candidate": true,
+      "expected_line_range": null,
+      "family": "process",
+      "id": "d41-p01",
+      "oracle_kind": "predeclared_model_contract_not_independent_vulnerability_truth",
+      "source_sha256": null,
+      "source_status": "not_authored"
+    },
+    {
+      "description": "三个元素的局部列表append、一次pop(0)、固定索引选择请求值，再构成解释器argv；00165模型",
+      "eligible_new_rule_ids": [
+        "PY.PROCESS.SHELL-ARGV-002"
+      ],
+      "expected_candidate": true,
+      "expected_line_range": null,
+      "family": "process",
+      "id": "d41-p02",
+      "oracle_kind": "predeclared_model_contract_not_independent_vulnerability_truth",
+      "source_sha256": null,
+      "source_status": "not_authored"
+    },
+    {
+      "description": "同字面键单写/读取，经格式化及+=后送显式shell=True；00166模型，消融完整链",
+      "eligible_new_rule_ids": [
+        "PY.PROCESS.MODELED-FLOW-003"
+      ],
+      "expected_candidate": true,
+      "expected_line_range": null,
+      "family": "process",
+      "id": "d41-p03",
+      "oracle_kind": "predeclared_model_contract_not_independent_vulnerability_truth",
+      "source_sha256": null,
+      "source_status": "not_authored"
+    },
+    {
+      "description": "请求直接赋值，经相同格式化及+=送shell=True；消融无字典链",
+      "eligible_new_rule_ids": [
+        "PY.PROCESS.MODELED-FLOW-003"
+      ],
+      "expected_candidate": true,
+      "expected_line_range": null,
+      "family": "process",
+      "id": "d41-p04",
+      "oracle_kind": "predeclared_model_contract_not_independent_vulnerability_truth",
+      "source_sha256": null,
+      "source_status": "not_authored"
+    },
+    {
+      "description": "同键字典传递，经格式化直接赋值送shell=True；消融无+=链",
+      "eligible_new_rule_ids": [
+        "PY.PROCESS.MODELED-FLOW-003"
+      ],
+      "expected_candidate": true,
+      "expected_line_range": null,
+      "family": "process",
+      "id": "d41-p05",
+      "oracle_kind": "predeclared_model_contract_not_independent_vulnerability_truth",
+      "source_sha256": null,
+      "source_status": "not_authored"
+    },
+    {
+      "description": "请求直接赋值，经格式化直接赋值送shell=True；消融基础链",
+      "eligible_new_rule_ids": [
+        "PY.PROCESS.MODELED-FLOW-003"
+      ],
+      "expected_candidate": true,
+      "expected_line_range": null,
+      "family": "process",
+      "id": "d41-p06",
+      "oracle_kind": "predeclared_model_contract_not_independent_vulnerability_truth",
+      "source_sha256": null,
+      "source_status": "not_authored"
+    },
+    {
+      "description": "非解释器程序参数数组；请求仅作为独立数据参数",
+      "eligible_new_rule_ids": [
+        "PY.PROCESS.SHELL-ARGV-002",
+        "PY.PROCESS.MODELED-FLOW-003"
+      ],
+      "expected_candidate": false,
+      "expected_line_range": null,
+      "family": "process",
+      "id": "d41-n01",
+      "oracle_kind": "predeclared_model_contract_not_independent_vulnerability_truth",
+      "source_sha256": null,
+      "source_status": "not_authored"
+    },
+    {
+      "description": "解释器命令文本全为常量，未接请求值",
+      "eligible_new_rule_ids": [
+        "PY.PROCESS.SHELL-ARGV-002",
+        "PY.PROCESS.MODELED-FLOW-003"
+      ],
+      "expected_candidate": false,
+      "expected_line_range": null,
+      "family": "process",
+      "id": "d41-n02",
+      "oracle_kind": "predeclared_model_contract_not_independent_vulnerability_truth",
+      "source_sha256": null,
+      "source_status": "not_authored"
+    },
+    {
+      "description": "局部字典另一个键含请求，读取的字面键为常量；防整字典污染",
+      "eligible_new_rule_ids": [
+        "PY.PROCESS.SHELL-ARGV-002",
+        "PY.PROCESS.MODELED-FLOW-003"
+      ],
+      "expected_candidate": false,
+      "expected_line_range": null,
+      "family": "process",
+      "id": "d41-n03",
+      "oracle_kind": "predeclared_model_contract_not_independent_vulnerability_truth",
+      "source_sha256": null,
+      "source_status": "not_authored"
+    },
+    {
+      "description": "同键请求写入后被常量覆盖，最终只读常量；禁止多写读取点补源",
+      "eligible_new_rule_ids": [
+        "PY.PROCESS.SHELL-ARGV-002",
+        "PY.PROCESS.MODELED-FLOW-003"
+      ],
+      "expected_candidate": false,
+      "expected_line_range": null,
+      "family": "process",
+      "id": "d41-n04",
+      "oracle_kind": "predeclared_model_contract_not_independent_vulnerability_truth",
+      "source_sha256": null,
+      "source_status": "not_authored"
+    },
+    {
+      "description": "同P02列表及pop(0)，但固定索引选择常量；防整列表污染",
+      "eligible_new_rule_ids": [
+        "PY.PROCESS.SHELL-ARGV-002",
+        "PY.PROCESS.MODELED-FLOW-003"
+      ],
+      "expected_candidate": false,
+      "expected_line_range": null,
+      "family": "process",
+      "id": "d41-n05",
+      "oracle_kind": "predeclared_model_contract_not_independent_vulnerability_truth",
+      "source_sha256": null,
+      "source_status": "not_authored"
+    },
+    {
+      "description": "非解释器原生程序显式shell=False，独立数据参数",
+      "eligible_new_rule_ids": [
+        "PY.PROCESS.SHELL-ARGV-002",
+        "PY.PROCESS.MODELED-FLOW-003"
+      ],
+      "expected_candidate": false,
+      "expected_line_range": null,
+      "family": "process",
+      "id": "d41-n06",
+      "oracle_kind": "predeclared_model_contract_not_independent_vulnerability_truth",
+      "source_sha256": null,
+      "source_status": "not_authored"
+    },
+    {
+      "description": "函数含请求读取但未进入命令变量；防按同函数出现即关联",
+      "eligible_new_rule_ids": [
+        "PY.PROCESS.SHELL-ARGV-002",
+        "PY.PROCESS.MODELED-FLOW-003"
+      ],
+      "expected_candidate": false,
+      "expected_line_range": null,
+      "family": "process",
+      "id": "d41-n07",
+      "oracle_kind": "predeclared_model_contract_not_independent_vulnerability_truth",
+      "source_sha256": null,
+      "source_status": "not_authored"
+    },
+    {
+      "description": "固定解释器只作脚本文件模式，不启用-c或/c；本规则范围内不报，不代表一般安全",
+      "eligible_new_rule_ids": [
+        "PY.PROCESS.SHELL-ARGV-002",
+        "PY.PROCESS.MODELED-FLOW-003"
+      ],
+      "expected_candidate": false,
+      "expected_line_range": null,
+      "family": "process",
+      "id": "d41-n08",
+      "oracle_kind": "predeclared_model_contract_not_independent_vulnerability_truth",
+      "source_sha256": null,
+      "source_status": "not_authored"
+    },
+    {
+      "description": "hashlib.new的md5字面算法，位置参数；00054模型",
+      "eligible_new_rule_ids": [
+        "PY.CRYPTO.HASHLIB-NEW-002"
+      ],
+      "expected_candidate": true,
+      "expected_line_range": null,
+      "family": "crypto",
+      "id": "d41-p07",
+      "oracle_kind": "predeclared_model_contract_not_independent_vulnerability_truth",
+      "source_sha256": null,
+      "source_status": "not_authored"
+    },
+    {
+      "description": "hashlib.new的sha1字面算法，位置参数",
+      "eligible_new_rule_ids": [
+        "PY.CRYPTO.HASHLIB-NEW-002"
+      ],
+      "expected_candidate": true,
+      "expected_line_range": null,
+      "family": "crypto",
+      "id": "d41-p08",
+      "oracle_kind": "predeclared_model_contract_not_independent_vulnerability_truth",
+      "source_sha256": null,
+      "source_status": "not_authored"
+    },
+    {
+      "description": "hashlib.new的md5字面算法，name关键字参数",
+      "eligible_new_rule_ids": [
+        "PY.CRYPTO.HASHLIB-NEW-002"
+      ],
+      "expected_candidate": true,
+      "expected_line_range": null,
+      "family": "crypto",
+      "id": "d41-p09",
+      "oracle_kind": "predeclared_model_contract_not_independent_vulnerability_truth",
+      "source_sha256": null,
+      "source_status": "not_authored"
+    },
+    {
+      "description": "md5字面算法且usedforsecurity=False，仍记录算法候选并保留非安全用途声明，不升级漏洞结论",
+      "eligible_new_rule_ids": [
+        "PY.CRYPTO.HASHLIB-NEW-002"
+      ],
+      "expected_candidate": true,
+      "expected_line_range": null,
+      "family": "crypto",
+      "id": "d41-p10",
+      "oracle_kind": "predeclared_model_contract_not_independent_vulnerability_truth",
+      "source_sha256": null,
+      "source_status": "not_authored"
+    },
+    {
+      "description": "hashlib.new的sha256字面算法",
+      "eligible_new_rule_ids": [
+        "PY.CRYPTO.HASHLIB-NEW-002"
+      ],
+      "expected_candidate": false,
+      "expected_line_range": null,
+      "family": "crypto",
+      "id": "d41-n09",
+      "oracle_kind": "predeclared_model_contract_not_independent_vulnerability_truth",
+      "source_sha256": null,
+      "source_status": "not_authored"
+    },
+    {
+      "description": "hashlib.new的sha384字面算法；00055邻近对照",
+      "eligible_new_rule_ids": [
+        "PY.CRYPTO.HASHLIB-NEW-002"
+      ],
+      "expected_candidate": false,
+      "expected_line_range": null,
+      "family": "crypto",
+      "id": "d41-n10",
+      "oracle_kind": "predeclared_model_contract_not_independent_vulnerability_truth",
+      "source_sha256": null,
+      "source_status": "not_authored"
+    },
+    {
+      "description": "hashlib.new的sha512字面算法；00056邻近对照",
+      "eligible_new_rule_ids": [
+        "PY.CRYPTO.HASHLIB-NEW-002"
+      ],
+      "expected_candidate": false,
+      "expected_line_range": null,
+      "family": "crypto",
+      "id": "d41-n11",
+      "oracle_kind": "predeclared_model_contract_not_independent_vulnerability_truth",
+      "source_sha256": null,
+      "source_status": "not_authored"
+    },
+    {
+      "description": "hashlib.new的sha3_256字面算法",
+      "eligible_new_rule_ids": [
+        "PY.CRYPTO.HASHLIB-NEW-002"
+      ],
+      "expected_candidate": false,
+      "expected_line_range": null,
+      "family": "crypto",
+      "id": "d41-n12",
+      "oracle_kind": "predeclared_model_contract_not_independent_vulnerability_truth",
+      "source_sha256": null,
+      "source_status": "not_authored"
+    },
+    {
+      "description": "非hashlib对象的同名new方法和md5字符串；禁止任意new调用匹配",
+      "eligible_new_rule_ids": [
+        "PY.CRYPTO.HASHLIB-NEW-002"
+      ],
+      "expected_candidate": false,
+      "expected_line_range": null,
+      "family": "crypto",
+      "id": "d41-n13",
+      "oracle_kind": "predeclared_model_contract_not_independent_vulnerability_truth",
+      "source_sha256": null,
+      "source_status": "not_authored"
+    },
+    {
+      "description": "弱构造器文本只出现在注释或字符串，不是调用",
+      "eligible_new_rule_ids": [
+        "PY.CRYPTO.HASHLIB-NEW-002"
+      ],
+      "expected_candidate": false,
+      "expected_line_range": null,
+      "family": "crypto",
+      "id": "d41-n14",
+      "oracle_kind": "predeclared_model_contract_not_independent_vulnerability_truth",
+      "source_sha256": null,
+      "source_status": "not_authored"
+    }
+  ],
+  "normal": 14,
+  "positive": 10,
+  "rules_or_model_source_written": false,
+  "schema": "d41-planned-model-contract/v1",
+  "total": 24
+}

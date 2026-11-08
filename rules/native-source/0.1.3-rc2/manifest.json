@@ -1,0 +1,15 @@
+{
+  "version": "0.1.3-rc2",
+  "files": [
+    {
+      "path": "rules.json",
+      "bytes": 5082,
+      "sha256": "e2fdc1e49c954516f384d61acf0c4e000e9dda414169c367ad012672b56242a2"
+    },
+    {
+      "path": "models.json",
+      "bytes": 26995,
+      "sha256": "44b6247f72eb6a2d7a6770e1f83ed7a7fb3034d41954408ffab0b2f04c3c0d19"
+    }
+  ]
+}

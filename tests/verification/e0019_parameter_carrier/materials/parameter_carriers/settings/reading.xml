@@ -1,0 +1,4 @@
+<attacks>
+  <attack><class>SelectedEntry</class><heading>Read a note</heading><detail>Original static parameter-carrier analysis material.</detail></attack>
+  <attack><class>PrintedEntry</class><heading>Printed index</heading><detail>A constant-response comparison entry.</detail></attack>
+</attacks>

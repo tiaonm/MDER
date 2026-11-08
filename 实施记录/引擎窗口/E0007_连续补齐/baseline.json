@@ -1,0 +1,57 @@
+[
+  {
+    "path": "src/security_engine/semantics/bindings.py",
+    "bytes": 11424,
+    "sha256": "99646693c868a1f7a8a214f3a8a75169e838e1ca77c8fe2ae7ed06d26c864853"
+  },
+  {
+    "path": "src/security_engine/rules/commonjs.py",
+    "bytes": 7810,
+    "sha256": "44d7a736af6056a85666b9547997a8d6a0642b64d906816e3d8335373dd657e4"
+  },
+  {
+    "path": "src/security_engine/rules/bindings.py",
+    "bytes": 22573,
+    "sha256": "8390fa3b2ac9eb33b2c747a19e40d80214e7d96045e125fecc68f9b2baf4f914"
+  },
+  {
+    "path": "src/security_engine/rules/catalog.py",
+    "bytes": 4829,
+    "sha256": "589e996a401e141fc8ce20698f32afea88b3e45aa817aa0b248d2f6aa49a6559"
+  },
+  {
+    "path": "src/security_engine/rules/engine.py",
+    "bytes": 10541,
+    "sha256": "9478e4515036d29d3dc2943289ea4710a6fcd76b1c01c1b343b74825584fe9e6"
+  },
+  {
+    "path": "src/security_engine/rules/solver.py",
+    "bytes": 6024,
+    "sha256": "2e648a01848c94356b79069ac878e18caa35f3b1c53e4ee6dec65fb07c2b7bd5"
+  },
+  {
+    "path": "src/security_engine/rules/runner.py",
+    "bytes": 7758,
+    "sha256": "2303554a30de0d1b5ca045006474a7e716773050d805260649fac3a4bdcbcf1c"
+  },
+  {
+    "path": "src/security_engine/project/build.py",
+    "bytes": 9760,
+    "sha256": "75546aade05eea5fceb703e321ddd5c919e7ac1438ca746aa61254772bda35d2"
+  },
+  {
+    "path": "src/security_engine/project/planner.py",
+    "bytes": 3636,
+    "sha256": "38be5ff1c277fb459266d66e353f56336b35fcc31e07ca6c87af9bccc66785ad"
+  },
+  {
+    "path": "src/product_console/security/ai/rule_engine.py",
+    "bytes": 30351,
+    "sha256": "677958ddccc28a6804ae95fdf506b34a5dea5818ab6fe46eb1870ecdb9c8c0f4"
+  },
+  {
+    "path": "releases/experience-rules-0.30.0rc1/manifest.json",
+    "bytes": 297058,
+    "sha256": "8d27ef63744d6a32603882552487fe3d4ddc6c11654fb2abc34769c5a317c3f5"
+  }
+]

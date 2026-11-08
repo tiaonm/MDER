@@ -1,0 +1,32 @@
+"""原创名称碰撞资料：模块成员与实例登记表同名但不等同。"""
+import notebook
+import notebook.entries
+import xml.etree.ElementTree as catalogueXml
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.parse import urlsplit, parse_qs
+
+
+class ReadingList:
+    entries = []
+    for row in catalogueXml.parse("settings/reading.xml").findall("attack"):
+        selected = getattr(notebook.entries, row.findtext("class"))()
+        entries.append(selected)
+
+    def __init__(current, envelope):
+        current.envelope = envelope
+
+    def previews(current):
+        content = "Printed reading index"
+        for item in current.entries:
+            content = item.preview(current.envelope)
+        return content
+
+
+class ReadingHandler(BaseHTTPRequestHandler):
+    def do_GET(current):
+        parsed = urlsplit(current.path)
+        current.params = parse_qs(parsed.query)
+        return ReadingList(current).previews()
+
+
+server = HTTPServer(("localhost", 0), ReadingHandler)

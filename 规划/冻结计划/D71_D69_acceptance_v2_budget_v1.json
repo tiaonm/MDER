@@ -1,0 +1,201 @@
+{
+  "D69_full41_binding": "b08f94ba1f78a6415cfb0f231a3d59e3a10c8850b9fe56b92dc63e39329efa0e",
+  "D69_members_identity_file": "runtime\\d70\\d69-public-20261101T124511Z-6da37051\\d69-input-identities.json",
+  "allowed_writes_after_future_confirmation": [
+    "fresh runtime/d72/<one new batch> only for runtime logs/receipts/snapshots",
+    "new D72 task/acceptance/handoff; backed-up minimal DEVELOPMENT.md/规划/路线.md status updates; no history changes"
+  ],
+  "approval_record_schema": {
+    "D69_full41_binding": "b08f94ba1f78a6415cfb0f231a3d59e3a10c8850b9fe56b92dc63e39329efa0e",
+    "budget_plan_sha256": "<raw SHA256 of this budget file, materialized only after confirmation>",
+    "decision": "approve_single_run",
+    "schema": "m-runtime-operator-approval/1",
+    "tool_binding_sha256": "640a32d7bf8305e3c4c29f9f4207a4f64ab452a46dbfdc451a9ac9e1cdc4e4aa",
+    "tool_component": "d69-acceptance/0.2.0-rc1",
+    "user_request_text": "<future exact user confirmation, absent this turn>"
+  },
+  "budget": {
+    "active_limit_unchanged_and_may_reject_probe_environment": true,
+    "automatic_retries": 0,
+    "cpu_hard_quota": null,
+    "cpu_hard_quota_not_claimed": true,
+    "explicit_python_call_metric": "one supervisor plus at most four stages plus six probe calls; outer launcher separate; logical calls not kernel-native process totals",
+    "fail_fast": true,
+    "log_poll_seconds": 0.1,
+    "log_threshold_may_overshoot_one_poll_no_truncation_or_deletion": true,
+    "native_cumulative_limit_is_sampled_stop_threshold_not_OS_hard_cap": true,
+    "native_poll_seconds": 0.1,
+    "native_total_metric": "cumulative JobObject total_processes within each owned stage tree only; wrapper roles unknown; launcher/supervisor excluded",
+    "native_total_stop_threshold": 40,
+    "ordered_stage_invocations_max": 4,
+    "outer_launcher_invocations_max": 1,
+    "outer_watchdog_seconds": 305,
+    "overall_wall_seconds": 300,
+    "owned_process_cleanup_seconds": 5,
+    "stage_import_probe_children_max": 6,
+    "stage_tree_active_process_limit": 4,
+    "stage_tree_memory_bytes": 536870912,
+    "stdout_stderr_metric": "all new run .bin byte logs; JSON/JUnit/source copies excluded; original bytes retained; sampled threshold may overshoot",
+    "stdout_stderr_total_stop_threshold_bytes": 16777216,
+    "subject_python_process_launches_total_max": 10,
+    "supervisor_invocations": 1,
+    "unknown_cleanup": "watchdog or unobserved Job exit remains execution_unknown; no claim of clean shutdown without receipts"
+  },
+  "case_plan": {
+    "bytes": 29672,
+    "path": "规划/冻结计划/D68_B2_case_plan_v1.json",
+    "sha256": "e4651334d4dffbd4dafe8054ef39b8cd9512120d563d14cbba8b26c04d565605"
+  },
+  "contract_plan": {
+    "bytes": 47444,
+    "path": "规划/冻结计划/D68_B2_contract_plan_v1.json",
+    "sha256": "5da9d2b13d77ca67dd46647394a002ceae60142200ee0777a596b0ea8a8d3ace"
+  },
+  "execution_authorized": false,
+  "expected_python": [
+    3,
+    12,
+    3
+  ],
+  "failure_rule": "Any identity/setup/timeout/log/quota/exit/stage assertion failure stops further subject stages. No fix or retry. Ordinary owned-process cleanup and evidence/report writes only.",
+  "forbidden": [
+    "modify D69/B1/E1/E0004/D66 or tests/oracles/fixtures",
+    "platform/target/Docker/WSL start or stop",
+    "model/provider/network calls",
+    "install/build/compileall or broad test discovery",
+    "S2/32/H8/public100/E180/E236/A1/A2/capacity/lifecycle special checks",
+    "delete/move/reset history or retry under another method/environment",
+    "run any check, import or selftest in the D71 author-only turn",
+    "preload unittest.mock in S04, remove process guard, change D69 96 methods or oracle",
+    "increase active4 automatically, reinterpret logical10 as native kernel total, retry under different environment"
+  ],
+  "goals": [
+    "G-ADAPT",
+    "G-EXEC",
+    "G-EVIDENCE"
+  ],
+  "known_gaps": [
+    "all new code unrun, including syntax/import/class compatibility",
+    "native ancillary roles not inspected; cumulative4/4/4/28 and40 are proposed bounds not measured correctness",
+    "active4 may stop a real probe child because native wrappers also consume active slots; do not relax automatically",
+    "Job scopes do not cover whole-machine memory or supervisor/launcher; no CPU hard quota",
+    "cooperative Python audit/class guard is not adversarial OS sandbox",
+    "JUnit old renderer keeps error in failure element; distinguish actual error/failure via JSON and original trace"
+  ],
+  "literal_layers": "S03 36 subcases once; S04 includes the original two vector methods again only if all earlier stages succeeded. This is planned independent method coverage, not failure retry or added methods.",
+  "log_scope": {
+    "S01": [
+      "tool-contract-results.json (4 synthetic contracts)",
+      "stdlib-compatibility-observation.json (real Windows class import; zero probes)"
+    ],
+    "S04": [
+      "96 exact method statuses including unrun tail",
+      "original first error/failure bytes/trace",
+      "six exact probe reservation/created/error/denied events"
+    ],
+    "per_stage": [
+      "stdout.bin",
+      "stderr.bin",
+      "launch.json",
+      "process-receipt.json",
+      "result.json",
+      "junit.xml",
+      "unit-events.jsonl (or method-events.jsonl)",
+      "process-count-events.jsonl on observed changes",
+      "native cumulative thresholds/active4/Job memory/cleanup handles"
+    ],
+    "retention": "no deletion/truncation/migration; preserve D70 failures and D69/B1/E1/E0004/D66 source bytes; redaction only as separate derived share copy",
+    "top": [
+      "plan snapshot",
+      "runner source/identities",
+      "before/input/source snapshots",
+      "supervisor stdout/stderr/exit",
+      "ordered stage summary",
+      "original failure",
+      "owned JobObject exit/active0/memory receipt",
+      "final old-reference comparison",
+      "exact new approval original and raw identity",
+      "D71 eight tool/budget identity snapshots",
+      "explicit stage/probe counts separate from native cumulative counts",
+      "new and D70 per-method comparison without overwriting old results"
+    ]
+  },
+  "preconditions_for_future_materialization": [
+    "new user confirmation of D71 actual binding and this budget; no approval auto-created",
+    "fresh workspace runtime/d72 unique run path, never D70/D71 author root",
+    "M byte-identity comparison of all D69 41, all tool eight, interpreter, case/contract plans, budgets, original histories",
+    "save exact user confirmation as M-managed local approval original and its raw identity; not cryptographic authentication",
+    "plan execution_authorized=true only after confirmation; bind approved_tool_binding_sha256 and approved_budget_plan_sha256 to this tool array digest and this budget raw SHA",
+    "runner-identities.json members include all eight tools; d69-input-identities.json contains unchanged original41; source copies and before identities preserved",
+    "ordinary failure stops further stages/methods; no package/oracle repair or retry in the same grant"
+  ],
+  "probe_allowlist": {
+    "bytes": 6169,
+    "path": "verification/d69_acceptance_v2/fixtures/probe_allowlist.json",
+    "sha256": "ee80c23bffe04923a4cd43619a4b0bf1d96151710fec26afd13e9280754ec9e7"
+  },
+  "public_component": "engine_protocol.semantic/0.1.0-rc1",
+  "python_executable": {
+    "bytes": 274712,
+    "path": "env/d2/Scripts/python.exe",
+    "sha256": "864530d708039551a2c672ddd65e5900fbc08b0981479679723a5b468f8082bc"
+  },
+  "run_root": null,
+  "schema": "d71-d69-repeat-budget-proposal/1",
+  "stages": [
+    {
+      "attempts": 1,
+      "id": "S01",
+      "name": "four_tool_contracts_then_windows_stdlib_class_contract_then_original_public_import",
+      "native_total_stop_threshold": 4,
+      "timeout_seconds": 15
+    },
+    {
+      "attempts": 1,
+      "id": "S02",
+      "name": "40_schema_catalog_documents_and_closed_field_contract",
+      "native_total_stop_threshold": 4,
+      "timeout_seconds": 45
+    },
+    {
+      "attempts": 1,
+      "id": "S03",
+      "name": "12_positive_24_negative_literal_vectors",
+      "native_total_stop_threshold": 4,
+      "timeout_seconds": 45
+    },
+    {
+      "attempts": 1,
+      "id": "S04",
+      "name": "96_exact_named_methods_failfast",
+      "native_total_stop_threshold": 28,
+      "timeout_seconds": 180
+    }
+  ],
+  "status": "authored_frozen_awaiting_new_operator_run_confirmation",
+  "tool_artifact_binding_sha256": "640a32d7bf8305e3c4c29f9f4207a4f64ab452a46dbfdc451a9ac9e1cdc4e4aa",
+  "tool_contract_limits": {
+    "OS_processes": 0,
+    "contained_in_S01_15s": true,
+    "methods": 4,
+    "not_added_to_public96_count": true,
+    "only_authored_this_turn": true,
+    "simulated_bases_only": true
+  },
+  "tool_contract_method_ids": [
+    "verification.d69_acceptance_v2.test_process_policy.ProcessPolicyTests.test_g01_class_and_subclass_contract",
+    "verification.d69_acceptance_v2.test_process_policy.ProcessPolicyTests.test_g02_exact_command_and_option_denials",
+    "verification.d69_acceptance_v2.test_process_policy.ProcessPolicyTests.test_g03_six_unique_calls_no_retry",
+    "verification.d69_acceptance_v2.test_process_policy.ProcessPolicyTests.test_g04_stage_and_failed_creation_keep_budget"
+  ],
+  "tool_identities": {
+    "bytes": 1888,
+    "path": "规划/冻结计划/D71_acceptance_v2_tool_identities_v1.json",
+    "sha256": "837c6955147380911229534ed17a67c55513bc4a4c9651b192a7b924a536f447"
+  },
+  "unrun_after_failure": "All following stages and remaining planned methods stay not_run; no blanket96 result.",
+  "user_authorization": "author repair and freeze only; no runtime permission inherited from D70",
+  "version": "d69-acceptance/0.2.0-rc1",
+  "wire": "1.1.0-rc1",
+  "work_root": "C:\\Users\\hegua\\Documents\\ChatGPT\\测试"
+}

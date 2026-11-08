@@ -1,0 +1,685 @@
+{
+  "author_file_count": 33,
+  "author_files": [
+    {
+      "candidate_id": "L01",
+      "currently_exists": false,
+      "effective_now": false,
+      "operation_if_separately_approved": "add_only",
+      "owner": "E",
+      "path": "security_engine/semantics/__init__.py"
+    },
+    {
+      "candidate_id": "L02",
+      "currently_exists": false,
+      "effective_now": false,
+      "operation_if_separately_approved": "add_only",
+      "owner": "E",
+      "path": "security_engine/semantics/versions.py"
+    },
+    {
+      "candidate_id": "L03",
+      "currently_exists": false,
+      "effective_now": false,
+      "operation_if_separately_approved": "add_only",
+      "owner": "E",
+      "path": "security_engine/semantics/ir.py"
+    },
+    {
+      "candidate_id": "L04",
+      "currently_exists": false,
+      "effective_now": false,
+      "operation_if_separately_approved": "add_only",
+      "owner": "E",
+      "path": "security_engine/semantics/lowering/__init__.py"
+    },
+    {
+      "candidate_id": "L05",
+      "currently_exists": false,
+      "effective_now": false,
+      "operation_if_separately_approved": "add_only",
+      "owner": "E",
+      "path": "security_engine/semantics/lowering/common.py"
+    },
+    {
+      "candidate_id": "L06",
+      "currently_exists": false,
+      "effective_now": false,
+      "operation_if_separately_approved": "add_only",
+      "owner": "E",
+      "path": "security_engine/semantics/lowering/python.py"
+    },
+    {
+      "candidate_id": "L07",
+      "currently_exists": false,
+      "effective_now": false,
+      "operation_if_separately_approved": "add_only",
+      "owner": "E",
+      "path": "security_engine/semantics/lowering/javascript.py"
+    },
+    {
+      "candidate_id": "L08",
+      "currently_exists": false,
+      "effective_now": false,
+      "operation_if_separately_approved": "add_only",
+      "owner": "E",
+      "path": "security_engine/semantics/bindings.py"
+    },
+    {
+      "candidate_id": "L09",
+      "currently_exists": false,
+      "effective_now": false,
+      "operation_if_separately_approved": "add_only",
+      "owner": "E",
+      "path": "security_engine/semantics/cfg.py"
+    },
+    {
+      "candidate_id": "L10",
+      "currently_exists": false,
+      "effective_now": false,
+      "operation_if_separately_approved": "add_only",
+      "owner": "E",
+      "path": "security_engine/semantics/domain.py"
+    },
+    {
+      "candidate_id": "L11",
+      "currently_exists": false,
+      "effective_now": false,
+      "operation_if_separately_approved": "add_only",
+      "owner": "E",
+      "path": "security_engine/semantics/transfer.py"
+    },
+    {
+      "candidate_id": "L12",
+      "currently_exists": false,
+      "effective_now": false,
+      "operation_if_separately_approved": "add_only",
+      "owner": "E",
+      "path": "security_engine/semantics/solver.py"
+    },
+    {
+      "candidate_id": "L13",
+      "currently_exists": false,
+      "effective_now": false,
+      "operation_if_separately_approved": "add_only",
+      "owner": "E",
+      "path": "security_engine/semantics/calls.py"
+    },
+    {
+      "candidate_id": "L14",
+      "currently_exists": false,
+      "effective_now": false,
+      "operation_if_separately_approved": "add_only",
+      "owner": "E",
+      "path": "security_engine/semantics/summaries.py"
+    },
+    {
+      "candidate_id": "L15",
+      "currently_exists": false,
+      "effective_now": false,
+      "operation_if_separately_approved": "add_only",
+      "owner": "E",
+      "path": "security_engine/semantics/models.py"
+    },
+    {
+      "candidate_id": "L16",
+      "currently_exists": false,
+      "effective_now": false,
+      "operation_if_separately_approved": "add_only",
+      "owner": "E",
+      "path": "security_engine/semantics/witness.py"
+    },
+    {
+      "candidate_id": "L17",
+      "currently_exists": false,
+      "effective_now": false,
+      "operation_if_separately_approved": "add_only",
+      "owner": "E",
+      "path": "security_engine/semantics/invalidation.py"
+    },
+    {
+      "candidate_id": "L18",
+      "currently_exists": false,
+      "effective_now": false,
+      "operation_if_separately_approved": "add_only",
+      "owner": "E",
+      "path": "security_engine/semantics/limits.py"
+    },
+    {
+      "candidate_id": "L22",
+      "currently_exists": false,
+      "effective_now": false,
+      "operation_if_separately_approved": "add_only",
+      "owner": "E",
+      "path": "security_engine/semantics/README.md"
+    },
+    {
+      "candidate_id": "T01",
+      "currently_exists": false,
+      "effective_now": false,
+      "operation_if_separately_approved": "add_only",
+      "owner": "E",
+      "path": "verification/security_engine_v2/support_semantics.py"
+    },
+    {
+      "candidate_id": "T02",
+      "currently_exists": false,
+      "effective_now": false,
+      "operation_if_separately_approved": "add_only",
+      "owner": "E",
+      "path": "verification/security_engine_v2/test_semantic_lowering.py"
+    },
+    {
+      "candidate_id": "T03",
+      "currently_exists": false,
+      "effective_now": false,
+      "operation_if_separately_approved": "add_only",
+      "owner": "E",
+      "path": "verification/security_engine_v2/test_semantic_cfg.py"
+    },
+    {
+      "candidate_id": "T04",
+      "currently_exists": false,
+      "effective_now": false,
+      "operation_if_separately_approved": "add_only",
+      "owner": "E",
+      "path": "verification/security_engine_v2/test_semantic_domain.py"
+    },
+    {
+      "candidate_id": "T05",
+      "currently_exists": false,
+      "effective_now": false,
+      "operation_if_separately_approved": "add_only",
+      "owner": "E",
+      "path": "verification/security_engine_v2/test_semantic_solver.py"
+    },
+    {
+      "candidate_id": "T06",
+      "currently_exists": false,
+      "effective_now": false,
+      "operation_if_separately_approved": "add_only",
+      "owner": "E",
+      "path": "verification/security_engine_v2/test_semantic_calls.py"
+    },
+    {
+      "candidate_id": "T07",
+      "currently_exists": false,
+      "effective_now": false,
+      "operation_if_separately_approved": "add_only",
+      "owner": "E",
+      "path": "verification/security_engine_v2/test_semantic_incremental.py"
+    },
+    {
+      "candidate_id": "T09",
+      "currently_exists": false,
+      "effective_now": false,
+      "operation_if_separately_approved": "add_only",
+      "owner": "E",
+      "path": "verification/security_engine_v2/fixtures/SEMANTICS_README.md"
+    },
+    {
+      "candidate_id": "T10",
+      "currently_exists": false,
+      "effective_now": false,
+      "operation_if_separately_approved": "add_only",
+      "owner": "E",
+      "path": "verification/security_engine_v2/fixtures/semantic_cases.json"
+    },
+    {
+      "candidate_id": "T11",
+      "currently_exists": false,
+      "effective_now": false,
+      "operation_if_separately_approved": "add_only",
+      "owner": "E",
+      "path": "verification/security_engine_v2/fixtures/semantic_expectations.json"
+    },
+    {
+      "candidate_id": "T12",
+      "currently_exists": false,
+      "effective_now": false,
+      "operation_if_separately_approved": "add_only",
+      "owner": "E",
+      "path": "verification/security_engine_v2/fixtures/semantic_fixture_index.json"
+    },
+    {
+      "candidate_id": "G01",
+      "currently_exists": false,
+      "effective_now": false,
+      "operation_if_separately_approved": "add_only",
+      "owner": "E",
+      "path": "实施记录/引擎窗口/E0004_E2实现任务卡.md"
+    },
+    {
+      "candidate_id": "G02",
+      "currently_exists": false,
+      "effective_now": false,
+      "operation_if_separately_approved": "add_only",
+      "owner": "E",
+      "path": "实施记录/引擎窗口/E0004_E2实现与实际摘要.md"
+    },
+    {
+      "candidate_id": "G03",
+      "currently_exists": false,
+      "effective_now": false,
+      "operation_if_separately_approved": "add_only",
+      "owner": "E",
+      "path": "交付文档/引擎窗口/E0004_E2交接.md"
+    }
+  ],
+  "author_stop_conditions": [
+    "any approved future add-only target exists",
+    "fixed inputs changed",
+    "new public dependency required but not delivered",
+    "required file or algorithm cannot be completed without leaving scope"
+  ],
+  "date": "2026-11-01",
+  "deferred_public_files": [
+    {
+      "candidate_id": "L19",
+      "currently_exists": false,
+      "path": "security_engine/semantics/boundary.py"
+    },
+    {
+      "candidate_id": "L20",
+      "currently_exists": false,
+      "path": "security_engine/semantics/artifacts.py"
+    },
+    {
+      "candidate_id": "L21",
+      "currently_exists": false,
+      "path": "security_engine/semantics/worker.py"
+    },
+    {
+      "candidate_id": "T08",
+      "currently_exists": false,
+      "path": "verification/security_engine_v2/test_semantic_boundary.py"
+    }
+  ],
+  "effective_authoring_whitelist": false,
+  "excluded": [
+    "modify E1/B1 or old rules/models/results/failures",
+    "install/build/import/AST/compile/self-check/test execution/discovery",
+    "Docker/WSL/DB/API/platform/target start-stop",
+    "model invocation",
+    "A1/A2/capacity/migrate/delete/prune",
+    "public boundary/artifacts/worker implementation",
+    "E3 rules or model release",
+    "extra initialization/root dependency/config files"
+  ],
+  "executing_or_coding_authorized_by_this_file": false,
+  "execution_budget": 0,
+  "frozen_D56_binding_sha256": "a322a6b514f1678fb6167dca39d2bc5045314389f706d18b471aef8bcf6aedc7",
+  "frozen_D58_binding_sha256": "eeb01e22b9c5425803d306309783575eaf44fcc33b8763eddd8436a6c3e7002f",
+  "frozen_E0002_binding_sha256": "9d20d953a3095308a4125d8756d5742406f600c2676cf4878ba329778804e62f",
+  "future_exit": "actual 33 member identities, 36 authored methods and fixture lineages frozen; E0004 handoff plus its external raw file SHA; no authoring or execution inferred until separately approved",
+  "method_plan": [
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_lowering.SemanticLoweringTests.test_sd12",
+      "scenario_id": "SD12"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_lowering.SemanticLoweringTests.test_sd23",
+      "scenario_id": "SD23"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_lowering.SemanticLoweringTests.test_sd24",
+      "scenario_id": "SD24"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_lowering.SemanticLoweringTests.test_sd25",
+      "scenario_id": "SD25"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_lowering.SemanticLoweringTests.test_sd26",
+      "scenario_id": "SD26"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_lowering.SemanticLoweringTests.test_sd36",
+      "scenario_id": "SD36"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_cfg.SemanticCFGTests.test_sd04",
+      "scenario_id": "SD04"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_cfg.SemanticCFGTests.test_sd05",
+      "scenario_id": "SD05"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_cfg.SemanticCFGTests.test_sd06",
+      "scenario_id": "SD06"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_cfg.SemanticCFGTests.test_sd19",
+      "scenario_id": "SD19"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_cfg.SemanticCFGTests.test_sd20",
+      "scenario_id": "SD20"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_cfg.SemanticCFGTests.test_sd21",
+      "scenario_id": "SD21"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_cfg.SemanticCFGTests.test_sd22",
+      "scenario_id": "SD22"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_domain.SemanticDomainTests.test_sd01",
+      "scenario_id": "SD01"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_domain.SemanticDomainTests.test_sd02",
+      "scenario_id": "SD02"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_domain.SemanticDomainTests.test_sd03",
+      "scenario_id": "SD03"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_domain.SemanticDomainTests.test_sd07",
+      "scenario_id": "SD07"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_domain.SemanticDomainTests.test_sd08",
+      "scenario_id": "SD08"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_domain.SemanticDomainTests.test_sd09",
+      "scenario_id": "SD09"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_domain.SemanticDomainTests.test_sd10",
+      "scenario_id": "SD10"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_domain.SemanticDomainTests.test_sd11",
+      "scenario_id": "SD11"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_solver.SemanticSolverTests.test_sd29",
+      "scenario_id": "SD29"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_solver.SemanticSolverTests.test_sd30",
+      "scenario_id": "SD30"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_calls.SemanticCallsTests.test_sd13",
+      "scenario_id": "SD13"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_calls.SemanticCallsTests.test_sd14",
+      "scenario_id": "SD14"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_calls.SemanticCallsTests.test_sd15",
+      "scenario_id": "SD15"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_calls.SemanticCallsTests.test_sd16",
+      "scenario_id": "SD16"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_calls.SemanticCallsTests.test_sd17",
+      "scenario_id": "SD17"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_calls.SemanticCallsTests.test_sd18",
+      "scenario_id": "SD18"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_calls.SemanticCallsTests.test_sd27",
+      "scenario_id": "SD27"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_calls.SemanticCallsTests.test_sd28",
+      "scenario_id": "SD28"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_incremental.SemanticIncrementalTests.test_sd31",
+      "scenario_id": "SD31"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_incremental.SemanticIncrementalTests.test_sd32",
+      "scenario_id": "SD32"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_incremental.SemanticIncrementalTests.test_sd33",
+      "scenario_id": "SD33"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_incremental.SemanticIncrementalTests.test_sd34",
+      "scenario_id": "SD34"
+    },
+    {
+      "authored": false,
+      "executed": false,
+      "expected_status": "passed",
+      "method_id": "verification.security_engine_v2.test_semantic_incremental.SemanticIncrementalTests.test_sd35",
+      "scenario_id": "SD35"
+    }
+  ],
+  "model_or_source_materials": {
+    "fixture_expected_values_from_subject_output_forbidden": true,
+    "maximum_all_fixture_source_bytes": 65536,
+    "maximum_case_records": 128,
+    "maximum_source_bytes_each": 4096,
+    "new_original_benign_fixtures_only": true,
+    "production_rules_models_or_holdout_read": false,
+    "source_oracles": [
+      "E0003-SD01-SD36",
+      "D62 explicit algorithm/coverage/budget decisions",
+      "Python 3.12.16 reference chapters 4/6/7/8",
+      "ECMAScript 2024 15th edition; supported subset only",
+      "exact existing B1 source position/authorization rules; no new public schema assumed"
+    ],
+    "third_party_project_copy": false
+  },
+  "new_dependency_distributions": 0,
+  "planned_algorithm_bounds": {
+    "max_call_targets_including_unknown": 128,
+    "max_cfg_blocks_per_function": 4096,
+    "max_constant_alternatives": 8,
+    "max_dependency_sources": 64,
+    "max_diagnostics": 10000,
+    "max_field_path_depth": 3,
+    "max_file_bytes": 2097152,
+    "max_functions_including_module_initializers": 10000,
+    "max_input_files": 5000,
+    "max_operations_per_function": 16384,
+    "max_parse_work_bytes": 104857600,
+    "max_pending_work_items": 100000,
+    "max_points_to": 16,
+    "max_shared_edges": 1000000,
+    "max_shared_nodes": 500000,
+    "max_source_inventory_bytes": 104857600,
+    "max_static_fields_per_object": 32,
+    "max_steps_per_witness": 256,
+    "max_transfers": 1000000,
+    "max_witness_paths_per_query": 8
+  },
+  "planned_component": {
+    "composition_label": "E2A-D62/1",
+    "existing_B1": "B1-D56/1",
+    "existing_E1_version": "0.1.0-rc1",
+    "existing_public_package": "0.1.0-rc1",
+    "existing_wire": "1.0.0-rc1",
+    "flow": "e2-flow/1",
+    "name": "security-engine-semantics",
+    "public_semantic_job_enabled": false,
+    "semantic_ir": "e2-semantic/1",
+    "version": "0.1.0-rc1"
+  },
+  "planned_physical_limits_not_runtime_approval": {
+    "actual_native_hard_limits_and_capacity_unverified": true,
+    "cancel_check_max_items": 1000,
+    "cancel_poll_ms": 100,
+    "control_bytes": 8388608,
+    "cpu_millis": 2000,
+    "evidence_bytes": 536870912,
+    "evidence_members": 4096,
+    "exit_observation_ms": 10000,
+    "hard_stop_ms": 5000,
+    "line_bytes_including_LF": 65536,
+    "memory_bytes": 1073741824,
+    "page_bytes": 1048576,
+    "page_records": 2000,
+    "per_file_parse_and_lower_ms": 5000,
+    "pids": 64,
+    "scratch_bytes": 134217728,
+    "soft_stop_ms": 2000,
+    "source_volume_free_before": 2147483648,
+    "stderr_bytes": 1048576,
+    "wall_ms": 1200000
+  },
+  "planned_test_methods": 36,
+  "private_count_semantics": {
+    "call_string_length": 2,
+    "contexts_per_function_including_overflow": 8,
+    "counts_shared_across_contexts_graph_epochs_and_rounds": true,
+    "derived_temporary_OUT_not_counted_separately": true,
+    "entry_unreachable_to_reachable_counts": true,
+    "function_state_publish_limit": 64,
+    "interrupted_round_start_consumes_budget": true,
+    "provenance_render_changes_do_not_count_as_state_changes": true,
+    "recursive_round_limit_per_member_lineage": 8,
+    "semantic_equality_excludes_order_and_presentation": true,
+    "state_publish_targets": [
+      "joined block-IN states",
+      "function-context summary slots"
+    ],
+    "summary_explanation_depth": 5
+  },
+  "private_only_boundary": {
+    "b1_rejection_case_scope": "old B1 still rejects semantic/unknown shape; no assumed B2 schema",
+    "cache": "private in-memory objects only, explicit current M permit; no persistent or restart-hit claim",
+    "inputs": "M-admitted in-memory SourceUnit and immutable typed private configuration/model/cache views, no host path opening",
+    "new_job_wire_or_serialization_or_public_errors": false,
+    "outputs": "private typed immutable IR/CFG/domain/summary/witness objects or private engineering fixture files only",
+    "security_model_release": "none; neutral synthetic model examples in engineering fixtures only",
+    "unknown_protocol_dict_fallback": false
+  },
+  "schema": "d62-e2a-authoring-scope-proposal/1",
+  "source_handoff": [
+    {
+      "bytes": 39891,
+      "path": "实施记录/引擎窗口/E0003_E2语义分析设计.md",
+      "sha256": "6369adc32a7f36bca8af26b70adb7bccfb1e074253a26b2b55e70769711c67ef"
+    },
+    {
+      "bytes": 36716,
+      "path": "实施记录/引擎窗口/E0003_E2增量文件与接口提案.md",
+      "sha256": "5003743db3e4d3e0c08080112e8e6e078d55b463d48ef549a0261826f4448985"
+    }
+  ],
+  "status": "M_design_decided_user_authoring_approval_required",
+  "test_source_included_if_separately_approved": true,
+  "work_root": "C:/Users/hegua/Documents/ChatGPT/测试/"
+}

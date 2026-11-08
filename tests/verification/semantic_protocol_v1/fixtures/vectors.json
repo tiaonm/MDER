@@ -1,0 +1,334 @@
+{
+  "actual_test_execution": false,
+  "files": [
+    {
+      "bytes": 4792,
+      "path": "wire-positive.jsonl",
+      "sha256": "98c99f4770718a0a6b72be6f01e0654d98a86ff5ebe7b96a559d3e19c71ea285"
+    },
+    {
+      "bytes": 4674,
+      "path": "wire-negative.bin",
+      "sha256": "c6a3c8550f0aff77fb98c709a0a2e49079bf8f97bc04edfeff9360e207d6ed89"
+    }
+  ],
+  "format": "d69-semantic-literal-vectors/1",
+  "negative": [
+    {
+      "bytes": 203,
+      "expected_code": "B2_SCHEMA_INVALID",
+      "id": "BV-N01",
+      "offset": 0,
+      "purpose": "unknown_field",
+      "schema_id": "se.semantic_record_ref/1",
+      "sha256": "8981c0e2ac73a335b010ecefb8e2494bb4d6d2530c28b79374272db4dcb8f5a8"
+    },
+    {
+      "bytes": 171,
+      "expected_code": "B2_SCHEMA_INVALID",
+      "id": "BV-N02",
+      "offset": 203,
+      "purpose": "boolean_id",
+      "schema_id": "se.semantic_record_ref/1",
+      "sha256": "89c3fe240a8a828572f18c2955879dfa1a05e3f074da971cb461454691af815a"
+    },
+    {
+      "bytes": 154,
+      "expected_code": "B2_SCHEMA_INVALID",
+      "id": "BV-N03",
+      "offset": 374,
+      "purpose": "required_missing",
+      "schema_id": "se.semantic_record_ref/1",
+      "sha256": "0b8e66cef605d938ea0fdb0bf793c2372264b7563a10baafd710ca54859bed1a"
+    },
+    {
+      "bytes": 185,
+      "expected_code": "B2_VERSION_UNSUPPORTED",
+      "id": "BV-N04",
+      "offset": 528,
+      "purpose": "old_wire_on_new",
+      "schema_id": "se.semantic_record_ref/1",
+      "sha256": "4de0fc6db24f60e1898af62cb4884b12b7bbd31f3268061eed09e4ed7915a626"
+    },
+    {
+      "bytes": 188,
+      "expected_code": "B2_SCHEMA_INVALID",
+      "id": "BV-N05",
+      "offset": 713,
+      "purpose": "discriminator_body_mismatch",
+      "schema_id": "se.semantic_record_ref/1",
+      "sha256": "ee5553ec4c3e29cd01fc1edeec8d7f8082bd0ba75364cd4e12d2a27874bbd326"
+    },
+    {
+      "bytes": 203,
+      "expected_code": "B2_SCHEMA_INVALID",
+      "id": "BV-N06",
+      "offset": 901,
+      "purpose": "duplicate_member",
+      "schema_id": "se.semantic_record_ref/1",
+      "sha256": "feb2ddaf38ef724a719afae88c3111477a910bba82593c68056f61dbc49efc3d"
+    },
+    {
+      "bytes": 188,
+      "expected_code": "B2_SCHEMA_INVALID",
+      "id": "BV-N07",
+      "offset": 1104,
+      "purpose": "bom",
+      "schema_id": "se.semantic_record_ref/1",
+      "sha256": "621a2b95ab7eb5873666440f4f9af642433700b3c47913b207f5122cafdc69fd"
+    },
+    {
+      "bytes": 9,
+      "expected_code": "B2_SCHEMA_INVALID",
+      "id": "BV-N08",
+      "offset": 1292,
+      "purpose": "json_float",
+      "schema_id": "se.semantic_record_ref/1",
+      "sha256": "bf32f56236899e13ef54db875d136c6cbcc65244464829c54911aa9069b0ae25"
+    },
+    {
+      "bytes": 9,
+      "expected_code": "B2_SCHEMA_INVALID",
+      "id": "BV-N09",
+      "offset": 1301,
+      "purpose": "json_nan",
+      "schema_id": "se.semantic_record_ref/1",
+      "sha256": "c238cb6e9ac5407491b0988102620ab9445290d2ed7713c516a2b28bd2388968"
+    },
+    {
+      "bytes": 22,
+      "expected_code": "B2_SCHEMA_INVALID",
+      "id": "BV-N10",
+      "offset": 1310,
+      "purpose": "unsafe_integer",
+      "schema_id": "se.semantic_record_ref/1",
+      "sha256": "9799d751f6b78d19d7d2dfe1b3889007eb2de56c34a92e998389795b26cb14d3"
+    },
+    {
+      "bytes": 186,
+      "expected_code": "B2_SCHEMA_INVALID",
+      "id": "BV-N11",
+      "offset": 1332,
+      "purpose": "noncanonical_space",
+      "schema_id": "se.semantic_record_ref/1",
+      "sha256": "27c5150aa4bdc448e8148edfd17c69978b490a1773280d50cef8f155ac178c64"
+    },
+    {
+      "bytes": 1,
+      "expected_code": "B2_SCHEMA_INVALID",
+      "id": "BV-N12",
+      "offset": 1518,
+      "purpose": "invalid_utf8",
+      "schema_id": "se.semantic_record_ref/1",
+      "sha256": "a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89"
+    },
+    {
+      "bytes": 14,
+      "expected_code": "B2_SCHEMA_INVALID",
+      "id": "BV-N13",
+      "offset": 1519,
+      "purpose": "unpaired_scalar",
+      "schema_id": "se.semantic_record_ref/1",
+      "sha256": "7f3c6b6b4a88409efe4d2fba1cb3cf2b79b682fe4387678cba2e6b9645b58221"
+    },
+    {
+      "bytes": 184,
+      "expected_code": "B2_SCHEMA_INVALID",
+      "id": "BV-N14",
+      "offset": 1533,
+      "purpose": "truncated",
+      "schema_id": "se.semantic_record_ref/1",
+      "sha256": "c54cf09f592bbb95a5fab3c268fb686cf66de4f5bd74e512030aedf0ad31f2d9"
+    },
+    {
+      "bytes": 186,
+      "expected_code": "B2_SCHEMA_INVALID",
+      "id": "BV-N15",
+      "offset": 1717,
+      "purpose": "invalid_id",
+      "schema_id": "se.semantic_record_ref/1",
+      "sha256": "1d2f0d5f66dc705c6f3eb7fe42a1b12a8c649f95664acb38300902fd2c395f67"
+    },
+    {
+      "bytes": 423,
+      "expected_code": "B2_SCHEMA_INVALID",
+      "id": "BV-N16",
+      "offset": 1903,
+      "purpose": "negative_count",
+      "schema_id": "se.semantic_directory_member/1",
+      "sha256": "850ff001fd2d48dfc276f47ab6f9d993633181110172ca0ec836ac3bc8b293f9"
+    },
+    {
+      "bytes": 417,
+      "expected_code": "B2_SCHEMA_INVALID",
+      "id": "BV-N17",
+      "offset": 2326,
+      "purpose": "invalid_calendar",
+      "schema_id": "se.semantic_cancel_request/1",
+      "sha256": "d297644638542620fd162b049bec49cb3b78c904e0e600cc55de1cd7d7fb65ba"
+    },
+    {
+      "bytes": 389,
+      "expected_code": "B2_SCHEMA_INVALID",
+      "id": "BV-N18",
+      "offset": 2743,
+      "purpose": "nonfinite_atom",
+      "schema_id": "se.semantic_value/1",
+      "sha256": "de1aa452cc8328fdb371f3c2ffb1030e90aaee3dce66cce6851813d1b30dfa5d"
+    },
+    {
+      "bytes": 422,
+      "expected_code": "B2_SCHEMA_INVALID",
+      "id": "BV-N19",
+      "offset": 3132,
+      "purpose": "uppercase_digest",
+      "schema_id": "se.semantic_directory_member/1",
+      "sha256": "9c1cb389e50b9d46c7590a84ec9fd2a04e4426cc62366e70c6f8c508c560792e"
+    },
+    {
+      "bytes": 252,
+      "expected_code": "B2_MODEL_NOT_ALLOWED",
+      "id": "BV-N20",
+      "offset": 3554,
+      "purpose": "empty_bundle_implicit",
+      "schema_id": "se.semantic_model_bundle/1",
+      "sha256": "fc1d11b75c8baf3993bbb662fa0a3452a5cf0f50d628715af4c34c393956260a"
+    },
+    {
+      "bytes": 185,
+      "expected_code": "B2_VERSION_UNSUPPORTED",
+      "id": "BV-N21",
+      "offset": 3806,
+      "purpose": "unknown_schema",
+      "schema_id": "se.unknown/1",
+      "sha256": "a3c4d0662fbb0f81e24ea76c040c4bb5092399bb6022a877be13f1abf30940c1"
+    },
+    {
+      "bytes": 427,
+      "expected_code": "B2_SCHEMA_INVALID",
+      "id": "BV-N22",
+      "offset": 3991,
+      "purpose": "dotdot_path",
+      "schema_id": "se.semantic_directory_member/1",
+      "sha256": "a6c8e649e4d32f44b9082b3141a0ff1886cc54992cda68c0d7cc56dfb1dad662"
+    },
+    {
+      "bytes": 187,
+      "expected_code": "B2_SCHEMA_INVALID",
+      "id": "BV-N23",
+      "offset": 4418,
+      "purpose": "trailing_crlf",
+      "schema_id": "se.semantic_record_ref/1",
+      "sha256": "142b1edc28ed048398edd407298a074b79b1eedd48ef4aca9723160f3c93486f"
+    },
+    {
+      "bytes": 69,
+      "expected_code": "B2_BUDGET_LIMIT",
+      "id": "BV-N24",
+      "offset": 4605,
+      "purpose": "depth_bound",
+      "schema_id": "se.semantic_record_ref/1",
+      "sha256": "afe82d317ffec17b64d315dcac87c4aad708708fa7a7b155300d785f49011c86"
+    }
+  ],
+  "oracle": "Each expected schema/result/error is authored from D68, not computed by importing or running the subject. Schema acceptance is not current permission or a security result.",
+  "positive": [
+    {
+      "bytes": 186,
+      "expected": "structurally_valid_only",
+      "id": "BV-P01",
+      "offset": 0,
+      "schema_id": "se.semantic_record_ref/1",
+      "sha256": "b91fd84223388ef51883abbcb01639a72e7e38b466695acc7a7e9850d9a1ed18"
+    },
+    {
+      "bytes": 418,
+      "expected": "structurally_valid_only",
+      "id": "BV-P02",
+      "offset": 186,
+      "schema_id": "se.semantic_origin/1",
+      "sha256": "bd8512f8e91572d6e4823c4f1cf3ab9433c4ac7dbcd25ccad8521097a95ef2f8"
+    },
+    {
+      "bytes": 418,
+      "expected": "structurally_valid_only",
+      "id": "BV-P03",
+      "offset": 604,
+      "schema_id": "se.semantic_cancel_request/1",
+      "sha256": "ddfa6f02ef7194705a74dfe52e26b7326977b0d849640436cf1434a2809aff4c"
+    },
+    {
+      "bytes": 278,
+      "expected": "structurally_valid_only",
+      "id": "BV-P04",
+      "offset": 1022,
+      "schema_id": "se.semantic_model_bundle/1",
+      "sha256": "38fd994b9223c1a478dcb5c9e5bc228e399cc851afdf508df8c2906045493240"
+    },
+    {
+      "bytes": 320,
+      "expected": "structurally_valid_only",
+      "id": "BV-P05",
+      "offset": 1300,
+      "schema_id": "se.semantic_value/1",
+      "sha256": "6b123b6c5320930865eabc79c8e856e90f0200048ec8437dec17758cddeb184f"
+    },
+    {
+      "bytes": 423,
+      "expected": "structurally_valid_only",
+      "id": "BV-P06",
+      "offset": 1620,
+      "schema_id": "se.semantic_directory_member/1",
+      "sha256": "726e3f6afa29f0149679240a56ccbd7e833af87641139b5252c4bbedb38a2951"
+    },
+    {
+      "bytes": 409,
+      "expected": "structurally_valid_only",
+      "id": "BV-P07",
+      "offset": 2043,
+      "schema_id": "se.semantic_origin/1",
+      "sha256": "9192d1634320f96a28695f1dc99e588ec252708de3481e3aeecb8bf412c6289b"
+    },
+    {
+      "bytes": 479,
+      "expected": "structurally_valid_only",
+      "id": "BV-P08",
+      "offset": 2452,
+      "schema_id": "se.semantic_read_grant/1",
+      "sha256": "f2f081961c7fe8e53f5d4f9bc9ce2fd9c9bebf4dacc2492def45607ff4e0ef0c"
+    },
+    {
+      "bytes": 390,
+      "expected": "structurally_valid_only",
+      "id": "BV-P09",
+      "offset": 2931,
+      "schema_id": "se.semantic_value/1",
+      "sha256": "2df2ab1dd0f2e6f66e32dee1c783700861a4b0146304225f10b73a9cbe5ad1f6"
+    },
+    {
+      "bytes": 591,
+      "expected": "structurally_valid_only",
+      "id": "BV-P10",
+      "offset": 3321,
+      "schema_id": "se.semantic_origin/1",
+      "sha256": "9afe24645261954fdb859c396aa0235f9de676bd885adb93572575810de827e4"
+    },
+    {
+      "bytes": 419,
+      "expected": "structurally_valid_only",
+      "id": "BV-P11",
+      "offset": 3912,
+      "schema_id": "se.semantic_model_effect/1",
+      "sha256": "fd65924cd1808fa3baf49a536c35eb46752cd5d2e007c5c9a52f9abed88554d4"
+    },
+    {
+      "bytes": 461,
+      "expected": "structurally_valid_only",
+      "id": "BV-P12",
+      "offset": 4331,
+      "schema_id": "se.semantic_object_ref/1",
+      "sha256": "66ba85e775f968c9f129dcc45d0030d8cb4140ad7b45a3340d3b1486daa2dc3f"
+    }
+  ],
+  "source": "D68 contract; independent author serializer; never subject-generated"
+}

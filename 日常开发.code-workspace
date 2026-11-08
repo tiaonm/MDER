@@ -1,0 +1,52 @@
+{
+  "folders": [
+    {
+      "name": "测试平台 · 日常开发",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "__pycache__": true,
+      "**/__pycache__": true,
+      "**/*.pyc": true,
+      "**/node_modules": true,
+      "_work": true,
+      "env": true,
+      "runtime": true,
+      "releases": true,
+      "calibration": true,
+      "targets": true,
+      "LeStoreDownload": true,
+      "单人宽版优化": true,
+      "M0验证排程": true,
+      "交付文档": true,
+      "实施记录": true,
+      "系统架构设计基线.md": true,
+      "项目自适应测试与软件安全检测平台完整规划.md": true,
+      "信息安全问题总目录与检测规划.md": true,
+      "单人宽版优化_执行与证据增量_v0.1_20261022.zip": true,
+      "单人宽版优化_执行与证据增量_v0.1_20261022.zip.sha256": true,
+      "项目测试与安全平台_开工包_v0.1_20261022.zip": true,
+      "项目测试与安全平台_开工包_v0.1_20261022.zip.sha256": true,
+      "项目测试与安全平台_开工包_v0.2_20261022.zip": true,
+      "项目测试与安全平台_开工包_v0.2_20261022.zip.sha256": true,
+      "项目架构设计与总体规划_v1.2_20261022.sha256": true,
+      "项目架构设计与总体规划_v1.2_20261022.zip": true,
+      "项目框架设计_v1.3_20261022.zip": true,
+      "项目框架设计_v1.3_20261022.zip.sha256": true,
+      "M0验证排程_单人版_v0.1_20261022.sha256": true,
+      "M0验证排程_单人版_v0.1_20261022.zip": true,
+      "engine_revisions": true,
+      "execution_profiles": true,
+      "project-configs": true,
+      "rules": true,
+      "架构契约": true,
+      "框架设计": true,
+      "规划": true,
+      "tools/postgres16": true,
+      "tools/downloads": true,
+      "tools/security-engines": true
+    }
+  }
+}

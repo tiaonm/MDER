@@ -1,0 +1,1399 @@
+--- D141/security_engine/diagnostics.py
++++ src/security_engine/diagnostics.py
+@@ -0,0 +1,355 @@
++"""有界、默认关闭的私有求值诊断；不改变分析值/预算，不写stderr或公共wire。"""
++from contextlib import contextmanager
++from contextvars import ContextVar
++from hashlib import sha256
++from itertools import islice
++import json
++import re
++
++
++SCHEMA = 'e-eval-diag/1'
++PREFIX = 'NATIVE_I3_EVAL_DIAG'
++STAGES = frozenset(('binding', 'evaluation', 'model', 'usage', 'publication',
++                    'capability', 'site_summary', 'summary'))
++FIELDS = frozenset(('schema', 'seq', 'stage', 'function_id', 'context', 'node_id',
++    'operation', 'path', 'file_sha256', 'span', 'target', 'model_id', 'sources',
++    'unknowns', 'init', 'types', 'normal_before', 'normal_after', 'sink_evaluated',
++    'args', 'argument_count', 'reason', 'registered', 'observed', 'first_normal_stop',
++    'truncated', 'dropped', 'event_count', 'registered_sites_count', 'observed_sites_count'))
++SPAN_KEYS = ('start_byte', 'end_byte', 'start_line', 'end_line',
++             'start_column_byte', 'end_column_byte')
++_B1_SPAN_KEYS = frozenset((*SPAN_KEYS, 'schema', 'protocol_version', 'workspace_id',
++                           'project_id', 'snapshot_id', 'path', 'file_sha256'))
++VALUE_KEYS = ('sources', 'unknowns', 'init', 'types')
++_CODE = re.compile(r'[A-Za-z_][A-Za-z0-9_]{0,127}\Z')
++_SHA = re.compile(r'[0-9a-f]{64}\Z')
++_ACTIVE = ContextVar('security_engine_private_diagnostics', default=None)
++_COUNTER_MAX = 2147483647
++
++
++def _compact(value):
++    return json.dumps(value, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
++
++
++def _wire_size(value):
++    # 与M逐行collector一致：prefix、一个空格、UTF-8 compact JSON和LF均占预算。
++    return len((PREFIX + ' ' + _compact(value) + '\n').encode('utf-8'))
++
++
++def _positive(value, maximum):
++    if type(value) is not int or value < 1:
++        raise ValueError('invalid_private_diagnostic_limit')
++    return min(value, maximum)
++
++
++class Session:
++    """只保存白名单标量与有界图标识；分析对象仅在emit期间只读，不被留作引用。"""
++    def __init__(self, observer, *, source_sha256s, function_ids, node_ids,
++                 max_events, max_bytes, max_line_bytes):
++        if not callable(observer):
++            raise ValueError('private_diagnostic_observer_required')
++        self.observer = observer
++        self.max_events = _positive(max_events, 512)
++        self.max_bytes = _positive(max_bytes, 524288)
++        self.max_line_bytes = _positive(max_line_bytes, 8192)
++        self.filters = (frozenset(source_sha256s), frozenset(function_ids), frozenset(node_ids))
++        self.event_count = self.byte_count = self.dropped = 0
++        self.truncated = self.closed = False
++        self.first_stop_seen = False
++        self._seen, self._registered, self._observed = set(), {}, set()
++        self._stage_counts = {stage: 0 for stage in STAGES}
++        # 一份尾摘要及一份首normal-stop有独立保留；绑定不能消耗求值阶段配额。
++        available = max(0, self.max_events - 2)
++        weights = (('binding', 20), ('evaluation', 30), ('model', 15), ('usage', 10),
++                   ('publication', 10), ('capability', 10), ('site_summary', 5))
++        self._quota = {stage: available * weight // 100 for stage, weight in weights}
++        for stage, _weight in weights:
++            if sum(self._quota.values()) >= available:
++                break
++            self._quota[stage] += 1
++        self._summary_reserve = min(self.max_bytes, 384)
++        self._site_limit = 4096
++
++    def _drop(self, *, truncated=True):
++        self.dropped = min(_COUNTER_MAX, self.dropped + 1)
++        self.truncated = self.truncated or truncated
++
++    def _text(self, value, flag, maximum=256, *, code=False):
++        if value is None:
++            return None
++        if type(value) is not str:
++            flag[0] = True
++            return None
++        if code and not _CODE.fullmatch(value):
++            flag[0] = True
++            return 'non_code_identifier'
++        # 先按字符限幅，再编码，避免诊断为截断一个超长字段而先分配其全量字节。
++        raw = value[:maximum].encode('utf-8', errors='replace')
++        if len(value) > maximum or len(raw) > maximum:
++            flag[0] = True
++            return raw[:maximum].decode('utf-8', errors='ignore')
++        normalized = raw.decode('utf-8')
++        flag[0] = flag[0] or normalized != value
++        return normalized
++
++    def _set(self, value, flag, *, code=False, limit=64):
++        if value is None:
++            return None
++        if type(value) not in (tuple, list, set, frozenset):
++            flag[0] = True
++            return None
++        # 不对任意对象调用repr/str；只读诊断不能运行待审对象协议。
++        clean = set()
++        if len(value) > 256:
++            flag[0] = True
++        for item in islice(value, 256):
++            text = self._text(item, flag, 128, code=code)
++            if text is not None:
++                clean.add(text)
++        rows = sorted(clean)
++        if len(rows) > limit:
++            flag[0] = True
++        return rows[:limit]
++
++    def _value(self, value, flag):
++        if value is None:
++            return {key: None for key in VALUE_KEYS}
++        return {key: self._set(getattr(value, key, None), flag, code=key in ('unknowns', 'init'),
++                              limit=64 if key == 'sources' else 32)
++                for key in VALUE_KEYS}
++
++    def _origin(self, origin, flag):
++        if origin is None:
++            return {'path': None, 'file_sha256': None, 'span': None}
++        digest = getattr(origin, 'file_sha256', None)
++        if type(digest) is not str or not _SHA.fullmatch(digest):
++            digest = None
++            flag[0] = True
++        span = None
++        if getattr(origin, 'kind', None) == 'span':
++            pairs = getattr(origin, 'coordinates', ())
++            if type(pairs) in (tuple, list):
++                coordinates = dict(pairs)
++                keys = set(coordinates)
++                complete = len(pairs) == len(coordinates)
++                if keys == _B1_SPAN_KEYS and complete:
++                    # 生产Origin携带完整已准入B1 SourceSpan，不只六个数字。
++                    # 复用公共schema核结构，身份还必须与真实Origin相同；只投影六坐标。
++                    try:
++                        from engine_protocol import validate
++                        validate('se.source_span/1', coordinates)
++                        complete = (coordinates['path'] == getattr(origin, 'path', None)
++                                    and coordinates['file_sha256'] == digest)
++                    except BaseException:
++                        complete = False
++                elif keys != set(SPAN_KEYS):
++                    complete = False
++                valid = (complete and digest is not None
++                    and type(getattr(origin, 'path', None)) is str and bool(origin.path)) and all(type(coordinates.get(k)) is int
++                    and 0 <= coordinates[k] <= 9223372036854775807 for k in SPAN_KEYS)
++                if valid:
++                    valid = (coordinates['start_byte'] <= coordinates['end_byte']
++                        and 1 <= coordinates['start_line'] <= coordinates['end_line']
++                        and (coordinates['start_line'] != coordinates['end_line']
++                             or coordinates['start_column_byte'] <= coordinates['end_column_byte']))
++                if valid:
++                    span = {key: coordinates[key] for key in SPAN_KEYS}
++                else:
++                    flag[0] = True
++            else:
++                flag[0] = True
++        return {'path': self._text(getattr(origin, 'path', None), flag, 1024),
++                'file_sha256': digest, 'span': span}
++
++    def _matches(self, digest, fid, nid):
++        # 每个非空过滤维度都必须匹配；不做OR、substring或缺值补齐。
++        return all(not allowed or value in allowed
++                   for allowed, value in zip(self.filters, (digest, fid, nid)))
++
++    def _site(self, event):
++        fid, nid = event.get('function_id'), event.get('node_id')
++        return (fid, nid) if fid is not None and nid is not None else None
++
++    def _track(self, event):
++        key = self._site(event)
++        if key is None:
++            return
++        if event['stage'] == 'binding' and event.get('registered') is True:
++            if key not in self._registered and len(self._registered) >= self._site_limit:
++                self._drop()
++            else:
++                self._registered[key] = {k: event.get(k) for k in (
++                    'function_id', 'node_id', 'operation', 'path', 'file_sha256',
++                    'span', 'target', 'model_id')}
++        if event['stage'] in ('evaluation', 'model') and event.get('observed') is not False:
++            if len(self._observed) >= self._site_limit and key not in self._observed:
++                self._drop()
++            else:
++                self._observed.add(key)
++
++    def _fit(self, event):
++        # 可变大集合先限幅；进一步减小仍显式truncated，不把未观察改写成空集合。
++        for limit in (64, 16, 4, 1, 0):
++            if limit != 64:
++                event['truncated'] = True
++                for record in (event, *(event.get('args') or ())):
++                    for key in VALUE_KEYS:
++                        rows = record.get(key)
++                        if type(rows) is list and len(rows) > limit:
++                            record[key] = rows[:limit] if limit else None
++            if _wire_size(event) <= self.max_line_bytes:
++                return event
++        return None
++
++    def _send(self, event, *, critical=False, closing=False):
++        if self.closed or self.max_events == 1 and not closing:
++            self._drop()
++            return
++        regular_cap = max(0, self.max_events - 2)
++        if self.event_count >= self.max_events - 1:
++            self._drop()
++            return
++        stage = event['stage']
++        if not critical and not closing and (self.event_count >= regular_cap
++                or self._stage_counts[stage] >= self._quota.get(stage, 0)):
++            self._drop()
++            return
++        event['seq'] = self.event_count + 1
++        event = self._fit(event)
++        if event is None:
++            self._drop()
++            return
++        key = sha256(_compact({k: v for k, v in event.items()
++                               if k not in ('seq', 'first_normal_stop')}).encode('utf-8')).digest()
++        if key in self._seen:
++            self._drop(truncated=False)
++            return
++        size = _wire_size(event)
++        stop_reserve = (min(self.max_line_bytes, max(0, self.max_bytes - self._summary_reserve))
++                        if not self.first_stop_seen and not critical and not closing and self.max_events > 1 else 0)
++        if self.byte_count + size + self._summary_reserve + stop_reserve > self.max_bytes:
++            self._drop()
++            return
++        # 在交给observer之前按尝试扣账。打印后抛错不能证明该行未写，更不能返还
++        # 配额无限重试；seq/event_count是观察器调用尝试，不是stderr落盘或求值证据。
++        self._seen.add(key)
++        self.event_count += 1
++        self.byte_count += size
++        self._stage_counts[stage] += 1
++        self.truncated = self.truncated or bool(event.get('truncated'))
++        try:
++            # observer仅收到新字典，不能取得原Value/Origin/源码对象；异常不进分析控制流。
++            self.observer(json.loads(_compact(event)))
++        except BaseException:
++            self._drop()
++
++    def emit(self, stage, *, origin=None, function_id=None, context=None, node_id=None,
++             operation=None, target=None, model_id=None, value=None,
++             normal_before=None, normal_after=None, sink_evaluated=None, arguments=None,
++             reason=None, registered=None, observed=None):
++        if self.closed:
++            return
++        flag = [False]
++        event = {'schema': SCHEMA, 'stage': stage}
++        event.update(self._origin(origin, flag))
++        for key, actual in (('function_id', function_id), ('node_id', node_id),
++                            ('operation', operation), ('target', target), ('model_id', model_id)):
++            event[key] = self._text(actual, flag)
++        if not self._matches(event['file_sha256'], function_id, node_id):
++            return
++        if stage not in STAGES:
++            self._drop()
++            return
++        if stage == 'summary':
++            self.finish()
++            return
++        if context is None:
++            event['context'] = None
++        elif type(context) is tuple:
++            event['context'] = [self._text(v, flag, 128) for v in context[:16]]
++            flag[0] = flag[0] or len(context) > 16
++        else:
++            event['context'] = None
++            flag[0] = True
++        event.update(self._value(value, flag))
++        for key, actual in (('normal_before', normal_before), ('normal_after', normal_after),
++                            ('sink_evaluated', sink_evaluated), ('registered', registered), ('observed', observed)):
++            event[key] = actual if type(actual) is bool else None
++        event['reason'] = self._text(reason, flag, 128, code=True)
++        event['args'], event['argument_count'] = None, None
++        if type(arguments) in (tuple, list):
++            event['argument_count'] = len(arguments)
++            event['args'] = [{'slot': at, **self._value(v, flag)} for at, v in enumerate(arguments[:8])]
++            flag[0] = flag[0] or len(arguments) > 8
++        elif arguments is not None:
++            flag[0] = True
++        self._track(event)
++        critical = stage == 'evaluation' and normal_before is True and normal_after is False and not self.first_stop_seen
++        if critical:
++            self.first_stop_seen = True
++        event['first_normal_stop'] = critical
++        event['truncated'] = flag[0]
++        self._send(event, critical=critical)
++
++    def finish(self):
++        if self.closed:
++            return
++        for key, metadata in self._registered.items():
++            if key in self._observed:
++                continue
++            event = {'schema': SCHEMA, 'stage': 'site_summary', **metadata,
++                     'reason': 'registered_eval_not_observed', 'registered': True,
++                     'observed': False, 'truncated': False}
++            self._send(event, closing=True)
++        summary = {'schema': SCHEMA, 'seq': self.event_count + 1, 'stage': 'summary',
++                   'event_count': self.event_count + 1, 'dropped': self.dropped,
++                   'truncated': self.truncated, 'registered_sites_count': len(self._registered),
++                   'observed_sites_count': len(self._observed & self._registered.keys()),
++                   'first_normal_stop': self.first_stop_seen}
++        size = _wire_size(summary)
++        if size <= self.max_line_bytes and self.byte_count + size <= self.max_bytes:
++            self.byte_count += size
++            self.event_count += 1
++            try:
++                self.observer(json.loads(_compact(summary)))
++            except BaseException:
++                self._drop()
++        else:
++            self._drop()
++        self.closed = True
++
++
++@contextmanager
++def capture(observer, *, source_sha256s=(), function_ids=(), node_ids=(),
++            max_events=512, max_bytes=524288, max_line_bytes=8192):
++    session = Session(observer, source_sha256s=source_sha256s, function_ids=function_ids,
++                      node_ids=node_ids, max_events=max_events, max_bytes=max_bytes,
++                      max_line_bytes=max_line_bytes)
++    token = _ACTIVE.set(session)
++    try:
++        yield session
++    finally:
++        _ACTIVE.reset(token)
++        try:
++            session.finish()
++        except BaseException:
++            # 清理诊断也不覆盖原分析异常；不透传异常文本/堆或待审源码。
++            session._drop()
++            session.closed = True
++
++
++def emit(stage, *, origin=None, function_id=None, context=None, node_id=None,
++         operation=None, target=None, model_id=None, value=None, normal_before=None,
++         normal_after=None, sink_evaluated=None, arguments=None, reason=None,
++         registered=None, observed=None):
++    session = _ACTIVE.get()
++    if session is None:
++        return  # 默认关闭不触碰Origin、Value或任何分析状态。
++    try:
++        session.emit(stage, origin=origin, function_id=function_id, context=context,
++                     node_id=node_id, operation=operation, target=target, model_id=model_id,
++                     value=value, normal_before=normal_before, normal_after=normal_after,
++                     sink_evaluated=sink_evaluated, arguments=arguments, reason=reason,
++                     registered=registered, observed=observed)
++    except BaseException:
++        session._drop()  # 错误对象协议/序列化/observer错误都不改变分析返回或预算。
+--- D141/security_engine/development/catalogue_i3.py
++++ src/security_engine/development/catalogue_i3.py
+@@ -5,13 +5,13 @@
+ from .catalogue import documents as i2_documents
+ 
+ 
+-VERSION = 'e-development-mechanisms/0.2.2-rc1'
++VERSION = 'e-development-mechanisms/0.2.3-rc1'
+ 
+ 
+ def documents():
+     """复用既有封闭目录；模型数据不授权执行目标，也不证明实际库版本。"""
+     rules, models = deepcopy(i2_documents())
+-    rules['version'] = models['version'] = '0.2.2-rc1'
++    rules['version'] = models['version'] = '0.2.3-rc1'
+     # I3这两个新来源身份采用明确入口策略；旧I2目录/风格推断语义保留在旧版本。
+     for model in models['models']:
+         if model['id'] in ('e-dev.django-input', 'e-dev.express-input'):
+@@ -144,6 +144,10 @@
+         returns_class='express.router', references=('https://expressjs.com/en/4x/api.html#express.router',))
+     add('express-router-route', 'javascript', ('express.router.get', 'express.router.post'), 'route',
+         references=('https://expressjs.com/en/4x/api.html#router.METHOD',))
++    # 用户明确批准的可能接收者风险；只由私有来源链假设启动，不冒充唯一API绑定。
++    # 旧目录没有此descriptor时，所有may关系/规划/候选均关闭，旧guard语义不变。
++    add('possible-sequelize-query', 'javascript', ('hypothesis.sequelize.instance.query',), 'sink', rule='sql',
++        references=('https://sequelize.org/docs/v6/core-concepts/raw-queries/',))
+     return rules, models
+ 
+ 
+--- D141/security_engine/rules/js_links.py
++++ src/security_engine/rules/js_links.py
+@@ -6,6 +6,7 @@
+ arguments and property replacements prevent capability promotion.
+ """
+ from .bindings import field, expressions
++from security_engine.semantics.ir import ImportSpec
+ 
+ 
+ class JsLinks:
+@@ -66,8 +67,69 @@
+         for key in self.member_writes:
+             self.member_index.setdefault(key[:2],set()).add(key[2])
+ 
+-    # 通过唯一名称别名归一成员键，外部绑定附文件域；不能把相同拼写当相同对象。
++    def require_name(self, expr, fn, depth=0, seen=frozenset()):
++        """独立核require词法来源，避免成员失效归一期间反调qualify形成循环。"""
++        self.b.budget.poll(depth=depth)
++        if depth > 16 or expr.kind != 'name':
++            return False
++        cell = self.b.resolver.cell(fn.id, expr.name, self.b.scopes.get(expr.id, fn.id))
++        definitions = self.b.definitions.get(cell, ())
++        if not definitions:
++            return expr.name == 'require' and cell.startswith('external#')
++        if cell in seen or len(definitions) != 1 or definitions[0][1] is None:
++            return False
++        _, value, owner, _scope = definitions[0]
++        return value.kind == 'name' and self.require_name(value, self.b.functions[owner], depth + 1, seen | {cell})
++
++    def package_member(self, expr, fn, depth=0, seen=frozenset()):
++        """只归一字面外部模块及其静态成员；任意调用结果不获得稳定构造身份。"""
++        self.b.budget.poll(depth=depth)
++        if depth > 16:
++            return None
++        if expr.kind in ('field', 'optional_field') and expr.args:
++            name = field(expr)
++            owner = self.package_member(expr.args[0], fn, depth + 1, seen)
++            return (*owner[:2], (*owner[2], name)) if owner and name is not None else None
++        if expr.kind == 'call' and len(expr.args) == 2:
++            # require本身须无词法遮蔽，模块文字须通过已有本地模块/内部身份拒绝门。
++            # 不调用目标require，不把工厂、模块钩子或动态实参当作已知模块。
++            labels = expr.labels or ('',)
++            callee, argument = expr.args
++            if (labels != ('',) or not self.require_name(callee, fn)
++                    or argument.kind != 'literal' or not argument.atom or argument.atom[0] != 'str'):
++                return None
++            module = argument.atom[1]
++            if type(module) is not str:
++                return None
++            spec = ImportSpec('', module, None, True, 0, expr.origin)
++            imported = self.b.imported(fn, spec)
++            if imported is None:
++                return None
++            return ('external_package', imported, ())
++        if expr.kind != 'name':
++            return None
++        cell = self.b.resolver.cell(fn.id, expr.name, self.b.scopes.get(expr.id, fn.id))
++        definitions = self.b.definitions.get(cell, ())
++        if cell in seen or len(definitions) != 1:
++            return None
++        if cell in self.b.imports:
++            spec = self.b.imports[cell]
++            if self.b.imported(fn, spec) is None:
++                return None
++            module = (spec.module or '').removeprefix('node:')
++            path = (spec.imported,) if spec.imported and spec.imported not in ('default', '*') else ()
++            return ('external_package', module, path)
++        _, value, owner, _scope = definitions[0]
++        if value is not None and value.kind in ('name', 'field', 'optional_field', 'call'):
++            return self.package_member(value, self.b.functions[owner], depth + 1, seen | {cell})
++        return None
++
++    # 字面模块的直接成员与所有唯一别名共用同一键，成员/原型写不能换个拼写绕过。
++    # 其余局部对象仍按词法单元索引，不能把任意call根或相同变量拼写混成同一对象。
+     def member_key(self, expr, fn):
++        package = self.package_member(expr, fn)
++        if package is not None:
++            return package
+         names = []
+         while expr.kind in ('field', 'optional_field') and expr.args:
+             name = field(expr)
+@@ -109,6 +171,11 @@
+                 return self.constructor_modified(defs[0][1], self.b.functions[defs[0][2]], depth+1, seen | {cell})
+         key = self.member_key(expr, fn)
+         if key is None:
++            return True
++        if key[0] == 'external_package' and (key[1], key[2]) not in {
++                ('express', ('Router',)), ('sequelize', ()), ('sequelize', ('Sequelize',))}:
++            # 模块名与模块成员是不同身份：名为express.Router的假包不是Express的Router。
++            # 只接受本目录已登记且需要此原型守门的构造接口；未知来源继续拒绝。
+             return True
+         prefix = (*key[2], 'prototype')
+         return any(all(w[i] == '*' or w[i] == prefix[i] for i in range(min(len(w), len(prefix))))
+--- D141/security_engine/rules/bindings.py
++++ src/security_engine/rules/bindings.py
+@@ -4,6 +4,7 @@
+ from hashlib import sha256
+ from security_engine.semantics.ir import Expr, Statement, Program, stable_id
+ from security_engine.semantics.bindings import Resolver, names
++from security_engine.diagnostics import emit as diagnostic
+ 
+ 
+ DBAPI_DRIVERS = frozenset(('sqlite3', 'psycopg2', 'pymysql', 'pymssql', 'cx_Oracle'))
+@@ -52,6 +53,8 @@
+         self.import_history = {}
+         self.dbapi_choices = {}
+         self.scopes, self.parameter_roles, self.sources, self.calls = {}, {}, {}, {}
++        # 可能接收者假设绝不写入已证明调用表；旧目录没有hypothesis模型时保持关闭。
++        self.possible_calls = {}
+         self.entry_conditions = {}
+         self.activations, self.ambiguities = set(), set()
+         self.usage_gaps = []
+@@ -119,6 +122,8 @@
+         self.js_links.bind()
+         from .capabilities import CapabilityLinks
+         self.capability_links = CapabilityLinks(self)
++        from .possible_receivers import PossibleReceivers
++        self.possible_receivers = PossibleReceivers(self)
+         if self.explicit_entries:
+             self.unproven_entries()
+ 
+@@ -234,6 +239,8 @@
+     # 本地可解析模块不冒充外部API；Django默认Model需真实框架语法事实且没有项目内替代。
+     def imported(self, fn, spec):
+         module = (spec.module or '').removeprefix('node:')
++        if module == 'hypothesis' or module.startswith('hypothesis.'):
++            return None  # 私有假设命名空间不能被源码中的同名包/具名导入自报。
+         if fn.language == 'python' and (module == 'dbapi' or module.startswith(('dbapi.', 'builtin.')) or module == 'builtin'):
+             # dbapi是本绑定器内部规范身份；任意同名外部包不能凭字符串伪造批准驱动。
+             return None
+@@ -366,6 +373,8 @@
+             target = self.qualify(expr.args[0], fn, scope, depth + 1, seen)
+             if target == 'builtin.require' and len(expr.args) == 2 and expr.args[1].atom and expr.args[1].atom[0] == 'str':
+                 name = expr.args[1].atom[1].removeprefix('node:')
++                if name == 'hypothesis' or name.startswith('hypothesis.'):
++                    return None
+                 if any(name == internal or name.startswith(internal + '.')
+                        for internal in ('sequelize.instance', 'express.router')):
+                     return None
+@@ -434,6 +443,9 @@
+                     target = self.qualify(expr.args[0], fn)
+                     model = self.catalogue.resolve(fn.language, target or '', roles={'route'})
+                     if model is None:
++                        diagnostic('binding', origin=expr.origin, function_id=fn.id, node_id=expr.id,
++                                   operation='route_registration', target=target,
++                                   reason='route_model_unresolved', registered=True)
+                         continue
+                     # Flask路径参数不是请求对象；路由角色仅在已有明确框架语义中登记。
+                     family = ('django' if fn.language == 'python' and (target or '').startswith(('django.urls.', 'django.conf.urls.'))
+@@ -444,6 +456,9 @@
+                     for argument in expr.args[1:]:
+                         for fid in self.local_functions(argument, fn):
+                             handler = self.functions[fid]
++                            diagnostic('binding', origin=expr.origin, function_id=fn.id,
++                                       node_id=expr.id, operation='route_handler', target=target,
++                                       model_id=model['id'], reason='route_handler_related', registered=True)
+                             if family == 'express' and (len(handler.parameters) >= 4 or any(
+                                     p.kind in ('rest', 'pattern') for p in handler.parameters)):
+                                 # Express错误中间件按四参(err,req,res,next)识别，不能套普通处理器槽。
+@@ -500,6 +515,9 @@
+                         'conditions': ['接口身份来自静态绑定；框架/运行时按声明模型提供此输入时适用。']
+                             + sorted(self.entry_conditions.get(fn.id, ())) + self.capability_links.conditions(value, fn)}
+                     self.activations.add((model['id'], target))
++                    diagnostic('binding', origin=value.origin, function_id=fn.id, node_id=value.id,
++                               operation='source_binding', target=target, model_id=model['id'],
++                               reason='source_model_bound', registered=True)
+                     actual = value.args[1:] if value.kind == 'call' else ()
+                     return replace(value, kind='rule_source', name=token, args=tuple(expr(x, fn) for x in actual))
+             if value.kind in ('call', 'optional_call', 'construct') and value.args:
+@@ -508,9 +526,20 @@
+                 for reason in python_conditions:
+                     self.usage_gaps.append((value.origin, fn.id, value.id, reason))
+                 model = self.catalogue.resolve(fn.language, target or '', roles={'sink', 'flow', 'sanitize', 'constructor', 'route', 'structural', 'opaque', 'callback'})
++                if (model and model['role'] == 'constructor' and fn.language == 'javascript'
++                        and model['returns_class'] in ('express.router', 'sequelize.instance')
++                        and self.js_links.constructor_modified(value.args[0], fn)):
++                    # 实例派生与调用登记复用同一身份/改写门，不能一个拒绝另一个报model_bound。
++                    diagnostic('binding', origin=value.origin, function_id=fn.id, node_id=value.id,
++                               operation=value.kind, target=target, model_id=model['id'],
++                               reason='constructor_identity_or_mutation_unresolved', registered=True)
++                    model = None
+                 if target in ('builtin.str.literal.format', 'builtin.str.format') and value.args[0].kind not in ('field', 'optional_field'):
+                     model = None  # 方法别名没有此处可证明的实际receiver，不把bound method当字符串。
+                 if model:
++                    diagnostic('binding', origin=value.origin, function_id=fn.id, node_id=value.id,
++                               operation=value.kind, target=target, model_id=model['id'],
++                               reason='call_model_bound', registered=True)
+                     conditions = []
+                     if fn.language == 'python':
+                         for reason in python_conditions:
+@@ -546,6 +575,29 @@
+                         self.calls[value.id]['conditions'].append('路径参数来自明确Path实例receiver；未执行文件操作或证明根目录/符号链接约束。')
+                         return replace(value, args=(bound, *(expr(x, fn) for x in actual)), labels=labels)
+                     return replace(value, args=(bound, *(expr(x, fn) for x in value.args[1:])))
++                diagnostic('binding', origin=value.origin, function_id=fn.id, node_id=value.id,
++                           operation=value.kind, target=target, reason='call_model_unresolved', registered=True)
++                if fn.language == 'javascript' and value.kind == 'call':
++                    assumed = self.possible_receivers.resolve(value.args[0], fn)
++                    if assumed is not None:
++                        hypothesis_model = self.catalogue.resolve('javascript', assumed['target'], roles={'sink'})
++                        if hypothesis_model is not None and hypothesis_model['id'] == assumed['model_id']:
++                            reasons = tuple(sorted(set(assumed['reasons']) | {'possible_receiver_identity'}))
++                            self.possible_calls[value.id] = {
++                                'model': hypothesis_model, 'target': assumed['target'], 'origin': value.origin,
++                                'reasons': reasons, 'provenance': assumed['provenance'],
++                                'conditions': ['可能接收者身份未证明；仅在获准构造、模块初始化及明确字段仍保持该实例、query成员仍为该API时适用。']}
++                            self.activations.add((hypothesis_model['id'], assumed['target']))
++                            for reason in reasons:
++                                self.usage_gaps.append((value.origin, fn.id, value.id, reason))
++                            diagnostic('binding', origin=value.origin, function_id=fn.id, node_id=value.id,
++                                       operation=value.kind, target=assumed['target'], model_id=hypothesis_model['id'],
++                                       reason='possible_receiver_identity', registered=True)
++                            # callee仍先求真实接收者guard，保留可能异常；只有实参正常求值才会进入假设模型。
++                            receiver = value.args[0].args[0]
++                            bound = replace(value.args[0], kind='rule_possible_callee',
++                                            name='model:' + hypothesis_model['id'], args=(expr(receiver, fn, guard=True),))
++                            return replace(value, args=(bound, *(expr(x, fn) for x in value.args[1:])))
+                 if fn.language == 'python' and value.kind == 'call' and value.args[0].kind == 'name':
+                     targets = self.local_functions(value.args[0], fn)
+                     if len(targets) == 1:
+--- D141/security_engine/rules/engine.py
++++ src/security_engine/rules/engine.py
+@@ -9,6 +9,7 @@
+ from security_engine.semantics.solver import unavailable
+ from security_engine.semantics.cfg import build
+ from security_engine.semantics.limits import BudgetStop
++from security_engine.diagnostics import emit as diagnostic
+ from .solver import solve
+ from .arguments import flow_arguments
+ from .path_effects import carried_value, divided_path, VARIADIC
+@@ -35,9 +36,22 @@
+ 
+ 
+ class RuleEvaluator(Evaluator):
++    def eval(self, expr, depth=0):
++        # 钩子只观察真实求值返回，不重放表达式、不改变状态或抽象预算；默认关闭。
++        before = self.normal
++        value = self._evaluate(expr, depth)
++        diagnostic('evaluation', origin=expr.origin, function_id=self.fn.id, context=self.context,
++                   node_id=expr.id, operation=expr.kind, value=value,
++                   normal_before=before, normal_after=self.normal,
++                   reason='normal_stopped' if before and not self.normal else 'expression_evaluated', observed=True)
++        return value
++
+     # 处理规则来源、静态条件对象、模型调用及字符串组合；局部初始化依旧由真实抽象状态检查。
+-    def eval(self, expr, depth=0):
++    def _evaluate(self, expr, depth=0):
+         self.budget.poll(depth=depth)
++        if not self.normal:
++            # 规则专用节点也必须遵守已发生的确定异常，不能造来源/模型值复活正常路径。
++            return super().eval(expr, depth)
+         if self.normal and expr.kind == 'name' and expr.name in ('__file__', '__name__') and self.fn.language == 'python':
+             # 仅Python文件模块、无词法定义且无已提供外部值时，采用显式条件的模块元数据。
+             # 不是宿主路径常量/外部来源；交互式、嵌入式或模块初始化仍需复核。
+@@ -80,6 +94,15 @@
+                 if owner is not None and owner.owner == self.fn.id:
+                     self.eval(guard, depth + 1)
+             return self.record(expr, Value(functions=frozenset((expr.name,)), types=frozenset(('function',))), [])
++        if expr.kind == 'rule_possible_callee':
++            # 假设不是已证明callee：求真实接收者的正常路径并保留异常/不完整目标。
++            self.eval(expr.args[0], depth + 1)
++            if not self.normal:
++                return self.record(expr, Value.unknown('possible_receiver_guard_abrupt'), ())
++            self.may_raise('possible_receiver_identity')
++            return self.record(expr, Value(functions=frozenset((expr.name,)),
++                               types=frozenset(('function',)),
++                               unknowns=frozenset(('possible_receiver_identity',))), ())
+         if expr.kind == 'construct' and expr.args and expr.args[0].kind == 'rule_callee':
+             # Only a catalogue-bound constructor has explicit model semantics.
+             return super().eval(replace(expr, kind='call'), depth)
+@@ -119,9 +142,13 @@
+     # 不透明与回调效果保守扰动状态；只有声明的流／净化／构造模型可提供相应有限效果。
+     def model(self, request, model):
+         descriptor = self.descriptors[model.target]
+-        target = self.bindings.calls.get(request.site, {}).get('target')
++        bound = self.bindings.calls.get(request.site) or self.bindings.possible_calls.get(request.site, {})
++        target = bound.get('target')
+         key = (request.caller, request.context, request.site)
+         self.model_calls[key] = (descriptor, request)
++        diagnostic('model', origin=request.origin, function_id=request.caller, context=request.context,
++                   node_id=request.site, operation='model_call', target=target, model_id=descriptor['id'],
++                   arguments=request.arguments, reason='model_invoked', observed=True)
+         if descriptor['role'] in ('opaque','callback'):
+             # Identity/binding is proved; effects are NOT declared pure. Preserve
+             # unknown callbacks/I/O, possible exceptions and nonlocal mutation.
+@@ -136,6 +163,18 @@
+             if len(self.sinks) >= 10000 and key not in self.sinks:
+                 raise BudgetStop('rule_sink_population')
+             self.sinks[key] = (descriptor, request)
++            diagnostic('model', origin=request.origin, function_id=request.caller, context=request.context,
++                       node_id=request.site, operation='sink_enter', target=target, model_id=descriptor['id'],
++                       arguments=request.arguments, sink_evaluated=True, reason='sink_entered', observed=True)
++        if descriptor['id'] == 'e-i3.possible-sequelize-query':
++            # 仅当前实际参数形成有条件风险支撑；未知callee的I/O、回调、异常及后续返回均不变纯。
++            reason = 'possible_receiver_identity'
++            state = request.state.havoc(reason, self.budget.bounds)
++            for cell, old in tuple(state.store):
++                if not cell.startswith('$') and not cell.startswith(request.caller + '#'):
++                    state = state.put(cell, old.join(Value.unknown(reason), self.budget.bounds))
++            return CallOutcome(Value.unknown(reason), state, may_throw=True,
++                               model_refs=(self.catalogue.model_sha,), evidence_parents=())
+         if descriptor['role'] == 'flow' and target in FORMAT_TARGETS:
+             value, parents = format_value(request, self.budget.bounds)
+             return CallOutcome(value, request.state, may_throw=True,
+--- D141/security_engine/rules/evidence.py
++++ src/security_engine/rules/evidence.py
+@@ -5,6 +5,7 @@
+ from .arguments import primary_argument
+ from .usage_arguments import select_usage
+ from .path_effects import effect_indices, VARIADIC, PATH_CLASSES
++from security_engine.diagnostics import emit as diagnostic
+ 
+ 
+ # 精确源跨度先按清单和当前字节校验；文件级原点不补成伪造行列。
+@@ -257,11 +258,36 @@
+     output, suppressed, incomplete = {}, 0, []
+     for descriptor, request in engine.sinks.values():
+         engine.budget.poll()
++        possible = getattr(engine.bindings, 'possible_calls', {}).get(request.site)
++        assumed = descriptor['id'] == 'e-i3.possible-sequelize-query'
++        bound = engine.bindings.calls.get(request.site) or (possible if assumed else {}) or {}
++        if assumed and (not possible or not possible.get('provenance') or not possible.get('reasons')):
++            # 假设模型不凭标签自行启用；真实构造/字段/导出/消费支撑缺失就不发布。
++            continue
++        if assumed:
++            try:
++                supported = all(location(point, entries, data) is not None for point in possible['provenance'])
++            except (KeyError, ValueError):
++                supported = False
++            if not supported:
++                incomplete.append(request.origin.path + ':' + request.site + ':possible_receiver_provenance_invalid')
++                continue
++            mapped = getattr(engine.bindings, '_mapped_call_ids', None)
++            if mapped is not None and request.site not in mapped:
++                incomplete.append(request.origin.path + ':' + request.site + ':possible_receiver_call_not_in_map')
++                continue
+         if descriptor['rule'] not in rules:
++            diagnostic('publication', origin=request.origin, function_id=request.caller, context=request.context,
++                       node_id=request.site, operation='candidate_gate', model_id=descriptor['id'],
++                       reason='rule_not_selected_or_scheduled', observed=True)
+             continue
+         rule = rules[descriptor['rule']]
++        ambient = 'ambient_lexical_binding_unavailable' in request.state.unknowns
+         permitted, conditions = condition(request, descriptor, engine)
+         if not permitted:
++            diagnostic('publication', origin=request.origin, function_id=request.caller, context=request.context,
++                       node_id=request.site, operation='candidate_gate', model_id=descriptor['id'],
++                       reason='model_condition_not_satisfied', observed=True)
+             incomplete.extend(conditions)
+             continue
+         if 'python_module_file_context_assumed' in request.state.unknowns:
+@@ -269,6 +295,8 @@
+         if 'python_module_name_context_assumed' in request.state.unknowns:
+             # 条件模块上下文不能被解释成目标实际以脚本启动；缺口与候选前提同时保留。
+             conditions.append('Python模块__name__仅采用条件性字符串未知；未设为__main__，脚本入口及初始化成功仍须复核。')
++        if ambient:
++            conditions.append('开放函数未提供祖先词法环境；仅在相关模块/闭包单元已初始化并正常完成前置求值时适用，可能未绑定和异常仍保留。')
+         sink = location(request.origin, entries, data)
+         if sink is None:
+             incomplete.append('目标调用没有精确原文位置；未补造候选。')
+@@ -279,8 +307,13 @@
+         else:
+             # 主槽位为None可能来自展开/重复/碰撞，必须先核真实调用形状并原位登记缺口。
+             # 不能在select_usage前只记通用“缺参”后跳过，从而丢失具体原因和调用位置。
+-            target = engine.bindings.calls.get(request.site, {}).get('target')
++            target = bound.get('target')
+             selection = select_usage(request, descriptor, target, engine.budget.bounds)
++            diagnostic('usage', origin=request.origin, function_id=request.caller, context=request.context,
++                       node_id=request.site, operation='usage_selection', target=target, model_id=descriptor['id'],
++                       value=selection.value, arguments=request.arguments,
++                       reason=('usage_suppressed' if selection.suppressed else 'usage_value_unresolved'
++                               if selection.value is None else 'usage_slot_selected'), observed=True)
+             conditions.extend(selection.conditions)
+             # 参数/对象槽位缺口同时进入原规则结果与既有项目地图，不增加公共字段。
+             for reason in selection.gaps:
+@@ -315,6 +348,10 @@
+                 argv = container_sources(request.arguments[1],request.state,engine.budget.bounds)
+                 token_arguments.update({t:1 for t in argv.sources & engine.bindings.sources.keys()})
+             tokens = tuple(sorted(token_arguments))
++            if not tokens:
++                diagnostic('publication', origin=request.origin, function_id=request.caller, context=request.context,
++                           node_id=request.site, operation='candidate_gate', target=target, model_id=descriptor['id'],
++                           value=value, reason='no_named_registered_source', observed=True)
+         for token in tokens:
+             if token in recovered:
+                 paths, recovered_gaps = recovered[token]
+@@ -324,7 +361,12 @@
+                                                                                    sanitizer_context=token_contexts.get(token))
+             if token is not None:
+                 gaps = sorted(set(gaps) | set(selection.gaps))
++            if ambient:
++                gaps = sorted(set(gaps) | {'ambient_lexical_binding_unavailable'})
+             if safe:
++                diagnostic('publication', origin=request.origin, function_id=request.caller, context=request.context,
++                           node_id=request.site, operation='candidate_gate', model_id=descriptor['id'],
++                           reason='sanitized_support_suppressed', observed=True)
+                 suppressed += 1
+                 continue
+             source = engine.bindings.sources.get(token) if token else None
+@@ -334,18 +376,28 @@
+                 continue
+             if token and not paths:
+                 gaps = sorted(set(gaps) | {'static_support_not_fully_expanded'})
++            if assumed:
++                if token is None or not paths:
++                    incomplete.append(request.origin.path + ':' + request.site + ':possible_receiver_support_not_closed')
++                    diagnostic('publication', origin=request.origin, function_id=request.caller, context=request.context,
++                               node_id=request.site, operation='candidate_gate', target=bound.get('target'),
++                               model_id=descriptor['id'], reason='possible_receiver_support_not_closed', observed=True)
++                    continue
++                gaps = sorted(set(gaps) | set(possible['reasons']) | {'possible_receiver_identity'})
+             identity = {'rule': rule['id'], 'path': sink['path'], 'source_sha256': sink['sha256'],
+                         'start': sink['start'], 'end': sink['end'], 'source_token': token,
+                         'rule_pack_sha256': catalogue.rule_sha, 'model_pack_sha256': catalogue.model_sha}
+             fingerprint = digest(identity)
+             output[fingerprint] = {'schema': 'se.rule_candidate/1', 'id': 'candidate.' + fingerprint,
+-                'fingerprint': fingerprint, 'source_token': token, 'rule_id': rule['id'], 'cwe': rule['cwe'], 'summary': rule['title'],
+-                'reason': rule['reason'], 'repair': rule['repair'], 'severity': rule['severity'],
++                'fingerprint': fingerprint, 'source_token': token, 'rule_id': rule['id'], 'cwe': rule['cwe'],
++                'summary': ('可能接收者身份未证明；' if assumed else '') + rule['title'],
++                'reason': ('可能接收者身份未证明；' if assumed else '') + rule['reason'],
++                'repair': rule['repair'], 'severity': rule['severity'],
+                 'source': {k: sink[k] for k in ('path', 'bytes', 'sha256')}, 'start': sink['start'], 'end': sink['end'],
+                 'sink_location': sink, 'input_location': source_location,
+                 'source_model': {'id': source['model']['id'], 'target': source['target']} if source else None,
+-                'sink_model': {'id': descriptor['id'], 'target': engine.bindings.calls.get(request.site, {}).get('target')},
+-                'conditions': sorted(set(conditions + engine.bindings.calls.get(request.site, {}).get('conditions', []) + (source['conditions'] if source else []) +
++                'sink_model': {'id': descriptor['id'], 'target': bound.get('target')},
++                'conditions': sorted(set(conditions + bound.get('conditions', []) + (source['conditions'] if source else []) +
+                     ['静态模型前提、接收者导入/构造和实际部署条件须复核；未执行项目代码。'])),
+                 'evidence': {'format': 'native-static-path/v1', 'paths': paths, 'gaps': gaps,
+                              'state': 'partial_static' if gaps else 'model_supported_static',
+@@ -353,6 +405,9 @@
+                 'classification': 'candidate_only', 'review_required': True,
+                 'workspace': job.workspace, 'snapshot_id': job.snapshot_id,
+                 'rule_pack_sha256': catalogue.rule_sha, 'model_pack_sha256': catalogue.model_sha}
++            diagnostic('publication', origin=request.origin, function_id=request.caller, context=request.context,
++                       node_id=request.site, operation='candidate_published', model_id=descriptor['id'],
++                       reason='candidate_only_published', observed=True)
+             if len(output) > 10000:
+                 raise ValueError('RULE_CANDIDATE_LIMIT')
+     return sorted(output.values(), key=lambda x: (x['source']['path'], x['start']['offset'], x['rule_id'], x['fingerprint'])), suppressed, sorted(set(incomplete))
+--- D141/security_engine/rules/commonjs_objects.py
++++ src/security_engine/rules/commonjs_objects.py
+@@ -2,6 +2,7 @@
+ from dataclasses import dataclass, field as datafield
+ 
+ from .bindings import field, expressions
++from security_engine.diagnostics import emit as diagnostic
+ 
+ 
+ @dataclass(frozen=True)
+@@ -9,9 +10,23 @@
+     kind: str = 'unknown'
+     identity: str = ''
+     capability: str = ''
++    origin: object = None
++    function_id: str = ''
++    constructor_target: str = ''
++    constructor_model: str = ''
+ 
+ 
+ UNKNOWN = Fact()
++
++
++@dataclass(frozen=True)
++class FieldObservation:
++    value: Fact
++    origin: object
++    rhs_origin: object
++    function_id: str
++    node_id: str
++    sequence: int
+ 
+ 
+ @dataclass
+@@ -23,12 +38,19 @@
+     exports: dict = datafield(default_factory=dict)
+     invalid: bool = False
+     escaped_cells: set = datafield(default_factory=set)
++    observed_fields: dict = datafield(default_factory=dict)
++    export_observations: dict = datafield(default_factory=dict)
++    hard_blocks: set = datafield(default_factory=set)
++    block_reasons: dict = datafield(default_factory=dict)
++    sequence: int = 0
+ 
+     def fork(self):
+         # 路径各持独立字典，不能让一个分支的字段初始化流到另一分支。
+-        return PathState(dict(self.values), {k: dict(v) for k, v in self.objects.items()},
+-                         set(self.writes), set(self.blocked), dict(self.exports), self.invalid,
+-                         set(self.escaped_cells))
++        return PathState(values=dict(self.values), objects={k: dict(v) for k, v in self.objects.items()},
++            writes=set(self.writes), blocked=set(self.blocked), exports=dict(self.exports), invalid=self.invalid,
++            escaped_cells=set(self.escaped_cells), observed_fields={k: dict(v) for k, v in self.observed_fields.items()},
++            export_observations=dict(self.export_observations), hard_blocks=set(self.hard_blocks),
++            block_reasons={k: set(v) for k, v in self.block_reasons.items()}, sequence=self.sequence)
+ 
+ 
+ class ClosedObjectExports:
+@@ -46,17 +68,27 @@
+     def cell(self, value, fn):
+         return self.b.resolver.cell(fn.id, value.name, self.b.scopes.get(value.id, fn.id), for_write=True)
+ 
+-    def block(self, value, state, *, deep=False, seen=frozenset()):
++    def block(self, value, state, *, deep=False, seen=frozenset(), origin=None,
++              function_id=None, node_id=None, reason='capability_invalidated', hard=False):
+         if value.kind not in ('object', 'instance') or value.identity in seen:
+             return
++        first = value.identity not in state.blocked
+         state.blocked.add(value.identity)
++        state.block_reasons.setdefault(value.identity, set()).add(reason)
++        if hard:
++            state.hard_blocks.add(value.identity)
++        if first:
++            diagnostic('capability', origin=origin, function_id=function_id,
++                       node_id=node_id or value.identity, operation='capability_blocked',
++                       target=value.capability or None, reason=reason)
+         if deep:
+             for item in state.objects.get(value.identity, {}).values():
+-                self.block(item, state, deep=True, seen=seen | {value.identity})
+-
+-    def escape(self, value, state):
++                self.block(item, state, deep=True, seen=seen | {value.identity}, origin=origin,
++                           function_id=function_id, node_id=node_id, reason=reason, hard=hard)
++
++    def escape(self, value, state, **diagnostic_context):
+         # 未知调用可修改传入对象及其已知子字段；不能只保留一个看似稳定的实例标签。
+-        self.block(value, state, deep=True)
++        self.block(value, state, deep=True, **diagnostic_context)
+ 
+     def closure_escape(self, value, fn, state):
+         # 直接函数表达式和唯一词法函数引用都可能捕获模块对象；这里只失效捕获，
+@@ -75,7 +107,8 @@
+                         # 回调捕获词法单元而非注册时的值；在对象初始化前外泄的回调
+                         # 以后也可取得新对象，不能因当前查不到Fact就遗忘这次逃逸。
+                         state.escaped_cells.add(cell)
+-                        self.escape(state.values.get(cell, UNKNOWN), state)
++                        self.escape(state.values.get(cell, UNKNOWN), state, origin=value.origin,
++                                    function_id=fn.id, node_id=value.id, reason='callback_capture_escape')
+ 
+     def value(self, expr, fn, state, depth=0):
+         self.b.budget.poll(depth=depth)
+@@ -99,6 +132,12 @@
+                 members[item] = self.value(child, fn, state, depth+1)
+             state.objects[expr.id] = members
+             state.writes.update((expr.id, name) for name in members)
++            observed = {}
++            for key, child in zip(expr.args[::2], expr.args[1::2]):
++                name = key.atom[1]
++                state.sequence += 1
++                observed[name] = FieldObservation(members[name], key.origin, child.origin, fn.id, key.id, state.sequence)
++            state.observed_fields[expr.id] = observed
+             return Fact('object', expr.id)
+         if expr.kind in ('field', 'optional_field') and expr.args:
+             owner = self.value(expr.args[0], fn, state, depth+1)
+@@ -113,16 +152,35 @@
+             approved = bool(model and model['returns_class'] == 'sequelize.instance'
+                             and hasattr(self.b, 'js_links')
+                             and not self.b.js_links.constructor_modified(expr.args[0], fn))
++            # 明确描述符/原型写不是普通未知I/O；may模型也不能越过已知setter/原型改写。
++            callee = expr.args[0]
++            special = field(callee) if callee.kind in ('field', 'optional_field') and callee.args else None
++            builtin = callee.args[0] if special and callee.args else None
++            if (special in ('defineProperty', 'defineProperties', 'setPrototypeOf') and builtin is not None
++                    and builtin.kind == 'name' and builtin.name in ('Object', 'Reflect')
++                    and not self.b.definitions.get(self.cell(builtin, fn)) and len(expr.args) > 1):
++                self.block(self.value(expr.args[1], fn, state, depth+1), state,
++                           origin=expr.origin, function_id=fn.id, node_id=expr.id,
++                           reason='explicit_descriptor_or_prototype_write', hard=True)
++            if special in ('__defineGetter__', '__defineSetter__'):
++                self.block(self.value(callee.args[0], fn, state, depth+1), state,
++                           origin=expr.origin, function_id=fn.id, node_id=expr.id,
++                           reason='explicit_accessor_write', hard=True)
+             for actual in expr.args[1:]:
+                 self.escape(self.value(actual, fn, state, depth+1), state)
+                 self.closure_escape(actual, fn, state)
+             if approved:
+-                return Fact('instance', expr.id, model['returns_class'])
++                diagnostic('capability', origin=expr.origin, function_id=fn.id, node_id=expr.id,
++                           operation='constructor_fact', target=model['returns_class'],
++                           model_id=model['id'], reason='source_bound_constructor')
++                return Fact('instance', expr.id, model['returns_class'], expr.origin, fn.id,
++                            target, model['id'])
+             # 未知方法可修改receiver；require的字面模块名不产生对象能力。
+             callee = expr.args[0]
+             self.closure_escape(callee, fn, state)
+             if callee.kind in ('field', 'optional_field') and callee.args:
+-                self.escape(self.value(callee.args[0], fn, state, depth+1), state)
++                self.escape(self.value(callee.args[0], fn, state, depth+1), state, origin=expr.origin,
++                            function_id=fn.id, node_id=expr.id, reason='unmodeled_receiver_call')
+             return UNKNOWN
+         if expr.kind == 'function':
+             return UNKNOWN
+@@ -149,18 +207,22 @@
+             return parts[1]
+         return None
+ 
+-    def write(self, target, rhs, fn, state):
++    def write(self, target, rhs, fn, state, *, rhs_origin=None):
++        state.sequence += 1
++        observation = FieldObservation(rhs, target.origin, rhs_origin or target.origin, fn.id, target.id, state.sequence)
+         export = self.export_target(target, fn)
+         if export is not None:
+             if export in state.exports or state.exports and ('default' in state.exports or export == 'default'):
+                 state.invalid = True
+             state.exports[export] = rhs
++            state.export_observations[export] = observation
+             return
+         if target.kind == 'name':
+             cell = self.cell(target, fn)
+             state.values[cell] = rhs
+             if cell in state.escaped_cells:
+-                self.escape(rhs, state)
++                self.escape(rhs, state, origin=target.origin, function_id=fn.id, node_id=target.id,
++                            reason='late_captured_cell_escape')
+             return
+         if target.kind not in ('field', 'optional_field') or not target.args:
+             self.escape(rhs, state)
+@@ -168,14 +230,33 @@
+             return
+         owner = self.value(target.args[0], fn, state)
+         name = field(target)
++        diagnostic('capability', origin=target.origin, function_id=fn.id, node_id=target.id,
++                   operation='field_assignment', target=rhs.capability or None,
++                   reason=('field_rhs_identity_blocked' if rhs.identity in state.blocked
++                           else 'field_owner_identity_blocked' if owner.identity in state.blocked
++                           else 'field_assignment_observed'))
+         if owner.kind == 'instance':
+-            self.block(owner, state)  # query等实例成员替换不能复活原API。
++            self.block(owner, state, origin=target.origin, function_id=fn.id, node_id=target.id,
++                       reason='instance_member_write', hard=True)  # 明确成员替换连may身份也不可复活。
+         elif owner.kind == 'object':
+             members = state.objects.get(owner.identity, {})
++            observed = state.observed_fields.setdefault(owner.identity, {})
+             published = any(self.contains(v, owner.identity, state) for v in state.exports.values())
++            # 证明层继续blocked；单独的最新写观察只供获准may关系读取，不把stale RHS当最新。
++            if name is not None:
++                if name not in observed and len(observed) >= self.field_limit:
++                    state.invalid = True
++                else:
++                    previous = observed.get(name)
++                    observed[name] = observation
++                    if previous is not None:
++                        self.block(owner, state, reason='explicit_repeated_field_write', hard=True)
++            if name in ('__proto__', 'prototype', 'constructor'):
++                self.block(owner, state, reason='explicit_prototype_field_write', hard=True)
+             if (name is None or name in ('__proto__', 'prototype', 'constructor') or published
+                     or (owner.identity, name) in state.writes or len(members) >= self.field_limit):
+-                self.block(owner, state)
++                self.block(owner, state, origin=target.origin, function_id=fn.id, node_id=target.id,
++                           reason='dynamic_duplicate_or_published_field_write')
+             else:
+                 members[name] = rhs
+                 state.writes.add((owner.identity, name))
+@@ -244,7 +325,10 @@
+                         targets.append(expr.args[0])
+                 for target in targets:
+                     if target.kind in ('field', 'optional_field') and target.args:
+-                        self.block(self.captured(target.args[0], fn, state), state)
++                        self.block(self.captured(target.args[0], fn, state), state, origin=target.origin,
++                                   function_id=fn.id, node_id=target.id,
++                                   reason='nested_possible_member_write' if field(target) is not None else 'nested_dynamic_member_write',
++                                   hard=field(target) is not None)
+ 
+     def body(self, rows, fn, states, depth=0):
+         self.b.budget.poll(depth=depth)
+@@ -263,12 +347,14 @@
+                     next_states.extend(self.body(row.body, fn, (state.fork(),), depth+1))
+                     next_states.extend(self.body(row.alternate, fn, (state.fork(),), depth+1))
+                 elif row.kind in ('assign', 'declare') and len(row.targets) == len(row.expressions) == 1:
+-                    self.write(row.targets[0], self.value(row.expressions[0], fn, state), fn, state)
++                    self.write(row.targets[0], self.value(row.expressions[0], fn, state), fn, state,
++                               rhs_origin=row.expressions[0].origin)
+                     next_states.append(state)
+                 elif row.kind == 'eval':
+                     for expr in row.expressions:
+                         if expr.kind == 'assign_expr' and len(expr.args) == 2:
+-                            self.write(expr.args[0], self.value(expr.args[1], fn, state), fn, state)
++                            self.write(expr.args[0], self.value(expr.args[1], fn, state), fn, state,
++                                       rhs_origin=expr.args[1].origin)
+                         elif expr.kind == 'unary' and expr.name == 'delete' and expr.args:
+                             self.write(expr.args[0], UNKNOWN, fn, state)
+                         else:
+--- D141/security_engine/semantics/transfer.py
++++ src/security_engine/semantics/transfer.py
+@@ -165,6 +165,37 @@
+             self.unknown_effect("truthiness_effect_unknown", (value,))
+         return choice
+ 
++    def ambient_fallback(self, cell, expr):
++        """开放函数缺少祖先环境不是确定未绑定；只对真实声明的祖先单元保留两种可能。"""
++        value = self.resolver.fallback(self.fn.id, expr.name, self.scope)
++        # 已知函数/导入，以及任何非缺失值继续沿原语义；本方法也不覆盖state已有值。
++        if (value.functions or value.points or value.init - {'unbound', 'tdz'}
++                or '#' not in cell):
++            return value
++        declared_scope, name = cell.rsplit('#', 1)
++        owner = self.resolver.layouts.get(declared_scope)
++        if (owner is None or owner.owner == self.fn.id
++                or name not in dict(owner.bindings)):
++            return value
++        # 仅接受当前词法链里的祖先声明，external/未解决nonlocal/同名其他函数均不能借此复活。
++        current, visited = self.scope, set()
++        while current is not None and current not in visited:
++            self.budget.poll()
++            if current == declared_scope:
++                reason = 'ambient_lexical_binding_unavailable'
++                role = dict(owner.bindings)[name]
++                invalid = 'unbound' if self.fn.language == 'python' else 'tdz'
++                initializations = {'value', invalid}
++                if self.fn.language == 'javascript' and role == 'var':
++                    # var在祖先调用环境中可为undefined；不能制造let/const的TDZ规则。
++                    initializations = {'value', 'undefined'}
++                self.state = replace(self.state, unknowns=self.state.unknowns | {reason})
++                return replace(Value.unknown(reason), init=frozenset(initializations))
++            visited.add(current)
++            layout = self.resolver.layouts.get(current)
++            current = layout.parent if layout else None
++        return value
++
+     # 先有界求接收者及索引再生成写位置，字段链超限保守失精度，不猜唯一对象。
+     def place(self, expr, depth=0):
+         if expr.kind in ("field", "optional_field"):
+@@ -196,7 +227,7 @@
+         if place.kind == "cell":
+             value = dict(self.state.store).get(place.cell)
+             if value is None:
+-                value = self.resolver.fallback(self.fn.id, expr.name, self.scope)
++                value = self.ambient_fallback(place.cell, expr)
+                 if value.functions or value.points:
+                     self.state = replace(self.state, unknowns=self.state.unknowns | {"ambient_binding_assumed"})
+             invalid = value.init & {"unbound", "tdz"}
+@@ -294,7 +325,7 @@
+             if value is None and cell.startswith("external#"):
+                 value = self.registry.external(self.scope, expr.name)
+             if value is None:
+-                value = self.resolver.fallback(self.fn.id, expr.name, self.scope)
++                value = self.ambient_fallback(cell, expr)
+             parents = list(dict(self.state.definitions).get(cell, ()))
+             invalid = value.init & {"unbound", "tdz"}
+             if invalid:
+@@ -402,25 +433,43 @@
+             value = Value(points=frozenset((address,)), types=frozenset((k,)))
+         elif k == "logical":
+             value = self.eval(args[0], depth + 1)
++            parents = [args[0].id]
+             for rhs in args[1:]:
++                if not self.normal:
++                    # 左值或前一必要右值已确定异常，不能再创建可达分支来复活正常完成。
++                    break
+                 choice = self.truth(value, nullish=expr.name == "??")
++                if not self.normal:
++                    break
+                 take = choice if expr.name in ("and", "&&", "??") else (None if choice is None else not choice)
+                 if take is True:
++                    parents.append(rhs.id)
+                     value = self.eval(rhs, depth + 1)
+                 elif take is None:
++                    parents.append(rhs.id)
+                     alternate, state, _normal = self._branch_eval(rhs, self.state, depth)
+                     self.state = self.state.join(state, self.bounds)
+                     value = value.join(alternate, self.bounds)
+         elif k == "conditional":
+             condition = self.eval(args[0], depth + 1)
+-            choice = self.truth(condition)
+-            if choice is not None:
+-                value = self.eval(args[1] if choice else args[2], depth + 1)
+-            else:
+-                left, ls, ln = self._branch_eval(args[1], self.state, depth)
+-                right, rs, rn = self._branch_eval(args[2], self.state, depth)
+-                self.state, self.normal = ls.join(rs, self.bounds), ln or rn
+-                value = left.join(right, self.bounds)
++            parents = [args[0].id]
++            if not self.normal:
++                # 条件表达式的确定异常已结束本路径；不求truth也不求任一结果分支。
++                value = Value.unknown('conditional_condition_raised')
++            else:
++                choice = self.truth(condition)
++                if not self.normal:
++                    value = Value.unknown('conditional_truth_raised')
++                elif choice is not None:
++                    chosen = args[1] if choice else args[2]
++                    parents.append(chosen.id)
++                    value = self.eval(chosen, depth + 1)
++                else:
++                    parents.extend((args[1].id, args[2].id))
++                    left, ls, ln = self._branch_eval(args[1], self.state, depth)
++                    right, rs, rn = self._branch_eval(args[2], self.state, depth)
++                    self.state, self.normal = ls.join(rs, self.bounds), ln or rn
++                    value = left.join(right, self.bounds)
+         elif k in ("binary", "compare_chain"):
+             if k == "binary":
+                 left, right = self.eval(args[0], depth + 1), self.eval(args[1], depth + 1)
+--- D141/security_engine/rules/commonjs.py
++++ src/security_engine/rules/commonjs.py
+@@ -8,6 +8,7 @@
+ from security_engine.semantics.ir import ImportSpec
+ from security_engine.semantics.bindings import names
+ from .bindings import field, expressions
++from security_engine.diagnostics import emit as diagnostic
+ 
+ 
+ def chain(expr):
+@@ -178,7 +179,11 @@
+             if self._closed_objects is None:
+                 from .commonjs_objects import ClosedObjectExports
+                 self._closed_objects = ClosedObjectExports(self)
+-            return self._closed_objects.capability(path, name)
++            result = self._closed_objects.capability(path, name)
++            diagnostic('capability', origin=expr.origin, function_id=fn.id, node_id=expr.id,
++                       operation='export_capability', target=result,
++                       reason='export_capability_proven' if result else 'export_capability_unresolved')
++            return result
+         finally:
+             self._capability_active.remove(key)
+ 
+--- D141/security_engine/rules/possible_receivers.py
++++ src/security_engine/rules/possible_receivers.py
+@@ -0,0 +1,114 @@
++"""获准的可能接收者关系；不把被未知效果失效的身份重新标为唯一API绑定。"""
++from .bindings import field
++from .commonjs_objects import ClosedObjectExports, UNKNOWN
++from security_engine.diagnostics import emit as diagnostic
++
++
++TARGET = 'hypothesis.sequelize.instance.query'
++MODEL_ID = 'e-i3.possible-sequelize-query'
++
++
++class PossibleReceivers:
++    def __init__(self, bindings):
++        self.b = bindings
++        self.enabled = any(row['id'] == MODEL_ID and row['language'] == 'javascript'
++            and row['match'] == 'exact' and row['targets'] == [TARGET]
++            and row['role'] == 'sink' and row['rule'] == 'native.sql'
++            for row in bindings.catalogue.models)
++
++    def reject(self, callee, fn, reason):
++        diagnostic('capability', origin=callee.origin, function_id=fn.id, node_id=callee.id,
++                   operation='possible_receiver_rejected', target=TARGET, model_id=MODEL_ID, reason=reason)
++        return None
++
++    def precise(self, origin):
++        return bool(origin is not None and origin.kind == 'span' and origin.path in self.b.units
++                    and origin.file_sha256 == self.b.units[origin.path].source.sha256
++                    and origin.coordinates)
++
++    def relative_origin(self, expr, fn, depth=0, seen=frozenset()):
++        """消费模块必须来自同一相对require的真实表达式，不把同名对象当模块。"""
++        self.b.budget.poll(depth=depth)
++        if depth > 16:
++            return None
++        if expr.kind == 'call' and len(expr.args) == 2:
++            atom = expr.args[1].atom
++            if (atom and atom[0] == 'str' and type(atom[1]) is str and atom[1].startswith(('./', '../'))
++                    and self.b.cjs.module(expr, fn)):
++                return expr.origin
++        if expr.kind == 'name':
++            cell = self.b.resolver.cell(fn.id, expr.name, self.b.scopes.get(expr.id, fn.id))
++            rows = self.b.definitions.get(cell, ())
++            if cell not in seen and len(rows) == 1 and rows[0][1] is not None:
++                return self.relative_origin(rows[0][1], self.b.functions[rows[0][2]], depth + 1, seen | {cell})
++        return None
++
++    def resolve(self, callee, fn):
++        """返回私有假设与原点链；公共calls/qualify仍unknown，旧descriptor缺失时完全关闭。"""
++        if (not self.enabled or fn.language != 'javascript' or callee.kind != 'field'
++                or field(callee) != 'query' or not callee.args):
++            return None
++        receiver = callee.args[0]
++        if receiver.kind != 'field' or not receiver.args or field(receiver) is None:
++            return None  # 只解释相对模块的明确静态字段，不泛化任意unknown.query。
++        base, name = receiver.args[0], field(receiver)
++        paths = self.b.cjs.module(base, fn)
++        if len(paths) != 1:
++            return self.reject(callee, fn, 'possible_receiver_relative_module_not_unique')
++        path = paths[0]
++        if path in self.b.cjs.poisoned:
++            return self.reject(callee, fn, 'possible_receiver_export_mutated')
++        unit = self.b.units[path]
++        if unit.processing_state in ('failed', 'not_run') or any(d.reason in (
++                'file_deadline', 'parse_lower_deadline', 'parser_or_lowering_resource',
++                'javascript_parse_failed', 'javascript_parse_error') for d in unit.diagnostics):
++            return self.reject(callee, fn, 'possible_receiver_source_not_fully_indexed')
++        if (hasattr(self.b, 'js_links') and (self.b.js_links.modified(receiver, fn)
++                                           or self.b.js_links.modified(callee, fn))):
++            return self.reject(callee, fn, 'possible_receiver_consumer_member_modified')
++        require_origin = self.relative_origin(base, fn)
++        if not self.precise(require_origin) or not self.precise(callee.origin):
++            return self.reject(callee, fn, 'possible_receiver_consumer_origin_missing')
++        if self.b.cjs._closed_objects is None:
++            self.b.cjs._closed_objects = ClosedObjectExports(self.b.cjs)
++        states = self.b.cjs._closed_objects.states(path)
++        if not states:
++            return self.reject(callee, fn, 'possible_receiver_path_budget_or_cycle')
++        origins, losses = [], set()
++        for state in states:
++            if state.invalid:
++                return self.reject(callee, fn, 'possible_receiver_path_not_closed')
++            exported = state.export_observations.get('default')
++            owner = state.exports.get('default', UNKNOWN)
++            if exported is not None:
++                if owner.kind != 'object' or owner.identity in state.hard_blocks:
++                    return self.reject(callee, fn, 'possible_receiver_export_object_replaced')
++                observation = state.observed_fields.get(owner.identity, {}).get(name)
++                if observation is None or observation.sequence >= exported.sequence:
++                    return self.reject(callee, fn, 'possible_receiver_field_uninitialized_at_export')
++                losses.update(state.block_reasons.get(owner.identity, ()))
++            else:
++                # 直接具名module.exports成员本身就是一次明确静态写；仍须唯一且先行。
++                exported = state.export_observations.get(name)
++                observation = exported
++            if observation is None or exported is None:
++                return self.reject(callee, fn, 'possible_receiver_static_export_field_missing')
++            value = observation.value
++            if (value.kind != 'instance' or value.capability != 'sequelize.instance'
++                    or value.identity in state.hard_blocks or value.constructor_target not in ('sequelize', 'sequelize.Sequelize')
++                    or value.constructor_model != 'e-i3.sequelize-instance'):
++                return self.reject(callee, fn, 'possible_receiver_latest_rhs_not_approved_constructor')
++            losses.update(state.block_reasons.get(value.identity, ()))
++            chain = (value.origin, observation.rhs_origin, observation.origin, exported.origin, require_origin, callee.origin)
++            if not all(self.precise(origin) for origin in chain):
++                return self.reject(callee, fn, 'possible_receiver_provenance_origin_missing')
++            for origin in chain:
++                if origin not in origins:
++                    origins.append(origin)
++        if not losses:
++            return None  # 已证明的闭合关系沿原绑定器；不是每个query另造一个may结果。
++        reasons = tuple(sorted(losses | {'possible_receiver_identity'}))
++        diagnostic('capability', origin=callee.origin, function_id=fn.id, node_id=callee.id,
++                   operation='possible_receiver_relation', target=TARGET, model_id=MODEL_ID,
++                   reason='possible_receiver_identity')
++        return {'target': TARGET, 'model_id': MODEL_ID, 'reasons': reasons, 'provenance': tuple(origins)}
+--- D141/security_engine/project/build.py
++++ src/security_engine/project/build.py
+@@ -51,7 +51,7 @@
+                 reason='模块未纳入或为外部库；只使用已声明模型，不假定执行过模块初始化。')
+         for diag in unit.diagnostics:
+             gap('syntax_or_model',unit.source.path,source_span(diag.origin),reason=diag.reason)
+-    seen=set();observed_rules=set()
++    seen=set();observed_rules=set();possible_rules=set();possible_refs={}
+     for fn in bindings.program.functions:
+         for stmt in bindings.statements(fn.body):
+             for expr in expressions(stmt):
+@@ -59,6 +59,11 @@
+                 seen.add(expr.id);budget.poll();counts['calls']+=1
+                 bound=bindings.calls.get(expr.id)
+                 if bound and bound['model'].get('rule'):observed_rules.add(bound['model']['rule'])
++                hypothesis=getattr(bindings,'possible_calls',{}).get(expr.id)
++                if hypothesis and hypothesis['model']['id']=='e-i3.possible-sequelize-query':
++                    # 仅本次具体原件关系可安排条件分析；它从不写进公开model_bound行。
++                    possible_rules.add(hypothesis['model']['rule'])
++                    possible_refs[expr.id]=hypothesis['model']['rule']
+                 # 计数/完整绑定规则在公开截断之前收集；不引用未保存的caller或调用ID。
+                 if fn.id not in fids or len(calls)>=LIMITS['calls']:continue
+                 target=bound['target']if bound else bindings.qualify(expr.args[0],fn)
+@@ -82,7 +87,9 @@
+     # Duplicate import statements can legitimately share a module alias, but
+     # their source spans distinguish facts; no duplicate public IDs permitted.
+     imports=list({i['id']:i for i in imports}.values());gaps[:]=list({g['id']:g for g in gaps}.values())
+-    plans=plan(calls,job.selected_rules,[r['path']for r in files],observed_rules=observed_rules)
++    plans=plan(calls,job.selected_rules,[r['path']for r in files],observed_rules=observed_rules,
++               possible_rules=possible_rules,possible_refs=possible_refs)
++    bindings._mapped_call_ids=frozenset(row['id']for row in calls)
+     return {'files':files,'functions':functions,'imports':imports,'calls':calls,'gaps':gaps,'plans':plans,'counts':counts,
+             'units':units,'gap':gap,'bindings':bindings}
+ 
+--- D141/security_engine/project/planner.py
++++ src/security_engine/project/planner.py
+@@ -11,14 +11,16 @@
+ 
+ # 已见相关API但规则未选时记requires_input；not_observed不能解释为不存在该类问题。
+ # 依赖公告与凭据方法沿独立入口另确认，本原生任务不会因规划到它们就自动联网或运行。
+-def plan(calls,requested,files,*,observed_rules=()):
++def plan(calls,requested,files,*,observed_rules=(),possible_rules=(),possible_refs=None):
+     # 完整绑定事实与公开引用分开：地图截断不能撤销真实已绑定接口的本次适用性。
+     # observed_rules只由私有绑定索引汇总，不接受项目材料自报；api_calls仍只引用保存的行。
+-    requested=set(requested);out=[]
++    requested=set(requested);out=[];possible_refs=possible_refs or {};possible_rules=set(possible_rules)
+     observed_rules=set(observed_rules)|{c['rule']for c in calls if c.get('rule')}
+     for family,title,rule_ids,method in FAMILIES:
+-        rules=sorted(requested.intersection(rule_ids));observed=[c for c in calls if c.get('rule')in rule_ids];relevant=[c for c in observed if c.get('rule')in rules]
+-        bound_rules=observed_rules.intersection(rule_ids);scheduled=sorted(bound_rules.intersection(rules))
++        rules=sorted(requested.intersection(rule_ids));observed=[c for c in calls if c.get('rule')in rule_ids or possible_refs.get(c['id'])in rule_ids];relevant=[c for c in observed if c.get('rule')in rules or possible_refs.get(c['id'])in rules]
++        bound_rules=observed_rules.intersection(rule_ids)
++        hypothesis_rules=possible_rules.intersection(rule_ids)
++        scheduled=sorted((bound_rules|hypothesis_rules).intersection(rules))
+         if method=='native-sast':
+             status='applicable' if scheduled else 'not_observed';execution='scheduled_native' if scheduled else 'not_scheduled'
+             why='发现已绑定的相关接口；在声明模型条件下进行静态分析。'if scheduled else '未观察到本包能绑定的相关接口；不等于此类问题不存在。'
+@@ -26,6 +28,13 @@
+                 status='requires_input';why='已观察到相关接口，但对应规则未被本次显式选择；未安排不等于未发现接口或安全。'
+             elif bound_rules-set(scheduled):why+=' 部分已观察接口的规则未选中，未选部分不在本次执行范围。'
+             conditions=['仅所选源码与已建模API，静态路径不证明运行到达性。','动态/未绑定接口留为缺口；不因无候选宣告安全。']
++            if hypothesis_rules:
++                why=('存在有原件支持的具体可能接收者假设；API身份未证明，仅安排显式条件风险分析。'
++                     if not bound_rules else why+' 另有具体可能接收者假设，不能与已绑定API混写。')
++                if not scheduled:
++                    status='requires_input'
++                    why+=' 对应规则未被本次选择，未调度。'
++                conditions.append('possible_receiver_identity：公开calls仍unknown/null；仅实际正常求值且具名来源支撑闭合时可发醒目标识的假设候选。')
+             if bound_rules-{c['rule']for c in observed}:
+                 why+=' 部分已绑定接口的公开调用引用因地图函数/调用上限未保存，不能据此取消本次已选规则。'
+                 conditions.append('适用规则来自完整的私有绑定事实；公开api_calls只含实际保存的调用，缺失引用不补造。')
+@@ -39,5 +48,6 @@
+             conditions=['凭据材料默认脱敏，实际配置生效与用途需核；规则包与执行需单独确认。']
+         out.append({'family':family,'title':title,'rule_ids':scheduled,'api_calls':[c['id']for c in observed],
+             'status':status,'reason':why,'conditions':conditions,'expected_basis':'当前规则/模型的接口语义、精确源码引用及正常例外，不使用AI自评。',
+-            'method':method,'execution':execution,'coverage_unit':'纳入文件 × 本族已建模接口；不代表所有同类安全问题。'})
++            'method':method,'execution':execution,'coverage_unit':('纳入文件 × 本族模型/具体接收者假设；假设API身份未证明，动态缺口保留。'
++                if method=='native-sast' and hypothesis_rules else '纳入文件 × 本族已建模接口；不代表所有同类安全问题。')})
+     return out

@@ -1,0 +1,37 @@
+"""原创良性静态分析资料；文字命令、查询及网络API均不在作者阶段执行。"""
+import os
+import re
+import sqlite3
+import subprocess
+import urllib.parse as quoteOps
+import urllib.request
+from http import HTTPStatus
+
+
+class ReadingBase:
+    def __init__(current, heading, caption=None):
+        current.heading = heading
+        current.caption = caption
+
+    def execute(current, envelope):
+        return current.preview(envelope)
+
+    def preview(current, envelope):
+        return "Printed catalogue"
+
+
+class SelectedEntry(ReadingBase):
+    def __init__(current, *arguments, **keywords):
+        super().__init__(*arguments, **keywords)
+        edition = "Printed"
+        style = "Plain" if os.name != "nt" else "Index"
+        encoded = quoteOps.quote_plus(style)
+        current.caption = "{} {} {}".format(current.heading, edition, encoded)
+
+    def preview(current, envelope):
+        # E0021_ORIGINAL_BODY
+
+
+class PrintedEntry(ReadingBase):
+    def preview(current, envelope):
+        return "Printed edition"

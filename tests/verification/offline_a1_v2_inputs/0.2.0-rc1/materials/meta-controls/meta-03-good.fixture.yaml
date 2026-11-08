@@ -1,0 +1,7 @@
+rules:
+- id: CTRL.3
+  languages:
+  - python
+  message: tool-validation control
+  pattern: print(...)
+  severity: WARNING

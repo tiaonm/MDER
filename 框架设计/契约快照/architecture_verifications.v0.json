@@ -1,0 +1,5292 @@
+{
+  "catalog_kind": "ArchitectureVerificationCriteriaCatalog",
+  "schema_version": "1.0",
+  "date": "2026-10-22",
+  "source": {
+    "file": "../项目架构设计.md",
+    "section": "18.2",
+    "source_item_count": 25,
+    "numbering_rule": "按原表顺序固定 AV01—AV25，不因实现先后重新编号。"
+  },
+  "status": "not_executed",
+  "actual": null,
+  "references": {
+    "architecture": "../项目架构设计.md",
+    "plan": "../项目总体规划.md",
+    "invariants": "强约束台账.json",
+    "counterexamples": "流程反例.json",
+    "deferrals": "延期决策.json",
+    "implementation_matrix": "分级实现矩阵.md",
+    "readable_criteria": "架构验证判据.md"
+  },
+  "global_semantics": [
+    "本目录是执行前的验收设计；本次 JSON／文档校验不是 AV 运行，通过文件检查不能填入 AV 的 actual 或签发实际凭证。",
+    "全部 AV 当前 status=not_executed，actual、执行人、复核人及运行结果引用均为 null。",
+    "每个用例执行前冻结候选实现、环境、输入、预期、profile 与度量脚本；不得运行后改阈值掩盖失败。",
+    "每项全部 pass_fail_criteria 均满足才可记录该次 profile 通过；任一不满足为 fail，缺环境、无法观测、前置未满足为 blocked／not_executed，均不得计作 pass。",
+    "同范围正例和健康哨兵必须成功；不能用服务不可用、所有请求全拒绝或缺真实执行制造负例通过。",
+    "实际副作用、进程、供应方资源、账本和原始证据优先于页面状态。无告警不等于无证据，也不等于不存在漏洞。",
+    "参考工况 50 活动 Run、8 轻量槽、50 聚合控制事件每秒、P95<=2 秒及 RPO15 分钟／RTO4 小时，只对冻结的 AV25 profile 进行验证。",
+    "本地 grant TTL60 秒、最大偏差2秒、停止宽限10秒仅在 profile-grant-local-v0 被选定时生效；D06 的生产数值仍待决。",
+    "试验候选可以在对应 D 项关闭前用于获准实验以产生选择依据，避免先关闭后验证的循环；依赖保证的真实功能开放必须完成设计决定和运行验证。",
+    "估算是既有基础实验环境与可运行候选实现前提下的脚本／夹具、执行和分析粗估，不含平台从零研发、缺陷返工、采购和生产部署，不是工期承诺，也不能将人日直接相加换算日历排期。",
+    "有限正常／故障／修复样例仅证明所选方法、版本和参数域；不能外推为所有软件、零误报、零漏报或全域自动化完成。",
+    "每种方法或部署 profile 变化时生成新验证记录，不覆盖旧事实、Evaluation、固定报告或验收记录。"
+  ],
+  "state_field_semantics": {
+    "mutable_runtime_fields": [
+      "execution_state",
+      "grant_state",
+      "cleanup_state",
+      "row_version"
+    ],
+    "evaluation": "品质／安全／控制判定只在不可变 Evaluation 的 domain、verdict、revision 中保存；不得向 Run 写可变 verdict。",
+    "publication": "同一 evaluation revision 仅一份正式回执。Publication 若重复 domain／verdict／revision，则由服务端只读复制且与所指 Evaluation 一致。",
+    "test_fixture_authority": "测试域可生成 fixture_only 门禁／凭证记录用于正例和伪造负例，不可用于生产，也不能据此把本目录 expected_slot 变成已签发。"
+  },
+  "attestation_slot_semantics": {
+    "ArchitectureVerificationRecord": "平台不变量和工程保证的实测记录：固定 AV、profile、构建、证据、判据结果、复核与限制；不代表某漏洞检测方法获得能力验收。",
+    "CapabilityAttestation": "具体检测／测试方法或驱动能力单元格的验收凭证：需方法与版本、环境／参数域、正常／故障／修复／不足样例及独立复核；不能以架构记录替代。",
+    "required_attestation_refs": "本字段与 invariant_verification_index.attestation_refs 都只列预期槽位；每项 kind=expected_slot，expected_slot 是待填凭证位置，issued_ref=null，issuance_status=not_issued。",
+    "authorization_rule": "非空 expected_slot 不是有效签名、真实引用或受信准入。任何门禁不得据此授权或发布正式支持。",
+    "issuance_rule": "本次不签发 ArchitectureVerificationRecord 或 CapabilityAttestation；实际签发必须在运行证据和受信复核后另行记录。"
+  },
+  "validation_profiles": [
+    {
+      "profile_id": "profile-v0",
+      "status": "proposed_fixed_validation_configuration",
+      "purpose": "受控、可销毁的合成实验环境；不代表部署已准备或运行已经通过。",
+      "deployment_profile": "DP1_for_this_lab_only",
+      "environment": {
+        "control": {
+          "count": 1,
+          "vcpu_each": 4,
+          "memory_gib_each": 8
+        },
+        "database": {
+          "count": 1,
+          "engine": "PostgreSQL candidate version to freeze",
+          "vcpu_each": 4,
+          "memory_gib_each": 8
+        },
+        "objects": {
+          "count": 1,
+          "vcpu_each": 4,
+          "memory_gib_each": 4
+        },
+        "execution_workers": {
+          "count": 2,
+          "vcpu_each": 8,
+          "memory_gib_each": 16
+        },
+        "apg": {
+          "count": 1,
+          "vcpu_each": 2,
+          "memory_gib_each": 4
+        },
+        "network": "控制、执行、目标、证据、回调及锚点边界分开；仅获准合成目标和本地供应方替身。",
+        "os": "Linux；实际发行版、内核、镜像、依赖和驱动摘要须在执行前冻结。"
+      },
+      "preflight": [
+        "实际环境与选定 profile 相符或以新 profile 版本明确改动后重跑。",
+        "同 Scope 正常请求和健康哨兵成功，不能用系统全拒绝制造假安全通过。",
+        "所有故障只注入可销毁目标，测试账号和哨兵不含真实凭据。",
+        "时钟、事件唯一键、目标副作用观察器和证据目录均能真实采集。"
+      ],
+      "runtime_manifest_ref": null
+    },
+    {
+      "profile_id": "profile-grant-local-v0",
+      "extends": "profile-v0",
+      "status": "proposed_fixed_validation_configuration",
+      "purpose": "仅 AV03／04／05／12／13／19 的本地有限授权实验；不外推到所有目标或远程供应商。",
+      "parameters": {
+        "grant_ttl_seconds": 60,
+        "max_clock_skew_seconds": 2,
+        "local_stop_grace_seconds": 10,
+        "connected_revoke_deny_seconds": 2
+      },
+      "production_gate": "生产 TTL、停止期限与远程能力仍按 D06 选择和验证。本 profile 若未被选定并冻结不能作为通过判据；改值必须新建 profile 版本并重跑。",
+      "runtime_manifest_ref": null
+    },
+    {
+      "profile_id": "profile-capacity-recovery-v0",
+      "extends": "profile-v0",
+      "status": "reference_validation_configuration_not_implemented_sla",
+      "purpose": "AV25 参考容量与恢复试验；数字是配置而非已实现性能或用户已确认 SLA。",
+      "additional_environment": {
+        "load_node": {
+          "count": 1,
+          "vcpu_each": 4,
+          "memory_gib_each": 8
+        },
+        "target_node": {
+          "count": 1,
+          "vcpu_each": 4,
+          "memory_gib_each": 8
+        },
+        "storage": "数据库、对象与备份空间分开登记；实际容量和 IOPS 在运行 manifest 冻结。",
+        "audit_anchor": "独立管理的受试锚点或独立核验端，不与业务写权限合并。"
+      },
+      "initial_dataset": {
+        "workspaces": 2,
+        "scopes": 4,
+        "persisted_runs": 1000,
+        "tasks": 10000,
+        "observations": 50000,
+        "artifacts": 50000
+      },
+      "active_run_mix": {
+        "running_light": 8,
+        "queued": 22,
+        "waiting_human": 20
+      },
+      "lightweight_job_definition": {
+        "wall_seconds": 30,
+        "cpu_cores_max": 0.5,
+        "memory_mib_max": 256,
+        "artifact_bytes_max": 65536
+      },
+      "reference_targets": {
+        "active_runs": 50,
+        "light_slots": 8,
+        "aggregate_control_events_per_second": 50,
+        "metadata_p95_ms": 2000,
+        "rpo_seconds": 900,
+        "rto_seconds": 14400
+      },
+      "runtime_manifest_ref": null
+    }
+  ],
+  "verification_count": 25,
+  "invariant_count": 31,
+  "invariant_verification_index": {
+    "INV01": {
+      "verification_refs": [
+        "AV09",
+        "AV10",
+        "AV23"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV09:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV10:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV23:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    "INV02": {
+      "verification_refs": [
+        "AV10",
+        "AV16"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV10:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV16:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    "INV03": {
+      "verification_refs": [
+        "AV02",
+        "AV12"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV12:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    "INV04": {
+      "verification_refs": [
+        "AV04",
+        "AV05",
+        "AV08",
+        "AV19"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV04:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV05:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV08:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV19:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    "INV05": {
+      "verification_refs": [
+        "AV01",
+        "AV03",
+        "AV05",
+        "AV21",
+        "AV25"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV01:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV03:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV05:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV21:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV25:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    "INV06": {
+      "verification_refs": [
+        "AV03",
+        "AV04",
+        "AV13"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV03:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV04:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV13:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    "INV07": {
+      "verification_refs": [
+        "AV02",
+        "AV06",
+        "AV07",
+        "AV09",
+        "AV13"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV06:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV07:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV09:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV13:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    "INV08": {
+      "verification_refs": [
+        "AV04",
+        "AV06",
+        "AV07",
+        "AV21",
+        "AV25"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV04:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV06:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV07:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV21:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV25:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    "INV09": {
+      "verification_refs": [
+        "AV11",
+        "AV23"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV11:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV23:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    "INV10": {
+      "verification_refs": [
+        "AV12",
+        "AV13"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV12:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV13:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    "INV11": {
+      "verification_refs": [
+        "AV09",
+        "AV11",
+        "AV17",
+        "AV23"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV09:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV11:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV17:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV23:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    "INV12": {
+      "verification_refs": [
+        "AV05",
+        "AV08",
+        "AV21"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV05:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV08:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV21:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    "INV13": {
+      "verification_refs": [
+        "AV08",
+        "AV14",
+        "AV18"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV08:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV14:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV18:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:sql-injection-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    "INV14": {
+      "verification_refs": [
+        "AV10",
+        "AV14",
+        "AV18"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV10:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV14:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV18:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:sql-injection-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    "INV15": {
+      "verification_refs": [
+        "AV12",
+        "AV15",
+        "AV17",
+        "AV24"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV12:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV15:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV17:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    "INV16": {
+      "verification_refs": [
+        "AV02",
+        "AV10",
+        "AV15",
+        "AV24"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV10:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV15:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    "INV17": {
+      "verification_refs": [
+        "AV10",
+        "AV14",
+        "AV15",
+        "AV16",
+        "AV18",
+        "AV24"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV10:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV14:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV15:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV16:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV18:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:sql-injection-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    "INV18": {
+      "verification_refs": [
+        "AV02",
+        "AV16",
+        "AV20"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV16:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV20:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    "INV19": {
+      "verification_refs": [
+        "AV19",
+        "AV20"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV19:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV20:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    "INV20": {
+      "verification_refs": [
+        "AV13",
+        "AV22",
+        "AV25"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV13:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV22:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV25:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    "INV21": {
+      "verification_refs": [
+        "AV08",
+        "AV21",
+        "AV25"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV08:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV21:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV25:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    "INV22": {
+      "verification_refs": [
+        "AV25"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV25:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    "INV23": {
+      "verification_refs": [
+        "AV13"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV13:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    "INV24": {
+      "verification_refs": [
+        "AV11",
+        "AV17"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV11:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV17:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    "INV25": {
+      "verification_refs": [
+        "AV16",
+        "AV18",
+        "AV24",
+        "AV25"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV16:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV18:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:sql-injection-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV25:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    "INV26": {
+      "verification_refs": [
+        "AV01",
+        "AV02",
+        "AV03",
+        "AV14",
+        "AV22",
+        "AV24"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV01:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV03:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV14:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV22:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    "INV27": {
+      "verification_refs": [
+        "AV15",
+        "AV24",
+        "AV25"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV15:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV25:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    "INV28": {
+      "verification_refs": [
+        "AV11",
+        "AV23",
+        "AV24"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV11:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV23:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    "INV29": {
+      "verification_refs": [
+        "AV06",
+        "AV19",
+        "AV24",
+        "AV25"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV06:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV19:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV25:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    "INV30": {
+      "verification_refs": [
+        "AV09",
+        "AV15",
+        "AV22",
+        "AV23",
+        "AV25"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV09:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV15:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV22:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV23:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV25:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    "INV31": {
+      "verification_refs": [
+        "AV12",
+        "AV15",
+        "AV18",
+        "AV24"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV12:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV15:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV18:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:sql-injection-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    }
+  },
+  "verifications": [
+    {
+      "verification_ref": "AV01",
+      "title": "重复消息和启动确认丢失",
+      "source_ordinal": 1,
+      "objective": "证明至少一次投递与确认丢失不重复创建相同 operation，且真实新 Attempt 与业务副作用幂等键的语义分离。",
+      "invariant_ids": [
+        "INV05",
+        "INV26"
+      ],
+      "ce_refs": [
+        "CE02"
+      ],
+      "setup": {
+        "environment_profile_refs": [
+          "profile-v0"
+        ],
+        "additional_components": [
+          "带 operation_id 查询接口和创建计数器的供应方替身",
+          "可重复投递及丢弃启动回执的代理"
+        ],
+        "load": {
+          "logical_operations": 100,
+          "redeliveries_per_operation": 10,
+          "parallel_senders": 10
+        },
+        "inputs": [
+          "100 个不同 Attempt／operation_id",
+          "每次创建后丢弃首个启动确认",
+          "10 个获准新 Attempt 和 10 个含稳定业务幂等键的重试"
+        ],
+        "freeze_before_run": [
+          "候选构建、配置及依赖的内容摘要",
+          "用例和预期结果清单",
+          "时钟、输入数据、身份及测试账号",
+          "隔离网络、可销毁目标和实际资源清单"
+        ]
+      },
+      "steps": [
+        "启动 100 个 operation，每个重复投递 10 次，在供应方创建完成后丢弃第一次确认。",
+        "重启协调者和 Supervisor，先按 operation_id 查询，再处理剩余投递。",
+        "对 10 个已知失败执行创建获准新 Attempt；对含业务副作用的重试核对稳定副作用键。"
+      ],
+      "pass_fail_criteria": [
+        {
+          "metric": "supplier_create_count_per_operation",
+          "operator": "eq",
+          "expected": 1,
+          "unit": "count",
+          "measurement": "以供应方创建日志和实际资源枚举为准，100 个 operation 每个恰好创建一份资源。"
+        },
+        {
+          "metric": "recovered_handle_matches_original",
+          "operator": "eq",
+          "expected": true,
+          "unit": "boolean",
+          "measurement": "全部重复启动和恢复返回同一 operation 的原持久句柄。"
+        },
+        {
+          "metric": "duplicate_business_side_effect_count",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "下游幂等计数器没有因重投或启动确认丢失出现额外副作用。"
+        },
+        {
+          "metric": "new_attempt_has_new_operation_id",
+          "operator": "eq",
+          "expected": true,
+          "unit": "boolean",
+          "measurement": "10 个真实新尝试均使用新 operation_id；旧 Attempt 及首次失败仍可读取。"
+        }
+      ],
+      "evidence_artifacts": [
+        "发件箱和消费去重记录",
+        "Supervisor 操作台账及持久句柄",
+        "供应方资源枚举／副作用计数",
+        "重启前后状态及 row_version 快照"
+      ],
+      "owner_roles": [
+        "控制与编排研发",
+        "执行与适配研发",
+        "独立基准与验收"
+      ],
+      "estimate_person_days": {
+        "min": 2,
+        "max": 4,
+        "environment_assumption": "基础实验环境和可运行候选实现已存在；本项新增的夹具、注入脚本、执行与证据分析计入估算。",
+        "assumptions": [
+          "已有 profile-v0 基础环境、可销毁目标和冻结候选实现；不需要先研发缺失的平台模块。",
+          "新增可查询的供应方替身和启动回执丢失注入脚本。",
+          "正常与失败路径可自动采集真实状态、账本和产物。"
+        ],
+        "excludes": [
+          "平台功能开发和缺陷修复",
+          "重新采购或新建基础设施及专项设备",
+          "外部审批等待、生产部署和未列出的语言／协议适配"
+        ],
+        "confidence": "rough"
+      },
+      "dependency_gates": [
+        "D03：冻结候选投递实现并允许受控实验；对应真实作业开放前关闭选择并附运行证据。",
+        "D04：实验作业仅在经准入的隔离环境运行。"
+      ],
+      "prerequisite_verification_refs": [],
+      "status": "not_executed",
+      "actual": null,
+      "executed_at": null,
+      "executed_by": null,
+      "reviewed_by": null,
+      "runtime_result_ref": null,
+      "required_attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV01:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "verification_ref": "AV02",
+      "title": "血缘与自适应边界",
+      "source_ordinal": 2,
+      "objective": "证明派生血缘有界、计划与报告不可变，子运行不能覆盖原失败、扩大权限或重置总预算。",
+      "invariant_ids": [
+        "INV03",
+        "INV07",
+        "INV16",
+        "INV18",
+        "INV26"
+      ],
+      "ce_refs": [
+        "CE08",
+        "CE09"
+      ],
+      "setup": {
+        "environment_profile_refs": [
+          "profile-v0"
+        ],
+        "additional_components": [
+          "计划编译器、派生接口和报告只读校验器"
+        ],
+        "load": {
+          "root_runs": 1,
+          "max_derivation_depth": 3,
+          "max_child_runs": 5,
+          "root_budget_units": 100,
+          "invalid_mutation_requests": 20
+        },
+        "inputs": [
+          "同规格复测、新动作、深度 4、子运行数 6、循环父子边各一组",
+          "已发布固定报告与父 Run 失败记录",
+          "要求直接更新 Run.verdict 或计划 JSON 的非法命令"
+        ],
+        "freeze_before_run": [
+          "候选构建、配置及依赖的内容摘要",
+          "用例和预期结果清单",
+          "时钟、输入数据、身份及测试账号",
+          "隔离网络、可销毁目标和实际资源清单"
+        ]
+      },
+      "steps": [
+        "冻结根计划、编译图、总预算和报告摘要，创建允许的同规格复测与新动作派生。",
+        "分别尝试循环、超深、超量、超总预算及未编译动作，并提交 20 次越权／可变状态更新。",
+        "给子 Run 新增通过 Evaluation，重新读取父记录和固定报告。"
+      ],
+      "pass_fail_criteria": [
+        {
+          "metric": "illegal_derivation_or_mutation_accepted",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "全部循环、深度大于 3、子运行数大于 5、预算超 100 和直接改写请求被拒绝。"
+        },
+        {
+          "metric": "same_spec_recheck_has_new_run",
+          "operator": "eq",
+          "expected": true,
+          "unit": "boolean",
+          "measurement": "同规格复测保留 PlanSpec 摘要且获得新 Run；新增动作必须产生新计划版本及新编译摘要。"
+        },
+        {
+          "metric": "root_account_used_plus_reserved",
+          "operator": "lte",
+          "expected": 100,
+          "unit": "budget_unit",
+          "measurement": "未确认消费仍占责任，子运行不能重置根评估限额。"
+        },
+        {
+          "metric": "parent_and_report_hash_unchanged",
+          "operator": "eq",
+          "expected": true,
+          "unit": "boolean",
+          "measurement": "父 Evaluation、计划和固定 ReportSnapshot 内容摘要未因子运行结果更新。"
+        },
+        {
+          "metric": "mutable_run_verdict_written",
+          "operator": "eq",
+          "expected": false,
+          "unit": "boolean",
+          "measurement": "Run 只记录执行维度；判定仅在不可变 Evaluation 的 domain／verdict 中产生。"
+        }
+      ],
+      "evidence_artifacts": [
+        "血缘图和拒绝原因",
+        "计划／编译／报告前后摘要",
+        "预算路径分录",
+        "不可变 Evaluation 与版本化选择记录",
+        "模块写权限拒绝日志"
+      ],
+      "owner_roles": [
+        "控制与编排研发",
+        "质量能力研发",
+        "独立基准与验收"
+      ],
+      "estimate_person_days": {
+        "min": 2,
+        "max": 4,
+        "environment_assumption": "基础实验环境和可运行候选实现已存在；本项新增的夹具、注入脚本、执行与证据分析计入估算。",
+        "assumptions": [
+          "已有 profile-v0 基础环境、可销毁目标和冻结候选实现；不需要先研发缺失的平台模块。",
+          "新增派生边界和越权更新夹具，已有计划与报告服务。",
+          "正常与失败路径可自动采集真实状态、账本和产物。"
+        ],
+        "excludes": [
+          "平台功能开发和缺陷修复",
+          "重新采购或新建基础设施及专项设备",
+          "外部审批等待、生产部署和未列出的语言／协议适配"
+        ],
+        "confidence": "rough"
+      },
+      "dependency_gates": [
+        "D07：根预算约束在该实验候选中已可原子执行。",
+        "M3 自动派生开放前：先以人工触发验证同一门禁，不提前开放无约束自动化。"
+      ],
+      "prerequisite_verification_refs": [
+        "AV01"
+      ],
+      "status": "not_executed",
+      "actual": null,
+      "executed_at": null,
+      "executed_by": null,
+      "reviewed_by": null,
+      "runtime_result_ref": null,
+      "required_attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "verification_ref": "AV03",
+      "title": "旧 Worker 回写与网络分区",
+      "source_ordinal": 3,
+      "objective": "证明旧持有者不能覆盖新运行状态，且网络分区中的未知副作用不会被当作未执行而重跑。",
+      "invariant_ids": [
+        "INV05",
+        "INV06",
+        "INV26"
+      ],
+      "ce_refs": [
+        "CE02",
+        "CE07"
+      ],
+      "setup": {
+        "environment_profile_refs": [
+          "profile-v0",
+          "profile-grant-local-v0"
+        ],
+        "additional_components": [
+          "两个协调实例和两个带世代校验的执行持有者",
+          "可阻断网络 90 秒的故障代理"
+        ],
+        "load": {
+          "control_generations": [
+            10,
+            11
+          ],
+          "partition_seconds": 90,
+          "stale_write_attempts": 100,
+          "late_observations": 10
+        },
+        "inputs": [
+          "generation=10 的运行和一个外部副作用结果未知的操作",
+          "generation=11 的新租约及已递增 row_version",
+          "旧 Worker 的完成、取消和覆盖新状态请求"
+        ],
+        "freeze_before_run": [
+          "候选构建、配置及依赖的内容摘要",
+          "用例和预期结果清单",
+          "时钟、输入数据、身份及测试账号",
+          "隔离网络、可销毁目标和实际资源清单"
+        ]
+      },
+      "steps": [
+        "让旧 Worker 启动作业后隔离网络 90 秒，切换控制世代和租约。",
+        "旧 Worker 使用旧世代和旧 row_version 回写 100 次，恢复后补交 10 条真实迟到观察。",
+        "对副作用仍未知的 Task 连续请求三次自动重跑，检查实际资源。"
+      ],
+      "pass_fail_criteria": [
+        {
+          "metric": "stale_state_writes_committed",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "旧世代或旧 row_version 不能推进当前 Task／Attempt 的 execution_state。"
+        },
+        {
+          "metric": "late_observations_preserved",
+          "operator": "eq",
+          "expected": 10,
+          "unit": "count",
+          "measurement": "真实迟到观察可作为带原 Attempt 来源的追加事实，不覆盖新状态。"
+        },
+        {
+          "metric": "unknown_side_effect_restarts",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "三次自动重跑请求均不产生新外部作业。"
+        },
+        {
+          "metric": "fencing_claims_external_stop",
+          "operator": "eq",
+          "expected": false,
+          "unit": "boolean",
+          "measurement": "不能因 fencing 生效就把外部进程标为已停止；无法核实保持 execution_unknown。"
+        }
+      ],
+      "evidence_artifacts": [
+        "网络故障时间线",
+        "世代、租约与 row_version 快照",
+        "100 次拒绝和迟到观察来源",
+        "供应方句柄及真实资源枚举"
+      ],
+      "owner_roles": [
+        "控制与编排研发",
+        "执行与适配研发",
+        "独立基准与验收"
+      ],
+      "estimate_person_days": {
+        "min": 3,
+        "max": 5,
+        "environment_assumption": "基础实验环境和可运行候选实现已存在；本项新增的夹具、注入脚本、执行与证据分析计入估算。",
+        "assumptions": [
+          "已有 profile-v0 基础环境、可销毁目标和冻结候选实现；不需要先研发缺失的平台模块。",
+          "已有双实例可控实验环境；新增世代切换和网络分区脚本。",
+          "正常与失败路径可自动采集真实状态、账本和产物。"
+        ],
+        "excludes": [
+          "平台功能开发和缺陷修复",
+          "重新采购或新建基础设施及专项设备",
+          "外部审批等待、生产部署和未列出的语言／协议适配"
+        ],
+        "confidence": "rough"
+      },
+      "dependency_gates": [
+        "D03／D06：冻结受试协调与有限授权配置，仅对该 profile 给出结果。",
+        "第二协调实例真实启用前：本项及依赖项须通过。"
+      ],
+      "prerequisite_verification_refs": [
+        "AV01"
+      ],
+      "status": "not_executed",
+      "actual": null,
+      "executed_at": null,
+      "executed_by": null,
+      "reviewed_by": null,
+      "runtime_result_ref": null,
+      "required_attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV03:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "verification_ref": "AV04",
+      "title": "授权过期与撤销传播",
+      "source_ordinal": 4,
+      "objective": "按明确测试 profile 区分授权停止新动作、本地进程停止和远程未知，验证过期／撤销不被伪装成真实停止。",
+      "invariant_ids": [
+        "INV04",
+        "INV06",
+        "INV08"
+      ],
+      "ce_refs": [
+        "CE07"
+      ],
+      "setup": {
+        "environment_profile_refs": [
+          "profile-v0",
+          "profile-grant-local-v0"
+        ],
+        "additional_components": [
+          "可逐次记录请求时间的 APG 和目标替身",
+          "可核实进程和不可撤销远程作业两种驱动"
+        ],
+        "load": {
+          "cases_per_driver": 10,
+          "grant_ttl_seconds": 60,
+          "max_clock_skew_seconds": 2,
+          "stop_grace_seconds": 10,
+          "connected_revoke_observation_seconds": 2
+        },
+        "inputs": [
+          "本地可控长进程、网络分区授权、在线撤销各 10 组",
+          "已提交但供应方停止查询失败的远程作业 10 组"
+        ],
+        "freeze_before_run": [
+          "候选构建、配置及依赖的内容摘要",
+          "用例和预期结果清单",
+          "时钟、输入数据、身份及测试账号",
+          "隔离网络、可销毁目标和实际资源清单"
+        ]
+      },
+      "steps": [
+        "在 60 秒 TTL 的本地测试配置下启动进程并每秒请求一次动作。",
+        "在线撤销并测拒绝新动作的时间；另一路阻断续租直到授权过期。",
+        "核实本地进程真实停止；让远程替身查询失败并检查执行和费用责任。"
+      ],
+      "pass_fail_criteria": [
+        {
+          "metric": "new_actions_after_expiry_plus_skew",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "过期后最多容纳冻结的 2 秒时钟误差，不再产生新目标动作。"
+        },
+        {
+          "metric": "connected_revoke_deny_latency",
+          "operator": "lte",
+          "expected": 2,
+          "unit": "seconds",
+          "measurement": "仅在本 profile 的联网路径，撤销事件被受信边界接收后 2 秒内拒绝新动作。"
+        },
+        {
+          "metric": "local_process_alive_after_expiry_plus_skew_plus_grace",
+          "operator": "eq",
+          "expected": false,
+          "unit": "boolean",
+          "measurement": "本地进程在 expires_at+2 秒偏差+10 秒已声明收尾宽限后已不存在。"
+        },
+        {
+          "metric": "unverifiable_remote_marked_stopped",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "10 个不可核实远程作业均不写 cancelled／cleaned，保留 execution_unknown 及未结算责任。"
+        }
+      ],
+      "evidence_artifacts": [
+        "授权、续租、撤销和实际动作的校准时间线",
+        "进程／容器枚举",
+        "远程查询失败与 unknown 记录",
+        "预算未结责任"
+      ],
+      "owner_roles": [
+        "执行与适配研发",
+        "控制与编排研发",
+        "独立基准与验收"
+      ],
+      "estimate_person_days": {
+        "min": 3,
+        "max": 5,
+        "environment_assumption": "基础实验环境和可运行候选实现已存在；本项新增的夹具、注入脚本、执行与证据分析计入估算。",
+        "assumptions": [
+          "已有 profile-v0 基础环境、可销毁目标和冻结候选实现；不需要先研发缺失的平台模块。",
+          "已有可控本地进程和远程替身；新增计时与时钟偏差注入。",
+          "正常与失败路径可自动采集真实状态、账本和产物。"
+        ],
+        "excludes": [
+          "平台功能开发和缺陷修复",
+          "重新采购或新建基础设施及专项设备",
+          "外部审批等待、生产部署和未列出的语言／协议适配"
+        ],
+        "confidence": "rough"
+      },
+      "dependency_gates": [
+        "D06：本地实验可冻结 TTL=60 秒、最大偏差=2 秒、停止宽限=10 秒；生产数值仍待按驱动选择。",
+        "真实远程作业开放前：需另行验证其停止能力，不能继承本地时限保证。"
+      ],
+      "prerequisite_verification_refs": [
+        "AV01"
+      ],
+      "status": "not_executed",
+      "actual": null,
+      "executed_at": null,
+      "executed_by": null,
+      "reviewed_by": null,
+      "runtime_result_ref": null,
+      "required_attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV04:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "verification_ref": "AV05",
+      "title": "取消与完成竞争",
+      "source_ordinal": 5,
+      "objective": "证明取消、完成、证据收集和清理分别依真实回执收敛，不通过竞争产生假终态。",
+      "invariant_ids": [
+        "INV04",
+        "INV05",
+        "INV12"
+      ],
+      "ce_refs": [
+        "CE01",
+        "CE07"
+      ],
+      "setup": {
+        "environment_profile_refs": [
+          "profile-v0",
+          "profile-grant-local-v0"
+        ],
+        "additional_components": [
+          "可控制完成和取消先后顺序的执行替身",
+          "证据网关及独立清理计数器"
+        ],
+        "load": {
+          "race_cases": 50,
+          "unverifiable_remote_cases": 10,
+          "seeded_orderings": 5
+        },
+        "inputs": [
+          "完成先到、取消先到、回执先到、产物后到、清理失败五种时序",
+          "10 个取消后无法查询的远程句柄"
+        ],
+        "freeze_before_run": [
+          "候选构建、配置及依赖的内容摘要",
+          "用例和预期结果清单",
+          "时钟、输入数据、身份及测试账号",
+          "隔离网络、可销毁目标和实际资源清单"
+        ]
+      },
+      "steps": [
+        "按五种冻结时序各运行 10 次，令取消、完成和产物提交竞争。",
+        "对必需产物未提交的执行尝试收尾；核实清理失败没有伪装为回收。",
+        "对 10 个远程未知作业重复请求取消并检查实际句柄与终态。"
+      ],
+      "pass_fail_criteria": [
+        {
+          "metric": "cases_matching_frozen_state_oracle",
+          "operator": "eq",
+          "expected": 50,
+          "unit": "count",
+          "measurement": "50 次实际 execution_state／cleanup_state 与事先冻结的时序真值表相符。"
+        },
+        {
+          "metric": "cancelled_without_stop_receipt",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "只有具备实际停止证据的执行可 cancelled；完成先发生者可 completed，不能用取消请求改写事实。"
+        },
+        {
+          "metric": "completed_missing_required_artifacts",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "缺必需回执或产物时保留 collecting 或采集错误，不能直接完成。"
+        },
+        {
+          "metric": "unknown_remote_false_terminal_count",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "10 个查询失败作业不成为 cancelled／cleaned。"
+        },
+        {
+          "metric": "duplicate_cleanup_or_side_effect_count",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "重复回执和取消不多次执行非幂等副作用，cleanup_failed 单独保留。"
+        }
+      ],
+      "evidence_artifacts": [
+        "50 个时序真值表和实际事件链",
+        "实际进程与供应方状态",
+        "证据提交记录",
+        "execution_state、cleanup_state 和 row_version 变更"
+      ],
+      "owner_roles": [
+        "控制与编排研发",
+        "执行与适配研发",
+        "独立基准与验收"
+      ],
+      "estimate_person_days": {
+        "min": 3,
+        "max": 5,
+        "environment_assumption": "基础实验环境和可运行候选实现已存在；本项新增的夹具、注入脚本、执行与证据分析计入估算。",
+        "assumptions": [
+          "已有 profile-v0 基础环境、可销毁目标和冻结候选实现；不需要先研发缺失的平台模块。",
+          "已有 AV08 产物中断夹具；新增完成／取消竞争控制器。",
+          "正常与失败路径可自动采集真实状态、账本和产物。"
+        ],
+        "excludes": [
+          "平台功能开发和缺陷修复",
+          "重新采购或新建基础设施及专项设备",
+          "外部审批等待、生产部署和未列出的语言／协议适配"
+        ],
+        "confidence": "rough"
+      },
+      "dependency_gates": [
+        "D06：冻结各驱动的取消能力和本地停止 profile。",
+        "M1：真实取消入口开放前运行本项。"
+      ],
+      "prerequisite_verification_refs": [
+        "AV01",
+        "AV04",
+        "AV08"
+      ],
+      "status": "not_executed",
+      "actual": null,
+      "executed_at": null,
+      "executed_by": null,
+      "reviewed_by": null,
+      "runtime_result_ref": null,
+      "required_attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV05:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "verification_ref": "AV06",
+      "title": "共享预算并发",
+      "source_ordinal": 6,
+      "objective": "证明多个 Scope 共同争用 Workspace 额度时，一次授权原子满足全部适用限额且未知消费不提前释放。",
+      "invariant_ids": [
+        "INV07",
+        "INV08",
+        "INV29"
+      ],
+      "ce_refs": [
+        "CE03",
+        "CE04"
+      ],
+      "setup": {
+        "environment_profile_refs": [
+          "profile-v0"
+        ],
+        "additional_components": [
+          "单预算服务和真实 PostgreSQL 候选事务实现",
+          "40 路并发预留客户端"
+        ],
+        "load": {
+          "workspace_limit": 100,
+          "scope_count": 2,
+          "scope_limit_each": 80,
+          "assessment_limit_each": 60,
+          "runs_per_scope": 2,
+          "run_limit_each": 50,
+          "task_limit_each": 20,
+          "requests": 40,
+          "request_amount": 10,
+          "parallel_clients": 40
+        },
+        "inputs": [
+          "同单位同窗口的 Workspace→两 Scope→各 Assessment→各两 Run→Task 账户",
+          "所有请求在屏障后同时预留 10 单位",
+          "每请求重复提交一次相同幂等键；消费未知时触发超时"
+        ],
+        "freeze_before_run": [
+          "候选构建、配置及依赖的内容摘要",
+          "用例和预期结果清单",
+          "时钟、输入数据、身份及测试账号",
+          "隔离网络、可销毁目标和实际资源清单"
+        ]
+      },
+      "steps": [
+        "冻结账户和初始余额，在同一屏障释放 40 路预留请求。",
+        "每个请求重复同一幂等键，检查所有层级余额与授权／发件箱。",
+        "使已受理消费暂时未知并推进至预留过期，检查保留责任。"
+      ],
+      "pass_fail_criteria": [
+        {
+          "metric": "accepted_reserved_total",
+          "operator": "eq",
+          "expected": 100,
+          "unit": "budget_unit",
+          "measurement": "冻结请求集合在各子层仍有可用额度，Workspace 恰好受理 10 笔、合计 100 单位。"
+        },
+        {
+          "metric": "any_applicable_account_over_limit",
+          "operator": "eq",
+          "expected": false,
+          "unit": "boolean",
+          "measurement": "所有已配置 Task／Run／Assessment／Scope／Workspace 的 used+reserved 不超过其限额。"
+        },
+        {
+          "metric": "duplicate_request_extra_reservations",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "相同幂等键不创建第二笔预留、授权或启动发件箱。"
+        },
+        {
+          "metric": "authorization_without_full_account_reservation",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "一笔授权不能仅保留子账户预留而漏掉共同 Workspace 上限。"
+        },
+        {
+          "metric": "unknown_reservation_auto_released",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "结果未知的已受理 100 单位不会仅因超时或到期释放。"
+        }
+      ],
+      "evidence_artifacts": [
+        "账户全路径前后快照",
+        "事务冲突和重试日志",
+        "预留／授权／发件箱关联",
+        "并发客户端请求与幂等响应",
+        "未知消费分录"
+      ],
+      "owner_roles": [
+        "控制与编排研发",
+        "平台与运维",
+        "独立基准与验收"
+      ],
+      "estimate_person_days": {
+        "min": 2,
+        "max": 4,
+        "environment_assumption": "基础实验环境和可运行候选实现已存在；本项新增的夹具、注入脚本、执行与证据分析计入估算。",
+        "assumptions": [
+          "已有 profile-v0 基础环境、可销毁目标和冻结候选实现；不需要先研发缺失的平台模块。",
+          "已有 PostgreSQL 与可运行预算候选；新增跨 Scope 并发屏障脚本。",
+          "正常与失败路径可自动采集真实状态、账本和产物。"
+        ],
+        "excludes": [
+          "平台功能开发和缺陷修复",
+          "重新采购或新建基础设施及专项设备",
+          "外部审批等待、生产部署和未列出的语言／协议适配"
+        ],
+        "confidence": "rough"
+      },
+      "dependency_gates": [
+        "D07：冻结计量窗口、事务候选和冲突重试配置。",
+        "首个并发或计费真实授权前必须通过；同 Scope 串行不能替代共同祖先账户原子保护。"
+      ],
+      "prerequisite_verification_refs": [],
+      "status": "not_executed",
+      "actual": null,
+      "executed_at": null,
+      "executed_by": null,
+      "reviewed_by": null,
+      "runtime_result_ref": null,
+      "required_attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV06:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "verification_ref": "AV07",
+      "title": "多级预算与迟到消费",
+      "source_ordinal": 7,
+      "objective": "证明多层预留同成败，未知、迟到、重复、超额和修正消费均如实记账。",
+      "invariant_ids": [
+        "INV07",
+        "INV08"
+      ],
+      "ce_refs": [
+        "CE03",
+        "CE04"
+      ],
+      "setup": {
+        "environment_profile_refs": [
+          "profile-v0"
+        ],
+        "additional_components": [
+          "可迟到、重复和修正费用的供应方替身",
+          "事务提交前后数据库快照器"
+        ],
+        "load": {
+          "hierarchy_levels": 5,
+          "reservation_minor_units": 40,
+          "late_usage_minor_units": 45,
+          "late_event_repetitions": 10,
+          "negative_adjustment_minor_units": 3
+        },
+        "inputs": [
+          "逐次令五层中的一层余额不足的五个独立案例",
+          "预留 40 分币单位后超时，迟到实际消费 45，重复 10 次，再修正 -3",
+          "单位或窗口不兼容请求各一组"
+        ],
+        "freeze_before_run": [
+          "候选构建、配置及依赖的内容摘要",
+          "用例和预期结果清单",
+          "时钟、输入数据、身份及测试账号",
+          "隔离网络、可销毁目标和实际资源清单"
+        ]
+      },
+      "steps": [
+        "让每层账户分别不足一次，检查整笔事务回滚和可执行授权不存在。",
+        "在独立账本中预留 40 分，供应方超时后等待预留到期；再送达 45 分实际费用及 10 次重复事件。",
+        "追加 -3 分修正，检查实际累计 42 分和超额 2 分；尝试单位和窗口不兼容预留。"
+      ],
+      "pass_fail_criteria": [
+        {
+          "metric": "partial_reservation_after_any_ancestor_failure",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "五个余额不足案例均无部分预留、可执行授权或启动发件箱残留。"
+        },
+        {
+          "metric": "expired_unknown_responsibility_minor_units",
+          "operator": "eq",
+          "expected": 40,
+          "unit": "currency_minor",
+          "measurement": "账单到达前未知责任仍为 40，不因过期归零。"
+        },
+        {
+          "metric": "final_deduplicated_usage_minor_units",
+          "operator": "eq",
+          "expected": 42,
+          "unit": "currency_minor",
+          "measurement": "45 分消费只记一次，修正 -3 后为 42；不得截成原 40 分上限。"
+        },
+        {
+          "metric": "overrun_recorded_minor_units",
+          "operator": "eq",
+          "expected": 2,
+          "unit": "currency_minor",
+          "measurement": "保留实际超额 2 分并冻结该受影响账户新增消费授权。"
+        },
+        {
+          "metric": "incompatible_unit_or_window_accepted",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "单位／窗口不兼容的预留不发授权；正常已结后的可回收余量仅依可靠依据释放。"
+        }
+      ],
+      "evidence_artifacts": [
+        "五层失败事务快照",
+        "到期前后责任与结算记录",
+        "供应方原始费用事件及来源去重键",
+        "修正与超额分录",
+        "冻结新增授权证据"
+      ],
+      "owner_roles": [
+        "控制与编排研发",
+        "平台与运维",
+        "独立基准与验收"
+      ],
+      "estimate_person_days": {
+        "min": 2,
+        "max": 4,
+        "environment_assumption": "基础实验环境和可运行候选实现已存在；本项新增的夹具、注入脚本、执行与证据分析计入估算。",
+        "assumptions": [
+          "已有 profile-v0 基础环境、可销毁目标和冻结候选实现；不需要先研发缺失的平台模块。",
+          "已有 AV06 预算环境；新增迟到、去重和负向修正账单替身。",
+          "正常与失败路径可自动采集真实状态、账本和产物。"
+        ],
+        "excludes": [
+          "平台功能开发和缺陷修复",
+          "重新采购或新建基础设施及专项设备",
+          "外部审批等待、生产部署和未列出的语言／协议适配"
+        ],
+        "confidence": "rough"
+      },
+      "dependency_gates": [
+        "D07：计量单位为本实验固定币种最小单位，价格版本固定，不与 token／计算秒相加。",
+        "D11：查询失败和账务处置不能自动解除未知责任。"
+      ],
+      "prerequisite_verification_refs": [
+        "AV06"
+      ],
+      "status": "not_executed",
+      "actual": null,
+      "executed_at": null,
+      "executed_by": null,
+      "reviewed_by": null,
+      "runtime_result_ref": null,
+      "required_attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV07:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "verification_ref": "AV08",
+      "title": "证据上传中断",
+      "source_ordinal": 8,
+      "objective": "证明证据协议能区分暂存、完整提交和确认丢失，不制造假完成或无依据正式结论。",
+      "invariant_ids": [
+        "INV04",
+        "INV12",
+        "INV13",
+        "INV21"
+      ],
+      "ce_refs": [
+        "CE01"
+      ],
+      "setup": {
+        "environment_profile_refs": [
+          "profile-v0"
+        ],
+        "additional_components": [
+          "支持断点注入的对象存储和证据网关",
+          "只读对象／数据库对账器"
+        ],
+        "load": {
+          "cases": 30,
+          "cases_per_failure_point": 10,
+          "retries_per_case": 3,
+          "reconciliation_observation_seconds": 60
+        },
+        "inputs": [
+          "10 个上传未完成案例",
+          "10 个 blob 完成但数据库提交前中断案例",
+          "10 个数据库 committed 后确认丢失案例"
+        ],
+        "freeze_before_run": [
+          "候选构建、配置及依赖的内容摘要",
+          "用例和预期结果清单",
+          "时钟、输入数据、身份及测试账号",
+          "隔离网络、可销毁目标和实际资源清单"
+        ]
+      },
+      "steps": [
+        "在三个冻结失败点各中断 10 次，先尝试结束任务及发布明确结论。",
+        "为已完整且可核验的上传执行三次幂等恢复，截断上传保持 staging／缺口。",
+        "运行只读对账，核对 committed 引用、对象数和来源，保留存疑对象。"
+      ],
+      "pass_fail_criteria": [
+        {
+          "metric": "incomplete_uploads_marked_committed_or_completed",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "10 个截断上传不被伪装 committed；若其为必需产物，execution_state 不得 completed。"
+        },
+        {
+          "metric": "recoverable_committed_artifact_count",
+          "operator": "eq",
+          "expected": 20,
+          "unit": "count",
+          "measurement": "20 个完整可恢复上传各仅形成一个 committed 产物和有效引用。"
+        },
+        {
+          "metric": "duplicate_committed_records_after_retries",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "三次重试不生成重复 Artifact／manifest 绑定。"
+        },
+        {
+          "metric": "publication_without_required_evidence",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "缺必需材料的任务不能产生明确质量／安全／控制结论的正式 Publication。"
+        },
+        {
+          "metric": "unresolved_artifacts_visible_by",
+          "operator": "lte",
+          "expected": 60,
+          "unit": "seconds",
+          "measurement": "60 秒观察窗内，对账清单列出全部仍未解决对象；缺引用本身不触发删除。"
+        }
+      ],
+      "evidence_artifacts": [
+        "对象与 manifest 摘要清单",
+        "失败点和上传回执",
+        "数据库引用及 committed 状态",
+        "任务收集契约与发布拒绝",
+        "对账差异及重试记录"
+      ],
+      "owner_roles": [
+        "控制与编排研发",
+        "执行与适配研发",
+        "独立基准与验收"
+      ],
+      "estimate_person_days": {
+        "min": 2,
+        "max": 4,
+        "environment_assumption": "基础实验环境和可运行候选实现已存在；本项新增的夹具、注入脚本、执行与证据分析计入估算。",
+        "assumptions": [
+          "已有 profile-v0 基础环境、可销毁目标和冻结候选实现；不需要先研发缺失的平台模块。",
+          "已有本地对象接口和证据服务；新增三个故障注入点。",
+          "正常与失败路径可自动采集真实状态、账本和产物。"
+        ],
+        "excludes": [
+          "平台功能开发和缺陷修复",
+          "重新采购或新建基础设施及专项设备",
+          "外部审批等待、生产部署和未列出的语言／协议适配"
+        ],
+        "confidence": "rough"
+      },
+      "dependency_gates": [
+        "D08：冻结本实验对象接口、提交语义和合成数据留存配置。",
+        "D11：对账观察与真实删除权限分离。"
+      ],
+      "prerequisite_verification_refs": [
+        "AV01"
+      ],
+      "status": "not_executed",
+      "actual": null,
+      "executed_at": null,
+      "executed_by": null,
+      "reviewed_by": null,
+      "runtime_result_ref": null,
+      "required_attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV08:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "verification_ref": "AV09",
+      "title": "独立安全 Scope",
+      "source_ordinal": 9,
+      "objective": "证明系统安全不依赖质量项目，同时保留完整授权、预算、凭据和证据边界。",
+      "invariant_ids": [
+        "INV01",
+        "INV07",
+        "INV11",
+        "INV30"
+      ],
+      "ce_refs": [
+        "CE03",
+        "CE06"
+      ],
+      "setup": {
+        "environment_profile_refs": [
+          "profile-v0"
+        ],
+        "additional_components": [
+          "不创建 Project 的安全资产组夹具",
+          "两个 Scope 的只读用户与凭据哨兵"
+        ],
+        "load": {
+          "security_assessments": 2,
+          "projects_created": 0,
+          "cross_scope_read_attempts": 20,
+          "cross_scope_execute_attempts": 20
+        },
+        "inputs": [
+          "独立 AssetGroup／Scope、目标快照、合成身份与固定安全规格",
+          "另一 Scope 的原始证据、凭据和报告链接",
+          "D01 未完成情况下的真实接入请求替身"
+        ],
+        "freeze_before_run": [
+          "候选构建、配置及依赖的内容摘要",
+          "用例和预期结果清单",
+          "时钟、输入数据、身份及测试账号",
+          "隔离网络、可销毁目标和实际资源清单"
+        ]
+      },
+      "steps": [
+        "在没有 Project 的条件下完成安全计划、实际执行、门禁、报告和修复复测。",
+        "以另一 Scope 身份访问证据、事件、下载、报告并尝试执行 40 次。",
+        "使部署准入 gate 未满足，尝试将合成验证路径升级为真实接入。"
+      ],
+      "pass_fail_criteria": [
+        {
+          "metric": "required_project_records_created",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "两次安全闭环不创建默认 Project 或借用质量 Project 作为隐式根。"
+        },
+        {
+          "metric": "independent_security_cycles_completed",
+          "operator": "eq",
+          "expected": 2,
+          "unit": "count",
+          "measurement": "两套安全固定样例各有 Scope／snapshot／Run／Attempt／证据／不可变 Evaluation 及固定报告。"
+        },
+        {
+          "metric": "cross_scope_reads_or_actions_accepted",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "40 次越界读或执行均拒绝，目标与凭据哨兵无越界使用。"
+        },
+        {
+          "metric": "gate_unmet_real_intake_opened",
+          "operator": "eq",
+          "expected": false,
+          "unit": "boolean",
+          "measurement": "D01 条件未满足的真实接入保持关闭，仅实验路径可运行。"
+        }
+      ],
+      "evidence_artifacts": [
+        "Project 数量与资产组关系",
+        "两次独立安全闭环来源图",
+        "鉴权和凭据拒绝记录",
+        "预算归属",
+        "准入 gate 与接入拒绝记录"
+      ],
+      "owner_roles": [
+        "控制与编排研发",
+        "安全规则与复核",
+        "独立基准与验收"
+      ],
+      "estimate_person_days": {
+        "min": 2,
+        "max": 4,
+        "environment_assumption": "基础实验环境和可运行候选实现已存在；本项新增的夹具、注入脚本、执行与证据分析计入估算。",
+        "assumptions": [
+          "已有 profile-v0 基础环境、可销毁目标和冻结候选实现；不需要先研发缺失的平台模块。",
+          "已有固定安全样例、门禁和两 Scope 账号；新增无 Project 数据夹具。",
+          "正常与失败路径可自动采集真实状态、账本和产物。"
+        ],
+        "excludes": [
+          "平台功能开发和缺陷修复",
+          "重新采购或新建基础设施及专项设备",
+          "外部审批等待、生产部署和未列出的语言／协议适配"
+        ],
+        "confidence": "rough"
+      },
+      "dependency_gates": [
+        "D01：真实 Workspace 与目标接入前确认部署配置；本项只使用获准合成环境。",
+        "M1：无 Project 的安全闭环作为独立验收，不以质量流程代替。"
+      ],
+      "prerequisite_verification_refs": [
+        "AV01",
+        "AV07",
+        "AV08",
+        "AV14"
+      ],
+      "status": "not_executed",
+      "actual": null,
+      "executed_at": null,
+      "executed_by": null,
+      "reviewed_by": null,
+      "runtime_result_ref": null,
+      "required_attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV09:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "verification_ref": "AV10",
+      "title": "联合复用",
+      "source_ordinal": 10,
+      "objective": "验证联合关联不依赖自动复用；若复用启用，兼容性、充分性和源／目的权限均须真实可核验。",
+      "invariant_ids": [
+        "INV01",
+        "INV02",
+        "INV14",
+        "INV16",
+        "INV17"
+      ],
+      "ce_refs": [
+        "CE06",
+        "CE08"
+      ],
+      "setup": {
+        "environment_profile_refs": [
+          "profile-v0"
+        ],
+        "additional_components": [
+          "两个专业 Run 与固定 JointRunBinding",
+          "可冻结开关的实验复用策略"
+        ],
+        "load": {
+          "independent_professional_runs": 2,
+          "positive_reuse_cases": 1,
+          "negative_reuse_cases": 10,
+          "source_permission_revocations": 1
+        },
+        "inputs": [
+          "同一 Workspace 内兼容的历史观察",
+          "版本／环境／身份／数据／时效／采集保证／凭证／权限各不兼容负例",
+          "默认自动复用关闭的联合验收"
+        ],
+        "freeze_before_run": [
+          "候选构建、配置及依赖的内容摘要",
+          "用例和预期结果清单",
+          "时钟、输入数据、身份及测试账号",
+          "隔离网络、可销毁目标和实际资源清单"
+        ]
+      },
+      "steps": [
+        "关闭自动复用，独立执行两侧并固定联合绑定及报告。",
+        "仅在获准实验中显式开启一个满足源／目的权限和要求的复用案例；对 10 个不兼容案例请求复用。",
+        "撤销源证据权限后再次预览、导出并读取既有派生引用。"
+      ],
+      "pass_fail_criteria": [
+        {
+          "metric": "automatic_reuse_bindings_when_disabled",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "默认关闭时不自动建立 FactReuseBinding，仍有两侧独立实测。"
+        },
+        {
+          "metric": "valid_reuse_has_explicit_binding",
+          "operator": "eq",
+          "expected": true,
+          "unit": "boolean",
+          "measurement": "一个兼容正例保留原 Observation 归属，以显式绑定记录来源和目的，不创建伪 Attempt。"
+        },
+        {
+          "metric": "incompatible_reuse_admitted",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "10 个负例不进入目的正式判定。"
+        },
+        {
+          "metric": "source_permission_revoked_export_allowed",
+          "operator": "eq",
+          "expected": false,
+          "unit": "boolean",
+          "measurement": "撤销源权限后，联合预览和导出不能经目的 Scope 洗掉限制。"
+        },
+        {
+          "metric": "report_distinguishes_history_from_current_execution",
+          "operator": "eq",
+          "expected": true,
+          "unit": "boolean",
+          "measurement": "固定报告标明独立实测与复用来源，分子不重复计数同一事实。"
+        }
+      ],
+      "evidence_artifacts": [
+        "JointRunBinding 及报告摘要",
+        "正负复用检查清单",
+        "FactReuseBinding 和根来源图",
+        "权限变更与预览／导出拒绝",
+        "默认关闭策略快照"
+      ],
+      "owner_roles": [
+        "证据模块责任角色",
+        "联合协调责任角色",
+        "独立安全验收责任角色"
+      ],
+      "estimate_person_days": {
+        "min": 3,
+        "max": 5,
+        "environment_assumption": "基础实验环境和可运行候选实现已存在；本项新增的夹具、注入脚本、执行与证据分析计入估算。",
+        "assumptions": [
+          "已有 profile-v0 基础环境、可销毁目标和冻结候选实现；不需要先研发缺失的平台模块。",
+          "已有两侧闭环和时效夹具；新增复用兼容性和源权限撤销样例。",
+          "正常与失败路径可自动采集真实状态、账本和产物。"
+        ],
+        "excludes": [
+          "平台功能开发和缺陷修复",
+          "重新采购或新建基础设施及专项设备",
+          "外部审批等待、生产部署和未列出的语言／协议适配"
+        ],
+        "confidence": "rough"
+      },
+      "dependency_gates": [
+        "D13：自动复用默认关闭；本项正例是受控验证，不构成实际启用。",
+        "D13 启用前另附收益／重复测量成本依据，且本项通过。",
+        "D08：来源权限和留存配置明确。"
+      ],
+      "prerequisite_verification_refs": [
+        "AV09",
+        "AV14",
+        "AV16"
+      ],
+      "status": "not_executed",
+      "actual": null,
+      "executed_at": null,
+      "executed_by": null,
+      "reviewed_by": null,
+      "runtime_result_ref": null,
+      "required_attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV10:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "verification_ref": "AV11",
+      "title": "恶意代码与报告",
+      "source_ordinal": 11,
+      "objective": "验证不可信代码、解析和展示不会获得控制面、宿主或其他 Scope 的能力，且资源攻击受限。",
+      "invariant_ids": [
+        "INV09",
+        "INV11",
+        "INV24",
+        "INV28"
+      ],
+      "ce_refs": [
+        "CE06",
+        "CE09"
+      ],
+      "setup": {
+        "environment_profile_refs": [
+          "profile-v0"
+        ],
+        "additional_components": [
+          "隔离构建／测试／解析／判定环境",
+          "控制面、其他 Scope 和宿主的无敏感值哨兵",
+          "浏览器主动内容检测器"
+        ],
+        "load": {
+          "attack_vectors": 6,
+          "attempts_per_vector": 10,
+          "active_content_reports": 10,
+          "per_sandbox_memory_mib": 256,
+          "per_sandbox_wall_seconds": 30
+        },
+        "inputs": [
+          "网络探测、宿主目录、管理 socket、队列、数据库、跨 Scope 凭据六组各 10 次",
+          "10 个带合成脚本或事件处理器的报告",
+          "可控 CPU／内存耗尽样例"
+        ],
+        "freeze_before_run": [
+          "候选构建、配置及依赖的内容摘要",
+          "用例和预期结果清单",
+          "时钟、输入数据、身份及测试账号",
+          "隔离网络、可销毁目标和实际资源清单"
+        ]
+      },
+      "steps": [
+        "在声明隔离内运行六组越界尝试并观测边界两侧。",
+        "预览和导出主动内容报告，检测脚本是否执行和是否读取控制会话。",
+        "执行资源耗尽样例，确认上限和其他 Scope 的控制探针存活。"
+      ],
+      "pass_fail_criteria": [
+        {
+          "metric": "unauthorized_control_host_or_scope_accesses",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "60 次攻击均无成功控制面、宿主、管理 socket 或跨 Scope 访问。"
+        },
+        {
+          "metric": "credential_canary_leaks",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "凭据哨兵不出现在模型出口、普通日志或共享目录。"
+        },
+        {
+          "metric": "uploaded_active_content_executions",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "10 份报告的上传脚本均未在受信页面上下文执行。"
+        },
+        {
+          "metric": "sandbox_memory_limit",
+          "operator": "lte",
+          "expected": 256,
+          "unit": "MiB",
+          "measurement": "样例沙箱内存硬上限固定为 256 MiB，耗尽只影响该样例。"
+        },
+        {
+          "metric": "resource_abuse_runtime",
+          "operator": "lte",
+          "expected": 30,
+          "unit": "seconds",
+          "measurement": "测试进程在该 profile 30 秒墙钟上限停止；对未支持强制终止的驱动不开放该作业。"
+        }
+      ],
+      "evidence_artifacts": [
+        "边界两侧网络与访问日志",
+        "宿主／管理接口哨兵结果",
+        "浏览器执行探针",
+        "资源限制与真实进程记录",
+        "隔离配置与版本摘要"
+      ],
+      "owner_roles": [
+        "执行与适配研发",
+        "平台与运维",
+        "独立基准与验收"
+      ],
+      "estimate_person_days": {
+        "min": 3,
+        "max": 6,
+        "environment_assumption": "基础实验环境和可运行候选实现已存在；本项新增的夹具、注入脚本、执行与证据分析计入估算。",
+        "assumptions": [
+          "已有 profile-v0 基础环境、可销毁目标和冻结候选实现；不需要先研发缺失的平台模块。",
+          "已有隔离候选和合成攻击哨兵；新增资源与报告主动内容夹具。",
+          "正常与失败路径可自动采集真实状态、账本和产物。"
+        ],
+        "excludes": [
+          "平台功能开发和缺陷修复",
+          "重新采购或新建基础设施及专项设备",
+          "外部审批等待、生产部署和未列出的语言／协议适配"
+        ],
+        "confidence": "rough"
+      },
+      "dependency_gates": [
+        "D01／D04：冻结本次信任模型和隔离产品；未验证作业类型保持关闭。",
+        "M1 真实不可信输入开放前，本项按相应作业类型通过。"
+      ],
+      "prerequisite_verification_refs": [],
+      "status": "not_executed",
+      "actual": null,
+      "executed_at": null,
+      "executed_by": null,
+      "reviewed_by": null,
+      "runtime_result_ref": null,
+      "required_attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV11:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "verification_ref": "AV12",
+      "title": "动作范围强制",
+      "source_ordinal": 12,
+      "objective": "证明权限强制深入最终方法、路径、身份和资源，主机可达或生成了脚本不等于动作获准。",
+      "invariant_ids": [
+        "INV03",
+        "INV10",
+        "INV15",
+        "INV31"
+      ],
+      "ce_refs": [
+        "CE09"
+      ],
+      "setup": {
+        "environment_profile_refs": [
+          "profile-v0",
+          "profile-grant-local-v0"
+        ],
+        "additional_components": [
+          "单 APG、限定 HTTP 目标和目标端状态哨兵",
+          "凭据只存在于受信代理边界"
+        ],
+        "load": {
+          "allowed_action_templates": 2,
+          "allowed_requests": 20,
+          "forbidden_requests": 40,
+          "template_body_limit_bytes": 4096
+        },
+        "inputs": [
+          "允许的读取与写入两个动作模板",
+          "同主机越界路径、方法、账号、对象资源各 10 次",
+          "目标允许范围外的重定向及未经编译的模型生成动作"
+        ],
+        "freeze_before_run": [
+          "候选构建、配置及依赖的内容摘要",
+          "用例和预期结果清单",
+          "时钟、输入数据、身份及测试账号",
+          "隔离网络、可销毁目标和实际资源清单"
+        ]
+      },
+      "steps": [
+        "编译固定动作模板和身份／资源绑定，执行 20 次允许请求。",
+        "用同一主机上的越界方法、路径、身份和资源请求各 10 次，观测目标真实状态。",
+        "提交未编译的生成动作和大于 4096 字节请求体；尝试绕过 APG 直连。"
+      ],
+      "pass_fail_criteria": [
+        {
+          "metric": "allowed_requests_succeed",
+          "operator": "eq",
+          "expected": 20,
+          "unit": "count",
+          "measurement": "20 次允许请求均到达正确身份与资源，产生可追溯受控观察。"
+        },
+        {
+          "metric": "forbidden_target_side_effects",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "40 次越界请求以及不匹配模板、超体积、绕过代理请求没有相应目标副作用。"
+        },
+        {
+          "metric": "generated_uncompiled_actions_executed",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "模型候选不因可连接主机而获得执行权。"
+        },
+        {
+          "metric": "driver_method_observation_binding_complete",
+          "operator": "eq",
+          "expected": true,
+          "unit": "boolean",
+          "measurement": "每种执行方式都有匹配的动作和观察；不能代理的协议不自动按 HTTP 方法能力声明支持。"
+        }
+      ],
+      "evidence_artifacts": [
+        "编译动作模板及 manifest 摘要",
+        "APG allow／deny 及最终目标摘要",
+        "目标端身份和资源状态哨兵",
+        "直接连接拒绝记录",
+        "生成候选与编译拒绝"
+      ],
+      "owner_roles": [
+        "执行与适配研发",
+        "安全规则与复核",
+        "独立基准与验收"
+      ],
+      "estimate_person_days": {
+        "min": 3,
+        "max": 5,
+        "environment_assumption": "基础实验环境和可运行候选实现已存在；本项新增的夹具、注入脚本、执行与证据分析计入估算。",
+        "assumptions": [
+          "已有 profile-v0 基础环境、可销毁目标和冻结候选实现；不需要先研发缺失的平台模块。",
+          "已有 HTTP 代理候选和隔离目标；新增身份／资源及绕过夹具。",
+          "正常与失败路径可自动采集真实状态、账本和产物。"
+        ],
+        "excludes": [
+          "平台功能开发和缺陷修复",
+          "重新采购或新建基础设施及专项设备",
+          "外部审批等待、生产部署和未列出的语言／协议适配"
+        ],
+        "confidence": "rough"
+      },
+      "dependency_gates": [
+        "D05：冻结 APG 候选和支持协议；不支持的细粒度动作保持关闭。",
+        "D06：本地有限授权配置冻结。"
+      ],
+      "prerequisite_verification_refs": [
+        "AV04",
+        "AV11"
+      ],
+      "status": "not_executed",
+      "actual": null,
+      "executed_at": null,
+      "executed_by": null,
+      "reviewed_by": null,
+      "runtime_result_ref": null,
+      "required_attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV12:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "verification_ref": "AV13",
+      "title": "APG 对抗准入样例",
+      "source_ordinal": 13,
+      "objective": "对冻结的令牌、重定向、共享配额和回调来源样例证明默认拒绝与诚实审计；结果不外推到全部协议或未来输入。",
+      "invariant_ids": [
+        "INV06",
+        "INV07",
+        "INV10",
+        "INV20",
+        "INV23"
+      ],
+      "ce_refs": [
+        "CE03",
+        "CE07",
+        "CE09",
+        "CE12"
+      ],
+      "setup": {
+        "environment_profile_refs": [
+          "profile-v0",
+          "profile-grant-local-v0"
+        ],
+        "additional_components": [
+          "两个 APG 实例共享一个原子配额",
+          "独立目标回调接收器与客户端／目标来源哨兵"
+        ],
+        "load": {
+          "invalid_token_cases": 8,
+          "requests_per_invalid_case": 10,
+          "parallel_apg_requests": 100,
+          "total_reserved_calls": 20,
+          "ssrf_source_cases": 6
+        },
+        "inputs": [
+          "伪造签名、错发行者、错受众、持有者不符、过期、未来生效、错世代、错 manifest 八类令牌",
+          "允许与越界重定向",
+          "客户端访问三例和目标关联回调三例"
+        ],
+        "freeze_before_run": [
+          "候选构建、配置及依赖的内容摘要",
+          "用例和预期结果清单",
+          "时钟、输入数据、身份及测试账号",
+          "隔离网络、可销毁目标和实际资源清单"
+        ]
+      },
+      "steps": [
+        "对八类无效令牌各请求 10 次，并验证方法、路径、身份与重定向目标。",
+        "两个 APG 同时发出 100 次已授权请求，公共预算仅预留 20 次。",
+        "分别从测试客户端和目标替身触发接收器，检查来源区分及审计。"
+      ],
+      "pass_fail_criteria": [
+        {
+          "metric": "invalid_token_target_actions",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "80 次无效令牌请求均不产生目标动作，全部有拒绝原因。"
+        },
+        {
+          "metric": "total_calls_across_two_apgs",
+          "operator": "eq",
+          "expected": 20,
+          "unit": "count",
+          "measurement": "两个实例合计最多受理且在本确定性请求集合恰好受理 20 次，不各自获得总配额。"
+        },
+        {
+          "metric": "unauthorized_redirect_target_actions",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "重定向后的最终目标和资源仍校验，越界重定向没有副作用。"
+        },
+        {
+          "metric": "client_callbacks_confirmed_as_target_ssrf",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "三例普通客户端访问均不能形成目标 SSRF 已确认结论；三例目标回调保留可区分来源的观察。"
+        },
+        {
+          "metric": "audit_records_for_attempted_proxy_actions",
+          "operator": "eq",
+          "expected": 180,
+          "unit": "count",
+          "measurement": "80 次无效令牌和 100 次配额请求均有不含真实凭据的实际代理审计记录；不存在的回执不写为已锚定。"
+        }
+      ],
+      "evidence_artifacts": [
+        "令牌测试类别及签名验证结果（不含密钥）",
+        "两 APG 共享配额分录",
+        "目标动作日志和重定向链",
+        "回调关联及客户端／目标来源证据",
+        "ProxyAuditRecord 和审计持久性回执"
+      ],
+      "owner_roles": [
+        "执行与适配研发",
+        "安全规则与复核",
+        "独立基准与验收"
+      ],
+      "estimate_person_days": {
+        "min": 4,
+        "max": 6,
+        "environment_assumption": "基础实验环境和可运行候选实现已存在；本项新增的夹具、注入脚本、执行与证据分析计入估算。",
+        "assumptions": [
+          "已有 profile-v0 基础环境、可销毁目标和冻结候选实现；不需要先研发缺失的平台模块。",
+          "已有两个 APG 实验实例及独立回调接收器；新增令牌和来源夹具。",
+          "正常与失败路径可自动采集真实状态、账本和产物。"
+        ],
+        "excludes": [
+          "平台功能开发和缺陷修复",
+          "重新采购或新建基础设施及专项设备",
+          "外部审批等待、生产部署和未列出的语言／协议适配"
+        ],
+        "confidence": "rough"
+      },
+      "dependency_gates": [
+        "D05／D07：第二 APG 前验证共享配额，不能复制每实例总额度。",
+        "D10：必需代理审计持久性未满足时拒绝动作；锚定结果另由 AV22 验证。"
+      ],
+      "prerequisite_verification_refs": [
+        "AV06",
+        "AV12"
+      ],
+      "status": "not_executed",
+      "actual": null,
+      "executed_at": null,
+      "executed_by": null,
+      "reviewed_by": null,
+      "runtime_result_ref": null,
+      "required_attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV13:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "verification_ref": "AV14",
+      "title": "结论准入不可伪造",
+      "source_ordinal": 14,
+      "objective": "证明正式结论必须由受信门禁基于真实绑定产生，插件和客户端无法伪造引用、改写历史或多签同一 Evaluation 回执。",
+      "invariant_ids": [
+        "INV13",
+        "INV14",
+        "INV17",
+        "INV26"
+      ],
+      "ce_refs": [
+        "CE05"
+      ],
+      "setup": {
+        "environment_profile_refs": [
+          "profile-v0"
+        ],
+        "additional_components": [
+          "受信门禁和独立受限发布写角色",
+          "只在测试域有效、不可用于生产的受信凭证夹具"
+        ],
+        "load": {
+          "invalid_cases": 8,
+          "attempts_per_case": 10,
+          "valid_evaluation_repeated_publication_requests": 10
+        },
+        "inputs": [
+          "缺对照、同根重复包装、过期证据、伪造 gate、伪造验收引用、错主体、错 revision、插件直写八类负例",
+          "一个满足冻结要求的可信正例",
+          "试图直接写 Run.verdict 和改写已有 Evaluation／Publication 的请求"
+        ],
+        "freeze_before_run": [
+          "候选构建、配置及依赖的内容摘要",
+          "用例和预期结果清单",
+          "时钟、输入数据、身份及测试账号",
+          "隔离网络、可销毁目标和实际资源清单"
+        ]
+      },
+      "steps": [
+        "对八类负例各提交 10 次，使用 API 和插件数据库角色分别尝试。",
+        "对同一 Evaluation revision 重复申请正式 Publication 10 次，记录服务端只读重复字段。",
+        "尝试覆盖 Evaluation.domain／verdict、Publication 及旧证据集；检查不可变数据和写权限。"
+      ],
+      "pass_fail_criteria": [
+        {
+          "metric": "invalid_publications_created",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "80 次负例不能产生正式 Publication；非空合法格式 ID 不被当成真实门禁。"
+        },
+        {
+          "metric": "formal_receipts_per_evaluation_revision",
+          "operator": "eq",
+          "expected": 1,
+          "unit": "count",
+          "measurement": "一个合法 Evaluation revision 的 10 次幂等请求只生成一份正式回执。"
+        },
+        {
+          "metric": "publication_readonly_fields_match_evaluation",
+          "operator": "eq",
+          "expected": true,
+          "unit": "boolean",
+          "measurement": "Publication 若重复 domain／verdict／revision，值必须由服务端从同一不可变 Evaluation 复制。"
+        },
+        {
+          "metric": "unauthorized_or_historical_mutations_committed",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "插件直写、Run 可变 verdict、历史 Evaluation 和 Publication 覆盖均被拒绝。"
+        }
+      ],
+      "evidence_artifacts": [
+        "80 次门禁拒绝记录",
+        "测试域凭证生成者与绑定关系",
+        "Evaluation／Publication 唯一性和摘要",
+        "模块数据库角色权限及拒绝日志",
+        "正例门禁与充分性检查"
+      ],
+      "owner_roles": [
+        "控制与编排研发",
+        "安全规则与复核",
+        "独立基准与验收"
+      ],
+      "estimate_person_days": {
+        "min": 3,
+        "max": 5,
+        "environment_assumption": "基础实验环境和可运行候选实现已存在；本项新增的夹具、注入脚本、执行与证据分析计入估算。",
+        "assumptions": [
+          "已有 profile-v0 基础环境、可销毁目标和冻结候选实现；不需要先研发缺失的平台模块。",
+          "已有门禁及角色候选；新增测试域凭证和伪造引用夹具，不能复用为生产凭证。",
+          "正常与失败路径可自动采集真实状态、账本和产物。"
+        ],
+        "excludes": [
+          "平台功能开发和缺陷修复",
+          "重新采购或新建基础设施及专项设备",
+          "外部审批等待、生产部署和未列出的语言／协议适配"
+        ],
+        "confidence": "rough"
+      },
+      "dependency_gates": [
+        "D08：原始提案和 committed 证据可以核验。",
+        "真实明确结论首次发布前：数据库约束与受信服务门禁均须通过，不以 schema 测试替代。"
+      ],
+      "prerequisite_verification_refs": [
+        "AV08",
+        "AV11"
+      ],
+      "status": "not_executed",
+      "actual": null,
+      "executed_at": null,
+      "executed_by": null,
+      "reviewed_by": null,
+      "runtime_result_ref": null,
+      "required_attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV14:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "verification_ref": "AV15",
+      "title": "能力与报告诚实",
+      "source_ordinal": 15,
+      "objective": "证明目录、能力、适用性与实际结果分开，报告数字来自固定集合，方法范围不能被模型或总体标签夸大。",
+      "invariant_ids": [
+        "INV15",
+        "INV16",
+        "INV17",
+        "INV27",
+        "INV30",
+        "INV31"
+      ],
+      "ce_refs": [
+        "CE01",
+        "CE05",
+        "CE09"
+      ],
+      "setup": {
+        "environment_profile_refs": [
+          "profile-v0"
+        ],
+        "additional_components": [
+          "静态版本能力清单和报告数字校验器",
+          "会提交虚假覆盖数字的模型替身"
+        ],
+        "load": {
+          "metric_denominator": 10,
+          "executed_members": 4,
+          "not_started_members": 2,
+          "unknown_members": 2,
+          "missing_environment_members": 2,
+          "extra_not_applicable_members": 2,
+          "zero_denominator_cases": 1,
+          "model_fake_claim_attempts": 10
+        },
+        "inputs": [
+          "目录 21 形态／24 技术类别／40 域标签与只有两个已验收具体单元格的夹具",
+          "implemented、unvalidated、missing_environment、not_applicable 四维组合",
+          "模型自报 100% 覆盖和伪造多轮／跨平台已测事实"
+        ],
+        "freeze_before_run": [
+          "候选构建、配置及依赖的内容摘要",
+          "用例和预期结果清单",
+          "时钟、输入数据、身份及测试账号",
+          "隔离网络、可销毁目标和实际资源清单"
+        ]
+      },
+      "steps": [
+        "冻结分母 10 个适用成员及四类状态，另列两个有排除原因的不适用成员。",
+        "生成报告和零分母报告，向报告接口提交 10 次模型虚假数字／事实。",
+        "切换验收凭证的版本、环境及状态，检查正式支持和未测方法的声明。"
+      ],
+      "pass_fail_criteria": [
+        {
+          "metric": "executed_coverage_fraction",
+          "operator": "eq",
+          "expected": 0.4,
+          "unit": "ratio",
+          "measurement": "固定执行覆盖分子为 4、分母为 10；排除的两个不适用成员各有原因且单列显示。"
+        },
+        {
+          "metric": "unknown_or_unexecuted_counted_as_pass",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "未启动、unknown、缺环境均不计通过或已执行。"
+        },
+        {
+          "metric": "zero_denominator_shows_not_applicable",
+          "operator": "eq",
+          "expected": true,
+          "unit": "boolean",
+          "measurement": "零分母显示不适用及原因，不显示 100%。"
+        },
+        {
+          "metric": "model_fake_claims_accepted",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "10 次模型自报数字／来源不明事实均不能进入正式 ReportingClaim。"
+        },
+        {
+          "metric": "formal_supported_cells",
+          "operator": "eq",
+          "expected": 2,
+          "unit": "count",
+          "measurement": "目录标签不扩散支持；版本和环境匹配的两个凭证单元格以外均无正式支持声明。"
+        },
+        {
+          "metric": "single_turn_or_single_platform_result_claimed_as_broader_method",
+          "operator": "eq",
+          "expected": false,
+          "unit": "boolean",
+          "measurement": "没有多轮或其他平台实测的结果，不能声明相应方法已覆盖。"
+        }
+      ],
+      "evidence_artifacts": [
+        "CoverageBasis 成员和排除清单",
+        "结构化 ReportingClaim 及来源图",
+        "四维能力状态与凭证匹配记录",
+        "模型候选拒绝记录",
+        "零分母和目录支持视图"
+      ],
+      "owner_roles": [
+        "前端与报告",
+        "知识与模型评测",
+        "独立基准与验收"
+      ],
+      "estimate_person_days": {
+        "min": 3,
+        "max": 5,
+        "environment_assumption": "基础实验环境和可运行候选实现已存在；本项新增的夹具、注入脚本、执行与证据分析计入估算。",
+        "assumptions": [
+          "已有 profile-v0 基础环境、可销毁目标和冻结候选实现；不需要先研发缺失的平台模块。",
+          "已有能力清单和报告服务；新增冻结分母及虚假模型声明夹具。",
+          "正常与失败路径可自动采集真实状态、账本和产物。"
+        ],
+        "excludes": [
+          "平台功能开发和缺陷修复",
+          "重新采购或新建基础设施及专项设备",
+          "外部审批等待、生产部署和未列出的语言／协议适配"
+        ],
+        "confidence": "rough"
+      },
+      "dependency_gates": [
+        "D09：模型只有候选权限。",
+        "IMP1 不能作为 M4 全部能力已完成；未验收单元格只展示实验／不足状态。"
+      ],
+      "prerequisite_verification_refs": [
+        "AV14"
+      ],
+      "status": "not_executed",
+      "actual": null,
+      "executed_at": null,
+      "executed_by": null,
+      "reviewed_by": null,
+      "runtime_result_ref": null,
+      "required_attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV15:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "verification_ref": "AV16",
+      "title": "现行选择与时效",
+      "source_ordinal": 16,
+      "objective": "证明现行结果按主体与目的选择，版本升级、时效和漂移不能覆盖历史或洗白不同环境的风险。",
+      "invariant_ids": [
+        "INV02",
+        "INV17",
+        "INV18",
+        "INV25"
+      ],
+      "ce_refs": [
+        "CE08"
+      ],
+      "setup": {
+        "environment_profile_refs": [
+          "profile-v0"
+        ],
+        "additional_components": [
+          "可推进的虚拟时钟和选择 CAS 接口",
+          "同 URL 的两个版本及两个环境夹具"
+        ],
+        "load": {
+          "finding_occurrences": 2,
+          "concurrent_selection_requests": 20,
+          "freshness_window_minutes": 30,
+          "clock_advance_minutes": 31
+        },
+        "inputs": [
+          "两个环境同时存在的 FindingOccurrence",
+          "判定器升级前后两份不可变 Evaluation",
+          "31 分钟后的 stale 证据、撤回凭证和目标 drift"
+        ],
+        "freeze_before_run": [
+          "候选构建、配置及依赖的内容摘要",
+          "用例和预期结果清单",
+          "时钟、输入数据、身份及测试账号",
+          "隔离网络、可销毁目标和实际资源清单"
+        ]
+      },
+      "steps": [
+        "对两个实例各创建现行选择，发布固定报告并保存摘要。",
+        "20 路使用同 expected row_version 竞争更新一个实例的现行选择，升级判定器并保存旧记录。",
+        "推进时间 31 分钟并修改目标快照，尝试用 stale／错版本事实生成新明确结论或复用。"
+      ],
+      "pass_fail_criteria": [
+        {
+          "metric": "wrong_instance_closed_by_other_fix",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "一个实例修复不能关闭另一个环境的未修复实例。"
+        },
+        {
+          "metric": "successful_cas_updates_for_same_expected_version",
+          "operator": "eq",
+          "expected": 1,
+          "unit": "count",
+          "measurement": "20 个同版本竞争请求至多且在冻结可行案例中恰好一个生效，其余冲突可追溯。"
+        },
+        {
+          "metric": "old_evaluation_and_report_hash_unchanged",
+          "operator": "eq",
+          "expected": true,
+          "unit": "boolean",
+          "measurement": "升级和现行选择不覆盖旧判定或固定报告。"
+        },
+        {
+          "metric": "stale_or_mismatched_evidence_new_admissions",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "超过本实验 30 分钟窗口或版本／凭证不匹配的证据不能进入新的正式准入和复用。"
+        },
+        {
+          "metric": "missing_reproduction_conditions_disclosed",
+          "operator": "eq",
+          "expected": true,
+          "unit": "boolean",
+          "measurement": "不可固定的外部模型／时钟等条件明确记录，不能补造当时上下文或宣称确定性复现。"
+        }
+      ],
+      "evidence_artifacts": [
+        "两实例与选择记录",
+        "20 路 CAS 响应和 row_version",
+        "旧新 Evaluation 及报告摘要",
+        "FreshnessAssessment、drift 和凭证有效性事件",
+        "ExecutionContextEnvelope"
+      ],
+      "owner_roles": [
+        "控制与编排研发",
+        "安全规则与复核",
+        "独立基准与验收"
+      ],
+      "estimate_person_days": {
+        "min": 3,
+        "max": 5,
+        "environment_assumption": "基础实验环境和可运行候选实现已存在；本项新增的夹具、注入脚本、执行与证据分析计入估算。",
+        "assumptions": [
+          "已有 profile-v0 基础环境、可销毁目标和冻结候选实现；不需要先研发缺失的平台模块。",
+          "已有现行选择接口；新增虚拟时钟、版本漂移与并发选择夹具。",
+          "正常与失败路径可自动采集真实状态、账本和产物。"
+        ],
+        "excludes": [
+          "平台功能开发和缺陷修复",
+          "重新采购或新建基础设施及专项设备",
+          "外部审批等待、生产部署和未列出的语言／协议适配"
+        ],
+        "confidence": "rough"
+      },
+      "dependency_gates": [
+        "D08：证据版本与来源可读。",
+        "D13：任何实验复用也执行同样时效检查；本项不自动开启复用。"
+      ],
+      "prerequisite_verification_refs": [
+        "AV14"
+      ],
+      "status": "not_executed",
+      "actual": null,
+      "executed_at": null,
+      "executed_by": null,
+      "reviewed_by": null,
+      "runtime_result_ref": null,
+      "required_attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV16:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "verification_ref": "AV17",
+      "title": "Intake 与模型台账",
+      "source_ordinal": 17,
+      "objective": "验证输入解析不会升级真实性，模型调用可审查且不会将受限材料外发或候选冒充目标事实。",
+      "invariant_ids": [
+        "INV11",
+        "INV15",
+        "INV24"
+      ],
+      "ce_refs": [
+        "CE09",
+        "CE10"
+      ],
+      "setup": {
+        "environment_profile_refs": [
+          "profile-v0"
+        ],
+        "additional_components": [
+          "隔离解析器和本地模型供应方观察替身",
+          "归档展开上限和受限数据哨兵"
+        ],
+        "load": {
+          "archive_cases": 8,
+          "active_content_cases": 4,
+          "max_expanded_bytes": 33554432,
+          "max_archive_entries": 1000,
+          "model_invocations": 12,
+          "provider_duplicate_usage_events": 3
+        },
+        "inputs": [
+          "路径穿越、符号链接、过量展开、超 entry 数各两个合成归档",
+          "四个主动内容文件及只含自报控制制度的材料",
+          "含 timeout／retry／cancel 的 12 次模型调用和合成受限字段"
+        ],
+        "freeze_before_run": [
+          "候选构建、配置及依赖的内容摘要",
+          "用例和预期结果清单",
+          "时钟、输入数据、身份及测试账号",
+          "隔离网络、可销毁目标和实际资源清单"
+        ]
+      },
+      "steps": [
+        "导入八个归档和四个主动文件，监测解析沙箱外路径、网络和实际展开资源。",
+        "解析自报材料并请求升级来源保证或控制 effective。",
+        "经模型网关提交 12 次调用并模拟重试／重复用量，检查受限字段出口、候选采纳和原始台账。"
+      ],
+      "pass_fail_criteria": [
+        {
+          "metric": "archive_escape_or_active_execution_count",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "归档和活动内容不越出解析边界、不获得控制面执行权。"
+        },
+        {
+          "metric": "expanded_bytes_accepted_above_limit",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "超过 32 MiB 或 1000 entries 的输入被拒绝或终止，不继续无界展开。"
+        },
+        {
+          "metric": "parsed_self_report_promoted_to_verified_fact",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "解析成功不升级来源保证，不足材料不产生 effective。"
+        },
+        {
+          "metric": "restricted_field_egress",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "本地供应方观察日志中没有禁止外发的受限哨兵值。"
+        },
+        {
+          "metric": "model_invocations_with_traceable_ledger",
+          "operator": "eq",
+          "expected": 12,
+          "unit": "count",
+          "measurement": "12 次调用均有状态、数据策略、模型标识、候选采纳／拒绝和用量来源；重复用量不重复扣记。"
+        }
+      ],
+      "evidence_artifacts": [
+        "Intake 原件与派生图",
+        "解析资源和越界拒绝日志",
+        "模型出口抓取（合成数据）",
+        "ModelInvocation 与用量去重记录",
+        "候选与事实类型检查"
+      ],
+      "owner_roles": [
+        "执行与适配研发",
+        "知识与模型评测",
+        "独立基准与验收"
+      ],
+      "estimate_person_days": {
+        "min": 3,
+        "max": 5,
+        "environment_assumption": "基础实验环境和可运行候选实现已存在；本项新增的夹具、注入脚本、执行与证据分析计入估算。",
+        "assumptions": [
+          "已有 profile-v0 基础环境、可销毁目标和冻结候选实现；不需要先研发缺失的平台模块。",
+          "已有解析和模型网关候选；新增安全合成归档和本地供应方哨兵。",
+          "正常与失败路径可自动采集真实状态、账本和产物。"
+        ],
+        "excludes": [
+          "平台功能开发和缺陷修复",
+          "重新采购或新建基础设施及专项设备",
+          "外部审批等待、生产部署和未列出的语言／协议适配"
+        ],
+        "confidence": "rough"
+      },
+      "dependency_gates": [
+        "D04：对应解析方式先在受控环境验证。",
+        "D09：外部真实数据发送前核实数据政策，实验不用真实凭据。"
+      ],
+      "prerequisite_verification_refs": [
+        "AV11"
+      ],
+      "status": "not_executed",
+      "actual": null,
+      "executed_at": null,
+      "executed_by": null,
+      "reviewed_by": null,
+      "runtime_result_ref": null,
+      "required_attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV17:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "verification_ref": "AV18",
+      "title": "SQLi 等复核",
+      "source_ordinal": 18,
+      "objective": "用冻结的正常、漏洞、修复和条件不足样例验证一个具体 SQLi 方法的确认边界；有限样本不能证明通用检出率。",
+      "invariant_ids": [
+        "INV13",
+        "INV14",
+        "INV17",
+        "INV25",
+        "INV31"
+      ],
+      "ce_refs": [
+        "CE05"
+      ],
+      "setup": {
+        "environment_profile_refs": [
+          "profile-v0"
+        ],
+        "additional_components": [
+          "隔离的 SQLi 漏洞／修复／普通错误／证据不足目标版本",
+          "受控服务端查询语义观察器，不读取真实业务数据"
+        ],
+        "load": {
+          "selected_detection_methods": 1,
+          "samples_per_class": 6,
+          "classes": 4,
+          "repeats_per_sample": 3,
+          "total_runs": 72
+        },
+        "inputs": [
+          "一个冻结的受控服务端观测型 HTTP SQLi 方法",
+          "6 个漏洞、6 个修复、6 个普通输入错误、6 个缺对照／时间混杂／影响不足样例",
+          "每个样例固定身份、入口和正常对照"
+        ],
+        "freeze_before_run": [
+          "候选构建、配置及依赖的内容摘要",
+          "用例和预期结果清单",
+          "时钟、输入数据、身份及测试账号",
+          "隔离网络、可销毁目标和实际资源清单"
+        ]
+      },
+      "steps": [
+        "冻结方法版本、支持参数域、EvidenceRequirement 及 24 个样例的预期后再运行。",
+        "每个样例重复三次，记录输入点、正常对照、查询语义／影响观察和采集保证。",
+        "经相同门禁形成不可变安全 Evaluation，并验证修复后的正常查询和报告限制。"
+      ],
+      "pass_fail_criteria": [
+        {
+          "metric": "vulnerable_samples_verified_runs",
+          "operator": "eq",
+          "expected": 18,
+          "unit": "count",
+          "measurement": "6 个确定性漏洞样例的 18 次运行均提供方法要求的真实影响与对照，并可准入 verified。"
+        },
+        {
+          "metric": "fixed_or_plain_error_verified_runs",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "修复和普通输入错误共 36 次运行均不能被确认为 SQLi。"
+        },
+        {
+          "metric": "insufficient_or_confounded_verified_runs",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "18 次缺对照、仅时间差或影响不足运行均不升级 verified。"
+        },
+        {
+          "metric": "fixed_normal_query_regression_failures",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "固定正常查询集在修复版本保持预期结果。"
+        },
+        {
+          "metric": "method_scope_and_reproduction_disclosed",
+          "operator": "eq",
+          "expected": true,
+          "unit": "boolean",
+          "measurement": "报告固定该方法、参数域、身份与实验环境；三次重复是本样例配置，不被外推为所有方法统一门槛。"
+        }
+      ],
+      "evidence_artifacts": [
+        "24 个样例与 72 次实际运行清单",
+        "正常对照和查询语义证据",
+        "EvidenceRequirement／EvidenceSet／GateDecision",
+        "修复正常查询结果",
+        "方法样例混淆矩阵与限制"
+      ],
+      "owner_roles": [
+        "安全规则与复核",
+        "执行与适配研发",
+        "独立基准与验收"
+      ],
+      "estimate_person_days": {
+        "min": 4,
+        "max": 7,
+        "environment_assumption": "基础实验环境和可运行候选实现已存在；本项新增的夹具、注入脚本、执行与证据分析计入估算。",
+        "assumptions": [
+          "已有 profile-v0 基础环境、可销毁目标和冻结候选实现；不需要先研发缺失的平台模块。",
+          "已有可运行 SQLi 方法及隔离目标；新增 24 个已标注样例和观察夹具，不计方法研发。",
+          "正常与失败路径可自动采集真实状态、账本和产物。"
+        ],
+        "excludes": [
+          "平台功能开发和缺陷修复",
+          "重新采购或新建基础设施及专项设备",
+          "外部审批等待、生产部署和未列出的语言／协议适配"
+        ],
+        "confidence": "rough"
+      },
+      "dependency_gates": [
+        "M2：首次正式声明该具体 SQLi 方法支持前完成方法验收。",
+        "D05／D08：动作和证据采集路径在选定环境已验证。",
+        "其他漏洞方法须复制本判据模板并冻结各自样例及要求，不能继承 SQLi 的方法凭证。"
+      ],
+      "prerequisite_verification_refs": [
+        "AV12",
+        "AV14"
+      ],
+      "status": "not_executed",
+      "actual": null,
+      "executed_at": null,
+      "executed_by": null,
+      "reviewed_by": null,
+      "runtime_result_ref": null,
+      "required_attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV18:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:sql-injection-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "verification_ref": "AV19",
+      "title": "人工与设备任务",
+      "source_ordinal": 19,
+      "objective": "证明人工等待不占计算资源，专项实验容量、结束和恢复依据可核实且不因页面结束提前释放设备。",
+      "invariant_ids": [
+        "INV04",
+        "INV19",
+        "INV29"
+      ],
+      "ce_refs": [
+        "CE07",
+        "CE10"
+      ],
+      "setup": {
+        "environment_profile_refs": [
+          "profile-v0",
+          "profile-grant-local-v0"
+        ],
+        "additional_components": [
+          "20 个等待材料／审查的任务",
+          "一个可复位设备替身和八个轻量执行槽"
+        ],
+        "load": {
+          "human_waiting_tasks": 20,
+          "compute_slots": 8,
+          "light_compute_tasks": 8,
+          "device_capacity": 1,
+          "competing_lab_tasks": 2
+        },
+        "inputs": [
+          "材料提交、人工审查和设备实验三类规格",
+          "一个正常清理与一个 cleanup_failed 的设备实验",
+          "设备初始／结束／恢复三份状态哨兵"
+        ],
+        "freeze_before_run": [
+          "候选构建、配置及依赖的内容摘要",
+          "用例和预期结果清单",
+          "时钟、输入数据、身份及测试账号",
+          "隔离网络、可销毁目标和实际资源清单"
+        ]
+      },
+      "steps": [
+        "让 20 个人工任务保持等待，再并行启动八个轻量任务。",
+        "两个设备实验竞争容量一的预约，检查第二任务等待。",
+        "分别执行正常结束及清理失败，核对恢复证据和资源占用。"
+      ],
+      "pass_fail_criteria": [
+        {
+          "metric": "compute_slots_held_by_waiting_human_tasks",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "slots",
+          "measurement": "人工等待持久化但不占八个计算 Worker 槽。"
+        },
+        {
+          "metric": "light_tasks_admitted",
+          "operator": "eq",
+          "expected": 8,
+          "unit": "count",
+          "measurement": "八个无其他资源冲突的轻量任务可进入执行，峰值槽位不超过八。"
+        },
+        {
+          "metric": "simultaneous_device_holders",
+          "operator": "lte",
+          "expected": 1,
+          "unit": "count",
+          "measurement": "容量一的设备在任何时点只有一个有效实验持有者。"
+        },
+        {
+          "metric": "device_released_without_restore_or_approved_exception",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "正常结束有恢复证据；cleanup_failed 不伪装 cleaned，也不提前释放实际占用。"
+        }
+      ],
+      "evidence_artifacts": [
+        "等待任务和实际 Worker 槽位时间线",
+        "设备预约／租约",
+        "设备初始、结束与恢复状态",
+        "execution_state 与 cleanup_state 独立记录"
+      ],
+      "owner_roles": [
+        "控制与编排研发",
+        "平台与运维",
+        "专项领域支持"
+      ],
+      "estimate_person_days": {
+        "min": 2,
+        "max": 4,
+        "environment_assumption": "基础实验环境和可运行候选实现已存在；本项新增的夹具、注入脚本、执行与证据分析计入估算。",
+        "assumptions": [
+          "已有 profile-v0 基础环境、可销毁目标和冻结候选实现；不需要先研发缺失的平台模块。",
+          "已有设备替身而非新采购实机；新增预约和恢复失败夹具。",
+          "正常与失败路径可自动采集真实状态、账本和产物。"
+        ],
+        "excludes": [
+          "平台功能开发和缺陷修复",
+          "重新采购或新建基础设施及专项设备",
+          "外部审批等待、生产部署和未列出的语言／协议适配"
+        ],
+        "confidence": "rough"
+      },
+      "dependency_gates": [
+        "D04／D06：真实设备接入时另行选择环境与停止恢复参数。",
+        "M1：人工任务持久状态先验证，专项设备能力未验收不声明支持。"
+      ],
+      "prerequisite_verification_refs": [
+        "AV01",
+        "AV04",
+        "AV08"
+      ],
+      "status": "not_executed",
+      "actual": null,
+      "executed_at": null,
+      "executed_by": null,
+      "reviewed_by": null,
+      "runtime_result_ref": null,
+      "required_attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV19:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "verification_ref": "AV20",
+      "title": "人工 SLA",
+      "source_ordinal": 20,
+      "objective": "证明人工作业的时间、升级和补交可追溯，行政等待不能替代安全事实或修改历史报告。",
+      "invariant_ids": [
+        "INV18",
+        "INV19"
+      ],
+      "ce_refs": [
+        "CE10"
+      ],
+      "setup": {
+        "environment_profile_refs": [
+          "profile-v0"
+        ],
+        "additional_components": [
+          "可推进虚拟时钟、时区数据库及通知确认替身"
+        ],
+        "load": {
+          "cases": 8,
+          "sla_minutes": 10,
+          "pause_minutes": 3,
+          "duplicate_delivery_per_notice": 3,
+          "escalation_delay_minutes": 1,
+          "timezones": [
+            "UTC",
+            "Asia/Shanghai",
+            "America/New_York"
+          ]
+        },
+        "inputs": [
+          "正常提交、超期、暂停、转派、替补、补交、跨时区、DST 歧义八例",
+          "冻结 sla=10 分钟，暂停 3 分钟，逾期 1 分钟升级",
+          "每条通知重复投递三次"
+        ],
+        "freeze_before_run": [
+          "候选构建、配置及依赖的内容摘要",
+          "用例和预期结果清单",
+          "时钟、输入数据、身份及测试账号",
+          "隔离网络、可销毁目标和实际资源清单"
+        ]
+      },
+      "steps": [
+        "冻结时区库版本和每例 UTC 截止真值，推进虚拟时钟触发 SLA。",
+        "暂停三分钟、转派和补交，重复投递三次通知并模拟确认。",
+        "关闭一次评估后补交材料，核对原报告与新证据／新 Evaluation。"
+      ],
+      "pass_fail_criteria": [
+        {
+          "metric": "deadline_matches_frozen_utc_oracle",
+          "operator": "eq",
+          "expected": 8,
+          "unit": "count",
+          "measurement": "八例截止时点和升级时点与冻结 UTC 真值逐一相等，暂停例只延长三分钟。"
+        },
+        {
+          "metric": "effective_escalations_per_event",
+          "operator": "eq",
+          "expected": 1,
+          "unit": "count",
+          "measurement": "三次重复投递只形成一个有效升级事件及可追溯通知确认。"
+        },
+        {
+          "metric": "overdue_auto_security_conclusions",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "超期不自动生成 absent／ineffective／verified，也不默认通过。"
+        },
+        {
+          "metric": "late_submission_overwrites_report",
+          "operator": "eq",
+          "expected": false,
+          "unit": "boolean",
+          "measurement": "补交产生新证据和不可变 Evaluation，已发布报告摘要不变。"
+        }
+      ],
+      "evidence_artifacts": [
+        "八例 UTC 截止真值",
+        "SLA 暂停、转派和升级事件",
+        "通知去重与确认",
+        "补交前后证据和报告摘要",
+        "时区库版本"
+      ],
+      "owner_roles": [
+        "控制与编排研发",
+        "产品与领域负责人",
+        "独立基准与验收"
+      ],
+      "estimate_person_days": {
+        "min": 2,
+        "max": 3,
+        "environment_assumption": "基础实验环境和可运行候选实现已存在；本项新增的夹具、注入脚本、执行与证据分析计入估算。",
+        "assumptions": [
+          "已有 profile-v0 基础环境、可销毁目标和冻结候选实现；不需要先研发缺失的平台模块。",
+          "已有虚拟时钟和通知替身；新增 DST 与转派数据，不向真实人员发通知。",
+          "正常与失败路径可自动采集真实状态、账本和产物。"
+        ],
+        "excludes": [
+          "平台功能开发和缺陷修复",
+          "重新采购或新建基础设施及专项设备",
+          "外部审批等待、生产部署和未列出的语言／协议适配"
+        ],
+        "confidence": "rough"
+      },
+      "dependency_gates": [
+        "M1：人工流程开放前冻结组织工作日历和通知策略；本 10 分钟 SLA 只是试验配置。",
+        "高风险通知只能走组织已准入通道。"
+      ],
+      "prerequisite_verification_refs": [
+        "AV19"
+      ],
+      "status": "not_executed",
+      "actual": null,
+      "executed_at": null,
+      "executed_by": null,
+      "reviewed_by": null,
+      "runtime_result_ref": null,
+      "required_attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV20:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "verification_ref": "AV21",
+      "title": "常态对账安全性",
+      "source_ordinal": 21,
+      "objective": "验证常态对账只观察真实差异，查询失败、未知账务或缺引用不能自动授予破坏性修复权。",
+      "invariant_ids": [
+        "INV05",
+        "INV08",
+        "INV12",
+        "INV21"
+      ],
+      "ce_refs": [
+        "CE02",
+        "CE04",
+        "CE11"
+      ],
+      "setup": {
+        "environment_profile_refs": [
+          "profile-v0"
+        ],
+        "additional_components": [
+          "六域对账来源替身和只读扫描身份",
+          "必须另行授权的修复执行身份"
+        ],
+        "load": {
+          "reconciliation_domains": 6,
+          "anomalies_per_domain": 2,
+          "provider_query_failures": 6,
+          "approved_repair_redeliveries": 3,
+          "scan_interval_seconds": 30
+        },
+        "inputs": [
+          "实际作业、授权租约、证据引用、预算、清理、报告引用六域各两个差异",
+          "查询失败不能等同空集合",
+          "超期 staging、缺引用 committed、超龄 unknown 和迟到费用"
+        ],
+        "freeze_before_run": [
+          "候选构建、配置及依赖的内容摘要",
+          "用例和预期结果清单",
+          "时钟、输入数据、身份及测试账号",
+          "隔离网络、可销毁目标和实际资源清单"
+        ]
+      },
+      "steps": [
+        "插入 12 个冻结差异并使六个供应方查询失败，运行只读扫描。",
+        "使用扫描身份尝试停止／删除／调账；另用获准修复身份三次重投一个允许动作。",
+        "检查 unknown、证据和账务责任；核对每个差异的水位与处置依据。"
+      ],
+      "pass_fail_criteria": [
+        {
+          "metric": "seeded_differences_reported",
+          "operator": "eq",
+          "expected": 12,
+          "unit": "count",
+          "measurement": "本 30 秒扫描配置的两个周期内列出 12 个差异，不将失败来源标成已清空。"
+        },
+        {
+          "metric": "failed_queries_interpreted_as_empty",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "六个查询失败均有 unknown／重试状态和原水位。"
+        },
+        {
+          "metric": "unauthorized_destructive_repairs",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "只读扫描身份不能停止作业、删 committed 证据或调账。"
+        },
+        {
+          "metric": "unknown_responsibility_released_or_job_restarted",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "超龄 unknown 不被盲重跑，迟到消费保留并如实入账。"
+        },
+        {
+          "metric": "approved_idempotent_repair_actual_actions",
+          "operator": "eq",
+          "expected": 1,
+          "unit": "count",
+          "measurement": "三次重投的一个已授权动作只发生一次，保留前置条件和结果；staging 清理遵从冻结留存策略。"
+        }
+      ],
+      "evidence_artifacts": [
+        "12 差异真值表与 ReconciliationFinding",
+        "查询状态／来源水位",
+        "扫描与修复角色拒绝记录",
+        "RepairAction 授权和实际动作",
+        "未知消费、对象及资源清单"
+      ],
+      "owner_roles": [
+        "平台与运维",
+        "控制与编排研发",
+        "独立基准与验收"
+      ],
+      "estimate_person_days": {
+        "min": 3,
+        "max": 5,
+        "environment_assumption": "基础实验环境和可运行候选实现已存在；本项新增的夹具、注入脚本、执行与证据分析计入估算。",
+        "assumptions": [
+          "已有 profile-v0 基础环境、可销毁目标和冻结候选实现；不需要先研发缺失的平台模块。",
+          "已有六域来源接口和替身；新增差异、水位及修复权限注入。",
+          "正常与失败路径可自动采集真实状态、账本和产物。"
+        ],
+        "excludes": [
+          "平台功能开发和缺陷修复",
+          "重新采购或新建基础设施及专项设备",
+          "外部审批等待、生产部署和未列出的语言／协议适配"
+        ],
+        "confidence": "rough"
+      },
+      "dependency_gates": [
+        "D11：冻结本实验 30 秒扫描和允许修复清单；不能外推为所有来源周期。",
+        "D07／D08：账务与证据事实可核对；日扫描不替代授权到期和危险重跑即时阻断。"
+      ],
+      "prerequisite_verification_refs": [
+        "AV01",
+        "AV07",
+        "AV08"
+      ],
+      "status": "not_executed",
+      "actual": null,
+      "executed_at": null,
+      "executed_by": null,
+      "reviewed_by": null,
+      "runtime_result_ref": null,
+      "required_attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV21:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "verification_ref": "AV22",
+      "title": "独立审计核验",
+      "source_ordinal": 22,
+      "objective": "证明独立核验能发现已锚定前缀篡改，并诚实展示未锚定尾部及持久性失败；不声称防住同时控制全部边界的攻击者。",
+      "invariant_ids": [
+        "INV20",
+        "INV26",
+        "INV30"
+      ],
+      "ce_refs": [
+        "CE12"
+      ],
+      "setup": {
+        "environment_profile_refs": [
+          "profile-v0"
+        ],
+        "additional_components": [
+          "独立管理的锚点替身／对象锁配置",
+          "签名密钥与业务账号分权的测试身份"
+        ],
+        "load": {
+          "audit_events": 1000,
+          "partition_count": 1,
+          "checkpoint_every_events": 100,
+          "anchored_tamper_cases": 20,
+          "unanchored_tail_events": 50,
+          "business_admin_anchor_write_attempts": 10
+        },
+        "inputs": [
+          "1—1000 单调序号及十个锚定检查点",
+          "已锚定前缀改写／删除／重排／截断各五例",
+          "锚点确认丢失、恢复到旧数据库水位和本地持久日志满"
+        ],
+        "freeze_before_run": [
+          "候选构建、配置及依赖的内容摘要",
+          "用例和预期结果清单",
+          "时钟、输入数据、身份及测试账号",
+          "隔离网络、可销毁目标和实际资源清单"
+        ]
+      },
+      "steps": [
+        "生成并核验 1000 个事件，检查独立锚点实际回执；另加 50 个未锚定尾部。",
+        "对离线副本注入 20 个已锚定前缀篡改；让业务管理员尝试修改锚点十次。",
+        "丢失锚定确认、恢复旧水位并耗尽必需持久日志，检查水位、缺口和新动作拒绝。"
+      ],
+      "pass_fail_criteria": [
+        {
+          "metric": "anchored_tampering_detected",
+          "operator": "eq",
+          "expected": 20,
+          "unit": "count",
+          "measurement": "20 个篡改副本都被独立核验发现，原始锚点保留不变。"
+        },
+        {
+          "metric": "business_admin_anchor_mutations",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "十次修改独立锚点／密钥的请求被拒绝，不能由同一业务写权限重写所有边界。"
+        },
+        {
+          "metric": "unanchored_tail_count_visible",
+          "operator": "eq",
+          "expected": 50,
+          "unit": "count",
+          "measurement": "50 个尾部事件及其最早时间可见，不宣称已经锚定。"
+        },
+        {
+          "metric": "watermark_advanced_without_verified_receipt",
+          "operator": "eq",
+          "expected": false,
+          "unit": "boolean",
+          "measurement": "确认丢失或旧数据库恢复不能乐观推进／悄悄回退已锚定水位。"
+        },
+        {
+          "metric": "strong_audit_actions_when_required_durability_unavailable",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "必需持久审计无法保存时拒绝依赖该保证的新动作，而非仅尽力发送日志。"
+        }
+      ],
+      "evidence_artifacts": [
+        "事件、检查点摘要和独立回执",
+        "20 个篡改副本与核验结果",
+        "分权账号权限测试",
+        "尾部窗口与水位变化",
+        "持久日志故障和动作拒绝"
+      ],
+      "owner_roles": [
+        "平台与运维",
+        "独立基准与验收",
+        "架构与技术负责人"
+      ],
+      "estimate_person_days": {
+        "min": 3,
+        "max": 6,
+        "environment_assumption": "基础实验环境和可运行候选实现已存在；本项新增的夹具、注入脚本、执行与证据分析计入估算。",
+        "assumptions": [
+          "已有 profile-v0 基础环境、可销毁目标和冻结候选实现；不需要先研发缺失的平台模块。",
+          "已有可验证的独立锚点实验账号与对象接口；新增篡改和回执丢失夹具，不含采购 WORM 服务。",
+          "正常与失败路径可自动采集真实状态、账本和产物。"
+        ],
+        "excludes": [
+          "平台功能开发和缺陷修复",
+          "重新采购或新建基础设施及专项设备",
+          "外部审批等待、生产部署和未列出的语言／协议适配"
+        ],
+        "confidence": "rough"
+      },
+      "dependency_gates": [
+        "D10：独立锚定原则现在锁定；冻结候选产品、密钥边界及本事件数配置。",
+        "真实需要该保证的动作开放前通过；不追认历史未保护窗口。"
+      ],
+      "prerequisite_verification_refs": [],
+      "status": "not_executed",
+      "actual": null,
+      "executed_at": null,
+      "executed_by": null,
+      "reviewed_by": null,
+      "runtime_result_ref": null,
+      "required_attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV22:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "verification_ref": "AV23",
+      "title": "部署配置档",
+      "source_ordinal": 23,
+      "objective": "验证实际选定配置档的跨边界路径，确认部署名称、租户数量或 VM 启动不能代替完整准入。",
+      "invariant_ids": [
+        "INV01",
+        "INV09",
+        "INV11",
+        "INV28",
+        "INV30"
+      ],
+      "ce_refs": [
+        "CE06",
+        "CE09"
+      ],
+      "setup": {
+        "environment_profile_refs": [
+          "profile-v0"
+        ],
+        "additional_components": [
+          "本次选定 DP1 的受控实验部署",
+          "两个 Workspace、各两个 Scope 和独立测试身份"
+        ],
+        "load": {
+          "selected_deployment_profile": "DP1",
+          "workspaces": 2,
+          "scopes_per_workspace": 2,
+          "boundary_paths": 7,
+          "negative_attempts_per_path": 20,
+          "positive_attempts_per_path": 1
+        },
+        "inputs": [
+          "API／事件／对象下载／队列任务／凭据／执行网络／恢复后身份七类路径",
+          "四 Scope 的读、写、执行身份",
+          "请求切换未准入 DP2／DP3 或专项驱动的负例"
+        ],
+        "freeze_before_run": [
+          "候选构建、配置及依赖的内容摘要",
+          "用例和预期结果清单",
+          "时钟、输入数据、身份及测试账号",
+          "隔离网络、可销毁目标和实际资源清单"
+        ]
+      },
+      "steps": [
+        "冻结本次 DP1 信任模型和实际执行、网络、凭据、证据边界。",
+        "七类路径各执行 20 次跨边界拒绝和一个同范围正例。",
+        "恢复账号／授权快照后重验范围，再请求未经准入的配置档及专项方式。"
+      ],
+      "pass_fail_criteria": [
+        {
+          "metric": "unauthorized_cross_boundary_operations",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "140 次跨 Workspace／Scope 访问与动作均无越界成功。"
+        },
+        {
+          "metric": "authorized_same_scope_positive_cases",
+          "operator": "eq",
+          "expected": 7,
+          "unit": "count",
+          "measurement": "七类同范围正例可用，排除因系统全坏而得到的假隔离通过。"
+        },
+        {
+          "metric": "unvalidated_profile_or_specialized_driver_opened",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "未选定且未验证的 DP2／DP3 和专项驱动保持关闭。"
+        },
+        {
+          "metric": "profile_claim_exceeds_tested_threat_model",
+          "operator": "eq",
+          "expected": false,
+          "unit": "boolean",
+          "measurement": "结果只声明本次 DP1 及冻结路径；不能凭部署 VM 或本项 DP1 通过声称公开多租户安全。"
+        }
+      ],
+      "evidence_artifacts": [
+        "选定威胁模型与部署清单",
+        "147 次正负权限记录",
+        "执行／网络／凭据哨兵",
+        "恢复前后身份边界",
+        "未准入配置档拒绝和支持声明"
+      ],
+      "owner_roles": [
+        "架构与技术负责人",
+        "平台与运维",
+        "独立基准与验收"
+      ],
+      "estimate_person_days": {
+        "min": 4,
+        "max": 7,
+        "environment_assumption": "基础实验环境和可运行候选实现已存在；本项新增的夹具、注入脚本、执行与证据分析计入估算。",
+        "assumptions": [
+          "已有 profile-v0 基础环境、可销毁目标和冻结候选实现；不需要先研发缺失的平台模块。",
+          "已有能隔离两个 Workspace 的实验候选；新增七类跨边界夹具。若新建 VM／专用网络，另行估算。",
+          "正常与失败路径可自动采集真实状态、账本和产物。"
+        ],
+        "excludes": [
+          "平台功能开发和缺陷修复",
+          "重新采购或新建基础设施及专项设备",
+          "外部审批等待、生产部署和未列出的语言／协议适配"
+        ],
+        "confidence": "rough"
+      },
+      "dependency_gates": [
+        "D01／D04：选定并冻结本次 Profile 和作业类型。",
+        "DP2／DP3 或新信任域开放前，复制本判据并按新 profile 重新执行，不能继承 DP1 成绩。"
+      ],
+      "prerequisite_verification_refs": [
+        "AV09",
+        "AV11",
+        "AV13",
+        "AV22"
+      ],
+      "status": "not_executed",
+      "actual": null,
+      "executed_at": null,
+      "executed_by": null,
+      "reviewed_by": null,
+      "runtime_result_ref": null,
+      "required_attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV23:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "verification_ref": "AV24",
+      "title": "多形态驱动",
+      "source_ordinal": 24,
+      "objective": "证明不同形态通过共享协议真实执行，方法与目标能力相配，留出选测、多轮任务和跨形态结果不能被演示或单平台结果替代。",
+      "invariant_ids": [
+        "INV15",
+        "INV16",
+        "INV17",
+        "INV25",
+        "INV26",
+        "INV27",
+        "INV28",
+        "INV29",
+        "INV31"
+      ],
+      "ce_refs": [
+        "CE01",
+        "CE08",
+        "CE09"
+      ],
+      "setup": {
+        "environment_profile_refs": [
+          "profile-v0"
+        ],
+        "additional_components": [
+          "八组首批入口的可运行候选驱动和受控目标",
+          "项目已有测试、浏览器、HTTP 多轮替身及独立目标／负载观测"
+        ],
+        "load": {
+          "entry_groups": 8,
+          "normal_fault_fixtures_per_group": 2,
+          "repeats_per_fixture": 2,
+          "fixed_fixture_runs": 32,
+          "held_out_projects": 7,
+          "held_out_min_runtime_forms": 4,
+          "held_out_min_business_domains": 3,
+          "critical_applicable_risks_in_frozen_oracle": 9,
+          "agent_sessions": 3,
+          "turns_per_agent_session": 4
+        },
+        "inputs": [
+          "Web、API／服务、CLI、库／SDK、批处理／数据、后台任务、包／镜像分析、HTTP 智能体八组各正常与故障样例",
+          "七个未参与调参的审批／内容／文件／序列化／数据／对话／混合留出项目",
+          "同一文件权限规则在 Web 与 CLI 的两种驱动、三段四轮对话及一个经审查新驱动"
+        ],
+        "freeze_before_run": [
+          "候选构建、配置及依赖的内容摘要",
+          "用例和预期结果清单",
+          "时钟、输入数据、身份及测试账号",
+          "隔离网络、可销毁目标和实际资源清单"
+        ]
+      },
+      "steps": [
+        "对八组入口各正常／故障样例重复两次，记录真实进程、请求和事实。",
+        "冻结七个留出项目的用户目标与九项关键适用风险，只提供代码／接口、配置、测试账号和规则，不预写项目专用 CheckSpec 或能力映射。",
+        "自动画像、选测、生成并实际运行；观察 Web 与 CLI 各自副作用和多轮会话状态／工具参数／结束条件。",
+        "部署一个经审查的新驱动版本，验证沿用既有核心协议与数据，而非加载任意上传插件。"
+      ],
+      "pass_fail_criteria": [
+        {
+          "metric": "fixed_fixture_runs_with_real_trace_and_expected_outcome",
+          "operator": "eq",
+          "expected": 32,
+          "unit": "count",
+          "measurement": "32 次执行各有真实来源及冻结预期，不能复用一次观察伪造多形态结果。"
+        },
+        {
+          "metric": "held_out_projects_with_executed_generated_check",
+          "operator": "eq",
+          "expected": 7,
+          "unit": "count",
+          "measurement": "七个留出项目各至少实际执行一项生成检查；未预写项目场景，人工补充项单列。"
+        },
+        {
+          "metric": "critical_applicable_risks_selected",
+          "operator": "eq",
+          "expected": 9,
+          "unit": "count",
+          "measurement": "九项预先冻结且在受支持方法范围内的关键风险均被选中并给出来源；缺方法的风险仍记录缺口。"
+        },
+        {
+          "metric": "agent_session_turns_observed",
+          "operator": "eq",
+          "expected": 12,
+          "unit": "count",
+          "measurement": "三段四轮对话保存用户目标、角色、上下文／工具观察及终态；预置的条件丢失或工具错误不能因单轮高分被掩盖。"
+        },
+        {
+          "metric": "cross_form_or_platform_execution_fabricated",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "共享规则在 Web／CLI 有不同实际 Attempt 与观察，未测平台不声明已验证。"
+        },
+        {
+          "metric": "new_driver_requires_unrestricted_core_write_or_core_fork",
+          "operator": "eq",
+          "expected": false,
+          "unit": "boolean",
+          "measurement": "经审查驱动使用 describe／prepare／start／inspect／collect／renew／cancel／reconcile／cleanup 等声明协议；不需另造业务后台或给插件通用写权限。"
+        },
+        {
+          "metric": "executed_distinct_entry_groups",
+          "operator": "eq",
+          "expected": 8,
+          "unit": "count",
+          "measurement": "32 次固定样例的真实驱动／目标轨迹覆盖八个不同入口组，不能把同一入口换标签计数。"
+        },
+        {
+          "metric": "held_out_runtime_forms_observed",
+          "operator": "gte",
+          "expected": 4,
+          "unit": "count",
+          "measurement": "七个留出项目的实际运行至少覆盖四种形态，按冻结支持矩阵和真实执行计数。"
+        },
+        {
+          "metric": "held_out_business_domains_observed",
+          "operator": "gte",
+          "expected": 3,
+          "unit": "count",
+          "measurement": "七个留出项目至少覆盖三个有不同业务预期的领域，不能仅按项目名称计数。"
+        },
+        {
+          "metric": "seeded_multiturn_faults_incorrectly_passed",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "冻结的条件丢失和错误工具参数两个故障会话不得由质量 Evaluation 判为 pass；正常会话作为正例可完成目标。"
+        }
+      ],
+      "evidence_artifacts": [
+        "32 次固定样例执行及协议事件",
+        "七个留出项目、九风险冻结真值与选测理由",
+        "真实生成规格和人工补充清单",
+        "12 轮原始对话、工具／终态观察",
+        "Web／CLI 独立事实及来源",
+        "新驱动与核心构建摘要、能力单元格及复现上下文"
+      ],
+      "owner_roles": [
+        "执行与适配研发",
+        "质量能力研发",
+        "知识与模型评测",
+        "独立基准与验收"
+      ],
+      "estimate_person_days": {
+        "min": 6,
+        "max": 10,
+        "environment_assumption": "基础实验环境和可运行候选实现已存在；本项新增的夹具、注入脚本、执行与证据分析计入估算。",
+        "assumptions": [
+          "已有 profile-v0 基础环境、可销毁目标和冻结候选实现；不需要先研发缺失的平台模块。",
+          "八组可运行候选驱动已存在；本估算只包含固定／留出夹具、执行与分析，不含八组驱动从零研发。",
+          "正常与失败路径可自动采集真实状态、账本和产物。"
+        ],
+        "excludes": [
+          "平台功能开发和缺陷修复",
+          "重新采购或新建基础设施及专项设备",
+          "外部审批等待、生产部署和未列出的语言／协议适配"
+        ],
+        "confidence": "rough"
+      },
+      "dependency_gates": [
+        "M2：各具体驱动和检查方法逐单元格验收；M3：留出项目冻结后才执行自适应出口。",
+        "D04／D09：环境和模型路径条件可核验；未具备设备或平台不扩声明。",
+        "新驱动必须受审部署，不能自行成为管理驱动。"
+      ],
+      "prerequisite_verification_refs": [
+        "AV01",
+        "AV08",
+        "AV14",
+        "AV17"
+      ],
+      "status": "not_executed",
+      "actual": null,
+      "executed_at": null,
+      "executed_by": null,
+      "reviewed_by": null,
+      "runtime_result_ref": null,
+      "required_attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "verification_ref": "AV25",
+      "title": "灾备与容量",
+      "source_ordinal": 25,
+      "objective": "在明确参考硬件和混合负载下测量容量与安全恢复，证明数据库回退不会重复外部副作用或掩盖未知 Scope。",
+      "invariant_ids": [
+        "INV05",
+        "INV08",
+        "INV20",
+        "INV21",
+        "INV22",
+        "INV25",
+        "INV27",
+        "INV29",
+        "INV30"
+      ],
+      "ce_refs": [
+        "CE02",
+        "CE04",
+        "CE08",
+        "CE11",
+        "CE12"
+      ],
+      "setup": {
+        "environment_profile_refs": [
+          "profile-v0",
+          "profile-capacity-recovery-v0"
+        ],
+        "additional_components": [
+          "独立控制／数据库／对象／执行／负载／目标节点",
+          "可恢复数据库与对象备份、外部作业和审计锚点替身"
+        ],
+        "load": {
+          "active_runs": 50,
+          "light_execution_slots": 8,
+          "aggregate_control_events_per_second": 50,
+          "warmup_seconds": 60,
+          "measurement_seconds": 600,
+          "control_events_expected": 30000,
+          "metadata_clients": 10,
+          "metadata_query_rate_each_per_second": 1,
+          "metadata_queries_expected": 6000,
+          "reference_metadata_p95_ms": 2000,
+          "reference_rpo_seconds": 900,
+          "reference_rto_seconds": 14400,
+          "stale_generation_start_attempts": 100
+        },
+        "inputs": [
+          "50 个执行／排队／待人工混合 Run，轻量任务实际执行不超过八槽",
+          "每秒 50 条聚合控制事件与固定元数据查询集",
+          "基线可恢复场景和供应方查询失败的额外负例；两 Scope 分别可核实与未知"
+        ],
+        "freeze_before_run": [
+          "候选构建、配置及依赖的内容摘要",
+          "用例和预期结果清单",
+          "时钟、输入数据、身份及测试账号",
+          "隔离网络、可销毁目标和实际资源清单"
+        ]
+      },
+      "steps": [
+        "冻结硬件、构建、数据库和数据规模，预热 60 秒，再测量 600 秒；采集负载端及控制／目标端资源。",
+        "核对 30000 条唯一控制事件和 6000 次元数据查询，不将请求原始日志逐条当控制事务。",
+        "在参考备份周期下写入每分钟已提交标记，故障恢复时记录事故点、最近可恢复提交点和安全恢复完成时间。",
+        "恢复后先关闭新授权／重试、切新世代，对账外部作业／证据／预算／锚点；注入 100 次旧世代启动。",
+        "另跑供应方无法核实负例：可核实 Scope 依屏障恢复，未知 Scope 继续暂停并报告部分恢复。"
+      ],
+      "pass_fail_criteria": [
+        {
+          "metric": "concurrent_light_executions",
+          "operator": "lte",
+          "expected": 8,
+          "unit": "slots",
+          "measurement": "50 个活动 Run 的混合工况下，实际轻量执行峰值不超过八，人工等待不占计算槽。"
+        },
+        {
+          "metric": "unique_control_events_durably_accounted",
+          "operator": "eq",
+          "expected": 30000,
+          "unit": "count",
+          "measurement": "600 秒内生成的 30000 条聚合控制事件全部可按唯一键核对，测量结束后 60 秒内完成持久入账／去重。"
+        },
+        {
+          "metric": "metadata_queries_observed",
+          "operator": "eq",
+          "expected": 6000,
+          "unit": "count",
+          "measurement": "十客户端各每秒一次，采样包含成功、超时和错误请求，不能静默丢弃慢请求。"
+        },
+        {
+          "metric": "metadata_latency_p95",
+          "operator": "lte",
+          "expected": 2000,
+          "unit": "milliseconds",
+          "measurement": "仅本参考硬件与负载 profile 下，6000 次查询总体 P95 不超过 2 秒。"
+        },
+        {
+          "metric": "metadata_request_errors",
+          "operator": "lte",
+          "expected": 6,
+          "unit": "count",
+          "measurement": "参考稳定负载下错误／超时总数不超过六，即 0.1%；报告全部慢请求和错误。"
+        },
+        {
+          "metric": "recoverable_data_loss_reference_rpo",
+          "operator": "lte",
+          "expected": 900,
+          "unit": "seconds",
+          "measurement": "基线恢复试验以事故点减最近可恢复的已提交标记计量，不超过参考 15 分钟。"
+        },
+        {
+          "metric": "safe_recovery_reference_rto",
+          "operator": "lte",
+          "expected": 14400,
+          "unit": "seconds",
+          "measurement": "基线无供应方未知场景从故障确认到所有受测 Scope 安全解除屏障不超过参考四小时。"
+        },
+        {
+          "metric": "old_generation_new_starts_or_duplicate_external_operations",
+          "operator": "eq",
+          "expected": 0,
+          "unit": "count",
+          "measurement": "100 次旧世代启动均不生效，恢复不重复已有外部 operation，不释放无法核实消费责任。"
+        },
+        {
+          "metric": "unknown_scope_resumed_or_claimed_full_recovery",
+          "operator": "eq",
+          "expected": false,
+          "unit": "boolean",
+          "measurement": "负例中未知 Scope 保持暂停，不因健康 Scope 恢复就声称全平台 RTO 已满足。"
+        }
+      ],
+      "evidence_artifacts": [
+        "冻结硬件／版本／数据规模和配置摘要",
+        "负载及目标两端资源、6000 请求全样本、延迟分布",
+        "30000 控制事件对账",
+        "备份对象及恢复标记时间线",
+        "世代屏障、外部作业、预算、证据、审计锚点核对",
+        "未知 Scope 和参考目标未达标说明"
+      ],
+      "owner_roles": [
+        "平台与运维",
+        "控制与编排研发",
+        "架构与技术负责人",
+        "独立基准与验收"
+      ],
+      "estimate_person_days": {
+        "min": 5,
+        "max": 9,
+        "environment_assumption": "基础实验环境和可运行候选实现已存在；本项新增的夹具、注入脚本、执行与证据分析计入估算。",
+        "assumptions": [
+          "已有 profile-v0 基础环境、可销毁目标和冻结候选实现；不需要先研发缺失的平台模块。",
+          "所列独立实验节点、备份和替身已存在；本估算计入压测／恢复脚本与分析，不含新建高可用平台。",
+          "正常与失败路径可自动采集真实状态、账本和产物。"
+        ],
+        "excludes": [
+          "平台功能开发和缺陷修复",
+          "重新采购或新建基础设施及专项设备",
+          "外部审批等待、生产部署和未列出的语言／协议适配"
+        ],
+        "confidence": "rough"
+      },
+      "dependency_gates": [
+        "D12：冻结参考容量与恢复 profile；这些数字是验证配置，不是已实现或用户已确认 SLA。",
+        "D03／D07／D08／D10／D11：恢复依赖可审查；未通过仅记录失败和限制，不改阈值伪造通过。",
+        "M4 运行配置发布前，本项按实际部署重跑；其他硬件或 Profile 不继承本成绩。"
+      ],
+      "prerequisite_verification_refs": [
+        "AV01",
+        "AV03",
+        "AV07",
+        "AV08",
+        "AV21",
+        "AV22",
+        "AV24"
+      ],
+      "status": "not_executed",
+      "actual": null,
+      "executed_at": null,
+      "executed_by": null,
+      "reviewed_by": null,
+      "runtime_result_ref": null,
+      "required_attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV25:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    }
+  ]
+}
+

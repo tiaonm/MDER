@@ -1,0 +1,9 @@
+schema: business-rules/v1
+profile: d2-local-windows-v1
+checks:
+- key: controlled_health_observation
+  method: GET
+  path: /health
+  identity: anonymous
+  expected_source: reviewed-health-protocol
+  expected_status: 200

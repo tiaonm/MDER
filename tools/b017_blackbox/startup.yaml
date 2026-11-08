@@ -1,0 +1,21 @@
+{
+  "bind_mounts": [],
+  "cap_drop": [
+    "ALL"
+  ],
+  "container_port": 3000,
+  "cpus": 1,
+  "host": "127.0.0.1",
+  "host_port": 18779,
+  "image_ref": "bkimminich/juice-shop@sha256:590a451634fe564eff575ecb353a0e67ed6b3abef77005b223281663abda867e",
+  "init": true,
+  "internal_network": true,
+  "local_image_id": "sha256:590a451634fe564eff575ecb353a0e67ed6b3abef77005b223281663abda867e",
+  "memory_bytes": 1073741824,
+  "no_new_privileges": true,
+  "pids_limit": 128,
+  "profile_id": "b017-desktop-sqli-v1",
+  "read_only_root": false,
+  "schema": "b017-startup/v1",
+  "user": "65532"
+}

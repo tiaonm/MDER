@@ -1,0 +1,175 @@
+{
+  "E_status": "user reports E started; M did not modify E ongoing work or claim new E acceptance",
+  "H8_methods_authored_separately": 8,
+  "actual_author_binding": {
+    "bytes": 6736,
+    "path": "规划/冻结计划/D66_S2_adapter_binding_v1.json",
+    "sha256": "49527d8c91d2ce64ddaec98dd34de1dab95cbf090d9b087b2f63ac3dc7487728"
+  },
+  "actual_worker": null,
+  "adapter_methods_authored": 32,
+  "date": "2026-11-01",
+  "expected_dynamic_updates": 2,
+  "file_identity_rule": "raw member bytes; self excluded; post-binding metadata readback separately retained",
+  "known_old_unchanged": 1186,
+  "manual_source_review_items": 18,
+  "member_count": 30,
+  "members": [
+    {
+      "bytes": 10375,
+      "path": "DEVELOPMENT.md",
+      "sha256": "007661b77cb3ee35ef10e407bc0eb50fdfa36bb6c5ddff7a6215a939395c16a5"
+    },
+    {
+      "bytes": 619,
+      "path": "execution_profiles/e1_engineering_v2/Dockerfile",
+      "sha256": "d3e4ec82a0b8d92d862b422e1216ed7bec86ebbf1ea161f51763870bd1e40f5e"
+    },
+    {
+      "bytes": 1705,
+      "path": "execution_profiles/e1_engineering_v2/NOTICE_SCOPE.md",
+      "sha256": "dc782d7e355db3bb5e37564916b18698b750b1bc6603118ad33ccadb43aa2d20"
+    },
+    {
+      "bytes": 2819,
+      "path": "execution_profiles/e1_engineering_v2/profile.json",
+      "sha256": "f2355b325f1848f2121c2860940fdb40e2c5b9829697810da2a1a224d51fadfa"
+    },
+    {
+      "bytes": 209,
+      "path": "execution_profiles/e1_engineering_v2/requirements.lock",
+      "sha256": "4aa6921e7b3c72935afaa182ec0b31ebd50aa2f2cf9be081d79d6eb857ede751"
+    },
+    {
+      "bytes": 377,
+      "path": "runtime/d66/authoring/d66-s2-adapter-20261101-v1/actual-artifact-identities.json",
+      "sha256": "e3c6b124b10a12b8927cba6b5ef2992c93a9470a4bdce68f86a2b145f6dcb38a"
+    },
+    {
+      "bytes": 413,
+      "path": "runtime/d66/authoring/d66-s2-adapter-20261101-v1/authoring-failures/001-source-replacement.txt",
+      "sha256": "86ed91d4ff49ebb1ed65e3a760dab1758b8a2438ae828aa16812dde2e1e34f36"
+    },
+    {
+      "bytes": 231938,
+      "path": "runtime/d66/authoring/d66-s2-adapter-20261101-v1/before-identities.json",
+      "sha256": "1a896f2fc75a71141be792f1b22db1fc13704030c874ad74900b81af4a670a79"
+    },
+    {
+      "bytes": 10289,
+      "path": "runtime/d66/authoring/d66-s2-adapter-20261101-v1/before/DEVELOPMENT.md",
+      "sha256": "8d6a9565151c6ae9de1afca4c979515e9addeca37275399150892d18e5f45d5d"
+    },
+    {
+      "bytes": 109139,
+      "path": "runtime/d66/authoring/d66-s2-adapter-20261101-v1/before/规划/路线.md",
+      "sha256": "a47c357dd8bb0f61dc9722d8c55cb91d4ee66cc2dfaa07dddd9541a456d0ad01"
+    },
+    {
+      "bytes": 1121,
+      "path": "runtime/d66/authoring/d66-s2-adapter-20261101-v1/preservation-end.json",
+      "sha256": "6cf14971fa6b900d438075b91e98abea685e1d97a480fde97dfe7b2551695573"
+    },
+    {
+      "bytes": 1690,
+      "path": "runtime/d66/authoring/d66-s2-adapter-20261101-v1/scope.json",
+      "sha256": "115e4730453678c6a9c1bb52c89702ca8cf7e200c590e7a3457bb4d520e400e7"
+    },
+    {
+      "bytes": 139,
+      "path": "runtime/d66/authoring/d66-s2-adapter-20261101-v1/user-request.txt",
+      "sha256": "68a60cd16975902eeda8d4aeb0228b22e659a194eb61e3ba5e2dd9e42721b087"
+    },
+    {
+      "bytes": 5268,
+      "path": "verification/e1_acceptance_v2/README.md",
+      "sha256": "6405905ec05852dc306424deaa23ad664dbc64694ad72328c4aff0e975f47053"
+    },
+    {
+      "bytes": 83,
+      "path": "verification/e1_acceptance_v2/__init__.py",
+      "sha256": "6e30206d99e8a6e66b0b8f1e5e0e77e77074ce5c51d6a5edcec67194af1fa1cd"
+    },
+    {
+      "bytes": 10727,
+      "path": "verification/e1_acceptance_v2/adapter.py",
+      "sha256": "b705361784cacdb72e16cf8dfbe0ec1482d62f399714204654b1591550a988bd"
+    },
+    {
+      "bytes": 9049,
+      "path": "verification/e1_acceptance_v2/case_inventory.json",
+      "sha256": "3199ae6f25348515ce0efec7c1fa81e3110408d4435f300efb276423d8ca5fae"
+    },
+    {
+      "bytes": 69166,
+      "path": "verification/e1_acceptance_v2/collect_once.py",
+      "sha256": "dd4c6ccd32b581e305d3230cf406520c0dcdb3031012a07eb7ea4bf3d3720f84"
+    },
+    {
+      "bytes": 507,
+      "path": "verification/e1_acceptance_v2/fixtures/d65-builder-inspect.provenance.json",
+      "sha256": "f5c84b232fa62dffb15617ecfbf9a0b593e70b42769a4dc0782be04ee4cdbe72"
+    },
+    {
+      "bytes": 1397,
+      "path": "verification/e1_acceptance_v2/fixtures/d65-builder-inspect.stdout.txt",
+      "sha256": "1ff66475546eab321e2c7495282a8a7931a5dc818b38d636c4d4d61a4fd4c70d"
+    },
+    {
+      "bytes": 1982,
+      "path": "verification/e1_acceptance_v2/manage.ps1",
+      "sha256": "5514f9c64655d951c2dbf5cd503987049557ff3b4fa043c5abf742e96a91f23d"
+    },
+    {
+      "bytes": 16782,
+      "path": "verification/e1_acceptance_v2/receipts.py",
+      "sha256": "3556027c843ffae05e9ebfdaecc363b1e8d8cde427e45d85667a9289cdee929c"
+    },
+    {
+      "bytes": 12422,
+      "path": "verification/e1_acceptance_v2/test_adapter.py",
+      "sha256": "1653e32732434e4a8c15091e3fa3884965bcdfc4e1bc20cb9bd6363fc182403d"
+    },
+    {
+      "bytes": 6367,
+      "path": "verification/e1_acceptance_v2/test_supervision.py",
+      "sha256": "18b584bb8f9136650871d808318716ae8630d68e9b5a1aa6a07a8b4d281eaea8"
+    },
+    {
+      "bytes": 2664,
+      "path": "交付文档/D66_S2修订交接.md",
+      "sha256": "b9cc54157daf963db648d991a172b6b813cbf3c67449eb50415763164ccc2218"
+    },
+    {
+      "bytes": 8010,
+      "path": "实施记录/D66_S2接线复核与修订记录.md",
+      "sha256": "5543eb2d84bd13f490cbca15d2445a1595614b33d5f22fc168bbcf00b7d607c2"
+    },
+    {
+      "bytes": 2447,
+      "path": "实施记录/D66_S2适配修订任务卡.md",
+      "sha256": "4dc166f6c9cea8b925e196a847742469a49ca5bd5c71d13ec94fed819c85df2c"
+    },
+    {
+      "bytes": 6736,
+      "path": "规划/冻结计划/D66_S2_adapter_binding_v1.json",
+      "sha256": "49527d8c91d2ce64ddaec98dd34de1dab95cbf090d9b087b2f63ac3dc7487728"
+    },
+    {
+      "bytes": 9162,
+      "path": "规划/冻结计划/D66_S2_static_review_v1.json",
+      "sha256": "775c404e262e5e1124aa5c2df471bc558e1ce445be8252bfcbb3329ff43d3129"
+    },
+    {
+      "bytes": 111808,
+      "path": "规划/路线.md",
+      "sha256": "8e20d42361b5b21bafe8aa101cd577645397ae86c30d69827a5bc982c73f788c"
+    }
+  ],
+  "new_method_runs_Docker_build_install_startup_or_model_calls": 0,
+  "schema": "d66-adapter-author-delivery-binding/1",
+  "source_member_bytes": 139102,
+  "source_member_count": 15,
+  "status": "source_delivery_only_wait_user_confirmation_of_actual_core_before_execution",
+  "tool_version": "0.2.0-rc1"
+}

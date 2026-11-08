@@ -1,0 +1,736 @@
+{
+  "CR_disposition_for_current_engineering": {
+    "CR-E0002-01": "accept existing B1 file origin + declared anchor coordinates for E1 engineering only; machine-readable anchor extension deferred, not implemented",
+    "CR-E0002-02": "explicit M private-memory registry plus public artifact grants/commit; cold restart full parse; persistent cache not admitted"
+  },
+  "E0002_binding_sha256": "9d20d953a3095308a4125d8756d5742406f600c2676cf4878ba329778804e62f",
+  "acceptance_inventory": {
+    "bytes": 162300,
+    "path": "规划/冻结计划/D59_E1_acceptance_inventory_v1.json",
+    "sha256": "d83037b4052eb9246f1070eeeabe8506271f4a784c3e50fb682495a150d5d0ae"
+  },
+  "baseline": "M-E1-ENV-ACCEPT/1",
+  "builder": {
+    "RUN_network": "none",
+    "additional_apt_or_dockerfile_frontend_downloads": false,
+    "create_new_builder_or_service": false,
+    "host_Docker_actual_versions_capabilities_require_G0": true,
+    "network_FOR_parent_resolution_is_not_RUN_network": true,
+    "only_existing_default_builder": true,
+    "single_build_attempt": 1
+  },
+  "current_execution_budget": 0,
+  "date": "2026-11-01",
+  "dependencies": [
+    {
+      "artifact_url": "https://files.pythonhosted.org/packages/39/d1/b95f545e9fc5001b8a78636ef942a4e4e536580caa6a99e73dd0a02e87aa/tree_sitter-0.25.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "extras_selected": [],
+      "file": "tree_sitter-0.25.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "installed_or_loaded": false,
+      "license": "MIT",
+      "local_binary_downloaded_or_verified": false,
+      "metadata_requires_dist": [
+        "sphinx~=8.1; extra == \"docs\"",
+        "sphinx-book-theme; extra == \"docs\"",
+        "tree-sitter-html>=0.23.2; extra == \"tests\"",
+        "tree-sitter-javascript>=0.23.1; extra == \"tests\"",
+        "tree-sitter-json>=0.24.8; extra == \"tests\"",
+        "tree-sitter-python>=0.23.6; extra == \"tests\"",
+        "tree-sitter-rust>=0.23.2; extra == \"tests\""
+      ],
+      "name": "tree-sitter",
+      "notice_text": {
+        "bytes": 1088,
+        "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/binding-LICENSE.txt",
+        "sha256": "1af0790543fffac99dd3bd290bf83ca963f4f8029065eb6f35638f4df863ae8e"
+      },
+      "publisher_bytes": 635418,
+      "publisher_sha256": "b43a9e4c89d4d0839de27cd4d6902d33396de700e9ff4c5ab7631f277a85ead9",
+      "requires_python": ">=3.10",
+      "version": "0.25.2"
+    },
+    {
+      "artifact_url": "https://files.pythonhosted.org/packages/5f/c4/7da74ecdcd8a398f88bd003a87c65403b5fe0e958cdd43fbd5fd4a398fcf/tree_sitter_javascript-0.25.0-cp310-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+      "extras_selected": [],
+      "file": "tree_sitter_javascript-0.25.0-cp310-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+      "installed_or_loaded": false,
+      "license": "MIT",
+      "local_binary_downloaded_or_verified": false,
+      "metadata_requires_dist": [
+        "tree-sitter~=0.24; extra == \"core\""
+      ],
+      "name": "tree-sitter-javascript",
+      "notice_text": {
+        "bytes": 1080,
+        "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/grammar-fixed-LICENSE.txt",
+        "sha256": "2e0110e07abef7c2548b26ec9d6969775617ca539a0dc8dbeeb14d6452c711d1"
+      },
+      "publisher_bytes": 99728,
+      "publisher_sha256": "9dc04ba91fc8583344e57c1f1ed5b2c97ecaaf47480011b92fbeab8dda96db75",
+      "requires_python": ">=3.10",
+      "version": "0.25.0"
+    }
+  ],
+  "dependency_policy": {
+    "mandatory_transitive_python_distributions": 0,
+    "no_Windows_wheel_fallback": true,
+    "no_additional_python_graph_yaml_sdk_db_or_vector_dependencies": true,
+    "no_automatic_resolution_or_upgrade": true,
+    "no_extras": true,
+    "no_sdist_build": true,
+    "redistribution_or_production_approval": false,
+    "separate_worker_environment_required": true,
+    "source_license_review_is_not_actual_wheel_or_OS_notice_closure": true,
+    "third_party_runtime_distributions": 2
+  },
+  "engineering_dispatch_gates": {
+    "current_host_resource_probe_performed": false,
+    "docker_data_volume_free_bytes": 2147483648,
+    "linux_worker_free_memory_bytes": 2147483648,
+    "no_automatic_global_resource_reconfiguration": true,
+    "not_capacity_guarantees": true,
+    "same_volume_total_minimum_bytes": 4294967296,
+    "windows_available_ram_bytes": 4294967296,
+    "workspace_evidence_volume_free_bytes": 2147483648
+  },
+  "exclude_whole_repository_env_runtime_secrets": true,
+  "failure_policy": "stop on first actual nonpass/unknown; preserve all received originals; later phase not_run; owned closeout only; no auto retry or source/expectation changes",
+  "frozen_E1_or_B1_edits_authorized": false,
+  "future_M_authoring_execution_budget": 0,
+  "future_M_authoring_files": [
+    "verification/e1_acceptance_v1/__init__.py",
+    "verification/e1_acceptance_v1/manage.ps1",
+    "verification/e1_acceptance_v1/collect_once.py",
+    "verification/e1_acceptance_v1/receipts.py",
+    "verification/e1_acceptance_v1/test_supervision.py",
+    "verification/e1_acceptance_v1/README.md",
+    "execution_profiles/e1_engineering_v1/Dockerfile",
+    "execution_profiles/e1_engineering_v1/requirements.lock",
+    "execution_profiles/e1_engineering_v1/profile.json",
+    "execution_profiles/e1_engineering_v1/NOTICE_SCOPE.md",
+    "实施记录/D60_E1验收工具实现与实际摘要.md",
+    "交付文档/D60_E1验收工具交接.md"
+  ],
+  "future_M_authoring_includes_test_source_methods": 8,
+  "future_authoring_scope_effective": false,
+  "future_execution_limits": {
+    "ABI_probe_containers": 1,
+    "ABI_probe_wall_seconds": 30,
+    "B1_methods": 100,
+    "B1_suites": 1,
+    "B1_wall_seconds": 300,
+    "E1_methods": 80,
+    "E1_suites": 1,
+    "E1_wall_seconds": 1200,
+    "H8_suites": 1,
+    "H8_wall_seconds": 60,
+    "automatic_wrapper_retries": 0,
+    "concurrent_jobs": 1,
+    "engine_Docker_top_level_calls": 12,
+    "future_execution_requires_new_named_approval_and_actual_tools_binding": true,
+    "internal_Docker_download_activity_must_not_be_falsely_reported_as_zero_retries": true,
+    "materialization_Docker_top_level_calls": 24,
+    "non_method_import_or_finalize_window_seconds": 15,
+    "per_method_external_wall_seconds": 5,
+    "public_Docker_top_level_calls": 12
+  },
+  "lifecycle_limits": "normal owned engineering process exit/removal only; not a special real-cancel/restart/platform or production-lifecycle acceptance",
+  "minimal_input_code_and_fixture_files": [
+    {
+      "bytes": 4534,
+      "path": "engine_protocol/__init__.py",
+      "sha256": "4246e2cfa668c0463a811e7b7e894d489d991d6c2f51c92da3224b643a9c8f50"
+    },
+    {
+      "bytes": 17070,
+      "path": "engine_protocol/artifacts.py",
+      "sha256": "c5ca4b53ad91855daeac2430975fbff9ff0fed6246306ceb0a65aeeeeb98d66f"
+    },
+    {
+      "bytes": 2355,
+      "path": "engine_protocol/bindings.py",
+      "sha256": "6ef0cc4357691dc6b5bfc37de4d3bf296a522019d06bea5c2a5a5d8be24a09e4"
+    },
+    {
+      "bytes": 5399,
+      "path": "engine_protocol/cancellation.py",
+      "sha256": "c756e13c689dff8debe73c9bcdfa9b310081b676e736e6fcda4115a8156ea6a7"
+    },
+    {
+      "bytes": 4864,
+      "path": "engine_protocol/canonical.py",
+      "sha256": "191471b45eb1dd2f5058dce59c4be05465eaf26d6b1bcc25baa24ed06964ba85"
+    },
+    {
+      "bytes": 9882,
+      "path": "engine_protocol/coverage.py",
+      "sha256": "7ab4789d0cdb5d3772195e243b6361b68e464583d90df7210e49877f802cc62f"
+    },
+    {
+      "bytes": 1199,
+      "path": "engine_protocol/errors.py",
+      "sha256": "1323690520412754d1fbf23aaa2b68bb8fdba74bbd41e460ec80a03705c49237"
+    },
+    {
+      "bytes": 10387,
+      "path": "engine_protocol/events.py",
+      "sha256": "9feb59107569e90996015f0cd37e8cbfb88ac0b3dce2141f098359517da75c4c"
+    },
+    {
+      "bytes": 12364,
+      "path": "engine_protocol/facts.py",
+      "sha256": "9a3b24b27c9f3d6d8bf743384f03cecfaa57547b02c2de3288168d6d417c7d02"
+    },
+    {
+      "bytes": 11080,
+      "path": "engine_protocol/jobs.py",
+      "sha256": "c0edf37b6cc5492a06ec4e876aace0592441c41724783096a2defe5019396e7a"
+    },
+    {
+      "bytes": 7609,
+      "path": "engine_protocol/README.md",
+      "sha256": "be2cc22b172190375531350bbcf30537a1892843a659c00a2b82023db0abea7a"
+    },
+    {
+      "bytes": 8147,
+      "path": "engine_protocol/references.py",
+      "sha256": "3f0f0685bd5ee8b7c30af56f22b0c59a3cd43b84ddf64c6250f1ad80f4c5f246"
+    },
+    {
+      "bytes": 8793,
+      "path": "engine_protocol/schema_registry.py",
+      "sha256": "9ada9bfb974d70c255dde790c0bd441d3acd99bab379b5ce8cbae2a91669fc45"
+    },
+    {
+      "bytes": 54207,
+      "path": "engine_protocol/schemas/definitions.json",
+      "sha256": "1ec274ab96657350faab86e93b00df249c7156c4a63d5d8ae1567066401b33bc"
+    },
+    {
+      "bytes": 5504,
+      "path": "engine_protocol/schemas/index.json",
+      "sha256": "9abb3c14de4101580f53eb106338a17251c769402e9f87c4c6725b7ebef9b157"
+    },
+    {
+      "bytes": 1247,
+      "path": "engine_protocol/schemas/README.md",
+      "sha256": "7d0617ed6d18d4458a80008c3c8d3c372e5f07c7eb73aa4e19f34b09a5199f18"
+    },
+    {
+      "bytes": 15291,
+      "path": "engine_protocol/sources.py",
+      "sha256": "067c9b26791c90753a0a877eb7c743f53cf5e593c8ea11a46975283f005c8f82"
+    },
+    {
+      "bytes": 1394,
+      "path": "engine_protocol/versions.py",
+      "sha256": "407133849252ba803b702073ee7f8143f07aaf93eb404144b9ceba138c993f74"
+    },
+    {
+      "bytes": 94,
+      "path": "verification/engine_protocol_v2/__init__.py",
+      "sha256": "d0bf0428911c24286c1448dd3fb4b39a1dc1728db75c809bde9ce8d58c9b52f2"
+    },
+    {
+      "bytes": 12600,
+      "path": "verification/engine_protocol_v2/case-inventory.json",
+      "sha256": "4995fb032a398eb6288ec5843f87499d12a49f42f5a51826ab8df88a72244752"
+    },
+    {
+      "bytes": 1148,
+      "path": "verification/engine_protocol_v2/fixtures/authority.json",
+      "sha256": "627e4d09929628dec2f86cb5844bb199811e79597992e2d119febbcd6db660fd"
+    },
+    {
+      "bytes": 3699,
+      "path": "verification/engine_protocol_v2/fixtures/bundle_members/out/j.s.fixture/a.s.fixture/coverage.json",
+      "sha256": "d1a9082de4e706ffac232a2eb28b975e2f6ea727ab2048b69af43bb10d03cd01"
+    },
+    {
+      "bytes": 403,
+      "path": "verification/engine_protocol_v2/fixtures/bundle_members/out/j.s.fixture/a.s.fixture/diagnostic.directory.json",
+      "sha256": "9e7e4b95c23c58e1da7bc352959ef66670db32715f7bec09f9a910cbf2ba8609"
+    },
+    {
+      "bytes": 2046,
+      "path": "verification/engine_protocol_v2/fixtures/bundle_members/out/j.s.fixture/a.s.fixture/edge.00000.jsonl",
+      "sha256": "499bddcf040c4a133b29188690fc832eaa674ba5195900c832f8b530e4392e99"
+    },
+    {
+      "bytes": 656,
+      "path": "verification/engine_protocol_v2/fixtures/bundle_members/out/j.s.fixture/a.s.fixture/edge.directory.json",
+      "sha256": "bb986b08f395b9ed4803d954b4e8f76dff8856e9b85ad9a54a2ae5764563c09d"
+    },
+    {
+      "bytes": 4080,
+      "path": "verification/engine_protocol_v2/fixtures/bundle_members/out/j.s.fixture/a.s.fixture/header.json",
+      "sha256": "fea0fd836afd4773b546b250378e581c19b0bb56498e6e2b164c027c0a96cf40"
+    },
+    {
+      "bytes": 412,
+      "path": "verification/engine_protocol_v2/fixtures/bundle_members/out/j.s.fixture/a.s.fixture/index.00000.jsonl",
+      "sha256": "e9ffd82735da2bae4e21d926e0e17d7a785bfdaa7cfec2cba7a8015b8a9cba87"
+    },
+    {
+      "bytes": 653,
+      "path": "verification/engine_protocol_v2/fixtures/bundle_members/out/j.s.fixture/a.s.fixture/index.directory.json",
+      "sha256": "00e00771d5d52e4317e3ab4311378c7d4aca7622e0bf9439a29276b4e48d7893"
+    },
+    {
+      "bytes": 1780,
+      "path": "verification/engine_protocol_v2/fixtures/bundle_members/out/j.s.fixture/a.s.fixture/node.00000.jsonl",
+      "sha256": "397427b414ed83d9d2f48b2bc00d5a40fbff7194a4c7987602cc56f17fd7b822"
+    },
+    {
+      "bytes": 643,
+      "path": "verification/engine_protocol_v2/fixtures/bundle_members/out/j.s.fixture/a.s.fixture/node.directory.json",
+      "sha256": "e7b9c3974e91b37d02496a5da4600e40c5220921bac3a8b7c110c49031ab5fbb"
+    },
+    {
+      "bytes": 6519,
+      "path": "verification/engine_protocol_v2/fixtures/bundle_members/out/j.s.fixture/a.s.fixture/result.json",
+      "sha256": "70468e1df22c5469ab31d70c7403cde08299f14e8703ad44472bfab3b622f1f8"
+    },
+    {
+      "bytes": 386,
+      "path": "verification/engine_protocol_v2/fixtures/cancel-request.json",
+      "sha256": "deb124277a720df13883f26f0bb2ef961b2fe976d8825e55d95b76a451a7258f"
+    },
+    {
+      "bytes": 2678,
+      "path": "verification/engine_protocol_v2/fixtures/canonical-vectors.json",
+      "sha256": "d95e2a9c801d53f3cdc6a9ec9a9d53e844c5d838102d0f53d8e2956c35d9e3dd"
+    },
+    {
+      "bytes": 10428,
+      "path": "verification/engine_protocol_v2/fixtures/coordinate-input.json",
+      "sha256": "9fcb9004657596c2ee46b89bb975886be445c9d4cd71fbaa103e75694bccddc6"
+    },
+    {
+      "bytes": 3380,
+      "path": "verification/engine_protocol_v2/fixtures/fixture-index.json",
+      "sha256": "e99a2d2a1bbada862068109bf7823f66ed9ae9aa831f8ce5ae00bca6b1bc8c96"
+    },
+    {
+      "bytes": 38592,
+      "path": "verification/engine_protocol_v2/fixtures/golden-projection.json",
+      "sha256": "c0c93f213d8498f25d52922398b2fd322b6199200f62e638e60c30c64bfd903e"
+    },
+    {
+      "bytes": 81,
+      "path": "verification/engine_protocol_v2/fixtures/identities/fixture.engine.txt",
+      "sha256": "2b953516ea0b8b6751e39f899f14c9d87e13167b5fd1724ad619f68344fd39c9"
+    },
+    {
+      "bytes": 82,
+      "path": "verification/engine_protocol_v2/fixtures/identities/fixture.license.txt",
+      "sha256": "4e5c86e4ef56b3cbcc8801f0184b5c90537f62134dc1fe5da4c598fb49455abe"
+    },
+    {
+      "bytes": 81,
+      "path": "verification/engine_protocol_v2/fixtures/identities/fixture.python.txt",
+      "sha256": "2f78e53d9bec4dc92bd9ee5319eee21a3a28d269581fc82cbdd07ea1bedc0288"
+    },
+    {
+      "bytes": 10180,
+      "path": "verification/engine_protocol_v2/fixtures/index-input.json",
+      "sha256": "4ee9aeabf6e043a0f779a11ec2c5a10014fee0c71e0b48aff847bc56a9c9fc3c"
+    },
+    {
+      "bytes": 16313,
+      "path": "verification/engine_protocol_v2/fixtures/normal-events.jsonl",
+      "sha256": "549811710e77a0c2ec9b2f75a7fe8bfed038ed08e2ad5b5673d9617b2164a7fe"
+    },
+    {
+      "bytes": 1676,
+      "path": "verification/engine_protocol_v2/fixtures/source-vectors.json",
+      "sha256": "dad6d7c53869dfccb1ffee5752d4dedb737bc0069a8287b4b2b94348426fd093"
+    },
+    {
+      "bytes": 24,
+      "path": "verification/engine_protocol_v2/fixtures/sources/coordinates.py",
+      "sha256": "559dc2fc8136af5a39f14cd7a485d5c33562305c8fe60af77bf7194e0a65fa2b"
+    },
+    {
+      "bytes": 6,
+      "path": "verification/engine_protocol_v2/fixtures/sources/sample.py",
+      "sha256": "9e26bf369911c45c243c684147b23fc9e1dcfcf257d299a1c632016a6fcd33f4"
+    },
+    {
+      "bytes": 2685,
+      "path": "verification/engine_protocol_v2/README.md",
+      "sha256": "9f71a8623034284467722b8ee12ee0ff188e847b0a82a818faa3080ba6714655"
+    },
+    {
+      "bytes": 6760,
+      "path": "verification/engine_protocol_v2/support.py",
+      "sha256": "e7fd715496d2a8ab8eee3f7a2ce3117628a5f921f7f6f742b9ecffb2fc87e16c"
+    },
+    {
+      "bytes": 30136,
+      "path": "verification/engine_protocol_v2/test_b1_contract.py",
+      "sha256": "8eafe349d36c328df7e3593dd944049c51fc0a4ad002f5ba1f2bdadd1d0f9737"
+    },
+    {
+      "bytes": 9601,
+      "path": "security_engine/README.md",
+      "sha256": "2611f0df829219d16ebe2932cd3126b148c3bbcf9420196289d015e82eb0d0cc"
+    },
+    {
+      "bytes": 21260,
+      "path": "security_engine/THIRD_PARTY_NOTICES.md",
+      "sha256": "6aaaf37f2a432e24aa671c92e3b42607440ea79eba3aa0e4670a03a60cfc4bc5"
+    },
+    {
+      "bytes": 207,
+      "path": "security_engine/__init__.py",
+      "sha256": "2319681352f4aea5034cefbdf875b6a63e7e4dd967cd5a5b51bf57a76839eb32"
+    },
+    {
+      "bytes": 12252,
+      "path": "security_engine/artifacts.py",
+      "sha256": "6164508a31d4b570dd75648a06c1bec62bb11fb1490e15221c1aa85829706cf8"
+    },
+    {
+      "bytes": 10451,
+      "path": "security_engine/boundary.py",
+      "sha256": "ca888104c18b71b5f04ab4dc2d370d25f4f2eddddb649c843c480caa3e2a20c9"
+    },
+    {
+      "bytes": 83,
+      "path": "security_engine/frontends/__init__.py",
+      "sha256": "529c960d908a2354a07fbd32da5a9163f0f67e158db6623d17e55e5f9692266e"
+    },
+    {
+      "bytes": 1817,
+      "path": "security_engine/frontends/base.py",
+      "sha256": "6fe02626842ace7a2e1c05ce558701e7e6e3ab6aebe2b879202d7c11f400b10d"
+    },
+    {
+      "bytes": 20542,
+      "path": "security_engine/frontends/javascript.py",
+      "sha256": "95bb82b2d8b027a05598a4c8be08ea86b67c9266ecff9bf8dd68333ed9af2988"
+    },
+    {
+      "bytes": 10792,
+      "path": "security_engine/frontends/python.py",
+      "sha256": "b5ae7c949497dc313b3a72071b92ab64eb081b8417dfb81775417078ac5771e7"
+    },
+    {
+      "bytes": 83,
+      "path": "security_engine/index/__init__.py",
+      "sha256": "2c13b64e707df397fe8789d3fdf4b36edc19cd840f29fd50be788f03da987872"
+    },
+    {
+      "bytes": 7448,
+      "path": "security_engine/index/dependencies.py",
+      "sha256": "5aaa220821c9175ea3c4ee9e32f05a2ee416eed9f65b5ad0037822d680bbfe8e"
+    },
+    {
+      "bytes": 14337,
+      "path": "security_engine/index/project.py",
+      "sha256": "5bdd45239be9529fdc75abe8bfec67bdb41de111798539388774625b4f05fc8b"
+    },
+    {
+      "bytes": 81,
+      "path": "security_engine/ir/__init__.py",
+      "sha256": "b89717092f7776e2349f4099ee647c331524c0f95d878183e31ecae9e2a618eb"
+    },
+    {
+      "bytes": 5852,
+      "path": "security_engine/ir/syntax.py",
+      "sha256": "c4c82fe05f8908c336e7176a57ca578d88d689ab64bef1d0d204bb9ee50219b7"
+    },
+    {
+      "bytes": 5622,
+      "path": "security_engine/limits.py",
+      "sha256": "ff9cf5d31a91c0cee9f2880d09d9686846ad6aa46964d5ffab2d322b3b70f525"
+    },
+    {
+      "bytes": 4485,
+      "path": "security_engine/source.py",
+      "sha256": "7bb26dcde09ee03a4c2f5793bc4d2f27ba24cc08545944be4c16336bcccb098f"
+    },
+    {
+      "bytes": 1022,
+      "path": "security_engine/versions.py",
+      "sha256": "14eaf3dc5e8003eba64084c960a56748a9b31dfa79beda0794ac9d919e39d8d3"
+    },
+    {
+      "bytes": 15588,
+      "path": "security_engine/worker.py",
+      "sha256": "f79a40c9b462d768ab0d032efad6737a9444fe50b11303e88cd0a738fb9fec15"
+    },
+    {
+      "bytes": 3711,
+      "path": "verification/security_engine_v2/README.md",
+      "sha256": "1affe1ca19654c1404303966f4c1cac9015883141418bf3285ad311c3f4f8a31"
+    },
+    {
+      "bytes": 89,
+      "path": "verification/security_engine_v2/__init__.py",
+      "sha256": "737364ff00a438533a9c74c1eed7cfcf22a48cdebd2453326c9828235494300a"
+    },
+    {
+      "bytes": 2584,
+      "path": "verification/security_engine_v2/fixtures/README.md",
+      "sha256": "b11ba327e07bb67624b033d85d205d6bd51b66357c02866d6a56ef37854fb12e"
+    },
+    {
+      "bytes": 87000,
+      "path": "verification/security_engine_v2/fixtures/cases.json",
+      "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+    },
+    {
+      "bytes": 26518,
+      "path": "verification/security_engine_v2/fixtures/expectations.json",
+      "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+    },
+    {
+      "bytes": 1156,
+      "path": "verification/security_engine_v2/fixtures/fixture-index.json",
+      "sha256": "015cb90afa61d806e9cae3eb52550ed6e57fcb50154828e50a79f0720a8086e9"
+    },
+    {
+      "bytes": 15564,
+      "path": "verification/security_engine_v2/support.py",
+      "sha256": "60f70a406e36641f602222e449f4fe51b7a6648dc81bd13b046a9ba1a2196648"
+    },
+    {
+      "bytes": 9042,
+      "path": "verification/security_engine_v2/test_boundary.py",
+      "sha256": "beb8a4db31fac4efd6a4cd153af4e6eb2c063307765ce13983098eed719ec8da"
+    },
+    {
+      "bytes": 8136,
+      "path": "verification/security_engine_v2/test_frontends.py",
+      "sha256": "8625423be8283f79a046d327ed61dc577fe78d1f69238f37cc8244101e7d1dc1"
+    },
+    {
+      "bytes": 9507,
+      "path": "verification/security_engine_v2/test_index.py",
+      "sha256": "2533fa0fa60659bb2b732432463c2aef2e9dfbe5a33f25c2e240568ff6ee2ce5"
+    },
+    {
+      "bytes": 7106,
+      "path": "verification/security_engine_v2/test_sources.py",
+      "sha256": "68d44e133702cc245ff2c7dfea6dedd8538c6c18870b0c1886b83f3678806fbe"
+    }
+  ],
+  "minimal_input_count": 76,
+  "new_artifact_budgets": {
+    "declared_base_compressed_layer_bytes": 45269741,
+    "evidence_bytes": 536870912,
+    "history_deletion_prune_migration_compression_authorized": false,
+    "host_public_download_bytes": 134217728,
+    "new_materialization_directory_bytes": 2147483648,
+    "publisher_wheel_bytes": 735146,
+    "saved_worker_archive_bytes": 1073741824
+  },
+  "no_target_apps_AI_active_network_checks_or_E2_code": true,
+  "parallel_E_preparation": {
+    "E1_verification_need_not_block_design": true,
+    "E2_code_or_execution_approval": false,
+    "only_two_new_markdown_files": [
+      "实施记录/引擎窗口/E0003_E2语义分析设计.md",
+      "实施记录/引擎窗口/E0003_E2增量文件与接口提案.md"
+    ],
+    "task": {
+      "bytes": 7453,
+      "path": "交付文档/D59_E2准备任务说明.md",
+      "sha256": "13d3ee2d7c68361cc3c98703aab22df3945bff740cabf99c8fc54f85f53ba6f1"
+    }
+  },
+  "phases": [
+    {
+      "id": "S0",
+      "status": "preparation_only"
+    },
+    {
+      "files": 12,
+      "id": "S1",
+      "kind": "author_only",
+      "status": "not_authorized_or_authored"
+    },
+    {
+      "id": "S2",
+      "kind": "H8_preflight_acquire_build_attest_ABI",
+      "status": "not_authorized_or_executed"
+    },
+    {
+      "id": "S3",
+      "kind": "public100",
+      "status": "not_authorized_or_executed"
+    },
+    {
+      "id": "S4",
+      "kind": "engine80_after_same_worker_public100_pass",
+      "status": "not_authorized_or_executed"
+    }
+  ],
+  "resources_from_D58": {
+    "M_exit_observation_deadline_ms": 10000,
+    "M_hard_stop_deadline_ms": 5000,
+    "M_supervision_required": [
+      "nonroot numeric UID/GID 65532",
+      "read-only container root",
+      "network none",
+      "no Docker socket/keys/DB/provider/host home mount",
+      "capabilities dropped/no-new-privileges",
+      "whole-worker memory/CPU/PID limits (64 PIDs)",
+      "per-file native-call timeout and owned hard stop",
+      "durable staging/commit/restart/real exit ownership"
+    ],
+    "automatic_retries": 0,
+    "baseline": "E1-D58/1",
+    "cancel_poll_ms": 100,
+    "client_date": "2026-11-01",
+    "concurrent_jobs": 1,
+    "cooperative_cancel_grace_ms": 2000,
+    "cpu_millis": 2000,
+    "cpu_unit_definition": "1000 = one CPU core quota, not accumulated CPU milliseconds; M profile mapping must preserve meaning",
+    "current_execution_budget": 0,
+    "enforcement_status": "specified only; no supervisor deployed or tested this round",
+    "exceeding_limit": "use exact existing B1 failed/partial/not_run/unsupported/excluded semantics and reason; never fake complete or remove population; no auto retry; if unresponsive M owns exit/unknown responsibility",
+    "future_profile_requires_separate_materialization_and_run_approval": true,
+    "host_memory_disk_or_services_probed": false,
+    "max_control_object_bytes": 1048576,
+    "max_control_stream_bytes": 8388608,
+    "max_edges": 1000000,
+    "max_evidence_bytes": 536870912,
+    "max_file_bytes": 2097152,
+    "max_files": 5000,
+    "max_json_depth": 32,
+    "max_list_artifact_bytes": 16777216,
+    "max_members": 4096,
+    "max_nodes": 500000,
+    "max_page_bytes": 1048576,
+    "max_private_walk_depth": 256,
+    "max_record_or_event_bytes_including_LF": 65536,
+    "max_records_per_page": 2000,
+    "max_source_bytes": 104857600,
+    "max_stderr_bytes": 1048576,
+    "max_text_bytes": 16384,
+    "minimum_free_evidence_volume_bytes": 2147483648,
+    "model_requests": 0,
+    "native_trees_in_memory_at_once": 1,
+    "network_requests": 0,
+    "parse_time_ms": 5000,
+    "parse_time_scope": "per file parse plus frontend mapping; M must supply hard isolation/timeout for blocking native calls",
+    "private_worklist_checkpoint_every_items": 1000,
+    "schema": "d58-e1-resource-plan/v1",
+    "scratch_bytes": 134217728,
+    "space_insufficient": "do not delete history or raise quota; report capacity plan for approval",
+    "wall_time_ms": 1200000,
+    "worker_memory_bytes": 1073741824,
+    "worker_memory_scope": "whole owned worker process group including native parser; not a WSL/host setting",
+    "writable_runtime_roots": "M-provided owned staging output and bounded scratch only, not entire workspace; E receives bounded reader/sink"
+  },
+  "schema": "d59-e1-environment-acceptance-plan/1",
+  "source_references": [
+    {
+      "bytes": 18187,
+      "path": "规划/冻结计划/D56_B1_public_package_binding_v1.json",
+      "sha256": "a322a6b514f1678fb6167dca39d2bc5045314389f706d18b471aef8bcf6aedc7"
+    },
+    {
+      "bytes": 23804,
+      "path": "规划/冻结计划/D57_B1_public_package_acceptance_binding_v1.json",
+      "sha256": "07bd6b57c9bcba0774aae79092b5b133e381d1d2e71025c8c9700e9fd32e5249"
+    },
+    {
+      "bytes": 10559,
+      "path": "规划/冻结计划/D58_E1_preparation_binding_v1.json",
+      "sha256": "eeb01e22b9c5425803d306309783575eaf44fcc33b8763eddd8436a6c3e7002f"
+    },
+    {
+      "bytes": 9041,
+      "path": "规划/冻结计划/D58_E1_dependencies_v1.json",
+      "sha256": "957096e20d136bf9dce8b1f6dccae38e5992f9d3f7e1278c9ad136a41ae023a2"
+    },
+    {
+      "bytes": 2616,
+      "path": "规划/冻结计划/D58_E1_resources_v1.json",
+      "sha256": "20e5e01783de95b86531de6052cacd777064f1508c368b1182fbbec20b655f0d"
+    },
+    {
+      "bytes": 27945,
+      "path": "规划/冻结计划/D58_E1_case_plan_v1.json",
+      "sha256": "89ac1c42a3e5cd470037638b66b785f96ac634c01285f395cb04b3dd33653ae3"
+    },
+    {
+      "bytes": 13740,
+      "path": "交付文档/引擎窗口/E0002_E1交接.md",
+      "sha256": "1c2875199c45b8aefd2f550aea25ceaabf2df285c2523e5b9f8e524b61372e51"
+    },
+    {
+      "bytes": 17381,
+      "path": "实施记录/引擎窗口/E0002_E1实现与实际摘要.md",
+      "sha256": "eb513c176f9f616db57ffe71abdc9b0e82e772fed19fd4cc961fb0bfbc477dc5"
+    }
+  ],
+  "status": "preparation_frozen_no_install_build_import_test_service_or_model",
+  "target": {
+    "arch": "amd64",
+    "base": {
+      "CPython_source_LICENSE": {
+        "bytes": 13936,
+        "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/cpython-tag-LICENSE.txt",
+        "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+      },
+      "D57_existing_env_not_modified_or_approved_as_new_worker": true,
+      "base_amd64_manifest_digest": "sha256:623674a14ef93d052bb9b0de4dbf5f28eb578a35263838941cc8aa43213c1487",
+      "base_config_digest": "sha256:37ccb536022bb36c4570856b55ebfa85bf07827e3c2fa3eba37f0dac62eebc05",
+      "base_config_metadata": {
+        "bytes": 5684,
+        "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/python-amd64-config.json",
+        "sha256": "37ccb536022bb36c4570856b55ebfa85bf07827e3c2fa3eba37f0dac62eebc05"
+      },
+      "base_index_digest": "sha256:e697c81897302a4c4333bade000d98038fbb21eb064f8ee1fd42d02ebcd9d337",
+      "base_manifest_metadata": {
+        "bytes": 1752,
+        "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/python-amd64-manifest.json",
+        "sha256": "623674a14ef93d052bb9b0de4dbf5f28eb578a35263838941cc8aa43213c1487"
+      },
+      "config_metadata_hash_matches_declared_digest": true,
+      "final_custom_worker_digest": null,
+      "final_custom_worker_status": "not built; M must freeze actual recipe/code/wheel notices/SBOM/digest after separately authorized materialization, before running engine tests",
+      "image_layers_not_downloaded_or_verified": true,
+      "license": "Python Software Foundation License Version 2 plus retained historical/incorporated component notices",
+      "lineage": "Docker Official Image python:3.12.16-slim-bookworm",
+      "manifest_metadata_hash_matches_declared_digest": true,
+      "platform": "linux/amd64",
+      "python": "CPython 3.12.16",
+      "python_syntax_target": "3.8-3.12 via explicit feature_version, best-effort grammar only; not old-version runtime compatibility",
+      "release_url": "https://www.python.org/downloads/release/python-31216/",
+      "source_archive_name": "Python-3.12.16.tar.xz",
+      "source_archive_publisher_sha256": "b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c",
+      "source_archive_url": "https://www.python.org/ftp/python/3.12.16/Python-3.12.16.tar.xz"
+    },
+    "implementation": "CPython",
+    "installed_host_docker_version": null,
+    "new_worker_actual_binding": null,
+    "os": "linux",
+    "python": "3.12.16",
+    "worker_registry_repo_digest": null
+  },
+  "work_root": "C:/Users/hegua/Documents/ChatGPT/测试/",
+  "worker_identity_method": {
+    "fields": [
+      "source_file_set_sha256",
+      "recipe_ref",
+      "lock_ref",
+      "actual_wheel_refs",
+      "actual_notice_component_inventory_refs",
+      "build_metadata_ref",
+      "actual_local_image_id",
+      "actual_config_ref",
+      "saved_docker_archive_ref",
+      "actual_archive_manifest_ref",
+      "actual_layer_member_refs"
+    ],
+    "kind": "local_docker_archive_and_actual_config_binding",
+    "official_distribution_export_not_in_scope": true,
+    "registry_RepoDigest_and_OCI_manifest_digest_not_invented": true
+  }
+}

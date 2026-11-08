@@ -1,0 +1,23 @@
+{
+  "schema": "security-engine-evaluation-library/1",
+  "records": [
+    {
+      "workspace": "5f32a1881c97b9a2c8bde43261c948ac6419941cceb60df9f9c29a6ebf85dff0",
+      "path": "runtime/d118/independent-materials-20261105-v1/dataset-public.json",
+      "bytes": 1073,
+      "sha256": "64b64ebb00d00b08af606feb00d32c898ea3b5aacba2c9118d53b0f7c9dcc520"
+    },
+    {
+      "workspace": "5f32a1881c97b9a2c8bde43261c948ac6419941cceb60df9f9c29a6ebf85dff0",
+      "bytes": 769,
+      "path": "runtime/d134/holdout-private/breakableflask/dataset-public.json",
+      "sha256": "e3afec70df359053c435aaebc65116059417ca247bf56b4717eded86cdfc009b"
+    },
+    {
+      "workspace": "5f32a1881c97b9a2c8bde43261c948ac6419941cceb60df9f9c29a6ebf85dff0",
+      "bytes": 754,
+      "path": "runtime/d134/holdout-private/dvna/dataset-public.json",
+      "sha256": "152e37a5348c70e74b47b25eb11e1a878c58c7e764330d85d0d0fd3b866ca2f0"
+    }
+  ]
+}

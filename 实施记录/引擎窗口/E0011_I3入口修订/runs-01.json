@@ -1,0 +1,28 @@
+[
+  {
+    "log": "unit-before-01.log",
+    "exit_code": 1,
+    "timeout_seconds": 30,
+    "command": [
+      "C:\\Users\\hegua\\Documents\\ChatGPT\\测试\\env\\d2\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "-c",
+      "import sys;sys.path[:0]=['src','tests'];import importlib.util;import verification.security_engine_v2.e0007.support as s;spec=importlib.util.spec_from_file_location('security_engine.rules._parent_e0011', '实施记录/引擎窗口/E0011_I3入口修订/before/src/security_engine/rules/bindings.py');m=importlib.util.module_from_spec(spec);sys.modules[spec.name]=m;spec.loader.exec_module(m);s.ModelBindings=m.ModelBindings;import unittest;unittest.main(module=None,argv=['unittest','verification.security_engine_v2.e0011.test_python_route_namespace','-v'])"
+    ]
+  },
+  {
+    "log": "unit-after-01.log",
+    "exit_code": 0,
+    "timeout_seconds": 30,
+    "command": [
+      "C:\\Users\\hegua\\Documents\\ChatGPT\\测试\\env\\d2\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "-c",
+      "import sys;sys.path[:0]=['src','tests'];import unittest;unittest.main(module=None,argv=['unittest','discover','-s','tests/verification/security_engine_v2/e0011','-t','tests','-v'])"
+    ]
+  }
+]

@@ -1,0 +1,108 @@
+{
+  "base_image": "python@sha256:623674a14ef93d052bb9b0de4dbf5f28eb578a35263838941cc8aa43213c1487",
+  "d59_sha256": "432b459ea21279d937c9d914f4476fb56ace1be3bb2e41124ff831e91c717b70",
+  "distribution_or_production_approval": false,
+  "docker_selection": {
+    "builder_name": "desktop-linux",
+    "context_name": "desktop-linux",
+    "driver": "docker",
+    "engine_endpoint": "npipe:////./pipe/dockerDesktopLinuxEngine",
+    "node_endpoint": "desktop-linux",
+    "node_name": "desktop-linux",
+    "node_status": "running",
+    "text_format": "buildx-inspect-text/1"
+  },
+  "host": {
+    "backend": "existing_local_Docker_Desktop_WSL2",
+    "docker_volume_free_bytes": 2147483648,
+    "evidence_free_bytes": 2147483648,
+    "minimum_linux_mem_available": 2147483648,
+    "minimum_windows_available_ram": 4294967296,
+    "os": "Windows",
+    "python": [
+      3,
+      12,
+      3
+    ],
+    "required_running_distribution": "docker-desktop",
+    "requires_real_user_environment": true,
+    "same_volume_free_bytes": 4294967296
+  },
+  "limits": {
+    "accepted_compressed_input_payload_bytes": 134217728,
+    "automatic_retries": 0,
+    "evidence_bytes": 536870912,
+    "evidence_members": 4096,
+    "exit_observation_seconds": 10,
+    "hard_stop_seconds": 5,
+    "image_archive_bytes": 1073741824,
+    "materialized_directory_bytes": 2147483648,
+    "method_seconds": 5,
+    "nonmethod_seconds": 15,
+    "record_bytes": 65536,
+    "soft_stop_seconds": 2,
+    "stderr_bytes": 1048576,
+    "stdout_bytes": 8388608
+  },
+  "phase_limits": {
+    "Adapter32": {
+      "docker_calls": 0,
+      "methods": 32,
+      "wall_seconds": 120
+    },
+    "Engine80": {
+      "docker_calls": 12,
+      "wall_seconds": 1200
+    },
+    "Materialize": {
+      "docker_calls": 24,
+      "wall_seconds": 1200
+    },
+    "Public100": {
+      "docker_calls": 12,
+      "wall_seconds": 300
+    },
+    "abi": {
+      "methods": 0,
+      "wall_seconds": 30
+    },
+    "harness8": {
+      "methods": 8,
+      "wall_seconds": 60
+    }
+  },
+  "roots": {
+    "approval": "runtime/e1_acceptance_v13/approvals",
+    "runtime": "runtime/e1_acceptance_v13",
+    "worker_output": "/evidence",
+    "worker_project": "/opt/project",
+    "worker_vendor": "/opt/vendor"
+  },
+  "schema": "e1-engineering-profile/2",
+  "target_startup_or_platform_activation": false,
+  "version": "0.2.9-rc1",
+  "worker": {
+    "architecture": "amd64",
+    "cap_drop": [
+      "ALL"
+    ],
+    "cpu_nanos": 2000000000,
+    "extra_mounts": [],
+    "gid": 65532,
+    "memory_bytes": 1073741824,
+    "memory_swap_bytes": 1073741824,
+    "network": "none",
+    "no_new_privileges": true,
+    "os": "linux",
+    "pids": 64,
+    "published_ports": [],
+    "python": [
+      3,
+      12,
+      16
+    ],
+    "read_only_root": true,
+    "scratch_bytes": 134217728,
+    "uid": 65532
+  }
+}

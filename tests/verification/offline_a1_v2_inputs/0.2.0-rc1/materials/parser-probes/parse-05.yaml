@@ -1,0 +1,317 @@
+rules:
+- id: PY.SQL.REQUEST-TO-EXEC-002
+  languages:
+  - python
+  message: 请求来源数据可能进入SQLite SQL文本；源码候选，必须复核数据流及数据库接收者，不是运行确认。
+  metadata:
+    confidence: LOW
+    cwe:
+    - CWE-89
+    license: Apache-2.0
+    model_version: python-sql-flow/0.1.0-rc1
+    validation: written-not-executed
+  mode: taint
+  options:
+    taint_assume_safe_functions: true
+    taint_only_propagate_through_assignments: true
+  pattern-propagators:
+  - from: $LEFT
+    pattern: $TO = $LEFT + $RIGHT
+    to: $TO
+  - from: $RIGHT
+    pattern: $TO = $LEFT + $RIGHT
+    to: $TO
+  - from: $LEFT
+    pattern: $TO = $LEFT % $RIGHT
+    to: $TO
+  - from: $RIGHT
+    pattern: $TO = $LEFT % $RIGHT
+    to: $TO
+  - from: $FROM
+    pattern: $TO = f"...{$FROM}..."
+    to: $TO
+  - from: $FROM
+    pattern: $TO = $FMT.format(..., $FROM, ...)
+    to: $TO
+  - from: $FROM
+    pattern: $TO = urllib.parse.unquote_plus($FROM, ...)
+    to: $TO
+  pattern-sinks:
+  - exact: true
+    patterns:
+    - pattern-inside: '$CON = sqlite3.connect(...)
+
+        ...
+
+        $CUR = $CON.cursor(...)
+
+        ...'
+    - pattern: $CUR.execute($SQL, ...)
+    - focus-metavariable: $SQL
+  - exact: true
+    patterns:
+    - pattern-inside: '$CON = sqlite3.connect(...)
+
+        ...
+
+        $CUR = $CON.cursor(...)
+
+        ...'
+    - pattern: $CUR.executemany($SQL, ...)
+    - focus-metavariable: $SQL
+  - exact: true
+    patterns:
+    - pattern-inside: '$CON = sqlite3.connect(...)
+
+        ...
+
+        $CUR = $CON.cursor(...)
+
+        ...'
+    - pattern: $CUR.executescript($SQL, ...)
+    - focus-metavariable: $SQL
+  - exact: true
+    patterns:
+    - pattern-inside: '$CON = helpers.db_sqlite.get_connection()
+
+        ...
+
+        $CUR = $CON.cursor(...)
+
+        ...'
+    - pattern: $CUR.execute($SQL, ...)
+    - focus-metavariable: $SQL
+  - exact: true
+    patterns:
+    - pattern-inside: '$CON = helpers.db_sqlite.get_connection()
+
+        ...
+
+        $CUR = $CON.cursor(...)
+
+        ...'
+    - pattern: $CUR.executemany($SQL, ...)
+    - focus-metavariable: $SQL
+  - exact: true
+    patterns:
+    - pattern-inside: '$CON = helpers.db_sqlite.get_connection()
+
+        ...
+
+        $CUR = $CON.cursor(...)
+
+        ...'
+    - pattern: $CUR.executescript($SQL, ...)
+    - focus-metavariable: $SQL
+  pattern-sources:
+  - exact: true
+    pattern: flask.request.form.get(...)
+  - exact: true
+    pattern: flask.request.form.getlist(...)
+  - exact: true
+    pattern: flask.request.args.get(...)
+  - exact: true
+    pattern: flask.request.args.getlist(...)
+  - exact: true
+    pattern: flask.request.cookies.get(...)
+  - exact: true
+    pattern: flask.request.cookies.getlist(...)
+  - exact: true
+    pattern: flask.request.form[$KEY]
+  - exact: true
+    pattern: flask.request.args[$KEY]
+  - exact: true
+    pattern: flask.request.cookies[$KEY]
+  severity: WARNING
+- id: PY.SQL.MODELED-FLOW-003
+  languages:
+  - python
+  message: 请求来源数据可能进入SQLite SQL文本；源码候选，必须复核数据流及数据库接收者，不是运行确认。
+  metadata:
+    confidence: LOW
+    cwe:
+    - CWE-89
+    license: Apache-2.0
+    model_version: python-sql-flow/0.1.0-rc1
+    validation: written-not-executed
+  mode: taint
+  options:
+    taint_assume_safe_functions: true
+    taint_only_propagate_through_assignments: true
+  pattern-propagators:
+  - from: $LEFT
+    pattern: $TO = $LEFT + $RIGHT
+    to: $TO
+  - from: $RIGHT
+    pattern: $TO = $LEFT + $RIGHT
+    to: $TO
+  - from: $LEFT
+    pattern: $TO = $LEFT % $RIGHT
+    to: $TO
+  - from: $RIGHT
+    pattern: $TO = $LEFT % $RIGHT
+    to: $TO
+  - from: $FROM
+    pattern: $TO = f"...{$FROM}..."
+    to: $TO
+  - from: $FROM
+    pattern: $TO = $FMT.format(..., $FROM, ...)
+    to: $TO
+  - from: $FROM
+    pattern: $TO = urllib.parse.unquote_plus($FROM, ...)
+    to: $TO
+  - from: $FROM
+    patterns:
+    - pattern: '$M = {}
+
+        ...
+
+        $M[$K] = $FROM
+
+        ...
+
+        $TO = $M[$K]'
+    - pattern-not-inside: '$M = {}
+
+        ...
+
+        $M[$K] = $FROM
+
+        ...
+
+        $M[$K] = $OTHER
+
+        ...
+
+        $TO = $M[$K]'
+    to: $TO
+  - from: $FROM
+    patterns:
+    - pattern: '$M = configparser.ConfigParser(...)
+
+        ...
+
+        $M.set($S, $K, $FROM)
+
+        ...
+
+        $TO = $M.get($S, $K)'
+    - pattern-not-inside: '$M = configparser.ConfigParser(...)
+
+        ...
+
+        $M.set($S, $K, $FROM)
+
+        ...
+
+        $M.set($S, $K, $OTHER)
+
+        ...
+
+        $TO = $M.get($S, $K)'
+    to: $TO
+  pattern-sinks:
+  - exact: true
+    patterns:
+    - pattern-inside: '$CON = sqlite3.connect(...)
+
+        ...
+
+        $CUR = $CON.cursor(...)
+
+        ...'
+    - pattern: def )
+    - focus-metavariable: $SQL
+  - exact: true
+    patterns:
+    - pattern-inside: '$CON = sqlite3.connect(...)
+
+        ...
+
+        $CUR = $CON.cursor(...)
+
+        ...'
+    - pattern: $CUR.executemany($SQL, ...)
+    - focus-metavariable: $SQL
+  - exact: true
+    patterns:
+    - pattern-inside: '$CON = sqlite3.connect(...)
+
+        ...
+
+        $CUR = $CON.cursor(...)
+
+        ...'
+    - pattern: $CUR.executescript($SQL, ...)
+    - focus-metavariable: $SQL
+  - exact: true
+    patterns:
+    - pattern-inside: '$CON = helpers.db_sqlite.get_connection()
+
+        ...
+
+        $CUR = $CON.cursor(...)
+
+        ...'
+    - pattern: $CUR.execute($SQL, ...)
+    - focus-metavariable: $SQL
+  - exact: true
+    patterns:
+    - pattern-inside: '$CON = helpers.db_sqlite.get_connection()
+
+        ...
+
+        $CUR = $CON.cursor(...)
+
+        ...'
+    - pattern: $CUR.executemany($SQL, ...)
+    - focus-metavariable: $SQL
+  - exact: true
+    patterns:
+    - pattern-inside: '$CON = helpers.db_sqlite.get_connection()
+
+        ...
+
+        $CUR = $CON.cursor(...)
+
+        ...'
+    - pattern: $CUR.executescript($SQL, ...)
+    - focus-metavariable: $SQL
+  pattern-sources:
+  - exact: true
+    pattern: flask.request.form.get(...)
+  - exact: true
+    pattern: flask.request.form.getlist(...)
+  - exact: true
+    pattern: flask.request.args.get(...)
+  - exact: true
+    pattern: flask.request.args.getlist(...)
+  - exact: true
+    pattern: flask.request.cookies.get(...)
+  - exact: true
+    pattern: flask.request.cookies.getlist(...)
+  - exact: true
+    pattern: flask.request.form[$KEY]
+  - exact: true
+    pattern: flask.request.args[$KEY]
+  - exact: true
+    pattern: flask.request.cookies[$KEY]
+  - exact: true
+    patterns:
+    - pattern-inside: '$W = helpers.separate_request.request_wrapper(flask.request)
+
+        ...'
+    - pattern: $W.get_form_parameter(...)
+  - exact: true
+    patterns:
+    - pattern-inside: '$W = helpers.separate_request.request_wrapper(flask.request)
+
+        ...'
+    - pattern: $W.get_query_parameter(...)
+  - exact: true
+    patterns:
+    - pattern-inside: '$W = helpers.separate_request.request_wrapper(flask.request)
+
+        ...'
+    - pattern: $W.get_cookie(...)
+  severity: WARNING

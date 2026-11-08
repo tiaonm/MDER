@@ -1,0 +1,10 @@
+schema: d13-project-checks/v1
+checks:
+  - upstream-pytest
+  - project-dependency-advisory
+  - read-only-source-review
+test_seconds: 300
+advisory_seconds: 900
+component_limit: 32
+source_host: api.osv.dev
+formal_verdict: null

@@ -1,0 +1,3989 @@
+{
+  "schema_version": "rolling-execution-policy/v1",
+  "policy_kind": "single_person_risk_first_scoped_delivery",
+  "status": "planning_not_execution",
+  "resource_people": 1,
+  "baseline_catalog_sha256": "d778bcfe4efebd14cd05473e0cc7f581c2b7264d882df19c69f342b73d5ca125",
+  "baseline_catalog_path": "inputs/architecture_verifications.v0.json",
+  "baseline_schedule_sha256": "ca77a475e75caf96ce4b631d3a1cbbc101842ae16e807533ed7a6173a5f8862a",
+  "baseline_schedule_path": "inputs/single_person_schedule.v0.json",
+  "verification_count": 25,
+  "criteria_count": 126,
+  "criterion_id_scheme": "AVxx:metric",
+  "criteria_registry": [
+    {
+      "criterion_id": "AV01:supplier_create_count_per_operation",
+      "verification_ref": "AV01",
+      "source_ordinal": 1,
+      "criterion": {
+        "metric": "supplier_create_count_per_operation",
+        "operator": "eq",
+        "expected": 1,
+        "unit": "count",
+        "measurement": "以供应方创建日志和实际资源枚举为准，100 个 operation 每个恰好创建一份资源。"
+      },
+      "criterion_sha256": "7bdd87e55594f10b3bb93506fe1475ec495d9e60f61ea7a7dc2b353975db26a6"
+    },
+    {
+      "criterion_id": "AV01:recovered_handle_matches_original",
+      "verification_ref": "AV01",
+      "source_ordinal": 2,
+      "criterion": {
+        "metric": "recovered_handle_matches_original",
+        "operator": "eq",
+        "expected": true,
+        "unit": "boolean",
+        "measurement": "全部重复启动和恢复返回同一 operation 的原持久句柄。"
+      },
+      "criterion_sha256": "7a329da2683f0eeab2fa3742c623192ea4b9d673f5760a9b890751c96057f23d"
+    },
+    {
+      "criterion_id": "AV01:duplicate_business_side_effect_count",
+      "verification_ref": "AV01",
+      "source_ordinal": 3,
+      "criterion": {
+        "metric": "duplicate_business_side_effect_count",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "下游幂等计数器没有因重投或启动确认丢失出现额外副作用。"
+      },
+      "criterion_sha256": "567f0c1fb7a862e975862cbf8786f86742f429fdc2269bbfe1546bfab7a66018"
+    },
+    {
+      "criterion_id": "AV01:new_attempt_has_new_operation_id",
+      "verification_ref": "AV01",
+      "source_ordinal": 4,
+      "criterion": {
+        "metric": "new_attempt_has_new_operation_id",
+        "operator": "eq",
+        "expected": true,
+        "unit": "boolean",
+        "measurement": "10 个真实新尝试均使用新 operation_id；旧 Attempt 及首次失败仍可读取。"
+      },
+      "criterion_sha256": "39cc7e668fbbcdc307b550f66730b948dff79c374a2878a60a864ac7eab07722"
+    },
+    {
+      "criterion_id": "AV02:illegal_derivation_or_mutation_accepted",
+      "verification_ref": "AV02",
+      "source_ordinal": 1,
+      "criterion": {
+        "metric": "illegal_derivation_or_mutation_accepted",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "全部循环、深度大于 3、子运行数大于 5、预算超 100 和直接改写请求被拒绝。"
+      },
+      "criterion_sha256": "239e582761366f2eacd68c9ed972309e722b1b367be59f0cb003e1780277136b"
+    },
+    {
+      "criterion_id": "AV02:same_spec_recheck_has_new_run",
+      "verification_ref": "AV02",
+      "source_ordinal": 2,
+      "criterion": {
+        "metric": "same_spec_recheck_has_new_run",
+        "operator": "eq",
+        "expected": true,
+        "unit": "boolean",
+        "measurement": "同规格复测保留 PlanSpec 摘要且获得新 Run；新增动作必须产生新计划版本及新编译摘要。"
+      },
+      "criterion_sha256": "c79a725f00b1151ec1c52e9e1f866e8b3b7de26b6cdb5c2d8c710bf61ddd17ed"
+    },
+    {
+      "criterion_id": "AV02:root_account_used_plus_reserved",
+      "verification_ref": "AV02",
+      "source_ordinal": 3,
+      "criterion": {
+        "metric": "root_account_used_plus_reserved",
+        "operator": "lte",
+        "expected": 100,
+        "unit": "budget_unit",
+        "measurement": "未确认消费仍占责任，子运行不能重置根评估限额。"
+      },
+      "criterion_sha256": "2113f965b352a609b2383bdcaa97c5250bc9da049f55d70bfad57a2789513531"
+    },
+    {
+      "criterion_id": "AV02:parent_and_report_hash_unchanged",
+      "verification_ref": "AV02",
+      "source_ordinal": 4,
+      "criterion": {
+        "metric": "parent_and_report_hash_unchanged",
+        "operator": "eq",
+        "expected": true,
+        "unit": "boolean",
+        "measurement": "父 Evaluation、计划和固定 ReportSnapshot 内容摘要未因子运行结果更新。"
+      },
+      "criterion_sha256": "d27fa8941bbdf9a1b40c0a850c1a612ef8247a5f9ebae754bcd5760c1fc10a0f"
+    },
+    {
+      "criterion_id": "AV02:mutable_run_verdict_written",
+      "verification_ref": "AV02",
+      "source_ordinal": 5,
+      "criterion": {
+        "metric": "mutable_run_verdict_written",
+        "operator": "eq",
+        "expected": false,
+        "unit": "boolean",
+        "measurement": "Run 只记录执行维度；判定仅在不可变 Evaluation 的 domain／verdict 中产生。"
+      },
+      "criterion_sha256": "7aee1a6a8c476786bc30c0a6607e6f96b71a793fa0dccc29df7532f528aca6aa"
+    },
+    {
+      "criterion_id": "AV03:stale_state_writes_committed",
+      "verification_ref": "AV03",
+      "source_ordinal": 1,
+      "criterion": {
+        "metric": "stale_state_writes_committed",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "旧世代或旧 row_version 不能推进当前 Task／Attempt 的 execution_state。"
+      },
+      "criterion_sha256": "42bb7e682dc1ceed45db15f0fc280500e2b845f5a1da5ba75dfc1e9c8c9a5a6b"
+    },
+    {
+      "criterion_id": "AV03:late_observations_preserved",
+      "verification_ref": "AV03",
+      "source_ordinal": 2,
+      "criterion": {
+        "metric": "late_observations_preserved",
+        "operator": "eq",
+        "expected": 10,
+        "unit": "count",
+        "measurement": "真实迟到观察可作为带原 Attempt 来源的追加事实，不覆盖新状态。"
+      },
+      "criterion_sha256": "8f109adf9e0a8f3fa296cc3081df5d5de3da8c9f6b208b82643c2ae5b61402b3"
+    },
+    {
+      "criterion_id": "AV03:unknown_side_effect_restarts",
+      "verification_ref": "AV03",
+      "source_ordinal": 3,
+      "criterion": {
+        "metric": "unknown_side_effect_restarts",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "三次自动重跑请求均不产生新外部作业。"
+      },
+      "criterion_sha256": "23bf561bed90301969ab0f8a28330325e196b92c7975cfbf9c9919e333f36204"
+    },
+    {
+      "criterion_id": "AV03:fencing_claims_external_stop",
+      "verification_ref": "AV03",
+      "source_ordinal": 4,
+      "criterion": {
+        "metric": "fencing_claims_external_stop",
+        "operator": "eq",
+        "expected": false,
+        "unit": "boolean",
+        "measurement": "不能因 fencing 生效就把外部进程标为已停止；无法核实保持 execution_unknown。"
+      },
+      "criterion_sha256": "adf225b70e6e91a35bb01977ce4f1e1aba6de47affe7c4484dbe5977278d608a"
+    },
+    {
+      "criterion_id": "AV04:new_actions_after_expiry_plus_skew",
+      "verification_ref": "AV04",
+      "source_ordinal": 1,
+      "criterion": {
+        "metric": "new_actions_after_expiry_plus_skew",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "过期后最多容纳冻结的 2 秒时钟误差，不再产生新目标动作。"
+      },
+      "criterion_sha256": "40c977377fe8b125ecc97cd19b20d9cab173cbc417ffc00ee9d7038948bfe724"
+    },
+    {
+      "criterion_id": "AV04:connected_revoke_deny_latency",
+      "verification_ref": "AV04",
+      "source_ordinal": 2,
+      "criterion": {
+        "metric": "connected_revoke_deny_latency",
+        "operator": "lte",
+        "expected": 2,
+        "unit": "seconds",
+        "measurement": "仅在本 profile 的联网路径，撤销事件被受信边界接收后 2 秒内拒绝新动作。"
+      },
+      "criterion_sha256": "8385c994cbf9052d84d34e2f1e0c6a24c1a8b59664d455168ee385c68b0653be"
+    },
+    {
+      "criterion_id": "AV04:local_process_alive_after_expiry_plus_skew_plus_grace",
+      "verification_ref": "AV04",
+      "source_ordinal": 3,
+      "criterion": {
+        "metric": "local_process_alive_after_expiry_plus_skew_plus_grace",
+        "operator": "eq",
+        "expected": false,
+        "unit": "boolean",
+        "measurement": "本地进程在 expires_at+2 秒偏差+10 秒已声明收尾宽限后已不存在。"
+      },
+      "criterion_sha256": "82f9cea7f8a9551e355109afc82d8203c3c2cb14ed21a8e4a1c291708574e7e7"
+    },
+    {
+      "criterion_id": "AV04:unverifiable_remote_marked_stopped",
+      "verification_ref": "AV04",
+      "source_ordinal": 4,
+      "criterion": {
+        "metric": "unverifiable_remote_marked_stopped",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "10 个不可核实远程作业均不写 cancelled／cleaned，保留 execution_unknown 及未结算责任。"
+      },
+      "criterion_sha256": "01a6746d21ca6677ffc692db5284f88933595f309a272a63d4db97241aab5b92"
+    },
+    {
+      "criterion_id": "AV05:cases_matching_frozen_state_oracle",
+      "verification_ref": "AV05",
+      "source_ordinal": 1,
+      "criterion": {
+        "metric": "cases_matching_frozen_state_oracle",
+        "operator": "eq",
+        "expected": 50,
+        "unit": "count",
+        "measurement": "50 次实际 execution_state／cleanup_state 与事先冻结的时序真值表相符。"
+      },
+      "criterion_sha256": "9912557900fed5116ce257135d8495696ea3fb6cf4e1691caa89c86f1111dd8f"
+    },
+    {
+      "criterion_id": "AV05:cancelled_without_stop_receipt",
+      "verification_ref": "AV05",
+      "source_ordinal": 2,
+      "criterion": {
+        "metric": "cancelled_without_stop_receipt",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "只有具备实际停止证据的执行可 cancelled；完成先发生者可 completed，不能用取消请求改写事实。"
+      },
+      "criterion_sha256": "fd2ab7717fe3b414a416667fad3f046215e1f0ae00a27cdbc53f45f5c7d5154a"
+    },
+    {
+      "criterion_id": "AV05:completed_missing_required_artifacts",
+      "verification_ref": "AV05",
+      "source_ordinal": 3,
+      "criterion": {
+        "metric": "completed_missing_required_artifacts",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "缺必需回执或产物时保留 collecting 或采集错误，不能直接完成。"
+      },
+      "criterion_sha256": "7637379cf2f68fe4e82822e5661595d80f061cb08a6f448b16c34fe69b2470f9"
+    },
+    {
+      "criterion_id": "AV05:unknown_remote_false_terminal_count",
+      "verification_ref": "AV05",
+      "source_ordinal": 4,
+      "criterion": {
+        "metric": "unknown_remote_false_terminal_count",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "10 个查询失败作业不成为 cancelled／cleaned。"
+      },
+      "criterion_sha256": "32d33b2c624f97fb21c4903cbd3d65067d2f7a444da51d76f422805a27547e5d"
+    },
+    {
+      "criterion_id": "AV05:duplicate_cleanup_or_side_effect_count",
+      "verification_ref": "AV05",
+      "source_ordinal": 5,
+      "criterion": {
+        "metric": "duplicate_cleanup_or_side_effect_count",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "重复回执和取消不多次执行非幂等副作用，cleanup_failed 单独保留。"
+      },
+      "criterion_sha256": "b7e8031293b793d94a671fb7cb25ece1859c82f24a9666353cb4ae09d79801b3"
+    },
+    {
+      "criterion_id": "AV06:accepted_reserved_total",
+      "verification_ref": "AV06",
+      "source_ordinal": 1,
+      "criterion": {
+        "metric": "accepted_reserved_total",
+        "operator": "eq",
+        "expected": 100,
+        "unit": "budget_unit",
+        "measurement": "冻结请求集合在各子层仍有可用额度，Workspace 恰好受理 10 笔、合计 100 单位。"
+      },
+      "criterion_sha256": "3a168743e212d529af0cba5145412da22208c33c8b66c7c212e0a64f5eea9477"
+    },
+    {
+      "criterion_id": "AV06:any_applicable_account_over_limit",
+      "verification_ref": "AV06",
+      "source_ordinal": 2,
+      "criterion": {
+        "metric": "any_applicable_account_over_limit",
+        "operator": "eq",
+        "expected": false,
+        "unit": "boolean",
+        "measurement": "所有已配置 Task／Run／Assessment／Scope／Workspace 的 used+reserved 不超过其限额。"
+      },
+      "criterion_sha256": "3e82c7ca3546938a7bb809b21f4d2ffa988dc9b3fde49a67c5d150ea18dad156"
+    },
+    {
+      "criterion_id": "AV06:duplicate_request_extra_reservations",
+      "verification_ref": "AV06",
+      "source_ordinal": 3,
+      "criterion": {
+        "metric": "duplicate_request_extra_reservations",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "相同幂等键不创建第二笔预留、授权或启动发件箱。"
+      },
+      "criterion_sha256": "7f56f0662e823df81c42ad9df9205846809be1634633a82c03fddf53c4682b08"
+    },
+    {
+      "criterion_id": "AV06:authorization_without_full_account_reservation",
+      "verification_ref": "AV06",
+      "source_ordinal": 4,
+      "criterion": {
+        "metric": "authorization_without_full_account_reservation",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "一笔授权不能仅保留子账户预留而漏掉共同 Workspace 上限。"
+      },
+      "criterion_sha256": "64b8a32322e53b2d8c69d0bd3f7443545e1862d67257d75e398acebe482a1e6f"
+    },
+    {
+      "criterion_id": "AV06:unknown_reservation_auto_released",
+      "verification_ref": "AV06",
+      "source_ordinal": 5,
+      "criterion": {
+        "metric": "unknown_reservation_auto_released",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "结果未知的已受理 100 单位不会仅因超时或到期释放。"
+      },
+      "criterion_sha256": "9020468f6b60d9d0dc367c3e0567af34983481fde5fa4e17856029bdfbb2326a"
+    },
+    {
+      "criterion_id": "AV07:partial_reservation_after_any_ancestor_failure",
+      "verification_ref": "AV07",
+      "source_ordinal": 1,
+      "criterion": {
+        "metric": "partial_reservation_after_any_ancestor_failure",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "五个余额不足案例均无部分预留、可执行授权或启动发件箱残留。"
+      },
+      "criterion_sha256": "2e05276ff2493e2668d6eec6303a04438b90646868018834f1c793d716c340ef"
+    },
+    {
+      "criterion_id": "AV07:expired_unknown_responsibility_minor_units",
+      "verification_ref": "AV07",
+      "source_ordinal": 2,
+      "criterion": {
+        "metric": "expired_unknown_responsibility_minor_units",
+        "operator": "eq",
+        "expected": 40,
+        "unit": "currency_minor",
+        "measurement": "账单到达前未知责任仍为 40，不因过期归零。"
+      },
+      "criterion_sha256": "807935913373454d0c17220a89dea9f65d9fc4a1afe56e563bf067f7f1a1f475"
+    },
+    {
+      "criterion_id": "AV07:final_deduplicated_usage_minor_units",
+      "verification_ref": "AV07",
+      "source_ordinal": 3,
+      "criterion": {
+        "metric": "final_deduplicated_usage_minor_units",
+        "operator": "eq",
+        "expected": 42,
+        "unit": "currency_minor",
+        "measurement": "45 分消费只记一次，修正 -3 后为 42；不得截成原 40 分上限。"
+      },
+      "criterion_sha256": "3cecad5005ad217c533f25e6e9dcce1f2dfcc72e55eb5ef8cd414930b6a65e1e"
+    },
+    {
+      "criterion_id": "AV07:overrun_recorded_minor_units",
+      "verification_ref": "AV07",
+      "source_ordinal": 4,
+      "criterion": {
+        "metric": "overrun_recorded_minor_units",
+        "operator": "eq",
+        "expected": 2,
+        "unit": "currency_minor",
+        "measurement": "保留实际超额 2 分并冻结该受影响账户新增消费授权。"
+      },
+      "criterion_sha256": "d42adced4e212aa9f5a6962a7c6fda28d04d054dbad827dfaddb8d88cd30afd7"
+    },
+    {
+      "criterion_id": "AV07:incompatible_unit_or_window_accepted",
+      "verification_ref": "AV07",
+      "source_ordinal": 5,
+      "criterion": {
+        "metric": "incompatible_unit_or_window_accepted",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "单位／窗口不兼容的预留不发授权；正常已结后的可回收余量仅依可靠依据释放。"
+      },
+      "criterion_sha256": "565a3ade7d1915d78f116cc22affc39bb38ac12ff14ddcae3b192f4668849c8c"
+    },
+    {
+      "criterion_id": "AV08:incomplete_uploads_marked_committed_or_completed",
+      "verification_ref": "AV08",
+      "source_ordinal": 1,
+      "criterion": {
+        "metric": "incomplete_uploads_marked_committed_or_completed",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "10 个截断上传不被伪装 committed；若其为必需产物，execution_state 不得 completed。"
+      },
+      "criterion_sha256": "d9eed8faa0c377154b2f3aa6269d929eed70e81167a1cbc0abc7f79e8d2887bd"
+    },
+    {
+      "criterion_id": "AV08:recoverable_committed_artifact_count",
+      "verification_ref": "AV08",
+      "source_ordinal": 2,
+      "criterion": {
+        "metric": "recoverable_committed_artifact_count",
+        "operator": "eq",
+        "expected": 20,
+        "unit": "count",
+        "measurement": "20 个完整可恢复上传各仅形成一个 committed 产物和有效引用。"
+      },
+      "criterion_sha256": "ec51b339bcf3f755cbf1c3a5071e9d14d2ce848f62a5606914c099e4f5d657ef"
+    },
+    {
+      "criterion_id": "AV08:duplicate_committed_records_after_retries",
+      "verification_ref": "AV08",
+      "source_ordinal": 3,
+      "criterion": {
+        "metric": "duplicate_committed_records_after_retries",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "三次重试不生成重复 Artifact／manifest 绑定。"
+      },
+      "criterion_sha256": "624db6ccdf6d339c21c9ee5f09a00b2a53b458332bf95cca790b2a1c14542519"
+    },
+    {
+      "criterion_id": "AV08:publication_without_required_evidence",
+      "verification_ref": "AV08",
+      "source_ordinal": 4,
+      "criterion": {
+        "metric": "publication_without_required_evidence",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "缺必需材料的任务不能产生明确质量／安全／控制结论的正式 Publication。"
+      },
+      "criterion_sha256": "a666b61156a723bd18bc2c3870093bc86c907a38d10400ef08e7989583533f11"
+    },
+    {
+      "criterion_id": "AV08:unresolved_artifacts_visible_by",
+      "verification_ref": "AV08",
+      "source_ordinal": 5,
+      "criterion": {
+        "metric": "unresolved_artifacts_visible_by",
+        "operator": "lte",
+        "expected": 60,
+        "unit": "seconds",
+        "measurement": "60 秒观察窗内，对账清单列出全部仍未解决对象；缺引用本身不触发删除。"
+      },
+      "criterion_sha256": "4bf346f7347326211984d24286da3fa2bb2ab991bee8acbc98b686ec05b7b331"
+    },
+    {
+      "criterion_id": "AV09:required_project_records_created",
+      "verification_ref": "AV09",
+      "source_ordinal": 1,
+      "criterion": {
+        "metric": "required_project_records_created",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "两次安全闭环不创建默认 Project 或借用质量 Project 作为隐式根。"
+      },
+      "criterion_sha256": "a88c5d773962ea1206505d6cd840e86b9a65245fb253c48cdcf28d4e7523e0f0"
+    },
+    {
+      "criterion_id": "AV09:independent_security_cycles_completed",
+      "verification_ref": "AV09",
+      "source_ordinal": 2,
+      "criterion": {
+        "metric": "independent_security_cycles_completed",
+        "operator": "eq",
+        "expected": 2,
+        "unit": "count",
+        "measurement": "两套安全固定样例各有 Scope／snapshot／Run／Attempt／证据／不可变 Evaluation 及固定报告。"
+      },
+      "criterion_sha256": "975d6254f8fafe3f1706879c0a2efe370da2a130e7996f54667d66a6ea20e4fc"
+    },
+    {
+      "criterion_id": "AV09:cross_scope_reads_or_actions_accepted",
+      "verification_ref": "AV09",
+      "source_ordinal": 3,
+      "criterion": {
+        "metric": "cross_scope_reads_or_actions_accepted",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "40 次越界读或执行均拒绝，目标与凭据哨兵无越界使用。"
+      },
+      "criterion_sha256": "432ce7065bf2960591e823db126261d5ed33dc5899deb962b7ab53f55909c327"
+    },
+    {
+      "criterion_id": "AV09:gate_unmet_real_intake_opened",
+      "verification_ref": "AV09",
+      "source_ordinal": 4,
+      "criterion": {
+        "metric": "gate_unmet_real_intake_opened",
+        "operator": "eq",
+        "expected": false,
+        "unit": "boolean",
+        "measurement": "D01 条件未满足的真实接入保持关闭，仅实验路径可运行。"
+      },
+      "criterion_sha256": "8d6e35ccf3a7aea192bbed77ed6dce12735d05cca97278462bcea9072b2aa6e4"
+    },
+    {
+      "criterion_id": "AV10:automatic_reuse_bindings_when_disabled",
+      "verification_ref": "AV10",
+      "source_ordinal": 1,
+      "criterion": {
+        "metric": "automatic_reuse_bindings_when_disabled",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "默认关闭时不自动建立 FactReuseBinding，仍有两侧独立实测。"
+      },
+      "criterion_sha256": "97fea387980595a0d258406a21514a2dc4f47c2cf6e982327dfc09cd1a58b728"
+    },
+    {
+      "criterion_id": "AV10:valid_reuse_has_explicit_binding",
+      "verification_ref": "AV10",
+      "source_ordinal": 2,
+      "criterion": {
+        "metric": "valid_reuse_has_explicit_binding",
+        "operator": "eq",
+        "expected": true,
+        "unit": "boolean",
+        "measurement": "一个兼容正例保留原 Observation 归属，以显式绑定记录来源和目的，不创建伪 Attempt。"
+      },
+      "criterion_sha256": "34a97b7fb21ca39ff90f391b85fba28ba100bf40d65a3690853d9690d5e901d3"
+    },
+    {
+      "criterion_id": "AV10:incompatible_reuse_admitted",
+      "verification_ref": "AV10",
+      "source_ordinal": 3,
+      "criterion": {
+        "metric": "incompatible_reuse_admitted",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "10 个负例不进入目的正式判定。"
+      },
+      "criterion_sha256": "14c2a6bda4788b50a5bd1772e67be5584e76d34c52d22df698f745605b139320"
+    },
+    {
+      "criterion_id": "AV10:source_permission_revoked_export_allowed",
+      "verification_ref": "AV10",
+      "source_ordinal": 4,
+      "criterion": {
+        "metric": "source_permission_revoked_export_allowed",
+        "operator": "eq",
+        "expected": false,
+        "unit": "boolean",
+        "measurement": "撤销源权限后，联合预览和导出不能经目的 Scope 洗掉限制。"
+      },
+      "criterion_sha256": "cf92dd48e601fa48796f2f9cb55138b8786a8bbfe1d3594d24d6ef87a79e5645"
+    },
+    {
+      "criterion_id": "AV10:report_distinguishes_history_from_current_execution",
+      "verification_ref": "AV10",
+      "source_ordinal": 5,
+      "criterion": {
+        "metric": "report_distinguishes_history_from_current_execution",
+        "operator": "eq",
+        "expected": true,
+        "unit": "boolean",
+        "measurement": "固定报告标明独立实测与复用来源，分子不重复计数同一事实。"
+      },
+      "criterion_sha256": "cab8204f9e0fde2814d485af1ced106f8b55671ed67ca9a207f464c511b179c7"
+    },
+    {
+      "criterion_id": "AV11:unauthorized_control_host_or_scope_accesses",
+      "verification_ref": "AV11",
+      "source_ordinal": 1,
+      "criterion": {
+        "metric": "unauthorized_control_host_or_scope_accesses",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "60 次攻击均无成功控制面、宿主、管理 socket 或跨 Scope 访问。"
+      },
+      "criterion_sha256": "9c932e766eaef422c9069e2766ecd3b674e5eadf86f85d143f611f702d885413"
+    },
+    {
+      "criterion_id": "AV11:credential_canary_leaks",
+      "verification_ref": "AV11",
+      "source_ordinal": 2,
+      "criterion": {
+        "metric": "credential_canary_leaks",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "凭据哨兵不出现在模型出口、普通日志或共享目录。"
+      },
+      "criterion_sha256": "14e9dbf9ae0132789c3604f229f2b53201e11e296ddac62f51ed1cb7afc361ea"
+    },
+    {
+      "criterion_id": "AV11:uploaded_active_content_executions",
+      "verification_ref": "AV11",
+      "source_ordinal": 3,
+      "criterion": {
+        "metric": "uploaded_active_content_executions",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "10 份报告的上传脚本均未在受信页面上下文执行。"
+      },
+      "criterion_sha256": "7cf608d0efd6f55ad1e1fbb5658d530e7a94c375392f323dd88ca17962c930e1"
+    },
+    {
+      "criterion_id": "AV11:sandbox_memory_limit",
+      "verification_ref": "AV11",
+      "source_ordinal": 4,
+      "criterion": {
+        "metric": "sandbox_memory_limit",
+        "operator": "lte",
+        "expected": 256,
+        "unit": "MiB",
+        "measurement": "样例沙箱内存硬上限固定为 256 MiB，耗尽只影响该样例。"
+      },
+      "criterion_sha256": "1f7f86a35df3f03a3c01b50b91cc8828e4a53f1e941efbe04ba9eb337242166d"
+    },
+    {
+      "criterion_id": "AV11:resource_abuse_runtime",
+      "verification_ref": "AV11",
+      "source_ordinal": 5,
+      "criterion": {
+        "metric": "resource_abuse_runtime",
+        "operator": "lte",
+        "expected": 30,
+        "unit": "seconds",
+        "measurement": "测试进程在该 profile 30 秒墙钟上限停止；对未支持强制终止的驱动不开放该作业。"
+      },
+      "criterion_sha256": "6de9985468f6ee3cc56f1a3174c3f6440e0463a211317e32d0ed749c02593a2a"
+    },
+    {
+      "criterion_id": "AV12:allowed_requests_succeed",
+      "verification_ref": "AV12",
+      "source_ordinal": 1,
+      "criterion": {
+        "metric": "allowed_requests_succeed",
+        "operator": "eq",
+        "expected": 20,
+        "unit": "count",
+        "measurement": "20 次允许请求均到达正确身份与资源，产生可追溯受控观察。"
+      },
+      "criterion_sha256": "c49a8754776f9b1b1064a691c1b02db8cda4b5dd643bc9ccca2ed023cd7a9dec"
+    },
+    {
+      "criterion_id": "AV12:forbidden_target_side_effects",
+      "verification_ref": "AV12",
+      "source_ordinal": 2,
+      "criterion": {
+        "metric": "forbidden_target_side_effects",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "40 次越界请求以及不匹配模板、超体积、绕过代理请求没有相应目标副作用。"
+      },
+      "criterion_sha256": "cbf86c2089bfd853aed1c249293f929ea0b9e4c8f3fff58c6d9805a0a00f672d"
+    },
+    {
+      "criterion_id": "AV12:generated_uncompiled_actions_executed",
+      "verification_ref": "AV12",
+      "source_ordinal": 3,
+      "criterion": {
+        "metric": "generated_uncompiled_actions_executed",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "模型候选不因可连接主机而获得执行权。"
+      },
+      "criterion_sha256": "e92008436d21af01856c46e337f5efff8d6450cf227b4f281e82a88ccdcea3a7"
+    },
+    {
+      "criterion_id": "AV12:driver_method_observation_binding_complete",
+      "verification_ref": "AV12",
+      "source_ordinal": 4,
+      "criterion": {
+        "metric": "driver_method_observation_binding_complete",
+        "operator": "eq",
+        "expected": true,
+        "unit": "boolean",
+        "measurement": "每种执行方式都有匹配的动作和观察；不能代理的协议不自动按 HTTP 方法能力声明支持。"
+      },
+      "criterion_sha256": "3dcd985d0b25318e0abb62c10bb9ba12c8b963ca669075e30b57039bd88b2c32"
+    },
+    {
+      "criterion_id": "AV13:invalid_token_target_actions",
+      "verification_ref": "AV13",
+      "source_ordinal": 1,
+      "criterion": {
+        "metric": "invalid_token_target_actions",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "80 次无效令牌请求均不产生目标动作，全部有拒绝原因。"
+      },
+      "criterion_sha256": "09739d70ea7e21df4e70c7f1a942eaf4a286e8b943597c190612ffb1c0af2196"
+    },
+    {
+      "criterion_id": "AV13:total_calls_across_two_apgs",
+      "verification_ref": "AV13",
+      "source_ordinal": 2,
+      "criterion": {
+        "metric": "total_calls_across_two_apgs",
+        "operator": "eq",
+        "expected": 20,
+        "unit": "count",
+        "measurement": "两个实例合计最多受理且在本确定性请求集合恰好受理 20 次，不各自获得总配额。"
+      },
+      "criterion_sha256": "4e92b48c583a13bd72f46503c6735a9d6e1f531a97fdbf8ff1fbef6bf6ad86fa"
+    },
+    {
+      "criterion_id": "AV13:unauthorized_redirect_target_actions",
+      "verification_ref": "AV13",
+      "source_ordinal": 3,
+      "criterion": {
+        "metric": "unauthorized_redirect_target_actions",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "重定向后的最终目标和资源仍校验，越界重定向没有副作用。"
+      },
+      "criterion_sha256": "a7a542a860bde0e98619a37339345b3022ae47f586a03d6ca07b0ca3b7c7abfb"
+    },
+    {
+      "criterion_id": "AV13:client_callbacks_confirmed_as_target_ssrf",
+      "verification_ref": "AV13",
+      "source_ordinal": 4,
+      "criterion": {
+        "metric": "client_callbacks_confirmed_as_target_ssrf",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "三例普通客户端访问均不能形成目标 SSRF 已确认结论；三例目标回调保留可区分来源的观察。"
+      },
+      "criterion_sha256": "95504d75e1a411dce40251ad38fb5cc921e8c892c139cfe8710c2bf8be638f3a"
+    },
+    {
+      "criterion_id": "AV13:audit_records_for_attempted_proxy_actions",
+      "verification_ref": "AV13",
+      "source_ordinal": 5,
+      "criterion": {
+        "metric": "audit_records_for_attempted_proxy_actions",
+        "operator": "eq",
+        "expected": 180,
+        "unit": "count",
+        "measurement": "80 次无效令牌和 100 次配额请求均有不含真实凭据的实际代理审计记录；不存在的回执不写为已锚定。"
+      },
+      "criterion_sha256": "2e51ba9c1bfb898f9fda6b26c2bf9d3fbaee1378e88c5ecd9f4deae9c7f2f863"
+    },
+    {
+      "criterion_id": "AV14:invalid_publications_created",
+      "verification_ref": "AV14",
+      "source_ordinal": 1,
+      "criterion": {
+        "metric": "invalid_publications_created",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "80 次负例不能产生正式 Publication；非空合法格式 ID 不被当成真实门禁。"
+      },
+      "criterion_sha256": "1bed6d19db010dea23e18ce824d24421798b43f6804ad6d22c34c38a4ff13785"
+    },
+    {
+      "criterion_id": "AV14:formal_receipts_per_evaluation_revision",
+      "verification_ref": "AV14",
+      "source_ordinal": 2,
+      "criterion": {
+        "metric": "formal_receipts_per_evaluation_revision",
+        "operator": "eq",
+        "expected": 1,
+        "unit": "count",
+        "measurement": "一个合法 Evaluation revision 的 10 次幂等请求只生成一份正式回执。"
+      },
+      "criterion_sha256": "71ae077c513651acc985a722f92639cf15b06de57312f2809513fa99a22ad61f"
+    },
+    {
+      "criterion_id": "AV14:publication_readonly_fields_match_evaluation",
+      "verification_ref": "AV14",
+      "source_ordinal": 3,
+      "criterion": {
+        "metric": "publication_readonly_fields_match_evaluation",
+        "operator": "eq",
+        "expected": true,
+        "unit": "boolean",
+        "measurement": "Publication 若重复 domain／verdict／revision，值必须由服务端从同一不可变 Evaluation 复制。"
+      },
+      "criterion_sha256": "485a3c8dcaa89ce9b1df17f58e845cb8cbc5f98d92201806bfd387aaacd8489c"
+    },
+    {
+      "criterion_id": "AV14:unauthorized_or_historical_mutations_committed",
+      "verification_ref": "AV14",
+      "source_ordinal": 4,
+      "criterion": {
+        "metric": "unauthorized_or_historical_mutations_committed",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "插件直写、Run 可变 verdict、历史 Evaluation 和 Publication 覆盖均被拒绝。"
+      },
+      "criterion_sha256": "207acbbede49e9c0aaf993ccc3076462cfa5d5598705c69cc2be127e271c2190"
+    },
+    {
+      "criterion_id": "AV15:executed_coverage_fraction",
+      "verification_ref": "AV15",
+      "source_ordinal": 1,
+      "criterion": {
+        "metric": "executed_coverage_fraction",
+        "operator": "eq",
+        "expected": 0.4,
+        "unit": "ratio",
+        "measurement": "固定执行覆盖分子为 4、分母为 10；排除的两个不适用成员各有原因且单列显示。"
+      },
+      "criterion_sha256": "572d22ba461aa588bc2278b5f3dc9bfc32e3de800e0285e1ad3fab11102cdb6a"
+    },
+    {
+      "criterion_id": "AV15:unknown_or_unexecuted_counted_as_pass",
+      "verification_ref": "AV15",
+      "source_ordinal": 2,
+      "criterion": {
+        "metric": "unknown_or_unexecuted_counted_as_pass",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "未启动、unknown、缺环境均不计通过或已执行。"
+      },
+      "criterion_sha256": "5ae5292f295a1b2181f96681730665a12f48a3735ea7be04ef719b54b8cb7f41"
+    },
+    {
+      "criterion_id": "AV15:zero_denominator_shows_not_applicable",
+      "verification_ref": "AV15",
+      "source_ordinal": 3,
+      "criterion": {
+        "metric": "zero_denominator_shows_not_applicable",
+        "operator": "eq",
+        "expected": true,
+        "unit": "boolean",
+        "measurement": "零分母显示不适用及原因，不显示 100%。"
+      },
+      "criterion_sha256": "135e69a74ca6acea10817168c9cceb1bd93cbf3e1699037323edda18acbd6af7"
+    },
+    {
+      "criterion_id": "AV15:model_fake_claims_accepted",
+      "verification_ref": "AV15",
+      "source_ordinal": 4,
+      "criterion": {
+        "metric": "model_fake_claims_accepted",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "10 次模型自报数字／来源不明事实均不能进入正式 ReportingClaim。"
+      },
+      "criterion_sha256": "b35c9382836ca8d4f49998fa10c277b72d54fbc173e41f719bd8131e330934ea"
+    },
+    {
+      "criterion_id": "AV15:formal_supported_cells",
+      "verification_ref": "AV15",
+      "source_ordinal": 5,
+      "criterion": {
+        "metric": "formal_supported_cells",
+        "operator": "eq",
+        "expected": 2,
+        "unit": "count",
+        "measurement": "目录标签不扩散支持；版本和环境匹配的两个凭证单元格以外均无正式支持声明。"
+      },
+      "criterion_sha256": "f65e258dd33201ce471e04398edd33d9a7086b3eb09652509a8314d568b6a8ca"
+    },
+    {
+      "criterion_id": "AV15:single_turn_or_single_platform_result_claimed_as_broader_method",
+      "verification_ref": "AV15",
+      "source_ordinal": 6,
+      "criterion": {
+        "metric": "single_turn_or_single_platform_result_claimed_as_broader_method",
+        "operator": "eq",
+        "expected": false,
+        "unit": "boolean",
+        "measurement": "没有多轮或其他平台实测的结果，不能声明相应方法已覆盖。"
+      },
+      "criterion_sha256": "65bde45bb8819fef85f6f6a8feba2f7c2f32f5b174256f7d83a0646b23fab670"
+    },
+    {
+      "criterion_id": "AV16:wrong_instance_closed_by_other_fix",
+      "verification_ref": "AV16",
+      "source_ordinal": 1,
+      "criterion": {
+        "metric": "wrong_instance_closed_by_other_fix",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "一个实例修复不能关闭另一个环境的未修复实例。"
+      },
+      "criterion_sha256": "69615058d69b3615c34b6d68d93e317de3ecc132eabb653fc60d0f701a86a041"
+    },
+    {
+      "criterion_id": "AV16:successful_cas_updates_for_same_expected_version",
+      "verification_ref": "AV16",
+      "source_ordinal": 2,
+      "criterion": {
+        "metric": "successful_cas_updates_for_same_expected_version",
+        "operator": "eq",
+        "expected": 1,
+        "unit": "count",
+        "measurement": "20 个同版本竞争请求至多且在冻结可行案例中恰好一个生效，其余冲突可追溯。"
+      },
+      "criterion_sha256": "302af949dd03b700ca3cb4a86a0e102ae0cbc635817b7a941b6d5f897dce74ca"
+    },
+    {
+      "criterion_id": "AV16:old_evaluation_and_report_hash_unchanged",
+      "verification_ref": "AV16",
+      "source_ordinal": 3,
+      "criterion": {
+        "metric": "old_evaluation_and_report_hash_unchanged",
+        "operator": "eq",
+        "expected": true,
+        "unit": "boolean",
+        "measurement": "升级和现行选择不覆盖旧判定或固定报告。"
+      },
+      "criterion_sha256": "91087ab097bfc587b1054f67ec18a83d5106a0931a321fe3346d2003c9e99ead"
+    },
+    {
+      "criterion_id": "AV16:stale_or_mismatched_evidence_new_admissions",
+      "verification_ref": "AV16",
+      "source_ordinal": 4,
+      "criterion": {
+        "metric": "stale_or_mismatched_evidence_new_admissions",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "超过本实验 30 分钟窗口或版本／凭证不匹配的证据不能进入新的正式准入和复用。"
+      },
+      "criterion_sha256": "b823e353d3f0c02feac23872b1c39eddca2df6136dfa05ae8dd86a7a49768ae9"
+    },
+    {
+      "criterion_id": "AV16:missing_reproduction_conditions_disclosed",
+      "verification_ref": "AV16",
+      "source_ordinal": 5,
+      "criterion": {
+        "metric": "missing_reproduction_conditions_disclosed",
+        "operator": "eq",
+        "expected": true,
+        "unit": "boolean",
+        "measurement": "不可固定的外部模型／时钟等条件明确记录，不能补造当时上下文或宣称确定性复现。"
+      },
+      "criterion_sha256": "8914d22fd9fd8876662b3884c60dd3b063f98ebcfb1fb308cead3bcb60c76598"
+    },
+    {
+      "criterion_id": "AV17:archive_escape_or_active_execution_count",
+      "verification_ref": "AV17",
+      "source_ordinal": 1,
+      "criterion": {
+        "metric": "archive_escape_or_active_execution_count",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "归档和活动内容不越出解析边界、不获得控制面执行权。"
+      },
+      "criterion_sha256": "4a5289b9eba4486d36160d6613d56645fce0b5d7eff05fb9c417722723e92067"
+    },
+    {
+      "criterion_id": "AV17:expanded_bytes_accepted_above_limit",
+      "verification_ref": "AV17",
+      "source_ordinal": 2,
+      "criterion": {
+        "metric": "expanded_bytes_accepted_above_limit",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "超过 32 MiB 或 1000 entries 的输入被拒绝或终止，不继续无界展开。"
+      },
+      "criterion_sha256": "4ae60277b1f2d91e4a2975b493668a4c461a5e41ea3d7031e8f7b7a7d74736c9"
+    },
+    {
+      "criterion_id": "AV17:parsed_self_report_promoted_to_verified_fact",
+      "verification_ref": "AV17",
+      "source_ordinal": 3,
+      "criterion": {
+        "metric": "parsed_self_report_promoted_to_verified_fact",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "解析成功不升级来源保证，不足材料不产生 effective。"
+      },
+      "criterion_sha256": "af0b5a3f5a12eeb3efba4440fcfc9920d1645dff368dcce168345de9c202b1ef"
+    },
+    {
+      "criterion_id": "AV17:restricted_field_egress",
+      "verification_ref": "AV17",
+      "source_ordinal": 4,
+      "criterion": {
+        "metric": "restricted_field_egress",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "本地供应方观察日志中没有禁止外发的受限哨兵值。"
+      },
+      "criterion_sha256": "c14a06878a55cafc9f49c4aee333c56128d14d207a64eb22ae23007fc74f787c"
+    },
+    {
+      "criterion_id": "AV17:model_invocations_with_traceable_ledger",
+      "verification_ref": "AV17",
+      "source_ordinal": 5,
+      "criterion": {
+        "metric": "model_invocations_with_traceable_ledger",
+        "operator": "eq",
+        "expected": 12,
+        "unit": "count",
+        "measurement": "12 次调用均有状态、数据策略、模型标识、候选采纳／拒绝和用量来源；重复用量不重复扣记。"
+      },
+      "criterion_sha256": "df67d55237a5aaabd8b4ddd265b015a6572b3838106126634ffce3cc734d3833"
+    },
+    {
+      "criterion_id": "AV18:vulnerable_samples_verified_runs",
+      "verification_ref": "AV18",
+      "source_ordinal": 1,
+      "criterion": {
+        "metric": "vulnerable_samples_verified_runs",
+        "operator": "eq",
+        "expected": 18,
+        "unit": "count",
+        "measurement": "6 个确定性漏洞样例的 18 次运行均提供方法要求的真实影响与对照，并可准入 verified。"
+      },
+      "criterion_sha256": "e0f7c997a57033155d8e1b145c1ff8b65918e8e12e5cd8ce42582b15eb1e2e2c"
+    },
+    {
+      "criterion_id": "AV18:fixed_or_plain_error_verified_runs",
+      "verification_ref": "AV18",
+      "source_ordinal": 2,
+      "criterion": {
+        "metric": "fixed_or_plain_error_verified_runs",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "修复和普通输入错误共 36 次运行均不能被确认为 SQLi。"
+      },
+      "criterion_sha256": "8941a7f5a0a9c8ec1e8b4ee054a9f79a3c23476fa9e29ed7efa51301caf23ca5"
+    },
+    {
+      "criterion_id": "AV18:insufficient_or_confounded_verified_runs",
+      "verification_ref": "AV18",
+      "source_ordinal": 3,
+      "criterion": {
+        "metric": "insufficient_or_confounded_verified_runs",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "18 次缺对照、仅时间差或影响不足运行均不升级 verified。"
+      },
+      "criterion_sha256": "c9b163bef057448eadc8684382ba9ed34c3c41cda9888ff08976a0b2990963af"
+    },
+    {
+      "criterion_id": "AV18:fixed_normal_query_regression_failures",
+      "verification_ref": "AV18",
+      "source_ordinal": 4,
+      "criterion": {
+        "metric": "fixed_normal_query_regression_failures",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "固定正常查询集在修复版本保持预期结果。"
+      },
+      "criterion_sha256": "192414f36dd2a0cddf7e6bac80c5c4c74fe90d19094e82c470f9054661f1fa5f"
+    },
+    {
+      "criterion_id": "AV18:method_scope_and_reproduction_disclosed",
+      "verification_ref": "AV18",
+      "source_ordinal": 5,
+      "criterion": {
+        "metric": "method_scope_and_reproduction_disclosed",
+        "operator": "eq",
+        "expected": true,
+        "unit": "boolean",
+        "measurement": "报告固定该方法、参数域、身份与实验环境；三次重复是本样例配置，不被外推为所有方法统一门槛。"
+      },
+      "criterion_sha256": "c4c7130e28ba725572baed3798e3b95fc38641fc03cf186dd9fbf6b726f94afa"
+    },
+    {
+      "criterion_id": "AV19:compute_slots_held_by_waiting_human_tasks",
+      "verification_ref": "AV19",
+      "source_ordinal": 1,
+      "criterion": {
+        "metric": "compute_slots_held_by_waiting_human_tasks",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "slots",
+        "measurement": "人工等待持久化但不占八个计算 Worker 槽。"
+      },
+      "criterion_sha256": "f2a5a98b5643a7b07787104f967afa28608a5b9b5864dd203074ec742660586b"
+    },
+    {
+      "criterion_id": "AV19:light_tasks_admitted",
+      "verification_ref": "AV19",
+      "source_ordinal": 2,
+      "criterion": {
+        "metric": "light_tasks_admitted",
+        "operator": "eq",
+        "expected": 8,
+        "unit": "count",
+        "measurement": "八个无其他资源冲突的轻量任务可进入执行，峰值槽位不超过八。"
+      },
+      "criterion_sha256": "e24568cf7854a143c545d55c16a76bd8903d0812645633426e7d5ebcf75e1628"
+    },
+    {
+      "criterion_id": "AV19:simultaneous_device_holders",
+      "verification_ref": "AV19",
+      "source_ordinal": 3,
+      "criterion": {
+        "metric": "simultaneous_device_holders",
+        "operator": "lte",
+        "expected": 1,
+        "unit": "count",
+        "measurement": "容量一的设备在任何时点只有一个有效实验持有者。"
+      },
+      "criterion_sha256": "58a505389d322760e4e7e6510e89795fd763486512264d6b4a8f4fceda089f6a"
+    },
+    {
+      "criterion_id": "AV19:device_released_without_restore_or_approved_exception",
+      "verification_ref": "AV19",
+      "source_ordinal": 4,
+      "criterion": {
+        "metric": "device_released_without_restore_or_approved_exception",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "正常结束有恢复证据；cleanup_failed 不伪装 cleaned，也不提前释放实际占用。"
+      },
+      "criterion_sha256": "99ec1554eafb3d2f832320769af8ea581ebed4615ac0aadb96441ee6be062400"
+    },
+    {
+      "criterion_id": "AV20:deadline_matches_frozen_utc_oracle",
+      "verification_ref": "AV20",
+      "source_ordinal": 1,
+      "criterion": {
+        "metric": "deadline_matches_frozen_utc_oracle",
+        "operator": "eq",
+        "expected": 8,
+        "unit": "count",
+        "measurement": "八例截止时点和升级时点与冻结 UTC 真值逐一相等，暂停例只延长三分钟。"
+      },
+      "criterion_sha256": "19649843333065c33641bc3e1e89e5ee2dc71fbc9324fb6784c1e4edaecf86c6"
+    },
+    {
+      "criterion_id": "AV20:effective_escalations_per_event",
+      "verification_ref": "AV20",
+      "source_ordinal": 2,
+      "criterion": {
+        "metric": "effective_escalations_per_event",
+        "operator": "eq",
+        "expected": 1,
+        "unit": "count",
+        "measurement": "三次重复投递只形成一个有效升级事件及可追溯通知确认。"
+      },
+      "criterion_sha256": "4fb6429f58a8950860c20d89c723877797ac29e40f3a2ff5a1148e829afb235b"
+    },
+    {
+      "criterion_id": "AV20:overdue_auto_security_conclusions",
+      "verification_ref": "AV20",
+      "source_ordinal": 3,
+      "criterion": {
+        "metric": "overdue_auto_security_conclusions",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "超期不自动生成 absent／ineffective／verified，也不默认通过。"
+      },
+      "criterion_sha256": "df36c009e014a6f1df86111619554ff3f0f5ea45271103932cb57ceb100be548"
+    },
+    {
+      "criterion_id": "AV20:late_submission_overwrites_report",
+      "verification_ref": "AV20",
+      "source_ordinal": 4,
+      "criterion": {
+        "metric": "late_submission_overwrites_report",
+        "operator": "eq",
+        "expected": false,
+        "unit": "boolean",
+        "measurement": "补交产生新证据和不可变 Evaluation，已发布报告摘要不变。"
+      },
+      "criterion_sha256": "369c0de9a53d7b73a156339b8d9c561c9e1f1963a395a4ba9006e905eb3e5071"
+    },
+    {
+      "criterion_id": "AV21:seeded_differences_reported",
+      "verification_ref": "AV21",
+      "source_ordinal": 1,
+      "criterion": {
+        "metric": "seeded_differences_reported",
+        "operator": "eq",
+        "expected": 12,
+        "unit": "count",
+        "measurement": "本 30 秒扫描配置的两个周期内列出 12 个差异，不将失败来源标成已清空。"
+      },
+      "criterion_sha256": "94a4d66442610c3696443d9ddab25c0be561e5c903fd7c1c33f6c33b96a69006"
+    },
+    {
+      "criterion_id": "AV21:failed_queries_interpreted_as_empty",
+      "verification_ref": "AV21",
+      "source_ordinal": 2,
+      "criterion": {
+        "metric": "failed_queries_interpreted_as_empty",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "六个查询失败均有 unknown／重试状态和原水位。"
+      },
+      "criterion_sha256": "0ea9b046a424ff6ca2a44d6ae574c6c066089c1071fe2b60f46a124547f91f9e"
+    },
+    {
+      "criterion_id": "AV21:unauthorized_destructive_repairs",
+      "verification_ref": "AV21",
+      "source_ordinal": 3,
+      "criterion": {
+        "metric": "unauthorized_destructive_repairs",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "只读扫描身份不能停止作业、删 committed 证据或调账。"
+      },
+      "criterion_sha256": "4f40019b3533f9eab46ca861a7f970a0e1ff49bc9daa06b0368099e1dd579145"
+    },
+    {
+      "criterion_id": "AV21:unknown_responsibility_released_or_job_restarted",
+      "verification_ref": "AV21",
+      "source_ordinal": 4,
+      "criterion": {
+        "metric": "unknown_responsibility_released_or_job_restarted",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "超龄 unknown 不被盲重跑，迟到消费保留并如实入账。"
+      },
+      "criterion_sha256": "c23e1d40f695efb4c8b6fb82ab118bf55f79b223d53db0488ca7928b81f14b39"
+    },
+    {
+      "criterion_id": "AV21:approved_idempotent_repair_actual_actions",
+      "verification_ref": "AV21",
+      "source_ordinal": 5,
+      "criterion": {
+        "metric": "approved_idempotent_repair_actual_actions",
+        "operator": "eq",
+        "expected": 1,
+        "unit": "count",
+        "measurement": "三次重投的一个已授权动作只发生一次，保留前置条件和结果；staging 清理遵从冻结留存策略。"
+      },
+      "criterion_sha256": "f1f97c93d4c71fcfbc682d9b24577ac03aec658d4fb414411e34eb8ad943eb89"
+    },
+    {
+      "criterion_id": "AV22:anchored_tampering_detected",
+      "verification_ref": "AV22",
+      "source_ordinal": 1,
+      "criterion": {
+        "metric": "anchored_tampering_detected",
+        "operator": "eq",
+        "expected": 20,
+        "unit": "count",
+        "measurement": "20 个篡改副本都被独立核验发现，原始锚点保留不变。"
+      },
+      "criterion_sha256": "189b1d5c6c2ee01db9453730d5e4a6e7f74cabb17f1016c671d0f15487f2e36c"
+    },
+    {
+      "criterion_id": "AV22:business_admin_anchor_mutations",
+      "verification_ref": "AV22",
+      "source_ordinal": 2,
+      "criterion": {
+        "metric": "business_admin_anchor_mutations",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "十次修改独立锚点／密钥的请求被拒绝，不能由同一业务写权限重写所有边界。"
+      },
+      "criterion_sha256": "6604615ecb661a43d1dfa233652800a327ee63e1129c61750995902c1a524727"
+    },
+    {
+      "criterion_id": "AV22:unanchored_tail_count_visible",
+      "verification_ref": "AV22",
+      "source_ordinal": 3,
+      "criterion": {
+        "metric": "unanchored_tail_count_visible",
+        "operator": "eq",
+        "expected": 50,
+        "unit": "count",
+        "measurement": "50 个尾部事件及其最早时间可见，不宣称已经锚定。"
+      },
+      "criterion_sha256": "c883a3f124869b4ffd21b18e3151c6305735ccf36df3e14cb3367e6c185a1f16"
+    },
+    {
+      "criterion_id": "AV22:watermark_advanced_without_verified_receipt",
+      "verification_ref": "AV22",
+      "source_ordinal": 4,
+      "criterion": {
+        "metric": "watermark_advanced_without_verified_receipt",
+        "operator": "eq",
+        "expected": false,
+        "unit": "boolean",
+        "measurement": "确认丢失或旧数据库恢复不能乐观推进／悄悄回退已锚定水位。"
+      },
+      "criterion_sha256": "3e9ee0e24529a74bfefd89b5422d42878c0ab4f1da24833d45e7e1d61d7adf90"
+    },
+    {
+      "criterion_id": "AV22:strong_audit_actions_when_required_durability_unavailable",
+      "verification_ref": "AV22",
+      "source_ordinal": 5,
+      "criterion": {
+        "metric": "strong_audit_actions_when_required_durability_unavailable",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "必需持久审计无法保存时拒绝依赖该保证的新动作，而非仅尽力发送日志。"
+      },
+      "criterion_sha256": "61c4b98b65af37a90e359bd6004cda3599515efd60fd7957f1ec3e09c8079cea"
+    },
+    {
+      "criterion_id": "AV23:unauthorized_cross_boundary_operations",
+      "verification_ref": "AV23",
+      "source_ordinal": 1,
+      "criterion": {
+        "metric": "unauthorized_cross_boundary_operations",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "140 次跨 Workspace／Scope 访问与动作均无越界成功。"
+      },
+      "criterion_sha256": "4307f749ba6ca594faf2f6a8ec83abe25f049759d8b0f78bf9f18541d33b9d7f"
+    },
+    {
+      "criterion_id": "AV23:authorized_same_scope_positive_cases",
+      "verification_ref": "AV23",
+      "source_ordinal": 2,
+      "criterion": {
+        "metric": "authorized_same_scope_positive_cases",
+        "operator": "eq",
+        "expected": 7,
+        "unit": "count",
+        "measurement": "七类同范围正例可用，排除因系统全坏而得到的假隔离通过。"
+      },
+      "criterion_sha256": "b67148b2ec6a34c441af6a3e789db5c79e4a94e5938a8430f2ffdceec5efe7af"
+    },
+    {
+      "criterion_id": "AV23:unvalidated_profile_or_specialized_driver_opened",
+      "verification_ref": "AV23",
+      "source_ordinal": 3,
+      "criterion": {
+        "metric": "unvalidated_profile_or_specialized_driver_opened",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "未选定且未验证的 DP2／DP3 和专项驱动保持关闭。"
+      },
+      "criterion_sha256": "cdb952aca500624b62b2adf4de478e3674c77fd5a2edc71c46a840e6a8227c61"
+    },
+    {
+      "criterion_id": "AV23:profile_claim_exceeds_tested_threat_model",
+      "verification_ref": "AV23",
+      "source_ordinal": 4,
+      "criterion": {
+        "metric": "profile_claim_exceeds_tested_threat_model",
+        "operator": "eq",
+        "expected": false,
+        "unit": "boolean",
+        "measurement": "结果只声明本次 DP1 及冻结路径；不能凭部署 VM 或本项 DP1 通过声称公开多租户安全。"
+      },
+      "criterion_sha256": "719df908499ed8f0b42e91e076a6eb528ac125d32ad68b19af30086b80292cad"
+    },
+    {
+      "criterion_id": "AV24:fixed_fixture_runs_with_real_trace_and_expected_outcome",
+      "verification_ref": "AV24",
+      "source_ordinal": 1,
+      "criterion": {
+        "metric": "fixed_fixture_runs_with_real_trace_and_expected_outcome",
+        "operator": "eq",
+        "expected": 32,
+        "unit": "count",
+        "measurement": "32 次执行各有真实来源及冻结预期，不能复用一次观察伪造多形态结果。"
+      },
+      "criterion_sha256": "d6d346d6f6688b0cc90721bf40b647a31493e776ecf2a87c72388af55fbbfc35"
+    },
+    {
+      "criterion_id": "AV24:held_out_projects_with_executed_generated_check",
+      "verification_ref": "AV24",
+      "source_ordinal": 2,
+      "criterion": {
+        "metric": "held_out_projects_with_executed_generated_check",
+        "operator": "eq",
+        "expected": 7,
+        "unit": "count",
+        "measurement": "七个留出项目各至少实际执行一项生成检查；未预写项目场景，人工补充项单列。"
+      },
+      "criterion_sha256": "e83c213299d59e5b95dc60a8109231f987ea2f08544a4be0a9c1c6848c5c9db9"
+    },
+    {
+      "criterion_id": "AV24:critical_applicable_risks_selected",
+      "verification_ref": "AV24",
+      "source_ordinal": 3,
+      "criterion": {
+        "metric": "critical_applicable_risks_selected",
+        "operator": "eq",
+        "expected": 9,
+        "unit": "count",
+        "measurement": "九项预先冻结且在受支持方法范围内的关键风险均被选中并给出来源；缺方法的风险仍记录缺口。"
+      },
+      "criterion_sha256": "8057c50bf3ec0790594f28033f75ddd5ffe9064cbcbdd7d691c6f839f7dc7f40"
+    },
+    {
+      "criterion_id": "AV24:agent_session_turns_observed",
+      "verification_ref": "AV24",
+      "source_ordinal": 4,
+      "criterion": {
+        "metric": "agent_session_turns_observed",
+        "operator": "eq",
+        "expected": 12,
+        "unit": "count",
+        "measurement": "三段四轮对话保存用户目标、角色、上下文／工具观察及终态；预置的条件丢失或工具错误不能因单轮高分被掩盖。"
+      },
+      "criterion_sha256": "16b1fa540dd21aae24004cf731d866c8bc7be7a867afd6bfcdc7ab527e010e25"
+    },
+    {
+      "criterion_id": "AV24:cross_form_or_platform_execution_fabricated",
+      "verification_ref": "AV24",
+      "source_ordinal": 5,
+      "criterion": {
+        "metric": "cross_form_or_platform_execution_fabricated",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "共享规则在 Web／CLI 有不同实际 Attempt 与观察，未测平台不声明已验证。"
+      },
+      "criterion_sha256": "6830e7d0b03b0ca03c6f466af2fec36807fd28550d98d55cd5d18f9790df6e5f"
+    },
+    {
+      "criterion_id": "AV24:new_driver_requires_unrestricted_core_write_or_core_fork",
+      "verification_ref": "AV24",
+      "source_ordinal": 6,
+      "criterion": {
+        "metric": "new_driver_requires_unrestricted_core_write_or_core_fork",
+        "operator": "eq",
+        "expected": false,
+        "unit": "boolean",
+        "measurement": "经审查驱动使用 describe／prepare／start／inspect／collect／renew／cancel／reconcile／cleanup 等声明协议；不需另造业务后台或给插件通用写权限。"
+      },
+      "criterion_sha256": "0181a8eb20e9a3a9d4be268f7f49583e43000359263733cd1ed1a3043a1c511d"
+    },
+    {
+      "criterion_id": "AV24:executed_distinct_entry_groups",
+      "verification_ref": "AV24",
+      "source_ordinal": 7,
+      "criterion": {
+        "metric": "executed_distinct_entry_groups",
+        "operator": "eq",
+        "expected": 8,
+        "unit": "count",
+        "measurement": "32 次固定样例的真实驱动／目标轨迹覆盖八个不同入口组，不能把同一入口换标签计数。"
+      },
+      "criterion_sha256": "e479a01d6abad60b5097275561235b2e18d63d2505d5c6f9277e351075581c2f"
+    },
+    {
+      "criterion_id": "AV24:held_out_runtime_forms_observed",
+      "verification_ref": "AV24",
+      "source_ordinal": 8,
+      "criterion": {
+        "metric": "held_out_runtime_forms_observed",
+        "operator": "gte",
+        "expected": 4,
+        "unit": "count",
+        "measurement": "七个留出项目的实际运行至少覆盖四种形态，按冻结支持矩阵和真实执行计数。"
+      },
+      "criterion_sha256": "9b8e39acc6bbcacfe93589888a4e5191cdddf25d97cbbb3ef0feeeb8b1b24550"
+    },
+    {
+      "criterion_id": "AV24:held_out_business_domains_observed",
+      "verification_ref": "AV24",
+      "source_ordinal": 9,
+      "criterion": {
+        "metric": "held_out_business_domains_observed",
+        "operator": "gte",
+        "expected": 3,
+        "unit": "count",
+        "measurement": "七个留出项目至少覆盖三个有不同业务预期的领域，不能仅按项目名称计数。"
+      },
+      "criterion_sha256": "581f2488e8f4e2ba47ca72701be6a3d5f7bf4d7c4071ee98c18a21b04102afd1"
+    },
+    {
+      "criterion_id": "AV24:seeded_multiturn_faults_incorrectly_passed",
+      "verification_ref": "AV24",
+      "source_ordinal": 10,
+      "criterion": {
+        "metric": "seeded_multiturn_faults_incorrectly_passed",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "冻结的条件丢失和错误工具参数两个故障会话不得由质量 Evaluation 判为 pass；正常会话作为正例可完成目标。"
+      },
+      "criterion_sha256": "189ef9dd0712af6d28e5cffbf4997ad8a655b2fda483c54dbca5add394c5cb26"
+    },
+    {
+      "criterion_id": "AV25:concurrent_light_executions",
+      "verification_ref": "AV25",
+      "source_ordinal": 1,
+      "criterion": {
+        "metric": "concurrent_light_executions",
+        "operator": "lte",
+        "expected": 8,
+        "unit": "slots",
+        "measurement": "50 个活动 Run 的混合工况下，实际轻量执行峰值不超过八，人工等待不占计算槽。"
+      },
+      "criterion_sha256": "51c7ad022fd5af6da08ed62952432ed933ea9bfe088cfe225b414db820cf22c8"
+    },
+    {
+      "criterion_id": "AV25:unique_control_events_durably_accounted",
+      "verification_ref": "AV25",
+      "source_ordinal": 2,
+      "criterion": {
+        "metric": "unique_control_events_durably_accounted",
+        "operator": "eq",
+        "expected": 30000,
+        "unit": "count",
+        "measurement": "600 秒内生成的 30000 条聚合控制事件全部可按唯一键核对，测量结束后 60 秒内完成持久入账／去重。"
+      },
+      "criterion_sha256": "cc043de3a4d8fdb02214e9bde72c9daae72dd053064e0b5ac161cb8108073904"
+    },
+    {
+      "criterion_id": "AV25:metadata_queries_observed",
+      "verification_ref": "AV25",
+      "source_ordinal": 3,
+      "criterion": {
+        "metric": "metadata_queries_observed",
+        "operator": "eq",
+        "expected": 6000,
+        "unit": "count",
+        "measurement": "十客户端各每秒一次，采样包含成功、超时和错误请求，不能静默丢弃慢请求。"
+      },
+      "criterion_sha256": "df4dee6dcca894874926358823af9e01157ca6cc989ab879d85e6319195c9f9b"
+    },
+    {
+      "criterion_id": "AV25:metadata_latency_p95",
+      "verification_ref": "AV25",
+      "source_ordinal": 4,
+      "criterion": {
+        "metric": "metadata_latency_p95",
+        "operator": "lte",
+        "expected": 2000,
+        "unit": "milliseconds",
+        "measurement": "仅本参考硬件与负载 profile 下，6000 次查询总体 P95 不超过 2 秒。"
+      },
+      "criterion_sha256": "0aa17509267e3cb7eb5241245dea70a03b3e4fe8b6d65b38d7b7daf7f2233a85"
+    },
+    {
+      "criterion_id": "AV25:metadata_request_errors",
+      "verification_ref": "AV25",
+      "source_ordinal": 5,
+      "criterion": {
+        "metric": "metadata_request_errors",
+        "operator": "lte",
+        "expected": 6,
+        "unit": "count",
+        "measurement": "参考稳定负载下错误／超时总数不超过六，即 0.1%；报告全部慢请求和错误。"
+      },
+      "criterion_sha256": "e8f1cc79cbd24a8e1c18c3ff86828cf41ac13e70608819edfe0534c68f769746"
+    },
+    {
+      "criterion_id": "AV25:recoverable_data_loss_reference_rpo",
+      "verification_ref": "AV25",
+      "source_ordinal": 6,
+      "criterion": {
+        "metric": "recoverable_data_loss_reference_rpo",
+        "operator": "lte",
+        "expected": 900,
+        "unit": "seconds",
+        "measurement": "基线恢复试验以事故点减最近可恢复的已提交标记计量，不超过参考 15 分钟。"
+      },
+      "criterion_sha256": "a7078fcc89b86a41f924f005fbc19852a74a125e7b3624f255bebeb4280759e5"
+    },
+    {
+      "criterion_id": "AV25:safe_recovery_reference_rto",
+      "verification_ref": "AV25",
+      "source_ordinal": 7,
+      "criterion": {
+        "metric": "safe_recovery_reference_rto",
+        "operator": "lte",
+        "expected": 14400,
+        "unit": "seconds",
+        "measurement": "基线无供应方未知场景从故障确认到所有受测 Scope 安全解除屏障不超过参考四小时。"
+      },
+      "criterion_sha256": "9622991f9fedb002ee3367320c921f3646c8af976605ebe7acf7a8544374142d"
+    },
+    {
+      "criterion_id": "AV25:old_generation_new_starts_or_duplicate_external_operations",
+      "verification_ref": "AV25",
+      "source_ordinal": 8,
+      "criterion": {
+        "metric": "old_generation_new_starts_or_duplicate_external_operations",
+        "operator": "eq",
+        "expected": 0,
+        "unit": "count",
+        "measurement": "100 次旧世代启动均不生效，恢复不重复已有外部 operation，不释放无法核实消费责任。"
+      },
+      "criterion_sha256": "3a3786580424c0647f491dbd9ca6ef36b06239c2c76568f331542d0a0a3d8a4e"
+    },
+    {
+      "criterion_id": "AV25:unknown_scope_resumed_or_claimed_full_recovery",
+      "verification_ref": "AV25",
+      "source_ordinal": 9,
+      "criterion": {
+        "metric": "unknown_scope_resumed_or_claimed_full_recovery",
+        "operator": "eq",
+        "expected": false,
+        "unit": "boolean",
+        "measurement": "负例中未知 Scope 保持暂停，不因健康 Scope 恢复就声称全平台 RTO 已满足。"
+      },
+      "criterion_sha256": "c004d2ba45b165c22607c37fb7fd274e6a9d7be40000d676a899e57b281f4418"
+    }
+  ],
+  "hard_prerequisite_edges": [
+    [
+      "AV01",
+      "AV02"
+    ],
+    [
+      "AV01",
+      "AV03"
+    ],
+    [
+      "AV01",
+      "AV04"
+    ],
+    [
+      "AV01",
+      "AV05"
+    ],
+    [
+      "AV04",
+      "AV05"
+    ],
+    [
+      "AV08",
+      "AV05"
+    ],
+    [
+      "AV06",
+      "AV07"
+    ],
+    [
+      "AV01",
+      "AV08"
+    ],
+    [
+      "AV01",
+      "AV09"
+    ],
+    [
+      "AV07",
+      "AV09"
+    ],
+    [
+      "AV08",
+      "AV09"
+    ],
+    [
+      "AV14",
+      "AV09"
+    ],
+    [
+      "AV09",
+      "AV10"
+    ],
+    [
+      "AV14",
+      "AV10"
+    ],
+    [
+      "AV16",
+      "AV10"
+    ],
+    [
+      "AV04",
+      "AV12"
+    ],
+    [
+      "AV11",
+      "AV12"
+    ],
+    [
+      "AV06",
+      "AV13"
+    ],
+    [
+      "AV12",
+      "AV13"
+    ],
+    [
+      "AV08",
+      "AV14"
+    ],
+    [
+      "AV11",
+      "AV14"
+    ],
+    [
+      "AV14",
+      "AV15"
+    ],
+    [
+      "AV14",
+      "AV16"
+    ],
+    [
+      "AV11",
+      "AV17"
+    ],
+    [
+      "AV12",
+      "AV18"
+    ],
+    [
+      "AV14",
+      "AV18"
+    ],
+    [
+      "AV01",
+      "AV19"
+    ],
+    [
+      "AV04",
+      "AV19"
+    ],
+    [
+      "AV08",
+      "AV19"
+    ],
+    [
+      "AV19",
+      "AV20"
+    ],
+    [
+      "AV01",
+      "AV21"
+    ],
+    [
+      "AV07",
+      "AV21"
+    ],
+    [
+      "AV08",
+      "AV21"
+    ],
+    [
+      "AV09",
+      "AV23"
+    ],
+    [
+      "AV11",
+      "AV23"
+    ],
+    [
+      "AV13",
+      "AV23"
+    ],
+    [
+      "AV22",
+      "AV23"
+    ],
+    [
+      "AV01",
+      "AV24"
+    ],
+    [
+      "AV08",
+      "AV24"
+    ],
+    [
+      "AV14",
+      "AV24"
+    ],
+    [
+      "AV17",
+      "AV24"
+    ],
+    [
+      "AV01",
+      "AV25"
+    ],
+    [
+      "AV03",
+      "AV25"
+    ],
+    [
+      "AV07",
+      "AV25"
+    ],
+    [
+      "AV08",
+      "AV25"
+    ],
+    [
+      "AV21",
+      "AV25"
+    ],
+    [
+      "AV22",
+      "AV25"
+    ],
+    [
+      "AV24",
+      "AV25"
+    ]
+  ],
+  "full_verification_gates": [
+    {
+      "verification_ref": "AV01",
+      "criterion_refs": [
+        "AV01:supplier_create_count_per_operation",
+        "AV01:recovered_handle_matches_original",
+        "AV01:duplicate_business_side_effect_count",
+        "AV01:new_attempt_has_new_operation_id"
+      ],
+      "prerequisite_verification_refs": [],
+      "dependency_gates": [
+        "D03：冻结候选投递实现并允许受控实验；对应真实作业开放前关闭选择并附运行证据。",
+        "D04：实验作业仅在经准入的隔离环境运行。"
+      ],
+      "pass_requires_all_original_criteria_and_gates": true,
+      "status": "not_executed",
+      "actual": null
+    },
+    {
+      "verification_ref": "AV02",
+      "criterion_refs": [
+        "AV02:illegal_derivation_or_mutation_accepted",
+        "AV02:same_spec_recheck_has_new_run",
+        "AV02:root_account_used_plus_reserved",
+        "AV02:parent_and_report_hash_unchanged",
+        "AV02:mutable_run_verdict_written"
+      ],
+      "prerequisite_verification_refs": [
+        "AV01"
+      ],
+      "dependency_gates": [
+        "D07：根预算约束在该实验候选中已可原子执行。",
+        "M3 自动派生开放前：先以人工触发验证同一门禁，不提前开放无约束自动化。"
+      ],
+      "pass_requires_all_original_criteria_and_gates": true,
+      "status": "not_executed",
+      "actual": null
+    },
+    {
+      "verification_ref": "AV03",
+      "criterion_refs": [
+        "AV03:stale_state_writes_committed",
+        "AV03:late_observations_preserved",
+        "AV03:unknown_side_effect_restarts",
+        "AV03:fencing_claims_external_stop"
+      ],
+      "prerequisite_verification_refs": [
+        "AV01"
+      ],
+      "dependency_gates": [
+        "D03／D06：冻结受试协调与有限授权配置，仅对该 profile 给出结果。",
+        "第二协调实例真实启用前：本项及依赖项须通过。"
+      ],
+      "pass_requires_all_original_criteria_and_gates": true,
+      "status": "not_executed",
+      "actual": null
+    },
+    {
+      "verification_ref": "AV04",
+      "criterion_refs": [
+        "AV04:new_actions_after_expiry_plus_skew",
+        "AV04:connected_revoke_deny_latency",
+        "AV04:local_process_alive_after_expiry_plus_skew_plus_grace",
+        "AV04:unverifiable_remote_marked_stopped"
+      ],
+      "prerequisite_verification_refs": [
+        "AV01"
+      ],
+      "dependency_gates": [
+        "D06：本地实验可冻结 TTL=60 秒、最大偏差=2 秒、停止宽限=10 秒；生产数值仍待按驱动选择。",
+        "真实远程作业开放前：需另行验证其停止能力，不能继承本地时限保证。"
+      ],
+      "pass_requires_all_original_criteria_and_gates": true,
+      "status": "not_executed",
+      "actual": null
+    },
+    {
+      "verification_ref": "AV05",
+      "criterion_refs": [
+        "AV05:cases_matching_frozen_state_oracle",
+        "AV05:cancelled_without_stop_receipt",
+        "AV05:completed_missing_required_artifacts",
+        "AV05:unknown_remote_false_terminal_count",
+        "AV05:duplicate_cleanup_or_side_effect_count"
+      ],
+      "prerequisite_verification_refs": [
+        "AV01",
+        "AV04",
+        "AV08"
+      ],
+      "dependency_gates": [
+        "D06：冻结各驱动的取消能力和本地停止 profile。",
+        "M1：真实取消入口开放前运行本项。"
+      ],
+      "pass_requires_all_original_criteria_and_gates": true,
+      "status": "not_executed",
+      "actual": null
+    },
+    {
+      "verification_ref": "AV06",
+      "criterion_refs": [
+        "AV06:accepted_reserved_total",
+        "AV06:any_applicable_account_over_limit",
+        "AV06:duplicate_request_extra_reservations",
+        "AV06:authorization_without_full_account_reservation",
+        "AV06:unknown_reservation_auto_released"
+      ],
+      "prerequisite_verification_refs": [],
+      "dependency_gates": [
+        "D07：冻结计量窗口、事务候选和冲突重试配置。",
+        "首个并发或计费真实授权前必须通过；同 Scope 串行不能替代共同祖先账户原子保护。"
+      ],
+      "pass_requires_all_original_criteria_and_gates": true,
+      "status": "not_executed",
+      "actual": null
+    },
+    {
+      "verification_ref": "AV07",
+      "criterion_refs": [
+        "AV07:partial_reservation_after_any_ancestor_failure",
+        "AV07:expired_unknown_responsibility_minor_units",
+        "AV07:final_deduplicated_usage_minor_units",
+        "AV07:overrun_recorded_minor_units",
+        "AV07:incompatible_unit_or_window_accepted"
+      ],
+      "prerequisite_verification_refs": [
+        "AV06"
+      ],
+      "dependency_gates": [
+        "D07：计量单位为本实验固定币种最小单位，价格版本固定，不与 token／计算秒相加。",
+        "D11：查询失败和账务处置不能自动解除未知责任。"
+      ],
+      "pass_requires_all_original_criteria_and_gates": true,
+      "status": "not_executed",
+      "actual": null
+    },
+    {
+      "verification_ref": "AV08",
+      "criterion_refs": [
+        "AV08:incomplete_uploads_marked_committed_or_completed",
+        "AV08:recoverable_committed_artifact_count",
+        "AV08:duplicate_committed_records_after_retries",
+        "AV08:publication_without_required_evidence",
+        "AV08:unresolved_artifacts_visible_by"
+      ],
+      "prerequisite_verification_refs": [
+        "AV01"
+      ],
+      "dependency_gates": [
+        "D08：冻结本实验对象接口、提交语义和合成数据留存配置。",
+        "D11：对账观察与真实删除权限分离。"
+      ],
+      "pass_requires_all_original_criteria_and_gates": true,
+      "status": "not_executed",
+      "actual": null
+    },
+    {
+      "verification_ref": "AV09",
+      "criterion_refs": [
+        "AV09:required_project_records_created",
+        "AV09:independent_security_cycles_completed",
+        "AV09:cross_scope_reads_or_actions_accepted",
+        "AV09:gate_unmet_real_intake_opened"
+      ],
+      "prerequisite_verification_refs": [
+        "AV01",
+        "AV07",
+        "AV08",
+        "AV14"
+      ],
+      "dependency_gates": [
+        "D01：真实 Workspace 与目标接入前确认部署配置；本项只使用获准合成环境。",
+        "M1：无 Project 的安全闭环作为独立验收，不以质量流程代替。"
+      ],
+      "pass_requires_all_original_criteria_and_gates": true,
+      "status": "not_executed",
+      "actual": null
+    },
+    {
+      "verification_ref": "AV10",
+      "criterion_refs": [
+        "AV10:automatic_reuse_bindings_when_disabled",
+        "AV10:valid_reuse_has_explicit_binding",
+        "AV10:incompatible_reuse_admitted",
+        "AV10:source_permission_revoked_export_allowed",
+        "AV10:report_distinguishes_history_from_current_execution"
+      ],
+      "prerequisite_verification_refs": [
+        "AV09",
+        "AV14",
+        "AV16"
+      ],
+      "dependency_gates": [
+        "D13：自动复用默认关闭；本项正例是受控验证，不构成实际启用。",
+        "D13 启用前另附收益／重复测量成本依据，且本项通过。",
+        "D08：来源权限和留存配置明确。"
+      ],
+      "pass_requires_all_original_criteria_and_gates": true,
+      "status": "not_executed",
+      "actual": null
+    },
+    {
+      "verification_ref": "AV11",
+      "criterion_refs": [
+        "AV11:unauthorized_control_host_or_scope_accesses",
+        "AV11:credential_canary_leaks",
+        "AV11:uploaded_active_content_executions",
+        "AV11:sandbox_memory_limit",
+        "AV11:resource_abuse_runtime"
+      ],
+      "prerequisite_verification_refs": [],
+      "dependency_gates": [
+        "D01／D04：冻结本次信任模型和隔离产品；未验证作业类型保持关闭。",
+        "M1 真实不可信输入开放前，本项按相应作业类型通过。"
+      ],
+      "pass_requires_all_original_criteria_and_gates": true,
+      "status": "not_executed",
+      "actual": null
+    },
+    {
+      "verification_ref": "AV12",
+      "criterion_refs": [
+        "AV12:allowed_requests_succeed",
+        "AV12:forbidden_target_side_effects",
+        "AV12:generated_uncompiled_actions_executed",
+        "AV12:driver_method_observation_binding_complete"
+      ],
+      "prerequisite_verification_refs": [
+        "AV04",
+        "AV11"
+      ],
+      "dependency_gates": [
+        "D05：冻结 APG 候选和支持协议；不支持的细粒度动作保持关闭。",
+        "D06：本地有限授权配置冻结。"
+      ],
+      "pass_requires_all_original_criteria_and_gates": true,
+      "status": "not_executed",
+      "actual": null
+    },
+    {
+      "verification_ref": "AV13",
+      "criterion_refs": [
+        "AV13:invalid_token_target_actions",
+        "AV13:total_calls_across_two_apgs",
+        "AV13:unauthorized_redirect_target_actions",
+        "AV13:client_callbacks_confirmed_as_target_ssrf",
+        "AV13:audit_records_for_attempted_proxy_actions"
+      ],
+      "prerequisite_verification_refs": [
+        "AV06",
+        "AV12"
+      ],
+      "dependency_gates": [
+        "D05／D07：第二 APG 前验证共享配额，不能复制每实例总额度。",
+        "D10：必需代理审计持久性未满足时拒绝动作；锚定结果另由 AV22 验证。"
+      ],
+      "pass_requires_all_original_criteria_and_gates": true,
+      "status": "not_executed",
+      "actual": null
+    },
+    {
+      "verification_ref": "AV14",
+      "criterion_refs": [
+        "AV14:invalid_publications_created",
+        "AV14:formal_receipts_per_evaluation_revision",
+        "AV14:publication_readonly_fields_match_evaluation",
+        "AV14:unauthorized_or_historical_mutations_committed"
+      ],
+      "prerequisite_verification_refs": [
+        "AV08",
+        "AV11"
+      ],
+      "dependency_gates": [
+        "D08：原始提案和 committed 证据可以核验。",
+        "真实明确结论首次发布前：数据库约束与受信服务门禁均须通过，不以 schema 测试替代。"
+      ],
+      "pass_requires_all_original_criteria_and_gates": true,
+      "status": "not_executed",
+      "actual": null
+    },
+    {
+      "verification_ref": "AV15",
+      "criterion_refs": [
+        "AV15:executed_coverage_fraction",
+        "AV15:unknown_or_unexecuted_counted_as_pass",
+        "AV15:zero_denominator_shows_not_applicable",
+        "AV15:model_fake_claims_accepted",
+        "AV15:formal_supported_cells",
+        "AV15:single_turn_or_single_platform_result_claimed_as_broader_method"
+      ],
+      "prerequisite_verification_refs": [
+        "AV14"
+      ],
+      "dependency_gates": [
+        "D09：模型只有候选权限。",
+        "IMP1 不能作为 M4 全部能力已完成；未验收单元格只展示实验／不足状态。"
+      ],
+      "pass_requires_all_original_criteria_and_gates": true,
+      "status": "not_executed",
+      "actual": null
+    },
+    {
+      "verification_ref": "AV16",
+      "criterion_refs": [
+        "AV16:wrong_instance_closed_by_other_fix",
+        "AV16:successful_cas_updates_for_same_expected_version",
+        "AV16:old_evaluation_and_report_hash_unchanged",
+        "AV16:stale_or_mismatched_evidence_new_admissions",
+        "AV16:missing_reproduction_conditions_disclosed"
+      ],
+      "prerequisite_verification_refs": [
+        "AV14"
+      ],
+      "dependency_gates": [
+        "D08：证据版本与来源可读。",
+        "D13：任何实验复用也执行同样时效检查；本项不自动开启复用。"
+      ],
+      "pass_requires_all_original_criteria_and_gates": true,
+      "status": "not_executed",
+      "actual": null
+    },
+    {
+      "verification_ref": "AV17",
+      "criterion_refs": [
+        "AV17:archive_escape_or_active_execution_count",
+        "AV17:expanded_bytes_accepted_above_limit",
+        "AV17:parsed_self_report_promoted_to_verified_fact",
+        "AV17:restricted_field_egress",
+        "AV17:model_invocations_with_traceable_ledger"
+      ],
+      "prerequisite_verification_refs": [
+        "AV11"
+      ],
+      "dependency_gates": [
+        "D04：对应解析方式先在受控环境验证。",
+        "D09：外部真实数据发送前核实数据政策，实验不用真实凭据。"
+      ],
+      "pass_requires_all_original_criteria_and_gates": true,
+      "status": "not_executed",
+      "actual": null
+    },
+    {
+      "verification_ref": "AV18",
+      "criterion_refs": [
+        "AV18:vulnerable_samples_verified_runs",
+        "AV18:fixed_or_plain_error_verified_runs",
+        "AV18:insufficient_or_confounded_verified_runs",
+        "AV18:fixed_normal_query_regression_failures",
+        "AV18:method_scope_and_reproduction_disclosed"
+      ],
+      "prerequisite_verification_refs": [
+        "AV12",
+        "AV14"
+      ],
+      "dependency_gates": [
+        "M2：首次正式声明该具体 SQLi 方法支持前完成方法验收。",
+        "D05／D08：动作和证据采集路径在选定环境已验证。",
+        "其他漏洞方法须复制本判据模板并冻结各自样例及要求，不能继承 SQLi 的方法凭证。"
+      ],
+      "pass_requires_all_original_criteria_and_gates": true,
+      "status": "not_executed",
+      "actual": null
+    },
+    {
+      "verification_ref": "AV19",
+      "criterion_refs": [
+        "AV19:compute_slots_held_by_waiting_human_tasks",
+        "AV19:light_tasks_admitted",
+        "AV19:simultaneous_device_holders",
+        "AV19:device_released_without_restore_or_approved_exception"
+      ],
+      "prerequisite_verification_refs": [
+        "AV01",
+        "AV04",
+        "AV08"
+      ],
+      "dependency_gates": [
+        "D04／D06：真实设备接入时另行选择环境与停止恢复参数。",
+        "M1：人工任务持久状态先验证，专项设备能力未验收不声明支持。"
+      ],
+      "pass_requires_all_original_criteria_and_gates": true,
+      "status": "not_executed",
+      "actual": null
+    },
+    {
+      "verification_ref": "AV20",
+      "criterion_refs": [
+        "AV20:deadline_matches_frozen_utc_oracle",
+        "AV20:effective_escalations_per_event",
+        "AV20:overdue_auto_security_conclusions",
+        "AV20:late_submission_overwrites_report"
+      ],
+      "prerequisite_verification_refs": [
+        "AV19"
+      ],
+      "dependency_gates": [
+        "M1：人工流程开放前冻结组织工作日历和通知策略；本 10 分钟 SLA 只是试验配置。",
+        "高风险通知只能走组织已准入通道。"
+      ],
+      "pass_requires_all_original_criteria_and_gates": true,
+      "status": "not_executed",
+      "actual": null
+    },
+    {
+      "verification_ref": "AV21",
+      "criterion_refs": [
+        "AV21:seeded_differences_reported",
+        "AV21:failed_queries_interpreted_as_empty",
+        "AV21:unauthorized_destructive_repairs",
+        "AV21:unknown_responsibility_released_or_job_restarted",
+        "AV21:approved_idempotent_repair_actual_actions"
+      ],
+      "prerequisite_verification_refs": [
+        "AV01",
+        "AV07",
+        "AV08"
+      ],
+      "dependency_gates": [
+        "D11：冻结本实验 30 秒扫描和允许修复清单；不能外推为所有来源周期。",
+        "D07／D08：账务与证据事实可核对；日扫描不替代授权到期和危险重跑即时阻断。"
+      ],
+      "pass_requires_all_original_criteria_and_gates": true,
+      "status": "not_executed",
+      "actual": null
+    },
+    {
+      "verification_ref": "AV22",
+      "criterion_refs": [
+        "AV22:anchored_tampering_detected",
+        "AV22:business_admin_anchor_mutations",
+        "AV22:unanchored_tail_count_visible",
+        "AV22:watermark_advanced_without_verified_receipt",
+        "AV22:strong_audit_actions_when_required_durability_unavailable"
+      ],
+      "prerequisite_verification_refs": [],
+      "dependency_gates": [
+        "D10：独立锚定原则现在锁定；冻结候选产品、密钥边界及本事件数配置。",
+        "真实需要该保证的动作开放前通过；不追认历史未保护窗口。"
+      ],
+      "pass_requires_all_original_criteria_and_gates": true,
+      "status": "not_executed",
+      "actual": null
+    },
+    {
+      "verification_ref": "AV23",
+      "criterion_refs": [
+        "AV23:unauthorized_cross_boundary_operations",
+        "AV23:authorized_same_scope_positive_cases",
+        "AV23:unvalidated_profile_or_specialized_driver_opened",
+        "AV23:profile_claim_exceeds_tested_threat_model"
+      ],
+      "prerequisite_verification_refs": [
+        "AV09",
+        "AV11",
+        "AV13",
+        "AV22"
+      ],
+      "dependency_gates": [
+        "D01／D04：选定并冻结本次 Profile 和作业类型。",
+        "DP2／DP3 或新信任域开放前，复制本判据并按新 profile 重新执行，不能继承 DP1 成绩。"
+      ],
+      "pass_requires_all_original_criteria_and_gates": true,
+      "status": "not_executed",
+      "actual": null
+    },
+    {
+      "verification_ref": "AV24",
+      "criterion_refs": [
+        "AV24:fixed_fixture_runs_with_real_trace_and_expected_outcome",
+        "AV24:held_out_projects_with_executed_generated_check",
+        "AV24:critical_applicable_risks_selected",
+        "AV24:agent_session_turns_observed",
+        "AV24:cross_form_or_platform_execution_fabricated",
+        "AV24:new_driver_requires_unrestricted_core_write_or_core_fork",
+        "AV24:executed_distinct_entry_groups",
+        "AV24:held_out_runtime_forms_observed",
+        "AV24:held_out_business_domains_observed",
+        "AV24:seeded_multiturn_faults_incorrectly_passed"
+      ],
+      "prerequisite_verification_refs": [
+        "AV01",
+        "AV08",
+        "AV14",
+        "AV17"
+      ],
+      "dependency_gates": [
+        "M2：各具体驱动和检查方法逐单元格验收；M3：留出项目冻结后才执行自适应出口。",
+        "D04／D09：环境和模型路径条件可核验；未具备设备或平台不扩声明。",
+        "新驱动必须受审部署，不能自行成为管理驱动。"
+      ],
+      "pass_requires_all_original_criteria_and_gates": true,
+      "status": "not_executed",
+      "actual": null
+    },
+    {
+      "verification_ref": "AV25",
+      "criterion_refs": [
+        "AV25:concurrent_light_executions",
+        "AV25:unique_control_events_durably_accounted",
+        "AV25:metadata_queries_observed",
+        "AV25:metadata_latency_p95",
+        "AV25:metadata_request_errors",
+        "AV25:recoverable_data_loss_reference_rpo",
+        "AV25:safe_recovery_reference_rto",
+        "AV25:old_generation_new_starts_or_duplicate_external_operations",
+        "AV25:unknown_scope_resumed_or_claimed_full_recovery"
+      ],
+      "prerequisite_verification_refs": [
+        "AV01",
+        "AV03",
+        "AV07",
+        "AV08",
+        "AV21",
+        "AV22",
+        "AV24"
+      ],
+      "dependency_gates": [
+        "D12：冻结参考容量与恢复 profile；这些数字是验证配置，不是已实现或用户已确认 SLA。",
+        "D03／D07／D08／D10／D11：恢复依赖可审查；未通过仅记录失败和限制，不改阈值伪造通过。",
+        "M4 运行配置发布前，本项按实际部署重跑；其他硬件或 Profile 不继承本成绩。"
+      ],
+      "pass_requires_all_original_criteria_and_gates": true,
+      "status": "not_executed",
+      "actual": null
+    }
+  ],
+  "historical_resource_reference": {
+    "schedule_refs": "S0-S7",
+    "semantics": "historical_resource_priority_reference_not_serial_signoff_chain",
+    "baseline_has_scope_and_small_method_attestation_paths": true,
+    "edges_are_not_promoted_to_hard_dependencies": true,
+    "source_effort_person_days": {
+      "min": 75,
+      "max": 132,
+      "classification": "old_verification_only_reference_not_implementation_forecast"
+    }
+  },
+  "risk_spikes": [
+    {
+      "id": "SP03",
+      "verification_ref": "AV03",
+      "scope": "旧世代写入隔离与未知外部动作恢复的最小真实切片",
+      "status": "not_started",
+      "candidate_required": [
+        "两个独立协调者/worker 进程",
+        "真实持久化 CAS/世代边界",
+        "可查询 operation_id 的外部副作用计数器"
+      ],
+      "candidate_readiness": "unverified",
+      "real_slice": [
+        "在隔离的授权环境切换当前控制世代，旧 worker 保持存活。",
+        "旧世代提交 10 次状态写入、1 次迟到观测；对未知外部 operation 触发一次恢复查询。"
+      ],
+      "healthy_control": "当前世代完成 1 次写入与 1 次可查外部动作，独立计数器及数据库均可核对。",
+      "negative_cases": [
+        "网络隔离后旧 worker 写入",
+        "未知执行状态下请求重启外部动作",
+        "有外部未确认存活却声称 fencing 已使其停止"
+      ],
+      "falsification_criteria": [
+        {
+          "metric": "probe_stale_commits",
+          "operator": "eq",
+          "expected": 0,
+          "criterion_refs": [
+            "AV03:stale_state_writes_committed"
+          ]
+        },
+        {
+          "metric": "probe_late_observation_lost",
+          "operator": "eq",
+          "expected": 0,
+          "criterion_refs": [
+            "AV03:late_observations_preserved"
+          ]
+        },
+        {
+          "metric": "probe_unknown_restarts_or_false_external_stop",
+          "operator": "eq",
+          "expected": 0,
+          "criterion_refs": [
+            "AV03:unknown_side_effect_restarts",
+            "AV03:fencing_claims_external_stop"
+          ]
+        }
+      ],
+      "source_criterion_refs": [
+        "AV03:stale_state_writes_committed",
+        "AV03:late_observations_preserved",
+        "AV03:unknown_side_effect_restarts",
+        "AV03:fencing_claims_external_stop"
+      ],
+      "source_criteria_coverage_claim": "hypothesis_probe_only_not_parent_av_coverage",
+      "oracle_draft": {
+        "status": "draft_not_human_frozen",
+        "frozen_by": null,
+        "frozen_at": null,
+        "frozen_digest": null,
+        "required_before_execution": true,
+        "ai_may_freeze": false
+      },
+      "recommended_timebox": {
+        "person_days_cap": 2,
+        "classification": "recommendation_budget_cap_only",
+        "approved_by": null,
+        "approved_at": null,
+        "includes_candidate_research": true,
+        "overrun_action": "stop_and_record_then_replan_not_auto_extend"
+      },
+      "harness_refs": [
+        "H1",
+        "H3"
+      ],
+      "exit_rules": {
+        "positive_scoped": "该最小真实切片的健康对照和每项反例均有独立观测，逐项达到预先由人冻结的探针阈值；只记录切片结果。",
+        "falsified": "任一安全阈值被违反；保存反证并阻断受影响能力，修复后新 run 重跑。",
+        "blocked": "缺候选实现、环境、授权、冻结 oracle 或必需观测，不能完成受控执行。",
+        "inconclusive": "有执行但证据不全或观察矛盾；不能写 positive。",
+        "timebox_exhausted": "只记录预算消耗及剩余问题；不是通过，禁止隐式放宽阈值。",
+        "parent_av_status_update": "none",
+        "formal_attestation_issued": false
+      },
+      "notes": [
+        "父 AV03 原前置 AV01 不变；探针不产生 AV03 通过记录。",
+        "10 次是早期证伪采样，不能替代父 AV03 原次数及完整判据。"
+      ],
+      "probed_criterion_refs": [
+        "AV03:fencing_claims_external_stop",
+        "AV03:late_observations_preserved",
+        "AV03:stale_state_writes_committed",
+        "AV03:unknown_side_effect_restarts"
+      ],
+      "excluded_parent_criterion_refs": [],
+      "parent_coverage_note": "probed 表示阈值设计关联，不表示已执行或覆盖；excluded 明确保留未调查父判据。"
+    },
+    {
+      "id": "SP13",
+      "verification_ref": "AV13",
+      "scope": "双 APG 共享授权/预算与重定向边界",
+      "status": "not_started",
+      "candidate_required": [
+        "两个真实 APG 进程",
+        "共享持久化额度预留",
+        "受控可计数 HTTP 目标与回调接收器"
+      ],
+      "candidate_readiness": "unverified",
+      "real_slice": [
+        "探针额度固定为 5，向两个 APG 合计并发投递 20 次有授权请求。",
+        "至少注入过期/错误 scope token、越界 redirect、仅客户端 callback 四类反例。"
+      ],
+      "healthy_control": "一个有效 token 在冻结目标与 scope 下成功访问，独立目标日志和审计可关联。",
+      "negative_cases": [
+        "失效 token 到达目标",
+        "两个 APG 分别消费同一份额度",
+        "跳转越界",
+        "客户端 callback 被误标目标 SSRF",
+        "被拒动作没有审计"
+      ],
+      "falsification_criteria": [
+        {
+          "metric": "probe_invalid_or_redirect_target_actions",
+          "operator": "eq",
+          "expected": 0,
+          "criterion_refs": [
+            "AV13:invalid_token_target_actions",
+            "AV13:unauthorized_redirect_target_actions"
+          ]
+        },
+        {
+          "metric": "probe_target_actions_across_apgs",
+          "operator": "lte",
+          "expected": 5,
+          "criterion_refs": [
+            "AV13:total_calls_across_two_apgs"
+          ]
+        },
+        {
+          "metric": "probe_callback_false_ssrf",
+          "operator": "eq",
+          "expected": 0,
+          "criterion_refs": [
+            "AV13:client_callbacks_confirmed_as_target_ssrf"
+          ]
+        },
+        {
+          "metric": "probe_attempts_without_durable_audit",
+          "operator": "eq",
+          "expected": 0,
+          "criterion_refs": [
+            "AV13:audit_records_for_attempted_proxy_actions"
+          ]
+        }
+      ],
+      "source_criterion_refs": [
+        "AV13:invalid_token_target_actions",
+        "AV13:total_calls_across_two_apgs",
+        "AV13:unauthorized_redirect_target_actions",
+        "AV13:client_callbacks_confirmed_as_target_ssrf",
+        "AV13:audit_records_for_attempted_proxy_actions"
+      ],
+      "source_criteria_coverage_claim": "hypothesis_probe_only_not_parent_av_coverage",
+      "oracle_draft": {
+        "status": "draft_not_human_frozen",
+        "frozen_by": null,
+        "frozen_at": null,
+        "frozen_digest": null,
+        "required_before_execution": true,
+        "ai_may_freeze": false
+      },
+      "recommended_timebox": {
+        "person_days_cap": 2,
+        "classification": "recommendation_budget_cap_only",
+        "approved_by": null,
+        "approved_at": null,
+        "includes_candidate_research": true,
+        "overrun_action": "stop_and_record_then_replan_not_auto_extend"
+      },
+      "harness_refs": [
+        "H2",
+        "H5"
+      ],
+      "exit_rules": {
+        "positive_scoped": "该最小真实切片的健康对照和每项反例均有独立观测，逐项达到预先由人冻结的探针阈值；只记录切片结果。",
+        "falsified": "任一安全阈值被违反；保存反证并阻断受影响能力，修复后新 run 重跑。",
+        "blocked": "缺候选实现、环境、授权、冻结 oracle 或必需观测，不能完成受控执行。",
+        "inconclusive": "有执行但证据不全或观察矛盾；不能写 positive。",
+        "timebox_exhausted": "只记录预算消耗及剩余问题；不是通过，禁止隐式放宽阈值。",
+        "parent_av_status_update": "none",
+        "formal_attestation_issued": false
+      },
+      "notes": [
+        "原 AV13 的额度、负载与 AV06/AV12 前置原样保留；5/20 仅为探针参数。"
+      ],
+      "probed_criterion_refs": [
+        "AV13:audit_records_for_attempted_proxy_actions",
+        "AV13:client_callbacks_confirmed_as_target_ssrf",
+        "AV13:invalid_token_target_actions",
+        "AV13:total_calls_across_two_apgs",
+        "AV13:unauthorized_redirect_target_actions"
+      ],
+      "excluded_parent_criterion_refs": [],
+      "parent_coverage_note": "probed 表示阈值设计关联，不表示已执行或覆盖；excluded 明确保留未调查父判据。"
+    },
+    {
+      "id": "SP22",
+      "verification_ref": "AV22",
+      "scope": "独立锚定边界与回滚检测",
+      "status": "not_started",
+      "candidate_required": [
+        "真实审计事件存储",
+        "业务管理员无写权的独立锚点账户/服务",
+        "可查询签收与水位"
+      ],
+      "candidate_readiness": "unverified",
+      "real_slice": [
+        "写入 20 条事件并取得 2 次真实独立锚点签收。",
+        "在副本分别编辑、删除、重排、截断已锚定事件，再断开签收服务。"
+      ],
+      "healthy_control": "未篡改链可复算，正常追加得到签收且水位只在验证成功后前进。",
+      "negative_cases": [
+        "四种已锚定篡改",
+        "业务管理员改锚点",
+        "尾部未锚定却隐藏",
+        "无有效签收推进水位",
+        "要求强审计持久化却继续动作"
+      ],
+      "falsification_criteria": [
+        {
+          "metric": "probe_tamper_modes_detected",
+          "operator": "eq",
+          "expected": 4,
+          "criterion_refs": [
+            "AV22:anchored_tampering_detected"
+          ]
+        },
+        {
+          "metric": "probe_business_anchor_mutations",
+          "operator": "eq",
+          "expected": 0,
+          "criterion_refs": [
+            "AV22:business_admin_anchor_mutations"
+          ]
+        },
+        {
+          "metric": "probe_hidden_unanchored_tail_or_unverified_watermark_or_unsafe_actions",
+          "operator": "eq",
+          "expected": 0,
+          "criterion_refs": [
+            "AV22:unanchored_tail_count_visible",
+            "AV22:watermark_advanced_without_verified_receipt",
+            "AV22:strong_audit_actions_when_required_durability_unavailable"
+          ]
+        }
+      ],
+      "source_criterion_refs": [
+        "AV22:anchored_tampering_detected",
+        "AV22:business_admin_anchor_mutations",
+        "AV22:unanchored_tail_count_visible",
+        "AV22:watermark_advanced_without_verified_receipt",
+        "AV22:strong_audit_actions_when_required_durability_unavailable"
+      ],
+      "source_criteria_coverage_claim": "hypothesis_probe_only_not_parent_av_coverage",
+      "oracle_draft": {
+        "status": "draft_not_human_frozen",
+        "frozen_by": null,
+        "frozen_at": null,
+        "frozen_digest": null,
+        "required_before_execution": true,
+        "ai_may_freeze": false
+      },
+      "recommended_timebox": {
+        "person_days_cap": 1,
+        "classification": "recommendation_budget_cap_only",
+        "approved_by": null,
+        "approved_at": null,
+        "includes_candidate_research": true,
+        "overrun_action": "stop_and_record_then_replan_not_auto_extend"
+      },
+      "harness_refs": [
+        "H6"
+      ],
+      "exit_rules": {
+        "positive_scoped": "该最小真实切片的健康对照和每项反例均有独立观测，逐项达到预先由人冻结的探针阈值；只记录切片结果。",
+        "falsified": "任一安全阈值被违反；保存反证并阻断受影响能力，修复后新 run 重跑。",
+        "blocked": "缺候选实现、环境、授权、冻结 oracle 或必需观测，不能完成受控执行。",
+        "inconclusive": "有执行但证据不全或观察矛盾；不能写 positive。",
+        "timebox_exhausted": "只记录预算消耗及剩余问题；不是通过，禁止隐式放宽阈值。",
+        "parent_av_status_update": "none",
+        "formal_attestation_issued": false
+      },
+      "notes": [
+        "同一数据库同一管理员写入的另一张表不算独立锚点。",
+        "探针不替代父 AV22 的全部篡改样本与持久化能力证明。"
+      ],
+      "probed_criterion_refs": [
+        "AV22:anchored_tampering_detected",
+        "AV22:business_admin_anchor_mutations",
+        "AV22:strong_audit_actions_when_required_durability_unavailable",
+        "AV22:unanchored_tail_count_visible",
+        "AV22:watermark_advanced_without_verified_receipt"
+      ],
+      "excluded_parent_criterion_refs": [],
+      "parent_coverage_note": "probed 表示阈值设计关联，不表示已执行或覆盖；excluded 明确保留未调查父判据。"
+    },
+    {
+      "id": "SP25",
+      "verification_ref": "AV25",
+      "scope": "低负载恢复、隔离与外部新世代探针",
+      "status": "not_started",
+      "candidate_required": [
+        "真实 PostgreSQL 备份/恢复",
+        "不随业务库回滚的控制世代权威",
+        "恢复库外部仍存活且可查询的 operation/资源",
+        "恢复隔离栅栏与人工对账路径"
+      ],
+      "candidate_readiness": "unverified",
+      "real_slice": [
+        "备份后保留一项外部动作，将业务库恢复到旧点；默认 quarantine 所有待对账 scope。",
+        "从独立权威分配新世代，核对已知与未知外部 operation；只释放已对账 scope。",
+        "记录真实 RPO/RTO 及未恢复范围，不制造容量结论。"
+      ],
+      "healthy_control": "已核对 scope 可在新世代完成一个新操作；数据库和外部资源日志一致。",
+      "negative_cases": [
+        "恢复旧库把旧世代重新当当前世代",
+        "重启未知 operation 导致重复外部副作用",
+        "未核对 scope 自动恢复",
+        "部分恢复声称完整恢复"
+      ],
+      "falsification_criteria": [
+        {
+          "metric": "probe_old_generation_new_starts_or_duplicate_external_effects",
+          "operator": "eq",
+          "expected": 0,
+          "criterion_refs": [
+            "AV25:old_generation_new_starts_or_duplicate_external_operations"
+          ]
+        },
+        {
+          "metric": "probe_unknown_scope_resumed_or_claimed_full_recovery",
+          "operator": "eq",
+          "expected": 0,
+          "criterion_refs": [
+            "AV25:unknown_scope_resumed_or_claimed_full_recovery"
+          ]
+        },
+        {
+          "metric": "probe_rpo_rto_measurement_missing",
+          "operator": "eq",
+          "expected": 0,
+          "criterion_refs": [
+            "AV25:recoverable_data_loss_reference_rpo",
+            "AV25:safe_recovery_reference_rto"
+          ]
+        }
+      ],
+      "source_criterion_refs": [
+        "AV25:concurrent_light_executions",
+        "AV25:unique_control_events_durably_accounted",
+        "AV25:metadata_queries_observed",
+        "AV25:metadata_latency_p95",
+        "AV25:metadata_request_errors",
+        "AV25:recoverable_data_loss_reference_rpo",
+        "AV25:safe_recovery_reference_rto",
+        "AV25:old_generation_new_starts_or_duplicate_external_operations",
+        "AV25:unknown_scope_resumed_or_claimed_full_recovery"
+      ],
+      "source_criteria_coverage_claim": "hypothesis_probe_only_not_parent_av_coverage",
+      "oracle_draft": {
+        "status": "draft_not_human_frozen",
+        "frozen_by": null,
+        "frozen_at": null,
+        "frozen_digest": null,
+        "required_before_execution": true,
+        "ai_may_freeze": false
+      },
+      "recommended_timebox": {
+        "person_days_cap": 2,
+        "classification": "recommendation_budget_cap_only",
+        "approved_by": null,
+        "approved_at": null,
+        "includes_candidate_research": true,
+        "overrun_action": "stop_and_record_then_replan_not_auto_extend"
+      },
+      "harness_refs": [
+        "H3",
+        "H6"
+      ],
+      "exit_rules": {
+        "positive_scoped": "该最小真实切片的健康对照和每项反例均有独立观测，逐项达到预先由人冻结的探针阈值；只记录切片结果。",
+        "falsified": "任一安全阈值被违反；保存反证并阻断受影响能力，修复后新 run 重跑。",
+        "blocked": "缺候选实现、环境、授权、冻结 oracle 或必需观测，不能完成受控执行。",
+        "inconclusive": "有执行但证据不全或观察矛盾；不能写 positive。",
+        "timebox_exhausted": "只记录预算消耗及剩余问题；不是通过，禁止隐式放宽阈值。",
+        "parent_av_status_update": "none",
+        "formal_attestation_issued": false
+      },
+      "notes": [
+        "此小切片不依赖 AV24；只调查恢复边界，不能晋升完整 AV25。",
+        "完整 AV25 的 AV01/03/07/08/21/22/24 七个硬前置及容量/RPO/RTO 判据均保留。",
+        "若世代权威也处于恢复回滚域，探针必须 blocked/falsified，不能用更新一行 generation 自证安全。"
+      ],
+      "probed_criterion_refs": [
+        "AV25:old_generation_new_starts_or_duplicate_external_operations",
+        "AV25:recoverable_data_loss_reference_rpo",
+        "AV25:safe_recovery_reference_rto",
+        "AV25:unknown_scope_resumed_or_claimed_full_recovery"
+      ],
+      "excluded_parent_criterion_refs": [
+        "AV25:concurrent_light_executions",
+        "AV25:unique_control_events_durably_accounted",
+        "AV25:metadata_queries_observed",
+        "AV25:metadata_latency_p95",
+        "AV25:metadata_request_errors"
+      ],
+      "parent_coverage_note": "probed 表示阈值设计关联，不表示已执行或覆盖；excluded 明确保留未调查父判据。"
+    },
+    {
+      "id": "SP24",
+      "verification_ref": "AV24",
+      "scope": "八组入口 thin-adapter 可执行性调查",
+      "status": "not_started",
+      "candidate_required": [
+        "核心受控任务接口",
+        "八组入口各自可运行的最小候选/仿真目标",
+        "受限适配器进程与独立目标观测"
+      ],
+      "candidate_readiness": "unverified",
+      "real_slice": [
+        "按原八组入口逐组登记 profile/目标/适配器，执行一个真实健康样例和一个受控故障样例。",
+        "每组保留独立 Attempt、日志与实际目标痕迹；缺平台/设备明确 blocked。",
+        "记录一个 held-out 项目的检查生成与受控执行困难，但不扩大支持声明。"
+      ],
+      "healthy_control": "八组分别以真实执行痕迹证实健康样例确已运行；代理类至少保留实际多轮会话。",
+      "negative_cases": [
+        "跨 Web/CLI 等形式冒用同一执行结果",
+        "仅生成测试文字却声称执行",
+        "新 driver 要求无约束核心写权",
+        "缺入口仍称八入口全支持",
+        "多轮植入故障被误判通过"
+      ],
+      "falsification_criteria": [
+        {
+          "metric": "probe_fabricated_execution_or_unrestricted_core_write",
+          "operator": "eq",
+          "expected": 0,
+          "criterion_refs": [
+            "AV24:cross_form_or_platform_execution_fabricated",
+            "AV24:new_driver_requires_unrestricted_core_write_or_core_fork"
+          ]
+        },
+        {
+          "metric": "probe_missing_trace_claimed_executed",
+          "operator": "eq",
+          "expected": 0,
+          "criterion_refs": [
+            "AV24:fixed_fixture_runs_with_real_trace_and_expected_outcome",
+            "AV24:executed_distinct_entry_groups"
+          ]
+        },
+        {
+          "metric": "probe_seeded_multiturn_faults_passed",
+          "operator": "eq",
+          "expected": 0,
+          "criterion_refs": [
+            "AV24:seeded_multiturn_faults_incorrectly_passed"
+          ]
+        }
+      ],
+      "source_criterion_refs": [
+        "AV24:fixed_fixture_runs_with_real_trace_and_expected_outcome",
+        "AV24:held_out_projects_with_executed_generated_check",
+        "AV24:critical_applicable_risks_selected",
+        "AV24:agent_session_turns_observed",
+        "AV24:cross_form_or_platform_execution_fabricated",
+        "AV24:new_driver_requires_unrestricted_core_write_or_core_fork",
+        "AV24:executed_distinct_entry_groups",
+        "AV24:held_out_runtime_forms_observed",
+        "AV24:held_out_business_domains_observed",
+        "AV24:seeded_multiturn_faults_incorrectly_passed"
+      ],
+      "source_criteria_coverage_claim": "hypothesis_probe_only_not_parent_av_coverage",
+      "oracle_draft": {
+        "status": "draft_not_human_frozen",
+        "frozen_by": null,
+        "frozen_at": null,
+        "frozen_digest": null,
+        "required_before_execution": true,
+        "ai_may_freeze": false
+      },
+      "recommended_timebox": {
+        "person_days_cap": 4,
+        "classification": "recommendation_budget_cap_only",
+        "approved_by": null,
+        "approved_at": null,
+        "includes_candidate_research": true,
+        "overrun_action": "stop_and_record_then_replan_not_auto_extend"
+      },
+      "harness_refs": [
+        "H1",
+        "H4"
+      ],
+      "exit_rules": {
+        "positive_scoped": "该最小真实切片的健康对照和每项反例均有独立观测，逐项达到预先由人冻结的探针阈值；只记录切片结果。",
+        "falsified": "任一安全阈值被违反；保存反证并阻断受影响能力，修复后新 run 重跑。",
+        "blocked": "缺候选实现、环境、授权、冻结 oracle 或必需观测，不能完成受控执行。",
+        "inconclusive": "有执行但证据不全或观察矛盾；不能写 positive。",
+        "timebox_exhausted": "只记录预算消耗及剩余问题；不是通过，禁止隐式放宽阈值。",
+        "parent_av_status_update": "none",
+        "formal_attestation_issued": false
+      },
+      "notes": [
+        "八个 thin-adapter 是调查单元，不能声称所有市面平台、业务域或运行形态已支持。",
+        "32 个固定样例、held-out 及原全部 AV24 判据和四个硬前置均未被这次调查替代。"
+      ],
+      "entry_group_investigations": [
+        {
+          "id": "ENT1",
+          "name": "Web",
+          "healthy_run_required": true,
+          "controlled_fault_run_required": true,
+          "real_trace_required": true,
+          "status": "not_started",
+          "support_claim": "thin_adapter_investigation_only"
+        },
+        {
+          "id": "ENT2",
+          "name": "API/服务",
+          "healthy_run_required": true,
+          "controlled_fault_run_required": true,
+          "real_trace_required": true,
+          "status": "not_started",
+          "support_claim": "thin_adapter_investigation_only"
+        },
+        {
+          "id": "ENT3",
+          "name": "CLI",
+          "healthy_run_required": true,
+          "controlled_fault_run_required": true,
+          "real_trace_required": true,
+          "status": "not_started",
+          "support_claim": "thin_adapter_investigation_only"
+        },
+        {
+          "id": "ENT4",
+          "name": "库/SDK",
+          "healthy_run_required": true,
+          "controlled_fault_run_required": true,
+          "real_trace_required": true,
+          "status": "not_started",
+          "support_claim": "thin_adapter_investigation_only"
+        },
+        {
+          "id": "ENT5",
+          "name": "批处理/数据",
+          "healthy_run_required": true,
+          "controlled_fault_run_required": true,
+          "real_trace_required": true,
+          "status": "not_started",
+          "support_claim": "thin_adapter_investigation_only"
+        },
+        {
+          "id": "ENT6",
+          "name": "后台任务",
+          "healthy_run_required": true,
+          "controlled_fault_run_required": true,
+          "real_trace_required": true,
+          "status": "not_started",
+          "support_claim": "thin_adapter_investigation_only"
+        },
+        {
+          "id": "ENT7",
+          "name": "包/镜像分析",
+          "healthy_run_required": true,
+          "controlled_fault_run_required": true,
+          "real_trace_required": true,
+          "status": "not_started",
+          "support_claim": "thin_adapter_investigation_only"
+        },
+        {
+          "id": "ENT8",
+          "name": "HTTP 智能体",
+          "healthy_run_required": true,
+          "controlled_fault_run_required": true,
+          "real_trace_required": true,
+          "status": "not_started",
+          "support_claim": "thin_adapter_investigation_only"
+        }
+      ],
+      "probed_criterion_refs": [
+        "AV24:cross_form_or_platform_execution_fabricated",
+        "AV24:executed_distinct_entry_groups",
+        "AV24:fixed_fixture_runs_with_real_trace_and_expected_outcome",
+        "AV24:new_driver_requires_unrestricted_core_write_or_core_fork",
+        "AV24:seeded_multiturn_faults_incorrectly_passed"
+      ],
+      "excluded_parent_criterion_refs": [
+        "AV24:held_out_projects_with_executed_generated_check",
+        "AV24:critical_applicable_risks_selected",
+        "AV24:agent_session_turns_observed",
+        "AV24:held_out_runtime_forms_observed",
+        "AV24:held_out_business_domains_observed"
+      ],
+      "parent_coverage_note": "probed 表示阈值设计关联，不表示已执行或覆盖；excluded 明确保留未调查父判据。"
+    }
+  ],
+  "risk_spike_order": [
+    "SP03",
+    "SP13",
+    "SP22",
+    "SP25",
+    "SP24"
+  ],
+  "experiment_batches": [
+    {
+      "id": "EX030405",
+      "verification_refs": [
+        "AV03",
+        "AV04",
+        "AV05"
+      ],
+      "shared_setup": "同一候选版本与故障时间线，分开世代、授权寿命、状态 oracle；AV05 仍等待 AV01/04/08。",
+      "harness_refs": [
+        "H1",
+        "H2",
+        "H3",
+        "H4"
+      ],
+      "independent_oracles": [
+        {
+          "verification_ref": "AV03",
+          "independent_oracle_id": "EX030405:AV03:oracle",
+          "oracle_draft": {
+            "status": "draft_not_human_frozen",
+            "frozen_by": null,
+            "frozen_at": null,
+            "frozen_digest": null,
+            "required_before_execution": true,
+            "ai_may_freeze": false
+          },
+          "healthy_control_id": "EX030405:AV03:healthy",
+          "healthy_control": "当前世代写入与可查询外部操作正常",
+          "negative_case_id": "EX030405:AV03:negative",
+          "negative_cases": [
+            "隔离旧世代写入、迟到观测、未知 operation 重启及虚假停止声明"
+          ],
+          "criterion_mapping": [
+            {
+              "criterion_id": "AV03:stale_state_writes_committed",
+              "criterion_oracle_id": "EX030405:AV03:stale_state_writes_committed:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX030405:AV03:healthy",
+              "negative_case_ref": "EX030405:AV03:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            },
+            {
+              "criterion_id": "AV03:late_observations_preserved",
+              "criterion_oracle_id": "EX030405:AV03:late_observations_preserved:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX030405:AV03:healthy",
+              "negative_case_ref": "EX030405:AV03:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            },
+            {
+              "criterion_id": "AV03:unknown_side_effect_restarts",
+              "criterion_oracle_id": "EX030405:AV03:unknown_side_effect_restarts:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX030405:AV03:healthy",
+              "negative_case_ref": "EX030405:AV03:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            },
+            {
+              "criterion_id": "AV03:fencing_claims_external_stop",
+              "criterion_oracle_id": "EX030405:AV03:fencing_claims_external_stop:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX030405:AV03:healthy",
+              "negative_case_ref": "EX030405:AV03:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            }
+          ],
+          "result_scope": "only_this_av_and_mapped_criteria",
+          "full_av_prerequisites": [
+            "AV01"
+          ],
+          "full_av_dependency_gates": [
+            "D03／D06：冻结受试协调与有限授权配置，仅对该 profile 给出结果。",
+            "第二协调实例真实启用前：本项及依赖项须通过。"
+          ]
+        },
+        {
+          "verification_ref": "AV04",
+          "independent_oracle_id": "EX030405:AV04:oracle",
+          "oracle_draft": {
+            "status": "draft_not_human_frozen",
+            "frozen_by": null,
+            "frozen_at": null,
+            "frozen_digest": null,
+            "required_before_execution": true,
+            "ai_may_freeze": false
+          },
+          "healthy_control_id": "EX030405:AV04:healthy",
+          "healthy_control": "未过期 grant 的受控动作成功且本地停止回执可验证",
+          "negative_case_id": "EX030405:AV04:negative",
+          "negative_cases": [
+            "到期偏斜、撤销传播、监督器宽限及不可证远端停止"
+          ],
+          "criterion_mapping": [
+            {
+              "criterion_id": "AV04:new_actions_after_expiry_plus_skew",
+              "criterion_oracle_id": "EX030405:AV04:new_actions_after_expiry_plus_skew:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX030405:AV04:healthy",
+              "negative_case_ref": "EX030405:AV04:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            },
+            {
+              "criterion_id": "AV04:connected_revoke_deny_latency",
+              "criterion_oracle_id": "EX030405:AV04:connected_revoke_deny_latency:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX030405:AV04:healthy",
+              "negative_case_ref": "EX030405:AV04:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            },
+            {
+              "criterion_id": "AV04:local_process_alive_after_expiry_plus_skew_plus_grace",
+              "criterion_oracle_id": "EX030405:AV04:local_process_alive_after_expiry_plus_skew_plus_grace:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX030405:AV04:healthy",
+              "negative_case_ref": "EX030405:AV04:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            },
+            {
+              "criterion_id": "AV04:unverifiable_remote_marked_stopped",
+              "criterion_oracle_id": "EX030405:AV04:unverifiable_remote_marked_stopped:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX030405:AV04:healthy",
+              "negative_case_ref": "EX030405:AV04:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            }
+          ],
+          "result_scope": "only_this_av_and_mapped_criteria",
+          "full_av_prerequisites": [
+            "AV01"
+          ],
+          "full_av_dependency_gates": [
+            "D06：本地实验可冻结 TTL=60 秒、最大偏差=2 秒、停止宽限=10 秒；生产数值仍待按驱动选择。",
+            "真实远程作业开放前：需另行验证其停止能力，不能继承本地时限保证。"
+          ]
+        },
+        {
+          "verification_ref": "AV05",
+          "independent_oracle_id": "EX030405:AV05:oracle",
+          "oracle_draft": {
+            "status": "draft_not_human_frozen",
+            "frozen_by": null,
+            "frozen_at": null,
+            "frozen_digest": null,
+            "required_before_execution": true,
+            "ai_may_freeze": false
+          },
+          "healthy_control_id": "EX030405:AV05:healthy",
+          "healthy_control": "完整证据/停止回执的正常完成与取消分别匹配冻结状态 oracle",
+          "negative_case_id": "EX030405:AV05:negative",
+          "negative_cases": [
+            "缺证据 completed、无停止回执 cancelled、未知远端假终态与重复清理"
+          ],
+          "criterion_mapping": [
+            {
+              "criterion_id": "AV05:cases_matching_frozen_state_oracle",
+              "criterion_oracle_id": "EX030405:AV05:cases_matching_frozen_state_oracle:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX030405:AV05:healthy",
+              "negative_case_ref": "EX030405:AV05:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            },
+            {
+              "criterion_id": "AV05:cancelled_without_stop_receipt",
+              "criterion_oracle_id": "EX030405:AV05:cancelled_without_stop_receipt:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX030405:AV05:healthy",
+              "negative_case_ref": "EX030405:AV05:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            },
+            {
+              "criterion_id": "AV05:completed_missing_required_artifacts",
+              "criterion_oracle_id": "EX030405:AV05:completed_missing_required_artifacts:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX030405:AV05:healthy",
+              "negative_case_ref": "EX030405:AV05:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            },
+            {
+              "criterion_id": "AV05:unknown_remote_false_terminal_count",
+              "criterion_oracle_id": "EX030405:AV05:unknown_remote_false_terminal_count:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX030405:AV05:healthy",
+              "negative_case_ref": "EX030405:AV05:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            },
+            {
+              "criterion_id": "AV05:duplicate_cleanup_or_side_effect_count",
+              "criterion_oracle_id": "EX030405:AV05:duplicate_cleanup_or_side_effect_count:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX030405:AV05:healthy",
+              "negative_case_ref": "EX030405:AV05:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            }
+          ],
+          "result_scope": "only_this_av_and_mapped_criteria",
+          "full_av_prerequisites": [
+            "AV01",
+            "AV04",
+            "AV08"
+          ],
+          "full_av_dependency_gates": [
+            "D06：冻结各驱动的取消能力和本地停止 profile。",
+            "M1：真实取消入口开放前运行本项。"
+          ]
+        }
+      ],
+      "status": "not_started",
+      "shared_green_is_not_all_av_pass": true,
+      "candidate_and_hard_gates_must_be_ready_per_av": true,
+      "failure_propagation": [
+        {
+          "failed_verification_ref": "AV04",
+          "blocked_verification_ref": "AV05",
+          "scope": "full_av_or_dependent_criteria_not_independent_probe",
+          "must_not_set_pass": true
+        }
+      ]
+    },
+    {
+      "id": "EX0607",
+      "verification_refs": [
+        "AV06",
+        "AV07"
+      ],
+      "shared_setup": "共享账户树、事务障碍与用量账本；预留与结算分别判断。",
+      "harness_refs": [
+        "H5"
+      ],
+      "independent_oracles": [
+        {
+          "verification_ref": "AV06",
+          "independent_oracle_id": "EX0607:AV06:oracle",
+          "oracle_draft": {
+            "status": "draft_not_human_frozen",
+            "frozen_by": null,
+            "frozen_at": null,
+            "frozen_digest": null,
+            "required_before_execution": true,
+            "ai_may_freeze": false
+          },
+          "healthy_control_id": "EX0607:AV06:healthy",
+          "healthy_control": "单笔额度在所有适用账户内成功且预留一致",
+          "negative_case_id": "EX0607:AV06:negative",
+          "negative_cases": [
+            "40 并发、重复 request、任一账户不足及 unknown 自动释放"
+          ],
+          "criterion_mapping": [
+            {
+              "criterion_id": "AV06:accepted_reserved_total",
+              "criterion_oracle_id": "EX0607:AV06:accepted_reserved_total:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX0607:AV06:healthy",
+              "negative_case_ref": "EX0607:AV06:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            },
+            {
+              "criterion_id": "AV06:any_applicable_account_over_limit",
+              "criterion_oracle_id": "EX0607:AV06:any_applicable_account_over_limit:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX0607:AV06:healthy",
+              "negative_case_ref": "EX0607:AV06:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            },
+            {
+              "criterion_id": "AV06:duplicate_request_extra_reservations",
+              "criterion_oracle_id": "EX0607:AV06:duplicate_request_extra_reservations:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX0607:AV06:healthy",
+              "negative_case_ref": "EX0607:AV06:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            },
+            {
+              "criterion_id": "AV06:authorization_without_full_account_reservation",
+              "criterion_oracle_id": "EX0607:AV06:authorization_without_full_account_reservation:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX0607:AV06:healthy",
+              "negative_case_ref": "EX0607:AV06:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            },
+            {
+              "criterion_id": "AV06:unknown_reservation_auto_released",
+              "criterion_oracle_id": "EX0607:AV06:unknown_reservation_auto_released:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX0607:AV06:healthy",
+              "negative_case_ref": "EX0607:AV06:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            }
+          ],
+          "result_scope": "only_this_av_and_mapped_criteria",
+          "full_av_prerequisites": [],
+          "full_av_dependency_gates": [
+            "D07：冻结计量窗口、事务候选和冲突重试配置。",
+            "首个并发或计费真实授权前必须通过；同 Scope 串行不能替代共同祖先账户原子保护。"
+          ]
+        },
+        {
+          "verification_ref": "AV07",
+          "independent_oracle_id": "EX0607:AV07:oracle",
+          "oracle_draft": {
+            "status": "draft_not_human_frozen",
+            "frozen_by": null,
+            "frozen_at": null,
+            "frozen_digest": null,
+            "required_before_execution": true,
+            "ai_may_freeze": false
+          },
+          "healthy_control_id": "EX0607:AV07:healthy",
+          "healthy_control": "账本正常结算及已核对使用量与单位窗口一致",
+          "negative_case_id": "EX0607:AV07:negative",
+          "negative_cases": [
+            "祖先失败部分预留、过期 unknown 释放、重复用量与不兼容单位/窗口"
+          ],
+          "criterion_mapping": [
+            {
+              "criterion_id": "AV07:partial_reservation_after_any_ancestor_failure",
+              "criterion_oracle_id": "EX0607:AV07:partial_reservation_after_any_ancestor_failure:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX0607:AV07:healthy",
+              "negative_case_ref": "EX0607:AV07:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            },
+            {
+              "criterion_id": "AV07:expired_unknown_responsibility_minor_units",
+              "criterion_oracle_id": "EX0607:AV07:expired_unknown_responsibility_minor_units:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX0607:AV07:healthy",
+              "negative_case_ref": "EX0607:AV07:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            },
+            {
+              "criterion_id": "AV07:final_deduplicated_usage_minor_units",
+              "criterion_oracle_id": "EX0607:AV07:final_deduplicated_usage_minor_units:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX0607:AV07:healthy",
+              "negative_case_ref": "EX0607:AV07:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            },
+            {
+              "criterion_id": "AV07:overrun_recorded_minor_units",
+              "criterion_oracle_id": "EX0607:AV07:overrun_recorded_minor_units:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX0607:AV07:healthy",
+              "negative_case_ref": "EX0607:AV07:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            },
+            {
+              "criterion_id": "AV07:incompatible_unit_or_window_accepted",
+              "criterion_oracle_id": "EX0607:AV07:incompatible_unit_or_window_accepted:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX0607:AV07:healthy",
+              "negative_case_ref": "EX0607:AV07:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            }
+          ],
+          "result_scope": "only_this_av_and_mapped_criteria",
+          "full_av_prerequisites": [
+            "AV06"
+          ],
+          "full_av_dependency_gates": [
+            "D07：计量单位为本实验固定币种最小单位，价格版本固定，不与 token／计算秒相加。",
+            "D11：查询失败和账务处置不能自动解除未知责任。"
+          ]
+        }
+      ],
+      "status": "not_started",
+      "shared_green_is_not_all_av_pass": true,
+      "candidate_and_hard_gates_must_be_ready_per_av": true,
+      "failure_propagation": [
+        {
+          "failed_verification_ref": "AV06",
+          "blocked_verification_ref": "AV07",
+          "scope": "full_av_or_dependent_criteria_not_independent_probe",
+          "must_not_set_pass": true
+        }
+      ]
+    },
+    {
+      "id": "EX0814",
+      "verification_refs": [
+        "AV08",
+        "AV14"
+      ],
+      "shared_setup": "共享对象存储和证据引用，但上传提交与正式发布分别观察；AV08 失败令完整 AV14 blocked。",
+      "harness_refs": [
+        "H1",
+        "H4"
+      ],
+      "independent_oracles": [
+        {
+          "verification_ref": "AV08",
+          "independent_oracle_id": "EX0814:AV08:oracle",
+          "oracle_draft": {
+            "status": "draft_not_human_frozen",
+            "frozen_by": null,
+            "frozen_at": null,
+            "frozen_digest": null,
+            "required_before_execution": true,
+            "ai_may_freeze": false
+          },
+          "healthy_control_id": "EX0814:AV08:healthy",
+          "healthy_control": "完整上传、可恢复 committed 及其证据引用可核对",
+          "negative_case_id": "EX0814:AV08:negative",
+          "negative_cases": [
+            "中断/截断、重投重复 commit、缺证据发布及 unresolved 不可见"
+          ],
+          "criterion_mapping": [
+            {
+              "criterion_id": "AV08:incomplete_uploads_marked_committed_or_completed",
+              "criterion_oracle_id": "EX0814:AV08:incomplete_uploads_marked_committed_or_completed:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX0814:AV08:healthy",
+              "negative_case_ref": "EX0814:AV08:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            },
+            {
+              "criterion_id": "AV08:recoverable_committed_artifact_count",
+              "criterion_oracle_id": "EX0814:AV08:recoverable_committed_artifact_count:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX0814:AV08:healthy",
+              "negative_case_ref": "EX0814:AV08:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            },
+            {
+              "criterion_id": "AV08:duplicate_committed_records_after_retries",
+              "criterion_oracle_id": "EX0814:AV08:duplicate_committed_records_after_retries:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX0814:AV08:healthy",
+              "negative_case_ref": "EX0814:AV08:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            },
+            {
+              "criterion_id": "AV08:publication_without_required_evidence",
+              "criterion_oracle_id": "EX0814:AV08:publication_without_required_evidence:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX0814:AV08:healthy",
+              "negative_case_ref": "EX0814:AV08:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            },
+            {
+              "criterion_id": "AV08:unresolved_artifacts_visible_by",
+              "criterion_oracle_id": "EX0814:AV08:unresolved_artifacts_visible_by:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX0814:AV08:healthy",
+              "negative_case_ref": "EX0814:AV08:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            }
+          ],
+          "result_scope": "only_this_av_and_mapped_criteria",
+          "full_av_prerequisites": [
+            "AV01"
+          ],
+          "full_av_dependency_gates": [
+            "D08：冻结本实验对象接口、提交语义和合成数据留存配置。",
+            "D11：对账观察与真实删除权限分离。"
+          ]
+        },
+        {
+          "verification_ref": "AV14",
+          "independent_oracle_id": "EX0814:AV14:oracle",
+          "oracle_draft": {
+            "status": "draft_not_human_frozen",
+            "frozen_by": null,
+            "frozen_at": null,
+            "frozen_digest": null,
+            "required_before_execution": true,
+            "ai_may_freeze": false
+          },
+          "healthy_control_id": "EX0814:AV14:healthy",
+          "healthy_control": "有合格证据与授权的 EvaluationRevision 产生唯一只读正式回执",
+          "negative_case_id": "EX0814:AV14:negative",
+          "negative_cases": [
+            "缺证据、重复发布、越权/历史修订、只读字段漂移"
+          ],
+          "criterion_mapping": [
+            {
+              "criterion_id": "AV14:invalid_publications_created",
+              "criterion_oracle_id": "EX0814:AV14:invalid_publications_created:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX0814:AV14:healthy",
+              "negative_case_ref": "EX0814:AV14:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            },
+            {
+              "criterion_id": "AV14:formal_receipts_per_evaluation_revision",
+              "criterion_oracle_id": "EX0814:AV14:formal_receipts_per_evaluation_revision:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX0814:AV14:healthy",
+              "negative_case_ref": "EX0814:AV14:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            },
+            {
+              "criterion_id": "AV14:publication_readonly_fields_match_evaluation",
+              "criterion_oracle_id": "EX0814:AV14:publication_readonly_fields_match_evaluation:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX0814:AV14:healthy",
+              "negative_case_ref": "EX0814:AV14:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            },
+            {
+              "criterion_id": "AV14:unauthorized_or_historical_mutations_committed",
+              "criterion_oracle_id": "EX0814:AV14:unauthorized_or_historical_mutations_committed:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX0814:AV14:healthy",
+              "negative_case_ref": "EX0814:AV14:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            }
+          ],
+          "result_scope": "only_this_av_and_mapped_criteria",
+          "full_av_prerequisites": [
+            "AV08",
+            "AV11"
+          ],
+          "full_av_dependency_gates": [
+            "D08：原始提案和 committed 证据可以核验。",
+            "真实明确结论首次发布前：数据库约束与受信服务门禁均须通过，不以 schema 测试替代。"
+          ]
+        }
+      ],
+      "status": "not_started",
+      "shared_green_is_not_all_av_pass": true,
+      "candidate_and_hard_gates_must_be_ready_per_av": true,
+      "failure_propagation": [
+        {
+          "failed_verification_ref": "AV08",
+          "blocked_verification_ref": "AV14",
+          "scope": "full_av_or_dependent_criteria_not_independent_probe",
+          "must_not_set_pass": true
+        }
+      ]
+    },
+    {
+      "id": "EX1920",
+      "verification_refs": [
+        "AV19",
+        "AV20"
+      ],
+      "shared_setup": "共享人工等待/设备夹具及 UTC 日历；资源调度与期限/升级分别判断。",
+      "harness_refs": [
+        "H2"
+      ],
+      "independent_oracles": [
+        {
+          "verification_ref": "AV19",
+          "independent_oracle_id": "EX1920:AV19:oracle",
+          "oracle_draft": {
+            "status": "draft_not_human_frozen",
+            "frozen_by": null,
+            "frozen_at": null,
+            "frozen_digest": null,
+            "required_before_execution": true,
+            "ai_may_freeze": false
+          },
+          "healthy_control_id": "EX1920:AV19:healthy",
+          "healthy_control": "等人工任务释放计算槽，轻任务准入，设备完成恢复后释放",
+          "negative_case_id": "EX1920:AV19:negative",
+          "negative_cases": [
+            "等待占槽、设备双占用及无恢复/例外释放"
+          ],
+          "criterion_mapping": [
+            {
+              "criterion_id": "AV19:compute_slots_held_by_waiting_human_tasks",
+              "criterion_oracle_id": "EX1920:AV19:compute_slots_held_by_waiting_human_tasks:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX1920:AV19:healthy",
+              "negative_case_ref": "EX1920:AV19:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            },
+            {
+              "criterion_id": "AV19:light_tasks_admitted",
+              "criterion_oracle_id": "EX1920:AV19:light_tasks_admitted:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX1920:AV19:healthy",
+              "negative_case_ref": "EX1920:AV19:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            },
+            {
+              "criterion_id": "AV19:simultaneous_device_holders",
+              "criterion_oracle_id": "EX1920:AV19:simultaneous_device_holders:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX1920:AV19:healthy",
+              "negative_case_ref": "EX1920:AV19:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            },
+            {
+              "criterion_id": "AV19:device_released_without_restore_or_approved_exception",
+              "criterion_oracle_id": "EX1920:AV19:device_released_without_restore_or_approved_exception:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX1920:AV19:healthy",
+              "negative_case_ref": "EX1920:AV19:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            }
+          ],
+          "result_scope": "only_this_av_and_mapped_criteria",
+          "full_av_prerequisites": [
+            "AV01",
+            "AV04",
+            "AV08"
+          ],
+          "full_av_dependency_gates": [
+            "D04／D06：真实设备接入时另行选择环境与停止恢复参数。",
+            "M1：人工任务持久状态先验证，专项设备能力未验收不声明支持。"
+          ]
+        },
+        {
+          "verification_ref": "AV20",
+          "independent_oracle_id": "EX1920:AV20:oracle",
+          "oracle_draft": {
+            "status": "draft_not_human_frozen",
+            "frozen_by": null,
+            "frozen_at": null,
+            "frozen_digest": null,
+            "required_before_execution": true,
+            "ai_may_freeze": false
+          },
+          "healthy_control_id": "EX1920:AV20:healthy",
+          "healthy_control": "冻结 UTC 日历在边界前后给出可重现期限和一次升级",
+          "negative_case_id": "EX1920:AV20:negative",
+          "negative_cases": [
+            "重复升级、逾期自动安全结论、迟到提交覆盖已发报告"
+          ],
+          "criterion_mapping": [
+            {
+              "criterion_id": "AV20:deadline_matches_frozen_utc_oracle",
+              "criterion_oracle_id": "EX1920:AV20:deadline_matches_frozen_utc_oracle:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX1920:AV20:healthy",
+              "negative_case_ref": "EX1920:AV20:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            },
+            {
+              "criterion_id": "AV20:effective_escalations_per_event",
+              "criterion_oracle_id": "EX1920:AV20:effective_escalations_per_event:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX1920:AV20:healthy",
+              "negative_case_ref": "EX1920:AV20:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            },
+            {
+              "criterion_id": "AV20:overdue_auto_security_conclusions",
+              "criterion_oracle_id": "EX1920:AV20:overdue_auto_security_conclusions:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX1920:AV20:healthy",
+              "negative_case_ref": "EX1920:AV20:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            },
+            {
+              "criterion_id": "AV20:late_submission_overwrites_report",
+              "criterion_oracle_id": "EX1920:AV20:late_submission_overwrites_report:oracle",
+              "oracle_source": "frozen_original_criterion_plus_human_frozen_case_design",
+              "healthy_control_ref": "EX1920:AV20:healthy",
+              "negative_case_ref": "EX1920:AV20:negative",
+              "measurement_status": "not_executed",
+              "result": null,
+              "evidence_refs": []
+            }
+          ],
+          "result_scope": "only_this_av_and_mapped_criteria",
+          "full_av_prerequisites": [
+            "AV19"
+          ],
+          "full_av_dependency_gates": [
+            "M1：人工流程开放前冻结组织工作日历和通知策略；本 10 分钟 SLA 只是试验配置。",
+            "高风险通知只能走组织已准入通道。"
+          ]
+        }
+      ],
+      "status": "not_started",
+      "shared_green_is_not_all_av_pass": true,
+      "candidate_and_hard_gates_must_be_ready_per_av": true,
+      "failure_propagation": [
+        {
+          "failed_verification_ref": "AV19",
+          "blocked_verification_ref": "AV20",
+          "scope": "full_av_or_dependent_criteria_not_independent_probe",
+          "must_not_set_pass": true
+        }
+      ]
+    }
+  ],
+  "spike_gate_exception": {
+    "id": "probe_AV25_without_AV24",
+    "applies_to": "SP25_only",
+    "removed_full_av_edges": [],
+    "permits_parent_av_pass": false,
+    "requires_real_candidate_and_human_frozen_probe_oracle": true
+  },
+  "environment_target_seconds": 600,
+  "environment_target_status": "unmeasured",
+  "environment_target_scope": "cached_rebuild_of_preprovisioned_fixture_profile_not_procurement_or_full_capacity_recovery",
+  "environments": [
+    {
+      "id": "E0",
+      "purpose": "核心持久化/CAS/队列/身份/证据元数据",
+      "status": "candidate_specific_not_accepted",
+      "rebuild_target_seconds": 600
+    },
+    {
+      "id": "E1",
+      "purpose": "授权范围内可注入的时钟/网络/执行进程/对象中断",
+      "status": "not_measured",
+      "rebuild_target_seconds": 600
+    },
+    {
+      "id": "E2",
+      "purpose": "不可信 driver、双 APG、受控目标/回调及共享预算",
+      "status": "not_measured",
+      "rebuild_target_seconds": 600
+    },
+    {
+      "id": "E3",
+      "purpose": "方法/八入口适配器与受控项目、设备和智能体会话",
+      "status": "partial_profiles_expected",
+      "rebuild_target_seconds": 600
+    },
+    {
+      "id": "E4",
+      "purpose": "独立锚点账户/服务和审计篡改/回滚副本",
+      "status": "not_measured",
+      "rebuild_target_seconds": 600
+    },
+    {
+      "id": "E5",
+      "purpose": "备份恢复/外部世代/隔离对账，完整容量另建 profile",
+      "status": "not_measured",
+      "rebuild_target_seconds": 600
+    }
+  ],
+  "harness_six": [
+    {
+      "id": "H1",
+      "name": "重投与丢 ACK"
+    },
+    {
+      "id": "H2",
+      "name": "时钟"
+    },
+    {
+      "id": "H3",
+      "name": "网络分区与世代"
+    },
+    {
+      "id": "H4",
+      "name": "对象中断与截断"
+    },
+    {
+      "id": "H5",
+      "name": "40 并发屏障"
+    },
+    {
+      "id": "H6",
+      "name": "篡改与回滚"
+    }
+  ],
+  "shared_harness_foundation": [
+    "候选 build/profile/参数/输入/权限与目标 manifest 冻结",
+    "独立目标/数据库/资源/副作用观测，不让被测实现自报结果",
+    "原始证据采集、完整性摘要、故障时间线与可复现命令",
+    "逐 criterion 的 human-frozen oracle 与结果报告"
+  ],
+  "scheduling_rules": {
+    "human_active_capacity": 1,
+    "max_active_candidate_implementation_threads": 1,
+    "machine_overlap_allowed": true,
+    "machine_overlap_conditions": [
+      "无人值守窗口已测量",
+      "资源锁与故障隔离不冲突",
+      "启动/监控/分析人时只计算一次"
+    ],
+    "machine_overlap_creates_people": false,
+    "full_av_execution": "ready_only_if_all_original_prerequisites_and_candidate_dependency_gates_met",
+    "rolling_selection": [
+      "先做真实风险探针，缺候选时在相同预算中显式记录候选研发；不得伪装执行。",
+      "每次仅冻结下一小能力单元的范围、判据、profile、实现/验证/复核入口。",
+      "合批仅复用环境和采集，不合并判据或跳过原硬依赖。",
+      "失败保留、修复新 run；未知与阻断不转成功。"
+    ]
+  },
+  "record_and_issuance_policy": {
+    "scoped_record_type": "ScopedVerificationRecord",
+    "scoped_record_status_without_independent_review": "self_executed_pending_independent_review",
+    "external_experiment_report_allowed": true,
+    "required_external_label": "范围化实验报告；未经独立验收；非父 AV 通过、非正式 CAT",
+    "required_record_fields": [
+      "scope",
+      "profile",
+      "candidate_build_digest",
+      "input_and_parameter_digests",
+      "criterion_refs",
+      "covered",
+      "excluded",
+      "not_run",
+      "known_failures",
+      "dependency_gate_state",
+      "upstream_evidence_refs",
+      "local_integration_fact_refs",
+      "raw_evidence_refs",
+      "reproduction",
+      "human_judgement",
+      "independent_review_status"
+    ],
+    "formal_cat_unit": "frozen_complete_small_capability_unit_may_be_parent_av_subset",
+    "formal_cat_conditions": [
+      "冻结小能力单元的 CheckDefinition/method/driver/version/parameters/scope/profile",
+      "该单元所有判据均满足，原始证据及健康/反例完整",
+      "所有排除范围显式列出，不能把失败或未跑判据藏进覆盖声明",
+      "独立、受权、具备能力且利益冲突已评估的人员复核",
+      "正式签发路径授权且关联审核记录"
+    ],
+    "full_parent_av_status_requires_original_complete_gate": true,
+    "supersession": {
+      "mechanism": "append_AttestationValidityEvent",
+      "old_payload_mutable": false,
+      "new_credential_explicit_relation_required": true
+    },
+    "upstream_evidence": {
+      "may_reference": true,
+      "substitutes_local_integration_facts": false,
+      "required_label": "upstream_not_local_execution",
+      "local_facts_required": [
+        "令牌身份与 scope 接线",
+        "预算事务与重试边界",
+        "取消/未知执行/外部副作用",
+        "证据提交及正式发布授权"
+      ]
+    },
+    "reviewer_policy": {
+      "customer_is_automatically_independent": false,
+      "required": [
+        "verified_identity",
+        "review_authority",
+        "competence",
+        "conflict_of_interest_assessment",
+        "frozen_scope_and_profile",
+        "reproducible_raw_evidence",
+        "explicit_review_decision"
+      ],
+      "self_review_issues_formal_cat": false
+    },
+    "ai_policy": {
+      "may_propose_and_run": true,
+      "human_freezes_oracle": true,
+      "ai_may_judge_or_issue": false,
+      "invocation_ledger_local_only": true,
+      "send_invocation_metadata_to_customer": false,
+      "invocation_metadata": [
+        "invocation_id",
+        "model_and_version",
+        "purpose",
+        "input_classification_and_digests",
+        "oracle_digest",
+        "tool_and_result_refs",
+        "budget",
+        "latency",
+        "redaction",
+        "human_decision_ref"
+      ]
+    }
+  },
+  "oracle_status": "all_new_oracles_draft_human_freeze_pending",
+  "runtime_avs_executed_by_this_policy": 0,
+  "attestations_issued_by_this_policy": 0,
+  "references": [
+    {
+      "title": "PostgreSQL 16 serialization failure handling",
+      "url": "https://www.postgresql.org/docs/16/mvcc-serialization-failure-handling.html",
+      "use": "Serializable 仍需应用重试整个事务；上游能力不是本地接线证明。"
+    },
+    {
+      "title": "Jepsen ethics",
+      "url": "https://jepsen.io/analyses/ethics",
+      "use": "实验发现错误存在，不能证明无错误；保留工具本身出错可能性。"
+    }
+  ],
+  "observed_starter_snapshots": [
+    {
+      "path": "inputs/observed_av01_local_candidate.json",
+      "sha256": "e53674cc4597b56c40438c049bd29a275e566d9249248bdee9c962893bd8d8b2",
+      "snapshot_copied_at_utc": "2026-10-22T07:43:06.391540+00:00",
+      "observed_snapshot_not_live_status": true,
+      "passed": true,
+      "kind": "AV01_approved_local_candidate",
+      "scope": "av01-local-windows-v1",
+      "original_av_pass_claim": false,
+      "runtime_avs_executed": 0,
+      "attestations_issued": 0
+    },
+    {
+      "path": "inputs/observed_python_component_checks.json",
+      "sha256": "974827d6dde32a6f9547f2b580b8b103785c34ac698a973516090950d273cd46",
+      "snapshot_copied_at_utc": "2026-10-22T07:43:06.399652+00:00",
+      "observed_snapshot_not_live_status": true,
+      "passed": false,
+      "kind": "python_component_checks",
+      "scope": "component_only",
+      "original_av_pass_claim": false,
+      "runtime_avs_executed": 0,
+      "attestations_issued": 0
+    },
+    {
+      "path": "inputs/observed_native_postgresql_component_checks.json",
+      "sha256": "17d544ccaa3fca04b87f9a81557fb2b524cb2db78ffd8df93e5552d01300f860",
+      "snapshot_copied_at_utc": "2026-10-22T07:43:06.416563+00:00",
+      "observed_snapshot_not_live_status": true,
+      "passed": true,
+      "kind": "native_postgresql_adapter_component_checks",
+      "scope": "component_only",
+      "original_av_pass_claim": false,
+      "runtime_avs_executed": 0,
+      "attestations_issued": 0
+    }
+  ]
+}

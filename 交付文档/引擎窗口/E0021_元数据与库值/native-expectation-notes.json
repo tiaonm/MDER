@@ -1,0 +1,30 @@
+{
+  "schema": "e0021-native-expectation-notes/1",
+  "scope": "original_author_development_not_independent",
+  "groups": 6,
+  "positive": 2,
+  "normal": 2,
+  "unsupported_guard": 2,
+  "native_executed": false,
+  "source_lower_executed": false,
+  "target_source_executed": false,
+  "legacy_materials_changed": false,
+  "original_native25_exempted": false,
+  "evaluation_owner": "M",
+  "case_scope": "Match by exact case path and start_line/end_line, bound source SHA and sink argument; the separate do_REPORT HTTP control remains in full output and must not be miscounted as the preview guard/normal case.",
+  "positive_precondition": "Accurate approved XML registry; ordinary transparent constructors and final fields; normal CLI/parameter-present/index/stdlib branch only. Constructor, missing key, index, lookup/encoding and regex exceptions remain possible.",
+  "source_contract": "Keep original outer source token/Origin/model SHA and rule_source-rooted static path to sink argument; candidate_only, no runtime or security confirmation.",
+  "exact_sql_api": "sqlite3.cursor.execute",
+  "metadata_contract": "Real native IR vararg/kwarg and bare pack arguments with call labels * and **; unknown superclass, rewritten/dropped/duplicate packs, opaque calls, descriptors and nullable fields are not narrowed away.",
+  "library_contract": "Only exact known standard HTTPStatus member values avoid capability-escape classification; no http.* wildcard, send_response I/O purity or same-named project-class exemption.",
+  "cookie_content_provenance": "unresolved; TOP plus located gap, backing-jar identity and escape retained, no new cookie source model",
+  "unchanged_pack": {
+    "identity": "e-development-mechanisms/0.2.4-rc1",
+    "rules": 4,
+    "models": 68
+  },
+  "original_resource_standard": {
+    "available_ram_gib": 4,
+    "per_file_ms": 5000
+  }
+}

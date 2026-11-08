@@ -1,0 +1,30 @@
+{
+  "subject": {
+    "kind": "asset_group",
+    "name": "D19 工程验收资产 20261027",
+    "revision": "材料链路 v1",
+    "target": "仅本机材料处理流程；无外部目标",
+    "profile": "D19 材料规划界面验收",
+    "identity_ref": "local-development",
+    "notes": "工程样例，用于验证界面和存储，不代表客户资产或控制结论。"
+  },
+  "materials": [
+    {
+      "name": "权限说明.md",
+      "source": "本轮工程样例（非客户材料）",
+      "version": "v1",
+      "content": "\ufeff范围：工程验收甲服务 v1。\r\n角色权限应当定期复核。\r\n这些描述尚未经过独立核实。\r\n"
+    },
+    {
+      "name": "恢复说明.md",
+      "source": "本轮工程样例（非客户材料）",
+      "version": "v1",
+      "content": "范围：工程验收乙服务 v1。\n备份应当每周核对。\n恢复记录尚未提供。\n"
+    }
+  ],
+  "candidate_ids": ["identity", "backup"],
+  "decisions": [
+    {"candidate_id": "identity", "choice": "include", "note": "工程验收：纳入待核计划"},
+    {"candidate_id": "backup", "choice": "defer", "note": "工程验收：等待恢复材料"}
+  ]
+}

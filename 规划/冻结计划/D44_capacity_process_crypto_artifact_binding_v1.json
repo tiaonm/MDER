@@ -1,0 +1,430 @@
+{
+  "adapter_files": [
+    {
+      "bytes": 5657,
+      "path": "frontend/src/security/ProcessCryptoRuleSelection.jsx",
+      "sha256": "adbe04a452aadcb08f66ea5d82e095383bb8a932714b0cf7d9bada28dfc08d27"
+    },
+    {
+      "bytes": 10397,
+      "path": "frontend/src/security/SemgrepTasks.jsx",
+      "sha256": "188d1b408c6235295d0ce7562e2b2ff29a5be961a54e0d0497c4a1e436c32db6"
+    },
+    {
+      "bytes": 98,
+      "path": "product_console/__init__.py",
+      "sha256": "1f595cae09ae406e5bae7e40b50d932b97bb4626d41ca796c9b2283deed8277a"
+    },
+    {
+      "bytes": 6159,
+      "path": "product_console/security/adapters/process_crypto.py",
+      "sha256": "5a749e208da7c70b67a0ea31b9b609218e61b446b80c379f31b3a3e27239586f"
+    },
+    {
+      "bytes": 8474,
+      "path": "product_console/security/adapters/semgrep.py",
+      "sha256": "de30d93377496523782f163bb557f01c4f3477a7f7a8343ecb074f8c0e9d9b35"
+    },
+    {
+      "bytes": 3211,
+      "path": "product_console/security/calibration_datasets.py",
+      "sha256": "b9798c827995b158ac2a7c049e79f41a953569e9d7649f2bd0acfaf5ff672677"
+    },
+    {
+      "bytes": 18421,
+      "path": "product_console/security/calibrations.py",
+      "sha256": "fe91c8ad60a5135986e10680e23175c99e1cadd52e19af1d799036dbc1aba2dd"
+    },
+    {
+      "bytes": 23066,
+      "path": "product_console/security/findings.py",
+      "sha256": "f4f471641c139d412e80696344937fbfed2939e9b6b6ded59537099f85cacb9e"
+    },
+    {
+      "bytes": 17361,
+      "path": "product_console/security/observation_readers.py",
+      "sha256": "6d5bd1d54a89a613e43b682819777482471820b738eb98788b519422a7b55d39"
+    },
+    {
+      "bytes": 1125,
+      "path": "product_console/security/process_crypto_evidence.py",
+      "sha256": "c2c829aa0778c990ac01081fe3b90b48169e2a162c4d9642751870d42046c27d"
+    },
+    {
+      "bytes": 2902,
+      "path": "product_console/security/process_crypto_reader.py",
+      "sha256": "9b39fd481bdb65924cc634acb8958a46b618b05edce31a5a8ca084631bcc7ee6"
+    },
+    {
+      "bytes": 4325,
+      "path": "product_console/security/process_crypto_rule_pack.py",
+      "sha256": "c5edfd082a0937705be457a63bdb9c37bcabcd3b4408c3a8958a40373f61c1b1"
+    },
+    {
+      "bytes": 14350,
+      "path": "product_console/security/retests.py",
+      "sha256": "cdc9cf4f3269c2ba5db824291704b96f5e377a23fcac554c4a6641894364459a"
+    },
+    {
+      "bytes": 10430,
+      "path": "product_console/security/routes.py",
+      "sha256": "1c7e6e341ae77dfeeba23ed9363e45ab616f6620b36e2f5bf0b955d381495b86"
+    },
+    {
+      "bytes": 6668,
+      "path": "product_console/security/semgrep_container.py",
+      "sha256": "6e280a33eb4b925caea3b15040c514b70fdcb6e15185d853bbd7d371cc06738d"
+    },
+    {
+      "bytes": 31700,
+      "path": "product_console/security/semgrep_tasks.py",
+      "sha256": "b744ec7115a97cd9f147f77c9ecef0e6d2ec34fe12b02dce1ce61a5cb941e716"
+    },
+    {
+      "bytes": 6110,
+      "path": "product_console/security/semgrep_tool.py",
+      "sha256": "882b88d07e659602230897bcf84608eb54a74b12a78ea17cae19d1126208910e"
+    },
+    {
+      "bytes": 4120,
+      "path": "product_console/security/sql_text_evidence.py",
+      "sha256": "559d525c542d8653f0067ce6a7d9b781a254c1277297e0cdf8b90d54c2560aad"
+    },
+    {
+      "bytes": 13137,
+      "path": "verification/test_d42_process_crypto.py",
+      "sha256": "e13972486b9509ba7153c4439db4fda77f57bff40009d1049f6d7a298c5e1958"
+    }
+  ],
+  "adapter_tree_sha256": "0e46de8b57190bab71ec8078afca2502c71cdb6367a46c11c3d024817f5097fe",
+  "authoring_tool": {
+    "bytes": 12497,
+    "path": "tools/author_d44_capacity.py",
+    "sha256": "f8864dba6176d4ccdee763f36c319d8727a8beb61c4dd7f4ae1346c2545f098b"
+  },
+  "authorization": "用户确认D43最小容量方案；本轮只实现并冻结新摘要，不构建/启停或开始A0/A1/A2。",
+  "capacity_engineering_cases": {
+    "count": 8,
+    "executed": false,
+    "names": [
+      "test_only_upload_limit_changes_in_current_workspace_policy",
+      "test_other_workspace_retains_default_ten",
+      "test_tenth_existing_source_allows_only_fixed_A2_as_eleventh",
+      "test_twelfth_is_rejected_without_deleting_existing_sources",
+      "test_regular_sources_before_default_limit_are_unchanged",
+      "test_negative_boolean_or_non_integer_counts_are_rejected",
+      "test_wrong_root_or_profile_hash_is_rejected",
+      "test_quota_scope_does_not_mutate_input_or_global_limits"
+    ],
+    "path": "verification/test_d44_source_quota.py",
+    "separate_from_D42_original28_engineering_cases": true
+  },
+  "capacity_files": [
+    {
+      "bytes": 10154,
+      "path": "product_console/security/contracts.py",
+      "sha256": "64680de11419d72aa4ecf48d750ac05ed8ee9c5438283b3c28b147f320a0b82e"
+    },
+    {
+      "bytes": 3191,
+      "path": "product_console/security/intake_capacity.py",
+      "sha256": "2ccac1f8a9eff6f987370e0c136c35f623a3685d0f212a015c0b5c7c53693ef3"
+    },
+    {
+      "bytes": 9989,
+      "path": "product_console/security/projects.py",
+      "sha256": "7cd91a097936903e973b9c4ed2dbc9ee665cda88a6d73507950cf222160adc17"
+    },
+    {
+      "bytes": 587,
+      "path": "project-configs/security-intake/d44-source-capacity-v1.json",
+      "sha256": "ac6c3537051f6af3416472cacff1ce1b048926797e55af46c9fcc81c2e886649"
+    },
+    {
+      "bytes": 3095,
+      "path": "verification/test_d44_source_quota.py",
+      "sha256": "13c2a476d05b6dcdfb94de913f0fdfe046dcac0dc8650a742320f2ab78d09839"
+    },
+    {
+      "bytes": 3680,
+      "path": "规划/冻结计划/D43_来源容量最小调整待确认_v1.json",
+      "sha256": "95cb934bb541db014c04314d614724c813e4cd389f5128ed97c01d7536675052"
+    }
+  ],
+  "capacity_policy": {
+    "bytes": 587,
+    "path": "project-configs/security-intake/d44-source-capacity-v1.json",
+    "sha256": "ac6c3537051f6af3416472cacff1ce1b048926797e55af46c9fcc81c2e886649"
+  },
+  "capacity_revision_authorized": true,
+  "capacity_scope": {
+    "default_upload_limit": 10,
+    "effective_upload_limit": 11,
+    "extra_slot_calibration": {
+      "dataset_id": "python-process-crypto-models-v1",
+      "dataset_sha256": "d712c1ce104802e0a5f91697282cff67dde33b91e0bdf816adc265ede4016874"
+    },
+    "no_history_deleted": true,
+    "other_limits_unchanged": true,
+    "workspace": "dc2e2fdaaacb7ce1be9814f08a4018412f5f199c27cf457a690b2e33150d523b"
+  },
+  "capacity_tree_sha256": "fb2ec065fe7526716b98d04ecf4a3963b20e8041a9c154cafc09b09b250ea496",
+  "datasets": [
+    {
+      "bytes": 12924,
+      "id": "owasp-python-process-crypto-eight-v1",
+      "path": "calibration/security-baseline-v1/d42-process-crypto-eight.json",
+      "positive": 4,
+      "sha256": "fa944e0f05a3de3841c07b8eb25cbacafffd9d7132c23e2fc73701de61fbd9c0",
+      "source_files": 8,
+      "units": 8
+    },
+    {
+      "bytes": 26147,
+      "id": "python-process-crypto-models-v1",
+      "path": "calibration/security-baseline-v1/d42-process-crypto-models.json",
+      "positive": 10,
+      "sha256": "d712c1ce104802e0a5f91697282cff67dde33b91e0bdf816adc265ede4016874",
+      "source_files": 24,
+      "units": 24
+    },
+    {
+      "bytes": 29996,
+      "id": "python-process-crypto-regression-v1",
+      "path": "calibration/security-baseline-v1/d42-process-crypto-regression.json",
+      "positive": 14,
+      "sha256": "6d31fe98695c7803571b881cc62112f95a6d6ec2ffbd3a75967ead641b91c501",
+      "source_files": 16,
+      "units": 28
+    },
+    {
+      "bytes": 15233,
+      "id": "python-process-crypto-sql-compat-v1",
+      "path": "calibration/security-baseline-v1/d42-process-crypto-sql-compat.json",
+      "positive": 4,
+      "sha256": "be2e281deb9b1135bc91d2ada333c93ac4679996acab5a4ae9799dcbb0d71080",
+      "source_files": 16,
+      "units": 16
+    }
+  ],
+  "diagnostic_inputs_manifest": {
+    "bytes": 4039,
+    "path": "规划/冻结计划/D42_process_crypto_ablation_inputs_v1.json",
+    "sha256": "29cc884a81976cd9248bbb9167a83098b40f5e46bd18f2fc7b14a84a8ad164b5"
+  },
+  "documentary_record_not_runtime_admission_token": true,
+  "engine_syntax_validated": false,
+  "engineering_cases": {
+    "count": 28,
+    "executed": false,
+    "names": [
+      "test_original_packs_remain_original_bytes",
+      "test_binding_is_not_runtime_authorization",
+      "test_closed_configs_and_non_default_pack",
+      "test_model_count_and_predeclared_oracles",
+      "test_old28_labels_sources_and_order_not_mutated",
+      "test_sql16_and_original16_are_separate",
+      "test_eight_unit_source_and_negative_denominator",
+      "test_selection_has_no_process_side_effect",
+      "test_reject_foreign_old_dataset",
+      "test_reject_changed_source_hash",
+      "test_reject_changed_dataset_hash",
+      "test_reject_excluded_or_missing_source",
+      "test_reject_changed_config_or_adapter_or_rule_digest",
+      "test_reject_unknown_dataset_in_new_schema",
+      "test_v5_request_missing_fields_is_rejected_before_io",
+      "test_v5_candidate_confirmation_cannot_be_inherited",
+      "test_v4_cannot_select_new_package",
+      "test_default_request_cannot_fallback_for_new_dataset",
+      "test_v4_old_dispatch_is_not_reinterpreted",
+      "test_mismatched_pack_file_is_rejected",
+      "test_mismatched_binding_is_rejected",
+      "test_rules_not_tied_to_benchmark_names_or_labels",
+      "test_real_byte_span_not_synthetic_path",
+      "test_missing_trace_is_not_promoted",
+      "test_changed_source_or_snippet_is_rejected",
+      "test_wrong_rule_text_and_ansi_rejected",
+      "test_crypto_pattern_does_not_require_taint_or_confirm_use",
+      "test_missing_process_trace_means_unassessable_not_TP"
+    ],
+    "path": "verification/test_d42_process_crypto.py"
+  },
+  "execution_authorized": false,
+  "execution_enabled": false,
+  "implementation_authorized": true,
+  "last_verified_runtime_version": "0.24.0rc3",
+  "model_contract": {
+    "bytes": 24755,
+    "path": "rules/python-process-crypto/0.1.0-rc1/model-contract.json",
+    "sha256": "2c05fe5ecae060340b6291e56763af27ab90cbfd4c6a9bb007e7845fdcb0eda9"
+  },
+  "model_files": [
+    {
+      "bytes": 262,
+      "path": "calibration/security-baseline-v1/d42-models/n01.py",
+      "sha256": "c61d491225ec3e402e2366f598bea1837230788ee6a39ec4778e544074eb0c54"
+    },
+    {
+      "bytes": 258,
+      "path": "calibration/security-baseline-v1/d42-models/n02.py",
+      "sha256": "b50aa73f3e2ec88f4d1446ecbafc4905abf2487391bbf42d686a1ba966f806ef"
+    },
+    {
+      "bytes": 398,
+      "path": "calibration/security-baseline-v1/d42-models/n03.py",
+      "sha256": "1935fd1ef5978190ea7c5373a176074e791f40772ce0d3e3f581c623f147e319"
+    },
+    {
+      "bytes": 389,
+      "path": "calibration/security-baseline-v1/d42-models/n04.py",
+      "sha256": "4d53a74872be2f3d33d0eca9cc00e565fd8ba2613fd6c92cfe77c660b78820c5"
+    },
+    {
+      "bytes": 422,
+      "path": "calibration/security-baseline-v1/d42-models/n05.py",
+      "sha256": "dfb3c5197cfed59934a116ef265418586b122323c9c989070a9a1f346ff36e5c"
+    },
+    {
+      "bytes": 275,
+      "path": "calibration/security-baseline-v1/d42-models/n06.py",
+      "sha256": "4e0b977f2ce961652acd9fb78001b2b335d30de3e64426179932a956544f7676"
+    },
+    {
+      "bytes": 300,
+      "path": "calibration/security-baseline-v1/d42-models/n07.py",
+      "sha256": "d5983e6a6fc89f4a7b27a64d349b427d1729824bad286faa8e7c01973dace0ef"
+    },
+    {
+      "bytes": 266,
+      "path": "calibration/security-baseline-v1/d42-models/n08.py",
+      "sha256": "6e53c04de804bf6689495c2eebcf9eeb09b017571a2bf0a432f08cee0933c165"
+    },
+    {
+      "bytes": 176,
+      "path": "calibration/security-baseline-v1/d42-models/n09.py",
+      "sha256": "59dbc04043f3a95d76ba6abfb250732895f95dad1092b22fe4ee3db31e35c316"
+    },
+    {
+      "bytes": 176,
+      "path": "calibration/security-baseline-v1/d42-models/n10.py",
+      "sha256": "c49e9a28027422f8ef112b6b47ef8998057f11e4b0312f6ed7f7d92ab35a29e2"
+    },
+    {
+      "bytes": 176,
+      "path": "calibration/security-baseline-v1/d42-models/n11.py",
+      "sha256": "97d6294d28e21e79f7d35a0c6b4eda619ca03c9aec635c574ec7daf970fd0c74"
+    },
+    {
+      "bytes": 178,
+      "path": "calibration/security-baseline-v1/d42-models/n12.py",
+      "sha256": "bfa635230cd237773e99d719eb9362c1ca322df5c4c8fb5b4e5e3419be26fd31"
+    },
+    {
+      "bytes": 171,
+      "path": "calibration/security-baseline-v1/d42-models/n13.py",
+      "sha256": "cc019b0f699bee77e496c3c1cb5b7d189f4ecb671605f856242208b5f922713f"
+    },
+    {
+      "bytes": 168,
+      "path": "calibration/security-baseline-v1/d42-models/n14.py",
+      "sha256": "247411b84dc081500bccaf8ff2f3e3f314e79b98f505566ff0ffccd82ce9e983"
+    },
+    {
+      "bytes": 281,
+      "path": "calibration/security-baseline-v1/d42-models/p01.py",
+      "sha256": "2d58348ce4ceaffc4927d46d57eb5e54a35a05b1de265948d2fc2e07eb43096a"
+    },
+    {
+      "bytes": 488,
+      "path": "calibration/security-baseline-v1/d42-models/p02.py",
+      "sha256": "beae026bf5e30e0e49363a2815832976d0394b3786fa224a468889919dd4e072"
+    },
+    {
+      "bytes": 374,
+      "path": "calibration/security-baseline-v1/d42-models/p03.py",
+      "sha256": "16922fd9d2fd13cccf1c9e5572b488fa979a672b202aa63ca8f0192cb18784ef"
+    },
+    {
+      "bytes": 317,
+      "path": "calibration/security-baseline-v1/d42-models/p04.py",
+      "sha256": "3697dbd45e0614af00c67d2bd2535295192c7513fc694bb7e5549796719357ad"
+    },
+    {
+      "bytes": 356,
+      "path": "calibration/security-baseline-v1/d42-models/p05.py",
+      "sha256": "cf229396eef6c818e59a1c016b50c5d1b3fac1687ba22dfff825d81bc1e5c5fd"
+    },
+    {
+      "bytes": 299,
+      "path": "calibration/security-baseline-v1/d42-models/p06.py",
+      "sha256": "d5fd87d84d83ecad9fb58472907f15eade2dc267b25cef5c9c8785712f3affe7"
+    },
+    {
+      "bytes": 173,
+      "path": "calibration/security-baseline-v1/d42-models/p07.py",
+      "sha256": "4a97bb31c76bf68d3bf1a0a49bf7c169faa75703dc61571d9a79f2f0b8d2cced"
+    },
+    {
+      "bytes": 174,
+      "path": "calibration/security-baseline-v1/d42-models/p08.py",
+      "sha256": "397cdd0ff9f4a9cbe1f9dbc7efb073a7991f775378793c70401b91fd3be8e78b"
+    },
+    {
+      "bytes": 178,
+      "path": "calibration/security-baseline-v1/d42-models/p09.py",
+      "sha256": "0da9445e973aa613ead694c9669a4883ba39ca76ad17887c8cee7fcab45a34ca"
+    },
+    {
+      "bytes": 196,
+      "path": "calibration/security-baseline-v1/d42-models/p10.py",
+      "sha256": "2bb96681831e47014ae3e282047cdd14d5ae0a343812d3d009da8d8083cd4548"
+    }
+  ],
+  "models_tree_sha256": "4c6059183e4ffce9780d62dfaf6a99a062dc6cc42e4dcf1ef129bc259f2bedf2",
+  "new_product_source_version": "0.25.0rc2",
+  "next_approval_required": "confirm D44 actual binding and changed source identities before necessary builds/start and A0/A1/A2; capacity8 separately named; B/C/D excluded",
+  "parent_artifact_binding": {
+    "path": "规划/冻结计划/D42_process_crypto_artifact_binding_v1.json",
+    "sha256": "8fc3e372ffa0afff8ce987f51b240a0afe7d02e8e9dfd287eaa638b802857663"
+  },
+  "parent_authoring_tool": {
+    "bytes": 30272,
+    "path": "tools/author_d42_process_crypto.py",
+    "sha256": "d4ec115235924b523921fc87a641433148c373dde9f91168a888230ffa4748d6"
+  },
+  "parent_capacity_proposal": {
+    "path": "规划/冻结计划/D43_来源容量最小调整待确认_v1.json",
+    "sha256": "95cb934bb541db014c04314d614724c813e4cd389f5128ed97c01d7536675052"
+  },
+  "parent_plan": {
+    "path": "规划/冻结计划/D41_process_crypto_revision_v1.json",
+    "sha256": "2b3397f5f99fcb23da66c9f7fe333ef192b0257850c812339702b4d71c24efee"
+  },
+  "pin_bootstrap_note": "Current process_crypto_pins.py contains this binding hash; excluded from self-referential trees, exact bytes covered by the separate D44 source baseline. D42 original binding/pins backup retained.",
+  "rule_configs": [
+    {
+      "bytes": 10624,
+      "path": "rules/python-process-crypto/0.1.0-rc1/rules.json",
+      "sha256": "3911052b5dcda196499d80cbf5a239e98b696b3b6f3fbaf5b3efaa5c2fecf0cd"
+    },
+    {
+      "bytes": 11130,
+      "path": "rules/python-process-crypto/0.1.0-rc1/sql.json",
+      "sha256": "df14e1a8b65438f37f9321126b02cdbf593b5cb4a83d6e86748df4ccc8368623"
+    },
+    {
+      "bytes": 9458,
+      "path": "rules/python-process-crypto/0.1.0-rc1/baseline.json",
+      "sha256": "da4b3497901ec4e90f8495b1b974a45d74dcc4e3b7f2d9eebe30f2d1d6e03578"
+    }
+  ],
+  "rule_pack": {
+    "bytes": 8057,
+    "id": "python-process-crypto/0.1.0-rc1",
+    "path": "rules/python-process-crypto/0.1.0-rc1/manifest.json",
+    "sha256": "3723fec40535931c0e3883cfc039272771866a4f95fd634dd9d2a27b8dfd932a"
+  },
+  "runtime_reobserved_this_round": false,
+  "schema": "d44-capacity-process-crypto-artifact-binding/v1",
+  "tree_hash_algorithm": "SHA256 of UTF-8 sorted-key indent=2 JSON file-ref array plus LF; see authoring tool encode()"
+}

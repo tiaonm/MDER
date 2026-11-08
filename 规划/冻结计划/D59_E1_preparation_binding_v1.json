@@ -1,0 +1,165 @@
+{
+  "D56_package_and_verification_members_unchanged": 47,
+  "E0002_actual_binding_sha256": "9d20d953a3095308a4125d8756d5742406f600c2676cf4878ba329778804e62f",
+  "E0002_handoff_sha256": "1c2875199c45b8aefd2f550aea25ceaabf2df285c2523e5b9f8e524b61372e51",
+  "E0002_members_unchanged": 32,
+  "E0003_actual_handoff_status": "not received in this chat, user forwards instructions; no direct thread operation",
+  "E1_version": "0.1.0-rc1",
+  "E2_code_or_execution_authorized": false,
+  "M_future_authoring_file_count": 12,
+  "M_future_authoring_source_files_created": 0,
+  "actual_new_worker_binding": null,
+  "actual_wheel_downloads_this_round": 0,
+  "baseline": "M-E1-ENV-ACCEPT/1",
+  "before_dynamic_documents_retained": true,
+  "current_test_discovery_import_self_check_or_execution": false,
+  "date": "2026-11-01",
+  "document_forward_link_generation_order_failure_retained_in_delivery_record": true,
+  "document_link_identity_bookkeeping_only": true,
+  "file_set_hash_definition": "SHA256(canonical member array), sorted by UTF-8 path, json sort_keys=True ensure_ascii=False allow_nan=False separators comma/colon, UTF-8 no BOM or trailing LF; file SHA over exact raw bytes",
+  "fixed_input_references": [
+    {
+      "bytes": 18187,
+      "path": "规划/冻结计划/D56_B1_public_package_binding_v1.json",
+      "sha256": "a322a6b514f1678fb6167dca39d2bc5045314389f706d18b471aef8bcf6aedc7"
+    },
+    {
+      "bytes": 23804,
+      "path": "规划/冻结计划/D57_B1_public_package_acceptance_binding_v1.json",
+      "sha256": "07bd6b57c9bcba0774aae79092b5b133e381d1d2e71025c8c9700e9fd32e5249"
+    },
+    {
+      "bytes": 10559,
+      "path": "规划/冻结计划/D58_E1_preparation_binding_v1.json",
+      "sha256": "eeb01e22b9c5425803d306309783575eaf44fcc33b8763eddd8436a6c3e7002f"
+    },
+    {
+      "bytes": 9041,
+      "path": "规划/冻结计划/D58_E1_dependencies_v1.json",
+      "sha256": "957096e20d136bf9dce8b1f6dccae38e5992f9d3f7e1278c9ad136a41ae023a2"
+    },
+    {
+      "bytes": 2616,
+      "path": "规划/冻结计划/D58_E1_resources_v1.json",
+      "sha256": "20e5e01783de95b86531de6052cacd777064f1508c368b1182fbbec20b655f0d"
+    },
+    {
+      "bytes": 27945,
+      "path": "规划/冻结计划/D58_E1_case_plan_v1.json",
+      "sha256": "89ac1c42a3e5cd470037638b66b785f96ac634c01285f395cb04b3dd33653ae3"
+    },
+    {
+      "bytes": 13740,
+      "path": "交付文档/引擎窗口/E0002_E1交接.md",
+      "sha256": "1c2875199c45b8aefd2f550aea25ceaabf2df285c2523e5b9f8e524b61372e51"
+    },
+    {
+      "bytes": 17381,
+      "path": "实施记录/引擎窗口/E0002_E1实现与实际摘要.md",
+      "sha256": "eb513c176f9f616db57ffe71abdc9b0e82e772fed19fd4cc961fb0bfbc477dc5"
+    }
+  ],
+  "frozen_E1_B1_rule_model_result_or_failure_edits": false,
+  "future_M_authoring_approval": false,
+  "future_harness_test_methods_proposed": 8,
+  "host_resource_or_daemon_probes": false,
+  "independent_human_review": false,
+  "install_build_Docker_DB_API_models_services_capacity_or_migration_operations": 0,
+  "known_fixed_inputs_unchanged": 910,
+  "known_input_files_compared": 912,
+  "member_count_excluding_self": 14,
+  "members": [
+    {
+      "bytes": 10053,
+      "path": "DEVELOPMENT.md",
+      "sha256": "5437b84160d8eb4d443e39065eafc434d57e847d7b17a5f1bb3255648638cdf4"
+    },
+    {
+      "bytes": 9983,
+      "path": "runtime/d59/preparation/d59-e1-plan-20261101-v1/before/DEVELOPMENT.md",
+      "sha256": "476fd34d61ec961b8e2e0aa7b42b1953e2b18de04066f84dcf1e6468ac9afef0"
+    },
+    {
+      "bytes": 94459,
+      "path": "runtime/d59/preparation/d59-e1-plan-20261101-v1/before/规划/路线.md",
+      "sha256": "a692a998d78d181fd64e8dd0d905bc23166177c515aebba32a29cc661a7c64f8"
+    },
+    {
+      "bytes": 174358,
+      "path": "runtime/d59/preparation/d59-e1-plan-20261101-v1/input-identities.json",
+      "sha256": "cb25bcdda779436ec7b9286a999e31e42f899548e70c8caa7e69e71f0fe783f9"
+    },
+    {
+      "bytes": 1673,
+      "path": "runtime/d59/preparation/d59-e1-plan-20261101-v1/preservation.json",
+      "sha256": "66451a126ce6333f23bda0387622b6961e246086acdf7efa725427897fed4dfd"
+    },
+    {
+      "bytes": 1211,
+      "path": "runtime/d59/preparation/d59-e1-plan-20261101-v1/source-observations.json",
+      "sha256": "1f4d0056452c7bc5d8798b86d2e41e0911927e6bde83b0f6054b4786d3feb228"
+    },
+    {
+      "bytes": 3619,
+      "path": "交付文档/D59_E1计划确认与并行下一步.md",
+      "sha256": "bb07724d682ad13cdf4ea1d89942e66337daacef4e52d4cdb6b3ee90bbe3568c"
+    },
+    {
+      "bytes": 7453,
+      "path": "交付文档/D59_E2准备任务说明.md",
+      "sha256": "13d3ee2d7c68361cc3c98703aab22df3945bff740cabf99c8fc54f85f53ba6f1"
+    },
+    {
+      "bytes": 3934,
+      "path": "实施记录/D59_E1环境验收与E2并行准备任务卡.md",
+      "sha256": "8c72e1283e258aff252318a17601cd5f1360033d7caeb386a7fc30634900f155"
+    },
+    {
+      "bytes": 7158,
+      "path": "实施记录/D59_E1环境验收计划交付记录_20261101.md",
+      "sha256": "3c9420aa48d3f6eb0a01c22576d472baa1ce513125eb29e406f221877fa7d153"
+    },
+    {
+      "bytes": 162300,
+      "path": "规划/冻结计划/D59_E1_acceptance_inventory_v1.json",
+      "sha256": "d83037b4052eb9246f1070eeeabe8506271f4a784c3e50fb682495a150d5d0ae"
+    },
+    {
+      "bytes": 29694,
+      "path": "规划/冻结计划/D59_E1_environment_acceptance_plan_v1.json",
+      "sha256": "e8b2f02d67f28662ed79a9570a5244db2cc7c22a07eb50e7c57fb335f583b714"
+    },
+    {
+      "bytes": 19559,
+      "path": "规划/第二版_E1运行环境物化与验收计划_v1.md",
+      "sha256": "0cac2c404e0ef2bbe5345702afe4fcd69f11a178868388378c72460510aeb6fe"
+    },
+    {
+      "bytes": 97773,
+      "path": "规划/路线.md",
+      "sha256": "429406cf122883bf9bc9c1a2b073155e9b91a4aa7bb01dbedb83c02216902084"
+    }
+  ],
+  "modified_dynamic_documents": [
+    "DEVELOPMENT.md",
+    "规划/路线.md"
+  ],
+  "new_E1_methods_planned": 80,
+  "new_environment_B1_methods_planned": 100,
+  "new_environment_test_methods_run": 0,
+  "new_files_including_self": 13,
+  "next_M_step": "user confirms this binding and approves S1 exact 12-file authoring only; freeze actual tool artifacts before any S2 materialization",
+  "operator_person_days": "unknown",
+  "parallel_E2_new_markdown_scope_count": 2,
+  "parallel_E2_preparation_user_authorized": true,
+  "prepared_member_set_sha256": "1cdecc0183240e4c2f063e5110c0ca3ef2cef9335696f6fd1ad93dd57008f40a",
+  "public_baseline": "B1-D56/1",
+  "schema": "d59-e1-preparation-binding/v1",
+  "self_digest_excluded": true,
+  "self_file_SHA_reported_in_delivery_reply": true,
+  "self_path": "规划/冻结计划/D59_E1_preparation_binding_v1.json",
+  "source_platform_version": "0.25.0rc2",
+  "status": "preparation_delivered_not_execution_or_software_acceptance",
+  "unexpected_input_changes": [],
+  "work_root": "C:/Users/hegua/Documents/ChatGPT/测试/"
+}

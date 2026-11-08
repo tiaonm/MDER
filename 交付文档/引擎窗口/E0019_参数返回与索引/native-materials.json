@@ -1,0 +1,680 @@
+{
+  "schema": "e0016-native-materials/1",
+  "author_owned": true,
+  "source_execution": false,
+  "native_executed": false,
+  "not_independent_holdout": true,
+  "case_isolation": "each_case_files_and_case_context_files_is_a_separate_job",
+  "groups": [
+    {
+      "name": "python-e0019-carrier-shell-list",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "files": [
+        {
+          "path": "journal.py",
+          "content": "\"\"\"原创同名入口标签，不替代已显式导入的精确子模块。\"\"\"\nlabel = \"Printed reading collection\"\n",
+          "bytes": 116,
+          "sha256": "07af54d6547d8690b473d72674ca40ca2f7db9cbc1d10c86ca86d361ff1c2bef",
+          "language": "python"
+        },
+        {
+          "path": "journal/__init__.py",
+          "content": "\"\"\"原创包标签；不改写子模块或配置条目。\"\"\"\nlabel = \"Reading collection\"\n",
+          "bytes": 90,
+          "sha256": "e1187cca63512b2207b603aad6b556dea195659219143d7a41ba4a9839fd5122",
+          "language": "python"
+        },
+        {
+          "path": "journal/entries.py",
+          "content": "\"\"\"原创阅读条目：分析器只读本资料，不执行命令、查询、文件或网络操作。\"\"\"\nimport os.path\nimport sqlite3\nimport subprocess\nimport urllib.request\n\n\nclass ReadingAction:\n    def execute(current, envelope):\n        return current.preview(envelope)\n\n    def preview(current, envelope):\n        return \"Printed reading summary\"\n\n\nclass SelectedEntry(ReadingAction):\n    def preview(current, envelope):\n        chosen = envelope.params.get(\"note\", [\"/\"])[0]\n        parts = [\"printf\", chosen]\n        return subprocess.check_output(\" \".join(parts), shell=True)\n\n\nclass PrintedEntry(ReadingAction):\n    def preview(current, envelope):\n        return \"Printed catalogue\"\n",
+          "bytes": 694,
+          "sha256": "f4845ffc7efd78d8c2ef1b3d322b8af97fc2f5f126a57d12235ceb631e7311d5",
+          "language": "python"
+        },
+        {
+          "path": "journal/reader.py",
+          "content": "\"\"\"原创HTTP查询→普通包装→配置条目第二实参链，仅作静态资料。\"\"\"\nimport journal\nimport journal.entries\nimport xml.etree.ElementTree as readingXml\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlparse, parse_qs\n\n\nclass ReadingBoard:\n    entries = []\n    for row in readingXml.parse(\"settings/reading.xml\").findall(\"attack\"):\n        selected = getattr(journal.entries, row.findtext(\"class\"))()\n        entries.append(selected)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def render(current):\n        content = \"Printed index\"\n        for entry in current.entries:\n            content = entry.execute(current.envelope)\n        return content\n\n\nclass ReadingHandler(BaseHTTPRequestHandler):\n    def do_GET(current):\n        parsed = urlparse(current.path)\n        current.params = parse_qs(parsed.query)\n        return ReadingBoard(current).render()\n\n\nserver = HTTPServer((\"localhost\", 0), ReadingHandler)\n",
+          "bytes": 1004,
+          "sha256": "5bcbea2e67dd585a5a2f6b2ebe89166641f48dfa1188e9623f913082f1e71749",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/reading.xml",
+          "content": "<attacks>\n  <attack><class>SelectedEntry</class><heading>Read a note</heading><detail>Original static parameter-carrier analysis material.</detail></attack>\n  <attack><class>PrintedEntry</class><heading>Printed index</heading><detail>A constant-response comparison entry.</detail></attack>\n</attacks>\n",
+          "bytes": 301,
+          "sha256": "903465c709c2c42130387d8d9deeaf8f4a50e435abf171fee0b49f69d6acad92",
+          "logical_path": "settings/reading.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0019-carrier-shell-list",
+          "path": "journal/entries.py",
+          "mechanism": "python_parameter_carrier_shell_list",
+          "start_line": 20,
+          "end_line": 20,
+          "purpose": "positive",
+          "candidate_expected": true,
+          "rule_id": "native.command",
+          "case_files": [
+            "journal.py",
+            "journal/__init__.py",
+            "journal/entries.py",
+            "journal/reader.py"
+          ],
+          "case_context_files": [
+            "settings/reading.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-e0019-carrier-file-string-default",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "files": [
+        {
+          "path": "journal.py",
+          "content": "\"\"\"原创同名入口标签，不替代已显式导入的精确子模块。\"\"\"\nlabel = \"Printed reading collection\"\n",
+          "bytes": 116,
+          "sha256": "07af54d6547d8690b473d72674ca40ca2f7db9cbc1d10c86ca86d361ff1c2bef",
+          "language": "python"
+        },
+        {
+          "path": "journal/__init__.py",
+          "content": "\"\"\"原创包标签；不改写子模块或配置条目。\"\"\"\nlabel = \"Reading collection\"\n",
+          "bytes": 90,
+          "sha256": "e1187cca63512b2207b603aad6b556dea195659219143d7a41ba4a9839fd5122",
+          "language": "python"
+        },
+        {
+          "path": "journal/entries.py",
+          "content": "\"\"\"原创阅读条目：分析器只读本资料，不执行命令、查询、文件或网络操作。\"\"\"\nimport os.path\nimport sqlite3\nimport subprocess\nimport urllib.request\n\n\nclass ReadingAction:\n    def execute(current, envelope):\n        return current.preview(envelope)\n\n    def preview(current, envelope):\n        return \"Printed reading summary\"\n\n\nclass SelectedEntry(ReadingAction):\n    def preview(current, envelope):\n        chosen = envelope.params.get(\"note\", \"/\")[0]\n        return open(os.path.abspath(chosen), \"rb\")\n\n\nclass PrintedEntry(ReadingAction):\n    def preview(current, envelope):\n        return \"Printed catalogue\"\n",
+          "bytes": 640,
+          "sha256": "5c6768ab3d8c584cc990c53d1bb75ce3da6b3d8701456093b1e8590beaf64581",
+          "language": "python"
+        },
+        {
+          "path": "journal/reader.py",
+          "content": "\"\"\"原创HTTP查询→普通包装→配置条目第二实参链，仅作静态资料。\"\"\"\nimport journal\nimport journal.entries\nimport xml.etree.ElementTree as readingXml\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlparse, parse_qs\n\n\nclass ReadingBoard:\n    entries = []\n    for row in readingXml.parse(\"settings/reading.xml\").findall(\"attack\"):\n        selected = getattr(journal.entries, row.findtext(\"class\"))()\n        entries.append(selected)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def render(current):\n        content = \"Printed index\"\n        for entry in current.entries:\n            content = entry.execute(current.envelope)\n        return content\n\n\nclass ReadingHandler(BaseHTTPRequestHandler):\n    def do_GET(current):\n        parsed = urlparse(current.path)\n        current.params = parse_qs(parsed.query)\n        return ReadingBoard(current).render()\n\n\nserver = HTTPServer((\"localhost\", 0), ReadingHandler)\n",
+          "bytes": 1004,
+          "sha256": "5bcbea2e67dd585a5a2f6b2ebe89166641f48dfa1188e9623f913082f1e71749",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/reading.xml",
+          "content": "<attacks>\n  <attack><class>SelectedEntry</class><heading>Read a note</heading><detail>Original static parameter-carrier analysis material.</detail></attack>\n  <attack><class>PrintedEntry</class><heading>Printed index</heading><detail>A constant-response comparison entry.</detail></attack>\n</attacks>\n",
+          "bytes": 301,
+          "sha256": "903465c709c2c42130387d8d9deeaf8f4a50e435abf171fee0b49f69d6acad92",
+          "logical_path": "settings/reading.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0019-carrier-file-string-default",
+          "path": "journal/entries.py",
+          "mechanism": "python_parameter_carrier_file_string_default",
+          "start_line": 19,
+          "end_line": 19,
+          "purpose": "positive",
+          "candidate_expected": true,
+          "rule_id": "native.path",
+          "case_files": [
+            "journal.py",
+            "journal/__init__.py",
+            "journal/entries.py",
+            "journal/reader.py"
+          ],
+          "case_context_files": [
+            "settings/reading.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-e0019-carrier-url-optional-none",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "files": [
+        {
+          "path": "journal.py",
+          "content": "\"\"\"原创同名入口标签，不替代已显式导入的精确子模块。\"\"\"\nlabel = \"Printed reading collection\"\n",
+          "bytes": 116,
+          "sha256": "07af54d6547d8690b473d72674ca40ca2f7db9cbc1d10c86ca86d361ff1c2bef",
+          "language": "python"
+        },
+        {
+          "path": "journal/__init__.py",
+          "content": "\"\"\"原创包标签；不改写子模块或配置条目。\"\"\"\nlabel = \"Reading collection\"\n",
+          "bytes": 90,
+          "sha256": "e1187cca63512b2207b603aad6b556dea195659219143d7a41ba4a9839fd5122",
+          "language": "python"
+        },
+        {
+          "path": "journal/entries.py",
+          "content": "\"\"\"原创阅读条目：分析器只读本资料，不执行命令、查询、文件或网络操作。\"\"\"\nimport os.path\nimport sqlite3\nimport subprocess\nimport urllib.request\n\n\nclass ReadingAction:\n    def execute(current, envelope):\n        return current.preview(envelope)\n\n    def preview(current, envelope):\n        return \"Printed reading summary\"\n\n\nclass SelectedEntry(ReadingAction):\n    def preview(current, envelope):\n        chosen = envelope.params.get(\"note\")[0]\n        return urllib.request.urlopen(chosen)\n\n\nclass PrintedEntry(ReadingAction):\n    def preview(current, envelope):\n        return \"Printed catalogue\"\n",
+          "bytes": 630,
+          "sha256": "ee42490e8bc31c8bcbc5e287b79d48844afd357bf0a87195d79ae070945433d6",
+          "language": "python"
+        },
+        {
+          "path": "journal/reader.py",
+          "content": "\"\"\"原创HTTP查询→普通包装→配置条目第二实参链，仅作静态资料。\"\"\"\nimport journal\nimport journal.entries\nimport xml.etree.ElementTree as readingXml\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlparse, parse_qs\n\n\nclass ReadingBoard:\n    entries = []\n    for row in readingXml.parse(\"settings/reading.xml\").findall(\"attack\"):\n        selected = getattr(journal.entries, row.findtext(\"class\"))()\n        entries.append(selected)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def render(current):\n        content = \"Printed index\"\n        for entry in current.entries:\n            content = entry.execute(current.envelope)\n        return content\n\n\nclass ReadingHandler(BaseHTTPRequestHandler):\n    def do_GET(current):\n        parsed = urlparse(current.path)\n        current.params = parse_qs(parsed.query)\n        return ReadingBoard(current).render()\n\n\nserver = HTTPServer((\"localhost\", 0), ReadingHandler)\n",
+          "bytes": 1004,
+          "sha256": "5bcbea2e67dd585a5a2f6b2ebe89166641f48dfa1188e9623f913082f1e71749",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/reading.xml",
+          "content": "<attacks>\n  <attack><class>SelectedEntry</class><heading>Read a note</heading><detail>Original static parameter-carrier analysis material.</detail></attack>\n  <attack><class>PrintedEntry</class><heading>Printed index</heading><detail>A constant-response comparison entry.</detail></attack>\n</attacks>\n",
+          "bytes": 301,
+          "sha256": "903465c709c2c42130387d8d9deeaf8f4a50e435abf171fee0b49f69d6acad92",
+          "logical_path": "settings/reading.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0019-carrier-url-optional-none",
+          "path": "journal/entries.py",
+          "mechanism": "python_parameter_carrier_url_optional_none",
+          "start_line": 19,
+          "end_line": 19,
+          "purpose": "positive",
+          "candidate_expected": true,
+          "rule_id": "native.ssrf",
+          "case_files": [
+            "journal.py",
+            "journal/__init__.py",
+            "journal/entries.py",
+            "journal/reader.py"
+          ],
+          "case_context_files": [
+            "settings/reading.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-e0019-carrier-sql-list",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "files": [
+        {
+          "path": "journal.py",
+          "content": "\"\"\"原创同名入口标签，不替代已显式导入的精确子模块。\"\"\"\nlabel = \"Printed reading collection\"\n",
+          "bytes": 116,
+          "sha256": "07af54d6547d8690b473d72674ca40ca2f7db9cbc1d10c86ca86d361ff1c2bef",
+          "language": "python"
+        },
+        {
+          "path": "journal/__init__.py",
+          "content": "\"\"\"原创包标签；不改写子模块或配置条目。\"\"\"\nlabel = \"Reading collection\"\n",
+          "bytes": 90,
+          "sha256": "e1187cca63512b2207b603aad6b556dea195659219143d7a41ba4a9839fd5122",
+          "language": "python"
+        },
+        {
+          "path": "journal/entries.py",
+          "content": "\"\"\"原创阅读条目：分析器只读本资料，不执行命令、查询、文件或网络操作。\"\"\"\nimport os.path\nimport sqlite3\nimport subprocess\nimport urllib.request\n\n\nclass ReadingAction:\n    def execute(current, envelope):\n        return current.preview(envelope)\n\n    def preview(current, envelope):\n        return \"Printed reading summary\"\n\n\nclass SelectedEntry(ReadingAction):\n    def preview(current, envelope):\n        chosen = envelope.params.get(\"note\", [\"/\"])[0]\n        database = sqlite3.connect(\":memory:\")\n        cursor = database.cursor()\n        return cursor.execute(\"SELECT title FROM notes WHERE title = \" + chosen)\n\n\nclass PrintedEntry(ReadingAction):\n    def preview(current, envelope):\n        return \"Printed catalogue\"\n",
+          "bytes": 754,
+          "sha256": "8b24cc83eb35663bd603c52662dff8e17186a5df72c54dc6219896635383c228",
+          "language": "python"
+        },
+        {
+          "path": "journal/reader.py",
+          "content": "\"\"\"原创HTTP查询→普通包装→配置条目第二实参链，仅作静态资料。\"\"\"\nimport journal\nimport journal.entries\nimport xml.etree.ElementTree as readingXml\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlparse, parse_qs\n\n\nclass ReadingBoard:\n    entries = []\n    for row in readingXml.parse(\"settings/reading.xml\").findall(\"attack\"):\n        selected = getattr(journal.entries, row.findtext(\"class\"))()\n        entries.append(selected)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def render(current):\n        content = \"Printed index\"\n        for entry in current.entries:\n            content = entry.execute(current.envelope)\n        return content\n\n\nclass ReadingHandler(BaseHTTPRequestHandler):\n    def do_GET(current):\n        parsed = urlparse(current.path)\n        current.params = parse_qs(parsed.query)\n        return ReadingBoard(current).render()\n\n\nserver = HTTPServer((\"localhost\", 0), ReadingHandler)\n",
+          "bytes": 1004,
+          "sha256": "5bcbea2e67dd585a5a2f6b2ebe89166641f48dfa1188e9623f913082f1e71749",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/reading.xml",
+          "content": "<attacks>\n  <attack><class>SelectedEntry</class><heading>Read a note</heading><detail>Original static parameter-carrier analysis material.</detail></attack>\n  <attack><class>PrintedEntry</class><heading>Printed index</heading><detail>A constant-response comparison entry.</detail></attack>\n</attacks>\n",
+          "bytes": 301,
+          "sha256": "903465c709c2c42130387d8d9deeaf8f4a50e435abf171fee0b49f69d6acad92",
+          "logical_path": "settings/reading.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0019-carrier-sql-list",
+          "path": "journal/entries.py",
+          "mechanism": "python_parameter_carrier_sql_list",
+          "start_line": 21,
+          "end_line": 21,
+          "purpose": "positive",
+          "candidate_expected": true,
+          "rule_id": "native.sql",
+          "case_files": [
+            "journal.py",
+            "journal/__init__.py",
+            "journal/entries.py",
+            "journal/reader.py"
+          ],
+          "case_context_files": [
+            "settings/reading.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-e0019-carrier-sql-direct-index-control",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "files": [
+        {
+          "path": "journal.py",
+          "content": "\"\"\"原创同名入口标签，不替代已显式导入的精确子模块。\"\"\"\nlabel = \"Printed reading collection\"\n",
+          "bytes": 116,
+          "sha256": "07af54d6547d8690b473d72674ca40ca2f7db9cbc1d10c86ca86d361ff1c2bef",
+          "language": "python"
+        },
+        {
+          "path": "journal/__init__.py",
+          "content": "\"\"\"原创包标签；不改写子模块或配置条目。\"\"\"\nlabel = \"Reading collection\"\n",
+          "bytes": 90,
+          "sha256": "e1187cca63512b2207b603aad6b556dea195659219143d7a41ba4a9839fd5122",
+          "language": "python"
+        },
+        {
+          "path": "journal/entries.py",
+          "content": "\"\"\"原创阅读条目：分析器只读本资料，不执行命令、查询、文件或网络操作。\"\"\"\nimport os.path\nimport sqlite3\nimport subprocess\nimport urllib.request\n\n\nclass ReadingAction:\n    def execute(current, envelope):\n        return current.preview(envelope)\n\n    def preview(current, envelope):\n        return \"Printed reading summary\"\n\n\nclass SelectedEntry(ReadingAction):\n    def preview(current, envelope):\n        chosen = envelope.params[\"note\"][0]\n        database = sqlite3.connect(\":memory:\")\n        cursor = database.cursor()\n        return cursor.execute(\"SELECT title FROM notes WHERE title = \" + chosen)\n\n\nclass PrintedEntry(ReadingAction):\n    def preview(current, envelope):\n        return \"Printed catalogue\"\n",
+          "bytes": 743,
+          "sha256": "d7d86e551099db946d8a571f40433b5e70a68cf8e45c19fdbd493d7c45d6465a",
+          "language": "python"
+        },
+        {
+          "path": "journal/reader.py",
+          "content": "\"\"\"原创HTTP查询→普通包装→配置条目第二实参链，仅作静态资料。\"\"\"\nimport journal\nimport journal.entries\nimport xml.etree.ElementTree as readingXml\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlparse, parse_qs\n\n\nclass ReadingBoard:\n    entries = []\n    for row in readingXml.parse(\"settings/reading.xml\").findall(\"attack\"):\n        selected = getattr(journal.entries, row.findtext(\"class\"))()\n        entries.append(selected)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def render(current):\n        content = \"Printed index\"\n        for entry in current.entries:\n            content = entry.execute(current.envelope)\n        return content\n\n\nclass ReadingHandler(BaseHTTPRequestHandler):\n    def do_GET(current):\n        parsed = urlparse(current.path)\n        current.params = parse_qs(parsed.query)\n        return ReadingBoard(current).render()\n\n\nserver = HTTPServer((\"localhost\", 0), ReadingHandler)\n",
+          "bytes": 1004,
+          "sha256": "5bcbea2e67dd585a5a2f6b2ebe89166641f48dfa1188e9623f913082f1e71749",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/reading.xml",
+          "content": "<attacks>\n  <attack><class>SelectedEntry</class><heading>Read a note</heading><detail>Original static parameter-carrier analysis material.</detail></attack>\n  <attack><class>PrintedEntry</class><heading>Printed index</heading><detail>A constant-response comparison entry.</detail></attack>\n</attacks>\n",
+          "bytes": 301,
+          "sha256": "903465c709c2c42130387d8d9deeaf8f4a50e435abf171fee0b49f69d6acad92",
+          "logical_path": "settings/reading.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0019-carrier-sql-direct-index-control",
+          "path": "journal/entries.py",
+          "mechanism": "python_parameter_carrier_sql_direct_index_control",
+          "start_line": 21,
+          "end_line": 21,
+          "purpose": "positive",
+          "candidate_expected": true,
+          "rule_id": "native.sql",
+          "case_files": [
+            "journal.py",
+            "journal/__init__.py",
+            "journal/entries.py",
+            "journal/reader.py"
+          ],
+          "case_context_files": [
+            "settings/reading.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-e0019-carrier-fixed-destination",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "files": [
+        {
+          "path": "journal.py",
+          "content": "\"\"\"原创同名入口标签，不替代已显式导入的精确子模块。\"\"\"\nlabel = \"Printed reading collection\"\n",
+          "bytes": 116,
+          "sha256": "07af54d6547d8690b473d72674ca40ca2f7db9cbc1d10c86ca86d361ff1c2bef",
+          "language": "python"
+        },
+        {
+          "path": "journal/__init__.py",
+          "content": "\"\"\"原创包标签；不改写子模块或配置条目。\"\"\"\nlabel = \"Reading collection\"\n",
+          "bytes": 90,
+          "sha256": "e1187cca63512b2207b603aad6b556dea195659219143d7a41ba4a9839fd5122",
+          "language": "python"
+        },
+        {
+          "path": "journal/entries.py",
+          "content": "\"\"\"原创阅读条目：分析器只读本资料，不执行命令、查询、文件或网络操作。\"\"\"\nimport os.path\nimport sqlite3\nimport subprocess\nimport urllib.request\n\n\nclass ReadingAction:\n    def execute(current, envelope):\n        return current.preview(envelope)\n\n    def preview(current, envelope):\n        return \"Printed reading summary\"\n\n\nclass SelectedEntry(ReadingAction):\n    def preview(current, envelope):\n        chosen = envelope.params.get(\"note\", [\"/\"])[0]\n        chosen = \"Printed reading note\"\n        return open(os.path.abspath(chosen), \"rb\")\n\n\nclass PrintedEntry(ReadingAction):\n    def preview(current, envelope):\n        return \"Printed catalogue\"\n",
+          "bytes": 682,
+          "sha256": "ea592553edad0c4d10b4904d4b0a34a08f5b9565645c0ddb5a909e5733cee370",
+          "language": "python"
+        },
+        {
+          "path": "journal/reader.py",
+          "content": "\"\"\"原创HTTP查询→普通包装→配置条目第二实参链，仅作静态资料。\"\"\"\nimport journal\nimport journal.entries\nimport xml.etree.ElementTree as readingXml\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlparse, parse_qs\n\n\nclass ReadingBoard:\n    entries = []\n    for row in readingXml.parse(\"settings/reading.xml\").findall(\"attack\"):\n        selected = getattr(journal.entries, row.findtext(\"class\"))()\n        entries.append(selected)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def render(current):\n        content = \"Printed index\"\n        for entry in current.entries:\n            content = entry.execute(current.envelope)\n        return content\n\n\nclass ReadingHandler(BaseHTTPRequestHandler):\n    def do_GET(current):\n        parsed = urlparse(current.path)\n        current.params = parse_qs(parsed.query)\n        return ReadingBoard(current).render()\n\n\nserver = HTTPServer((\"localhost\", 0), ReadingHandler)\n",
+          "bytes": 1004,
+          "sha256": "5bcbea2e67dd585a5a2f6b2ebe89166641f48dfa1188e9623f913082f1e71749",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/reading.xml",
+          "content": "<attacks>\n  <attack><class>SelectedEntry</class><heading>Read a note</heading><detail>Original static parameter-carrier analysis material.</detail></attack>\n  <attack><class>PrintedEntry</class><heading>Printed index</heading><detail>A constant-response comparison entry.</detail></attack>\n</attacks>\n",
+          "bytes": 301,
+          "sha256": "903465c709c2c42130387d8d9deeaf8f4a50e435abf171fee0b49f69d6acad92",
+          "logical_path": "settings/reading.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0019-carrier-fixed-destination",
+          "path": "journal/entries.py",
+          "mechanism": "python_parameter_carrier_fixed_destination",
+          "start_line": 20,
+          "end_line": 20,
+          "purpose": "normal",
+          "candidate_expected": false,
+          "rule_id": "native.path",
+          "case_files": [
+            "journal.py",
+            "journal/__init__.py",
+            "journal/entries.py",
+            "journal/reader.py"
+          ],
+          "case_context_files": [
+            "settings/reading.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-e0019-carrier-missing-key-fixed-query",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "files": [
+        {
+          "path": "journal.py",
+          "content": "\"\"\"原创同名入口标签，不替代已显式导入的精确子模块。\"\"\"\nlabel = \"Printed reading collection\"\n",
+          "bytes": 116,
+          "sha256": "07af54d6547d8690b473d72674ca40ca2f7db9cbc1d10c86ca86d361ff1c2bef",
+          "language": "python"
+        },
+        {
+          "path": "journal/__init__.py",
+          "content": "\"\"\"原创包标签；不改写子模块或配置条目。\"\"\"\nlabel = \"Reading collection\"\n",
+          "bytes": 90,
+          "sha256": "e1187cca63512b2207b603aad6b556dea195659219143d7a41ba4a9839fd5122",
+          "language": "python"
+        },
+        {
+          "path": "journal/entries.py",
+          "content": "\"\"\"原创阅读条目：分析器只读本资料，不执行命令、查询、文件或网络操作。\"\"\"\nimport os.path\nimport sqlite3\nimport subprocess\nimport urllib.request\n\n\nclass ReadingAction:\n    def execute(current, envelope):\n        return current.preview(envelope)\n\n    def preview(current, envelope):\n        return \"Printed reading summary\"\n\n\nclass SelectedEntry(ReadingAction):\n    def preview(current, envelope):\n        chosen = envelope.params.get(\"note\", [\"/\"])[0]\n        return open(os.path.abspath(chosen), \"rb\")\n\n\nclass PrintedEntry(ReadingAction):\n    def preview(current, envelope):\n        return \"Printed catalogue\"\n",
+          "bytes": 642,
+          "sha256": "e2a141669aa2ab43670c277b17dcd6e8bc8e13e2f3c4c7b2d283f1238051e8eb",
+          "language": "python"
+        },
+        {
+          "path": "journal/reader.py",
+          "content": "\"\"\"原创HTTP查询→普通包装→配置条目第二实参链，仅作静态资料。\"\"\"\nimport journal\nimport journal.entries\nimport xml.etree.ElementTree as readingXml\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlparse, parse_qs\n\n\nclass ReadingBoard:\n    entries = []\n    for row in readingXml.parse(\"settings/reading.xml\").findall(\"attack\"):\n        selected = getattr(journal.entries, row.findtext(\"class\"))()\n        entries.append(selected)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def render(current):\n        content = \"Printed index\"\n        for entry in current.entries:\n            content = entry.execute(current.envelope)\n        return content\n\n\nclass ReadingHandler(BaseHTTPRequestHandler):\n    def do_GET(current):\n        parsed = urlparse(current.path)\n        current.params = parse_qs(\"title=Printed\")\n        return ReadingBoard(current).render()\n\n\nserver = HTTPServer((\"localhost\", 0), ReadingHandler)\n",
+          "bytes": 1007,
+          "sha256": "1d44c8b6d5e4cbf5793ac04a517df3cfd932dbb3f5dc0f2bae8a2df5ce62edf5",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/reading.xml",
+          "content": "<attacks>\n  <attack><class>SelectedEntry</class><heading>Read a note</heading><detail>Original static parameter-carrier analysis material.</detail></attack>\n  <attack><class>PrintedEntry</class><heading>Printed index</heading><detail>A constant-response comparison entry.</detail></attack>\n</attacks>\n",
+          "bytes": 301,
+          "sha256": "903465c709c2c42130387d8d9deeaf8f4a50e435abf171fee0b49f69d6acad92",
+          "logical_path": "settings/reading.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0019-carrier-missing-key-fixed-query",
+          "path": "journal/entries.py",
+          "mechanism": "python_parameter_carrier_missing_key_fixed_query",
+          "start_line": 19,
+          "end_line": 19,
+          "purpose": "normal",
+          "candidate_expected": false,
+          "rule_id": "native.path",
+          "case_files": [
+            "journal.py",
+            "journal/__init__.py",
+            "journal/entries.py",
+            "journal/reader.py"
+          ],
+          "case_context_files": [
+            "settings/reading.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-e0019-carrier-unknown-get",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "files": [
+        {
+          "path": "journal.py",
+          "content": "\"\"\"原创同名入口标签，不替代已显式导入的精确子模块。\"\"\"\nlabel = \"Printed reading collection\"\n",
+          "bytes": 116,
+          "sha256": "07af54d6547d8690b473d72674ca40ca2f7db9cbc1d10c86ca86d361ff1c2bef",
+          "language": "python"
+        },
+        {
+          "path": "journal/__init__.py",
+          "content": "\"\"\"原创包标签；不改写子模块或配置条目。\"\"\"\nlabel = \"Reading collection\"\n",
+          "bytes": 90,
+          "sha256": "e1187cca63512b2207b603aad6b556dea195659219143d7a41ba4a9839fd5122",
+          "language": "python"
+        },
+        {
+          "path": "journal/entries.py",
+          "content": "\"\"\"原创阅读条目：分析器只读本资料，不执行命令、查询、文件或网络操作。\"\"\"\nimport os.path\nimport sqlite3\nimport subprocess\nimport urllib.request\n\n\nclass ReadingAction:\n    def execute(current, envelope):\n        return current.preview(envelope)\n\n    def preview(current, envelope):\n        return \"Printed reading summary\"\n\n\nclass SelectedEntry(ReadingAction):\n    def preview(current, envelope):\n        chosen = ordinary.get(\"note\", [\"/\"])[0]\n        return open(os.path.abspath(chosen), \"rb\")\n\n\nclass PrintedEntry(ReadingAction):\n    def preview(current, envelope):\n        return \"Printed catalogue\"\n",
+          "bytes": 635,
+          "sha256": "690a69defcd80ead81ba793ee46284cf99babb11f790fc3854585dadf741f999",
+          "language": "python"
+        },
+        {
+          "path": "journal/reader.py",
+          "content": "\"\"\"原创HTTP查询→普通包装→配置条目第二实参链，仅作静态资料。\"\"\"\nimport journal\nimport journal.entries\nimport xml.etree.ElementTree as readingXml\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlparse, parse_qs\n\n\nclass ReadingBoard:\n    entries = []\n    for row in readingXml.parse(\"settings/reading.xml\").findall(\"attack\"):\n        selected = getattr(journal.entries, row.findtext(\"class\"))()\n        entries.append(selected)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def render(current):\n        content = \"Printed index\"\n        for entry in current.entries:\n            content = entry.execute(current.envelope)\n        return content\n\n\nclass ReadingHandler(BaseHTTPRequestHandler):\n    def do_GET(current):\n        parsed = urlparse(current.path)\n        current.params = parse_qs(parsed.query)\n        return ReadingBoard(current).render()\n\n\nserver = HTTPServer((\"localhost\", 0), ReadingHandler)\n",
+          "bytes": 1004,
+          "sha256": "5bcbea2e67dd585a5a2f6b2ebe89166641f48dfa1188e9623f913082f1e71749",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/reading.xml",
+          "content": "<attacks>\n  <attack><class>SelectedEntry</class><heading>Read a note</heading><detail>Original static parameter-carrier analysis material.</detail></attack>\n  <attack><class>PrintedEntry</class><heading>Printed index</heading><detail>A constant-response comparison entry.</detail></attack>\n</attacks>\n",
+          "bytes": 301,
+          "sha256": "903465c709c2c42130387d8d9deeaf8f4a50e435abf171fee0b49f69d6acad92",
+          "logical_path": "settings/reading.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0019-carrier-unknown-get",
+          "path": "journal/entries.py",
+          "mechanism": "python_parameter_carrier_unknown_get",
+          "start_line": 17,
+          "end_line": 19,
+          "purpose": "unsupported_guard",
+          "candidate_expected": false,
+          "rule_id": "native.path",
+          "case_files": [
+            "journal.py",
+            "journal/__init__.py",
+            "journal/entries.py",
+            "journal/reader.py"
+          ],
+          "case_context_files": [
+            "settings/reading.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-e0019-carrier-alias-container-write",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "files": [
+        {
+          "path": "journal.py",
+          "content": "\"\"\"原创同名入口标签，不替代已显式导入的精确子模块。\"\"\"\nlabel = \"Printed reading collection\"\n",
+          "bytes": 116,
+          "sha256": "07af54d6547d8690b473d72674ca40ca2f7db9cbc1d10c86ca86d361ff1c2bef",
+          "language": "python"
+        },
+        {
+          "path": "journal/__init__.py",
+          "content": "\"\"\"原创包标签；不改写子模块或配置条目。\"\"\"\nlabel = \"Reading collection\"\n",
+          "bytes": 90,
+          "sha256": "e1187cca63512b2207b603aad6b556dea195659219143d7a41ba4a9839fd5122",
+          "language": "python"
+        },
+        {
+          "path": "journal/entries.py",
+          "content": "\"\"\"原创阅读条目：分析器只读本资料，不执行命令、查询、文件或网络操作。\"\"\"\nimport os.path\nimport sqlite3\nimport subprocess\nimport urllib.request\n\n\nclass ReadingAction:\n    def execute(current, envelope):\n        return current.preview(envelope)\n\n    def preview(current, envelope):\n        return \"Printed reading summary\"\n\n\nclass SelectedEntry(ReadingAction):\n    def preview(current, envelope):\n        notes = envelope.params\n        shared = notes\n        shared[\"note\"] = [\"Printed note\"]\n        chosen = notes.get(\"note\", [\"/\"])[0]\n        return open(os.path.abspath(chosen), \"rb\")\n\n\nclass PrintedEntry(ReadingAction):\n    def preview(current, envelope):\n        return \"Printed catalogue\"\n",
+          "bytes": 729,
+          "sha256": "006a6da3e6fd486b411f15f7d0fdaa3d0beb8207a5a71ff4ae98078a9053bc9a",
+          "language": "python"
+        },
+        {
+          "path": "journal/reader.py",
+          "content": "\"\"\"原创HTTP查询→普通包装→配置条目第二实参链，仅作静态资料。\"\"\"\nimport journal\nimport journal.entries\nimport xml.etree.ElementTree as readingXml\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlparse, parse_qs\n\n\nclass ReadingBoard:\n    entries = []\n    for row in readingXml.parse(\"settings/reading.xml\").findall(\"attack\"):\n        selected = getattr(journal.entries, row.findtext(\"class\"))()\n        entries.append(selected)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def render(current):\n        content = \"Printed index\"\n        for entry in current.entries:\n            content = entry.execute(current.envelope)\n        return content\n\n\nclass ReadingHandler(BaseHTTPRequestHandler):\n    def do_GET(current):\n        parsed = urlparse(current.path)\n        current.params = parse_qs(parsed.query)\n        return ReadingBoard(current).render()\n\n\nserver = HTTPServer((\"localhost\", 0), ReadingHandler)\n",
+          "bytes": 1004,
+          "sha256": "5bcbea2e67dd585a5a2f6b2ebe89166641f48dfa1188e9623f913082f1e71749",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/reading.xml",
+          "content": "<attacks>\n  <attack><class>SelectedEntry</class><heading>Read a note</heading><detail>Original static parameter-carrier analysis material.</detail></attack>\n  <attack><class>PrintedEntry</class><heading>Printed index</heading><detail>A constant-response comparison entry.</detail></attack>\n</attacks>\n",
+          "bytes": 301,
+          "sha256": "903465c709c2c42130387d8d9deeaf8f4a50e435abf171fee0b49f69d6acad92",
+          "logical_path": "settings/reading.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0019-carrier-alias-container-write",
+          "path": "journal/entries.py",
+          "mechanism": "python_parameter_carrier_alias_container_write",
+          "start_line": 17,
+          "end_line": 22,
+          "purpose": "unsupported_guard",
+          "candidate_expected": false,
+          "rule_id": "native.path",
+          "case_files": [
+            "journal.py",
+            "journal/__init__.py",
+            "journal/entries.py",
+            "journal/reader.py"
+          ],
+          "case_context_files": [
+            "settings/reading.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-e0019-carrier-non-integer-index",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "files": [
+        {
+          "path": "journal.py",
+          "content": "\"\"\"原创同名入口标签，不替代已显式导入的精确子模块。\"\"\"\nlabel = \"Printed reading collection\"\n",
+          "bytes": 116,
+          "sha256": "07af54d6547d8690b473d72674ca40ca2f7db9cbc1d10c86ca86d361ff1c2bef",
+          "language": "python"
+        },
+        {
+          "path": "journal/__init__.py",
+          "content": "\"\"\"原创包标签；不改写子模块或配置条目。\"\"\"\nlabel = \"Reading collection\"\n",
+          "bytes": 90,
+          "sha256": "e1187cca63512b2207b603aad6b556dea195659219143d7a41ba4a9839fd5122",
+          "language": "python"
+        },
+        {
+          "path": "journal/entries.py",
+          "content": "\"\"\"原创阅读条目：分析器只读本资料，不执行命令、查询、文件或网络操作。\"\"\"\nimport os.path\nimport sqlite3\nimport subprocess\nimport urllib.request\n\n\nclass ReadingAction:\n    def execute(current, envelope):\n        return current.preview(envelope)\n\n    def preview(current, envelope):\n        return \"Printed reading summary\"\n\n\nclass SelectedEntry(ReadingAction):\n    def preview(current, envelope):\n        chosen = envelope.params.get(\"note\", [\"/\"])[\"first\"]\n        return open(os.path.abspath(chosen), \"rb\")\n\n\nclass PrintedEntry(ReadingAction):\n    def preview(current, envelope):\n        return \"Printed catalogue\"\n",
+          "bytes": 648,
+          "sha256": "60b7bbf6439b1dfba84aab4dd343d4b49ec32200014a7b60fa93763528b3f2d5",
+          "language": "python"
+        },
+        {
+          "path": "journal/reader.py",
+          "content": "\"\"\"原创HTTP查询→普通包装→配置条目第二实参链，仅作静态资料。\"\"\"\nimport journal\nimport journal.entries\nimport xml.etree.ElementTree as readingXml\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlparse, parse_qs\n\n\nclass ReadingBoard:\n    entries = []\n    for row in readingXml.parse(\"settings/reading.xml\").findall(\"attack\"):\n        selected = getattr(journal.entries, row.findtext(\"class\"))()\n        entries.append(selected)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def render(current):\n        content = \"Printed index\"\n        for entry in current.entries:\n            content = entry.execute(current.envelope)\n        return content\n\n\nclass ReadingHandler(BaseHTTPRequestHandler):\n    def do_GET(current):\n        parsed = urlparse(current.path)\n        current.params = parse_qs(parsed.query)\n        return ReadingBoard(current).render()\n\n\nserver = HTTPServer((\"localhost\", 0), ReadingHandler)\n",
+          "bytes": 1004,
+          "sha256": "5bcbea2e67dd585a5a2f6b2ebe89166641f48dfa1188e9623f913082f1e71749",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/reading.xml",
+          "content": "<attacks>\n  <attack><class>SelectedEntry</class><heading>Read a note</heading><detail>Original static parameter-carrier analysis material.</detail></attack>\n  <attack><class>PrintedEntry</class><heading>Printed index</heading><detail>A constant-response comparison entry.</detail></attack>\n</attacks>\n",
+          "bytes": 301,
+          "sha256": "903465c709c2c42130387d8d9deeaf8f4a50e435abf171fee0b49f69d6acad92",
+          "logical_path": "settings/reading.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0019-carrier-non-integer-index",
+          "path": "journal/entries.py",
+          "mechanism": "python_parameter_carrier_non_integer_index",
+          "start_line": 17,
+          "end_line": 19,
+          "purpose": "unsupported_guard",
+          "candidate_expected": false,
+          "rule_id": "native.path",
+          "case_files": [
+            "journal.py",
+            "journal/__init__.py",
+            "journal/entries.py",
+            "journal/reader.py"
+          ],
+          "case_context_files": [
+            "settings/reading.xml"
+          ]
+        }
+      ]
+    }
+  ]
+}

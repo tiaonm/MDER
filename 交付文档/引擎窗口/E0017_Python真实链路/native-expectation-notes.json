@@ -1,0 +1,12 @@
+[
+  {
+    "id": "E0017-GROUP-LANGUAGE",
+    "state": "M_adapter_coordination_required",
+    "detail": "group.name是独立资料组ID；language显式为python。每例按其所在group建立独立Job，不能跨组按重复逻辑路径合并，也不能给bare namespace逻辑路径添加组前缀。"
+  },
+  {
+    "id": "E0017-AUTHOR-ONLY",
+    "state": "native_unexecuted",
+    "detail": "12作者例不继承任何旧包或真实目标成绩；unsupported_guard不算正常分母，真实五项/旧兼容/独立留出仍由M复验。"
+  }
+]

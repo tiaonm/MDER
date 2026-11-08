@@ -1,0 +1,167 @@
+{
+  "schema": "e-engine-author-increment/1",
+  "increment": "E0010-I3-usage-gap-repair",
+  "created_at": "2026-11-05T13:50:37.405652+00:00",
+  "immutable_after_handoff": true,
+  "working_root": "C:/Users/hegua/Documents/ChatGPT/测试",
+  "parent": {
+    "parent_I3_manifest_sha256": "1e760cecd9494bb71dec62e42782081e2298725540bef7ffb5d9c248efff0a77",
+    "parent_I3_archive_sha256": "43984aea0e3547480e8f03ff860e1350b9c9e32844d1b4157f4119c291306adf",
+    "parent_I3_production_members_sha256": "f5ec1d1a411aecd5956e57bb5a023e20de91e1bec58c317f4638a5a0ab9cca07",
+    "M_input_binding_sha256": "f3138c15fc78cd47431c9cd0afffa73751fad61773b6bf150815626df9362bb4",
+    "native_compositions": [
+      {
+        "path": "runtime/security/native-engine/v1/compositions/d126-i3-strict-r2/composition-manifest.json",
+        "bytes": 58421,
+        "sha256": "21e8757192d6445714a99c8246b40f9e55908355316419d6901507bd669e945b",
+        "modified_member_preimage": {
+          "bytes": 16506,
+          "path": "security_engine/rules/evidence.py",
+          "sha256": "635bf72bc23aa60ccc20201ebd2b7587bd862a649bd24b90205e651f241b541a"
+        }
+      },
+      {
+        "path": "runtime/security/native-engine/v1/compositions/d126-i3-compatibility-r2/composition-manifest.json",
+        "bytes": 57993,
+        "sha256": "e966d3f86ea6d901a1cb77e6d68cc5bd1c32984ec5b4e43dc77df1213baeed5b",
+        "modified_member_preimage": {
+          "bytes": 16506,
+          "path": "security_engine/rules/evidence.py",
+          "sha256": "635bf72bc23aa60ccc20201ebd2b7587bd862a649bd24b90205e651f241b541a"
+        }
+      }
+    ]
+  },
+  "delta_only": true,
+  "production_count": 1,
+  "production_members_sha256": "f6719a39aac8e27c1c9ea5bcc4235f97d05ce1316e1e6f38683c9b7e1c4e1acb",
+  "production_binding_schema": "e0010-production-member-binding/1",
+  "production_binding_serialization": "UTF-8 json.dumps(ensure_ascii=False, sort_keys=True, separators=(comma,colon), allow_nan=False); no BOM or final newline",
+  "development_test_material_count": 2,
+  "members": [
+    {
+      "path": "src/security_engine/rules/evidence.py",
+      "bytes": 16569,
+      "sha256": "ce82e2cfe4eb0990758a97503b837d5ce32f50b05d1539bc1187067baa10dff9",
+      "role": "production",
+      "change": "modified",
+      "parent_sha256": "635bf72bc23aa60ccc20201ebd2b7587bd862a649bd24b90205e651f241b541a"
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0010/__init__.py",
+      "bytes": 81,
+      "sha256": "59a2df39f4f7aca6b6880c20a70be3cef0c89e0e9276ddd512485c66b5210585",
+      "role": "development_test_or_material",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0010/test_usage_projection.py",
+      "bytes": 7261,
+      "sha256": "b29664239f0b5b16be4c666828525145e35d8bbd80f874e0b85149afb89a6774",
+      "role": "development_test_or_material",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "交付文档/引擎窗口/E0010_I3缺口修订/交付说明.md",
+      "bytes": 3894,
+      "sha256": "71ca99af889208e3d66823a353150938b72fedf605cac6f50207f66eeee13ee3",
+      "role": "handoff_document",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0010_I3缺口修订/baseline.json",
+      "bytes": 3445,
+      "sha256": "3403cb01605892462150ccfd92a8354e3c47b28216514600c43c8299ee928c52",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0010_I3缺口修订/unit-after-01.log",
+      "bytes": 50633,
+      "sha256": "c8f470a80f8c2528311b43871018616ff36d9c1488ec53e3a8a661fe6e460e5f",
+      "role": "lightweight_log",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0010_I3缺口修订/unit-after-02.log",
+      "bytes": 50853,
+      "sha256": "ef6caaba033b2e6962c378324d812062856d2a1ee148fb8588b2ffcb31d397f9",
+      "role": "lightweight_log",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0010_I3缺口修订/unit-before-01.log",
+      "bytes": 7793,
+      "sha256": "a624a0241bfc9cd720e9d6bf4179de6c10d7e9b9783d5cbefad1eef431c64223",
+      "role": "lightweight_log",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0010_I3缺口修订/维护源码差异.patch",
+      "bytes": 1096,
+      "sha256": "2c9d159eb9fa75d44cff2ec748b0b97abcb743f75eea5044e650c91664a5f5e2",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0010_I3缺口修订/身份与验证摘要.json",
+      "bytes": 9669,
+      "sha256": "9c7fd5485ad216b9ba775c0bfe7e1e48183368e810d4308f6e9f02f0d2344e30",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    }
+  ],
+  "archive": {
+    "path": "交付文档/引擎窗口/E0010_I3缺口修订/source.zip",
+    "bytes": 32066,
+    "sha256": "331c693689bdd89ef1dddb029441087d815eb48aa687e4bbf48e68f97c8a49d6"
+  },
+  "validation": {
+    "final_lightweight": {
+      "passed": 290,
+      "failed": 0,
+      "new_tests": 9,
+      "old_tests": 281,
+      "log": {
+        "path": "实施记录/引擎窗口/E0010_I3缺口修订/unit-after-02.log",
+        "bytes": 50853,
+        "sha256": "ef6caaba033b2e6962c378324d812062856d2a1ee148fb8588b2ffcb31d397f9",
+        "test_count": 290,
+        "result": "passed"
+      }
+    },
+    "prior_289_run": {
+      "path": "实施记录/引擎窗口/E0010_I3缺口修订/unit-after-01.log",
+      "bytes": 50633,
+      "sha256": "c8f470a80f8c2528311b43871018616ff36d9c1488ec53e3a8a661fe6e460e5f",
+      "test_count": 289,
+      "result": "passed"
+    },
+    "pre_fix_failure": {
+      "path": "实施记录/引擎窗口/E0010_I3缺口修订/unit-before-01.log",
+      "bytes": 7793,
+      "sha256": "a624a0241bfc9cd720e9d6bf4179de6c10d7e9b9783d5cbefad1eef431c64223",
+      "test_count": 8,
+      "result": "failed_6"
+    },
+    "native_runs": 0,
+    "lower_runs": 0,
+    "container_runs": 0,
+    "target_runs": 0,
+    "product_ai_calls": 0,
+    "host": "Windows CPython 3.12.3"
+  },
+  "unchanged_rules_models_native23": true,
+  "public_cr": [],
+  "native_acceptance_owner": "M",
+  "handoff_note": "exact immutable one-file delta; cross-file grader correction separate; retain original expected results and 4GiB/5s limits"
+}

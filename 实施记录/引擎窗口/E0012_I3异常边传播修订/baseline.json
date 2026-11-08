@@ -1,0 +1,82 @@
+{
+  "root": "C:/Users/hegua/Documents/ChatGPT/测试",
+  "production_preimages": [
+    {
+      "path": "src/security_engine/development/catalogue_i3.py",
+      "role": "production",
+      "bytes": 9718,
+      "sha256": "d9303df9eb24d153d0f1d49773a8891dd787e45277b93446a2d22343fb20451a",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "src/security_engine/project/build.py",
+      "role": "production",
+      "bytes": 10887,
+      "sha256": "056ad1690524746e107d8e76e2714697560c84638b2b8254ef46ecc5b6864340",
+      "change": "modified",
+      "parent_sha256": "3550fe9a82727a815fa4b1b2c4ef07c21d614b362b7ba6483e01e5571813fbac"
+    },
+    {
+      "path": "src/security_engine/rules/api_mutations.py",
+      "role": "production",
+      "bytes": 2183,
+      "sha256": "8150a0bcef04b5e164a61f363ac2c94b154fcecf771c179f73739acb14c102ca",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "src/security_engine/rules/bindings.py",
+      "bytes": 31835,
+      "sha256": "c3df2b3ddf27becb45bad9d55e413c3bf38af44e644d0603239be784433bea7d",
+      "role": "production",
+      "change": "modified",
+      "parent_sha256": "0254be4b97bd6fa66cf6179a539ba065ea34798f671a0eaf6dd91e0463564cca"
+    },
+    {
+      "path": "src/security_engine/rules/capabilities.py",
+      "role": "production",
+      "bytes": 8686,
+      "sha256": "7f7ef4a497ebecfa383e6ef65209b8e9cd84c88684b53a648ccebff7ead4083e",
+      "change": "modified",
+      "parent_sha256": "e56ea95fde429b8a3385e05b686f128d4fe5a067512a58bd5b148abfd8cf5265"
+    },
+    {
+      "path": "src/security_engine/rules/engine.py",
+      "role": "production",
+      "bytes": 12121,
+      "sha256": "c0d5a4351234c4ed5f8c3308da50420385567be4e41ec0ec16cf58c4b49d5827",
+      "change": "modified",
+      "parent_sha256": "7b140331c996abacf166b85cdced1b211f56ffec5cad6b8417e5ecdaa2b3f56d"
+    },
+    {
+      "path": "src/security_engine/rules/evidence.py",
+      "bytes": 16569,
+      "sha256": "ce82e2cfe4eb0990758a97503b837d5ce32f50b05d1539bc1187067baa10dff9",
+      "role": "production",
+      "change": "modified",
+      "parent_sha256": "635bf72bc23aa60ccc20201ebd2b7587bd862a649bd24b90205e651f241b541a"
+    },
+    {
+      "path": "src/security_engine/rules/path_effects.py",
+      "role": "production",
+      "bytes": 2925,
+      "sha256": "20e694cb0cc41ead36d4cb059617cc311ca98e41f628a6af43a71c197a1b3b37",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "src/security_engine/rules/usage_arguments.py",
+      "role": "production",
+      "bytes": 6716,
+      "sha256": "e862a467a6e947611576ace9a048ee1fb3b78a498f0dde7220cab44b3ceeedce",
+      "change": "new",
+      "parent_sha256": null
+    }
+  ],
+  "parent_E0011_manifest_sha256": "039c9d3e4bcc92f4053a159b1cc650d3bb29ed1a5326810ceac013c7f4b075cf",
+  "native_parent_sha256": "3dc4f2b8685abdc0d823613812eb22b68537d7eabdce5553dd7bcb3611c1d689",
+  "M_binding_sha256": "a19e76eba2b3521d68295fb265ac8d42bf5375a9873cd0905f7881df73f71a42",
+  "actual_task": "runtime/security/v1/tasks/st-524ad02653ea5a47a1536a76631a47e2",
+  "budget": "1068/1200 CLI; no extra budget inherited; E native0;4GiB/5s unchanged"
+}

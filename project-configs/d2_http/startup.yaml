@@ -1,0 +1,10 @@
+schema: startup/v1
+profile: d2-local-windows-v1
+recipe:
+  cwd: C:\Users\hegua\Documents\ChatGPT\测试\targets\d1_http
+  host: 127.0.0.1
+  interpreter: C:\Users\hegua\AppData\Local\Programs\Python\Python312\python.exe
+  port: 18761
+  script_path: C:\Users\hegua\Documents\ChatGPT\测试\targets\d1_http\server.py
+  script_sha256: ae17bbe89c6eec1adcb6059e94152f2384dc64bf81347bcb2f5f83128cf08e7e
+  target_ref: bac78dd0-3ebc-4c08-a4ca-728afcbbe135

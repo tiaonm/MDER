@@ -1,0 +1,39 @@
+{
+  "environment_revision": "rc7-gpg-v1",
+  "files": {
+    "inventree/business_rules.yaml": {
+      "changed": false,
+      "original_sha256": "e4c7c95d9d10e0a400d0c125253584b56fdd3fd350f07d676dcd9910faa2bfe4",
+      "sha256": "e4c7c95d9d10e0a400d0c125253584b56fdd3fd350f07d676dcd9910faa2bfe4"
+    },
+    "inventree/identity_data.yaml": {
+      "changed": false,
+      "original_sha256": "1d71812a0782da2e57b821bc201190b26ee7c9f1e1ee29d296eab4c020ac5dd9",
+      "sha256": "1d71812a0782da2e57b821bc201190b26ee7c9f1e1ee29d296eab4c020ac5dd9"
+    },
+    "inventree/startup.yaml": {
+      "changed": false,
+      "original_sha256": "7e74e1bd5d1dff15cf98e87f2f939aded2ad659aa8ff2eef7156039f41efe929",
+      "sha256": "7e74e1bd5d1dff15cf98e87f2f939aded2ad659aa8ff2eef7156039f41efe929"
+    },
+    "paperless/business_rules.yaml": {
+      "changed": false,
+      "original_sha256": "6658e740737f55d0e6c908ef587d55c0e788b72d890527acd9e8eb0dbb8d7d1b",
+      "sha256": "6658e740737f55d0e6c908ef587d55c0e788b72d890527acd9e8eb0dbb8d7d1b"
+    },
+    "paperless/identity_data.yaml": {
+      "changed": false,
+      "original_sha256": "79c2f5a6232ed864099147f17129a27aa66aee04ca79d10a2e28c22ead086070",
+      "sha256": "79c2f5a6232ed864099147f17129a27aa66aee04ca79d10a2e28c22ead086070"
+    },
+    "paperless/startup.yaml": {
+      "changed": true,
+      "original_sha256": "1930cd6e0f67ae96d4f8339cbdcad87e4b1bfac98fbc43c2130efdc6091edc70",
+      "sha256": "a0f95e27385e5e4c4300fabcef2613e111dda6fb34c2085c2268605e13bf2bff"
+    }
+  },
+  "original_readiness_baseline_sha256": "fe901e0fcaaf2c7ce866912478e6c1140f2996eb59985ba5ea7fdab02306c532",
+  "platform_baseline_sha256": "8c7a543276fb7896e042483fa8d8161a278685d3370a599e76a2f188f2c3cb53",
+  "platform_version": "0.4.0rc7",
+  "schema": "d4-gpg-v1-input-baseline/v1"
+}

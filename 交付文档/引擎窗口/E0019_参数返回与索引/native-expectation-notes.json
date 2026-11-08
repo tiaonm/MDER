@@ -1,0 +1,25 @@
+{
+  "schema": "e0019-native-expectation-notes/1",
+  "scope": "original_author_development_not_independent",
+  "groups": 10,
+  "positive": 5,
+  "normal": 2,
+  "unsupported_guard": 3,
+  "native_executed": false,
+  "legacy_E16_materials_changed": false,
+  "legacy_native_25_exempted": false,
+  "positive_precondition": "Only the normal present parameter and supported index branch; missing/None/OOB exceptions remain possible.",
+  "default_shapes": [
+    "string_character",
+    "list_element",
+    "None_missing"
+  ],
+  "exact_sql_api": "sqlite3.cursor.execute",
+  "legacy_direct_source": "same original outer token/Origin/model contract",
+  "escape_guard": "unknown/escaped carrier stays unknown; rereads do not remint authority",
+  "evaluation_owner": "M",
+  "original_resource_standard": {
+    "available_ram_gib": 4,
+    "per_file_ms": 5000
+  }
+}

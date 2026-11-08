@@ -1,0 +1,393 @@
+{
+  "schema": "e0008-native-development/1",
+  "license": "CC0-1.0",
+  "author_origin": "original_benign_development_material",
+  "independent_holdout": false,
+  "source_execution": false,
+  "execution_state": "not_run_by_E",
+  "case_count": 23,
+  "cases": [
+    {
+      "id": "py-open-keyword",
+      "language": "python",
+      "files": [
+        {
+          "path": "views.py",
+          "text": "from flask import request\ndef view():\n    return open(mode=\"r\", file=request.values.get(\"name\"))\n"
+        }
+      ],
+      "expected_rules": [
+        "native.path"
+      ],
+      "required_gap_reasons": [
+        "file_path_containment_not_proven"
+      ],
+      "expected_basis": "file关键字而非mode为路径槽，来源来自精确Flask导入。",
+      "usage": "authored_development_regression_not_holdout"
+    },
+    {
+      "id": "py-pathlib-compose",
+      "language": "python",
+      "files": [
+        {
+          "path": "views.py",
+          "text": "from flask import request\nfrom pathlib import Path\ndef view():\n    return Path(\"/srv/files\").joinpath(request.args.get(\"name\")).resolve().read_text()\n"
+        }
+      ],
+      "expected_rules": [
+        "native.path"
+      ],
+      "required_gap_reasons": [
+        "file_path_containment_not_proven"
+      ],
+      "expected_basis": "构造/receiver/组合/规范化保留来源，未证明目录包含。",
+      "usage": "authored_development_regression_not_holdout"
+    },
+    {
+      "id": "py-pathlib-division",
+      "language": "python",
+      "files": [
+        {
+          "path": "views.py",
+          "text": "from flask import request\nfrom pathlib import Path\ndef view():\n    return (Path(\"/srv/files\") / request.args.get(\"name\")).read_text()\n"
+        }
+      ],
+      "expected_rules": [
+        "native.path"
+      ],
+      "required_gap_reasons": [
+        "file_path_containment_not_proven"
+      ],
+      "expected_basis": "明确Path的除号重载保留右段来源，不执行文件系统。",
+      "usage": "authored_development_regression_not_holdout"
+    },
+    {
+      "id": "py-flask-send-file",
+      "language": "python",
+      "files": [
+        {
+          "path": "views.py",
+          "text": "from flask import request\nfrom flask import send_file\ndef view():\n    return send_file(path_or_file=request.args.get(\"name\"))\n"
+        }
+      ],
+      "expected_rules": [
+        "native.path"
+      ],
+      "required_gap_reasons": [
+        "file_path_containment_not_proven"
+      ],
+      "expected_basis": "文件响应目标路径直接受输入影响，根限制未知。",
+      "usage": "authored_development_regression_not_holdout"
+    },
+    {
+      "id": "py-flask-fixed-directory",
+      "language": "python",
+      "files": [
+        {
+          "path": "views.py",
+          "text": "from flask import request\nfrom flask import send_from_directory\ndef view():\n    return send_from_directory(directory=\"/srv/files\", path=request.args.get(\"name\"))\n"
+        }
+      ],
+      "expected_rules": [],
+      "required_gap_reasons": [],
+      "expected_basis": "明确Flask目录包含API和固定绝对根，合法子文件名不是根目录来源。",
+      "usage": "authored_development_regression_not_holdout"
+    },
+    {
+      "id": "py-flask-controlled-directory",
+      "language": "python",
+      "files": [
+        {
+          "path": "views.py",
+          "text": "from flask import request\nfrom flask import send_from_directory\ndef view():\n    return send_from_directory(request.args.get(\"directory\"), \"readme.txt\")\n"
+        }
+      ],
+      "expected_rules": [
+        "native.path"
+      ],
+      "required_gap_reasons": [
+        "file_response_directory_source_controlled"
+      ],
+      "expected_basis": "子文件名固定不能抵消不可信directory。",
+      "usage": "authored_development_regression_not_holdout"
+    },
+    {
+      "id": "py-write-content-not-path",
+      "language": "python",
+      "files": [
+        {
+          "path": "views.py",
+          "text": "from flask import request\nfrom pathlib import Path\ndef view():\n    return Path(\"/srv/files/readme.txt\").write_text(request.args.get(\"message\"))\n"
+        }
+      ],
+      "expected_rules": [],
+      "required_gap_reasons": [],
+      "expected_basis": "写入内容来源不等于receiver路径来源，不扩展到其他CWE。",
+      "usage": "authored_development_regression_not_holdout"
+    },
+    {
+      "id": "py-shadowed-open",
+      "language": "python",
+      "files": [
+        {
+          "path": "views.py",
+          "text": "from flask import request\ndef open(file):\n    return file\ndef view():\n    return open(request.args.get(\"name\"))\n"
+        }
+      ],
+      "expected_rules": [],
+      "required_gap_reasons": [],
+      "expected_basis": "本地函数open不是builtin文件API。",
+      "usage": "authored_development_regression_not_holdout"
+    },
+    {
+      "id": "py-cross-file-path-wrapper",
+      "language": "python",
+      "files": [
+        {
+          "path": "helper.py",
+          "text": "def load(name):\n    return open(file=name, mode=\"r\")\n"
+        },
+        {
+          "path": "views.py",
+          "text": "from flask import request\nfrom helper import load\ndef view():\n    return load(name=request.args.get(\"name\"))\n"
+        }
+      ],
+      "expected_rules": [
+        "native.path"
+      ],
+      "required_gap_reasons": [
+        "file_path_containment_not_proven"
+      ],
+      "expected_basis": "跨文件参数/关键字和返回传播沿原摘要求解；不按项目名或行号。",
+      "usage": "authored_development_regression_not_holdout"
+    },
+    {
+      "id": "py-unsupported-keyword-expansion",
+      "language": "python",
+      "files": [
+        {
+          "path": "views.py",
+          "text": "from flask import request\ndef view():\n    options = {}\n    return open(file=request.args.get(\"name\"), **options)\n"
+        }
+      ],
+      "expected_rules": [],
+      "required_gap_reasons": [
+        "usage_argument_shape_unknown"
+      ],
+      "expected_basis": "已绑定API但展开形状不支持，只留缺口。",
+      "usage": "authored_development_regression_not_holdout"
+    },
+    {
+      "id": "py-json-requests-generic-keyword",
+      "language": "python",
+      "files": [
+        {
+          "path": "views.py",
+          "text": "from flask import request\nimport requests\ndef view():\n    return requests.request(url=request.get_json().get(\"destination\"), method=\"GET\")\n"
+        }
+      ],
+      "expected_rules": [
+        "native.ssrf"
+      ],
+      "required_gap_reasons": [],
+      "expected_basis": "JSON来源返回类与通用request URL关键字均需准确绑定，不把method当URL。",
+      "usage": "authored_development_regression_not_holdout"
+    },
+    {
+      "id": "py-sql-parameters-normal",
+      "language": "python",
+      "files": [
+        {
+          "path": "views.py",
+          "text": "from flask import request\nimport sqlite3\ndef view():\n    db = sqlite3.connect(\":memory:\")\n    return db.execute(\"SELECT name FROM records WHERE name = ?\", (request.args.get(\"name\"),))\n"
+        }
+      ],
+      "expected_rules": [],
+      "required_gap_reasons": [],
+      "expected_basis": "绑定值来源不进入固定查询文本；材料不打开实际数据库。",
+      "usage": "authored_development_regression_not_holdout"
+    },
+    {
+      "id": "js-direct-fs",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "app.js",
+          "text": "const express = require('express');\nconst app = express();\nconst fs = require('node:fs');\nfunction entry(incoming, outgoing) {\n  return fs.readFileSync(incoming.query.name);\n}\napp.get(\"/readme\", entry);\n"
+        }
+      ],
+      "expected_rules": [
+        "native.path"
+      ],
+      "required_gap_reasons": [
+        "file_path_containment_not_proven"
+      ],
+      "expected_basis": "实际路由建立非req拼写的请求身份，fs首槽是路径。",
+      "usage": "authored_development_regression_not_holdout"
+    },
+    {
+      "id": "js-path-normalization-flow",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "app.js",
+          "text": "const express = require('express');\nconst app = express();\nconst fs = require('node:fs');\nconst path = require('node:path');\nfunction entry(incoming, outgoing) {\n  return fs.readFileSync(path.resolve(\"/srv/files\", incoming.query.name));\n}\napp.get(\"/readme\", entry);\n"
+        }
+      ],
+      "expected_rules": [
+        "native.path"
+      ],
+      "required_gap_reasons": [
+        "file_path_containment_not_proven"
+      ],
+      "expected_basis": "path.resolve多段来源不是安全净化。",
+      "usage": "authored_development_regression_not_holdout"
+    },
+    {
+      "id": "js-express-file-response",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "app.js",
+          "text": "const express = require('express');\nconst app = express();\nfunction entry(incoming, outgoing) {\n  return outgoing.sendFile(incoming.query.name);\n}\napp.get(\"/readme\", entry);\n"
+        }
+      ],
+      "expected_rules": [
+        "native.path"
+      ],
+      "required_gap_reasons": [
+        "file_path_containment_not_proven"
+      ],
+      "expected_basis": "响应身份来自真实路由第二参数，未知根保持条件候选。",
+      "usage": "authored_development_regression_not_holdout"
+    },
+    {
+      "id": "js-download-display-name-normal",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "app.js",
+          "text": "const express = require('express');\nconst app = express();\nfunction entry(incoming, outgoing) {\n  return outgoing.download(\"/srv/files/readme.txt\", incoming.query.name);\n}\napp.get(\"/readme\", entry);\n"
+        }
+      ],
+      "expected_rules": [],
+      "required_gap_reasons": [],
+      "expected_basis": "展示下载名不是磁盘路径槽。",
+      "usage": "authored_development_regression_not_holdout"
+    },
+    {
+      "id": "js-commonjs-wrapper",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "helper.js",
+          "text": "const fs = require('node:fs');\nfunction load(name) { return fs.readFileSync(name); }\nmodule.exports = {load};\n"
+        },
+        {
+          "path": "app.js",
+          "text": "const express = require('express');\nconst app = express();\nconst helper = require('./helper');\nfunction entry(incoming, outgoing) {\n  return helper.load(incoming.query.name);\n}\napp.get(\"/readme\", entry);\n"
+        }
+      ],
+      "expected_rules": [
+        "native.path"
+      ],
+      "required_gap_reasons": [
+        "file_path_containment_not_proven"
+      ],
+      "expected_basis": "闭合对象导出、跨文件调用和参数传播作用于文件使用。",
+      "usage": "authored_development_regression_not_holdout"
+    },
+    {
+      "id": "js-member-replaced-normal",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "app.js",
+          "text": "const express = require('express');\nconst app = express();\nconst fs = require('node:fs');\nfs.readFileSync = function(value) { return value; };\nfunction entry(incoming, outgoing) {\n  return fs.readFileSync(incoming.query.name);\n}\napp.get(\"/readme\", entry);\n"
+        }
+      ],
+      "expected_rules": [],
+      "required_gap_reasons": [],
+      "expected_basis": "成员替换后不再绑定原文件API。",
+      "usage": "authored_development_regression_not_holdout"
+    },
+    {
+      "id": "js-sql-values-normal",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "app.js",
+          "text": "const express = require('express');\nconst app = express();\nconst pg = require('pg');\nfunction entry(incoming, outgoing) {\n  const db = new pg.Client();\n  return db.query({text: \"SELECT name FROM records WHERE name = $1\", values: [incoming.query.name]});\n}\napp.get(\"/readme\", entry);\n"
+        }
+      ],
+      "expected_rules": [],
+      "required_gap_reasons": [],
+      "expected_basis": "查询对象只投影text，不把values当查询结构。",
+      "usage": "authored_development_regression_not_holdout"
+    },
+    {
+      "id": "js-sql-text-source",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "app.js",
+          "text": "const express = require('express');\nconst app = express();\nconst pg = require('pg');\nfunction entry(incoming, outgoing) {\n  const db = new pg.Client();\n  return db.query({text: incoming.query.queryText, values: []});\n}\napp.get(\"/readme\", entry);\n"
+        }
+      ],
+      "expected_rules": [
+        "native.sql"
+      ],
+      "required_gap_reasons": [],
+      "expected_basis": "新增Client身份沿既有查询文本机制，不执行查询。",
+      "usage": "authored_development_regression_not_holdout"
+    },
+    {
+      "id": "js-http-header-normal",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "app.js",
+          "text": "const express = require('express');\nconst app = express();\nconst http = require('node:http');\nfunction entry(incoming, outgoing) {\n  return http.request({hostname: \"example.invalid\", headers: incoming.headers});\n}\napp.get(\"/readme\", entry);\n"
+        }
+      ],
+      "expected_rules": [],
+      "required_gap_reasons": [],
+      "expected_basis": "固定主机上的headers不是目的主机来源。",
+      "usage": "authored_development_regression_not_holdout"
+    },
+    {
+      "id": "js-http-host-source",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "app.js",
+          "text": "const express = require('express');\nconst app = express();\nconst http = require('node:http');\nfunction entry(incoming, outgoing) {\n  return http.request({hostname: incoming.query.destination, path: \"/readme\"});\n}\napp.get(\"/readme\", entry);\n"
+        }
+      ],
+      "expected_rules": [
+        "native.ssrf"
+      ],
+      "required_gap_reasons": [],
+      "expected_basis": "明确HTTP配置hostname槽参与目的地址分析。",
+      "usage": "authored_development_regression_not_holdout"
+    },
+    {
+      "id": "js-fs-promises-esm",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "app.mjs",
+          "text": "import express from 'express';\nimport files from 'node:fs/promises';\nconst app = express();\nfunction entry(incoming, outgoing) { return files.readFile(incoming.query.name); }\napp.get('/readme', entry);\n"
+        }
+      ],
+      "expected_rules": [
+        "native.path"
+      ],
+      "required_gap_reasons": [
+        "file_path_containment_not_proven"
+      ],
+      "expected_basis": "fs/promises不是fs.promises的拼写猜测，使用明确登记目标。",
+      "usage": "authored_development_regression_not_holdout"
+    }
+  ]
+}

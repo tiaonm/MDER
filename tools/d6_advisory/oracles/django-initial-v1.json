@@ -1,0 +1,38 @@
+{
+  "schema": "d6-initial-positive-oracle/v1",
+  "oracle_id": "django-initial-v1",
+  "created_at": "2026-10-24T14:56:29Z",
+  "input_ref": "runtime/d6/inputs/django-old-v1",
+  "input_sha256": "f37a28bf89edcbab26754d6cda49dce614774dc2836ddf613dfe4b16087fefa7",
+  "package": {
+    "ecosystem": "PyPI",
+    "name": "django",
+    "original_name": "Django",
+    "version": "4.2.2"
+  },
+  "expected_advisory_id": "PYSEC-2023-100",
+  "expected_aliases": [
+    "CVE-2023-36053",
+    "GHSA-jh3w-4vvf-mjgr"
+  ],
+  "expected_range": {
+    "type": "ECOSYSTEM",
+    "introduced": "4.2",
+    "fixed": "4.2.3",
+    "interval": "[4.2, 4.2.3)"
+  },
+  "expected_candidate_status": "match",
+  "must_be_not_withdrawn": true,
+  "withdrawn_behavior": "positive_fixture_not_established; retain original response; stop before calibration and real-project analysis",
+  "advisory_substitution_allowed": false,
+  "alias_substitution_allowed": false,
+  "expected_values_are_oracle_only": true,
+  "matcher_must_use_live_original_advisory": true,
+  "real_project_coverage_credit": false,
+  "package_installation_required": false,
+  "target_access_allowed": false,
+  "reference_urls": [
+    "https://osv.dev/vulnerability/PYSEC-2023-100",
+    "https://docs.djangoproject.com/en/4.2/releases/4.2.3/"
+  ]
+}

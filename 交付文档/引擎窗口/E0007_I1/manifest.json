@@ -1,0 +1,57 @@
+{
+  "increment": "e-core-links/0.1.0-rc1",
+  "parent_platform_source": "0.30.0rc1",
+  "parent_manifest_sha256": "8d27ef63744d6a32603882552487fe3d4ddc6c11654fb2abc34769c5a317c3f5",
+  "members": [
+    {
+      "path": "src/security_engine/semantics/bindings.py",
+      "bytes": 12329,
+      "sha256": "e3b44350495222a2d4fbea55274a5f1e812c5b281abbc6d7e836e2ae9f8dd0d4"
+    },
+    {
+      "path": "src/security_engine/semantics/static_exports.py",
+      "bytes": 6261,
+      "sha256": "7e896ed371f0f3b6bb22ccea6518535a3b4650be63296b75340d7f7d9603500e"
+    },
+    {
+      "path": "src/security_engine/rules/bindings.py",
+      "bytes": 22707,
+      "sha256": "19a9e3b3ce0c50e03261a8214a194d5307be8365dfa62dfa4793623cf3d31fe2"
+    },
+    {
+      "path": "src/security_engine/rules/commonjs.py",
+      "bytes": 9060,
+      "sha256": "623c136b771949d307679c431c5277741314d366ec4fe79134261b8824eb82c6"
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0007/__init__.py",
+      "bytes": 93,
+      "sha256": "e6577677ae6147126ed5e471d2432f3a5139b811353eb6698db87c7b7d013fa1"
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0007/support.py",
+      "bytes": 4029,
+      "sha256": "e1edfb6b4fd652062bfb948019358272089398f773f4ad24b79932de66ea54ad"
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0007/test_links.py",
+      "bytes": 8668,
+      "sha256": "d220c34bea8b6da91a8ce89d0d43e7b687de263789837b9f3707948be0ace428"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0007_连续补齐/unit-links-01.log",
+      "bytes": 4318,
+      "sha256": "1365c5f9f86e0722518d36491613cddfd07acee14858aeb34745bcde9d13204f"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0007_连续补齐/unit-links-02.log",
+      "bytes": 4956,
+      "sha256": "666542ba4754c006d0cc9c6c600d1fa801c3cef78d126daaca8e75cd7b31e8fb"
+    }
+  ],
+  "lightweight_tests_passed": 31,
+  "python": "Windows CPython3.12.3",
+  "native_acceptance": "not_run",
+  "public_protocol_changes": false,
+  "immutable_after_handoff": true
+}

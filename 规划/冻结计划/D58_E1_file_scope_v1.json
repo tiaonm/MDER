@@ -1,0 +1,247 @@
+{
+  "E1_output_roles": [
+    "two real language frontends",
+    "raw byte SourceSpan reuse",
+    "modules/scopes/symbols/imports/static call candidates and explicit unknowns",
+    "bounded dependency invalidation",
+    "public index-only mapping/pagination/events/cooperative checkpoints",
+    "new source/fixture/adapter actual SHA manifest"
+  ],
+  "baseline": "E1-D58/1",
+  "client_date": "2026-11-01",
+  "creation_only": "if any target exists or differs from claimed work root, stop and report; no overwrite/renumber/search other copy without M/user CR",
+  "currently_effective": false,
+  "file_count": 32,
+  "files": [
+    {
+      "operation": "create after explicit E1 approval",
+      "owner": "E",
+      "path": "security_engine/__init__.py",
+      "role": "pure library, bounded parsing/indexing, public-boundary projection; no host runner"
+    },
+    {
+      "operation": "create after explicit E1 approval",
+      "owner": "E",
+      "path": "security_engine/README.md",
+      "role": "pure library, bounded parsing/indexing, public-boundary projection; no host runner"
+    },
+    {
+      "operation": "create after explicit E1 approval",
+      "owner": "E",
+      "path": "security_engine/versions.py",
+      "role": "pure library, bounded parsing/indexing, public-boundary projection; no host runner"
+    },
+    {
+      "operation": "create after explicit E1 approval",
+      "owner": "E",
+      "path": "security_engine/source.py",
+      "role": "pure library, bounded parsing/indexing, public-boundary projection; no host runner"
+    },
+    {
+      "operation": "create after explicit E1 approval",
+      "owner": "E",
+      "path": "security_engine/ir/__init__.py",
+      "role": "pure library, bounded parsing/indexing, public-boundary projection; no host runner"
+    },
+    {
+      "operation": "create after explicit E1 approval",
+      "owner": "E",
+      "path": "security_engine/ir/syntax.py",
+      "role": "pure library, bounded parsing/indexing, public-boundary projection; no host runner"
+    },
+    {
+      "operation": "create after explicit E1 approval",
+      "owner": "E",
+      "path": "security_engine/frontends/__init__.py",
+      "role": "pure library, bounded parsing/indexing, public-boundary projection; no host runner"
+    },
+    {
+      "operation": "create after explicit E1 approval",
+      "owner": "E",
+      "path": "security_engine/frontends/base.py",
+      "role": "pure library, bounded parsing/indexing, public-boundary projection; no host runner"
+    },
+    {
+      "operation": "create after explicit E1 approval",
+      "owner": "E",
+      "path": "security_engine/frontends/python.py",
+      "role": "pure library, bounded parsing/indexing, public-boundary projection; no host runner"
+    },
+    {
+      "operation": "create after explicit E1 approval",
+      "owner": "E",
+      "path": "security_engine/frontends/javascript.py",
+      "role": "pure library, bounded parsing/indexing, public-boundary projection; no host runner"
+    },
+    {
+      "operation": "create after explicit E1 approval",
+      "owner": "E",
+      "path": "security_engine/index/__init__.py",
+      "role": "pure library, bounded parsing/indexing, public-boundary projection; no host runner"
+    },
+    {
+      "operation": "create after explicit E1 approval",
+      "owner": "E",
+      "path": "security_engine/index/project.py",
+      "role": "pure library, bounded parsing/indexing, public-boundary projection; no host runner"
+    },
+    {
+      "operation": "create after explicit E1 approval",
+      "owner": "E",
+      "path": "security_engine/index/dependencies.py",
+      "role": "pure library, bounded parsing/indexing, public-boundary projection; no host runner"
+    },
+    {
+      "operation": "create after explicit E1 approval",
+      "owner": "E",
+      "path": "security_engine/boundary.py",
+      "role": "pure library, bounded parsing/indexing, public-boundary projection; no host runner"
+    },
+    {
+      "operation": "create after explicit E1 approval",
+      "owner": "E",
+      "path": "security_engine/artifacts.py",
+      "role": "pure library, bounded parsing/indexing, public-boundary projection; no host runner"
+    },
+    {
+      "operation": "create after explicit E1 approval",
+      "owner": "E",
+      "path": "security_engine/worker.py",
+      "role": "pure library, bounded parsing/indexing, public-boundary projection; no host runner"
+    },
+    {
+      "operation": "create after explicit E1 approval",
+      "owner": "E",
+      "path": "security_engine/limits.py",
+      "role": "pure library, bounded parsing/indexing, public-boundary projection; no host runner"
+    },
+    {
+      "operation": "create after explicit E1 approval",
+      "owner": "E",
+      "path": "security_engine/THIRD_PARTY_NOTICES.md",
+      "role": "pure library, bounded parsing/indexing, public-boundary projection; no host runner"
+    },
+    {
+      "operation": "author only after explicit E1 approval; never import/discover/run",
+      "owner": "E",
+      "path": "verification/security_engine_v2/__init__.py",
+      "role": "benign dedicated examples/oracles/80 methods"
+    },
+    {
+      "operation": "author only after explicit E1 approval; never import/discover/run",
+      "owner": "E",
+      "path": "verification/security_engine_v2/support.py",
+      "role": "benign dedicated examples/oracles/80 methods"
+    },
+    {
+      "operation": "author only after explicit E1 approval; never import/discover/run",
+      "owner": "E",
+      "path": "verification/security_engine_v2/test_sources.py",
+      "role": "benign dedicated examples/oracles/80 methods"
+    },
+    {
+      "operation": "author only after explicit E1 approval; never import/discover/run",
+      "owner": "E",
+      "path": "verification/security_engine_v2/test_frontends.py",
+      "role": "benign dedicated examples/oracles/80 methods"
+    },
+    {
+      "operation": "author only after explicit E1 approval; never import/discover/run",
+      "owner": "E",
+      "path": "verification/security_engine_v2/test_index.py",
+      "role": "benign dedicated examples/oracles/80 methods"
+    },
+    {
+      "operation": "author only after explicit E1 approval; never import/discover/run",
+      "owner": "E",
+      "path": "verification/security_engine_v2/test_boundary.py",
+      "role": "benign dedicated examples/oracles/80 methods"
+    },
+    {
+      "operation": "author only after explicit E1 approval; never import/discover/run",
+      "owner": "E",
+      "path": "verification/security_engine_v2/README.md",
+      "role": "benign dedicated examples/oracles/80 methods"
+    },
+    {
+      "operation": "author only after explicit E1 approval; never import/discover/run",
+      "owner": "E",
+      "path": "verification/security_engine_v2/fixtures/README.md",
+      "role": "benign dedicated examples/oracles/80 methods"
+    },
+    {
+      "operation": "author only after explicit E1 approval; never import/discover/run",
+      "owner": "E",
+      "path": "verification/security_engine_v2/fixtures/cases.json",
+      "role": "benign dedicated examples/oracles/80 methods"
+    },
+    {
+      "operation": "author only after explicit E1 approval; never import/discover/run",
+      "owner": "E",
+      "path": "verification/security_engine_v2/fixtures/expectations.json",
+      "role": "benign dedicated examples/oracles/80 methods"
+    },
+    {
+      "operation": "author only after explicit E1 approval; never import/discover/run",
+      "owner": "E",
+      "path": "verification/security_engine_v2/fixtures/fixture-index.json",
+      "role": "benign dedicated examples/oracles/80 methods"
+    },
+    {
+      "operation": "create after explicit E1 approval",
+      "owner": "E",
+      "path": "实施记录/引擎窗口/E0002_E1实现任务卡.md",
+      "role": "E0002 fixed authoring/actual SHA handoff; no claim of passing tests"
+    },
+    {
+      "operation": "create after explicit E1 approval",
+      "owner": "E",
+      "path": "实施记录/引擎窗口/E0002_E1实现与实际摘要.md",
+      "role": "E0002 fixed authoring/actual SHA handoff; no claim of passing tests"
+    },
+    {
+      "operation": "create after explicit E1 approval",
+      "owner": "E",
+      "path": "交付文档/引擎窗口/E0002_E1交接.md",
+      "role": "E0002 fixed authoring/actual SHA handoff; no claim of passing tests"
+    }
+  ],
+  "forbidden_modification_roots": [
+    "engine_protocol",
+    "product_console",
+    "frontend",
+    "rules",
+    "calibration",
+    "runtime",
+    "releases",
+    "env",
+    ".git",
+    ".codex",
+    ".agents",
+    ".aws"
+  ],
+  "forbidden_root_files": [
+    "AGENTS.md",
+    "DEVELOPMENT.md",
+    "root dependency/lock/version files",
+    "规划/路线.md",
+    "规划/backlog.md",
+    "D52-D58 frozen documents/JSON"
+  ],
+  "include_dedicated_test_authoring": true,
+  "no_implicit_directory_wildcards_or_extra_initializers": true,
+  "no_root_dependency_edits_or_install": true,
+  "not_implemented": [
+    "CFG/dataflow/SCC/summaries",
+    "security rule execution",
+    "model/context/learning/experience/evaluation",
+    "host supervisor/container control/DB/platform/UI",
+    "production admission/activation"
+  ],
+  "only_whitelisted_parents_may_be_created": true,
+  "planned_engine_version": "0.1.0-rc1",
+  "read_only_exceptions": "only exact B1/D57/D58/handed E0001 and enumerated development file references; no broad read grant to runtime/calibration",
+  "requires": "user explicitly approves E1 authoring against exact D58 binding and 32-file list",
+  "schema": "d58-e1-exact-file-scope/v1",
+  "test_execution_or_discovery_or_import_authorized": false
+}

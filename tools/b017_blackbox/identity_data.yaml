@@ -1,0 +1,8 @@
+{
+  "SSH": "not_used",
+  "authority_ref": "approved:B-017-20261026",
+  "credential_ref": "none:anonymous-product-search",
+  "management": "current-user:existing-Docker-Desktop-permission",
+  "schema": "b017-identity/v1",
+  "target_user": "65532"
+}

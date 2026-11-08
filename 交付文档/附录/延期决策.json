@@ -1,0 +1,862 @@
+{
+  "document_type": "ArchitectureDecisionDeferralLog",
+  "version": "1.0",
+  "date": "2026-10-22",
+  "scope": "仅记录 D01—D13 延后决策，不代表运行能力已经实现或验证。",
+  "references": {
+    "architecture": "../项目架构设计.md",
+    "implementation_matrix": "分级实现矩阵.md"
+  },
+  "state_model": {
+    "decision_subitem_statuses": {
+      "accepted": "该子项原则或设计选择已接受；不表示实现或运行验证通过。",
+      "deferred": "该具体选择尚待决定，受明确事件门槛、临时路径和限制约束。",
+      "conditional": "仅在规定条件适用时需要选择；未触发不等于已验收或可以忽略准入。"
+    },
+    "validation_status_semantics": "设计选择状态与验证状态分开。本日志各项均为 deferred，validation.status 均为 not_executed；后续只有附实际证据后才能记录已执行及结果。",
+    "current_entry_status": "deferred",
+    "current_runtime_validation_status": "not_executed"
+  },
+  "global_rules": [
+    "defer_until 是事件门槛而非预计日期；多个事件以先发生者为准。到达门槛但未决时执行限制，不自动沿用临时方案。",
+    "默认和临时路径均为待验证的设计占位，不表示已有实现。未通过相应运行验证，不开放依赖该保证的作业。",
+    "条件决策、可延后实现和已接受原则按 ADR 子项区分；不能把混合 ADR 整条标为已决定或整条延期。",
+    "暂停或阻断仅作用于受影响能力、执行域或 Scope；没有相同依赖的合格任务可继续。",
+    "日志不提供人员数量、日历工期或价格承诺。",
+    "到达 gate 后须形成明确选择和评审依据；依赖安全保证的实际开放仍须对应运行验证通过。",
+    "关闭证据和关闭人当前为 null。required_closure_evidence 是未来要求，不是已有验收结果。"
+  ],
+  "non_deferrable_invariants": [
+    "双中心独立、统一 Scope 和目标快照、不可变计划、原始事实与判定分层。",
+    "授权默认拒绝、范围和身份绑定、有限授权、收紧策略阻止新授权；授权失效不冒充作业已停止。",
+    "不可信输入和任务不能取得控制面、宿主、管理驱动或跨范围凭据权限。",
+    "至少一次投递下保持幂等与真实操作标识；有副作用且结果未知时不危险重跑。",
+    "全部适用预算账户原子约束；消费去重，未知消费不提前释放，迟到与超额消费如实记录。",
+    "正式结论必须经可信门禁；schema 合法、插件自报、模型解释都不能代替证据和有效能力验收。",
+    "证据分阶段提交并继承来源权限；事实、旧判定和固定报告不能被覆盖或补造。",
+    "常态对账与修复分权；缺引用不自动删除证据，数据库缺记录不自动删除或重跑外部作业。",
+    "审计追加、分区有序及独立锚定和核验原则现在锁定；只能延后具体实现选择，不能先宣称相应保证。",
+    "恢复先进入协调屏障，核对旧控制世代、真实作业及账务责任；未核实范围不恢复授权。",
+    "人工超期不自动成为漏洞或控制无效，目录收录不计为执行完成，未验收能力不声明正式支持。"
+  ],
+  "adr_subitem_classification": [
+    {
+      "category": "accepted_principles",
+      "related_adrs": [
+        "ADR02",
+        "ADR03",
+        "ADR04",
+        "ADR06",
+        "ADR07",
+        "ADR08",
+        "ADR09",
+        "ADR10",
+        "ADR11",
+        "ADR12",
+        "ADR13",
+        "ADR16",
+        "ADR17",
+        "ADR18",
+        "ADR19"
+      ],
+      "description": "接受其对象、边界和诚实状态原则；ADR11 的联合固定关联现在接受，自动跨 Run 事实复用由 D13 条件决策；相关具体实现仍可由本日志明确延期。"
+    },
+    {
+      "category": "accepted_principles_with_deferred_implementation",
+      "related_adrs": [
+        "ADR01",
+        "ADR05",
+        "ADR15",
+        "ADR20"
+      ],
+      "description": "双中心与模块边界、可信／不可信分离、动作强制、独立锚定原则现在接受；服务拆分、隔离产品、APG 实现、锚点产品及参数分别延期。"
+    },
+    {
+      "category": "conditional_subitems",
+      "related_adrs": [
+        "ADR14",
+        "ADR21",
+        "ADR05",
+        "ADR09",
+        "ADR11"
+      ],
+      "description": "DP1 是待目标环境确认的初始假设；DP2／DP3 和专项执行形态按触发条件选择。ADR11 自动跨 Run 事实复用默认关闭，满足收益及权限、兼容性、时效和凭证条件后才决策；相关准入原则不能延期。"
+    }
+  ],
+  "entries": [
+    {
+      "id": "D01",
+      "title": "部署配置档及组织边界",
+      "related_adrs": [
+        "ADR14",
+        "ADR21"
+      ],
+      "decision_scope": "实际部署采用的 DeploymentProfile、组织与提交者信任关系，以及相应接入边界。",
+      "defer_until": {
+        "milestone_context": "M0／进入 M1 真实接入前",
+        "event_gates": [
+          "首次接入真实 Workspace 前",
+          "首次接收真实项目或资产材料前",
+          "首次向真实目标签发执行授权前"
+        ],
+        "rule": "任一事件首次发生前，先确认部署和信任条件并完成对应准入决策。"
+      },
+      "default_path": "将 DP1 受控私有作为待确认的设计假设，不视为用户已经确认的部署要求。",
+      "temporary_path": "只使用合成样例及受控试验环境；不据此声明已具备多团队或公开多租户隔离。",
+      "assumptions": [
+        "单组织、受控操作者和经准入的作业尚待目标环境确认。",
+        "上传内容仍按不可信输入处理；组织内部也可能存在互不信任的提交者。"
+      ],
+      "owner_roles": [
+        "产品与领域负责人",
+        "架构与技术负责人",
+        "平台与运维"
+      ],
+      "locked_principles": [
+        "按威胁模型决定隔离强度，不以组织数量替代判断。",
+        "Workspace／Scope 授权与证据访问边界不能延期。"
+      ],
+      "reopen_triggers": [
+        "引入互不信任团队、外部租户或未知插件提供者。",
+        "新增完全离线、跨区域、设备直连或高敏数据条件。"
+      ],
+      "triggered_restrictions": [
+        "暂停受影响配置档的新接入或新授权；不得以降低隔离要求适配当前环境。",
+        "不把新增账户或启动 VM 当作 DP2／DP3 已获验收。"
+      ],
+      "migration_direction": [
+        "选择匹配威胁模型的配置档并验证身份、执行、网络、证据和恢复边界。",
+        "迁移既有数据时核对 Scope、凭据及来源权限，保留迁移和验收记录。"
+      ],
+      "required_closure_evidence": [
+        "实际部署与信任关系说明。",
+        "所选配置档及适用边界的设计决定。",
+        "对应隔离与准入测试记录及未解决限制。"
+      ],
+      "status": "deferred",
+      "selected_option": null,
+      "responsible_person": null,
+      "validation": {
+        "status": "not_executed",
+        "evidence": null
+      },
+      "closure_evidence": null,
+      "closed_by": null,
+      "closed_at": null
+    },
+    {
+      "id": "D02",
+      "title": "控制层服务拆分",
+      "related_adrs": [
+        "ADR01"
+      ],
+      "decision_scope": "是否以及何时从模块化单体拆分控制服务；不延后双中心和模块数据所有权。",
+      "defer_until": {
+        "milestone_context": "M4 运行配置冻结前；有瓶颈时提前",
+        "event_gates": [
+          "M4 容量与故障验证评审时",
+          "首次出现有测量依据且现有结构无法满足的控制层瓶颈时",
+          "首次确认必须独立故障域或独立发布边界时"
+        ],
+        "rule": "到达门槛时评审保持单体、局部扩展或拆分；没有拆分依据时可选择保持单体并关闭本项，后续触发器仍可重开。"
+      },
+      "default_path": "维持共享模块化控制层，协调进程可独立运行；模块仅写所属数据。",
+      "temporary_path": "按模块接口建设和验证，不提前部署大量微服务；不将设计参考负载视为实测容量。",
+      "assumptions": [
+        "当前没有证明必须拆分服务的容量或故障数据。",
+        "强一致预算、授权和业务状态可在同一数据库事务边界内实现。"
+      ],
+      "owner_roles": [
+        "架构与技术负责人",
+        "控制与编排研发",
+        "平台与运维"
+      ],
+      "locked_principles": [
+        "双中心专业边界和共享底座保持明确。",
+        "服务拆分不能破坏模块数据所有权、授权或多级预算一致性。"
+      ],
+      "reopen_triggers": [
+        "实测吞吐、延迟、故障影响或发布耦合超出已确认目标。",
+        "引入新的可用性或独立隔离要求。"
+      ],
+      "triggered_restrictions": [
+        "按已验证容量限制接入；不靠未经验证的拆分绕过一致性问题。",
+        "新拓扑未验收前不宣称更高吞吐、隔离或恢复能力。"
+      ],
+      "migration_direction": [
+        "优先扩执行池和无状态接口，再验证协调实例的租约分工。",
+        "只有测量和边界证据支持时才拆模块，使用版本化接口与迁移记录。"
+      ],
+      "required_closure_evidence": [
+        "容量、故障和发布耦合测量。",
+        "保持单体或拆分的取舍记录。",
+        "选定拓扑的一致性与恢复验证结果。"
+      ],
+      "status": "deferred",
+      "selected_option": null,
+      "responsible_person": null,
+      "validation": {
+        "status": "not_executed",
+        "evidence": null
+      },
+      "closure_evidence": null,
+      "closed_by": null,
+      "closed_at": null
+    },
+    {
+      "id": "D03",
+      "title": "队列与后台协调产品",
+      "related_adrs": [
+        "ADR06",
+        "ADR07",
+        "ADR19"
+      ],
+      "decision_scope": "投递队列、协调运行产品及其具体版本；不延后发件箱、幂等和恢复语义。",
+      "defer_until": {
+        "milestone_context": "M1 最小双闭环",
+        "event_gates": [
+          "首个跨进程可靠投递与故障恢复验收前",
+          "首次开放依赖后台投递保证的真实作业前"
+        ],
+        "rule": "以先发生的门槛为准；产品及版本须通过本平台投递和恢复样例后才能用于对应真实作业。"
+      },
+      "default_path": "Celery／Redis 保留为待验证候选；数据库为权威状态，队列只负责投递。",
+      "temporary_path": "可用数据库发件箱轮询验证合成、受控样例；该临时路径也必须遵守幂等与未知状态，不作生产可靠性声明。",
+      "assumptions": [
+        "任务和发件箱可在同一数据库事务中持久化。",
+        "Supervisor 能按 operation_id 恢复句柄，队列不是唯一操作记录。"
+      ],
+      "owner_roles": [
+        "控制与编排研发",
+        "执行与适配研发",
+        "平台与运维"
+      ],
+      "locked_principles": [
+        "至少一次投递不能被宣称为外部副作用恰好一次。",
+        "确认丢失先查询原 operation，危险未知副作用不自动重跑。"
+      ],
+      "reopen_triggers": [
+        "积压、重复投递、接管或故障收敛不满足冻结目标。",
+        "所选产品版本、部署条件或运维能力发生实质变化。"
+      ],
+      "triggered_restrictions": [
+        "不提高未经验证的并发或开放依赖未验证投递保证的作业。",
+        "保留发件箱和操作记录，不通过清队列伪造任务完成。"
+      ],
+      "migration_direction": [
+        "通过投递适配器替换队列或协调实现。",
+        "核对 operation、幂等键、发件箱和消费水位后切换，保留迟到事件处理。"
+      ],
+      "required_closure_evidence": [
+        "产品与版本选择记录。",
+        "重复消息、确认丢失、进程退出与恢复测试。",
+        "积压、接管及运行参数的验证记录。"
+      ],
+      "status": "deferred",
+      "selected_option": null,
+      "responsible_person": null,
+      "validation": {
+        "status": "not_executed",
+        "evidence": null
+      },
+      "closure_evidence": null,
+      "closed_by": null,
+      "closed_at": null
+    },
+    {
+      "id": "D04",
+      "title": "沙箱与 VM 实现",
+      "related_adrs": [
+        "ADR05",
+        "ADR09",
+        "ADR21"
+      ],
+      "decision_scope": "容器、VM 或等价隔离的产品、驱动和配置；不延后可信与不可信执行的隔离要求。",
+      "defer_until": {
+        "milestone_context": "M0／M1 对应执行入口开放前",
+        "event_gates": [
+          "首次执行不可信代码、构建脚本、解析输入或插件前",
+          "首次开放新的信任域或专项执行环境前"
+        ],
+        "rule": "新输入或执行形态开放前必须明确隔离实现并通过对应边界验证，不能等到 M4 再补。"
+      },
+      "default_path": "受控私有配置按威胁模型选择隔离；互不信任或公开恶意负载采用经验证的 VM 或等价边界。",
+      "temporary_path": "只运行限定的合成输入和受控样例；不向未知代码开放宿主、控制数据库、队列或环境管理权限。",
+      "assumptions": [
+        "现阶段样例环境和权限可严格限定。",
+        "驱动能够声明执行身份、文件空间、网络、资源和管理权限。"
+      ],
+      "owner_roles": [
+        "执行与适配研发",
+        "平台与运维",
+        "独立基准与验收"
+      ],
+      "locked_principles": [
+        "不可信任务不获取控制面、宿主或通用环境管理权限。",
+        "隔离产品选择延期不等于允许先开放不可信执行。"
+      ],
+      "reopen_triggers": [
+        "新增提交者信任域、插件类型、原生设备或远程执行域。",
+        "隔离测试失败，或宿主和运行时升级改变安全边界。"
+      ],
+      "triggered_restrictions": [
+        "拒绝受影响作业类型，直到边界重新准入。",
+        "不得以宽权限容器、共享宿主目录或共享凭据作为临时回退。"
+      ],
+      "migration_direction": [
+        "在 Supervisor 环境驱动接口后增加或替换隔离实现。",
+        "分别验证新旧环境和产物引用；旧运行保持原环境记录。"
+      ],
+      "required_closure_evidence": [
+        "威胁模型与隔离方案。",
+        "网络、文件、凭据、资源及控制面访问对抗测试。",
+        "适用配置档和运行时版本的准入记录。"
+      ],
+      "status": "deferred",
+      "selected_option": null,
+      "responsible_person": null,
+      "validation": {
+        "status": "not_executed",
+        "evidence": null
+      },
+      "closure_evidence": null,
+      "closed_by": null,
+      "closed_at": null
+    },
+    {
+      "id": "D05",
+      "title": "APG 部署及令牌实现",
+      "related_adrs": [
+        "ADR15"
+      ],
+      "decision_scope": "APG 的物理部署、令牌封装与验证库、协议适配实现；不延后动作授权强制和默认拒绝。",
+      "defer_until": {
+        "milestone_context": "M1／M2 对应目标动作开放前",
+        "event_gates": [
+          "首个真实目标的细粒度受限动作开放前",
+          "首次接入新协议、原始协议专项驱动或多实例代理前"
+        ],
+        "rule": "相应动作开放前完成实现选择、持有者与授权绑定、动作及配额验证。"
+      },
+      "default_path": "APG 作为受信动作边界；能力令牌只呈现原授权，不产生额外执行权。",
+      "temporary_path": "只对隔离替身验证请求和令牌协议；不向脚本发放可绕过网关的宽权限凭据。",
+      "assumptions": [
+        "待支持协议的动作语义、目标身份和资源范围能够明确绑定。",
+        "执行器出站代理与 SSRF 目标回调接收端保持独立。"
+      ],
+      "owner_roles": [
+        "执行与适配研发",
+        "控制与编排研发",
+        "安全规则与复核"
+      ],
+      "locked_principles": [
+        "默认拒绝、动作级范围、授权期限和共享配额必须强制。",
+        "无法代理的方式仍须满足目标端最小权限或隔离条件，否则拒绝。"
+      ],
+      "reopen_triggers": [
+        "新增协议、重定向或资源动作语义。",
+        "多实例配额、持有者绑定、令牌库或下游身份能力变化。"
+      ],
+      "triggered_restrictions": [
+        "拒绝受影响动作，不以宽权限直连作为回退。",
+        "拒绝无有效绑定、过期或配额状态不可核实的请求。"
+      ],
+      "migration_direction": [
+        "增加受控代理适配器或专项驱动。",
+        "版本化策略绑定和令牌封装，重新验证范围、身份、配额及审计。"
+      ],
+      "required_closure_evidence": [
+        "APG 部署与令牌实现选择。",
+        "越界动作、伪造／过期／错受众令牌及持有者绑定测试。",
+        "多实例配额和目标无相应越界副作用的证据。"
+      ],
+      "status": "deferred",
+      "selected_option": null,
+      "responsible_person": null,
+      "validation": {
+        "status": "not_executed",
+        "evidence": null
+      },
+      "closure_evidence": null,
+      "closed_by": null,
+      "closed_at": null
+    },
+    {
+      "id": "D06",
+      "title": "授权 TTL、续租和停止期限数值",
+      "related_adrs": [
+        "ADR05",
+        "ADR07",
+        "ADR08",
+        "ADR15"
+      ],
+      "decision_scope": "按驱动确定授权、资源租约、会话和停止期限数值；不延后有限授权、撤销及未知语义。",
+      "defer_until": {
+        "milestone_context": "M1／M2 各驱动正式准入前",
+        "event_gates": [
+          "某驱动首次承接长任务前",
+          "某驱动首次提交真实外部作业前",
+          "相应能力首次正式开放前"
+        ],
+        "rule": "按驱动以最早事件为门槛，用时钟、分区和停止验证决定参数，不能以任务很长为由放大权限窗口。"
+      },
+      "default_path": "使用版本化、有限且按驱动验证的配置；不超过 60 秒等数值仅为架构初始试验目标。",
+      "temporary_path": "只对受控本地样例试验有限期限；未验证参数不得被描述为真实远程作业的停止保证。",
+      "assumptions": [
+        "Supervisor 或专项驱动能报告真实状态及其停止能力。",
+        "能够观测时钟偏差、续租失败和授权世代。"
+      ],
+      "owner_roles": [
+        "执行与适配研发",
+        "控制与编排研发",
+        "独立基准与验收"
+      ],
+      "locked_principles": [
+        "JobLease、AuthContext 和 ExecutionGrant 分别建模。",
+        "过期不代表实际停止，撤销通知不保证分区期间瞬时生效，过期授权不能续活。"
+      ],
+      "reopen_triggers": [
+        "时钟偏差、网络分区、撤销传播或停止试验不满足要求。",
+        "供应商取消能力、长作业形态或驱动版本变化。"
+      ],
+      "triggered_restrictions": [
+        "停止受影响组合的新授权和续租；保留现有作业实际状态核查。",
+        "失联作业保留 execution_unknown 和未知费用责任，不危险重跑。"
+      ],
+      "migration_direction": [
+        "发布新驱动配置版本，重新准入期限与停止能力。",
+        "旧授权按原有效期处理，不复活过期授权或默默延长期限。"
+      ],
+      "required_closure_evidence": [
+        "分类型期限配置及选择依据。",
+        "续租、到期、撤销、时钟偏差与网络分区测试。",
+        "真实进程／远程作业状态、停止能力及残余未知说明。"
+      ],
+      "status": "deferred",
+      "selected_option": null,
+      "responsible_person": null,
+      "validation": {
+        "status": "not_executed",
+        "evidence": null
+      },
+      "closure_evidence": null,
+      "closed_by": null,
+      "closed_at": null
+    },
+    {
+      "id": "D07",
+      "title": "多级预算事务策略",
+      "related_adrs": [
+        "ADR17"
+      ],
+      "decision_scope": "行锁、可串行化事务及相关计量实现的具体选择；不延后全部适用账户原子约束。",
+      "defer_until": {
+        "milestone_context": "M1 消费授权开放前",
+        "event_gates": [
+          "首次开放并发消费授权前",
+          "首次发起真实计费模型或外部作业调用前"
+        ],
+        "rule": "在先发生的门槛前，验证全部适用账户的预留、用量去重、结算和未知责任处理。"
+      },
+      "default_path": "在同一事务边界内比较行锁或可串行化候选；金额和资源使用明确的不可分整数单位。",
+      "temporary_path": "仅使用合成账本与受控样例；不开放未经验证的并发消费或真实付费授权。",
+      "assumptions": [
+        "全部适用账户当前可放在同一数据库事务边界内。",
+        "计量单位、时间窗口、币种与计价版本能够明确解析。"
+      ],
+      "owner_roles": [
+        "控制与编排研发",
+        "平台与运维",
+        "独立基准与验收"
+      ],
+      "locked_principles": [
+        "任一适用账户不足则整笔预留失败；不得先查余额再无条件写入。",
+        "消费去重、未知责任保留、迟到与超额消费入账不能延期。"
+      ],
+      "reopen_triggers": [
+        "锁竞争、死锁或序列化冲突超出目标。",
+        "出现跨库要求、新计量维度、供应商迟到账单或超额费用。"
+      ],
+      "triggered_restrictions": [
+        "冻结受影响的新授权，保留已确认及未知责任。",
+        "不得通过释放预留、截断实际费用或清账恢复表面余额。"
+      ],
+      "migration_direction": [
+        "以实测选择并版本化事务策略。",
+        "迁移时核对预留、用量和结算分录，避免双重扣记或漏记。"
+      ],
+      "required_closure_evidence": [
+        "事务策略与计量配置决定。",
+        "多层账户并发、幂等、冲突重试及取消竞争测试。",
+        "未知消费、迟到结算、超额及负向修正验证。"
+      ],
+      "status": "deferred",
+      "selected_option": null,
+      "responsible_person": null,
+      "validation": {
+        "status": "not_executed",
+        "evidence": null
+      },
+      "closure_evidence": null,
+      "closed_by": null,
+      "closed_at": null
+    },
+    {
+      "id": "D08",
+      "title": "证据存储产品及留存配置",
+      "related_adrs": [
+        "ADR10",
+        "ADR11",
+        "ADR16"
+      ],
+      "decision_scope": "对象存储实现、留存参数及迁移配置；不延后分阶段提交、来源权限和正式证据要求。",
+      "defer_until": {
+        "milestone_context": "M1 真实证据接入前",
+        "event_gates": [
+          "首次接入真实或敏感材料前",
+          "首次承诺正式证据留存或导出前"
+        ],
+        "rule": "以先发生的门槛为准，明确访问、保留删除及恢复条件后开放对应数据。"
+      },
+      "default_path": "使用对象接口和 manifest 组织产物；存储产品及留存时长等待目标环境和数据责任确认。",
+      "temporary_path": "仅用合成或脱敏样例验证本地产物和提交协议；不作生产留存承诺。",
+      "assumptions": [
+        "样例敏感度与使用范围可严格限定。",
+        "真实数据的敏感级别、留存、删除及恢复责任尚需确认。"
+      ],
+      "owner_roles": [
+        "平台与运维",
+        "控制与编排研发",
+        "产品与领域负责人"
+      ],
+      "locked_principles": [
+        "staging 不进入正式报告，committed 需完成幂等提交与引用核对。",
+        "复用继承来源权限，摘要不证明来源真实，缺引用不自动删除证据。"
+      ],
+      "reopen_triggers": [
+        "敏感级别、容量、留存删除或跨区域要求变化。",
+        "源权限、存储实现或恢复行为变化。"
+      ],
+      "triggered_restrictions": [
+        "阻止条件不明的上传、复用和导出。",
+        "不自动删除 committed 缺引用对象或补造缺失来源。"
+      ],
+      "migration_direction": [
+        "按内容摘要与 manifest 核验复制和切换。",
+        "保留源引用、Scope、派生权限及删除责任，更新可重建投影。"
+      ],
+      "required_closure_evidence": [
+        "存储、访问、留存删除及恢复配置。",
+        "中断上传、幂等提交、缺引用和权限测试。",
+        "迁移校验及派生视图／索引处理记录。"
+      ],
+      "status": "deferred",
+      "selected_option": null,
+      "responsible_person": null,
+      "validation": {
+        "status": "not_executed",
+        "evidence": null
+      },
+      "closure_evidence": null,
+      "closed_by": null,
+      "closed_at": null
+    },
+    {
+      "id": "D09",
+      "title": "模型供应商与评分配置",
+      "related_adrs": [
+        "ADR12"
+      ],
+      "decision_scope": "模型供应商、模型版本、路由与主观评分配置；不延后数据策略和模型权限限制。",
+      "defer_until": {
+        "milestone_context": "M1 至 M3 对应模型路径开放前",
+        "event_gates": [
+          "首次向外部模型发送真实数据前",
+          "首次准入模型参与的正式规划或评分能力前"
+        ],
+        "rule": "采用最早事件门槛，先核实数据政策、成本、留出验证及评分边界。"
+      },
+      "default_path": "模型可关闭或替换；确定性模板和已编译任务能够独立运行。",
+      "temporary_path": "使用模型替身或确定性模板，不将受限真实数据外发；主观评分不替代客观任务结果。",
+      "assumptions": [
+        "核心执行不依赖某个外部模型保持可用。",
+        "模型输出只产生候选或有标记的解释。"
+      ],
+      "owner_roles": [
+        "知识与模型评测",
+        "产品与领域负责人",
+        "平台与运维"
+      ],
+      "locked_principles": [
+        "模型无权扩大范围、权限、预算或直接确认漏洞。",
+        "数据外发策略、调用台账、结论准入及客观结果独立性不能延期。"
+      ],
+      "reopen_triggers": [
+        "供应商、可获得版本、数据政策、费用或输出行为变化。",
+        "留出项目或评分校准出现不可接受的遗漏和波动。"
+      ],
+      "triggered_restrictions": [
+        "关闭受影响的模型路径，不放宽数据外发或结论门槛。",
+        "适用的已编译确定性任务继续，需模型部分显示等待或不足。"
+      ],
+      "migration_direction": [
+        "通过模型网关替换路由并版本化提示、参数和量表。",
+        "用留出与校准集重验，保留旧调用和报告引用。"
+      ],
+      "required_closure_evidence": [
+        "供应商、数据政策、计价配置和模型标识记录。",
+        "留出集、评分校准及客观／主观结果对照。",
+        "模型调用、候选采纳及权限拒绝验证。"
+      ],
+      "status": "deferred",
+      "selected_option": null,
+      "responsible_person": null,
+      "validation": {
+        "status": "not_executed",
+        "evidence": null
+      },
+      "closure_evidence": null,
+      "closed_by": null,
+      "closed_at": null
+    },
+    {
+      "id": "D10",
+      "title": "审计锚点产品、周期及恢复方式",
+      "related_adrs": [
+        "ADR20"
+      ],
+      "decision_scope": "锚点产品、独立管理配置、锚定周期和恢复实现；独立锚定与篡改检测原则不延期。",
+      "defer_until": {
+        "milestone_context": "M1 首个真实 Scope 审计准入前",
+        "event_gates": [
+          "首个真实 Scope 需要审计保证的动作开放前",
+          "首次对外声明独立审计锚定保证前"
+        ],
+        "rule": "先确认独立权限与核验路径并完成相应验证，再开放依赖该保证的动作。"
+      },
+      "default_path": "选择独立管理的对象锁／WORM 或外部核验端；一小时仅为待验证的参考锚定周期。",
+      "temporary_path": "只用合成事件验证追加账本与链；未锚定部分明确可见，不声称具备独立保护。",
+      "assumptions": [
+        "能够建立与业务写权限分离的锚点和密钥管理边界。",
+        "保留策略、尾部风险窗口和故障行为尚需目标环境确认。"
+      ],
+      "owner_roles": [
+        "平台与运维",
+        "独立基准与验收",
+        "架构与技术负责人"
+      ],
+      "locked_principles": [
+        "追加、分区有序、独立锚定及独立核验路径不能延期。",
+        "哈希链不等于绝对防篡改或内容真实；恢复不能悄悄回退已锚定水位。"
+      ],
+      "reopen_triggers": [
+        "独立权限不足，或密钥、锚点、保留配置变化。",
+        "未锚定尾部超限、锚点不可用或恢复核验失败。"
+      ],
+      "triggered_restrictions": [
+        "拒绝需要相应审计保证的新动作，保持未锚定窗口和故障可见。",
+        "不得事后补锚并声称历史事件当时已获得独立保护。"
+      ],
+      "migration_direction": [
+        "接入独立锚点与核验器，验证回执、序号和恢复水位。",
+        "迁移时保留旧锚定证据及历史缺口，不追认不存在的保证。"
+      ],
+      "required_closure_evidence": [
+        "独立权限、密钥、锚点及保留配置。",
+        "删除、改写、重排、截断和恢复回退检测测试。",
+        "锚定故障、尾部风险及独立核验记录。"
+      ],
+      "status": "deferred",
+      "selected_option": null,
+      "responsible_person": null,
+      "validation": {
+        "status": "not_executed",
+        "evidence": null
+      },
+      "closure_evidence": null,
+      "closed_by": null,
+      "closed_at": null
+    },
+    {
+      "id": "D11",
+      "title": "常态对账周期和自动修复清单",
+      "related_adrs": [
+        "ADR19"
+      ],
+      "decision_scope": "按来源配置的周期、水位和自动修复允许清单；不延后常态对账和修复分权。",
+      "defer_until": {
+        "milestone_context": "M1 持续运营接入前",
+        "event_gates": [
+          "首批真实资源或远程作业进入持续运营前",
+          "首批真实证据进入持续留存前",
+          "首次启用任何真实资源、账务或证据的自动修复前"
+        ],
+        "rule": "按最早事件门槛确定扫描与处置配置；真实修复逐类验收，不以统一开关放开。"
+      },
+      "default_path": "事件触发加按来源周期扫描；每日全量扫描是兜底目标，不替代即时授权过期处理。",
+      "temporary_path": "人工触发只读扫描并记录差异；真实资源、账务和证据处置仍须既有授权，不能按差异直接修复。",
+      "assumptions": [
+        "来源查询有成功／失败语义和可追溯水位。",
+        "能将扫描、投影重建和真实对象修复权限分开。"
+      ],
+      "owner_roles": [
+        "平台与运维",
+        "控制与编排研发",
+        "执行与适配研发"
+      ],
+      "locked_principles": [
+        "查询失败不等于空集合，缺数据库记录不等于外部作业可删除。",
+        "未知消费不提前释放，committed 证据不因缺引用自动删除。"
+      ],
+      "reopen_triggers": [
+        "unknown 超龄、查询失败、资源增长或对账时效不满足要求。",
+        "新增修复类型、误判或授权／留存策略变化。"
+      ],
+      "triggered_restrictions": [
+        "禁用受影响的自动修复，限制危险重跑和新增暴露。",
+        "保留未知责任与差异证据；无法核实的处置转人工，不直接改库清零。"
+      ],
+      "migration_direction": [
+        "增加基于事件与水位的增量扫描。",
+        "逐类准入幂等修复动作，记录授权、前置条件、责任与实际结果。"
+      ],
+      "required_closure_evidence": [
+        "按来源的扫描周期、水位、告警及处置配置。",
+        "查询失败、缺引用、未知作业与迟到费用测试。",
+        "自动修复允许清单、权限分离及误操作防护验收。"
+      ],
+      "status": "deferred",
+      "selected_option": null,
+      "responsible_person": null,
+      "validation": {
+        "status": "not_executed",
+        "evidence": null
+      },
+      "closure_evidence": null,
+      "closed_by": null,
+      "closed_at": null
+    },
+    {
+      "id": "D12",
+      "title": "容量、RPO／RTO 与部署冗余",
+      "related_adrs": [
+        "ADR01",
+        "ADR05",
+        "ADR14",
+        "ADR19"
+      ],
+      "decision_scope": "目标环境的容量、恢复指标和冗余配置；不延后恢复协调屏障及未知状态处理。",
+      "defer_until": {
+        "milestone_context": "M4 运行配置冻结前；业务要求提前时前移",
+        "event_gates": [
+          "M4 冻结受控试用运行配置前",
+          "首次对外承诺容量或恢复指标前",
+          "首次确认早于 M4 的业务恢复或独立故障域要求时"
+        ],
+        "rule": "以先发生事件为门槛，通过目标环境的容量与恢复试验决定配置，不把参考工况当作承诺。"
+      },
+      "default_path": "使用架构参考工况安排验证；具体活动运行数、槽位、容量及 RPO／RTO 待测。",
+      "temporary_path": "小规模受控验证，不声明参考容量或恢复时间已实现；任何恢复仍进入协调屏障。",
+      "assumptions": [
+        "实际硬件、证据规模、工作负载和恢复要求尚需确认。",
+        "可以安排同时覆盖数据库、对象引用、审计与外部作业的恢复试验。"
+      ],
+      "owner_roles": [
+        "平台与运维",
+        "架构与技术负责人",
+        "产品与领域负责人",
+        "独立基准与验收"
+      ],
+      "locked_principles": [
+        "数据库回退不代表外部世界回退，恢复先隔离旧世代并核对实际作业。",
+        "未核实 Scope 不恢复授权；旧作业不能因为备份显示未完成而直接重跑。"
+      ],
+      "reopen_triggers": [
+        "负载或恢复试验未达标，证据规模和留存目标变化。",
+        "新增故障域、冗余或更高业务恢复要求。"
+      ],
+      "triggered_restrictions": [
+        "按已验证容量限流，不承诺未测得的吞吐与恢复时间。",
+        "恢复后未核实的 Scope 保持暂停，未知作业和费用责任继续保留。"
+      ],
+      "migration_direction": [
+        "按测量扩执行池和无状态接口，再配置经验证的冗余。",
+        "调整备份、对象与锚点恢复方案，复验后发布容量及恢复配置。"
+      ],
+      "required_closure_evidence": [
+        "目标环境、工作负载、留存和恢复目标确认。",
+        "容量、故障、备份恢复与外部作业对账试验。",
+        "实测结果、未达标项、部署配置及残余限制。"
+      ],
+      "status": "deferred",
+      "selected_option": null,
+      "responsible_person": null,
+      "validation": {
+        "status": "not_executed",
+        "evidence": null
+      },
+      "closure_evidence": null,
+      "closed_by": null,
+      "closed_at": null
+    },
+    {
+      "id": "D13",
+      "title": "跨 Run 自动事实复用是否及何时启用",
+      "related_adrs": [
+        "ADR11"
+      ],
+      "decision_scope": "自动跨 Run 选择并复用事实的启用条件；双侧运行固定关联及独立实测不延期，也不以复用减少必要检查。",
+      "defer_until": {
+        "milestone_context": "M3 或后续扩展中首次开放自动复用前",
+        "event_gates": [
+          "首次开放跨 Run 自动事实复用前"
+        ],
+        "rule": "只有收益或重复测量成本有证据，且源／目的权限、兼容性、时效及能力凭证均可验证时才进入启用决策；条件不满足或验证未完成则继续独立实测。"
+      },
+      "default_path": "跨 Run 自动事实复用默认关闭。联合验收只固定两侧独立实测的 Run、目标基线和明确结果引用。",
+      "temporary_path": "需要联合验收时分别运行两侧检查并固定 JointRunBinding；不能把另一侧通过标签或旧执行结果算作本次实测。",
+      "assumptions": [
+        "存在可量化的复用收益或重复测量成本证据，而非只因具备 FactReuseBinding 结构就开启。",
+        "能够核验源和目的 Scope 的权限、目标版本、环境、身份、数据、采集保证、时效和能力凭证。"
+      ],
+      "owner_roles": [
+        "证据模块责任角色",
+        "联合协调责任角色",
+        "独立安全验收责任角色"
+      ],
+      "locked_principles": [
+        "联合运行固定关联与两侧独立判定现在锁定。",
+        "事实复用不得复制或改写原 Observation，不得伪造本次 Attempt，派生结果继承源和目的权限。"
+      ],
+      "reopen_triggers": [
+        "重复测量成本或复用收益出现可核实证据，提出首次自动启用请求。",
+        "拟复用范围、版本、环境、身份、权限、时效或能力凭证发生变化。",
+        "复用兼容性、来源或成本评估出现异常。"
+      ],
+      "triggered_restrictions": [
+        "条件触发但未完成决策或验证时，自动复用继续关闭，两侧继续独立实测。",
+        "不能降低证据门槛、减少必要检查、放宽来源权限或把历史复用冒充本次执行。"
+      ],
+      "migration_direction": [
+        "保持原 Observation 归属，通过显式 FactReuseBinding 记录源 Run、目的 Run、兼容性、权限及时效依据。",
+        "分范围启用并保留关闭回退路径；报告区分独立实测和历史复用，固定报告不随策略变化。"
+      ],
+      "required_closure_evidence": [
+        "复用收益或重复测量成本的测量依据。",
+        "源／目的权限、兼容性、时效及能力凭证核验测试。",
+        "原 Observation、FactReuseBinding、报告区分与独立实测回退验证。"
+      ],
+      "status": "deferred",
+      "selected_option": null,
+      "responsible_person": null,
+      "validation": {
+        "status": "not_executed",
+        "evidence": null
+      },
+      "closure_evidence": null,
+      "closed_by": null,
+      "closed_at": null
+    }
+  ]
+}
+

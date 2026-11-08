@@ -1,0 +1,41 @@
+{
+  "artifact_version": "e1-stability/0.1.0-rc3",
+  "base_engine_API_version": "0.1.0-rc1",
+  "mappings": [
+    {
+      "baseline_context_path": "revision-baselines/security_engine/source.py",
+      "baseline_ref": {
+        "bytes": 4485,
+        "path": "security_engine/source.py",
+        "sha256": "7bb26dcde09ee03a4c2f5793bc4d2f27ba24cc08545944be4c16336bcccb098f"
+      },
+      "source_ref": {
+        "bytes": 4861,
+        "path": "engine_revisions/e1_stability_0_1_0_rc3/source.py",
+        "sha256": "a5e3693a420fd4e7c1d72ddcce7bc96d2ec3a1e812543d1d8a8cf0bf75d8bfa3"
+      },
+      "target_path": "security_engine/source.py"
+    },
+    {
+      "baseline_context_path": "revision-baselines/security_engine/frontends/javascript.py",
+      "baseline_ref": {
+        "bytes": 20542,
+        "path": "security_engine/frontends/javascript.py",
+        "sha256": "95bb82b2d8b027a05598a4c8be08ea86b67c9266ecff9bf8dd68333ed9af2988"
+      },
+      "source_ref": {
+        "bytes": 21560,
+        "path": "engine_revisions/e1_stability_0_1_0_rc3/javascript.py",
+        "sha256": "1a275125493baae6778faf5d1c2522c57735a12bb4c141108d7b8f2c68f898a0"
+      },
+      "target_path": "security_engine/frontends/javascript.py"
+    }
+  ],
+  "not_original_E0002_bytes": true,
+  "original_inventory_ref": {
+    "bytes": 162300,
+    "path": "规划/冻结计划/D59_E1_acceptance_inventory_v1.json",
+    "sha256": "d83037b4052eb9246f1070eeeabe8506271f4a784c3e50fb682495a150d5d0ae"
+  },
+  "schema": "e1-source-revision/1"
+}

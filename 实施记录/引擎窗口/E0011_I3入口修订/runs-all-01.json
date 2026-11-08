@@ -1,0 +1,13 @@
+{
+  "command": [
+    "C:\\Users\\hegua\\Documents\\ChatGPT\\测试\\env\\d2\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "-c",
+    "import sys,json\nfrom pathlib import Path\nsys.path.insert(0,'tests')\nfrom verification.security_engine_v2.e0011.frozen_projection import CandidateProjection\np=CandidateProjection(Path.cwd()).install()\nimport unittest\nloader=unittest.TestLoader();suite=unittest.TestSuite()\nfor name in ('e0011','e0010','e0008','e0007'):\n suite.addTests(loader.discover('tests/verification/security_engine_v2/'+name,top_level_dir='tests'))\nr=unittest.TextTestRunner(verbosity=2).run(suite)\nreport={'parent_composition_sha256':'5bf3f35269f9e1f1a875e934e498f1a58d7a5c2666e8b045ae15cd9d3d7323e9','author_bindings_sha256':p.author_sha256,'loaded':p.loaded,'module_count':len(p.loaded),'tests_run':r.testsRun,'failures':len(r.failures),'errors':len(r.errors),'native_runs':0,'lower_runs':0,'host_python':sys.version,'parse_gate_bypassed':False}\nassert not any(x['module'].startswith('security_engine.semantics.lowering') for x in p.loaded)\nwith Path('实施记录/引擎窗口/E0011_I3入口修订/准确源码轻量验证.json').open('x',encoding='utf-8')as f:json.dump(report,f,ensure_ascii=False,indent=2)\np.close()\nraise SystemExit(not r.wasSuccessful())\n"
+  ],
+  "timeout_seconds": 30,
+  "exit_code": 0,
+  "log": "unit-all-01.log"
+}

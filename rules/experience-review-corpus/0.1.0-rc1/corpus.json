@@ -1,0 +1,94 @@
+{
+  "cases": [
+    {
+      "expected": "candidate",
+      "id": "P01_DJANGO_POST_WITH_OPEN",
+      "path": "review_cases/p01_django_post_with_open.py",
+      "source": "def save_example(request):\n    content = request.POST.get(\"example\")\n    with open(\"generated_example.py\", \"w\", encoding=\"utf-8\") as stream:\n        stream.write(content)\n",
+      "why": "Django形态参数字段到同函数写入句柄，目的为固定.py；仅条件性源码写入候选。"
+    },
+    {
+      "expected": "candidate",
+      "id": "P02_DJANGO_GET_HANDLE_APPEND",
+      "path": "review_cases/p02_django_get_handle_append.py",
+      "source": "def append_example(request):\n    content = request.GET[\"example\"]\n    stream = open(\"generated_example.pyw\", \"a\", encoding=\"utf-8\")\n    stream.write(content)\n    stream.close()\n",
+      "why": "GET字段经局部变量到显式追加句柄；.pyw同属本规则源码后缀，缺实际权限与用途。"
+    },
+    {
+      "expected": "candidate",
+      "id": "P03_FLASK_FORM_PATH_WRITE",
+      "path": "review_cases/p03_flask_form_path_write.py",
+      "source": "from flask import request\nfrom pathlib import Path\n\ndef save_example():\n    content = request.form.get(\"example\")\n    destination = Path(\"generated_example.py\")\n    destination.write_text(content, encoding=\"utf-8\")\n",
+      "why": "明确Flask来源和Path构造对象，固定代码文件写入；不能推导后续加载或执行。"
+    },
+    {
+      "expected": "no_candidate",
+      "id": "N01_CONSTANT_WRITTEN_NOT_REQUEST",
+      "path": "review_cases/n01_constant_written_not_request.py",
+      "source": "def save_template(request):\n    submitted = request.POST.get(\"example\")\n    with open(\"generated_example.py\", \"w\", encoding=\"utf-8\") as stream:\n        stream.write(\"# fixed template\\n\")\n    return submitted\n",
+      "why": "请求字段存在，但写入参数是常量；同函数同时出现source/sink不构成数据流。"
+    },
+    {
+      "expected": "no_candidate",
+      "id": "N02_REQUEST_TO_ORDINARY_DATA_FILE",
+      "path": "review_cases/n02_request_to_ordinary_data_file.py",
+      "source": "from flask import request\nfrom pathlib import Path\n\ndef save_note():\n    content = request.args.get(\"note\")\n    Path(\"review_note.txt\").write_text(content, encoding=\"utf-8\")\n",
+      "why": "请求数据写普通.txt不在当前源码完整性规则适用域，不据此声明整体安全。"
+    },
+    {
+      "expected": "no_candidate",
+      "id": "N03_CODE_FILE_READ_ONLY",
+      "path": "review_cases/n03_code_file_read_only.py",
+      "source": "def read_example(request):\n    submitted = request.POST.get(\"example\")\n    with open(\"generated_example.py\", \"r\", encoding=\"utf-8\") as stream:\n        current = stream.read()\n    return current, submitted\n",
+      "why": "固定.py以只读模式打开且只有read；不能把代码路径和请求字段的共现当写入。"
+    },
+    {
+      "expected": "no_candidate",
+      "id": "N04_LOCAL_OPEN_IS_NOT_FILE_OPEN",
+      "path": "review_cases/n04_local_open_is_not_file_open.py",
+      "source": "class Buffer:\n    def write(self, content):\n        self.content = content\n\ndef save_buffer(request):\n    def open(name, mode):\n        return Buffer()\n    content = request.POST.get(\"example\")\n    destination = open(\"generated_example.py\", \"w\")\n    destination.write(content)\n    return destination\n",
+      "why": "函数局部open遮蔽内置open，实际是内存对象；缺真实文件sink不能补成候选。"
+    },
+    {
+      "expected": "no_candidate",
+      "id": "N05_LOCAL_REQUEST_IS_NOT_FLASK_INPUT",
+      "path": "review_cases/n05_local_request_is_not_flask_input.py",
+      "source": "from flask import request\nfrom pathlib import Path\n\nclass LocalExample:\n    args = {\"example\": \"# fixed local template\\n\"}\n\ndef save_local():\n    request = LocalExample()\n    content = request.args.get(\"example\")\n    Path(\"generated_example.py\").write_text(content, encoding=\"utf-8\")\n",
+      "why": "局部request重绑定到常量示例对象，不是导入的Flask请求；名称相同不证明source。"
+    },
+    {
+      "expected": "gap",
+      "id": "G01_DYNAMIC_OUTPUT_PATH",
+      "path": "review_cases/g01_dynamic_output_path.py",
+      "source": "from flask import request\n\ndef save_example():\n    destination = request.form.get(\"destination\")\n    content = request.form.get(\"example\")\n    with open(destination, \"w\", encoding=\"utf-8\") as stream:\n        stream.write(content)\n",
+      "why": "目的路径动态，不能证明是.py/.pyw；保留路径角色未知，不报确定代码写入或安全。"
+    },
+    {
+      "expected": "gap",
+      "id": "G02_CROSS_FUNCTION_VALUE",
+      "path": "review_cases/g02_cross_function_value.py",
+      "source": "from flask import request\n\ndef store_text(content):\n    with open(\"generated_example.py\", \"w\", encoding=\"utf-8\") as stream:\n        stream.write(content)\n\ndef save_example():\n    store_text(request.form.get(\"example\"))\n",
+      "why": "请求到写入跨函数参数传递；当前局部规则未闭合此关系，应记录缺口，不猜参数来源。"
+    },
+    {
+      "expected": "gap",
+      "id": "G03_UNKNOWN_WRITER_FACTORY",
+      "path": "review_cases/g03_unknown_writer_factory.py",
+      "source": "from flask import request\n\ndef save_example(writer_factory):\n    writer = writer_factory(\"generated_example.py\")\n    writer.write(request.form.get(\"example\"))\n",
+      "why": "未知工厂所产writer可能是文件也可能是缓冲；缺接收者模型，不凭write名称补sink。"
+    },
+    {
+      "expected": "gap",
+      "id": "G04_HIGHER_ORDER_CALLBACK",
+      "path": "review_cases/g04_higher_order_callback.py",
+      "source": "from flask import request\nfrom pathlib import Path\n\ndef save_example():\n    consumers = [lambda content: Path(\"generated_example.py\").write_text(content)]\n    consumers[0](request.args.get(\"example\"))\n",
+      "why": "高阶回调将来源与写入拆开；没有回调/闭包传播模型时须保留关系缺口。"
+    }
+  ],
+  "expected_meaning": "Static conditional candidate / no such candidate / explicit coverage gap; not vulnerability truth.",
+  "id": "source-write-review/0.1.0-rc1",
+  "independent_external": false,
+  "origin": "separately_authored_review_cases_not_external_holdout",
+  "schema": "experience-review-corpus/1",
+  "source_execution": false
+}

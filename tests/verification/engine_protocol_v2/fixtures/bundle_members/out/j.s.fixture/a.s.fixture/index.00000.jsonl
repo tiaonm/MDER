@@ -1,0 +1,2 @@
+{"dependency_refs":[{"bytes":6,"content_id":"c.s.fixture","project_id":"p.fixture","protocol_version":"1.0.0-rc1","schema":"se.content_ref/1","sha256":"9e26bf369911c45c243c684147b23fc9e1dcfcf257d299a1c632016a6fcd33f4","snapshot_id":"s.fixture","workspace_id":"w.fixture"}],"key":"sample.py","kind":"file","node_ids":["n.file","n.module"]}
+{"dependency_refs":[],"key":"x","kind":"symbol","node_ids":["n.symbol"]}

@@ -1,0 +1,47 @@
+{
+  "identity": "e-development-mechanisms/0.2.3-rc1",
+  "rule_canonical_sha256": "bfd4e31e5fe2c7ce1f306b7987d89a4e91d66af8d8a2301298c640de4c20644e",
+  "model_canonical_sha256": "93043a61f4ca57a27f60bad8b24ad737c8b9a2c8a8e2a708ae69093625783527",
+  "production_members_sha256": "115848069ef3088fcae91e52f7ca782d70799c623794b7773446186a27cc778f",
+  "production_binding_schema": "e0015-production-member-binding/1",
+  "material_counts": [
+    {
+      "language": "python",
+      "files": 4,
+      "bytes": 3812,
+      "cases": 4,
+      "positive": 1,
+      "normal": 1,
+      "unsupported_guard": 2
+    },
+    {
+      "language": "javascript",
+      "files": 28,
+      "bytes": 10185,
+      "cases": 8,
+      "positive": 3,
+      "normal": 2,
+      "unsupported_guard": 3
+    }
+  ],
+  "native_materials": {
+    "path": "交付文档/引擎窗口/E0015_真实求值链修订/native-materials.json",
+    "bytes": 30117,
+    "sha256": "649441c4b7d18c4bd08fe895132ea8112b90fde1976cba8fbbc1461e10ff2f2b"
+  },
+  "native_expectation_notes": {
+    "path": "交付文档/引擎窗口/E0015_真实求值链修订/native-expectation-notes.json",
+    "bytes": 3,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "rules": {
+    "path": "交付文档/引擎窗口/E0015_真实求值链修订/rule_pack.json",
+    "bytes": 2402,
+    "sha256": "8721e6bafb5f92c10bbd43d4d00e70dacf3713988f7bac04cfd893a017f39705"
+  },
+  "models": {
+    "path": "交付文档/引擎窗口/E0015_真实求值链修订/model_pack.json",
+    "bytes": 28580,
+    "sha256": "f8bc0887a12f2c88e69becb8a01cf5e046d48f32f29a9c409da216627b38e398"
+  }
+}

@@ -1,0 +1,10 @@
+schema: startup/v1
+profile: d3-local-windows-v1
+recipe:
+  interpreter: C:\Users\hegua\AppData\Local\Programs\Python\Python312\python.exe
+  script_path: C:\Users\hegua\Documents\ChatGPT\测试\targets\d3_http\server.py
+  script_sha256: 4cf07e45aa92743bdc3952fbcc89c08054ead7aed4b4878bda70b74f9d292552
+  cwd: C:\Users\hegua\Documents\ChatGPT\测试\targets\d3_http
+  host: 127.0.0.1
+  port: 18761
+  target_ref: ba475378-8382-4052-b1bb-6be20974eb6d

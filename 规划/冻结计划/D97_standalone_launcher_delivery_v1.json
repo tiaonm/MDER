@@ -1,0 +1,34 @@
+{
+  "schema": "d97-standalone-delivery/1",
+  "self_excluded": true,
+  "core_ref": {
+    "path": "规划/冻结计划/D97_standalone_launcher_core_v1.json",
+    "bytes": 19146,
+    "sha256": "a53cad1d3e5d22bd49d51b5e0eb7593cc20585a85fcf1e145806859f5a04e4d3"
+  },
+  "entry_ref": {
+    "path": "Run-D90-Standalone.cmd",
+    "bytes": 589,
+    "sha256": "77fb3f5f0822d988d324935f176d438fdcc79b4f522f053788418e016a154355"
+  },
+  "report_refs": [
+    {
+      "path": "实施记录/D97_验收记录.md",
+      "bytes": 3859,
+      "sha256": "cc2b57308976801b30f2ec21db02b7abb32f87374f83c54a94da9de310ad3b9a"
+    },
+    {
+      "path": "交付文档/D97_独立启动器与下一步.md",
+      "bytes": 2136,
+      "sha256": "6860fbf17fc5a3d80027a3c788cf08d7233256db72d4f2cb1def5ea23c8f7f90"
+    },
+    {
+      "path": "实施记录/D97_任务卡.md",
+      "bytes": 1993,
+      "sha256": "4958fefc93654d0bb9e19dad121277973ae87e035c0f1c8f7699376e814b3952"
+    }
+  ],
+  "native_execution_not_performed": true,
+  "launcher40_passed": true,
+  "original_d90_author_SHA256": "2c1f630a6e125da37435586a98c95f81239b8282598dbdb8e53162357d0ebb50"
+}

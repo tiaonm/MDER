@@ -1,0 +1,19 @@
+[
+  {
+    "id": "python-conditional-driver-try-lambda-format",
+    "required_gaps": [
+      "initialization_unproven",
+      "independent_conditions_not_exclusive",
+      "try_success_required"
+    ],
+    "not_a_comparator_change": true
+  },
+  {
+    "id": "python-try-unbound-path",
+    "required_gaps": [
+      "initialization_unproven",
+      "try_success_required"
+    ],
+    "not_a_comparator_change": true
+  }
+]

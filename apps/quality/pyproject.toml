@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quality-platform"
+version = "0.4.0rc5"
+description = "Controlled execution and observation baseline"
+requires-python = ">=3.12,<3.13"
+dependencies = ["PyYAML==6.0.3", "psutil==5.9.8", "fastapi==0.122.0", "cryptography==48.0.1", "psycopg[binary]==3.3.6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+quality_platform = ["templates/*.md"]

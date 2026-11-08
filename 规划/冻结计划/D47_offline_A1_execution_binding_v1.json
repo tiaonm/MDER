@@ -1,0 +1,63 @@
+{
+  "A2_gate_open": false,
+  "acceptance_passed": false,
+  "adjudication": {
+    "bytes": 1634,
+    "path": "runtime/d47/acceptance/offline-A1-20261031-v1/adjudication.json",
+    "sha256": "4fb3238cdf45a2209d4146fc2205f7e55141cc3643b55b6afb1c9000a89849c0"
+  },
+  "admission_intent": {
+    "bytes": 249,
+    "path": "runtime/d46/acceptance-intent.json",
+    "sha256": "f2a3be3ed5e3c674ae66d4a864be40a3db84f92c06b97d3bbe8c93d028412d35"
+  },
+  "approved_D46_input_sha256": "d3c14f5939f59ce5b3cf3d052dd3b4fec0cdba32b3a0498dfc8bdaddf792aa6b",
+  "authorizes_additional_execution": false,
+  "cleanup": {
+    "bytes": 220,
+    "path": "runtime/d46/acceptance/a1-27228aeb7e044610bdf4a26d5878fd81/cleanup.json",
+    "sha256": "9a8c94fda5a3a31df4c37c824766e42cec303d1531d85a2285c98690f2cd1ba3"
+  },
+  "execution_scope": {
+    "bytes": 660,
+    "path": "runtime/d47/acceptance/offline-A1-20261031-v1/scope.json",
+    "sha256": "1a8cceca4fbcd31c40267e7f00d8dde127d2258b3aed0eb65039d0ecb6225293"
+  },
+  "native_originals": [
+    {
+      "bytes": 188,
+      "path": "runtime/d46/acceptance/a1-27228aeb7e044610bdf4a26d5878fd81/native-stdout.json",
+      "sha256": "f5e7874e844be0f11168404ae8f3c4c54c8d522b0f5dd8294ff6b2e50e6df232"
+    },
+    {
+      "bytes": 87,
+      "path": "runtime/d46/acceptance/a1-27228aeb7e044610bdf4a26d5878fd81/native-stderr.log",
+      "sha256": "9d6fb7764a99442f35f064dc17431d6dc88aa66e8f18be9efa6055e23eebb2cd"
+    }
+  ],
+  "new_method_revision_and_budget_confirmation_required": true,
+  "owner_invocation": {
+    "bytes": 346,
+    "path": "runtime/d47/acceptance/offline-A1-20261031-v1/owner-invocation.json",
+    "sha256": "503118bb511c336805cbf34616e6ff2f5f35f60f49ce86196979ce7ecb0989bc"
+  },
+  "private_internal_not_customer_export": true,
+  "raw_inner_observation": {
+    "bytes": 9877,
+    "path": "runtime/d46/acceptance/a1-27228aeb7e044610bdf4a26d5878fd81/inner-observation.json",
+    "sha256": "8505fc9cd4e0c175ad75cd0f8e784ebb9c08ef18a02aefa85a1d96c4135db6b8"
+  },
+  "raw_owner_passed_true_not_rewritten": true,
+  "raw_owner_result": {
+    "bytes": 270,
+    "path": "runtime/d46/acceptance/a1-27228aeb7e044610bdf4a26d5878fd81/result.json",
+    "sha256": "c38060f9d3b74bb9e4ee6bd9603dc8c2f436c5e9055594ecb7f0c4691e8e0235"
+  },
+  "schema": "d47-offline-A1-execution-binding/v1",
+  "source_version": "0.25.0rc2",
+  "summary": {
+    "bytes": 2615,
+    "path": "runtime/d47/acceptance/offline-A1-20261031-v1/summary.json",
+    "sha256": "d856db8dec90efefb7c7dfeadc2e61bcd42ecfbe6ce0fec6e32544fec5376726"
+  }
+}

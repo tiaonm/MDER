@@ -1,0 +1,1037 @@
+{
+  "schema_file": "结论与授权.schema.json",
+  "schema_dialect": "https://json-schema.org/draft/2020-12/schema",
+  "scope": "structural_examples_only",
+  "notice": "全部数据与 ID 为合成样例。expected 是结构预期；运行期验证在全部案例中均未执行。伪造合法 ID 与逆序时间案例特意展示结构契约边界。",
+  "cases": [
+    {
+      "case_id": "valid_evidence_requirement",
+      "description": "按具体 SQL 注入检查设置对照与重复要求；不构成全系统统一阈值。",
+      "expected_structure_valid": true,
+      "runtime_validation": "not_executed",
+      "runtime_required": true,
+      "runtime_notes": [
+        "引用存在、来源与门禁真实性、权限和适用性仍需运行期核验。"
+      ],
+      "record": {
+        "record_kind": "EvidenceRequirement",
+        "requirement_id": "evidence-requirement:sqli:1",
+        "revision": 1,
+        "check_definition_ref": {
+          "id": "check:sqli:boolean",
+          "revision": 1,
+          "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "evidence_roles": [
+          {
+            "role_id": "baseline",
+            "accepted_evidence_kinds": [
+              "http_exchange"
+            ],
+            "minimum_items": 1
+          },
+          {
+            "role_id": "probe",
+            "accepted_evidence_kinds": [
+              "http_exchange"
+            ],
+            "minimum_items": 1
+          },
+          {
+            "role_id": "negative_control",
+            "accepted_evidence_kinds": [
+              "http_exchange"
+            ],
+            "minimum_items": 1
+          }
+        ],
+        "control_policy": {
+          "mode": "required",
+          "control_role_ids": [
+            "baseline",
+            "negative_control"
+          ],
+          "comparison_rule_ref": {
+            "id": "comparison:sqli:boolean",
+            "revision": 1,
+            "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "repetition_policy": {
+          "mode": "repeated_observations",
+          "minimum_valid_trials": 2,
+          "valid_trial_rule_ref": {
+            "id": "trial:sqli:stable-target",
+            "revision": 1,
+            "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "source_independence_policy": {
+          "mode": "rule_defined",
+          "independence_rule_ref": {
+            "id": "independence:sqli:root-aware",
+            "revision": 1,
+            "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "freshness_policy_ref": {
+          "id": "freshness:target-snapshot",
+          "revision": 1,
+          "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "reproduction_envelope_policy_ref": {
+          "id": "reproduction:http:sanitized",
+          "revision": 1,
+          "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "forbidden_standalone_signals": [
+          "scanner_title",
+          "single_http_500"
+        ]
+      }
+    },
+    {
+      "case_id": "valid_security_verified",
+      "description": "满足正式 verified 的结构前提，所有 ID 仅为合成引用。",
+      "expected_structure_valid": true,
+      "runtime_validation": "not_executed",
+      "runtime_required": true,
+      "runtime_notes": [
+        "引用存在、来源与门禁真实性、权限和适用性仍需运行期核验。"
+      ],
+      "record": {
+        "record_kind": "EvaluationPublication",
+        "publication_id": "publication:001",
+        "evaluation_id": "evaluation:001",
+        "revision": 1,
+        "domain": "security",
+        "verdict": "verified",
+        "evidence_set_id": "evidence-set:001",
+        "sufficiency_assessment_id": "sufficiency:001",
+        "sufficiency_status": "satisfied",
+        "gate_decision_id": "gate-decision:001",
+        "provenance_ref": "provenance:001",
+        "capability_attestation_id": "attestation:001",
+        "candidate_evaluation_ref": "candidate:001",
+        "candidate_raw_output_ref": "artifact:candidate:001"
+      }
+    },
+    {
+      "case_id": "valid_quality_pass",
+      "description": "质量 pass 使用质量枚举与充分性前提。",
+      "expected_structure_valid": true,
+      "runtime_validation": "not_executed",
+      "runtime_required": true,
+      "runtime_notes": [
+        "引用存在、来源与门禁真实性、权限和适用性仍需运行期核验。"
+      ],
+      "record": {
+        "record_kind": "EvaluationPublication",
+        "publication_id": "publication:001",
+        "evaluation_id": "evaluation:001",
+        "revision": 1,
+        "domain": "quality",
+        "verdict": "pass",
+        "evidence_set_id": "evidence-set:001",
+        "sufficiency_assessment_id": "sufficiency:001",
+        "sufficiency_status": "satisfied",
+        "gate_decision_id": "gate-decision:001",
+        "provenance_ref": "provenance:001",
+        "capability_attestation_id": "attestation:001",
+        "candidate_evaluation_ref": "candidate:001",
+        "candidate_raw_output_ref": "artifact:candidate:001"
+      }
+    },
+    {
+      "case_id": "valid_control_effective",
+      "description": "控制 effective 使用控制枚举与充分性前提。",
+      "expected_structure_valid": true,
+      "runtime_validation": "not_executed",
+      "runtime_required": true,
+      "runtime_notes": [
+        "引用存在、来源与门禁真实性、权限和适用性仍需运行期核验。"
+      ],
+      "record": {
+        "record_kind": "EvaluationPublication",
+        "publication_id": "publication:001",
+        "evaluation_id": "evaluation:001",
+        "revision": 1,
+        "domain": "control",
+        "verdict": "effective",
+        "evidence_set_id": "evidence-set:001",
+        "sufficiency_assessment_id": "sufficiency:001",
+        "sufficiency_status": "satisfied",
+        "gate_decision_id": "gate-decision:001",
+        "provenance_ref": "provenance:001",
+        "capability_attestation_id": "attestation:001",
+        "candidate_evaluation_ref": "candidate:001",
+        "candidate_raw_output_ref": "artifact:candidate:001"
+      }
+    },
+    {
+      "case_id": "valid_security_potential",
+      "description": "证据不足保留 potential，候选原输出通过 artifact 引用保留。",
+      "expected_structure_valid": true,
+      "runtime_validation": "not_executed",
+      "runtime_required": true,
+      "runtime_notes": [
+        "引用存在、来源与门禁真实性、权限和适用性仍需运行期核验。"
+      ],
+      "record": {
+        "record_kind": "EvaluationPublication",
+        "publication_id": "publication:001",
+        "evaluation_id": "evaluation:001",
+        "revision": 1,
+        "domain": "security",
+        "verdict": "potential",
+        "evidence_set_id": "evidence-set:001",
+        "sufficiency_assessment_id": "sufficiency:001",
+        "sufficiency_status": "insufficient",
+        "gate_decision_id": "gate-decision:001",
+        "provenance_ref": "provenance:001",
+        "candidate_evaluation_ref": "candidate:001",
+        "candidate_raw_output_ref": "artifact:candidate:001"
+      }
+    },
+    {
+      "case_id": "valid_control_insufficient",
+      "description": "控制证据不足使用规范 insufficient_evidence 枚举。",
+      "expected_structure_valid": true,
+      "runtime_validation": "not_executed",
+      "runtime_required": true,
+      "runtime_notes": [
+        "引用存在、来源与门禁真实性、权限和适用性仍需运行期核验。"
+      ],
+      "record": {
+        "record_kind": "EvaluationPublication",
+        "publication_id": "publication:001",
+        "evaluation_id": "evaluation:001",
+        "revision": 1,
+        "domain": "control",
+        "verdict": "insufficient_evidence",
+        "evidence_set_id": "evidence-set:001",
+        "sufficiency_assessment_id": "sufficiency:001",
+        "sufficiency_status": "insufficient",
+        "gate_decision_id": "gate-decision:001",
+        "provenance_ref": "provenance:001",
+        "candidate_evaluation_ref": "candidate:001",
+        "candidate_raw_output_ref": "artifact:candidate:001"
+      }
+    },
+    {
+      "case_id": "invalid_verified_without_gate",
+      "description": "verified 缺少必需的门禁决策引用。",
+      "expected_structure_valid": false,
+      "runtime_validation": "not_executed",
+      "runtime_required": true,
+      "runtime_notes": [
+        "引用存在、来源与门禁真实性、权限和适用性仍需运行期核验。"
+      ],
+      "record": {
+        "record_kind": "EvaluationPublication",
+        "publication_id": "publication:001",
+        "evaluation_id": "evaluation:001",
+        "revision": 1,
+        "domain": "security",
+        "verdict": "verified",
+        "evidence_set_id": "evidence-set:001",
+        "sufficiency_assessment_id": "sufficiency:001",
+        "sufficiency_status": "satisfied",
+        "provenance_ref": "provenance:001",
+        "capability_attestation_id": "attestation:001",
+        "candidate_evaluation_ref": "candidate:001",
+        "candidate_raw_output_ref": "artifact:candidate:001"
+      }
+    },
+    {
+      "case_id": "invalid_verified_with_insufficient_evidence",
+      "description": "verified 不允许证据充分性不足。",
+      "expected_structure_valid": false,
+      "runtime_validation": "not_executed",
+      "runtime_required": true,
+      "runtime_notes": [
+        "引用存在、来源与门禁真实性、权限和适用性仍需运行期核验。"
+      ],
+      "record": {
+        "record_kind": "EvaluationPublication",
+        "publication_id": "publication:001",
+        "evaluation_id": "evaluation:001",
+        "revision": 1,
+        "domain": "security",
+        "verdict": "verified",
+        "evidence_set_id": "evidence-set:001",
+        "sufficiency_assessment_id": "sufficiency:001",
+        "sufficiency_status": "insufficient",
+        "gate_decision_id": "gate-decision:001",
+        "provenance_ref": "provenance:001",
+        "capability_attestation_id": "attestation:001",
+        "candidate_evaluation_ref": "candidate:001",
+        "candidate_raw_output_ref": "artifact:candidate:001"
+      }
+    },
+    {
+      "case_id": "invalid_verified_without_attestation",
+      "description": "verified 缺少能力验收引用。",
+      "expected_structure_valid": false,
+      "runtime_validation": "not_executed",
+      "runtime_required": true,
+      "runtime_notes": [
+        "引用存在、来源与门禁真实性、权限和适用性仍需运行期核验。"
+      ],
+      "record": {
+        "record_kind": "EvaluationPublication",
+        "publication_id": "publication:001",
+        "evaluation_id": "evaluation:001",
+        "revision": 1,
+        "domain": "security",
+        "verdict": "verified",
+        "evidence_set_id": "evidence-set:001",
+        "sufficiency_assessment_id": "sufficiency:001",
+        "sufficiency_status": "satisfied",
+        "gate_decision_id": "gate-decision:001",
+        "provenance_ref": "provenance:001",
+        "candidate_evaluation_ref": "candidate:001",
+        "candidate_raw_output_ref": "artifact:candidate:001"
+      }
+    },
+    {
+      "case_id": "invalid_cross_domain_verdict",
+      "description": "security 不能使用 quality 的 pass 枚举。",
+      "expected_structure_valid": false,
+      "runtime_validation": "not_executed",
+      "runtime_required": true,
+      "runtime_notes": [
+        "引用存在、来源与门禁真实性、权限和适用性仍需运行期核验。"
+      ],
+      "record": {
+        "record_kind": "EvaluationPublication",
+        "publication_id": "publication:001",
+        "evaluation_id": "evaluation:001",
+        "revision": 1,
+        "domain": "security",
+        "verdict": "pass",
+        "evidence_set_id": "evidence-set:001",
+        "sufficiency_assessment_id": "sufficiency:001",
+        "sufficiency_status": "satisfied",
+        "gate_decision_id": "gate-decision:001",
+        "provenance_ref": "provenance:001",
+        "capability_attestation_id": "attestation:001",
+        "candidate_evaluation_ref": "candidate:001",
+        "candidate_raw_output_ref": "artifact:candidate:001"
+      }
+    },
+    {
+      "case_id": "invalid_domain",
+      "description": "未知 domain 不符合三类专业边界。",
+      "expected_structure_valid": false,
+      "runtime_validation": "not_executed",
+      "runtime_required": true,
+      "runtime_notes": [
+        "引用存在、来源与门禁真实性、权限和适用性仍需运行期核验。"
+      ],
+      "record": {
+        "record_kind": "EvaluationPublication",
+        "publication_id": "publication:001",
+        "evaluation_id": "evaluation:001",
+        "revision": 1,
+        "domain": "generic",
+        "verdict": "verified",
+        "evidence_set_id": "evidence-set:001",
+        "sufficiency_assessment_id": "sufficiency:001",
+        "sufficiency_status": "satisfied",
+        "gate_decision_id": "gate-decision:001",
+        "provenance_ref": "provenance:001",
+        "capability_attestation_id": "attestation:001",
+        "candidate_evaluation_ref": "candidate:001",
+        "candidate_raw_output_ref": "artifact:candidate:001"
+      }
+    },
+    {
+      "case_id": "invalid_noncanonical_verdict",
+      "description": "不得为证据不足自造安全判定状态。",
+      "expected_structure_valid": false,
+      "runtime_validation": "not_executed",
+      "runtime_required": true,
+      "runtime_notes": [
+        "引用存在、来源与门禁真实性、权限和适用性仍需运行期核验。"
+      ],
+      "record": {
+        "record_kind": "EvaluationPublication",
+        "publication_id": "publication:001",
+        "evaluation_id": "evaluation:001",
+        "revision": 1,
+        "domain": "security",
+        "verdict": "verified_but_untrusted",
+        "evidence_set_id": "evidence-set:001",
+        "sufficiency_assessment_id": "sufficiency:001",
+        "sufficiency_status": "satisfied",
+        "gate_decision_id": "gate-decision:001",
+        "provenance_ref": "provenance:001",
+        "capability_attestation_id": "attestation:001",
+        "candidate_evaluation_ref": "candidate:001",
+        "candidate_raw_output_ref": "artifact:candidate:001"
+      }
+    },
+    {
+      "case_id": "forged_gate_id_structure_only",
+      "description": "伪造但格式合法的 gate ID 可以通过结构；必须由运行门禁拒绝未受信引用。",
+      "expected_structure_valid": true,
+      "runtime_validation": "not_executed",
+      "runtime_required": true,
+      "runtime_notes": [
+        "本案例明确为伪造引用；结构通过不能证明可信门禁存在或批准。",
+        "必须核验可信门禁签发/权限/记录存在/绑定及证据准入，运行期未执行。"
+      ],
+      "record": {
+        "record_kind": "EvaluationPublication",
+        "publication_id": "publication:001",
+        "evaluation_id": "evaluation:001",
+        "revision": 1,
+        "domain": "security",
+        "verdict": "verified",
+        "evidence_set_id": "evidence-set:001",
+        "sufficiency_assessment_id": "sufficiency:001",
+        "sufficiency_status": "satisfied",
+        "gate_decision_id": "gate-decision:forged-but-well-shaped",
+        "provenance_ref": "provenance:001",
+        "capability_attestation_id": "attestation:001",
+        "candidate_evaluation_ref": "candidate:001",
+        "candidate_raw_output_ref": "artifact:candidate:001"
+      }
+    },
+    {
+      "case_id": "valid_capability_claims",
+      "description": "只测试 claims 字段；不包含或验证真实签名。",
+      "expected_structure_valid": true,
+      "runtime_validation": "not_executed",
+      "runtime_required": true,
+      "runtime_notes": [
+        "引用存在、来源与门禁真实性、权限和适用性仍需运行期核验。"
+      ],
+      "record": {
+        "record_kind": "CapabilityTokenClaims",
+        "token_id": "token:001",
+        "issuer": "issuer:control-gateway",
+        "audience": [
+          "supervisor:pool-1",
+          "proxy:pool-1"
+        ],
+        "workspace_id": "workspace:001",
+        "scope_id": "scope:001",
+        "attempt_id": "attempt:001",
+        "grant_id": "grant:001",
+        "manifest_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "proxy_policy_binding_id": "proxy-binding:001",
+        "control_generation": 7,
+        "not_before": "2026-10-21T01:00:00Z",
+        "expires_at": "2026-10-21T01:05:00Z",
+        "quota_ref": "quota:001",
+        "confirmation_key_ref": "key:001"
+      }
+    },
+    {
+      "case_id": "reversed_token_time_runtime_required",
+      "description": "格式合法但 expires_at 早于 not_before；结构不能比较时间。",
+      "expected_structure_valid": true,
+      "runtime_validation": "not_executed",
+      "runtime_required": true,
+      "runtime_notes": [
+        "运行期必须拒绝逆序时间窗口并核对当前时间、签名、受众、确认密钥和控制世代。"
+      ],
+      "record": {
+        "record_kind": "CapabilityTokenClaims",
+        "token_id": "token:001",
+        "issuer": "issuer:control-gateway",
+        "audience": [
+          "supervisor:pool-1",
+          "proxy:pool-1"
+        ],
+        "workspace_id": "workspace:001",
+        "scope_id": "scope:001",
+        "attempt_id": "attempt:001",
+        "grant_id": "grant:001",
+        "manifest_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "proxy_policy_binding_id": "proxy-binding:001",
+        "control_generation": 7,
+        "not_before": "2026-10-21T01:00:00Z",
+        "expires_at": "2026-10-21T00:59:00Z",
+        "quota_ref": "quota:001",
+        "confirmation_key_ref": "key:001"
+      }
+    },
+    {
+      "case_id": "invalid_claims_missing_confirmation_key",
+      "description": "缺少确认密钥绑定。",
+      "expected_structure_valid": false,
+      "runtime_validation": "not_executed",
+      "runtime_required": true,
+      "runtime_notes": [
+        "引用存在、来源与门禁真实性、权限和适用性仍需运行期核验。"
+      ],
+      "record": {
+        "record_kind": "CapabilityTokenClaims",
+        "token_id": "token:001",
+        "issuer": "issuer:control-gateway",
+        "audience": [
+          "supervisor:pool-1",
+          "proxy:pool-1"
+        ],
+        "workspace_id": "workspace:001",
+        "scope_id": "scope:001",
+        "attempt_id": "attempt:001",
+        "grant_id": "grant:001",
+        "manifest_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "proxy_policy_binding_id": "proxy-binding:001",
+        "control_generation": 7,
+        "not_before": "2026-10-21T01:00:00Z",
+        "expires_at": "2026-10-21T01:05:00Z",
+        "quota_ref": "quota:001"
+      }
+    },
+    {
+      "case_id": "valid_budget_reserved",
+      "description": "预留结构具备幂等键和所有示例适用账户；账户全集与事务仍由账本验证。",
+      "expected_structure_valid": true,
+      "runtime_validation": "not_executed",
+      "runtime_required": true,
+      "runtime_notes": [
+        "引用存在、来源与门禁真实性、权限和适用性仍需运行期核验。"
+      ],
+      "record": {
+        "record_kind": "BudgetReservation",
+        "reservation_id": "reservation:001",
+        "request_idempotency_key": "reserve:attempt:001:cpu:1",
+        "applicable_account_refs": [
+          {
+            "account_id": "account:workspace:cpu",
+            "level": "workspace"
+          },
+          {
+            "account_id": "account:scope:cpu",
+            "level": "scope"
+          },
+          {
+            "account_id": "account:assessment:cpu",
+            "level": "assessment"
+          },
+          {
+            "account_id": "account:run:cpu",
+            "level": "run"
+          },
+          {
+            "account_id": "account:task:cpu",
+            "level": "task"
+          }
+        ],
+        "unit": {
+          "dimension": "cpu_milliseconds"
+        },
+        "amount": 20000,
+        "grant_id": "grant:001",
+        "attempt_id": "attempt:001",
+        "expires_at": "2026-10-21T01:10:00Z",
+        "status": "reserved"
+      }
+    },
+    {
+      "case_id": "valid_budget_released_unstarted",
+      "description": "已确认未启动的释放依据结构。",
+      "expected_structure_valid": true,
+      "runtime_validation": "not_executed",
+      "runtime_required": true,
+      "runtime_notes": [
+        "引用存在、来源与门禁真实性、权限和适用性仍需运行期核验。"
+      ],
+      "record": {
+        "record_kind": "BudgetReservation",
+        "reservation_id": "reservation:001",
+        "request_idempotency_key": "reserve:attempt:001:cpu:1",
+        "applicable_account_refs": [
+          {
+            "account_id": "account:workspace:cpu",
+            "level": "workspace"
+          },
+          {
+            "account_id": "account:scope:cpu",
+            "level": "scope"
+          },
+          {
+            "account_id": "account:assessment:cpu",
+            "level": "assessment"
+          },
+          {
+            "account_id": "account:run:cpu",
+            "level": "run"
+          },
+          {
+            "account_id": "account:task:cpu",
+            "level": "task"
+          }
+        ],
+        "unit": {
+          "dimension": "cpu_milliseconds"
+        },
+        "amount": 20000,
+        "grant_id": "grant:001",
+        "attempt_id": "attempt:001",
+        "expires_at": "2026-10-21T01:10:00Z",
+        "status": "released",
+        "release_basis": {
+          "kind": "not_started_confirmed",
+          "confirmation_ref": "startup-confirmation:001",
+          "gate_decision_id": "gate-decision:budget:001",
+          "confirmed_at": "2026-10-21T01:02:00Z"
+        }
+      }
+    },
+    {
+      "case_id": "valid_budget_released_settled",
+      "description": "已确认结算的释放依据结构。",
+      "expected_structure_valid": true,
+      "runtime_validation": "not_executed",
+      "runtime_required": true,
+      "runtime_notes": [
+        "引用存在、来源与门禁真实性、权限和适用性仍需运行期核验。"
+      ],
+      "record": {
+        "record_kind": "BudgetReservation",
+        "reservation_id": "reservation:001",
+        "request_idempotency_key": "reserve:attempt:001:cpu:1",
+        "applicable_account_refs": [
+          {
+            "account_id": "account:workspace:cpu",
+            "level": "workspace"
+          },
+          {
+            "account_id": "account:scope:cpu",
+            "level": "scope"
+          },
+          {
+            "account_id": "account:assessment:cpu",
+            "level": "assessment"
+          },
+          {
+            "account_id": "account:run:cpu",
+            "level": "run"
+          },
+          {
+            "account_id": "account:task:cpu",
+            "level": "task"
+          }
+        ],
+        "unit": {
+          "dimension": "cpu_milliseconds"
+        },
+        "amount": 20000,
+        "grant_id": "grant:001",
+        "attempt_id": "attempt:001",
+        "expires_at": "2026-10-21T01:10:00Z",
+        "status": "released",
+        "release_basis": {
+          "kind": "settlement_confirmed",
+          "confirmation_ref": "settlement:001",
+          "gate_decision_id": "gate-decision:budget:002",
+          "confirmed_at": "2026-10-21T01:02:00Z"
+        }
+      }
+    },
+    {
+      "case_id": "invalid_released_without_basis",
+      "description": "released 缺少确认结算或未启动依据。",
+      "expected_structure_valid": false,
+      "runtime_validation": "not_executed",
+      "runtime_required": true,
+      "runtime_notes": [
+        "引用存在、来源与门禁真实性、权限和适用性仍需运行期核验。"
+      ],
+      "record": {
+        "record_kind": "BudgetReservation",
+        "reservation_id": "reservation:001",
+        "request_idempotency_key": "reserve:attempt:001:cpu:1",
+        "applicable_account_refs": [
+          {
+            "account_id": "account:workspace:cpu",
+            "level": "workspace"
+          },
+          {
+            "account_id": "account:scope:cpu",
+            "level": "scope"
+          },
+          {
+            "account_id": "account:assessment:cpu",
+            "level": "assessment"
+          },
+          {
+            "account_id": "account:run:cpu",
+            "level": "run"
+          },
+          {
+            "account_id": "account:task:cpu",
+            "level": "task"
+          }
+        ],
+        "unit": {
+          "dimension": "cpu_milliseconds"
+        },
+        "amount": 20000,
+        "grant_id": "grant:001",
+        "attempt_id": "attempt:001",
+        "expires_at": "2026-10-21T01:10:00Z",
+        "status": "released"
+      }
+    },
+    {
+      "case_id": "invalid_released_on_timeout",
+      "description": "超时不属于可释放依据。",
+      "expected_structure_valid": false,
+      "runtime_validation": "not_executed",
+      "runtime_required": true,
+      "runtime_notes": [
+        "引用存在、来源与门禁真实性、权限和适用性仍需运行期核验。"
+      ],
+      "record": {
+        "record_kind": "BudgetReservation",
+        "reservation_id": "reservation:001",
+        "request_idempotency_key": "reserve:attempt:001:cpu:1",
+        "applicable_account_refs": [
+          {
+            "account_id": "account:workspace:cpu",
+            "level": "workspace"
+          },
+          {
+            "account_id": "account:scope:cpu",
+            "level": "scope"
+          },
+          {
+            "account_id": "account:assessment:cpu",
+            "level": "assessment"
+          },
+          {
+            "account_id": "account:run:cpu",
+            "level": "run"
+          },
+          {
+            "account_id": "account:task:cpu",
+            "level": "task"
+          }
+        ],
+        "unit": {
+          "dimension": "cpu_milliseconds"
+        },
+        "amount": 20000,
+        "grant_id": "grant:001",
+        "attempt_id": "attempt:001",
+        "expires_at": "2026-10-21T01:10:00Z",
+        "status": "released",
+        "release_basis": {
+          "kind": "timeout",
+          "confirmation_ref": "timeout:001",
+          "gate_decision_id": "gate-decision:budget:003",
+          "confirmed_at": "2026-10-21T01:02:00Z"
+        }
+      }
+    },
+    {
+      "case_id": "valid_expired_unsettled",
+      "description": "到期且消费未知维持待结算状态，不能自动释放。",
+      "expected_structure_valid": true,
+      "runtime_validation": "not_executed",
+      "runtime_required": true,
+      "runtime_notes": [
+        "引用存在、来源与门禁真实性、权限和适用性仍需运行期核验。"
+      ],
+      "record": {
+        "record_kind": "BudgetReservation",
+        "reservation_id": "reservation:001",
+        "request_idempotency_key": "reserve:attempt:001:cpu:1",
+        "applicable_account_refs": [
+          {
+            "account_id": "account:workspace:cpu",
+            "level": "workspace"
+          },
+          {
+            "account_id": "account:scope:cpu",
+            "level": "scope"
+          },
+          {
+            "account_id": "account:assessment:cpu",
+            "level": "assessment"
+          },
+          {
+            "account_id": "account:run:cpu",
+            "level": "run"
+          },
+          {
+            "account_id": "account:task:cpu",
+            "level": "task"
+          }
+        ],
+        "unit": {
+          "dimension": "cpu_milliseconds"
+        },
+        "amount": 20000,
+        "grant_id": "grant:001",
+        "attempt_id": "attempt:001",
+        "expires_at": "2026-10-21T01:10:00Z",
+        "status": "expired_unsettled"
+      }
+    },
+    {
+      "case_id": "valid_budget_committed",
+      "description": "提交结算结构具有结算引用；不证明账本真实性或余额正确。",
+      "expected_structure_valid": true,
+      "runtime_validation": "not_executed",
+      "runtime_required": true,
+      "runtime_notes": [
+        "引用存在、来源与门禁真实性、权限和适用性仍需运行期核验。"
+      ],
+      "record": {
+        "record_kind": "BudgetReservation",
+        "reservation_id": "reservation:001",
+        "request_idempotency_key": "reserve:attempt:001:cpu:1",
+        "applicable_account_refs": [
+          {
+            "account_id": "account:workspace:cpu",
+            "level": "workspace"
+          },
+          {
+            "account_id": "account:scope:cpu",
+            "level": "scope"
+          },
+          {
+            "account_id": "account:assessment:cpu",
+            "level": "assessment"
+          },
+          {
+            "account_id": "account:run:cpu",
+            "level": "run"
+          },
+          {
+            "account_id": "account:task:cpu",
+            "level": "task"
+          }
+        ],
+        "unit": {
+          "dimension": "cpu_milliseconds"
+        },
+        "amount": 20000,
+        "grant_id": "grant:001",
+        "attempt_id": "attempt:001",
+        "expires_at": "2026-10-21T01:10:00Z",
+        "status": "committed",
+        "settlement_record_ref": "settlement:001"
+      }
+    },
+    {
+      "case_id": "invalid_budget_missing_idempotency",
+      "description": "预算预留缺少请求幂等键。",
+      "expected_structure_valid": false,
+      "runtime_validation": "not_executed",
+      "runtime_required": true,
+      "runtime_notes": [
+        "引用存在、来源与门禁真实性、权限和适用性仍需运行期核验。"
+      ],
+      "record": {
+        "record_kind": "BudgetReservation",
+        "reservation_id": "reservation:001",
+        "applicable_account_refs": [
+          {
+            "account_id": "account:workspace:cpu",
+            "level": "workspace"
+          },
+          {
+            "account_id": "account:scope:cpu",
+            "level": "scope"
+          },
+          {
+            "account_id": "account:assessment:cpu",
+            "level": "assessment"
+          },
+          {
+            "account_id": "account:run:cpu",
+            "level": "run"
+          },
+          {
+            "account_id": "account:task:cpu",
+            "level": "task"
+          }
+        ],
+        "unit": {
+          "dimension": "cpu_milliseconds"
+        },
+        "amount": 20000,
+        "grant_id": "grant:001",
+        "attempt_id": "attempt:001",
+        "expires_at": "2026-10-21T01:10:00Z",
+        "status": "reserved"
+      }
+    },
+    {
+      "case_id": "valid_requirement_independent_sources",
+      "description": "特定检查显式要求两个独立根来源；这不是所有检查的通用阈值。",
+      "expected_structure_valid": true,
+      "runtime_validation": "not_executed",
+      "runtime_required": true,
+      "runtime_notes": [
+        "引用存在、来源与门禁真实性、权限和适用性仍需运行期核验。"
+      ],
+      "record": {
+        "record_kind": "EvidenceRequirement",
+        "requirement_id": "evidence-requirement:sqli:1",
+        "revision": 1,
+        "check_definition_ref": {
+          "id": "check:sqli:boolean",
+          "revision": 1,
+          "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "evidence_roles": [
+          {
+            "role_id": "baseline",
+            "accepted_evidence_kinds": [
+              "http_exchange"
+            ],
+            "minimum_items": 1
+          },
+          {
+            "role_id": "probe",
+            "accepted_evidence_kinds": [
+              "http_exchange"
+            ],
+            "minimum_items": 1
+          },
+          {
+            "role_id": "negative_control",
+            "accepted_evidence_kinds": [
+              "http_exchange"
+            ],
+            "minimum_items": 1
+          }
+        ],
+        "control_policy": {
+          "mode": "required",
+          "control_role_ids": [
+            "baseline",
+            "negative_control"
+          ],
+          "comparison_rule_ref": {
+            "id": "comparison:sqli:boolean",
+            "revision": 1,
+            "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "repetition_policy": {
+          "mode": "repeated_observations",
+          "minimum_valid_trials": 2,
+          "valid_trial_rule_ref": {
+            "id": "trial:sqli:stable-target",
+            "revision": 1,
+            "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "source_independence_policy": {
+          "mode": "required",
+          "axes": [
+            "root_source"
+          ],
+          "minimum_independent_groups": 2,
+          "independence_rule_ref": {
+            "id": "independence:control:root-source",
+            "revision": 1,
+            "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "freshness_policy_ref": {
+          "id": "freshness:target-snapshot",
+          "revision": 1,
+          "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "reproduction_envelope_policy_ref": {
+          "id": "reproduction:http:sanitized",
+          "revision": 1,
+          "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "forbidden_standalone_signals": [
+          "scanner_title",
+          "single_http_500"
+        ]
+      }
+    },
+    {
+      "case_id": "invalid_required_control_without_roles",
+      "description": "要求对照时必须提供对照角色和比较规则引用。",
+      "expected_structure_valid": false,
+      "runtime_validation": "not_executed",
+      "runtime_required": true,
+      "runtime_notes": [
+        "引用存在、来源与门禁真实性、权限和适用性仍需运行期核验。"
+      ],
+      "record": {
+        "record_kind": "EvidenceRequirement",
+        "requirement_id": "evidence-requirement:sqli:1",
+        "revision": 1,
+        "check_definition_ref": {
+          "id": "check:sqli:boolean",
+          "revision": 1,
+          "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "evidence_roles": [
+          {
+            "role_id": "baseline",
+            "accepted_evidence_kinds": [
+              "http_exchange"
+            ],
+            "minimum_items": 1
+          },
+          {
+            "role_id": "probe",
+            "accepted_evidence_kinds": [
+              "http_exchange"
+            ],
+            "minimum_items": 1
+          },
+          {
+            "role_id": "negative_control",
+            "accepted_evidence_kinds": [
+              "http_exchange"
+            ],
+            "minimum_items": 1
+          }
+        ],
+        "control_policy": {
+          "mode": "required"
+        },
+        "repetition_policy": {
+          "mode": "repeated_observations",
+          "minimum_valid_trials": 2,
+          "valid_trial_rule_ref": {
+            "id": "trial:sqli:stable-target",
+            "revision": 1,
+            "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "source_independence_policy": {
+          "mode": "rule_defined",
+          "independence_rule_ref": {
+            "id": "independence:sqli:root-aware",
+            "revision": 1,
+            "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "freshness_policy_ref": {
+          "id": "freshness:target-snapshot",
+          "revision": 1,
+          "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "reproduction_envelope_policy_ref": {
+          "id": "reproduction:http:sanitized",
+          "revision": 1,
+          "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "forbidden_standalone_signals": [
+          "scanner_title",
+          "single_http_500"
+        ]
+      }
+    }
+  ]
+}

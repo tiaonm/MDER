@@ -1,0 +1,55 @@
+{
+  "D36_binding_sha256": "025e75fcaec50e19f85cbafc47809f68d2a64b2ca5db94bf93b06174be558cfb",
+  "authorization": "本轮用户确认当前0.24.0rc3和D36冻结规则；现有28单元一次真实运行中取消、必要平台重启回读；保留旧结果/失败，不启动目标应用、不改规则或处理3漏项。",
+  "budgets": {
+    "cleanup_wait_seconds": 450,
+    "new_engine_task": 1,
+    "normal_platform_stop_start_pair": 1,
+    "poll_seconds": 0.05,
+    "restart_observation_seconds": 12,
+    "restart_poll_seconds": 3,
+    "running_proof_max_age_seconds": 1.0,
+    "running_wait_seconds": 60,
+    "stop_request": 1
+  },
+  "dataset": {
+    "bytes": 25323,
+    "files": 16,
+    "id": "python-sql-regression-v1",
+    "sha256": "d6b9215aa8c922ac367ecc8429213e86790223843ce3e129eea5e53f934bffbd",
+    "snapshot_id": "ss-1fb1d0c807b35261a2734cc892843bd8",
+    "units": 28
+  },
+  "execution_authorized": true,
+  "expected": [
+    "实际running后请求取消，不能以排队取消代替",
+    "最终cancelled且无正常分析/评价",
+    "原退出、移除、helper责任核清并按完整ID再查不存在",
+    "平台原进程世代退出及监听释放，新实例同版本/同workspace",
+    "旧数据库行与原件/结果完整，不覆盖旧失败",
+    "重启12秒观察窗内任务集合不新增、不创建检查容器、不重放取消任务"
+  ],
+  "failure_policy": "窗口未观察到或取消过晚如实失败；不自动第二次引擎任务、不改慢样例/输入、不pause或延迟引擎凑运行；责任未知则不重启抹去。",
+  "forbidden": [
+    "目标应用启动或目标HTTP/SQL",
+    "源码/规则/标签/版本修改",
+    "重跑正常28/16或新增资料导入",
+    "处理3漏项",
+    "丢弃失败/补造路径/把取消当零问题"
+  ],
+  "id": "semgrep-sql-lifecycle/1.0.0",
+  "next_new_rule_or_check_authorized": false,
+  "prior_reference_baseline": {
+    "path": "实施记录/D39_验收与引用基线_20261031.json",
+    "sha256": "3e70d9aad39d90ea649438146bba7615210f93405a500b7e2b1469b2ccc212c2"
+  },
+  "product_version": "0.24.0rc3",
+  "rule_pack_sha256": "158e2e70b4f58ef74fc41f0ce7dfad81b05676786b8cd5ecc458b9a3972a3ea6",
+  "running_proof": {
+    "proof_must_precede_stop": true,
+    "require_API_running": true,
+    "require_actual_Docker_State_Running": true,
+    "source": "原执行器已完成的Docker container inspect原stdout及管理回执；核完整ID/请求摘要/参数/隔离/来源身份，不用标签单独证明running。"
+  },
+  "schema": "d40-semgrep-lifecycle-scope/v1"
+}

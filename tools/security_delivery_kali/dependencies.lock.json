@@ -1,0 +1,7 @@
+{
+  "d8_release": "releases/d8-kali-0.2.0rc1",
+  "d8_baseline": "runtime/d8/baselines/d8-kali-0.2.0rc1.json",
+  "d8_baseline_sha256": "PENDING_NOT_FROZEN",
+  "python_executable_sha256": "ceabb31054d429f57cb3825775677eeaf0db35fdabbc5ff6aef661c037154b00",
+  "legacy_archive_sha256": "3f553940ebd18392c6207ce6a15556a0e62557c6cc85c42fd1dc469c389eaa1c"
+}

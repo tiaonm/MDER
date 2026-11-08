@@ -1,0 +1,9 @@
+"""原创良性目录项；只返回常量，不执行读取、网络、SQL或其他效果。"""
+class PrintedEntry:
+    def preview(current):
+        return "Printed catalogue"
+
+
+class DigitalEntry:
+    def preview(current):
+        return "Digital catalogue summary"

@@ -1,0 +1,454 @@
+{
+  "candidate_name": "e0020-i3",
+  "production_binding": {
+    "schema": "e0020-production-member-binding/1",
+    "members": [
+      {
+        "path": "engine_revisions/e0020_parameter_identity_rc1/security_engine/rules/bindings.py",
+        "bytes": 56733,
+        "sha256": "1bc38f41f20fa6adbab8488205eb6b62496124b4cec547f5651dacffec08f07f"
+      },
+      {
+        "path": "engine_revisions/e0020_parameter_identity_rc1/security_engine/rules/engine.py",
+        "bytes": 20713,
+        "sha256": "f640db8d44b234bed30ee39506c9540d733ac9fbf186837eaed70ef8370916af"
+      },
+      {
+        "path": "engine_revisions/e0020_parameter_identity_rc1/security_engine/rules/library_bindings.py",
+        "bytes": 18355,
+        "sha256": "d80569d716c4ef2c75f19ee9d04243a72c2c9ac4d1ea606eb292c7483ab99990"
+      },
+      {
+        "path": "engine_revisions/e0020_parameter_identity_rc1/security_engine/rules/library_values.py",
+        "bytes": 6327,
+        "sha256": "063154a9ed913fc3f73b77f6e5d515682fe311451396be16ce719716bdc6a769"
+      },
+      {
+        "path": "engine_revisions/e0020_parameter_identity_rc1/security_engine/rules/parameter_ops.py",
+        "bytes": 13031,
+        "sha256": "7bb18eb314923053d16b9fd22650ff4768f02bd675301311139ea5a736382b2f"
+      },
+      {
+        "path": "engine_revisions/e0020_parameter_identity_rc1/security_engine/rules/python_slots.py",
+        "bytes": 10681,
+        "sha256": "6ad7ad3256272ae91dc20c5a66af7a0ff9e55eb97dcc76d4227f46ee31b9dee7"
+      },
+      {
+        "path": "engine_revisions/e0020_parameter_identity_rc1/security_engine/rules/slot_values.py",
+        "bytes": 5711,
+        "sha256": "b84bd40ab9bcbecf12c6898eb9118a275dbc183fc0d11d8293e17c155cd5a0cc"
+      },
+      {
+        "path": "engine_revisions/e0020_parameter_identity_rc1/security_engine/rules/xml_scalar_fields.py",
+        "bytes": 13025,
+        "sha256": "5ad7939264a245de3e090f36bc025aa20b3f0323b4f4d50632ec9540d596ac19"
+      }
+    ]
+  },
+  "production_members_sha256": "1642813244ff494f1c2933bc382d560f99e624dc46b0cc6480b2be07326ff643",
+  "production_mapping": [
+    {
+      "archive_path": "engine_revisions/e0020_parameter_identity_rc1/security_engine/rules/bindings.py",
+      "composition_path": "security_engine/rules/bindings.py",
+      "role": "production",
+      "parent_sha256": "18f2e882bde5495e103c618d9487deff7d2cce71336e3b2559c9756a3244704a",
+      "parent_bytes": 54320
+    },
+    {
+      "archive_path": "engine_revisions/e0020_parameter_identity_rc1/security_engine/rules/engine.py",
+      "composition_path": "security_engine/rules/engine.py",
+      "role": "production",
+      "parent_sha256": "d81a777b915acc200a9f3d8d7244e446778b273ecaf6e3c116bd2dbfa8d1c78d",
+      "parent_bytes": 20181
+    },
+    {
+      "archive_path": "engine_revisions/e0020_parameter_identity_rc1/security_engine/rules/library_bindings.py",
+      "composition_path": "security_engine/rules/library_bindings.py",
+      "role": "production",
+      "parent_sha256": null,
+      "parent_bytes": null
+    },
+    {
+      "archive_path": "engine_revisions/e0020_parameter_identity_rc1/security_engine/rules/library_values.py",
+      "composition_path": "security_engine/rules/library_values.py",
+      "role": "production",
+      "parent_sha256": null,
+      "parent_bytes": null
+    },
+    {
+      "archive_path": "engine_revisions/e0020_parameter_identity_rc1/security_engine/rules/parameter_ops.py",
+      "composition_path": "security_engine/rules/parameter_ops.py",
+      "role": "production",
+      "parent_sha256": null,
+      "parent_bytes": null
+    },
+    {
+      "archive_path": "engine_revisions/e0020_parameter_identity_rc1/security_engine/rules/python_slots.py",
+      "composition_path": "security_engine/rules/python_slots.py",
+      "role": "production",
+      "parent_sha256": null,
+      "parent_bytes": null
+    },
+    {
+      "archive_path": "engine_revisions/e0020_parameter_identity_rc1/security_engine/rules/slot_values.py",
+      "composition_path": "security_engine/rules/slot_values.py",
+      "role": "production",
+      "parent_sha256": null,
+      "parent_bytes": null
+    },
+    {
+      "archive_path": "engine_revisions/e0020_parameter_identity_rc1/security_engine/rules/xml_scalar_fields.py",
+      "composition_path": "security_engine/rules/xml_scalar_fields.py",
+      "role": "production",
+      "parent_sha256": null,
+      "parent_bytes": null
+    }
+  ],
+  "explicit_pack_inherited": [
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-r3-primary-r1/rules/e-development-mechanisms/0.2.4-rc1/rules.json",
+      "bytes": 1917,
+      "sha256": "ddf0cc68c96ff58c8359d4399a7644cac76882508b2cf8bfd31ff9a8bbd0a1ec"
+    },
+    {
+      "path": "runtime/security/native-engine/v1/compositions/d146-r3-primary-r1/rules/e-development-mechanisms/0.2.4-rc1/models.json",
+      "bytes": 23800,
+      "sha256": "939ac3361ea43d1ca1aff37f99c0ea1532d7ccc89135734e90354c341ef94190"
+    }
+  ],
+  "author_groups": {
+    "new": {
+      "run": 83,
+      "passed": 83,
+      "failures": [],
+      "errors": [],
+      "source_map": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/准确源码轻量验证-final-author-02.json",
+        "bytes": 26346,
+        "sha256": "1535aae1360b9224f6ce7b306dfb318f7912a3be2ff8880c9aa92336bc625981"
+      },
+      "run_record": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/run-final-author-02.json",
+        "bytes": 1652,
+        "sha256": "6c3438e11badac160c64e10d1af60f7f3910e80e1e4243e7401a0da0aa8fe892"
+      },
+      "log": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/unit-final-author-02.log",
+        "bytes": 19932,
+        "sha256": "6c93d443612d617c3a479777571077ba0fbd153d21f4c446b61bc2121345d942"
+      },
+      "compatibility_passed": true
+    },
+    "prior_E0019": {
+      "run": 57,
+      "passed": 57,
+      "failures": [],
+      "errors": [],
+      "source_map": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/准确源码轻量验证-final-prior-E19-02.json",
+        "bytes": 26346,
+        "sha256": "b03825af460af5139ae7fb94f45f3c02fe0436da23c38bb870d8b089ae8dff07"
+      },
+      "run_record": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/run-final-prior-E19-02.json",
+        "bytes": 2024,
+        "sha256": "88c02fb748378621f41af366ca96d3c22860004249a453c98eaa89c45b072a51"
+      },
+      "log": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/unit-final-prior-E19-02.log",
+        "bytes": 13890,
+        "sha256": "c85c9be34973ad321f131a8f9d83fdb6251f9ec52fd31a5cdddb9cb87ff9fb53"
+      },
+      "compatibility_passed": true
+    },
+    "prior_E0018": {
+      "run": 28,
+      "passed": 28,
+      "failures": [],
+      "errors": [],
+      "source_map": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/准确源码轻量验证-final-prior-E18-02.json",
+        "bytes": 26346,
+        "sha256": "38e5c563647594a39220b650fae5daeaeda531501e6873e7d9aef2e37de685b2"
+      },
+      "run_record": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/run-final-prior-E18-02.json",
+        "bytes": 1822,
+        "sha256": "29d36546ac1394b15ba4671ddf8368926180725c9a166cca9bdc888f906e15ee"
+      },
+      "log": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/unit-final-prior-E18-02.log",
+        "bytes": 6194,
+        "sha256": "3fbb5c27a1b2942483945972cdbe62ea624bf5ee6b16643b994d87232971a919"
+      },
+      "compatibility_passed": true
+    },
+    "prior_E0017": {
+      "run": 77,
+      "passed": 77,
+      "failures": [],
+      "errors": [],
+      "source_map": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/准确源码轻量验证-final-prior-E17-02.json",
+        "bytes": 26346,
+        "sha256": "bdfa745046ccde66b902dc4ba990f23471df286e6f894cd173975b9d19ddc696"
+      },
+      "run_record": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/run-final-prior-E17-02.json",
+        "bytes": 2151,
+        "sha256": "6dfe5aaf642389933fe55b565b40aad71e7a9cd3602a40b12ab5b40322ced3c3"
+      },
+      "log": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/unit-final-prior-E17-02.log",
+        "bytes": 17193,
+        "sha256": "0ab1e4d4392f8df868a6b13da70385194845297248eb3bc62df6ea45855efe55"
+      },
+      "compatibility_passed": true
+    },
+    "prior_E0016": {
+      "run": 140,
+      "passed": 136,
+      "failures": [
+        "verification.e0016_semantics.test_python_dispatch.FiniteDispatchBindingTests.test_actual_engine_produces_candidate_only_after_known_parameter_evaluation",
+        "verification.e0016_semantics.test_python_forward.RequestForwardingTests.test_future_write_does_not_remove_an_earlier_actual_sink_candidate",
+        "verification.e0016_semantics.test_python_forward.RequestForwardingTests.test_plain_container_alias_is_not_itself_a_container_mutation",
+        "verification.e0016_semantics.test_python_forward.RequestForwardingTests.test_value_actually_read_before_write_keeps_real_dataflow_not_new_capability"
+      ],
+      "errors": [],
+      "source_map": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/准确源码轻量验证-final-prior-E16-02.json",
+        "bytes": 30148,
+        "sha256": "d2a848f4b8ba461d1fc7f6961a42d4e05edc35957356d88243a721bee8701c2f"
+      },
+      "run_record": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/run-final-prior-E16-02.json",
+        "bytes": 2273,
+        "sha256": "8ae2f89026af47ba5ba8044e6faa9ce3e19264cc192dfaeb68a684cd6288611e"
+      },
+      "log": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/unit-final-prior-E16-02.log",
+        "bytes": 31704,
+        "sha256": "5669de5810417a285739de7efae49f82fb9e188e7f187599d26ce563ab837c0e"
+      },
+      "compatibility_passed": false
+    },
+    "prior_E0015": {
+      "run": 77,
+      "passed": 77,
+      "failures": [],
+      "errors": [],
+      "source_map": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/准确源码轻量验证-final-prior-E15-02.json",
+        "bytes": 27617,
+        "sha256": "6114e4b34e53ea57aed579e71f62ffa4ae763c1c320d392e95e38e29e8fbfa81"
+      },
+      "run_record": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/run-final-prior-E15-02.json",
+        "bytes": 1981,
+        "sha256": "71d7e6d9c4f974ca6931acc25c59422ec0e62a1a73e99c2459e3f7d6ef97af99"
+      },
+      "log": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/unit-final-prior-E15-02.log",
+        "bytes": 15709,
+        "sha256": "0192b1a8ebcb2e2a4a05dd10b5e1ab894717558052adbe66da2a298b27846044"
+      },
+      "compatibility_passed": true
+    }
+  },
+  "native_counts": {
+    "positive": 5,
+    "normal": 2,
+    "unsupported_guard": 2
+  },
+  "retained_failures": [
+    {
+      "label": "cookie-proof-01",
+      "run": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/run-cookie-proof-01.json",
+        "bytes": 1711,
+        "sha256": "eaef36654f83d83df529c056c737294853b01418c4d26fe142c22f8674d37abf"
+      },
+      "source_map": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/准确源码轻量验证-cookie-proof-01.json",
+        "bytes": 25014,
+        "sha256": "fb956534c0bfdf38f8acdf8f7c4557897ae677193005ca41b76a99aabdbfe614"
+      },
+      "log": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/unit-cookie-proof-01.log",
+        "bytes": 1252,
+        "sha256": "37e9c1cf52fd9937748e58719031757cf4162a7c37f1128fb8bb36e519cfc93a"
+      },
+      "count": 1,
+      "failures": 1,
+      "errors": 0
+    },
+    {
+      "label": "cookie-proof-02",
+      "run": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/run-cookie-proof-02.json",
+        "bytes": 1711,
+        "sha256": "b79bfc1721d2ca2c943dd7c413ba409a2249f65805a9eaf6bf94a46f80f1d069"
+      },
+      "source_map": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/准确源码轻量验证-cookie-proof-02.json",
+        "bytes": 25070,
+        "sha256": "0f51e412893f6c14e9b39ca1023aa25cab314042902efb8e0d3e5b846501f841"
+      },
+      "log": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/unit-cookie-proof-02.log",
+        "bytes": 1308,
+        "sha256": "c0201e7d49fa20f630f0410f472a44c1f547c4cd7d9114f2f0284dbb4fb19770"
+      },
+      "count": 1,
+      "failures": 1,
+      "errors": 0
+    },
+    {
+      "label": "final-prior-E16-01",
+      "run": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/run-final-prior-E16-01.json",
+        "bytes": 2273,
+        "sha256": "ad27e53003df4394d74e238dc809c369e4cda1f9f697e95336f7f6e69edde1e8"
+      },
+      "source_map": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/准确源码轻量验证-final-prior-E16-01.json",
+        "bytes": 30148,
+        "sha256": "11f3ee3713188a8690c4689c9bc579fcff9ef13ab881f618da9f366cbc82099a"
+      },
+      "log": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/unit-final-prior-E16-01.log",
+        "bytes": 31704,
+        "sha256": "73d30ce9b9b625a9a06aab24ae579f5e65a4a9644e2eced37dd6e2306c6f2260"
+      },
+      "count": 140,
+      "failures": 4,
+      "errors": 0
+    },
+    {
+      "label": "final-prior-E16-02",
+      "run": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/run-final-prior-E16-02.json",
+        "bytes": 2273,
+        "sha256": "8ae2f89026af47ba5ba8044e6faa9ce3e19264cc192dfaeb68a684cd6288611e"
+      },
+      "source_map": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/准确源码轻量验证-final-prior-E16-02.json",
+        "bytes": 30148,
+        "sha256": "d2a848f4b8ba461d1fc7f6961a42d4e05edc35957356d88243a721bee8701c2f"
+      },
+      "log": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/unit-final-prior-E16-02.log",
+        "bytes": 31704,
+        "sha256": "5669de5810417a285739de7efae49f82fb9e188e7f187599d26ce563ab837c0e"
+      },
+      "count": 140,
+      "failures": 4,
+      "errors": 0
+    },
+    {
+      "label": "integrated-01",
+      "run": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/run-integrated-01.json",
+        "bytes": 1648,
+        "sha256": "cfeffa929db3bbc0edd441c7c452fd0cb8cb72069c92358847ab8691d0479e4f"
+      },
+      "source_map": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/准确源码轻量验证-integrated-01.json",
+        "bytes": 26870,
+        "sha256": "7196460dd57981ee48bee43c4310ed03c5b48ac1cc3d4d29bd637d28192c8f75"
+      },
+      "log": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/unit-integrated-01.log",
+        "bytes": 18459,
+        "sha256": "e1d78add7f57f929e9ad4cd89be25b6fa0c06ba4089816ab0747f4267d4b43c5"
+      },
+      "count": 74,
+      "failures": 1,
+      "errors": 0
+    },
+    {
+      "label": "integrated-02",
+      "run": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/run-integrated-02.json",
+        "bytes": 1648,
+        "sha256": "ef047e82323e6bafeaa7ab9b00f468ef4cb9765fd650aed5918e8e93b3287789"
+      },
+      "source_map": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/准确源码轻量验证-integrated-02.json",
+        "bytes": 26870,
+        "sha256": "802415daf8e86ef38dd5447429435832cd32c8e64d53fa798386882fa0c22abf"
+      },
+      "log": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/unit-integrated-02.log",
+        "bytes": 18941,
+        "sha256": "5e0c4c4f1c9af000de5db0690f9a805c797d5211ec90f584f9014739c9f2cfc3"
+      },
+      "count": 76,
+      "failures": 1,
+      "errors": 0
+    },
+    {
+      "label": "parent-prefixes-01",
+      "run": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/run-parent-prefixes-01.json",
+        "bytes": 1715,
+        "sha256": "b070ef2b46caff6c02cbdd66da509fca2f62cd5f4773fd8c5ecf1346b521bc50"
+      },
+      "source_map": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/准确源码轻量验证-parent-prefixes-01.json",
+        "bytes": 29777,
+        "sha256": "4009ebf230fd1dcbcd92508ca4c78995447310cd0cf28dc9dfe04a52bd6d4bed"
+      },
+      "log": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/unit-parent-prefixes-01.log",
+        "bytes": 12723,
+        "sha256": "cc4f1084696893bf47cab477f5a273914242506f584664aaec170691f0308cd5"
+      },
+      "count": 14,
+      "failures": 8,
+      "errors": 0
+    },
+    {
+      "label": "password-diag-01",
+      "run": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/run-password-diag-01.json",
+        "bytes": 1809,
+        "sha256": "2addb1314b5a6c0af6a6e02cc9abab7d8bbf83aae0431b7cd091ef3042867015"
+      },
+      "source_map": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/准确源码轻量验证-password-diag-01.json",
+        "bytes": 33911,
+        "sha256": "45aa46ddac01507c1f0b9c841b52faf9002cd839315df98d52b06a6f13d6f59c"
+      },
+      "log": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/unit-password-diag-01.log",
+        "bytes": 8057,
+        "sha256": "bfc73a13193e38623357e947d70c13665af301deefc0c893162a5454cb2bc4db"
+      },
+      "count": 1,
+      "failures": 1,
+      "errors": 0
+    },
+    {
+      "label": "prefixes-01",
+      "run": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/run-prefixes-01.json",
+        "bytes": 1702,
+        "sha256": "3d4123589d41597ec3606f9955caa39372437cf6f5841701a8409fee86cd2719"
+      },
+      "source_map": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/准确源码轻量验证-prefixes-01.json",
+        "bytes": 27575,
+        "sha256": "5e913b62b712d8069517fb7d9ac552c2b1308ef15ea3b9e43272c12313d91c20"
+      },
+      "log": {
+        "path": "实施记录/引擎窗口/E0020_参数身份与真实求值/unit-prefixes-01.log",
+        "bytes": 5731,
+        "sha256": "3557eb551411f14269a2acc0b93b32d3d59340f7bf12afda031aba5a1e096894"
+      },
+      "count": 14,
+      "failures": 2,
+      "errors": 0
+    }
+  ]
+}

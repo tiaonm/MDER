@@ -1,0 +1,452 @@
+{
+  "cases": [
+    {
+      "end_line": 11,
+      "expected": true,
+      "expected_source": {
+        "kind": "predeclared-model-contract",
+        "model_version": "python-sql-flow/0.1.0-rc1"
+      },
+      "id": "d36-direct",
+      "path": "d36-models/direct.py",
+      "reason": "请求数据进入SQL文本的具名模型",
+      "rule_ids": [
+        "PY.SQL.REQUEST-TO-EXEC-002",
+        "PY.SQL.MODELED-FLOW-003"
+      ],
+      "start_line": 1,
+      "stratum": "d36-authored-models"
+    },
+    {
+      "end_line": 10,
+      "expected": false,
+      "expected_source": {
+        "kind": "predeclared-model-contract",
+        "model_version": "python-sql-flow/0.1.0-rc1"
+      },
+      "id": "d36-bound",
+      "path": "d36-models/bound.py",
+      "reason": "已绑定SQL参数/固定值/非匹配接收者等具名正常对照",
+      "rule_ids": [
+        "PY.SQL.REQUEST-TO-EXEC-002",
+        "PY.SQL.MODELED-FLOW-003"
+      ],
+      "start_line": 1,
+      "stratum": "d36-authored-models"
+    },
+    {
+      "end_line": 11,
+      "expected": false,
+      "expected_source": {
+        "kind": "predeclared-model-contract",
+        "model_version": "python-sql-flow/0.1.0-rc1"
+      },
+      "id": "d36-constant",
+      "path": "d36-models/constant.py",
+      "reason": "已绑定SQL参数/固定值/非匹配接收者等具名正常对照",
+      "rule_ids": [
+        "PY.SQL.REQUEST-TO-EXEC-002",
+        "PY.SQL.MODELED-FLOW-003"
+      ],
+      "start_line": 1,
+      "stratum": "d36-authored-models"
+    },
+    {
+      "end_line": 12,
+      "expected": false,
+      "expected_source": {
+        "kind": "predeclared-model-contract",
+        "model_version": "python-sql-flow/0.1.0-rc1"
+      },
+      "id": "d36-overwritten",
+      "path": "d36-models/overwritten.py",
+      "reason": "已绑定SQL参数/固定值/非匹配接收者等具名正常对照",
+      "rule_ids": [
+        "PY.SQL.REQUEST-TO-EXEC-002",
+        "PY.SQL.MODELED-FLOW-003"
+      ],
+      "start_line": 1,
+      "stratum": "d36-authored-models"
+    },
+    {
+      "end_line": 12,
+      "expected": true,
+      "expected_source": {
+        "kind": "predeclared-model-contract",
+        "model_version": "python-sql-flow/0.1.0-rc1"
+      },
+      "id": "d36-wrapper",
+      "path": "d36-models/wrapper.py",
+      "reason": "请求数据进入SQL文本的具名模型",
+      "rule_ids": [
+        "PY.SQL.REQUEST-TO-EXEC-002",
+        "PY.SQL.MODELED-FLOW-003"
+      ],
+      "start_line": 1,
+      "stratum": "d36-authored-models"
+    },
+    {
+      "end_line": 12,
+      "expected": false,
+      "expected_source": {
+        "kind": "predeclared-model-contract",
+        "model_version": "python-sql-flow/0.1.0-rc1"
+      },
+      "id": "d36-wrapper_safe",
+      "path": "d36-models/wrapper_safe.py",
+      "reason": "已绑定SQL参数/固定值/非匹配接收者等具名正常对照",
+      "rule_ids": [
+        "PY.SQL.REQUEST-TO-EXEC-002",
+        "PY.SQL.MODELED-FLOW-003"
+      ],
+      "start_line": 1,
+      "stratum": "d36-authored-models"
+    },
+    {
+      "end_line": 11,
+      "expected": false,
+      "expected_source": {
+        "kind": "predeclared-model-contract",
+        "model_version": "python-sql-flow/0.1.0-rc1"
+      },
+      "id": "d36-wrapper_bound",
+      "path": "d36-models/wrapper_bound.py",
+      "reason": "已绑定SQL参数/固定值/非匹配接收者等具名正常对照",
+      "rule_ids": [
+        "PY.SQL.REQUEST-TO-EXEC-002",
+        "PY.SQL.MODELED-FLOW-003"
+      ],
+      "start_line": 1,
+      "stratum": "d36-authored-models"
+    },
+    {
+      "end_line": 14,
+      "expected": true,
+      "expected_source": {
+        "kind": "predeclared-model-contract",
+        "model_version": "python-sql-flow/0.1.0-rc1"
+      },
+      "id": "d36-mapping",
+      "path": "d36-models/mapping.py",
+      "reason": "请求数据进入SQL文本的具名模型",
+      "rule_ids": [
+        "PY.SQL.REQUEST-TO-EXEC-002",
+        "PY.SQL.MODELED-FLOW-003"
+      ],
+      "start_line": 1,
+      "stratum": "d36-authored-models"
+    },
+    {
+      "end_line": 15,
+      "expected": false,
+      "expected_source": {
+        "kind": "predeclared-model-contract",
+        "model_version": "python-sql-flow/0.1.0-rc1"
+      },
+      "id": "d36-mapping_other_key",
+      "path": "d36-models/mapping_other_key.py",
+      "reason": "已绑定SQL参数/固定值/非匹配接收者等具名正常对照",
+      "rule_ids": [
+        "PY.SQL.REQUEST-TO-EXEC-002",
+        "PY.SQL.MODELED-FLOW-003"
+      ],
+      "start_line": 1,
+      "stratum": "d36-authored-models"
+    },
+    {
+      "end_line": 15,
+      "expected": true,
+      "expected_source": {
+        "kind": "predeclared-model-contract",
+        "model_version": "python-sql-flow/0.1.0-rc1"
+      },
+      "id": "d36-config",
+      "path": "d36-models/config.py",
+      "reason": "请求数据进入SQL文本的具名模型",
+      "rule_ids": [
+        "PY.SQL.REQUEST-TO-EXEC-002",
+        "PY.SQL.MODELED-FLOW-003"
+      ],
+      "start_line": 1,
+      "stratum": "d36-authored-models"
+    },
+    {
+      "end_line": 16,
+      "expected": false,
+      "expected_source": {
+        "kind": "predeclared-model-contract",
+        "model_version": "python-sql-flow/0.1.0-rc1"
+      },
+      "id": "d36-config_other_key",
+      "path": "d36-models/config_other_key.py",
+      "reason": "已绑定SQL参数/固定值/非匹配接收者等具名正常对照",
+      "rule_ids": [
+        "PY.SQL.REQUEST-TO-EXEC-002",
+        "PY.SQL.MODELED-FLOW-003"
+      ],
+      "start_line": 1,
+      "stratum": "d36-authored-models"
+    },
+    {
+      "end_line": 17,
+      "expected": false,
+      "expected_source": {
+        "kind": "predeclared-model-contract",
+        "model_version": "python-sql-flow/0.1.0-rc1"
+      },
+      "id": "d36-config_other_section",
+      "path": "d36-models/config_other_section.py",
+      "reason": "已绑定SQL参数/固定值/非匹配接收者等具名正常对照",
+      "rule_ids": [
+        "PY.SQL.REQUEST-TO-EXEC-002",
+        "PY.SQL.MODELED-FLOW-003"
+      ],
+      "start_line": 1,
+      "stratum": "d36-authored-models"
+    },
+    {
+      "end_line": 11,
+      "expected": false,
+      "expected_source": {
+        "kind": "predeclared-model-contract",
+        "model_version": "python-sql-flow/0.1.0-rc1"
+      },
+      "id": "d36-execute_non_db",
+      "path": "d36-models/execute_non_db.py",
+      "reason": "已绑定SQL参数/固定值/非匹配接收者等具名正常对照",
+      "rule_ids": [
+        "PY.SQL.REQUEST-TO-EXEC-002",
+        "PY.SQL.MODELED-FLOW-003"
+      ],
+      "start_line": 1,
+      "stratum": "d36-authored-models"
+    },
+    {
+      "end_line": 12,
+      "expected": false,
+      "expected_source": {
+        "kind": "predeclared-model-contract",
+        "model_version": "python-sql-flow/0.1.0-rc1"
+      },
+      "id": "d36-unrelated_wrapper",
+      "path": "d36-models/unrelated_wrapper.py",
+      "reason": "已绑定SQL参数/固定值/非匹配接收者等具名正常对照",
+      "rule_ids": [
+        "PY.SQL.REQUEST-TO-EXEC-002",
+        "PY.SQL.MODELED-FLOW-003"
+      ],
+      "start_line": 1,
+      "stratum": "d36-authored-models"
+    },
+    {
+      "end_line": 13,
+      "expected": false,
+      "expected_source": {
+        "kind": "predeclared-model-contract",
+        "model_version": "python-sql-flow/0.1.0-rc1"
+      },
+      "id": "d36-mapping_bound",
+      "path": "d36-models/mapping_bound.py",
+      "reason": "已绑定SQL参数/固定值/非匹配接收者等具名正常对照",
+      "rule_ids": [
+        "PY.SQL.REQUEST-TO-EXEC-002",
+        "PY.SQL.MODELED-FLOW-003"
+      ],
+      "start_line": 1,
+      "stratum": "d36-authored-models"
+    },
+    {
+      "end_line": 14,
+      "expected": false,
+      "expected_source": {
+        "kind": "predeclared-model-contract",
+        "model_version": "python-sql-flow/0.1.0-rc1"
+      },
+      "id": "d36-config_bound",
+      "path": "d36-models/config_bound.py",
+      "reason": "已绑定SQL参数/固定值/非匹配接收者等具名正常对照",
+      "rule_ids": [
+        "PY.SQL.REQUEST-TO-EXEC-002",
+        "PY.SQL.MODELED-FLOW-003"
+      ],
+      "start_line": 1,
+      "stratum": "d36-authored-models"
+    }
+  ],
+  "engine": "semgrep-ce",
+  "expected_rule_pack_sha256": "158e2e70b4f58ef74fc41f0ce7dfad81b05676786b8cd5ecc458b9a3972a3ea6",
+  "file_origins": {
+    "d36-models/bound.py": {
+      "local_path": "calibration/security-baseline-v1/d36-models/bound.py",
+      "origin": "project-authored-D36-inert-source"
+    },
+    "d36-models/config.py": {
+      "local_path": "calibration/security-baseline-v1/d36-models/config.py",
+      "origin": "project-authored-D36-inert-source"
+    },
+    "d36-models/config_bound.py": {
+      "local_path": "calibration/security-baseline-v1/d36-models/config_bound.py",
+      "origin": "project-authored-D36-inert-source"
+    },
+    "d36-models/config_other_key.py": {
+      "local_path": "calibration/security-baseline-v1/d36-models/config_other_key.py",
+      "origin": "project-authored-D36-inert-source"
+    },
+    "d36-models/config_other_section.py": {
+      "local_path": "calibration/security-baseline-v1/d36-models/config_other_section.py",
+      "origin": "project-authored-D36-inert-source"
+    },
+    "d36-models/constant.py": {
+      "local_path": "calibration/security-baseline-v1/d36-models/constant.py",
+      "origin": "project-authored-D36-inert-source"
+    },
+    "d36-models/direct.py": {
+      "local_path": "calibration/security-baseline-v1/d36-models/direct.py",
+      "origin": "project-authored-D36-inert-source"
+    },
+    "d36-models/execute_non_db.py": {
+      "local_path": "calibration/security-baseline-v1/d36-models/execute_non_db.py",
+      "origin": "project-authored-D36-inert-source"
+    },
+    "d36-models/mapping.py": {
+      "local_path": "calibration/security-baseline-v1/d36-models/mapping.py",
+      "origin": "project-authored-D36-inert-source"
+    },
+    "d36-models/mapping_bound.py": {
+      "local_path": "calibration/security-baseline-v1/d36-models/mapping_bound.py",
+      "origin": "project-authored-D36-inert-source"
+    },
+    "d36-models/mapping_other_key.py": {
+      "local_path": "calibration/security-baseline-v1/d36-models/mapping_other_key.py",
+      "origin": "project-authored-D36-inert-source"
+    },
+    "d36-models/overwritten.py": {
+      "local_path": "calibration/security-baseline-v1/d36-models/overwritten.py",
+      "origin": "project-authored-D36-inert-source"
+    },
+    "d36-models/unrelated_wrapper.py": {
+      "local_path": "calibration/security-baseline-v1/d36-models/unrelated_wrapper.py",
+      "origin": "project-authored-D36-inert-source"
+    },
+    "d36-models/wrapper.py": {
+      "local_path": "calibration/security-baseline-v1/d36-models/wrapper.py",
+      "origin": "project-authored-D36-inert-source"
+    },
+    "d36-models/wrapper_bound.py": {
+      "local_path": "calibration/security-baseline-v1/d36-models/wrapper_bound.py",
+      "origin": "project-authored-D36-inert-source"
+    },
+    "d36-models/wrapper_safe.py": {
+      "local_path": "calibration/security-baseline-v1/d36-models/wrapper_safe.py",
+      "origin": "project-authored-D36-inert-source"
+    }
+  },
+  "id": "python-sql-models-v1",
+  "limitations": [
+    "自建模型只验证声明的规则语义，不是真实项目准确率。",
+    "是否符合预期尚未执行；多写与动态键仍为缺口。"
+  ],
+  "name": "D36 Python SQL具名模型及负例",
+  "reference_files": [],
+  "references": [
+    {
+      "title": "D36项目自建模型契约（非上游标签）",
+      "url": "https://docs.semgrep.dev/writing-rules/data-flow/taint-mode/advanced"
+    }
+  ],
+  "schema": "security-calibration-dataset/v1",
+  "scope": "platform_calibration_only",
+  "selection": {
+    "policy": "D36预先声明4正例与12正常对照，不是上游标签或实际项目真值。"
+  },
+  "source_files": [
+    {
+      "bytes": 273,
+      "path": "d36-models/bound.py",
+      "sha256": "dbb5a25a98ede1623f3dae629e879cd9a7d6addd3e69fa7f895a25014e584641"
+    },
+    {
+      "bytes": 441,
+      "path": "d36-models/config.py",
+      "sha256": "c548a7855f7b90e2c746a1e541e0d575e443258abf4a450ae7534873ed7f8226"
+    },
+    {
+      "bytes": 430,
+      "path": "d36-models/config_bound.py",
+      "sha256": "29655421887fda46b43bfbb22e507a6b77012f0afc1245335293db7bc20472bf"
+    },
+    {
+      "bytes": 482,
+      "path": "d36-models/config_other_key.py",
+      "sha256": "74d0190ab639d3e94022321e5c932629e402ed0a9c6b285447c5a49fced76247"
+    },
+    {
+      "bytes": 518,
+      "path": "d36-models/config_other_section.py",
+      "sha256": "b785bc3b7c8efe11bf88eecbf2d65776c0be7f03ac7c37ea3c4c04bfeddc4478"
+    },
+    {
+      "bytes": 262,
+      "path": "d36-models/constant.py",
+      "sha256": "c2ce5d69417cc74580f571284fe9b2ca4522fe6e838ed9d9df23dec6a1825b9f"
+    },
+    {
+      "bytes": 284,
+      "path": "d36-models/direct.py",
+      "sha256": "aff2b169e5106178f46ae4914bc7617e38e92105657586331972d2099e18cdb7"
+    },
+    {
+      "bytes": 289,
+      "path": "d36-models/execute_non_db.py",
+      "sha256": "26ab8f8b4d213a325de8e39a5a358b0465b2121dd716d69f79d928bd82cd73ea"
+    },
+    {
+      "bytes": 365,
+      "path": "d36-models/mapping.py",
+      "sha256": "f6b107e87b6bb25b7fe5a2b95467523b26667d948d949de6bf10ea9a4b9465e4"
+    },
+    {
+      "bytes": 354,
+      "path": "d36-models/mapping_bound.py",
+      "sha256": "2b3a13d50b035192ccc7a0390b915d8bdab5f662acc664a843e8143899b18aca"
+    },
+    {
+      "bytes": 396,
+      "path": "d36-models/mapping_other_key.py",
+      "sha256": "d0bfb4c072e24e4f5c972f17bd339d8b0a0baad66e96ad5586947b2f82e1dcfd"
+    },
+    {
+      "bytes": 304,
+      "path": "d36-models/overwritten.py",
+      "sha256": "df3acf930d74ffb9db83889da33dd65c6efeec592c3507181ddfa533050b8932"
+    },
+    {
+      "bytes": 343,
+      "path": "d36-models/unrelated_wrapper.py",
+      "sha256": "9258e45b20b92ce87cddf8cb2fddc233d0ca775fe23ee7944e8073b98729c467"
+    },
+    {
+      "bytes": 358,
+      "path": "d36-models/wrapper.py",
+      "sha256": "c9ed44b0b66049dce88e3a00f05c34a6136f0a1f74b3f4d43581057c16cc0181"
+    },
+    {
+      "bytes": 347,
+      "path": "d36-models/wrapper_bound.py",
+      "sha256": "6b1ea1f665ad13e52533c237ba020cc89468369a0ba8ad1a8f2006e27631c75e"
+    },
+    {
+      "bytes": 354,
+      "path": "d36-models/wrapper_safe.py",
+      "sha256": "34f4ac0f7b16b652cee7ef5b3429de163bbf7ba30bdd8a4349f1a4e787b33243"
+    }
+  ],
+  "strata": [
+    {
+      "expected_units": 16,
+      "id": "d36-authored-models",
+      "name": "自建模型，不与上游标签合分"
+    }
+  ],
+  "version": "1.0.0"
+}

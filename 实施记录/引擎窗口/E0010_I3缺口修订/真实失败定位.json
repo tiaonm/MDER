@@ -1,0 +1,1233 @@
+[
+  {
+    "case": "case-09-py-cross-file-path-wrapper",
+    "grade_keys": [
+      "actual_rules",
+      "analysis_state",
+      "artifacts",
+      "candidate_count",
+      "checks",
+      "coverage",
+      "expected_rules",
+      "identity",
+      "model_calls",
+      "native_container_dispatched",
+      "not_a_safety_verdict",
+      "ok",
+      "production_admission",
+      "schema",
+      "source_execution",
+      "state",
+      "unknown_evidence"
+    ],
+    "checks": [
+      {
+        "details": {
+          "actual": [
+            "native.path"
+          ],
+          "expected": [
+            "native.path"
+          ]
+        },
+        "name": "exact_original_expected_rules",
+        "ok": true
+      },
+      {
+        "details": [
+          {
+            "bytes": 53,
+            "language": "python",
+            "path": "helper.py",
+            "reasons": [
+              "callee_may_throw"
+            ],
+            "sha256": "6c7b30b23a1eec99f6b8c894097863e10f7aab05c3ecc14fd3a5cd91a12eb97c",
+            "state": "partial"
+          },
+          {
+            "bytes": 109,
+            "language": "python",
+            "path": "views.py",
+            "reasons": [
+              "callee_may_throw",
+              "missing_or_external_module",
+              "module_initialization_assumed",
+              "summary_partial"
+            ],
+            "sha256": "3193cf4d813be19981134917b4cf85d86cfd301e5de1b0fff8c20601af146fa2",
+            "state": "partial"
+          }
+        ],
+        "name": "every_original_file_analyzed",
+        "ok": true
+      },
+      {
+        "details": null,
+        "name": "original_file_deadline",
+        "ok": true
+      },
+      {
+        "details": null,
+        "name": "actual_ABI_bound_to_composition",
+        "ok": true
+      },
+      {
+        "details": null,
+        "name": "no_source_or_model_execution",
+        "ok": true
+      },
+      {
+        "details": {
+          "capture_complete": true,
+          "cleanup_state": "released_evidence_retained",
+          "container": {
+            "id": "326c288570bca6ddfdd5d3a9eefe55c661dc8b3a7f3c91e4421bcf78dbd233fa",
+            "image_id": "sha256:33ea05663a0b1918b4dbcd22bb62c353217928a5a8e8535f9bc6b72189926c30",
+            "labels": {
+              "security.profile": "security-native-static-linux/v1",
+              "security.request": "0b975e497593267ccc6f1d4f6a06e1870a663d4db29241575af02dbe42b53b71",
+              "security.task": "st-07f1f70205f844c196a1e6f8f1caeade",
+              "security.workspace": "f1d617c1a0e3fd728c9c9b02ec3b901972c8e0441ec3d7b1dfc5663906fba6c8"
+            },
+            "name": "/security-native-st-07f1f70205f844c196a1e6f8f1caeade"
+          },
+          "container_exit_observed": true,
+          "container_removed": true,
+          "create_intent": true,
+          "error": null,
+          "evidence_deleted": false,
+          "exit_code": 0,
+          "exit_confirmed": true,
+          "helpers_exit_confirmed": true,
+          "request_sha256": "0b975e497593267ccc6f1d4f6a06e1870a663d4db29241575af02dbe42b53b71",
+          "schema": "security-native-container-receipt/v1",
+          "stop_reason": null,
+          "task_id": "st-07f1f70205f844c196a1e6f8f1caeade"
+        },
+        "name": "original_container_and_helpers_released",
+        "ok": true
+      },
+      {
+        "details": {
+          "expected": {
+            "line": 2,
+            "model_target": "builtin.open",
+            "path": "helper.py"
+          },
+          "observed": [
+            {
+              "id": "candidate.2816ae83651d93ed00e18c2d579f229a12764f1c8aef9bcb911756614d888c50",
+              "model": {
+                "id": "e-i3.python-open-path",
+                "target": "builtin.open"
+              },
+              "sink": {
+                "bytes": 53,
+                "end": {
+                  "col": 37,
+                  "line": 2,
+                  "offset": 52
+                },
+                "path": "helper.py",
+                "sha256": "6c7b30b23a1eec99f6b8c894097863e10f7aab05c3ecc14fd3a5cd91a12eb97c",
+                "span": {
+                  "end_byte": 52,
+                  "end_column_byte": 36,
+                  "end_line": 2,
+                  "file_sha256": "6c7b30b23a1eec99f6b8c894097863e10f7aab05c3ecc14fd3a5cd91a12eb97c",
+                  "path": "helper.py",
+                  "project_id": "793fbb5e-999f-5612-9eda-fa3875b05983",
+                  "protocol_version": "1.0.0-rc1",
+                  "schema": "se.source_span/1",
+                  "snapshot_id": "d120-native-py-cross-file-path-wrapper",
+                  "start_byte": 27,
+                  "start_column_byte": 11,
+                  "start_line": 2,
+                  "workspace_id": "f1d617c1a0e3fd728c9c9b02ec3b901972c8e0441ec3d7b1dfc5663906fba6c8"
+                },
+                "start": {
+                  "col": 12,
+                  "line": 2,
+                  "offset": 27
+                }
+              }
+            }
+          ]
+        },
+        "name": "frozen_actual_sink_and_model",
+        "ok": true
+      },
+      {
+        "details": {
+          "actual": [
+            "file_path_containment_not_proven"
+          ],
+          "located_gaps": [
+            {
+              "call_id": "x.1ec40d22cf4db1cedbf4e2974b6a6be3fca040629df8da8770c80d918bcb09f6",
+              "function_id": "fn.307ab6984a751565c921c03a3c3552c15546b167641f89146250d98b7793acda",
+              "id": "gap.d5385a68d886a4aa3cf0078550656f32414a3a729ef1672676157c9f0d500c0b",
+              "impact": "此区域或关系尚未闭合，不得把无候选视为安全。",
+              "kind": "binding_ambiguity",
+              "next_step": "核对相应源码、框架/模型条件或准备有引用的独立审查；当前不调用模型。",
+              "path": "helper.py",
+              "reason": "file_path_containment_not_proven",
+              "span": {
+                "end_byte": 52,
+                "end_column_byte": 36,
+                "end_line": 2,
+                "file_sha256": "6c7b30b23a1eec99f6b8c894097863e10f7aab05c3ecc14fd3a5cd91a12eb97c",
+                "path": "helper.py",
+                "project_id": "793fbb5e-999f-5612-9eda-fa3875b05983",
+                "protocol_version": "1.0.0-rc1",
+                "schema": "se.source_span/1",
+                "snapshot_id": "d120-native-py-cross-file-path-wrapper",
+                "start_byte": 27,
+                "start_column_byte": 11,
+                "start_line": 2,
+                "workspace_id": "f1d617c1a0e3fd728c9c9b02ec3b901972c8e0441ec3d7b1dfc5663906fba6c8"
+              }
+            }
+          ],
+          "reason": "file_path_containment_not_proven"
+        },
+        "name": "required_case_gap_file_path_containment_not_proven",
+        "ok": true
+      },
+      {
+        "details": [
+          {
+            "id": "candidate.2816ae83651d93ed00e18c2d579f229a12764f1c8aef9bcb911756614d888c50",
+            "input": {
+              "bytes": 109,
+              "end": {
+                "col": 46,
+                "line": 4,
+                "offset": 107
+              },
+              "path": "views.py",
+              "sha256": "3193cf4d813be19981134917b4cf85d86cfd301e5de1b0fff8c20601af146fa2",
+              "span": {
+                "end_byte": 107,
+                "end_column_byte": 45,
+                "end_line": 4,
+                "file_sha256": "3193cf4d813be19981134917b4cf85d86cfd301e5de1b0fff8c20601af146fa2",
+                "path": "views.py",
+                "project_id": "793fbb5e-999f-5612-9eda-fa3875b05983",
+                "protocol_version": "1.0.0-rc1",
+                "schema": "se.source_span/1",
+                "snapshot_id": "d120-native-py-cross-file-path-wrapper",
+                "start_byte": 83,
+                "start_column_byte": 21,
+                "start_line": 4,
+                "workspace_id": "f1d617c1a0e3fd728c9c9b02ec3b901972c8e0441ec3d7b1dfc5663906fba6c8"
+              },
+              "start": {
+                "col": 22,
+                "line": 4,
+                "offset": 83
+              }
+            }
+          }
+        ],
+        "name": "cross_file_source_and_witness",
+        "ok": false
+      },
+      {
+        "details": null,
+        "name": "no_dangling_gap_call_reference",
+        "ok": true
+      }
+    ],
+    "actual_rules": [
+      "native.path"
+    ],
+    "rule_coverage": [
+      {
+        "bytes": 53,
+        "language": "python",
+        "path": "helper.py",
+        "reasons": [
+          "callee_may_throw"
+        ],
+        "sha256": "6c7b30b23a1eec99f6b8c894097863e10f7aab05c3ecc14fd3a5cd91a12eb97c",
+        "state": "partial"
+      },
+      {
+        "bytes": 109,
+        "language": "python",
+        "path": "views.py",
+        "reasons": [
+          "callee_may_throw",
+          "missing_or_external_module",
+          "module_initialization_assumed",
+          "summary_partial"
+        ],
+        "sha256": "3193cf4d813be19981134917b4cf85d86cfd301e5de1b0fff8c20601af146fa2",
+        "state": "partial"
+      }
+    ],
+    "rule_gaps": [
+      "helper.py:x.1ec40d22cf4db1cedbf4e2974b6a6be3fca040629df8da8770c80d918bcb09f6:file_path_containment_not_proven",
+      "不覆盖所有框架/动态导入/反射/运行时权限与部署；无候选不等于安全。",
+      "HTTP来源以字符串路径为基础；NoSQL结构/操作符是需复核的对象类型条件分支，不是精确对象类型推导；隐式转换、副作用、驱动版本及接收者仍有缺口。",
+      "模板正文接口与显式autoescape配置分开；HTML/Dust/EJS模板文件正文、数据库存储到渲染的链路和具体输出上下文未全量建模。"
+    ],
+    "calls": [
+      {
+        "id": "x.f8d8923efb2731a5a121596a82bf6374eec21a4863f81cb2aa1d637a9fc64517",
+        "caller": "fn.82f39d379a629434d4b7f7fc2b9be11f8c0e9766a62c4fad9a9e38f858809a7e",
+        "path": "views.py",
+        "span": {
+          "end_byte": 108,
+          "end_column_byte": 46,
+          "end_line": 4,
+          "file_sha256": "3193cf4d813be19981134917b4cf85d86cfd301e5de1b0fff8c20601af146fa2",
+          "path": "views.py",
+          "project_id": "793fbb5e-999f-5612-9eda-fa3875b05983",
+          "protocol_version": "1.0.0-rc1",
+          "schema": "se.source_span/1",
+          "snapshot_id": "d120-native-py-cross-file-path-wrapper",
+          "start_byte": 73,
+          "start_column_byte": 11,
+          "start_line": 4,
+          "workspace_id": "f1d617c1a0e3fd728c9c9b02ec3b901972c8e0441ec3d7b1dfc5663906fba6c8"
+        },
+        "target_api": null,
+        "targets": [
+          "fn.307ab6984a751565c921c03a3c3552c15546b167641f89146250d98b7793acda"
+        ],
+        "resolution": "static_unique",
+        "cross_file": true
+      }
+    ],
+    "witness": [
+      {
+        "sink": {
+          "bytes": 53,
+          "end": {
+            "col": 37,
+            "line": 2,
+            "offset": 52
+          },
+          "path": "helper.py",
+          "sha256": "6c7b30b23a1eec99f6b8c894097863e10f7aab05c3ecc14fd3a5cd91a12eb97c",
+          "span": {
+            "end_byte": 52,
+            "end_column_byte": 36,
+            "end_line": 2,
+            "file_sha256": "6c7b30b23a1eec99f6b8c894097863e10f7aab05c3ecc14fd3a5cd91a12eb97c",
+            "path": "helper.py",
+            "project_id": "793fbb5e-999f-5612-9eda-fa3875b05983",
+            "protocol_version": "1.0.0-rc1",
+            "schema": "se.source_span/1",
+            "snapshot_id": "d120-native-py-cross-file-path-wrapper",
+            "start_byte": 27,
+            "start_column_byte": 11,
+            "start_line": 2,
+            "workspace_id": "f1d617c1a0e3fd728c9c9b02ec3b901972c8e0441ec3d7b1dfc5663906fba6c8"
+          },
+          "start": {
+            "col": 12,
+            "line": 2,
+            "offset": 27
+          }
+        },
+        "source": {
+          "bytes": 109,
+          "end": {
+            "col": 46,
+            "line": 4,
+            "offset": 107
+          },
+          "path": "views.py",
+          "sha256": "3193cf4d813be19981134917b4cf85d86cfd301e5de1b0fff8c20601af146fa2",
+          "span": {
+            "end_byte": 107,
+            "end_column_byte": 45,
+            "end_line": 4,
+            "file_sha256": "3193cf4d813be19981134917b4cf85d86cfd301e5de1b0fff8c20601af146fa2",
+            "path": "views.py",
+            "project_id": "793fbb5e-999f-5612-9eda-fa3875b05983",
+            "protocol_version": "1.0.0-rc1",
+            "schema": "se.source_span/1",
+            "snapshot_id": "d120-native-py-cross-file-path-wrapper",
+            "start_byte": 83,
+            "start_column_byte": 21,
+            "start_line": 4,
+            "workspace_id": "f1d617c1a0e3fd728c9c9b02ec3b901972c8e0441ec3d7b1dfc5663906fba6c8"
+          },
+          "start": {
+            "col": 22,
+            "line": 4,
+            "offset": 83
+          }
+        },
+        "paths": [
+          [
+            {
+              "id": "proof.d4509952b41233cca1a93365275ae1b4a0c92b53c4de3b34fcf32e67aad18052",
+              "location": {
+                "bytes": 109,
+                "end": {
+                  "col": 46,
+                  "line": 4,
+                  "offset": 107
+                },
+                "path": "views.py",
+                "sha256": "3193cf4d813be19981134917b4cf85d86cfd301e5de1b0fff8c20601af146fa2",
+                "span": {
+                  "end_byte": 107,
+                  "end_column_byte": 45,
+                  "end_line": 4,
+                  "file_sha256": "3193cf4d813be19981134917b4cf85d86cfd301e5de1b0fff8c20601af146fa2",
+                  "path": "views.py",
+                  "project_id": "793fbb5e-999f-5612-9eda-fa3875b05983",
+                  "protocol_version": "1.0.0-rc1",
+                  "schema": "se.source_span/1",
+                  "snapshot_id": "d120-native-py-cross-file-path-wrapper",
+                  "start_byte": 83,
+                  "start_column_byte": 21,
+                  "start_line": 4,
+                  "workspace_id": "f1d617c1a0e3fd728c9c9b02ec3b901972c8e0441ec3d7b1dfc5663906fba6c8"
+                },
+                "start": {
+                  "col": 22,
+                  "line": 4,
+                  "offset": 83
+                }
+              },
+              "model_refs": [
+                "62496ef678c95e5314e102a55f533c9242fb3a5e60f615cb4cf6b8557184b620"
+              ],
+              "operation": "rule_source",
+              "summary_refs": [],
+              "unknown_reasons": []
+            },
+            {
+              "id": "proof.5d64e3507e93a7e216d7646c8afb21ae0f51e111fab1d56e6544ebcc60fa8240",
+              "location": {
+                "bytes": 53,
+                "end": {
+                  "col": 14,
+                  "line": 1,
+                  "offset": 13
+                },
+                "path": "helper.py",
+                "sha256": "6c7b30b23a1eec99f6b8c894097863e10f7aab05c3ecc14fd3a5cd91a12eb97c",
+                "span": {
+                  "end_byte": 13,
+                  "end_column_byte": 13,
+                  "end_line": 1,
+                  "file_sha256": "6c7b30b23a1eec99f6b8c894097863e10f7aab05c3ecc14fd3a5cd91a12eb97c",
+                  "path": "helper.py",
+                  "project_id": "793fbb5e-999f-5612-9eda-fa3875b05983",
+                  "protocol_version": "1.0.0-rc1",
+                  "schema": "se.source_span/1",
+                  "snapshot_id": "d120-native-py-cross-file-path-wrapper",
+                  "start_byte": 9,
+                  "start_column_byte": 9,
+                  "start_line": 1,
+                  "workspace_id": "f1d617c1a0e3fd728c9c9b02ec3b901972c8e0441ec3d7b1dfc5663906fba6c8"
+                },
+                "start": {
+                  "col": 10,
+                  "line": 1,
+                  "offset": 9
+                }
+              },
+              "model_refs": [],
+              "operation": "parameter",
+              "summary_refs": [],
+              "unknown_reasons": []
+            },
+            {
+              "id": "proof.d37c3a51646ce6a4fcea1a2b5fad12d225dd2a051e8167d3fa479f7761e1a522",
+              "location": {
+                "bytes": 53,
+                "end": {
+                  "col": 26,
+                  "line": 2,
+                  "offset": 41
+                },
+                "path": "helper.py",
+                "sha256": "6c7b30b23a1eec99f6b8c894097863e10f7aab05c3ecc14fd3a5cd91a12eb97c",
+                "span": {
+                  "end_byte": 41,
+                  "end_column_byte": 25,
+                  "end_line": 2,
+                  "file_sha256": "6c7b30b23a1eec99f6b8c894097863e10f7aab05c3ecc14fd3a5cd91a12eb97c",
+                  "path": "helper.py",
+                  "project_id": "793fbb5e-999f-5612-9eda-fa3875b05983",
+                  "protocol_version": "1.0.0-rc1",
+                  "schema": "se.source_span/1",
+                  "snapshot_id": "d120-native-py-cross-file-path-wrapper",
+                  "start_byte": 37,
+                  "start_column_byte": 21,
+                  "start_line": 2,
+                  "workspace_id": "f1d617c1a0e3fd728c9c9b02ec3b901972c8e0441ec3d7b1dfc5663906fba6c8"
+                },
+                "start": {
+                  "col": 22,
+                  "line": 2,
+                  "offset": 37
+                }
+              },
+              "model_refs": [],
+              "operation": "name",
+              "summary_refs": [],
+              "unknown_reasons": []
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "case": "case-10-py-unsupported-keyword-expansion",
+    "grade_keys": [
+      "actual_rules",
+      "analysis_state",
+      "artifacts",
+      "candidate_count",
+      "checks",
+      "coverage",
+      "expected_rules",
+      "identity",
+      "model_calls",
+      "native_container_dispatched",
+      "not_a_safety_verdict",
+      "ok",
+      "production_admission",
+      "schema",
+      "source_execution",
+      "state",
+      "unknown_evidence"
+    ],
+    "checks": [
+      {
+        "details": {
+          "actual": [],
+          "expected": []
+        },
+        "name": "exact_original_expected_rules",
+        "ok": true
+      },
+      {
+        "details": [
+          {
+            "bytes": 113,
+            "language": "python",
+            "path": "views.py",
+            "reasons": [
+              "callee_may_throw",
+              "missing_or_external_module",
+              "module_initialization_assumed"
+            ],
+            "sha256": "5f624b0ad89e7b60b2319be06f37d8feec572efae986c7b9ea400a62cf526efb",
+            "state": "partial"
+          }
+        ],
+        "name": "every_original_file_analyzed",
+        "ok": true
+      },
+      {
+        "details": null,
+        "name": "original_file_deadline",
+        "ok": true
+      },
+      {
+        "details": null,
+        "name": "actual_ABI_bound_to_composition",
+        "ok": true
+      },
+      {
+        "details": null,
+        "name": "no_source_or_model_execution",
+        "ok": true
+      },
+      {
+        "details": {
+          "capture_complete": true,
+          "cleanup_state": "released_evidence_retained",
+          "container": {
+            "id": "8f0ec8d6ebef7ce052ca506ebe63c85832bd94e8c08e4224ec4b24f01daaaae3",
+            "image_id": "sha256:33ea05663a0b1918b4dbcd22bb62c353217928a5a8e8535f9bc6b72189926c30",
+            "labels": {
+              "security.profile": "security-native-static-linux/v1",
+              "security.request": "e2c279ab08c0e54a72b2c18f093b43af696e99734cd9a48c89b0fd04ddc1be9f",
+              "security.task": "st-c296706b131f4763b3d88e3f3dbc68f1",
+              "security.workspace": "f1d617c1a0e3fd728c9c9b02ec3b901972c8e0441ec3d7b1dfc5663906fba6c8"
+            },
+            "name": "/security-native-st-c296706b131f4763b3d88e3f3dbc68f1"
+          },
+          "container_exit_observed": true,
+          "container_removed": true,
+          "create_intent": true,
+          "error": null,
+          "evidence_deleted": false,
+          "exit_code": 0,
+          "exit_confirmed": true,
+          "helpers_exit_confirmed": true,
+          "request_sha256": "e2c279ab08c0e54a72b2c18f093b43af696e99734cd9a48c89b0fd04ddc1be9f",
+          "schema": "security-native-container-receipt/v1",
+          "stop_reason": null,
+          "task_id": "st-c296706b131f4763b3d88e3f3dbc68f1"
+        },
+        "name": "original_container_and_helpers_released",
+        "ok": true
+      },
+      {
+        "details": {
+          "actual": [
+            "callee_may_throw;missing_or_external_module;module_initialization_assumed",
+            "模块未纳入或为外部库；只使用已声明模型，不假定执行过模块初始化。",
+            "没有唯一静态目标或受支持的API模型；运行时目标与副作用未知。"
+          ],
+          "located_gaps": [
+            {
+              "call_id": null,
+              "function_id": "module.5ff154448b44f507eb0f343abb82163e8cbc27922f1c4d76b02435f589dad310",
+              "id": "gap.2875e9c7ada225f4f27309968a2997116244aa4a30b3fdbe3f1938b5dc9bdc9c",
+              "impact": "此区域或关系尚未闭合，不得把无候选视为安全。",
+              "kind": "import_boundary",
+              "next_step": "核对相应源码、框架/模型条件或准备有引用的独立审查；当前不调用模型。",
+              "path": "views.py",
+              "reason": "模块未纳入或为外部库；只使用已声明模型，不假定执行过模块初始化。",
+              "span": {
+                "end_byte": 25,
+                "end_column_byte": 25,
+                "end_line": 1,
+                "file_sha256": "5f624b0ad89e7b60b2319be06f37d8feec572efae986c7b9ea400a62cf526efb",
+                "path": "views.py",
+                "project_id": "78de8854-40f7-52ab-b2b2-85b1f773d349",
+                "protocol_version": "1.0.0-rc1",
+                "schema": "se.source_span/1",
+                "snapshot_id": "d120-native-py-unsupported-keyword-expansion",
+                "start_byte": 0,
+                "start_column_byte": 0,
+                "start_line": 1,
+                "workspace_id": "f1d617c1a0e3fd728c9c9b02ec3b901972c8e0441ec3d7b1dfc5663906fba6c8"
+              }
+            },
+            {
+              "call_id": "x.79db6f420cd25990e064f9facebd2ed4aeeed3c3aaef46660c47e98c7da10690",
+              "function_id": "fn.9341269aabd43a858c2e6cded68557c2f05e81f1b3c218374ebd2c7430124556",
+              "id": "gap.28771f7ad59167fef4c246e93354dd7f188b68b12084c619d5f4aaaaffcbd450",
+              "impact": "此区域或关系尚未闭合，不得把无候选视为安全。",
+              "kind": "unresolved_call",
+              "next_step": "核对相应源码、框架/模型条件或准备有引用的独立审查；当前不调用模型。",
+              "path": "views.py",
+              "reason": "没有唯一静态目标或受支持的API模型；运行时目标与副作用未知。",
+              "span": {
+                "end_byte": 100,
+                "end_column_byte": 45,
+                "end_line": 4,
+                "file_sha256": "5f624b0ad89e7b60b2319be06f37d8feec572efae986c7b9ea400a62cf526efb",
+                "path": "views.py",
+                "project_id": "78de8854-40f7-52ab-b2b2-85b1f773d349",
+                "protocol_version": "1.0.0-rc1",
+                "schema": "se.source_span/1",
+                "snapshot_id": "d120-native-py-unsupported-keyword-expansion",
+                "start_byte": 76,
+                "start_column_byte": 21,
+                "start_line": 4,
+                "workspace_id": "f1d617c1a0e3fd728c9c9b02ec3b901972c8e0441ec3d7b1dfc5663906fba6c8"
+              }
+            },
+            {
+              "call_id": null,
+              "function_id": null,
+              "id": "gap.ea3ee58999965fae51bcf563e2f81cac6b954cfe8fcd38646cb94fbc35f44d7c",
+              "impact": "此区域或关系尚未闭合，不得把无候选视为安全。",
+              "kind": "coverage_partial",
+              "next_step": "核对相应源码、框架/模型条件或准备有引用的独立审查；当前不调用模型。",
+              "path": "views.py",
+              "reason": "callee_may_throw;missing_or_external_module;module_initialization_assumed",
+              "span": null
+            }
+          ],
+          "reason": "usage_argument_shape_unknown"
+        },
+        "name": "required_case_gap_usage_argument_shape_unknown",
+        "ok": false
+      },
+      {
+        "details": null,
+        "name": "no_dangling_gap_call_reference",
+        "ok": true
+      }
+    ],
+    "actual_rules": [],
+    "rule_coverage": [
+      {
+        "bytes": 113,
+        "language": "python",
+        "path": "views.py",
+        "reasons": [
+          "callee_may_throw",
+          "missing_or_external_module",
+          "module_initialization_assumed"
+        ],
+        "sha256": "5f624b0ad89e7b60b2319be06f37d8feec572efae986c7b9ea400a62cf526efb",
+        "state": "partial"
+      }
+    ],
+    "rule_gaps": [
+      "已识别接口但缺少模型指定参数。",
+      "不覆盖所有框架/动态导入/反射/运行时权限与部署；无候选不等于安全。",
+      "HTTP来源以字符串路径为基础；NoSQL结构/操作符是需复核的对象类型条件分支，不是精确对象类型推导；隐式转换、副作用、驱动版本及接收者仍有缺口。",
+      "模板正文接口与显式autoescape配置分开；HTML/Dust/EJS模板文件正文、数据库存储到渲染的链路和具体输出上下文未全量建模。"
+    ],
+    "source": "from flask import request\ndef view():\n    options = {}\n    return open(file=request.args.get(\"name\"), **options)\n",
+    "project_gaps": [
+      {
+        "kind": "import_boundary",
+        "path": "views.py",
+        "call_id": null,
+        "function_id": "module.5ff154448b44f507eb0f343abb82163e8cbc27922f1c4d76b02435f589dad310",
+        "reason": "模块未纳入或为外部库；只使用已声明模型，不假定执行过模块初始化。",
+        "span": {
+          "end_byte": 25,
+          "end_column_byte": 25,
+          "end_line": 1,
+          "file_sha256": "5f624b0ad89e7b60b2319be06f37d8feec572efae986c7b9ea400a62cf526efb",
+          "path": "views.py",
+          "project_id": "78de8854-40f7-52ab-b2b2-85b1f773d349",
+          "protocol_version": "1.0.0-rc1",
+          "schema": "se.source_span/1",
+          "snapshot_id": "d120-native-py-unsupported-keyword-expansion",
+          "start_byte": 0,
+          "start_column_byte": 0,
+          "start_line": 1,
+          "workspace_id": "f1d617c1a0e3fd728c9c9b02ec3b901972c8e0441ec3d7b1dfc5663906fba6c8"
+        }
+      },
+      {
+        "kind": "unresolved_call",
+        "path": "views.py",
+        "call_id": "x.79db6f420cd25990e064f9facebd2ed4aeeed3c3aaef46660c47e98c7da10690",
+        "function_id": "fn.9341269aabd43a858c2e6cded68557c2f05e81f1b3c218374ebd2c7430124556",
+        "reason": "没有唯一静态目标或受支持的API模型；运行时目标与副作用未知。",
+        "span": {
+          "end_byte": 100,
+          "end_column_byte": 45,
+          "end_line": 4,
+          "file_sha256": "5f624b0ad89e7b60b2319be06f37d8feec572efae986c7b9ea400a62cf526efb",
+          "path": "views.py",
+          "project_id": "78de8854-40f7-52ab-b2b2-85b1f773d349",
+          "protocol_version": "1.0.0-rc1",
+          "schema": "se.source_span/1",
+          "snapshot_id": "d120-native-py-unsupported-keyword-expansion",
+          "start_byte": 76,
+          "start_column_byte": 21,
+          "start_line": 4,
+          "workspace_id": "f1d617c1a0e3fd728c9c9b02ec3b901972c8e0441ec3d7b1dfc5663906fba6c8"
+        }
+      },
+      {
+        "kind": "coverage_partial",
+        "path": "views.py",
+        "call_id": null,
+        "function_id": null,
+        "reason": "callee_may_throw;missing_or_external_module;module_initialization_assumed",
+        "span": null
+      }
+    ]
+  },
+  {
+    "case": "case-17-js-commonjs-wrapper",
+    "grade_keys": [
+      "actual_rules",
+      "analysis_state",
+      "artifacts",
+      "candidate_count",
+      "checks",
+      "coverage",
+      "expected_rules",
+      "identity",
+      "model_calls",
+      "native_container_dispatched",
+      "not_a_safety_verdict",
+      "ok",
+      "production_admission",
+      "schema",
+      "source_execution",
+      "state",
+      "unknown_evidence"
+    ],
+    "checks": [
+      {
+        "details": {
+          "actual": [
+            "native.path"
+          ],
+          "expected": [
+            "native.path"
+          ]
+        },
+        "name": "exact_original_expected_rules",
+        "ok": true
+      },
+      {
+        "details": [
+          {
+            "bytes": 204,
+            "language": "javascript",
+            "path": "app.js",
+            "reasons": [
+              "callee_may_throw",
+              "missing_or_external_module",
+              "module_initialization_assumed",
+              "summary_partial"
+            ],
+            "sha256": "9598f0cd2bdc5e5f3df5bd3cfb076104e6cdadf67823a273af2591046afd6840",
+            "state": "partial"
+          },
+          {
+            "bytes": 110,
+            "language": "javascript",
+            "path": "helper.js",
+            "reasons": [
+              "callee_may_throw",
+              "field_write_receiver_unknown",
+              "field_write_target_unknown",
+              "missing_or_external_module",
+              "read_tdz"
+            ],
+            "sha256": "cdfa70152b6ed5197e602f757805074e0930381a751a3cb28e16002a4c3393c8",
+            "state": "partial"
+          }
+        ],
+        "name": "every_original_file_analyzed",
+        "ok": true
+      },
+      {
+        "details": null,
+        "name": "original_file_deadline",
+        "ok": true
+      },
+      {
+        "details": null,
+        "name": "actual_ABI_bound_to_composition",
+        "ok": true
+      },
+      {
+        "details": null,
+        "name": "no_source_or_model_execution",
+        "ok": true
+      },
+      {
+        "details": {
+          "capture_complete": true,
+          "cleanup_state": "released_evidence_retained",
+          "container": {
+            "id": "3b30ab0ab38af8b40bbe2fb40c0f1eeba76c57edbdc5172c2633239c3736eae9",
+            "image_id": "sha256:33ea05663a0b1918b4dbcd22bb62c353217928a5a8e8535f9bc6b72189926c30",
+            "labels": {
+              "security.profile": "security-native-static-linux/v1",
+              "security.request": "24cbc7c6c0576dcc4887d088406323c84f743481440713e4273b32782d41f46b",
+              "security.task": "st-aadb9dab93944755a72fff7cf84d4461",
+              "security.workspace": "f1d617c1a0e3fd728c9c9b02ec3b901972c8e0441ec3d7b1dfc5663906fba6c8"
+            },
+            "name": "/security-native-st-aadb9dab93944755a72fff7cf84d4461"
+          },
+          "container_exit_observed": true,
+          "container_removed": true,
+          "create_intent": true,
+          "error": null,
+          "evidence_deleted": false,
+          "exit_code": 0,
+          "exit_confirmed": true,
+          "helpers_exit_confirmed": true,
+          "request_sha256": "24cbc7c6c0576dcc4887d088406323c84f743481440713e4273b32782d41f46b",
+          "schema": "security-native-container-receipt/v1",
+          "stop_reason": null,
+          "task_id": "st-aadb9dab93944755a72fff7cf84d4461"
+        },
+        "name": "original_container_and_helpers_released",
+        "ok": true
+      },
+      {
+        "details": {
+          "expected": {
+            "line": 2,
+            "model_target": "fs.readFileSync",
+            "path": "helper.js"
+          },
+          "observed": [
+            {
+              "id": "candidate.8a33b2affbbb994845fc0d092104c78779b84ecb50cabf01ceed99b941075a01",
+              "model": {
+                "id": "e-i3.node-file-path",
+                "target": "fs.readFileSync"
+              },
+              "sink": {
+                "bytes": 110,
+                "end": {
+                  "col": 51,
+                  "line": 2,
+                  "offset": 81
+                },
+                "path": "helper.js",
+                "sha256": "cdfa70152b6ed5197e602f757805074e0930381a751a3cb28e16002a4c3393c8",
+                "span": {
+                  "end_byte": 81,
+                  "end_column_byte": 50,
+                  "end_line": 2,
+                  "file_sha256": "cdfa70152b6ed5197e602f757805074e0930381a751a3cb28e16002a4c3393c8",
+                  "path": "helper.js",
+                  "project_id": "58f91216-040e-5aae-86f9-7242b3c32b99",
+                  "protocol_version": "1.0.0-rc1",
+                  "schema": "se.source_span/1",
+                  "snapshot_id": "d120-native-js-commonjs-wrapper",
+                  "start_byte": 60,
+                  "start_column_byte": 29,
+                  "start_line": 2,
+                  "workspace_id": "f1d617c1a0e3fd728c9c9b02ec3b901972c8e0441ec3d7b1dfc5663906fba6c8"
+                },
+                "start": {
+                  "col": 30,
+                  "line": 2,
+                  "offset": 60
+                }
+              }
+            }
+          ]
+        },
+        "name": "frozen_actual_sink_and_model",
+        "ok": true
+      },
+      {
+        "details": {
+          "actual": [
+            "file_path_containment_not_proven"
+          ],
+          "located_gaps": [
+            {
+              "call_id": "x.5df109e22971d238f4cea72d9705436223edc43b16fa0b60b786c011954ffc6d",
+              "function_id": "fn.81805258b783c28f479fd3824337aeea9768f9a04e0010abaeafe799bc77302d",
+              "id": "gap.e97af0aec39f2f36bc250d0b6d1b7bf89c6ffc1cbcc874829b9f2bb39d0b4831",
+              "impact": "此区域或关系尚未闭合，不得把无候选视为安全。",
+              "kind": "binding_ambiguity",
+              "next_step": "核对相应源码、框架/模型条件或准备有引用的独立审查；当前不调用模型。",
+              "path": "helper.js",
+              "reason": "file_path_containment_not_proven",
+              "span": {
+                "end_byte": 81,
+                "end_column_byte": 50,
+                "end_line": 2,
+                "file_sha256": "cdfa70152b6ed5197e602f757805074e0930381a751a3cb28e16002a4c3393c8",
+                "path": "helper.js",
+                "project_id": "58f91216-040e-5aae-86f9-7242b3c32b99",
+                "protocol_version": "1.0.0-rc1",
+                "schema": "se.source_span/1",
+                "snapshot_id": "d120-native-js-commonjs-wrapper",
+                "start_byte": 60,
+                "start_column_byte": 29,
+                "start_line": 2,
+                "workspace_id": "f1d617c1a0e3fd728c9c9b02ec3b901972c8e0441ec3d7b1dfc5663906fba6c8"
+              }
+            }
+          ],
+          "reason": "file_path_containment_not_proven"
+        },
+        "name": "required_case_gap_file_path_containment_not_proven",
+        "ok": true
+      },
+      {
+        "details": [
+          {
+            "id": "candidate.8a33b2affbbb994845fc0d092104c78779b84ecb50cabf01ceed99b941075a01",
+            "input": {
+              "bytes": 204,
+              "end": {
+                "col": 41,
+                "line": 5,
+                "offset": 172
+              },
+              "path": "app.js",
+              "sha256": "9598f0cd2bdc5e5f3df5bd3cfb076104e6cdadf67823a273af2591046afd6840",
+              "span": {
+                "end_byte": 172,
+                "end_column_byte": 40,
+                "end_line": 5,
+                "file_sha256": "9598f0cd2bdc5e5f3df5bd3cfb076104e6cdadf67823a273af2591046afd6840",
+                "path": "app.js",
+                "project_id": "58f91216-040e-5aae-86f9-7242b3c32b99",
+                "protocol_version": "1.0.0-rc1",
+                "schema": "se.source_span/1",
+                "snapshot_id": "d120-native-js-commonjs-wrapper",
+                "start_byte": 153,
+                "start_column_byte": 21,
+                "start_line": 5,
+                "workspace_id": "f1d617c1a0e3fd728c9c9b02ec3b901972c8e0441ec3d7b1dfc5663906fba6c8"
+              },
+              "start": {
+                "col": 22,
+                "line": 5,
+                "offset": 153
+              }
+            }
+          }
+        ],
+        "name": "cross_file_source_and_witness",
+        "ok": false
+      },
+      {
+        "details": null,
+        "name": "no_dangling_gap_call_reference",
+        "ok": true
+      }
+    ],
+    "actual_rules": [
+      "native.path"
+    ],
+    "rule_coverage": [
+      {
+        "bytes": 204,
+        "language": "javascript",
+        "path": "app.js",
+        "reasons": [
+          "callee_may_throw",
+          "missing_or_external_module",
+          "module_initialization_assumed",
+          "summary_partial"
+        ],
+        "sha256": "9598f0cd2bdc5e5f3df5bd3cfb076104e6cdadf67823a273af2591046afd6840",
+        "state": "partial"
+      },
+      {
+        "bytes": 110,
+        "language": "javascript",
+        "path": "helper.js",
+        "reasons": [
+          "callee_may_throw",
+          "field_write_receiver_unknown",
+          "field_write_target_unknown",
+          "missing_or_external_module",
+          "read_tdz"
+        ],
+        "sha256": "cdfa70152b6ed5197e602f757805074e0930381a751a3cb28e16002a4c3393c8",
+        "state": "partial"
+      }
+    ],
+    "rule_gaps": [
+      "helper.js:x.5df109e22971d238f4cea72d9705436223edc43b16fa0b60b786c011954ffc6d:file_path_containment_not_proven",
+      "绑定不唯一：helper.js:modified API member",
+      "不覆盖所有框架/动态导入/反射/运行时权限与部署；无候选不等于安全。",
+      "HTTP来源以字符串路径为基础；NoSQL结构/操作符是需复核的对象类型条件分支，不是精确对象类型推导；隐式转换、副作用、驱动版本及接收者仍有缺口。",
+      "模板正文接口与显式autoescape配置分开；HTML/Dust/EJS模板文件正文、数据库存储到渲染的链路和具体输出上下文未全量建模。"
+    ],
+    "calls": [
+      {
+        "id": "x.9b01ffe1fce44f07868ec69cfa8597170b80f6880a85a0249d303be2dd696ab6",
+        "caller": "fn.ce45f2baa7fa8ec856661a596dd2e8e8ced5499db8e5f1638fe6c7d3203e3f21",
+        "path": "app.js",
+        "span": {
+          "end_byte": 173,
+          "end_column_byte": 41,
+          "end_line": 5,
+          "file_sha256": "9598f0cd2bdc5e5f3df5bd3cfb076104e6cdadf67823a273af2591046afd6840",
+          "path": "app.js",
+          "project_id": "58f91216-040e-5aae-86f9-7242b3c32b99",
+          "protocol_version": "1.0.0-rc1",
+          "schema": "se.source_span/1",
+          "snapshot_id": "d120-native-js-commonjs-wrapper",
+          "start_byte": 141,
+          "start_column_byte": 9,
+          "start_line": 5,
+          "workspace_id": "f1d617c1a0e3fd728c9c9b02ec3b901972c8e0441ec3d7b1dfc5663906fba6c8"
+        },
+        "target_api": null,
+        "targets": [
+          "fn.81805258b783c28f479fd3824337aeea9768f9a04e0010abaeafe799bc77302d"
+        ],
+        "resolution": "static_unique",
+        "cross_file": true
+      }
+    ],
+    "witness": [
+      {
+        "sink": {
+          "bytes": 110,
+          "end": {
+            "col": 51,
+            "line": 2,
+            "offset": 81
+          },
+          "path": "helper.js",
+          "sha256": "cdfa70152b6ed5197e602f757805074e0930381a751a3cb28e16002a4c3393c8",
+          "span": {
+            "end_byte": 81,
+            "end_column_byte": 50,
+            "end_line": 2,
+            "file_sha256": "cdfa70152b6ed5197e602f757805074e0930381a751a3cb28e16002a4c3393c8",
+            "path": "helper.js",
+            "project_id": "58f91216-040e-5aae-86f9-7242b3c32b99",
+            "protocol_version": "1.0.0-rc1",
+            "schema": "se.source_span/1",
+            "snapshot_id": "d120-native-js-commonjs-wrapper",
+            "start_byte": 60,
+            "start_column_byte": 29,
+            "start_line": 2,
+            "workspace_id": "f1d617c1a0e3fd728c9c9b02ec3b901972c8e0441ec3d7b1dfc5663906fba6c8"
+          },
+          "start": {
+            "col": 30,
+            "line": 2,
+            "offset": 60
+          }
+        },
+        "source": {
+          "bytes": 204,
+          "end": {
+            "col": 41,
+            "line": 5,
+            "offset": 172
+          },
+          "path": "app.js",
+          "sha256": "9598f0cd2bdc5e5f3df5bd3cfb076104e6cdadf67823a273af2591046afd6840",
+          "span": {
+            "end_byte": 172,
+            "end_column_byte": 40,
+            "end_line": 5,
+            "file_sha256": "9598f0cd2bdc5e5f3df5bd3cfb076104e6cdadf67823a273af2591046afd6840",
+            "path": "app.js",
+            "project_id": "58f91216-040e-5aae-86f9-7242b3c32b99",
+            "protocol_version": "1.0.0-rc1",
+            "schema": "se.source_span/1",
+            "snapshot_id": "d120-native-js-commonjs-wrapper",
+            "start_byte": 153,
+            "start_column_byte": 21,
+            "start_line": 5,
+            "workspace_id": "f1d617c1a0e3fd728c9c9b02ec3b901972c8e0441ec3d7b1dfc5663906fba6c8"
+          },
+          "start": {
+            "col": 22,
+            "line": 5,
+            "offset": 153
+          }
+        },
+        "paths": [
+          [
+            {
+              "id": "proof.54d0c960bbb086e51c85bbd7b1717ce23f59e963608b490fd1347fee97c3ba78",
+              "location": {
+                "bytes": 204,
+                "end": {
+                  "col": 41,
+                  "line": 5,
+                  "offset": 172
+                },
+                "path": "app.js",
+                "sha256": "9598f0cd2bdc5e5f3df5bd3cfb076104e6cdadf67823a273af2591046afd6840",
+                "span": {
+                  "end_byte": 172,
+                  "end_column_byte": 40,
+                  "end_line": 5,
+                  "file_sha256": "9598f0cd2bdc5e5f3df5bd3cfb076104e6cdadf67823a273af2591046afd6840",
+                  "path": "app.js",
+                  "project_id": "58f91216-040e-5aae-86f9-7242b3c32b99",
+                  "protocol_version": "1.0.0-rc1",
+                  "schema": "se.source_span/1",
+                  "snapshot_id": "d120-native-js-commonjs-wrapper",
+                  "start_byte": 153,
+                  "start_column_byte": 21,
+                  "start_line": 5,
+                  "workspace_id": "f1d617c1a0e3fd728c9c9b02ec3b901972c8e0441ec3d7b1dfc5663906fba6c8"
+                },
+                "start": {
+                  "col": 22,
+                  "line": 5,
+                  "offset": 153
+                }
+              },
+              "model_refs": [
+                "62496ef678c95e5314e102a55f533c9242fb3a5e60f615cb4cf6b8557184b620"
+              ],
+              "operation": "rule_source",
+              "summary_refs": [],
+              "unknown_reasons": []
+            },
+            {
+              "id": "proof.125c8410659033955145c6bd0179b47e6fec52962398b92eddda19f973e019a6",
+              "location": {
+                "bytes": 110,
+                "end": {
+                  "col": 19,
+                  "line": 2,
+                  "offset": 49
+                },
+                "path": "helper.js",
+                "sha256": "cdfa70152b6ed5197e602f757805074e0930381a751a3cb28e16002a4c3393c8",
+                "span": {
+                  "end_byte": 49,
+                  "end_column_byte": 18,
+                  "end_line": 2,
+                  "file_sha256": "cdfa70152b6ed5197e602f757805074e0930381a751a3cb28e16002a4c3393c8",
+                  "path": "helper.js",
+                  "project_id": "58f91216-040e-5aae-86f9-7242b3c32b99",
+                  "protocol_version": "1.0.0-rc1",
+                  "schema": "se.source_span/1",
+                  "snapshot_id": "d120-native-js-commonjs-wrapper",
+                  "start_byte": 45,
+                  "start_column_byte": 14,
+                  "start_line": 2,
+                  "workspace_id": "f1d617c1a0e3fd728c9c9b02ec3b901972c8e0441ec3d7b1dfc5663906fba6c8"
+                },
+                "start": {
+                  "col": 15,
+                  "line": 2,
+                  "offset": 45
+                }
+              },
+              "model_refs": [],
+              "operation": "parameter",
+              "summary_refs": [],
+              "unknown_reasons": []
+            },
+            {
+              "id": "proof.397aca3d84d56b2b29ee05c3f26d020e888a9aee87b48780fd140df3f3e1f96a",
+              "location": {
+                "bytes": 110,
+                "end": {
+                  "col": 50,
+                  "line": 2,
+                  "offset": 80
+                },
+                "path": "helper.js",
+                "sha256": "cdfa70152b6ed5197e602f757805074e0930381a751a3cb28e16002a4c3393c8",
+                "span": {
+                  "end_byte": 80,
+                  "end_column_byte": 49,
+                  "end_line": 2,
+                  "file_sha256": "cdfa70152b6ed5197e602f757805074e0930381a751a3cb28e16002a4c3393c8",
+                  "path": "helper.js",
+                  "project_id": "58f91216-040e-5aae-86f9-7242b3c32b99",
+                  "protocol_version": "1.0.0-rc1",
+                  "schema": "se.source_span/1",
+                  "snapshot_id": "d120-native-js-commonjs-wrapper",
+                  "start_byte": 76,
+                  "start_column_byte": 45,
+                  "start_line": 2,
+                  "workspace_id": "f1d617c1a0e3fd728c9c9b02ec3b901972c8e0441ec3d7b1dfc5663906fba6c8"
+                },
+                "start": {
+                  "col": 46,
+                  "line": 2,
+                  "offset": 76
+                }
+              },
+              "model_refs": [],
+              "operation": "name",
+              "summary_refs": [],
+              "unknown_reasons": []
+            }
+          ]
+        ]
+      }
+    ]
+  }
+]

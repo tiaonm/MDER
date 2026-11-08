@@ -1,0 +1,32 @@
+{
+  "schema": "d146-e0020-sqlite-cursor-api-mapping/1",
+  "version": "sqlite-cursor-acceptance/0.1.1-rc1",
+  "phases": ["targeted", "full-effect"],
+  "project": "dsvpwa",
+  "case_ids": ["dsvpwa-sql-id-text", "dsvpwa-sql-password-text"],
+  "rule_id": "native.sql",
+  "additional_api": "sqlite3.cursor.execute",
+  "sink_model_id": "e-dev.sqlite-query",
+  "source_model_id": "e-i3.httpserver-parameters",
+  "source_target_prefix": "http.server.request.parameters",
+  "rule_pack": "e-development-mechanisms/0.2.4-rc1",
+  "live_revision": "e0020-i3",
+  "replay_revision": "e0019-i3",
+  "parent_composition_ref": {"path": "runtime/security/native-engine/v1/compositions/d146-r3-primary-r1/composition-manifest.json", "bytes": 62393, "sha256": "14866e1b1197ce32626e40149b43da603274252bc8e7822dba34c1a82b1b7151"},
+  "requirements_ref": {"path": "runtime/d145/target-requirements.json", "bytes": 1949, "sha256": "a9a818fd5b0211b02dc3376bc116bcf3ce003bc461301df3bff5beddef936b7a"},
+  "dataset_ref": {"path": "runtime/d145/development-datasets/dsvpwa.json", "bytes": 62342, "sha256": "bb612c5217d6880459a0be0b2de3f7ef41b1911fd3e2d25f80bb245ca1d317e2"},
+  "rules_ref": {"path": "runtime/security/native-engine/v1/compositions/d146-r3-primary-r1/rules/e-development-mechanisms/0.2.4-rc1/rules.json", "bytes": 1917, "sha256": "ddf0cc68c96ff58c8359d4399a7644cac76882508b2cf8bfd31ff9a8bbd0a1ec"},
+  "models_ref": {"path": "runtime/security/native-engine/v1/compositions/d146-r3-primary-r1/rules/e-development-mechanisms/0.2.4-rc1/models.json", "bytes": 23800, "sha256": "939ac3361ea43d1ca1aff37f99c0ea1532d7ccc89135734e90354c341ef94190"},
+  "legacy_comparator_ref": {"path": "tests/verification/d145/comparator.py", "bytes": 20528, "sha256": "3ec8a584836c2a1d3fb6ee7d804e755f02d8d1037d108048e3945141d7e80ef3"},
+  "semantic_implementation_ref": {"path": "tests/verification/d146/r3/api_mapping.py", "bytes": 11000, "sha256": "b1fd3e852de32e9cb4bf4235293400514e68f1655b52fde6c2cb4bd07969d3d2"},
+  "live_profile_required": true,
+  "future_engine_artifact_digest_embedded": false,
+  "api_identity_rewritten": false,
+  "historical_grade_rewritten": false,
+  "candidate_only": true,
+  "security_confirmation": false,
+  "official_references": [
+    {"url": "https://docs.python.org/3.12/library/sqlite3.html#sqlite3.Cursor.execute", "basis": "沿已核SQLite cursor具体API证据语义；不把connection.execute改名或纳入同一API。"},
+    {"url": "https://peps.python.org/pep-0249/#cursor-methods", "basis": "仅沿既有DBAPI cursor协议的准确实现登记，不扩展任意同名方法。"}
+  ]
+}

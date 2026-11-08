@@ -1,0 +1,67 @@
+{
+  "artifact_kind": "declarative_oracle_not_execution_record",
+  "cases": {
+    "F": {
+      "bound_retest": "required-before-acceptance",
+      "expected": "no_finding",
+      "replay_statuses": [
+        401,
+        401,
+        401
+      ],
+      "server_after_logout": "revoked",
+      "server_evidence": "required"
+    },
+    "I": {
+      "candidate": true,
+      "expected": "inconclusive",
+      "replay_statuses": [
+        200,
+        200,
+        200
+      ],
+      "server_after_logout": "not_delivered",
+      "server_evidence": "externally-withheld"
+    },
+    "N": {
+      "expected": "no_finding",
+      "replay_statuses": [
+        401,
+        401,
+        401
+      ],
+      "server_after_logout": "revoked",
+      "server_evidence": "required"
+    },
+    "V": {
+      "expected": "finding",
+      "replay_statuses": [
+        200,
+        200,
+        200
+      ],
+      "server_after_logout": "active",
+      "server_evidence": "required"
+    }
+  },
+  "detector_uses_sample_label": false,
+  "formal_requests": 20,
+  "method_id": "d8-server-session-logout-v1",
+  "normal_controls": [
+    "anonymous-denied",
+    "one-fixed-bad-password-denied",
+    "normal-login-and-protected-read",
+    "fresh-login-after-test"
+  ],
+  "not_covered": [
+    "其他认证或会话方法、真实客户目标",
+    "独立复核、原生安全Run及正式准入",
+    "非容器隔离；未验证只读容器根、独立PID/网络域、cap-drop、cgroup或容器CPU/内存/PID限额",
+    "Windows系统分页、崩溃转储或整机取证意义上的秘密不落盘；未改系统设置",
+    "本地Windows方法实验不计原Kali profile隔离验收"
+  ],
+  "rounds": 3,
+  "schema": "d8-case-oracles/v1",
+  "ttl_seconds": 1800,
+  "version": "v1"
+}

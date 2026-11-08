@@ -1,0 +1,106 @@
+{
+  "executed": false,
+  "format": "d69-original-benign-sources/1",
+  "not_project_or_holdout": true,
+  "origin": "M authored from scratch for public protocol engineering only",
+  "records": [
+    {
+      "bytes": 38,
+      "language": "python",
+      "path": "identity.py",
+      "purpose": "raw source identity/position material, not language-engine acceptance or security oracle",
+      "raw_utf8_hex": "646566206964656e746974792876616c7565293a0a2020202072657475726e2076616c75650a",
+      "sha256": "edaaeb1663f87186a7d2b9942f72c68fdfb45038cadc123c80897872606d0c10"
+    },
+    {
+      "bytes": 65,
+      "language": "python",
+      "path": "branch.py",
+      "purpose": "raw source identity/position material, not language-engine acceptance or security oracle",
+      "raw_utf8_hex": "646566207069636b28666c61672c20612c2062293a0a20202020696620666c61673a0a202020202020202072657475726e20610a2020202072657475726e20620a",
+      "sha256": "ec2fc3fce27f4e4bd66724757970652dce3e8a7a1c593ebcf53e79882e36d9fc"
+    },
+    {
+      "bytes": 94,
+      "language": "python",
+      "path": "loop.py",
+      "purpose": "raw source identity/position material, not language-engine acceptance or security oracle",
+      "raw_utf8_hex": "64656620746f74616c286974656d73293a0a20202020636f756e74203d20300a20202020666f72206974656d20696e206974656d733a0a2020202020202020636f756e74202b3d206974656d0a2020202072657475726e20636f756e740a",
+      "sha256": "47a1e0f548934a745258537e0577bb8f8bb93d1ee78accc5a51a67b0a3c9e349"
+    },
+    {
+      "bytes": 17,
+      "language": "python",
+      "path": "unicode.py",
+      "purpose": "raw source identity/position material, not language-engine acceptance or security oracle",
+      "raw_utf8_hex": "6c6162656c203d2022e6b5b7e9b8a5220a",
+      "sha256": "9902bc7d1d26ff75a1c73ebf5ae839e093c7918b422d5c90040b5a9a694bab32"
+    },
+    {
+      "bytes": 26,
+      "language": "python",
+      "path": "crlf.py",
+      "purpose": "raw source identity/position material, not language-engine acceptance or security oracle",
+      "raw_utf8_hex": "76616c7565203d20310d0a6f74686572203d2076616c75650d0a",
+      "sha256": "f28a8e1ae5cf27c89d7107e783c74408f5c0a9e7aebb4f215959b05433f19f91"
+    },
+    {
+      "bytes": 13,
+      "language": "python",
+      "path": "bom.py",
+      "purpose": "raw source identity/position material, not language-engine acceptance or security oracle",
+      "raw_utf8_hex": "efbbbf76616c7565203d20310a",
+      "sha256": "887083358166745984e322f9cf4161eda8f8c2eda61b95b0d686a24eb5722e25"
+    },
+    {
+      "bytes": 43,
+      "language": "javascript",
+      "path": "identity.js",
+      "purpose": "raw source identity/position material, not language-engine acceptance or security oracle",
+      "raw_utf8_hex": "66756e6374696f6e206964656e746974792876616c756529207b2072657475726e2076616c75653b207d0a",
+      "sha256": "9fc091a0a1038c1bbe8a1864b2b2270e476f25f0fb3cfa6643eb112abc606808"
+    },
+    {
+      "bytes": 51,
+      "language": "javascript",
+      "path": "branch.js",
+      "purpose": "raw source identity/position material, not language-engine acceptance or security oracle",
+      "raw_utf8_hex": "66756e6374696f6e207069636b28666c61672c20612c206229207b2072657475726e20666c6167203f2061203a20623b207d0a",
+      "sha256": "904d23adb7f2a679084890136889129142fe33282241a2344fa7a3885df70398"
+    },
+    {
+      "bytes": 51,
+      "language": "javascript",
+      "path": "object.js",
+      "purpose": "raw source identity/position material, not language-engine acceptance or security oracle",
+      "raw_utf8_hex": "636f6e7374206974656d203d207b76616c75653a20317d3b0a636f6e7374206f74686572203d206974656d2e76616c75653b0a",
+      "sha256": "034fdeb1ad74a8b35908a28e332bd7b51a8f0e4588fa6ccdd30e6415d4925992"
+    },
+    {
+      "bytes": 63,
+      "language": "javascript",
+      "path": "loop.js",
+      "purpose": "raw source identity/position material, not language-engine acceptance or security oracle",
+      "raw_utf8_hex": "6c657420746f74616c203d20303b0a666f722028636f6e73742076616c7565206f66205b312c20325d29207b20746f74616c202b3d2076616c75653b207d0a",
+      "sha256": "e486661a8fdeee2c3c7e7620e95be3a83b3a977c64efce45216bd9bdf3c2fbf6"
+    },
+    {
+      "bytes": 144,
+      "language": "python",
+      "path": "exception.py",
+      "purpose": "raw source identity/position material, not language-engine acceptance or security oracle",
+      "raw_utf8_hex": "64656620736166655f76616c756528666c6167293a0a202020207472793a0a2020202020202020696620666c61673a0a20202020202020202020202072616973652056616c75654572726f72282262656e69676e22290a202020202020202072657475726e20310a202020206578636570742056616c75654572726f723a0a202020202020202072657475726e20300a",
+      "sha256": "df47b16090491ca36af0f5a207cabbcd701bdbbecc3c1c07ea58bebc18c1508a"
+    },
+    {
+      "bytes": 70,
+      "language": "javascript",
+      "path": "finally.js",
+      "purpose": "raw source identity/position material, not language-engine acceptance or security oracle",
+      "raw_utf8_hex": "66756e6374696f6e2076616c75652829207b20747279207b2072657475726e20313b207d2066696e616c6c79207b20636f6e737420646f6e65203d20747275653b207d207d0a",
+      "sha256": "e1dee0d3cbc97e891bbebbd4044a4d68dbeccc3d476656732bdba7bdd8f5fba6"
+    }
+  ],
+  "source_bytes": 675,
+  "visibility": "engineering_only"
+}

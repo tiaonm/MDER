@@ -1,0 +1,100 @@
+[
+  {
+    "case_id": "js-router-get-command",
+    "files": ["router_command.js"],
+    "mechanism": "外部Express.Router构造、实际get登记和任意命名回调的HTTP来源到命令文本",
+    "expectation": "candidate", "rule_id": "native.command", "path": "router_command.js", "lines": [7, 7],
+    "requires_model_target": "child_process.exec"
+  },
+  {
+    "case_id": "js-router-post-raw-query",
+    "files": ["router_sql.js"],
+    "mechanism": "外部Router.post与明确Sequelize实例raw query，不扩大到ORM结构值",
+    "expectation": "candidate", "rule_id": "native.sql", "path": "router_sql.js", "lines": [8, 8],
+    "requires_model_target": "sequelize.instance.query"
+  },
+  {
+    "case_id": "js-router-command-constant",
+    "files": ["router_command_constant.js"],
+    "mechanism": "已登记处理器中的固定命令不因规划适用而生成来源候选",
+    "expectation": "normal_negative", "rule_id": "native.command", "path": "router_command_constant.js", "lines": [6, 6],
+    "requires_model_target": "child_process.exec"
+  },
+  {
+    "case_id": "js-router-sql-parameters",
+    "files": ["router_sql_parameters.js"],
+    "mechanism": "SQL固定文本与replacements严格分离，参数来源不当SQL文本来源",
+    "expectation": "normal_negative", "rule_id": "native.sql", "path": "router_sql_parameters.js", "lines": [7, 7],
+    "requires_model_target": "sequelize.instance.query"
+  },
+  {
+    "case_id": "js-router-fake-object",
+    "files": ["router_fake.js"],
+    "mechanism": "普通对象get调用不授予框架请求角色；缺口不冒充正常安全负例",
+    "expectation": "gap_control", "rule_id": "native.command", "path": "router_fake.js", "lines": [5, 5],
+    "forbidden_model_target": "express.request.query.document"
+  },
+  {
+    "case_id": "js-router-unregistered-function",
+    "files": ["router_unregistered.js"],
+    "mechanism": "仅构造Router但未登记函数，不能凭incoming.query拼写认来源",
+    "expectation": "gap_control", "rule_id": "native.command", "path": "router_unregistered.js", "lines": [6, 6],
+    "forbidden_model_target": "express.request.query.document"
+  },
+  {
+    "case_id": "js-router-shadowed-library",
+    "files": ["router_shadow.js"],
+    "mechanism": "同名函数参数遮蔽外部导入，不恢复Router构造身份",
+    "expectation": "gap_control", "rule_id": "native.command", "path": "router_shadow.js", "lines": [7, 7],
+    "forbidden_model_target": "express.request.query.document"
+  },
+  {
+    "case_id": "js-router-reassigned-receiver",
+    "files": ["router_reassigned.js"],
+    "mechanism": "接收者重赋值使构造身份不唯一，不按变量原名复活框架角色",
+    "expectation": "gap_control", "rule_id": "native.command", "path": "router_reassigned.js", "lines": [7, 7],
+    "forbidden_model_target": "express.request.query.document"
+  },
+  {
+    "case_id": "js-router-replaced-get",
+    "files": ["router_member_replaced.js"],
+    "mechanism": "已替换get成员不是原外部登记接口，未知保持",
+    "expectation": "gap_control", "rule_id": "native.command", "path": "router_member_replaced.js", "lines": [7, 7],
+    "forbidden_model_target": "express.request.query.document"
+  },
+  {
+    "case_id": "js-router-computed-write",
+    "files": ["router_computed_write.js"],
+    "mechanism": "计算成员写入可能覆盖get，不能只检查静态成员名称",
+    "expectation": "gap_control", "rule_id": "native.command", "path": "router_computed_write.js", "lines": [7, 7],
+    "forbidden_model_target": "express.request.query.document"
+  },
+  {
+    "case_id": "js-router-prototype-replaced",
+    "files": ["router_prototype_replaced.js"],
+    "mechanism": "Router构造器原型被改写后不恢复原实例登记语义",
+    "expectation": "gap_control", "rule_id": "native.command", "path": "router_prototype_replaced.js", "lines": [7, 7],
+    "forbidden_model_target": "express.request.query.document"
+  },
+  {
+    "case_id": "js-router-unapproved-all",
+    "files": ["router_unapproved_method.js"],
+    "mechanism": "未批准all不被前缀模型自动扩族；只保留本轮get/post范围",
+    "expectation": "gap_control", "rule_id": "native.command", "path": "router_unapproved_method.js", "lines": [6, 6],
+    "forbidden_model_target": "express.request.query.document"
+  },
+  {
+    "case_id": "js-router-imported-final-handler",
+    "files": ["router_chain_handlers.js", "router_chain_middleware.js", "router_chain_register.js"],
+    "mechanism": "导出登记函数内的Router.get，路径与普通中间件之后的相对CommonJS最后处理器仍获准确角色",
+    "expectation": "candidate", "rule_id": "native.command", "path": "router_chain_handlers.js", "lines": [6, 6],
+    "requires_model_target": "child_process.exec"
+  },
+  {
+    "case_id": "js-router-error-middleware-not-request",
+    "files": ["router_chain_handlers.js", "router_chain_middleware.js", "router_chain_register.js"],
+    "mechanism": "四参数错误中间件不能把首err错授HTTP请求角色；本增量未建模错误调用路径",
+    "expectation": "gap_control", "rule_id": "native.command", "path": "router_chain_middleware.js", "lines": [7, 7],
+    "forbidden_model_target": "express.request.query.error_document"
+  }
+]

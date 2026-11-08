@@ -1,0 +1,190 @@
+{
+  "D69_original41_binding": "b08f94ba1f78a6415cfb0f231a3d59e3a10c8850b9fe56b92dc63e39329efa0e",
+  "D70_original_delivery_binding_raw_sha256": "7efc74521b0463fa5d99ad8e315874f03656090bf9542a2187e841da2c7ef9be",
+  "automatic_retries": 0,
+  "binding_method": "SHA256 UTF8 canonical JSON member list; sorted POSIX path, ensure_ascii=false, sort_keys=true, separators comma/colon; raw file SHA; no self-reference",
+  "binding_self_excluded": true,
+  "budget_plan": {
+    "bytes": 9818,
+    "path": "规划/冻结计划/D71_D69_acceptance_v2_budget_v1.json",
+    "sha256": "da1884323185edbe62cb1accaf2a539b5232002b5714a7bf89e82d55bff09ca3"
+  },
+  "component": "d69-acceptance/0.2.0-rc1",
+  "confirmation_required": "New explicit operator approval of this raw binding and budget required before one future batch. No E2B, Docker/platform/target/model or other checks.",
+  "execution_authorized": false,
+  "goals": [
+    "G-ADAPT",
+    "G-EXEC",
+    "G-EVIDENCE"
+  ],
+  "known_old_file_preservation": {
+    "backed_dynamic_entry_updates": 2,
+    "count": 1426,
+    "missing": 0,
+    "unchanged": 1424,
+    "unexpected_changed": 0
+  },
+  "member_count": 31,
+  "members": [
+    {
+      "bytes": 10148,
+      "path": "DEVELOPMENT.md",
+      "sha256": "56829e4a6e94671154412476a578e3bd13a3977be04cec4f1af4872bc39489a6"
+    },
+    {
+      "bytes": 860,
+      "path": "runtime/d71/d69-harness-author-20261101T125817Z-1ed4ff19/author-actions.json",
+      "sha256": "e3f6c563062d343109e7cc85f98c99363ba97dc1a718b389f435a2b9d1ec8d27"
+    },
+    {
+      "bytes": 5040,
+      "path": "runtime/d71/d69-harness-author-20261101T125817Z-1ed4ff19/author-source/verification/d69_acceptance_v2/README.md",
+      "sha256": "77c7b5ca96b19de545c5b43f8d26ae82823b843aed94beda9d15b74f8617bdcb"
+    },
+    {
+      "bytes": 106,
+      "path": "runtime/d71/d69-harness-author-20261101T125817Z-1ed4ff19/author-source/verification/d69_acceptance_v2/__init__.py",
+      "sha256": "a2381675868b223c4467c570ac65c0ba0b3d34e78ab0c53ebaf58a8d145962d3"
+    },
+    {
+      "bytes": 6169,
+      "path": "runtime/d71/d69-harness-author-20261101T125817Z-1ed4ff19/author-source/verification/d69_acceptance_v2/fixtures/probe_allowlist.json",
+      "sha256": "ee80c23bffe04923a4cd43619a4b0bf1d96151710fec26afd13e9280754ec9e7"
+    },
+    {
+      "bytes": 1812,
+      "path": "runtime/d71/d69-harness-author-20261101T125817Z-1ed4ff19/author-source/verification/d69_acceptance_v2/launch_once.py",
+      "sha256": "4a5896fe4bb466e8ec0621187298aae07ecfa4dbfc46b710a352ec10b13ba3fd"
+    },
+    {
+      "bytes": 7567,
+      "path": "runtime/d71/d69-harness-author-20261101T125817Z-1ed4ff19/author-source/verification/d69_acceptance_v2/process_policy.py",
+      "sha256": "30fecada1fe8abed44745710bd8e5f35a9c098a3ad60703646f8caef5ed9c026"
+    },
+    {
+      "bytes": 15469,
+      "path": "runtime/d71/d69-harness-author-20261101T125817Z-1ed4ff19/author-source/verification/d69_acceptance_v2/stage_runner.py",
+      "sha256": "c5c0e1bcc83d402f5486831d70358187af0c9d57e0f0cfdcf6dbcf1ec27c684e"
+    },
+    {
+      "bytes": 14238,
+      "path": "runtime/d71/d69-harness-author-20261101T125817Z-1ed4ff19/author-source/verification/d69_acceptance_v2/supervisor.py",
+      "sha256": "9e8813504be5a850bbeb3b780a51672f3fdf771470f75936ed38ca67cead9987"
+    },
+    {
+      "bytes": 3531,
+      "path": "runtime/d71/d69-harness-author-20261101T125817Z-1ed4ff19/author-source/verification/d69_acceptance_v2/test_process_policy.py",
+      "sha256": "b838305fe88fa93593bbb2063279b5fbb6f3452e69e57d14656d8989099f8e97"
+    },
+    {
+      "bytes": 602,
+      "path": "runtime/d71/d69-harness-author-20261101T125817Z-1ed4ff19/author-tool-budget-identities.json",
+      "sha256": "da5a996dea9c13c6c9a76d2af19e0e88e7e67ff5c73725f918895b92e1895d7a"
+    },
+    {
+      "bytes": 279057,
+      "path": "runtime/d71/d69-harness-author-20261101T125817Z-1ed4ff19/before-identities.json",
+      "sha256": "73b7a83f615b75a28f6e0bcab3b38682e94fb6bdf9d784a2ef61b16a14888e98"
+    },
+    {
+      "bytes": 10260,
+      "path": "runtime/d71/d69-harness-author-20261101T125817Z-1ed4ff19/before/DEVELOPMENT.md",
+      "sha256": "32feffe628c527817e9ad7f18e5d96039b04b7250e5e2f1ab028537f742cee56"
+    },
+    {
+      "bytes": 113927,
+      "path": "runtime/d71/d69-harness-author-20261101T125817Z-1ed4ff19/before/规划/路线.md",
+      "sha256": "57149550a4cb4d03f636eb1e3b3c59a311c3056a022208e4b1720ac763ee8ce6"
+    },
+    {
+      "bytes": 1553,
+      "path": "runtime/d71/d69-harness-author-20261101T125817Z-1ed4ff19/preservation-end.json",
+      "sha256": "436205ec81f3fa46bb5e410c545a98cd107fbc70f753436c5c377fa0d74e185b"
+    },
+    {
+      "bytes": 1106,
+      "path": "runtime/d71/d69-harness-author-20261101T125817Z-1ed4ff19/scope.json",
+      "sha256": "61a16436341ab40703e4ba1a428f5b182a67070f56f2af05e50cd90936361038"
+    },
+    {
+      "bytes": 156,
+      "path": "runtime/d71/d69-harness-author-20261101T125817Z-1ed4ff19/user-request.txt",
+      "sha256": "34c20670e71062682d8b9324070538c2d988ca2fa694465979f542bfe737ab26"
+    },
+    {
+      "bytes": 5040,
+      "path": "verification/d69_acceptance_v2/README.md",
+      "sha256": "77c7b5ca96b19de545c5b43f8d26ae82823b843aed94beda9d15b74f8617bdcb"
+    },
+    {
+      "bytes": 106,
+      "path": "verification/d69_acceptance_v2/__init__.py",
+      "sha256": "a2381675868b223c4467c570ac65c0ba0b3d34e78ab0c53ebaf58a8d145962d3"
+    },
+    {
+      "bytes": 6169,
+      "path": "verification/d69_acceptance_v2/fixtures/probe_allowlist.json",
+      "sha256": "ee80c23bffe04923a4cd43619a4b0bf1d96151710fec26afd13e9280754ec9e7"
+    },
+    {
+      "bytes": 1812,
+      "path": "verification/d69_acceptance_v2/launch_once.py",
+      "sha256": "4a5896fe4bb466e8ec0621187298aae07ecfa4dbfc46b710a352ec10b13ba3fd"
+    },
+    {
+      "bytes": 7567,
+      "path": "verification/d69_acceptance_v2/process_policy.py",
+      "sha256": "30fecada1fe8abed44745710bd8e5f35a9c098a3ad60703646f8caef5ed9c026"
+    },
+    {
+      "bytes": 15469,
+      "path": "verification/d69_acceptance_v2/stage_runner.py",
+      "sha256": "c5c0e1bcc83d402f5486831d70358187af0c9d57e0f0cfdcf6dbcf1ec27c684e"
+    },
+    {
+      "bytes": 14238,
+      "path": "verification/d69_acceptance_v2/supervisor.py",
+      "sha256": "9e8813504be5a850bbeb3b780a51672f3fdf771470f75936ed38ca67cead9987"
+    },
+    {
+      "bytes": 3531,
+      "path": "verification/d69_acceptance_v2/test_process_policy.py",
+      "sha256": "b838305fe88fa93593bbb2063279b5fbb6f3452e69e57d14656d8989099f8e97"
+    },
+    {
+      "bytes": 3675,
+      "path": "交付文档/D71_工具修订与复验确认.md",
+      "sha256": "1cab1455e7a2295451f0c00097e8b08ff488e4679935b11b243b8fbbd7e77a04"
+    },
+    {
+      "bytes": 6181,
+      "path": "实施记录/D71_验收工具兼容修订任务卡.md",
+      "sha256": "5e3c1ce419687df1ac6a4f821420acf8e33323b117dd6cc7fe888b1fd936d0f6"
+    },
+    {
+      "bytes": 9361,
+      "path": "实施记录/D71_验收记录.md",
+      "sha256": "8b3dd0401aa55f8b77feb366c71a7f1d893267e15a563d8b8990d2537ad0d9cd"
+    },
+    {
+      "bytes": 9818,
+      "path": "规划/冻结计划/D71_D69_acceptance_v2_budget_v1.json",
+      "sha256": "da1884323185edbe62cb1accaf2a539b5232002b5714a7bf89e82d55bff09ca3"
+    },
+    {
+      "bytes": 1888,
+      "path": "规划/冻结计划/D71_acceptance_v2_tool_identities_v1.json",
+      "sha256": "837c6955147380911229534ed17a67c55513bc4a4c9651b192a7b924a536f447"
+    },
+    {
+      "bytes": 113978,
+      "path": "规划/路线.md",
+      "sha256": "6c4e957c55d2d3351eb843f015b183ffbaf6839a2d1ce6e6cd0e34922c18a805"
+    }
+  ],
+  "members_binding_sha256": "e0e98d888cbf3c236cf8984f7bb9f34e3c35751cf50dcd1c68d13a5614972169",
+  "schema": "d71-author-delivery-binding/1",
+  "status": "author_complete_not_imported_or_run_awaiting_new_confirmation",
+  "subject_imports_checks_or_tests": 0,
+  "tool_eight_binding_sha256": "640a32d7bf8305e3c4c29f9f4207a4f64ab452a46dbfdc451a9ac9e1cdc4e4aa"
+}

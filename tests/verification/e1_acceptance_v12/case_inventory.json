@@ -1,0 +1,193 @@
+{
+  "adapter32": {
+    "count": 32,
+    "methods": [
+      {
+        "intent": "real_d65_output",
+        "method_id": "verification.e1_acceptance_v12.test_adapter.AdapterTests.test_a01_real_d65_output"
+      },
+      {
+        "intent": "crlf_and_lf_same_projection",
+        "method_id": "verification.e1_acceptance_v12.test_adapter.AdapterTests.test_a02_crlf_and_lf_same_projection"
+      },
+      {
+        "intent": "wrong_builder_name",
+        "method_id": "verification.e1_acceptance_v12.test_adapter.AdapterTests.test_a03_wrong_builder_name"
+      },
+      {
+        "intent": "wrong_driver",
+        "method_id": "verification.e1_acceptance_v12.test_adapter.AdapterTests.test_a04_wrong_driver"
+      },
+      {
+        "intent": "wrong_node_name",
+        "method_id": "verification.e1_acceptance_v12.test_adapter.AdapterTests.test_a05_wrong_node_name"
+      },
+      {
+        "intent": "wrong_node_endpoint",
+        "method_id": "verification.e1_acceptance_v12.test_adapter.AdapterTests.test_a06_wrong_node_endpoint"
+      },
+      {
+        "intent": "stopped_node",
+        "method_id": "verification.e1_acceptance_v12.test_adapter.AdapterTests.test_a07_stopped_node"
+      },
+      {
+        "intent": "multiple_nodes",
+        "method_id": "verification.e1_acceptance_v12.test_adapter.AdapterTests.test_a08_multiple_nodes"
+      },
+      {
+        "intent": "duplicate_identity_fields",
+        "method_id": "verification.e1_acceptance_v12.test_adapter.AdapterTests.test_a09_duplicate_identity_fields"
+      },
+      {
+        "intent": "missing_identity_fields",
+        "method_id": "verification.e1_acceptance_v12.test_adapter.AdapterTests.test_a10_missing_identity_fields"
+      },
+      {
+        "intent": "empty_or_banner_only",
+        "method_id": "verification.e1_acceptance_v12.test_adapter.AdapterTests.test_a11_empty_or_banner_only"
+      },
+      {
+        "intent": "bad_utf8_bom_controls",
+        "method_id": "verification.e1_acceptance_v12.test_adapter.AdapterTests.test_a12_bad_utf8_bom_controls"
+      },
+      {
+        "intent": "oversized_output",
+        "method_id": "verification.e1_acceptance_v12.test_adapter.AdapterTests.test_a13_oversized_output"
+      },
+      {
+        "intent": "missing_amd64",
+        "method_id": "verification.e1_acceptance_v12.test_adapter.AdapterTests.test_a14_missing_amd64"
+      },
+      {
+        "intent": "explicit_context_projection",
+        "method_id": "verification.e1_acceptance_v12.test_adapter.AdapterTests.test_a15_explicit_context_projection"
+      },
+      {
+        "intent": "remote_context_rejected",
+        "method_id": "verification.e1_acceptance_v12.test_adapter.AdapterTests.test_a16_remote_context_rejected"
+      },
+      {
+        "intent": "wrong_context_name_rejected",
+        "method_id": "verification.e1_acceptance_v12.test_adapter.AdapterTests.test_a17_wrong_context_name_rejected"
+      },
+      {
+        "intent": "invalid_policy_closed",
+        "method_id": "verification.e1_acceptance_v12.test_adapter.AdapterTests.test_a18_invalid_policy_closed"
+      },
+      {
+        "intent": "docker_commands_scoped",
+        "method_id": "verification.e1_acceptance_v12.test_adapter.AdapterTests.test_a19_docker_commands_scoped"
+      },
+      {
+        "intent": "build_and_inspect_same_selection",
+        "method_id": "verification.e1_acceptance_v12.test_adapter.AdapterTests.test_a20_build_and_inspect_same_selection"
+      },
+      {
+        "intent": "mutating_builder_ops_rejected",
+        "method_id": "verification.e1_acceptance_v12.test_adapter.AdapterTests.test_a21_mutating_builder_ops_rejected"
+      },
+      {
+        "intent": "saved_scoped_operations",
+        "method_id": "verification.e1_acceptance_v12.test_adapter.AdapterTests.test_a22_saved_scoped_operations"
+      },
+      {
+        "intent": "saved_unscoped_or_other_context_rejected",
+        "method_id": "verification.e1_acceptance_v12.test_adapter.AdapterTests.test_a23_saved_unscoped_or_other_context_rejected"
+      },
+      {
+        "intent": "resource_memory_parse",
+        "method_id": "verification.e1_acceptance_v12.test_adapter.AdapterTests.test_a24_resource_memory_parse"
+      },
+      {
+        "intent": "duplicate_or_bad_memory_rejected",
+        "method_id": "verification.e1_acceptance_v12.test_adapter.AdapterTests.test_a25_duplicate_or_bad_memory_rejected"
+      },
+      {
+        "intent": "df_parse_and_bad_rows",
+        "method_id": "verification.e1_acceptance_v12.test_adapter.AdapterTests.test_a26_df_parse_and_bad_rows"
+      },
+      {
+        "intent": "resources_thresholds_unchanged",
+        "method_id": "verification.e1_acceptance_v12.test_adapter.AdapterTests.test_a27_resources_thresholds_unchanged"
+      },
+      {
+        "intent": "partial_resource_projection_before_failure",
+        "method_id": "verification.e1_acceptance_v12.test_adapter.AdapterTests.test_a28_partial_resource_projection_before_failure"
+      },
+      {
+        "intent": "create_unknown_detection_scoped",
+        "method_id": "verification.e1_acceptance_v12.test_adapter.AdapterTests.test_a29_create_unknown_detection_scoped"
+      },
+      {
+        "intent": "pull_build_timeout_detection_scoped",
+        "method_id": "verification.e1_acceptance_v12.test_adapter.AdapterTests.test_a30_pull_build_timeout_detection_scoped"
+      },
+      {
+        "intent": "core_context_paths_and_recipe",
+        "method_id": "verification.e1_acceptance_v12.test_adapter.AdapterTests.test_a31_core_context_paths_and_recipe"
+      },
+      {
+        "intent": "runtime_input_inventory_and_version_isolation",
+        "method_id": "verification.e1_acceptance_v12.test_adapter.AdapterTests.test_a32_runtime_input_inventory_and_version_isolation"
+      }
+    ]
+  },
+  "fixture_not_present_readiness_or_target_security_evidence": true,
+  "harness8_proposed": {
+    "count": 8,
+    "methods": [
+      {
+        "method_id": "verification.e1_acceptance_v12.test_supervision.SupervisionTests.test_h01_wrong_binding_before_launch",
+        "parent_method_id": "verification.e1_acceptance_v1.test_supervision.SupervisionTests.test_h01_wrong_binding_before_launch",
+        "source": "D59 H01-H08 exact semantics, independent v2 receipts and event producer"
+      },
+      {
+        "method_id": "verification.e1_acceptance_v12.test_supervision.SupervisionTests.test_h02_exact_method_inventory",
+        "parent_method_id": "verification.e1_acceptance_v1.test_supervision.SupervisionTests.test_h02_exact_method_inventory",
+        "source": "D59 H01-H08 exact semantics, independent v2 receipts and event producer"
+      },
+      {
+        "method_id": "verification.e1_acceptance_v12.test_supervision.SupervisionTests.test_h03_empty_success_rejected",
+        "parent_method_id": "verification.e1_acceptance_v1.test_supervision.SupervisionTests.test_h03_empty_success_rejected",
+        "source": "D59 H01-H08 exact semantics, independent v2 receipts and event producer"
+      },
+      {
+        "method_id": "verification.e1_acceptance_v12.test_supervision.SupervisionTests.test_h04_strict_event_framing",
+        "parent_method_id": "verification.e1_acceptance_v1.test_supervision.SupervisionTests.test_h04_strict_event_framing",
+        "source": "D59 H01-H08 exact semantics, independent v2 receipts and event producer"
+      },
+      {
+        "method_id": "verification.e1_acceptance_v12.test_supervision.SupervisionTests.test_h05_subtest_failure_latches",
+        "parent_method_id": "verification.e1_acceptance_v1.test_supervision.SupervisionTests.test_h05_subtest_failure_latches",
+        "source": "D59 H01-H08 exact semantics, independent v2 receipts and event producer"
+      },
+      {
+        "method_id": "verification.e1_acceptance_v12.test_supervision.SupervisionTests.test_h06_result_without_exit",
+        "parent_method_id": "verification.e1_acceptance_v1.test_supervision.SupervisionTests.test_h06_result_without_exit",
+        "source": "D59 H01-H08 exact semantics, independent v2 receipts and event producer"
+      },
+      {
+        "method_id": "verification.e1_acceptance_v12.test_supervision.SupervisionTests.test_h07_owned_cleanup_only",
+        "parent_method_id": "verification.e1_acceptance_v1.test_supervision.SupervisionTests.test_h07_owned_cleanup_only",
+        "source": "D59 H01-H08 exact semantics, independent v2 receipts and event producer"
+      },
+      {
+        "method_id": "verification.e1_acceptance_v12.test_supervision.SupervisionTests.test_h08_one_shot_marker",
+        "parent_method_id": "verification.e1_acceptance_v1.test_supervision.SupervisionTests.test_h08_one_shot_marker",
+        "source": "D59 H01-H08 exact semantics, independent v2 receipts and event producer"
+      }
+    ]
+  },
+  "legacy_inventory": {
+    "bytes": 162300,
+    "path": "规划/冻结计划/D59_E1_acceptance_inventory_v1.json",
+    "sha256": "d83037b4052eb9246f1070eeeabe8506271f4a784c3e50fb682495a150d5d0ae"
+  },
+  "methods_run": 0,
+  "schema": "d66-tool-case-inventory/1",
+  "tool_version": "0.2.8-rc1",
+  "unchanged_suites": {
+    "engine80": 80,
+    "public100": 100
+  }
+}

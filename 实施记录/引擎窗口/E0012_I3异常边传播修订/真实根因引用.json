@@ -1,0 +1,261 @@
+{
+  "references": [
+    {
+      "path": "runtime/security/v1/tasks/st-524ad02653ea5a47a1536a76631a47e2/result.json",
+      "bytes": 3045004,
+      "sha256": "1db5e115cdfc77f9aa3810245f91f6a40dd2d870224c8529c4d7ae8ca1fe6570"
+    },
+    {
+      "path": "runtime/security/v1/tasks/st-524ad02653ea5a47a1536a76631a47e2/stdout.json",
+      "bytes": 3045639,
+      "sha256": "08b21777f7e159015f8633cbd73d10e54ab9646ab56aad00cd42dd02471ac138"
+    },
+    {
+      "path": "runtime/security/v1/tasks/st-524ad02653ea5a47a1536a76631a47e2/request.json",
+      "bytes": 83519,
+      "sha256": "20b23f71d04cfabd84d0ca17ffb3edc3b658bbc2c429594af3d6ddb43f0afd57"
+    },
+    {
+      "path": "runtime/security/v1/tasks/st-524ad02653ea5a47a1536a76631a47e2/composition-manifest.json",
+      "bytes": 58421,
+      "sha256": "3dc4f2b8685abdc0d823613812eb22b68537d7eabdce5553dd7bcb3611c1d689"
+    },
+    {
+      "path": "runtime/security/v1/tasks/st-524ad02653ea5a47a1536a76631a47e2/job/source/introduction/views.py",
+      "bytes": 47382,
+      "sha256": "a25b9fc1a2165dc06b12117744e84a3acda41a3c6578b84854bbec7f8bcffb12"
+    },
+    {
+      "path": "runtime/d126/run-20261105-223358-42ed02/result.json",
+      "bytes": 909,
+      "sha256": "28fc2b7cd5f7f51f9d7011c068889559b1a59abf12d63b6979c0f08f6306bfb5"
+    },
+    {
+      "path": "runtime/d126/platform-run-20261105-223951-88f59e/ss-e0706f54959a5ced806fbd53df68145c/effect-checks.json",
+      "bytes": 2113,
+      "sha256": "2bbccf8b055649a4d05fba2f4e0ab0239d88b97fe823c160eb6d05a0e14f098c"
+    }
+  ],
+  "projection": {
+    "handler": {
+      "entry_role": "request_handler",
+      "id": "fn.d1c462d3eb27fc97939746ff27677c5f71ed1a2d98a7cb5cfd45b37ed514be0d",
+      "kind": "function",
+      "name": "ssrf_lab",
+      "parent": "module.05478ff4775d76580d5f85b92f5344b6fbe56df28976f6562b988f8da69cae6b",
+      "path": "introduction/views.py",
+      "span": {
+        "end_byte": 33827,
+        "end_column_byte": 32,
+        "end_line": 924,
+        "file_sha256": "a25b9fc1a2165dc06b12117744e84a3acda41a3c6578b84854bbec7f8bcffb12",
+        "path": "introduction/views.py",
+        "project_id": "e0706f54-959a-5ced-806f-bd53df68145c",
+        "protocol_version": "1.0.0-rc1",
+        "schema": "se.source_span/1",
+        "snapshot_id": "ss-e0706f54959a5ced806fbd53df68145c",
+        "start_byte": 33154,
+        "start_column_byte": 0,
+        "start_line": 909,
+        "workspace_id": "5f32a1881c97b9a2c8bde43261c948ac6419941cceb60df9f9c29a6ebf85dff0"
+      }
+    },
+    "static_calls": [
+      {
+        "caller": "fn.d1c462d3eb27fc97939746ff27677c5f71ed1a2d98a7cb5cfd45b37ed514be0d",
+        "cross_file": false,
+        "id": "x.424c59d5935f9993783f580aad1e948fcc148629d662af3213c0d84ff0fc8328",
+        "model_id": null,
+        "model_role": null,
+        "path": "introduction/views.py",
+        "resolution": "unknown",
+        "span": {
+          "end_byte": 33462,
+          "end_column_byte": 51,
+          "end_line": 916,
+          "file_sha256": "a25b9fc1a2165dc06b12117744e84a3acda41a3c6578b84854bbec7f8bcffb12",
+          "path": "introduction/views.py",
+          "project_id": "e0706f54-959a-5ced-806f-bd53df68145c",
+          "protocol_version": "1.0.0-rc1",
+          "schema": "se.source_span/1",
+          "snapshot_id": "ss-e0706f54959a5ced806fbd53df68145c",
+          "start_byte": 33437,
+          "start_column_byte": 26,
+          "start_line": 916,
+          "workspace_id": "5f32a1881c97b9a2c8bde43261c948ac6419941cceb60df9f9c29a6ebf85dff0"
+        },
+        "target_api": "os.path.dirname",
+        "targets": []
+      },
+      {
+        "caller": "fn.d1c462d3eb27fc97939746ff27677c5f71ed1a2d98a7cb5cfd45b37ed514be0d",
+        "cross_file": false,
+        "id": "x.5b56f8ea8bcf8f90e9eee86aaebc56bffd88bf54546738df0fc1f1e892c45351",
+        "model_id": "e-i3.python-path-compose",
+        "model_role": "flow",
+        "path": "introduction/views.py",
+        "resolution": "model_bound",
+        "span": {
+          "end_byte": 33517,
+          "end_column_byte": 54,
+          "end_line": 917,
+          "file_sha256": "a25b9fc1a2165dc06b12117744e84a3acda41a3c6578b84854bbec7f8bcffb12",
+          "path": "introduction/views.py",
+          "project_id": "e0706f54-959a-5ced-806f-bd53df68145c",
+          "protocol_version": "1.0.0-rc1",
+          "schema": "se.source_span/1",
+          "snapshot_id": "ss-e0706f54959a5ced806fbd53df68145c",
+          "start_byte": 33490,
+          "start_column_byte": 27,
+          "start_line": 917,
+          "workspace_id": "5f32a1881c97b9a2c8bde43261c948ac6419941cceb60df9f9c29a6ebf85dff0"
+        },
+        "target_api": "os.path.join",
+        "targets": []
+      },
+      {
+        "caller": "fn.d1c462d3eb27fc97939746ff27677c5f71ed1a2d98a7cb5cfd45b37ed514be0d",
+        "cross_file": false,
+        "id": "x.0754892baf65fb8c642c90a28002cba83b70012a2486b51d0ed47cbfa992dbf2",
+        "model_id": "e-i3.python-open-path",
+        "model_role": "sink",
+        "path": "introduction/views.py",
+        "resolution": "model_bound",
+        "span": {
+          "end_byte": 33559,
+          "end_column_byte": 41,
+          "end_line": 918,
+          "file_sha256": "a25b9fc1a2165dc06b12117744e84a3acda41a3c6578b84854bbec7f8bcffb12",
+          "path": "introduction/views.py",
+          "project_id": "e0706f54-959a-5ced-806f-bd53df68145c",
+          "protocol_version": "1.0.0-rc1",
+          "schema": "se.source_span/1",
+          "snapshot_id": "ss-e0706f54959a5ced806fbd53df68145c",
+          "start_byte": 33541,
+          "start_column_byte": 23,
+          "start_line": 918,
+          "workspace_id": "5f32a1881c97b9a2c8bde43261c948ac6419941cceb60df9f9c29a6ebf85dff0"
+        },
+        "target_api": "builtin.open",
+        "targets": []
+      }
+    ],
+    "gap_reasons": [
+      {
+        "kind": "unresolved_call",
+        "reason": "没有唯一静态目标或受支持的API模型；运行时目标与副作用未知。",
+        "span": {
+          "end_byte": 33340,
+          "end_column_byte": 91,
+          "end_line": 912,
+          "file_sha256": "a25b9fc1a2165dc06b12117744e84a3acda41a3c6578b84854bbec7f8bcffb12",
+          "path": "introduction/views.py",
+          "project_id": "e0706f54-959a-5ced-806f-bd53df68145c",
+          "protocol_version": "1.0.0-rc1",
+          "schema": "se.source_span/1",
+          "snapshot_id": "ss-e0706f54959a5ced806fbd53df68145c",
+          "start_byte": 33268,
+          "start_column_byte": 19,
+          "start_line": 912,
+          "workspace_id": "5f32a1881c97b9a2c8bde43261c948ac6419941cceb60df9f9c29a6ebf85dff0"
+        }
+      },
+      {
+        "kind": "unresolved_call",
+        "reason": "没有唯一静态目标或受支持的API模型；运行时目标与副作用未知。",
+        "span": {
+          "end_byte": 33462,
+          "end_column_byte": 51,
+          "end_line": 916,
+          "file_sha256": "a25b9fc1a2165dc06b12117744e84a3acda41a3c6578b84854bbec7f8bcffb12",
+          "path": "introduction/views.py",
+          "project_id": "e0706f54-959a-5ced-806f-bd53df68145c",
+          "protocol_version": "1.0.0-rc1",
+          "schema": "se.source_span/1",
+          "snapshot_id": "ss-e0706f54959a5ced806fbd53df68145c",
+          "start_byte": 33437,
+          "start_column_byte": 26,
+          "start_line": 916,
+          "workspace_id": "5f32a1881c97b9a2c8bde43261c948ac6419941cceb60df9f9c29a6ebf85dff0"
+        }
+      },
+      {
+        "kind": "unresolved_call",
+        "reason": "没有唯一静态目标或受支持的API模型；运行时目标与副作用未知。",
+        "span": {
+          "end_byte": 33594,
+          "end_column_byte": 34,
+          "end_line": 919,
+          "file_sha256": "a25b9fc1a2165dc06b12117744e84a3acda41a3c6578b84854bbec7f8bcffb12",
+          "path": "introduction/views.py",
+          "project_id": "e0706f54-959a-5ced-806f-bd53df68145c",
+          "protocol_version": "1.0.0-rc1",
+          "schema": "se.source_span/1",
+          "snapshot_id": "ss-e0706f54959a5ced806fbd53df68145c",
+          "start_byte": 33583,
+          "start_column_byte": 23,
+          "start_line": 919,
+          "workspace_id": "5f32a1881c97b9a2c8bde43261c948ac6419941cceb60df9f9c29a6ebf85dff0"
+        }
+      },
+      {
+        "kind": "unresolved_call",
+        "reason": "没有唯一静态目标或受支持的API模型；运行时目标与副作用未知。",
+        "span": {
+          "end_byte": 33672,
+          "end_column_byte": 77,
+          "end_line": 920,
+          "file_sha256": "a25b9fc1a2165dc06b12117744e84a3acda41a3c6578b84854bbec7f8bcffb12",
+          "path": "introduction/views.py",
+          "project_id": "e0706f54-959a-5ced-806f-bd53df68145c",
+          "protocol_version": "1.0.0-rc1",
+          "schema": "se.source_span/1",
+          "snapshot_id": "ss-e0706f54959a5ced806fbd53df68145c",
+          "start_byte": 33618,
+          "start_column_byte": 23,
+          "start_line": 920,
+          "workspace_id": "5f32a1881c97b9a2c8bde43261c948ac6419941cceb60df9f9c29a6ebf85dff0"
+        }
+      },
+      {
+        "kind": "unresolved_call",
+        "reason": "没有唯一静态目标或受支持的API模型；运行时目标与副作用未知。",
+        "span": {
+          "end_byte": 33784,
+          "end_column_byte": 91,
+          "end_line": 922,
+          "file_sha256": "a25b9fc1a2165dc06b12117744e84a3acda41a3c6578b84854bbec7f8bcffb12",
+          "path": "introduction/views.py",
+          "project_id": "e0706f54-959a-5ced-806f-bd53df68145c",
+          "protocol_version": "1.0.0-rc1",
+          "schema": "se.source_span/1",
+          "snapshot_id": "ss-e0706f54959a5ced806fbd53df68145c",
+          "start_byte": 33716,
+          "start_column_byte": 23,
+          "start_line": 922,
+          "workspace_id": "5f32a1881c97b9a2c8bde43261c948ac6419941cceb60df9f9c29a6ebf85dff0"
+        }
+      },
+      {
+        "kind": "unresolved_call",
+        "reason": "没有唯一静态目标或受支持的API模型；运行时目标与副作用未知。",
+        "span": {
+          "end_byte": 33827,
+          "end_column_byte": 32,
+          "end_line": 924,
+          "file_sha256": "a25b9fc1a2165dc06b12117744e84a3acda41a3c6578b84854bbec7f8bcffb12",
+          "path": "introduction/views.py",
+          "project_id": "e0706f54-959a-5ced-806f-bd53df68145c",
+          "protocol_version": "1.0.0-rc1",
+          "schema": "se.source_span/1",
+          "snapshot_id": "ss-e0706f54959a5ced806fbd53df68145c",
+          "start_byte": 33810,
+          "start_column_byte": 15,
+          "start_line": 924,
+          "workspace_id": "5f32a1881c97b9a2c8bde43261c948ac6419941cceb60df9f9c29a6ebf85dff0"
+        }
+      }
+    ],
+    "note": "original rc4 read-only facts; static bound calls are not visited sink requests; author IR does not re-lower this target"
+  }
+}

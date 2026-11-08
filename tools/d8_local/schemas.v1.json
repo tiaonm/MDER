@@ -1,0 +1,1575 @@
+{
+  "definitions": {
+    "channel": {
+      "additionalProperties": false,
+      "properties": {
+        "endpoint_absent": {
+          "type": "boolean"
+        },
+        "executable_sha256": {
+          "maxLength": 64,
+          "pattern": "[0-9a-f]{64}",
+          "type": "string"
+        },
+        "exit_code": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "files_scanned": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "job_empty": {
+          "type": "boolean"
+        },
+        "job_ref": {
+          "maxLength": 160,
+          "type": "string"
+        },
+        "observed_at": {
+          "maxLength": 64,
+          "type": "string"
+        },
+        "original_process_gone": {
+          "type": "boolean"
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "pid": {
+          "maximum": 9223372036854775807,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "profile_id": {
+          "maxLength": 512,
+          "type": "string"
+        },
+        "schema": {
+          "enum": [
+            "d8-local-channel-proof/v1"
+          ],
+          "maxLength": 512,
+          "type": "string"
+        },
+        "source_baseline_sha256": {
+          "maxLength": 64,
+          "pattern": "[0-9a-f]{64}",
+          "type": "string"
+        },
+        "start_token": {
+          "maxLength": 128,
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema",
+        "profile_id",
+        "source_baseline_sha256",
+        "pid",
+        "start_token",
+        "executable_sha256",
+        "passed",
+        "files_scanned",
+        "original_process_gone",
+        "exit_code",
+        "endpoint_absent",
+        "job_ref",
+        "job_empty",
+        "observed_at"
+      ],
+      "type": "object"
+    },
+    "closure": {
+      "additionalProperties": false,
+      "properties": {
+        "account_seed_unchanged": {
+          "type": "boolean"
+        },
+        "analysis_id": {
+          "maxLength": 160,
+          "pattern": "[A-Za-z0-9_.:-]{1,160}",
+          "type": "string"
+        },
+        "attempts": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "stdin_stop",
+                  "stdin_finish",
+                  "observe",
+                  "remove_private"
+                ],
+                "maxLength": 512,
+                "type": "string"
+              },
+              "at": {
+                "maxLength": 64,
+                "type": "string"
+              },
+              "outcome": {
+                "enum": [
+                  "confirmed",
+                  "failed",
+                  "unknown"
+                ],
+                "maxLength": 512,
+                "type": "string"
+              },
+              "resource_ref": {
+                "maxLength": 160,
+                "type": "string"
+              },
+              "role": {
+                "enum": [
+                  "target",
+                  "collector",
+                  "network"
+                ],
+                "maxLength": 512,
+                "type": "string"
+              }
+            },
+            "required": [
+              "role",
+              "action",
+              "resource_ref",
+              "at",
+              "outcome"
+            ],
+            "type": "object"
+          },
+          "maxItems": 32,
+          "type": "array"
+        },
+        "collector_public_scan_passed": {
+          "type": "boolean"
+        },
+        "collector_secret_slots_released": {
+          "type": "boolean"
+        },
+        "confirmed": {
+          "type": "boolean"
+        },
+        "container_domain": {
+          "enum": [
+            "not_applicable"
+          ],
+          "maxLength": 512,
+          "type": "string"
+        },
+        "container_network": {
+          "enum": [
+            "not_applicable"
+          ],
+          "maxLength": 512,
+          "type": "string"
+        },
+        "container_resource_removal": {
+          "enum": [
+            "not_applicable"
+          ],
+          "maxLength": 512,
+          "type": "string"
+        },
+        "evidence_origin": {
+          "enum": [
+            "controlled_run",
+            "offline_fixture"
+          ],
+          "maxLength": 512,
+          "type": "string"
+        },
+        "finished_at": {
+          "maxLength": 64,
+          "type": "string"
+        },
+        "instance_nonce": {
+          "maxLength": 64,
+          "pattern": "[0-9a-f]{32}(?:[0-9a-f]{32})?",
+          "type": "string"
+        },
+        "pending_transaction": {
+          "type": "boolean"
+        },
+        "private_materials_removed": {
+          "type": "boolean"
+        },
+        "processes": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "control_stop_recorded": {
+                "type": "boolean"
+              },
+              "descendants_absent": {
+                "type": "boolean"
+              },
+              "endpoint_absent": {
+                "type": "boolean"
+              },
+              "exit_code": {
+                "maximum": 255,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "exit_intent_recorded": {
+                "type": "boolean"
+              },
+              "exited": {
+                "type": "boolean"
+              },
+              "job_empty": {
+                "type": "boolean"
+              },
+              "job_ref": {
+                "maxLength": 160,
+                "type": "string"
+              },
+              "original_process_gone": {
+                "type": "boolean"
+              },
+              "pid": {
+                "maximum": 9223372036854775807,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "resource_ref": {
+                "maxLength": 160,
+                "type": "string"
+              },
+              "role": {
+                "enum": [
+                  "target",
+                  "collector"
+                ],
+                "maxLength": 512,
+                "type": "string"
+              },
+              "start_token": {
+                "maxLength": 128,
+                "type": "string"
+              },
+              "streams_closed": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "role",
+              "resource_ref",
+              "pid",
+              "start_token",
+              "exited",
+              "exit_code",
+              "original_process_gone",
+              "endpoint_absent",
+              "descendants_absent",
+              "control_stop_recorded",
+              "exit_intent_recorded",
+              "streams_closed",
+              "job_ref",
+              "job_empty"
+            ],
+            "type": "object"
+          },
+          "maxItems": 2,
+          "type": "array"
+        },
+        "profile_id": {
+          "maxLength": 512,
+          "type": "string"
+        },
+        "schema": {
+          "enum": [
+            "d8-local-final-closure/v1"
+          ],
+          "maxLength": 512,
+          "type": "string"
+        },
+        "target_database_closed": {
+          "type": "boolean"
+        },
+        "temporary_files_absent": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "schema",
+        "analysis_id",
+        "instance_nonce",
+        "evidence_origin",
+        "profile_id",
+        "processes",
+        "target_database_closed",
+        "pending_transaction",
+        "temporary_files_absent",
+        "private_materials_removed",
+        "account_seed_unchanged",
+        "collector_public_scan_passed",
+        "collector_secret_slots_released",
+        "container_domain",
+        "container_network",
+        "container_resource_removal",
+        "attempts",
+        "confirmed",
+        "finished_at"
+      ],
+      "type": "object"
+    },
+    "coverage": {
+      "additionalProperties": false,
+      "properties": {
+        "derived_closed_and_bound": {
+          "maximum": 128,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "package_members_shape_scanned": {
+          "maximum": 128,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "sealed_literal_scanned": {
+          "maximum": 128,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "whole_package_literal_scanned": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "sealed_literal_scanned",
+        "derived_closed_and_bound",
+        "package_members_shape_scanned",
+        "whole_package_literal_scanned"
+      ],
+      "type": "object"
+    },
+    "identity": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_id": {
+          "maxLength": 160,
+          "pattern": "[A-Za-z0-9_.:-]{1,160}",
+          "type": "string"
+        },
+        "evidence_origin": {
+          "enum": [
+            "controlled_run",
+            "offline_fixture"
+          ],
+          "maxLength": 512,
+          "type": "string"
+        },
+        "execution_domain": {
+          "enum": [
+            "docker",
+            "windows_process",
+            "offline_fixture"
+          ],
+          "maxLength": 512,
+          "type": "string"
+        },
+        "instance_nonce": {
+          "maxLength": 64,
+          "pattern": "[0-9a-f]{32}(?:[0-9a-f]{32})?",
+          "type": "string"
+        },
+        "processes": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "command_line": {
+                "items": {
+                  "maxLength": 512,
+                  "type": "string"
+                },
+                "maxItems": 16,
+                "type": "array"
+              },
+              "executable_path": {
+                "maxLength": 512,
+                "type": "string"
+              },
+              "executable_sha256": {
+                "maxLength": 64,
+                "pattern": "[0-9a-f]{64}",
+                "type": "string"
+              },
+              "job_ref": {
+                "maxLength": 160,
+                "type": "string"
+              },
+              "pid": {
+                "maximum": 9223372036854775807,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "resource_ref": {
+                "maxLength": 160,
+                "type": "string"
+              },
+              "role": {
+                "enum": [
+                  "target",
+                  "collector"
+                ],
+                "maxLength": 512,
+                "type": "string"
+              },
+              "start_token": {
+                "maxLength": 128,
+                "type": "string"
+              }
+            },
+            "required": [
+              "role",
+              "resource_ref",
+              "pid",
+              "start_token",
+              "executable_sha256",
+              "executable_path",
+              "command_line",
+              "job_ref"
+            ],
+            "type": "object"
+          },
+          "maxItems": 2,
+          "type": "array"
+        },
+        "profile_id": {
+          "maxLength": 512,
+          "type": "string"
+        },
+        "schema": {
+          "enum": [
+            "d8-runtime-identities/v1"
+          ],
+          "maxLength": 512,
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema",
+        "analysis_id",
+        "instance_nonce",
+        "evidence_origin",
+        "profile_id",
+        "execution_domain",
+        "processes"
+      ],
+      "type": "object"
+    },
+    "index": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_id": {
+          "maxLength": 160,
+          "pattern": "[A-Za-z0-9_.:-]{1,160}",
+          "type": "string"
+        },
+        "files": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "maxLength": 512,
+                "type": "string"
+              },
+              "sha256": {
+                "maxLength": 64,
+                "pattern": "[0-9a-f]{64}",
+                "type": "string"
+              },
+              "size_bytes": {
+                "maximum": 8388608,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "path",
+              "sha256",
+              "size_bytes"
+            ],
+            "type": "object"
+          },
+          "maxItems": 128,
+          "type": "array"
+        },
+        "instance_nonce": {
+          "maxLength": 64,
+          "pattern": "[0-9a-f]{32}(?:[0-9a-f]{32})?",
+          "type": "string"
+        },
+        "schema": {
+          "enum": [
+            "d8-sealed-index/v1"
+          ],
+          "maxLength": 512,
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema",
+        "analysis_id",
+        "instance_nonce",
+        "files"
+      ],
+      "type": "object"
+    },
+    "literal": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes_scanned": {
+          "maximum": 8388608,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "content_set_sha256": {
+          "maxLength": 64,
+          "pattern": "[0-9a-f]{64}",
+          "type": "string"
+        },
+        "files_scanned": {
+          "maximum": 128,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "finding_indexes": {
+          "items": {
+            "maximum": 127,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 128,
+          "type": "array"
+        },
+        "finished_at": {
+          "maxLength": 64,
+          "type": "string"
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "scan_profile": {
+          "enum": [
+            "runtime-literal-json-url-base64-and-session-bytes-v1"
+          ],
+          "maxLength": 512,
+          "type": "string"
+        },
+        "schema": {
+          "enum": [
+            "d8-secret-scan/v1"
+          ],
+          "maxLength": 512,
+          "type": "string"
+        },
+        "secret_slots_checked": {
+          "maximum": 32,
+          "minimum": 2,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "schema",
+        "scan_profile",
+        "passed",
+        "files_scanned",
+        "bytes_scanned",
+        "content_set_sha256",
+        "finding_indexes",
+        "secret_slots_checked",
+        "finished_at"
+      ],
+      "type": "object"
+    },
+    "manifest": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_id": {
+          "maxLength": 160,
+          "pattern": "[A-Za-z0-9_.:-]{1,160}",
+          "type": "string"
+        },
+        "evidence_origin": {
+          "enum": [
+            "controlled_run",
+            "offline_fixture"
+          ],
+          "maxLength": 512,
+          "type": "string"
+        },
+        "files": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "maxLength": 512,
+                "type": "string"
+              },
+              "sha256": {
+                "maxLength": 64,
+                "pattern": "[0-9a-f]{64}",
+                "type": "string"
+              },
+              "size_bytes": {
+                "maximum": 8388608,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "path",
+              "sha256",
+              "size_bytes"
+            ],
+            "type": "object"
+          },
+          "maxItems": 128,
+          "type": "array"
+        },
+        "schema": {
+          "enum": [
+            "d8-delivery-manifest/v1"
+          ],
+          "maxLength": 512,
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema",
+        "analysis_id",
+        "evidence_origin",
+        "files"
+      ],
+      "type": "object"
+    },
+    "profile": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_origin": {
+          "enum": [
+            "controlled_run",
+            "offline_fixture"
+          ],
+          "maxLength": 512,
+          "type": "string"
+        },
+        "execution_domain": {
+          "enum": [
+            "docker",
+            "windows_process",
+            "offline_fixture"
+          ],
+          "maxLength": 512,
+          "type": "string"
+        },
+        "formal_requests_planned": {
+          "maximum": 20,
+          "minimum": 20,
+          "type": "integer"
+        },
+        "method_id": {
+          "enum": [
+            "d8-server-session-logout-v1"
+          ],
+          "maxLength": 512,
+          "type": "string"
+        },
+        "profile_id": {
+          "maxLength": 512,
+          "type": "string"
+        },
+        "schema": {
+          "enum": [
+            "d8-delivery-profile/v1"
+          ],
+          "maxLength": 512,
+          "type": "string"
+        },
+        "stage": {
+          "enum": [
+            "v-only",
+            "four-case"
+          ],
+          "maxLength": 512,
+          "type": "string"
+        },
+        "ttl_seconds": {
+          "maximum": 1800,
+          "minimum": 1800,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "schema",
+        "profile_id",
+        "evidence_origin",
+        "execution_domain",
+        "method_id",
+        "stage",
+        "ttl_seconds",
+        "formal_requests_planned"
+      ],
+      "type": "object"
+    },
+    "report": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_id": {
+          "maxLength": 160,
+          "pattern": "[A-Za-z0-9_.:-]{1,160}",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "maxLength": 512,
+                "type": "string"
+              },
+              "sha256": {
+                "maxLength": 64,
+                "pattern": "[0-9a-f]{64}",
+                "type": "string"
+              },
+              "size_bytes": {
+                "maximum": 8388608,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "path",
+              "sha256",
+              "size_bytes"
+            ],
+            "type": "object"
+          },
+          "maxItems": 128,
+          "type": "array"
+        },
+        "evidence_origin": {
+          "enum": [
+            "controlled_run",
+            "offline_fixture"
+          ],
+          "maxLength": 512,
+          "type": "string"
+        },
+        "formal_requests_executed": {
+          "anyOf": [
+            {
+              "maximum": 20,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "generated_at": {
+          "maxLength": 64,
+          "type": "string"
+        },
+        "not_covered": {
+          "items": {
+            "maxLength": 512,
+            "type": "string"
+          },
+          "maxItems": 32,
+          "type": "array"
+        },
+        "profile_id": {
+          "maxLength": 512,
+          "type": "string"
+        },
+        "raw_verdict": {
+          "maxLength": 64,
+          "type": "string"
+        },
+        "real_sample_executions": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "replay_observations": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "login_request_id": {
+                "maxLength": 160,
+                "pattern": "[A-Za-z0-9_.:-]{1,160}",
+                "type": "string"
+              },
+              "logout_request_id": {
+                "maxLength": 160,
+                "pattern": "[A-Za-z0-9_.:-]{1,160}",
+                "type": "string"
+              },
+              "replay_age_seconds_from_login": {
+                "minimum": 0,
+                "type": "number"
+              },
+              "replay_request_id": {
+                "maxLength": 160,
+                "pattern": "[A-Za-z0-9_.:-]{1,160}",
+                "type": "string"
+              },
+              "replay_status": {
+                "maximum": 599,
+                "minimum": 100,
+                "type": "integer"
+              },
+              "round": {
+                "maximum": 3,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "server_replay_age_seconds": {
+                "anyOf": [
+                  {
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "server_state_after_logout": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "active",
+                      "revoked"
+                    ],
+                    "maxLength": 512,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "session_fp": {
+                "maxLength": 64,
+                "pattern": "[0-9a-f]{64}",
+                "type": "string"
+              },
+              "ttl_seconds": {
+                "maximum": 1800,
+                "minimum": 1800,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "round",
+              "session_fp",
+              "login_request_id",
+              "logout_request_id",
+              "replay_request_id",
+              "replay_status",
+              "replay_age_seconds_from_login",
+              "ttl_seconds",
+              "server_replay_age_seconds",
+              "server_state_after_logout"
+            ],
+            "type": "object"
+          },
+          "maxItems": 3,
+          "type": "array"
+        },
+        "retest": {
+          "additionalProperties": false,
+          "properties": {
+            "baseline_analysis_id": {
+              "anyOf": [
+                {
+                  "maxLength": 160,
+                  "pattern": "[A-Za-z0-9_.:-]{1,160}",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "baseline_audit_sha256": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "pattern": "[0-9a-f]{64}",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "baseline_collection_sha256": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "pattern": "[0-9a-f]{64}",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "baseline_scope_sha256": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "pattern": "[0-9a-f]{64}",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "status": {
+              "enum": [
+                "not_bound",
+                "bound"
+              ],
+              "maxLength": 512,
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "baseline_analysis_id",
+            "baseline_scope_sha256",
+            "baseline_collection_sha256",
+            "baseline_audit_sha256"
+          ],
+          "type": "object"
+        },
+        "sample_id": {
+          "enum": [
+            "V",
+            "N",
+            "F",
+            "I"
+          ],
+          "maxLength": 512,
+          "type": "string"
+        },
+        "secret_verification": {
+          "additionalProperties": false,
+          "properties": {
+            "derived_closed_and_bound": {
+              "maximum": 128,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "package_members_shape_scanned": {
+              "maximum": 128,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "sealed_literal_scanned": {
+              "maximum": 128,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "whole_package_literal_scanned": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "sealed_literal_scanned",
+            "derived_closed_and_bound",
+            "package_members_shape_scanned",
+            "whole_package_literal_scanned"
+          ],
+          "type": "object"
+        },
+        "verdict": {
+          "enum": [
+            "发现",
+            "本方法未发现",
+            "无法判定",
+            "未执行"
+          ],
+          "maxLength": 512,
+          "type": "string"
+        }
+      },
+      "required": [
+        "analysis_id",
+        "profile_id",
+        "sample_id",
+        "evidence_origin",
+        "real_sample_executions",
+        "verdict",
+        "raw_verdict",
+        "formal_requests_executed",
+        "replay_observations",
+        "secret_verification",
+        "evidence",
+        "not_covered",
+        "generated_at",
+        "retest"
+      ],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_id": {
+          "maxLength": 160,
+          "pattern": "[A-Za-z0-9_.:-]{1,160}",
+          "type": "string"
+        },
+        "candidate": {
+          "type": "boolean"
+        },
+        "cleanup_confirmed": {
+          "type": "boolean"
+        },
+        "evidence": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "maxLength": 512,
+                "type": "string"
+              },
+              "sha256": {
+                "maxLength": 64,
+                "pattern": "[0-9a-f]{64}",
+                "type": "string"
+              },
+              "size_bytes": {
+                "maximum": 8388608,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "path",
+              "sha256",
+              "size_bytes"
+            ],
+            "type": "object"
+          },
+          "maxItems": 128,
+          "type": "array"
+        },
+        "evidence_origin": {
+          "enum": [
+            "controlled_run",
+            "offline_fixture"
+          ],
+          "maxLength": 512,
+          "type": "string"
+        },
+        "execution_domain": {
+          "enum": [
+            "docker",
+            "windows_process",
+            "offline_fixture"
+          ],
+          "maxLength": 512,
+          "type": "string"
+        },
+        "formal_requests_executed": {
+          "anyOf": [
+            {
+              "maximum": 20,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "formal_requests_planned": {
+          "maximum": 20,
+          "minimum": 20,
+          "type": "integer"
+        },
+        "generated_at": {
+          "maxLength": 64,
+          "type": "string"
+        },
+        "instance_nonce": {
+          "maxLength": 64,
+          "pattern": "[0-9a-f]{32}(?:[0-9a-f]{32})?",
+          "type": "string"
+        },
+        "method_id": {
+          "enum": [
+            "d8-server-session-logout-v1"
+          ],
+          "maxLength": 512,
+          "type": "string"
+        },
+        "normalized_code": {
+          "enum": [
+            "finding",
+            "no_finding",
+            "inconclusive",
+            "not_run"
+          ],
+          "maxLength": 512,
+          "type": "string"
+        },
+        "not_covered": {
+          "items": {
+            "maxLength": 512,
+            "type": "string"
+          },
+          "maxItems": 32,
+          "type": "array"
+        },
+        "profile_id": {
+          "maxLength": 512,
+          "type": "string"
+        },
+        "raw_code": {
+          "maxLength": 64,
+          "type": "string"
+        },
+        "raw_verdict": {
+          "maxLength": 64,
+          "type": "string"
+        },
+        "readiness_requests": {
+          "anyOf": [
+            {
+              "maximum": 3,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "real_sample_executions": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "reasons": {
+          "items": {
+            "maxLength": 512,
+            "type": "string"
+          },
+          "maxItems": 32,
+          "type": "array"
+        },
+        "replay_observations": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "login_request_id": {
+                "maxLength": 160,
+                "pattern": "[A-Za-z0-9_.:-]{1,160}",
+                "type": "string"
+              },
+              "logout_request_id": {
+                "maxLength": 160,
+                "pattern": "[A-Za-z0-9_.:-]{1,160}",
+                "type": "string"
+              },
+              "replay_age_seconds_from_login": {
+                "minimum": 0,
+                "type": "number"
+              },
+              "replay_request_id": {
+                "maxLength": 160,
+                "pattern": "[A-Za-z0-9_.:-]{1,160}",
+                "type": "string"
+              },
+              "replay_status": {
+                "maximum": 599,
+                "minimum": 100,
+                "type": "integer"
+              },
+              "round": {
+                "maximum": 3,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "server_replay_age_seconds": {
+                "anyOf": [
+                  {
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "server_state_after_logout": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "active",
+                      "revoked"
+                    ],
+                    "maxLength": 512,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "session_fp": {
+                "maxLength": 64,
+                "pattern": "[0-9a-f]{64}",
+                "type": "string"
+              },
+              "ttl_seconds": {
+                "maximum": 1800,
+                "minimum": 1800,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "round",
+              "session_fp",
+              "login_request_id",
+              "logout_request_id",
+              "replay_request_id",
+              "replay_status",
+              "replay_age_seconds_from_login",
+              "ttl_seconds",
+              "server_replay_age_seconds",
+              "server_state_after_logout"
+            ],
+            "type": "object"
+          },
+          "maxItems": 3,
+          "type": "array"
+        },
+        "retest": {
+          "additionalProperties": false,
+          "properties": {
+            "baseline_analysis_id": {
+              "anyOf": [
+                {
+                  "maxLength": 160,
+                  "pattern": "[A-Za-z0-9_.:-]{1,160}",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "baseline_audit_sha256": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "pattern": "[0-9a-f]{64}",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "baseline_collection_sha256": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "pattern": "[0-9a-f]{64}",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "baseline_scope_sha256": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "pattern": "[0-9a-f]{64}",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "status": {
+              "enum": [
+                "not_bound",
+                "bound"
+              ],
+              "maxLength": 512,
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "baseline_analysis_id",
+            "baseline_scope_sha256",
+            "baseline_collection_sha256",
+            "baseline_audit_sha256"
+          ],
+          "type": "object"
+        },
+        "review": {
+          "maxLength": 256,
+          "type": "string"
+        },
+        "sample_id": {
+          "enum": [
+            "V",
+            "N",
+            "F",
+            "I"
+          ],
+          "maxLength": 512,
+          "type": "string"
+        },
+        "schema": {
+          "enum": [
+            "d8-delivery-result/v1"
+          ],
+          "maxLength": 512,
+          "type": "string"
+        },
+        "secret_verification": {
+          "additionalProperties": false,
+          "properties": {
+            "derived_closed_and_bound": {
+              "maximum": 128,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "package_members_shape_scanned": {
+              "maximum": 128,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "sealed_literal_scanned": {
+              "maximum": 128,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "whole_package_literal_scanned": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "sealed_literal_scanned",
+            "derived_closed_and_bound",
+            "package_members_shape_scanned",
+            "whole_package_literal_scanned"
+          ],
+          "type": "object"
+        },
+        "target_ref": {
+          "enum": [
+            "d8_session_lab"
+          ],
+          "maxLength": 512,
+          "type": "string"
+        },
+        "tool_version": {
+          "enum": [
+            "0.1.0rc4"
+          ],
+          "maxLength": 512,
+          "type": "string"
+        },
+        "verdict": {
+          "enum": [
+            "发现",
+            "本方法未发现",
+            "无法判定",
+            "未执行"
+          ],
+          "maxLength": 512,
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema",
+        "tool_version",
+        "method_id",
+        "target_ref",
+        "analysis_id",
+        "instance_nonce",
+        "profile_id",
+        "execution_domain",
+        "evidence_origin",
+        "real_sample_executions",
+        "sample_id",
+        "generated_at",
+        "normalized_code",
+        "verdict",
+        "raw_code",
+        "raw_verdict",
+        "candidate",
+        "formal_requests_executed",
+        "formal_requests_planned",
+        "readiness_requests",
+        "reasons",
+        "replay_observations",
+        "evidence",
+        "secret_verification",
+        "cleanup_confirmed",
+        "retest",
+        "review",
+        "not_covered"
+      ],
+      "type": "object"
+    },
+    "target_closed": {
+      "additionalProperties": false,
+      "properties": {
+        "account_seed_unchanged": {
+          "type": "boolean"
+        },
+        "analysis_id": {
+          "maxLength": 160,
+          "pattern": "[A-Za-z0-9_.:-]{1,160}",
+          "type": "string"
+        },
+        "database_closed": {
+          "type": "boolean"
+        },
+        "instance_nonce": {
+          "maxLength": 64,
+          "pattern": "[0-9a-f]{32}(?:[0-9a-f]{32})?",
+          "type": "string"
+        },
+        "observed_at": {
+          "maxLength": 64,
+          "type": "string"
+        },
+        "pending_transaction": {
+          "type": "boolean"
+        },
+        "private_value_scan_passed": {
+          "type": "boolean"
+        },
+        "schema": {
+          "enum": [
+            "d8-local-target-closed/v1"
+          ],
+          "maxLength": 512,
+          "type": "string"
+        },
+        "stop": {
+          "additionalProperties": false,
+          "properties": {
+            "control_stop_recorded": {
+              "type": "boolean"
+            },
+            "descendants_absent": {
+              "type": "boolean"
+            },
+            "endpoint_absent": {
+              "type": "boolean"
+            },
+            "exit_code": {
+              "maximum": 255,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "exit_intent_recorded": {
+              "type": "boolean"
+            },
+            "exited": {
+              "type": "boolean"
+            },
+            "job_empty": {
+              "type": "boolean"
+            },
+            "job_ref": {
+              "maxLength": 160,
+              "type": "string"
+            },
+            "original_process_gone": {
+              "type": "boolean"
+            },
+            "pid": {
+              "maximum": 9223372036854775807,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "resource_ref": {
+              "maxLength": 160,
+              "type": "string"
+            },
+            "role": {
+              "enum": [
+                "target",
+                "collector"
+              ],
+              "maxLength": 512,
+              "type": "string"
+            },
+            "start_token": {
+              "maxLength": 128,
+              "type": "string"
+            },
+            "streams_closed": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "role",
+            "resource_ref",
+            "pid",
+            "start_token",
+            "exited",
+            "exit_code",
+            "original_process_gone",
+            "endpoint_absent",
+            "descendants_absent",
+            "control_stop_recorded",
+            "exit_intent_recorded",
+            "streams_closed",
+            "job_ref",
+            "job_empty"
+          ],
+          "type": "object"
+        },
+        "temporary_files_absent": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "schema",
+        "analysis_id",
+        "instance_nonce",
+        "stop",
+        "database_closed",
+        "pending_transaction",
+        "account_seed_unchanged",
+        "private_value_scan_passed",
+        "temporary_files_absent",
+        "observed_at"
+      ],
+      "type": "object"
+    }
+  },
+  "schema": "d8-local-derived-contract/v1",
+  "version": "v1"
+}

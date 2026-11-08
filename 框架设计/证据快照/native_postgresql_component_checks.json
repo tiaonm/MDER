@@ -1,0 +1,64 @@
+{
+  "kind": "native_postgresql_adapter_component_checks",
+  "generated_at": "2026-10-22T07:32:44.290973+00:00",
+  "passed": true,
+  "runtime_AVs_executed": 0,
+  "attestations_issued": 0,
+  "limitations": [
+    "synthetic trusted identities and controlled component providers",
+    "single-host disposable loopback deployment; not profile-v0",
+    "real SQL Grant/Lease/budget writes; no production authentication or independent review",
+    "not the complete AV01 100-operation/fault matrix"
+  ],
+  "checks": [
+    {
+      "check": "postgres_16_or_newer",
+      "passed": true
+    },
+    {
+      "check": "native_integration_tests",
+      "passed": true
+    },
+    {
+      "check": "receipt_survives_native_postgres_restart",
+      "passed": true
+    }
+  ],
+  "migrations": [
+    {
+      "file": "000_support_keys.sql",
+      "sha256": "562ac66adf59664ad6ca883be5f9a0043d2e6cebe47b99b3012cf511ef6565a1"
+    },
+    {
+      "file": "001_core_objects.sql",
+      "sha256": "6610ead2280a37ebbfe380d9ed346ccc4181a9c67353bb858090d9d7ff80ca76"
+    },
+    {
+      "file": "002_composite_references.sql",
+      "sha256": "520a6522135e57924904e124db9c039535a5e37d6c9a231a86ed489005da3117"
+    },
+    {
+      "file": "003_mutation_guards.sql",
+      "sha256": "f9c13cda7084472ec207b6ad95c5f027b960a059414b0e460d218530eb8607cb"
+    },
+    {
+      "file": "004_subject_registration.sql",
+      "sha256": "401a06cfa2edbcac28a7804a21e5bcdeec966ccb2678909169efdd553b85587e"
+    },
+    {
+      "file": "005_av01_durability.sql",
+      "sha256": "eea579f727e4fda4f7dce876d4bf9d7ea656f1990693591c62103187b909db26"
+    },
+    {
+      "file": "006_av01_runtime.sql",
+      "sha256": "2d239e30470044e46276d783070ce61eddfd80b046d0fda06fb34e5b9d0d62a6"
+    }
+  ],
+  "server_version": "PostgreSQL 16.15, compiled by Visual C++ build 1944, 64-bit",
+  "tests_run": 45,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "unittest_output": "test_admission_is_idempotent_and_reserves_all_five_levels_without_operation (test_postgres_av01_integration.TestPostgresAV01.test_admission_is_idempotent_and_reserves_all_five_levels_without_operation) ... ok\ntest_claim_validates_real_facts_and_ordinary_terminal_writes_stay_closed (test_postgres_av01_integration.TestPostgresAV01.test_claim_validates_real_facts_and_ordinary_terminal_writes_stay_closed) ... ok\ntest_component_role_cannot_ingest_provider_receipts (test_postgres_av01_integration.TestPostgresAV01.test_component_role_cannot_ingest_provider_receipts) ... ok\ntest_concurrent_admission_returns_one_atomic_write_set (test_postgres_av01_integration.TestPostgresAV01.test_concurrent_admission_returns_one_atomic_write_set) ... ok\ntest_concurrent_claim_has_one_winner (test_postgres_av01_integration.TestPostgresAV01.test_concurrent_claim_has_one_winner) ... ok\ntest_deferred_admission_commit_failure_rolls_back_entire_write_set (test_postgres_av01_integration.TestPostgresAV01.test_deferred_admission_commit_failure_rolls_back_entire_write_set) ... ok\ntest_deferred_receipt_commit_failure_rolls_back_handle_state_and_settlement (test_postgres_av01_integration.TestPostgresAV01.test_deferred_receipt_commit_failure_rolls_back_handle_state_and_settlement) ... ok\ntest_live_revocation_between_claim_and_action_denies_real_resource (test_postgres_av01_integration.TestPostgresAV01.test_live_revocation_between_claim_and_action_denies_real_resource) ... ok\ntest_outbox_ack_requires_committed_verified_receipt (test_postgres_av01_integration.TestPostgresAV01.test_outbox_ack_requires_committed_verified_receipt) ... ok\ntest_preparing_receipt_after_expiry_recovers_without_new_resource (test_postgres_av01_integration.TestPostgresAV01.test_preparing_receipt_after_expiry_recovers_without_new_resource) ... ok\ntest_preparing_receipt_after_revocation_records_unknown_then_collects (test_postgres_av01_integration.TestPostgresAV01.test_preparing_receipt_after_revocation_records_unknown_then_collects) ... ok\ntest_real_failed_effect_retry_creates_new_attempt_with_same_effect_key (test_postgres_av01_integration.TestPostgresAV01.test_real_failed_effect_retry_creates_new_attempt_with_same_effect_key) ... ok\ntest_retry_without_actual_error_receipt_is_denied_without_new_attempt (test_postgres_av01_integration.TestPostgresAV01.test_retry_without_actual_error_receipt_is_denied_without_new_attempt) ... ok\ntest_stale_cas_claim_does_not_consume_start (test_postgres_av01_integration.TestPostgresAV01.test_stale_cas_claim_does_not_consume_start) ... ok\ntest_unknown_success_recovers_original_handle_after_revocation (test_postgres_av01_integration.TestPostgresAV01.test_unknown_success_recovers_original_handle_after_revocation) ... ok\ntest_wrong_receipt_binding_rolls_back_all_observations (test_postgres_av01_integration.TestPostgresAV01.test_wrong_receipt_binding_rolls_back_all_observations) ... ok\ntest_concurrent_start_claim_has_one_winner (test_postgres_operations_integration.TestPostgresOperationIntegration.test_concurrent_start_claim_has_one_winner) ... ok\ntest_duplicate_registration_race_creates_one_committed_record (test_postgres_operations_integration.TestPostgresOperationIntegration.test_duplicate_registration_race_creates_one_committed_record) ... ok\ntest_existing_claim_and_confirmed_absence_still_prevent_second_start (test_postgres_operations_integration.TestPostgresOperationIntegration.test_existing_claim_and_confirmed_absence_still_prevent_second_start) ... ok\ntest_fresh_python_process_reads_the_original_handle_and_claim (test_postgres_operations_integration.TestPostgresOperationIntegration.test_fresh_python_process_reads_the_original_handle_and_claim) ... ok\ntest_handle_survives_registry_reconstruction_and_cannot_be_replaced (test_postgres_operations_integration.TestPostgresOperationIntegration.test_handle_survives_registry_reconstruction_and_cannot_be_replaced) ... ok\ntest_lost_start_ack_recovers_same_persistent_resource_without_recreation (test_postgres_operations_integration.TestPostgresOperationIntegration.test_lost_start_ack_recovers_same_persistent_resource_without_recreation) ... ok\ntest_manifest_digest_must_equal_its_registered_digest (test_postgres_operations_integration.TestPostgresOperationIntegration.test_manifest_digest_must_equal_its_registered_digest) ... ok\ntest_operation_must_use_the_attempt_preallocated_identifier (test_postgres_operations_integration.TestPostgresOperationIntegration.test_operation_must_use_the_attempt_preallocated_identifier) ... ok\ntest_registered_operation_rejects_changed_immutable_binding (test_postgres_operations_integration.TestPostgresOperationIntegration.test_registered_operation_rejects_changed_immutable_binding) ... ok\ntest_registration_is_durable_and_replay_does_not_change_version (test_postgres_operations_integration.TestPostgresOperationIntegration.test_registration_is_durable_and_replay_does_not_change_version) ... ok\ntest_same_scope_manifest_from_another_run_plan_cannot_be_registered (test_postgres_operations_integration.TestPostgresOperationIntegration.test_same_scope_manifest_from_another_run_plan_cannot_be_registered) ... ok\ntest_unknown_manifest_is_rejected_before_registration (test_postgres_operations_integration.TestPostgresOperationIntegration.test_unknown_manifest_is_rejected_before_registration) ... ok\ntest_committed_message_is_bound_to_event_and_durably_acknowledged (test_postgres_outbox_integration.TestPostgresStateOutbox.test_committed_message_is_bound_to_event_and_durably_acknowledged) ... ok\ntest_concurrent_poller_skips_a_locked_event_without_second_delivery (test_postgres_outbox_integration.TestPostgresStateOutbox.test_concurrent_poller_skips_a_locked_event_without_second_delivery) ... ok\ntest_deferred_publisher_commit_failure_redelivers_to_deduplicating_consumer (test_postgres_outbox_integration.TestPostgresStateOutbox.test_deferred_publisher_commit_failure_redelivers_to_deduplicating_consumer) ... ok\ntest_inexact_ack_never_marks_message_delivered (test_postgres_outbox_integration.TestPostgresStateOutbox.test_inexact_ack_never_marks_message_delivered) ... ok\ntest_lost_ack_redelivers_same_id_with_one_durable_consumer_effect (test_postgres_outbox_integration.TestPostgresStateOutbox.test_lost_ack_redelivers_same_id_with_one_durable_consumer_effect) ... ok\ntest_publisher_for_another_legal_scope_does_not_consume_this_scope (test_postgres_outbox_integration.TestPostgresStateOutbox.test_publisher_for_another_legal_scope_does_not_consume_this_scope) ... ok\ntest_scope_and_subject_version_mismatch_are_rejected_before_delivery (test_postgres_outbox_integration.TestPostgresStateOutbox.test_scope_and_subject_version_mismatch_are_rejected_before_delivery) ... ok\ntest_uncommitted_producer_transaction_is_invisible_to_publisher (test_postgres_outbox_integration.TestPostgresStateOutbox.test_uncommitted_producer_transaction_is_invisible_to_publisher) ... ok\ntest_durable_receipt_survives_new_repository_and_later_state (test_postgres_state_integration.TestPostgresState.test_durable_receipt_survives_new_repository_and_later_state) ... ok\ntest_epoch_advance_fences_new_writes_but_allows_authorized_receipt_replay (test_postgres_state_integration.TestPostgresState.test_epoch_advance_fences_new_writes_but_allows_authorized_receipt_replay) ... ok\ntest_event_receipt_are_append_only_and_application_cannot_advance_epoch (test_postgres_state_integration.TestPostgresState.test_event_receipt_are_append_only_and_application_cannot_advance_epoch) ... ok\ntest_outbox_insert_failure_rolls_back_projection_event_and_receipt (test_postgres_state_integration.TestPostgresState.test_outbox_insert_failure_rolls_back_projection_event_and_receipt) ... ok\ntest_parallel_redelivery_returns_one_event_and_one_write_set (test_postgres_state_integration.TestPostgresState.test_parallel_redelivery_returns_one_event_and_one_write_set) ... ok\ntest_payload_conflict_stale_cas_and_current_scope_denial (test_postgres_state_integration.TestPostgresState.test_payload_conflict_stale_cas_and_current_scope_denial) ... ok\ntest_receipt_replayed_by_new_python_process (test_postgres_state_integration.TestPostgresState.test_receipt_replayed_by_new_python_process) ... ok\ntest_unknown_subject_version_and_scope_binding_are_rejected (test_postgres_state_integration.TestPostgresState.test_unknown_subject_version_and_scope_binding_are_rejected) ... ok\ntest_unresolved_facts_and_specialized_paths_remain_closed (test_postgres_state_integration.TestPostgresState.test_unresolved_facts_and_specialized_paths_remain_closed) ... ok\n\n----------------------------------------------------------------------\nRan 45 tests in 46.571s\n\nOK\n",
+  "database_stopped": true
+}

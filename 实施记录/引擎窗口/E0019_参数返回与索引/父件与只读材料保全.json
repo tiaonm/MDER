@@ -1,0 +1,61 @@
+{
+  "schema": "e0019-frozen-identity-preservation/1",
+  "baseline": {
+    "path": "实施记录/引擎窗口/E0019_参数返回与索引/readonly-baseline.json",
+    "bytes": 113909,
+    "sha256": "984408ff29285c82b2079baf38780d368ffcf58c826e8889f1d53d97bd707037"
+  },
+  "checked_file_count": 455,
+  "all_refs_rechecked": true,
+  "parent_manifest": {
+    "path": "runtime/security/native-engine/v1/compositions/d146-r2-primary-r1/composition-manifest.json",
+    "bytes": 62106,
+    "sha256": "8ef32ddc1e12fb245db876efbbc4ad6dc447f751036bab4b8fd629aca1ce545b"
+  },
+  "parent_member_count": 414,
+  "E0018_manifest": {
+    "path": "交付文档/引擎窗口/E0018_Python真实断点/manifest.json",
+    "bytes": 25146,
+    "sha256": "0cc9cbd1cdcb83be32cebd69adfd09e576941b762aa1e7bc1c04bb9af88e1e28"
+  },
+  "E0018_archive": {
+    "path": "交付文档/引擎窗口/E0018_Python真实断点/source.zip",
+    "bytes": 151284,
+    "sha256": "b0ff04b8e9987eb35589f16e377fc2c6bdafb2c61a9dfccc91d84fb489a864c4"
+  },
+  "approved_actual_input_refs": [
+    {
+      "path": "runtime/d146/r2/run-native-targeted-d3f8579d0b/projects/dsvpwa/job/source/db/attacks.xml",
+      "bytes": 14160,
+      "sha256": "d315bb36fdfe86ee83458219c0d569264f8a345660fd97d4779b0c7c9c6e25f4"
+    },
+    {
+      "path": "runtime/d146/r2/run-native-targeted-d3f8579d0b/projects/dsvpwa/job/source/dsvpwa.py",
+      "bytes": 2526,
+      "sha256": "9e4e754a7f9c5afbc7a50d58df8b750275261a51331b81ba63c1883e0311ccd0"
+    },
+    {
+      "path": "runtime/d146/r2/run-native-targeted-d3f8579d0b/projects/dsvpwa/job/source/dsvpwa/__init__.py",
+      "bytes": 217,
+      "sha256": "3d4ae4bf50b67ce783255ae579d0e2a608ce71f21a293ad548823f5935d9aa66"
+    },
+    {
+      "path": "runtime/d146/r2/run-native-targeted-d3f8579d0b/projects/dsvpwa/job/source/dsvpwa/attacks.py",
+      "bytes": 23523,
+      "sha256": "9fb10e11a6c2affca2d1ed99602cbee464f728d78f373e9e7dea28f6fd38ce13"
+    },
+    {
+      "path": "runtime/d146/r2/run-native-targeted-d3f8579d0b/projects/dsvpwa/job/source/dsvpwa/handlers.py",
+      "bytes": 9743,
+      "sha256": "9f8176d8e89e584707099e21c63ef1a4e6659add59f65702fe1e0d981787e138"
+    },
+    {
+      "path": "runtime/d146/r2/run-native-targeted-d3f8579d0b/projects/dsvpwa/job/source/dsvpwa/server.py",
+      "bytes": 1761,
+      "sha256": "00dbcdff9be0e5e5ae19c347dd3e4dec007f5b996fcba4bea91e606dc0532b05"
+    }
+  ],
+  "private_bodies_included": false,
+  "new_independent_materials_read": false,
+  "data_use": "development_regression"
+}

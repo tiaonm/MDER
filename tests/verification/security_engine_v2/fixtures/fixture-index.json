@@ -1,0 +1,37 @@
+{
+  "case_count": 80,
+  "d58_binding_sha256": "eeb01e22b9c5425803d306309783575eaf44fcc33b8763eddd8436a6c3e7002f",
+  "executed_methods": 0,
+  "expected_results": "independent literal authoring, not engine-generated outputs",
+  "files": [
+    {
+      "bytes": 2584,
+      "path": "README.md",
+      "sha256": "b11ba327e07bb67624b033d85d205d6bd51b66357c02866d6a56ef37854fb12e"
+    },
+    {
+      "bytes": 87000,
+      "path": "cases.json",
+      "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+    },
+    {
+      "bytes": 26518,
+      "path": "expectations.json",
+      "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+    }
+  ],
+  "identity_rule": "bytes/SHA-256 over actual file bytes; this index identity is frozen by E0002 outer binding",
+  "runtime_or_production_approval": false,
+  "schema": "e0002-benign-fixture-index/1",
+  "self_excluded": true,
+  "source": "original benign authoring; no third-party code copies, secrets or holdout",
+  "split": {
+    "B": 16,
+    "FJ": 12,
+    "FP": 12,
+    "I": 20,
+    "S": 20
+  },
+  "status": "authored_not_parsed_or_executed",
+  "version": "0.1.0-rc1"
+}

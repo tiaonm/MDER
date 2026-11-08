@@ -1,0 +1,8 @@
+{
+  "schema": "d4-external-tools-preservation/v1",
+  "path": "followup_d4_temporary_sigint.py",
+  "size_bytes": 27284,
+  "sha256": "143da1b2ac8e15f96c286cbf82fd91a41ae974fe094613eae1be89c2ac41851e",
+  "approval_sha256": "6dc22db81651f6843073eba35b1ce03c3ae7cba200d2f75278113f05e1961386",
+  "note": "Approved original before direct user-added database and partial-write gates."
+}

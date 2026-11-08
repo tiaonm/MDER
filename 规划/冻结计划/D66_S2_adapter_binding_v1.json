@@ -1,0 +1,172 @@
+{
+  "H8_methods_authored": 8,
+  "S2_or_Docker_or_build_or_model_calls": 0,
+  "adapter_methods_authored": 32,
+  "author_binding_hash_rule": "raw UTF-8 JSON file bytes including final LF; not D60 canonical Markdown JSON digest",
+  "d59_sha256": "432b459ea21279d937c9d914f4476fb56ace1be3bb2e41124ff831e91c717b70",
+  "date": "2026-11-01",
+  "execution_permission_this_file": false,
+  "fixed_input_references": [
+    {
+      "bytes": 6881,
+      "path": "规划/冻结计划/D59_E1_preparation_binding_v1.json",
+      "sha256": "432b459ea21279d937c9d914f4476fb56ace1be3bb2e41124ff831e91c717b70"
+    },
+    {
+      "bytes": 29694,
+      "path": "规划/冻结计划/D59_E1_environment_acceptance_plan_v1.json",
+      "sha256": "e8b2f02d67f28662ed79a9570a5244db2cc7c22a07eb50e7c57fb335f583b714"
+    },
+    {
+      "bytes": 162300,
+      "path": "规划/冻结计划/D59_E1_acceptance_inventory_v1.json",
+      "sha256": "d83037b4052eb9246f1070eeeabe8506271f4a784c3e50fb682495a150d5d0ae"
+    },
+    {
+      "bytes": 18187,
+      "path": "规划/冻结计划/D56_B1_public_package_binding_v1.json",
+      "sha256": "a322a6b514f1678fb6167dca39d2bc5045314389f706d18b471aef8bcf6aedc7"
+    },
+    {
+      "bytes": 23804,
+      "path": "规划/冻结计划/D57_B1_public_package_acceptance_binding_v1.json",
+      "sha256": "07bd6b57c9bcba0774aae79092b5b133e381d1d2e71025c8c9700e9fd32e5249"
+    },
+    {
+      "bytes": 10559,
+      "path": "规划/冻结计划/D58_E1_preparation_binding_v1.json",
+      "sha256": "eeb01e22b9c5425803d306309783575eaf44fcc33b8763eddd8436a6c3e7002f"
+    },
+    {
+      "bytes": 9041,
+      "path": "规划/冻结计划/D58_E1_dependencies_v1.json",
+      "sha256": "957096e20d136bf9dce8b1f6dccae38e5992f9d3f7e1278c9ad136a41ae023a2"
+    },
+    {
+      "bytes": 2616,
+      "path": "规划/冻结计划/D58_E1_resources_v1.json",
+      "sha256": "20e5e01783de95b86531de6052cacd777064f1508c368b1182fbbec20b655f0d"
+    },
+    {
+      "bytes": 27945,
+      "path": "规划/冻结计划/D58_E1_case_plan_v1.json",
+      "sha256": "89ac1c42a3e5cd470037638b66b785f96ac634c01285f395cb04b3dd33653ae3"
+    },
+    {
+      "bytes": 13740,
+      "path": "交付文档/引擎窗口/E0002_E1交接.md",
+      "sha256": "1c2875199c45b8aefd2f550aea25ceaabf2df285c2523e5b9f8e524b61372e51"
+    },
+    {
+      "bytes": 17381,
+      "path": "实施记录/引擎窗口/E0002_E1实现与实际摘要.md",
+      "sha256": "eb513c176f9f616db57ffe71abdc9b0e82e772fed19fd4cc961fb0bfbc477dc5"
+    }
+  ],
+  "future_recommended_order": [
+    "Adapter32 once",
+    "only if all32 pass, Materialize once under new explicit approval",
+    "actual worker binding then separately approve Public100/Engine80"
+  ],
+  "manual_source_review": {
+    "bytes": 9162,
+    "path": "规划/冻结计划/D66_S2_static_review_v1.json",
+    "sha256": "775c404e262e5e1124aa5c2df471bc558e1ce445be8252bfcbb3329ff43d3129"
+  },
+  "member_count": 15,
+  "members": [
+    {
+      "bytes": 619,
+      "path": "execution_profiles/e1_engineering_v2/Dockerfile",
+      "sha256": "d3e4ec82a0b8d92d862b422e1216ed7bec86ebbf1ea161f51763870bd1e40f5e"
+    },
+    {
+      "bytes": 1705,
+      "path": "execution_profiles/e1_engineering_v2/NOTICE_SCOPE.md",
+      "sha256": "dc782d7e355db3bb5e37564916b18698b750b1bc6603118ad33ccadb43aa2d20"
+    },
+    {
+      "bytes": 2819,
+      "path": "execution_profiles/e1_engineering_v2/profile.json",
+      "sha256": "f2355b325f1848f2121c2860940fdb40e2c5b9829697810da2a1a224d51fadfa"
+    },
+    {
+      "bytes": 209,
+      "path": "execution_profiles/e1_engineering_v2/requirements.lock",
+      "sha256": "4aa6921e7b3c72935afaa182ec0b31ebd50aa2f2cf9be081d79d6eb857ede751"
+    },
+    {
+      "bytes": 5268,
+      "path": "verification/e1_acceptance_v2/README.md",
+      "sha256": "6405905ec05852dc306424deaa23ad664dbc64694ad72328c4aff0e975f47053"
+    },
+    {
+      "bytes": 83,
+      "path": "verification/e1_acceptance_v2/__init__.py",
+      "sha256": "6e30206d99e8a6e66b0b8f1e5e0e77e77074ce5c51d6a5edcec67194af1fa1cd"
+    },
+    {
+      "bytes": 10727,
+      "path": "verification/e1_acceptance_v2/adapter.py",
+      "sha256": "b705361784cacdb72e16cf8dfbe0ec1482d62f399714204654b1591550a988bd"
+    },
+    {
+      "bytes": 9049,
+      "path": "verification/e1_acceptance_v2/case_inventory.json",
+      "sha256": "3199ae6f25348515ce0efec7c1fa81e3110408d4435f300efb276423d8ca5fae"
+    },
+    {
+      "bytes": 69166,
+      "path": "verification/e1_acceptance_v2/collect_once.py",
+      "sha256": "dd4c6ccd32b581e305d3230cf406520c0dcdb3031012a07eb7ea4bf3d3720f84"
+    },
+    {
+      "bytes": 507,
+      "path": "verification/e1_acceptance_v2/fixtures/d65-builder-inspect.provenance.json",
+      "sha256": "f5c84b232fa62dffb15617ecfbf9a0b593e70b42769a4dc0782be04ee4cdbe72"
+    },
+    {
+      "bytes": 1397,
+      "path": "verification/e1_acceptance_v2/fixtures/d65-builder-inspect.stdout.txt",
+      "sha256": "1ff66475546eab321e2c7495282a8a7931a5dc818b38d636c4d4d61a4fd4c70d"
+    },
+    {
+      "bytes": 1982,
+      "path": "verification/e1_acceptance_v2/manage.ps1",
+      "sha256": "5514f9c64655d951c2dbf5cd503987049557ff3b4fa043c5abf742e96a91f23d"
+    },
+    {
+      "bytes": 16782,
+      "path": "verification/e1_acceptance_v2/receipts.py",
+      "sha256": "3556027c843ffae05e9ebfdaecc363b1e8d8cde427e45d85667a9289cdee929c"
+    },
+    {
+      "bytes": 12422,
+      "path": "verification/e1_acceptance_v2/test_adapter.py",
+      "sha256": "1653e32732434e4a8c15091e3fa3884965bcdfc4e1bc20cb9bd6363fc182403d"
+    },
+    {
+      "bytes": 6367,
+      "path": "verification/e1_acceptance_v2/test_supervision.py",
+      "sha256": "18b584bb8f9136650871d808318716ae8630d68e9b5a1aa6a07a8b4d281eaea8"
+    }
+  ],
+  "new_actual_worker": null,
+  "new_methods_run": 0,
+  "no_history_delete_migrate_reset_prune": true,
+  "old_rules_models_results_failures_E1_B1_D60_modified": false,
+  "parent_D60_author_canonical_sha256": "71c7ccc8ae5d6286315b73f46a6adb8ad634b9626c46964dab4f5931d2500e0a",
+  "parent_D60_handoff_canonical_sha256": "92a124707bb89397fbc604419f1e9f3b0c8bf5fed46539469602b43c210309ef",
+  "parent_D65_execution_binding": {
+    "bytes": 11720,
+    "path": "规划/冻结计划/D65_S2_execution_result_binding_v1.json",
+    "sha256": "fabb42e903f68fa84ca8a57f114caae0ff714f97d425a29eca3fdcb6f460777a"
+  },
+  "platform_source_version": "0.25.0rc2",
+  "public_baseline": "B1-D56/1",
+  "schema": "d66-e1-authored-tools/1",
+  "self_excluded": true,
+  "source_review_not_runtime_dependency": "D65 failure and review matrix are provenance references; worker loads only members/fixed_input_references and exact selected D59 subsets",
+  "status": "author_complete_not_imported_compiled_checked_tested_materialized_or_started",
+  "tool_version": "0.2.0-rc1"
+}

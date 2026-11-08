@@ -1,0 +1,81 @@
+[
+  {
+    "case_id": "python-conditional-driver-try-lambda-format",
+    "files": ["conditional_query.py"],
+    "mechanism": "conditional_dbapi_successful_aliases_and_unique_lambda_summary",
+    "expectation": "candidate",
+    "rule_id": "native.sql",
+    "path": "conditional_query.py",
+    "lines": [21, 21],
+    "requires_model_target": "dbapi.cursor.execute",
+    "required_gaps": ["initialization_unproven", "independent_conditions_not_exclusive", "try_success_required"]
+  },
+  {
+    "case_id": "python-fixed-query-values-not-query-text",
+    "files": ["fixed_query.py"],
+    "mechanism": "dbapi_bound_values_not_sql_structure",
+    "expectation": "normal_negative",
+    "rule_id": "native.sql",
+    "path": "fixed_query.py",
+    "lines": [17, 17],
+    "requires_model_target": "dbapi.cursor.execute"
+  },
+  {
+    "case_id": "python-unknown-driver-choice",
+    "files": ["mixed_driver.py"],
+    "mechanism": "unapproved_driver_choice_guard",
+    "expectation": "gap_control",
+    "rule_id": "native.sql",
+    "path": "mixed_driver.py",
+    "lines": [12, 12],
+    "forbidden_model_target": "dbapi.cursor.execute"
+  },
+  {
+    "case_id": "python-mixed-cursor-object",
+    "files": ["mixed_cursor.py"],
+    "mechanism": "non_dbapi_receiver_assignment_guard",
+    "expectation": "gap_control",
+    "rule_id": "native.sql",
+    "path": "mixed_cursor.py",
+    "lines": [15, 15],
+    "forbidden_model_target": "dbapi.cursor.execute"
+  },
+  {
+    "case_id": "python-overwritten-lambda",
+    "files": ["lambda_overwrite.py"],
+    "mechanism": "multiple_wrapper_assignments_guard",
+    "expectation": "gap_control",
+    "rule_id": "native.sql",
+    "path": "lambda_overwrite.py",
+    "lines": [9, 9]
+  },
+  {
+    "case_id": "python-try-unbound-path",
+    "files": ["unbound_try.py"],
+    "mechanism": "successful_normal_path_conditional_candidate",
+    "expectation": "candidate",
+    "rule_id": "native.sql",
+    "path": "unbound_try.py",
+    "lines": [15, 15],
+    "requires_model_target": "dbapi.cursor.execute",
+    "required_gaps": ["initialization_unproven", "try_success_required"]
+  },
+  {
+    "case_id": "python-unknown-wrapper-return",
+    "files": ["dynamic_wrapper.py"],
+    "mechanism": "unknown_lambda_effect_not_transparent_guard",
+    "expectation": "gap_control",
+    "rule_id": "native.sql",
+    "path": "dynamic_wrapper.py",
+    "lines": [8, 8]
+  },
+  {
+    "case_id": "python-wrapper-parameter-shadow",
+    "files": ["lambda_shadow.py"],
+    "mechanism": "parameter_shadow_not_module_lambda_guard",
+    "expectation": "gap_control",
+    "rule_id": "native.sql",
+    "path": "lambda_shadow.py",
+    "lines": [8, 8]
+  }
+]

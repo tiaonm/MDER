@@ -1,0 +1,4 @@
+/* HTTP材料链接允许换行，长相对引用／摘要不会撑破卡片；这里只展示既有材料，不发送目标请求。 */
+.http-artifact-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.http-materials code { overflow-wrap: anywhere; word-break: break-word; }
+.http-materials label { overflow-wrap: anywhere; }

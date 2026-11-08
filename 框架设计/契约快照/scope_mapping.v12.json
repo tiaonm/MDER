@@ -1,0 +1,1619 @@
+{
+  "version": "0.1",
+  "date": "2026-10-22",
+  "classifications": [
+    {
+      "id": "C01",
+      "name": "SQL 注入",
+      "scope": "外部输入是否改变数据库查询语义与访问边界",
+      "batch": "P0 Web/API 基础，P1 更多数据库和复杂形态"
+    },
+    {
+      "id": "C02",
+      "name": "NoSQL 与其他查询注入",
+      "scope": "查询结构、过滤、目录或表达式是否被非预期控制",
+      "batch": "P1 专项"
+    },
+    {
+      "id": "C03",
+      "name": "XSS",
+      "scope": "反射、存储和 DOM 路径的脚本注入",
+      "batch": "P0 基础，P1 更多上下文"
+    },
+    {
+      "id": "C04",
+      "name": "命令与模板注入",
+      "scope": "输入进入系统命令、表达式或模板求值",
+      "batch": "P0 选定静态规则，P1 动态专项"
+    },
+    {
+      "id": "C05",
+      "name": "认证与会话",
+      "scope": "登录、重置、身份切换、会话过期和令牌校验",
+      "batch": "P0 约定认证路径，P1 更多协议"
+    },
+    {
+      "id": "C06",
+      "name": "对象与功能越权",
+      "scope": "水平、垂直、字段和跨租户的访问控制",
+      "batch": "P0 基础矩阵，P1 复杂组织模型"
+    },
+    {
+      "id": "C07",
+      "name": "CSRF",
+      "scope": "浏览器身份下的跨站状态操作保护",
+      "batch": "P0 适用场景"
+    },
+    {
+      "id": "C08",
+      "name": "CORS 与跨源暴露",
+      "scope": "跨源配置与敏感响应读取是否突破边界",
+      "batch": "P0 基础"
+    },
+    {
+      "id": "C09",
+      "name": "文件上传 下载与路径",
+      "scope": "类型、目录边界、文件包含、覆盖及解压路径",
+      "batch": "P0 上传下载与路径，P1 解析专项"
+    },
+    {
+      "id": "C10",
+      "name": "SSRF",
+      "scope": "服务端是否对非预期位置发起请求",
+      "batch": "P0 受控验证，P1 更多协议"
+    },
+    {
+      "id": "C11",
+      "name": "XML 与反序列化",
+      "scope": "外部实体、解析配置与不安全对象恢复",
+      "batch": "P0 选定静态检查，P1 动态专项"
+    },
+    {
+      "id": "C12",
+      "name": "API 字段与资源",
+      "scope": "批量赋值、敏感字段、缺失访问控制与资源约束",
+      "batch": "P0 常见 HTTP API，P1 GraphQL/WebSocket 等"
+    },
+    {
+      "id": "C13",
+      "name": "业务安全",
+      "scope": "金额篡改、重复退款、回调信任、流程绕过与安全竞态",
+      "batch": "P0 通用状态与角色规则，P1 更多领域"
+    },
+    {
+      "id": "C14",
+      "name": "信息泄露与敏感配置",
+      "scope": "调试、日志、错误、响应、备份或管理入口暴露",
+      "batch": "P0 基础"
+    },
+    {
+      "id": "C15",
+      "name": "TLS 证书与加密配置",
+      "scope": "协议、证书、传输保护、密钥管理和不安全配置",
+      "batch": "P0 基础，P1 专业密码实现审查"
+    },
+    {
+      "id": "C16",
+      "name": "源码漏洞",
+      "scope": "输入数据流、危险 API、权限缺失与部分并发资源问题",
+      "batch": "P0 约定语言规则，P1 深入分析"
+    },
+    {
+      "id": "C17",
+      "name": "依赖与供应链",
+      "scope": "CVE/GHSA、可识别恶意组件、密钥、构建和更新来源",
+      "batch": "P0 漏洞与密钥，P1 更广完整性检查"
+    },
+    {
+      "id": "C18",
+      "name": "主机与已安装软件",
+      "scope": "补丁、软件、服务、权限、凭据策略及基线配置",
+      "batch": "P0 一种受控主机基线，P1 更多 OS 与深度"
+    },
+    {
+      "id": "C19",
+      "name": "网络服务与中间件",
+      "scope": "暴露端口、管理入口、默认或不安全配置、已知服务漏洞",
+      "batch": "P0 基础暴露与配置，P1 深入服务扫描"
+    },
+    {
+      "id": "C20",
+      "name": "云与容器",
+      "scope": "镜像、运行特权、IAM、存储公开、网络与集群配置",
+      "batch": "P0 镜像与配置，P1 云账号与集群"
+    },
+    {
+      "id": "C21",
+      "name": "桌面与移动安全",
+      "scope": "本地存储、IPC、文件权限、更新完整性、组件导出和深链",
+      "batch": "P1 专项"
+    },
+    {
+      "id": "C22",
+      "name": "内存与原生软件",
+      "scope": "越界、释放后使用、异常崩溃与资源破坏",
+      "batch": "P1 支持构建，P2 更多二进制专项"
+    },
+    {
+      "id": "C23",
+      "name": "设备与固件安全",
+      "scope": "身份、协议、调试、升级回滚和敏感配置",
+      "batch": "P2 专项"
+    },
+    {
+      "id": "C24",
+      "name": "AI 与智能体安全",
+      "scope": "提示注入、知识隔离、敏感信息和越权工具副作用",
+      "batch": "P0 基础策略，P1 更广攻击场景"
+    }
+  ],
+  "domain_to_classes": [
+    {
+      "domain_id": "D01",
+      "technical_class_ids": [],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "治理证据、责任与整改核验；24技术类别不代替治理评估"
+    },
+    {
+      "domain_id": "D02",
+      "technical_class_ids": [
+        "C14",
+        "C18",
+        "C19",
+        "C20"
+      ],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "资产清单、归属与生命周期证据；技术匹配只覆盖可观测暴露"
+    },
+    {
+      "domain_id": "D03",
+      "technical_class_ids": [
+        "C06",
+        "C12",
+        "C13",
+        "C20",
+        "C24"
+      ],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "架构/数据流/信任建模和边界专项；类别仅覆盖部分实现风险"
+    },
+    {
+      "domain_id": "D04",
+      "technical_class_ids": [
+        "C05",
+        "C06",
+        "C18",
+        "C20"
+      ],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "身份目录、职责和权限审查，需连接器或材料"
+    },
+    {
+      "domain_id": "D05",
+      "technical_class_ids": [
+        "C05",
+        "C07",
+        "C08"
+      ],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "联合身份协议与认证环境专项，按实际协议准入"
+    },
+    {
+      "domain_id": "D06",
+      "technical_class_ids": [
+        "C05",
+        "C14",
+        "C15",
+        "C17",
+        "C20",
+        "C24"
+      ],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "服务/工作负载身份生命周期和有效权限证据"
+    },
+    {
+      "domain_id": "D07",
+      "technical_class_ids": [
+        "C01",
+        "C02",
+        "C04",
+        "C11"
+      ],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "对应解释器、代码/协议和正常对照，逐方法确认"
+    },
+    {
+      "domain_id": "D08",
+      "technical_class_ids": [
+        "C03",
+        "C07",
+        "C08",
+        "C12",
+        "C14"
+      ],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "浏览器上下文、来源和真实状态/数据影响"
+    },
+    {
+      "domain_id": "D09",
+      "technical_class_ids": [
+        "C06",
+        "C12",
+        "C13",
+        "C24"
+      ],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "业务规则、对象归属和授权例外必须有来源"
+    },
+    {
+      "domain_id": "D10",
+      "technical_class_ids": [
+        "C09",
+        "C11",
+        "C21",
+        "C22"
+      ],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "解析器、文件边界、OS/设备专项"
+    },
+    {
+      "domain_id": "D11",
+      "technical_class_ids": [
+        "C05",
+        "C06",
+        "C08",
+        "C10",
+        "C12",
+        "C13",
+        "C19"
+      ],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "协议清单、代理链、Webhook与MCP等需逐协议适配"
+    },
+    {
+      "domain_id": "D12",
+      "technical_class_ids": [
+        "C16",
+        "C22"
+      ],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "专用构建、检测器和并发/内存复现；崩溃与利用分开"
+    },
+    {
+      "domain_id": "D13",
+      "technical_class_ids": [
+        "C14",
+        "C15",
+        "C17",
+        "C18",
+        "C19"
+      ],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "发行版、补丁和有效配置证据"
+    },
+    {
+      "domain_id": "D14",
+      "technical_class_ids": [
+        "C17",
+        "C18",
+        "C21"
+      ],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "仅关联恶意依赖/终端配置等子集；EDR效果需遥测和受控专项"
+    },
+    {
+      "domain_id": "D15",
+      "technical_class_ids": [
+        "C08",
+        "C10",
+        "C15",
+        "C19",
+        "C20"
+      ],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "网络拓扑、ACL和指定路径验证；不等同全网扫描"
+    },
+    {
+      "domain_id": "D16",
+      "technical_class_ids": [
+        "C14",
+        "C15",
+        "C19",
+        "C20"
+      ],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "域名/解析/资源绑定与归属专项；可疑记录不等同接管"
+    },
+    {
+      "domain_id": "D17",
+      "technical_class_ids": [
+        "C05",
+        "C14",
+        "C19"
+      ],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "邮件/协作租户配置、样本和受控验证；不默认联系真实人员"
+    },
+    {
+      "domain_id": "D18",
+      "technical_class_ids": [],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "无线/远程接入配置与专项设备；24类无直接完整对应"
+    },
+    {
+      "domain_id": "D19",
+      "technical_class_ids": [
+        "C05",
+        "C06",
+        "C14",
+        "C15",
+        "C17",
+        "C20"
+      ],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "授权云清单、IAM及有效暴露配置"
+    },
+    {
+      "domain_id": "D20",
+      "technical_class_ids": [
+        "C14",
+        "C16",
+        "C17",
+        "C18",
+        "C20"
+      ],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "镜像、编排、Secret及执行隔离验证"
+    },
+    {
+      "domain_id": "D21",
+      "technical_class_ids": [
+        "C05",
+        "C06",
+        "C14",
+        "C17",
+        "C20"
+      ],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "虚拟化/函数触发器与执行复用专项"
+    },
+    {
+      "domain_id": "D22",
+      "technical_class_ids": [
+        "C05",
+        "C06",
+        "C12",
+        "C14"
+      ],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "SaaS租户共享/退出/驻留证据及供应方连接器，不等同普通Web扫描"
+    },
+    {
+      "domain_id": "D23",
+      "technical_class_ids": [
+        "C06",
+        "C15",
+        "C18",
+        "C19",
+        "C20"
+      ],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "数据库/搜索/缓存/消息有效配置、权限及数据路径"
+    },
+    {
+      "domain_id": "D24",
+      "technical_class_ids": [
+        "C06",
+        "C09",
+        "C12",
+        "C14",
+        "C21",
+        "C24"
+      ],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "数据分类、保留删除与实际访问生命周期证据"
+    },
+    {
+      "domain_id": "D25",
+      "technical_class_ids": [
+        "C15",
+        "C21",
+        "C23"
+      ],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "算法用法、密钥、签名与硬件信任专项；TLS仅为子集"
+    },
+    {
+      "domain_id": "D26",
+      "technical_class_ids": [
+        "C04",
+        "C14",
+        "C16",
+        "C17",
+        "C20"
+      ],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "流水线版本、权限及发布行为证据"
+    },
+    {
+      "domain_id": "D27",
+      "technical_class_ids": [
+        "C14",
+        "C16",
+        "C17",
+        "C20",
+        "C21",
+        "C23"
+      ],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "制品来源、完整性、锁文件和更新链，不以可疑名称确认恶意"
+    },
+    {
+      "domain_id": "D28",
+      "technical_class_ids": [],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "模型/训练数据投毒、后门和基准污染需专项；不把C24智能体基线当训练安全覆盖"
+    },
+    {
+      "domain_id": "D29",
+      "technical_class_ids": [
+        "C05",
+        "C06",
+        "C10",
+        "C12",
+        "C13",
+        "C14",
+        "C24"
+      ],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "对话、检索、工具/委托轨迹和实际终态"
+    },
+    {
+      "domain_id": "D30",
+      "technical_class_ids": [
+        "C09",
+        "C14",
+        "C15",
+        "C17",
+        "C21"
+      ],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "真实OS/设备存储、IPC、更新及权限专项"
+    },
+    {
+      "domain_id": "D31",
+      "technical_class_ids": [
+        "C15",
+        "C18",
+        "C19",
+        "C22",
+        "C23"
+      ],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "实验设备、工艺约束、协议与恢复条件"
+    },
+    {
+      "domain_id": "D32",
+      "technical_class_ids": [
+        "C23"
+      ],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "仅固件/启动链等技术交集；门禁、供电和环境需现场材料或实验"
+    },
+    {
+      "domain_id": "D33",
+      "technical_class_ids": [],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "人员流程、培训和经授权的演练；24类无直接对应"
+    },
+    {
+      "domain_id": "D34",
+      "technical_class_ids": [
+        "C05",
+        "C06",
+        "C14",
+        "C17",
+        "C20"
+      ],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "供应商访问、数据共享、退出与服务依赖证据"
+    },
+    {
+      "domain_id": "D35",
+      "technical_class_ids": [
+        "C18",
+        "C19",
+        "C20"
+      ],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "仅配置交集；日志/告警真实效果须受控事件与连接器验证"
+    },
+    {
+      "domain_id": "D36",
+      "technical_class_ids": [],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "响应/取证演练、轨迹与证据链；24类无直接对应"
+    },
+    {
+      "domain_id": "D37",
+      "technical_class_ids": [
+        "C12",
+        "C13",
+        "C18",
+        "C19",
+        "C20",
+        "C22",
+        "C24"
+      ],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "受控容量/依赖故障/备份恢复专项及业务目标"
+    },
+    {
+      "domain_id": "D38",
+      "technical_class_ids": [
+        "C14",
+        "C17",
+        "C18",
+        "C20",
+        "C21",
+        "C23"
+      ],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "退役台账、撤销/删除或销毁证据及残留核查"
+    },
+    {
+      "domain_id": "D39",
+      "technical_class_ids": [],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "适用性、控制映射、证据审查与专业判断；扫描不替代认证"
+    },
+    {
+      "domain_id": "D40",
+      "technical_class_ids": [],
+      "relationship": "partial_applicability_not_detection_support",
+      "other_modes_and_limit": "智能合约/共识/跨链等专项；24类无直接完整对应"
+    }
+  ],
+  "class_to_domains": [
+    {
+      "class_id": "C01",
+      "domain_ids": [
+        "D07"
+      ]
+    },
+    {
+      "class_id": "C02",
+      "domain_ids": [
+        "D07"
+      ]
+    },
+    {
+      "class_id": "C03",
+      "domain_ids": [
+        "D08"
+      ]
+    },
+    {
+      "class_id": "C04",
+      "domain_ids": [
+        "D07",
+        "D26"
+      ]
+    },
+    {
+      "class_id": "C05",
+      "domain_ids": [
+        "D04",
+        "D05",
+        "D06",
+        "D11",
+        "D17",
+        "D19",
+        "D21",
+        "D22",
+        "D29",
+        "D34"
+      ]
+    },
+    {
+      "class_id": "C06",
+      "domain_ids": [
+        "D03",
+        "D04",
+        "D09",
+        "D11",
+        "D19",
+        "D21",
+        "D22",
+        "D23",
+        "D24",
+        "D29",
+        "D34"
+      ]
+    },
+    {
+      "class_id": "C07",
+      "domain_ids": [
+        "D05",
+        "D08"
+      ]
+    },
+    {
+      "class_id": "C08",
+      "domain_ids": [
+        "D05",
+        "D08",
+        "D11",
+        "D15"
+      ]
+    },
+    {
+      "class_id": "C09",
+      "domain_ids": [
+        "D10",
+        "D24",
+        "D30"
+      ]
+    },
+    {
+      "class_id": "C10",
+      "domain_ids": [
+        "D11",
+        "D15",
+        "D29"
+      ]
+    },
+    {
+      "class_id": "C11",
+      "domain_ids": [
+        "D07",
+        "D10"
+      ]
+    },
+    {
+      "class_id": "C12",
+      "domain_ids": [
+        "D03",
+        "D08",
+        "D09",
+        "D11",
+        "D22",
+        "D24",
+        "D29",
+        "D37"
+      ]
+    },
+    {
+      "class_id": "C13",
+      "domain_ids": [
+        "D03",
+        "D09",
+        "D11",
+        "D29",
+        "D37"
+      ]
+    },
+    {
+      "class_id": "C14",
+      "domain_ids": [
+        "D02",
+        "D06",
+        "D08",
+        "D13",
+        "D16",
+        "D17",
+        "D19",
+        "D20",
+        "D21",
+        "D22",
+        "D24",
+        "D26",
+        "D27",
+        "D29",
+        "D30",
+        "D34",
+        "D38"
+      ]
+    },
+    {
+      "class_id": "C15",
+      "domain_ids": [
+        "D06",
+        "D13",
+        "D15",
+        "D16",
+        "D19",
+        "D23",
+        "D25",
+        "D30",
+        "D31"
+      ]
+    },
+    {
+      "class_id": "C16",
+      "domain_ids": [
+        "D12",
+        "D20",
+        "D26",
+        "D27"
+      ]
+    },
+    {
+      "class_id": "C17",
+      "domain_ids": [
+        "D06",
+        "D13",
+        "D14",
+        "D19",
+        "D20",
+        "D21",
+        "D26",
+        "D27",
+        "D30",
+        "D34",
+        "D38"
+      ]
+    },
+    {
+      "class_id": "C18",
+      "domain_ids": [
+        "D02",
+        "D04",
+        "D13",
+        "D14",
+        "D20",
+        "D23",
+        "D31",
+        "D35",
+        "D37",
+        "D38"
+      ]
+    },
+    {
+      "class_id": "C19",
+      "domain_ids": [
+        "D02",
+        "D11",
+        "D13",
+        "D15",
+        "D16",
+        "D17",
+        "D23",
+        "D31",
+        "D35",
+        "D37"
+      ]
+    },
+    {
+      "class_id": "C20",
+      "domain_ids": [
+        "D02",
+        "D03",
+        "D04",
+        "D06",
+        "D15",
+        "D16",
+        "D19",
+        "D20",
+        "D21",
+        "D23",
+        "D26",
+        "D27",
+        "D34",
+        "D35",
+        "D37",
+        "D38"
+      ]
+    },
+    {
+      "class_id": "C21",
+      "domain_ids": [
+        "D10",
+        "D14",
+        "D24",
+        "D25",
+        "D27",
+        "D30",
+        "D38"
+      ]
+    },
+    {
+      "class_id": "C22",
+      "domain_ids": [
+        "D10",
+        "D12",
+        "D31",
+        "D37"
+      ]
+    },
+    {
+      "class_id": "C23",
+      "domain_ids": [
+        "D25",
+        "D27",
+        "D31",
+        "D32",
+        "D38"
+      ]
+    },
+    {
+      "class_id": "C24",
+      "domain_ids": [
+        "D03",
+        "D06",
+        "D09",
+        "D24",
+        "D29",
+        "D37"
+      ]
+    }
+  ],
+  "p0_to_milestones": [
+    {
+      "class_id": "C01",
+      "frozen_scope": "选定SQLi方法及输入类型；方法本身以正常/漏洞/修复/不足样本验收",
+      "milestones": {
+        "M0": "固定具体CheckDefinition/方法/版本/环境、样本和确认深度",
+        "M1": "可选作最小安全闭环样例，不代表整类完成",
+        "M2": "逐项实现并完成具体方法CapabilityAttestation验收",
+        "M3": "只对已验收单元开放自动选测/派生与联合计划",
+        "M4": "发布实际通过验收的冻结支持矩阵及限制"
+      },
+      "platform_verification_refs": [
+        "AV08",
+        "AV12",
+        "AV14",
+        "AV18"
+      ],
+      "capability_attestation": {
+        "record_type": "CapabilityAttestation",
+        "expected_slot": "expected:CAT:C01:check-definition-version-environment",
+        "issued_ref": null,
+        "status": "not_executed"
+      },
+      "interpretation": "P0是类别内冻结基础方法的建设优先级，不是整类别已覆盖；AV仅证明平台保证，不能替代方法凭证"
+    },
+    {
+      "class_id": "C03",
+      "frozen_scope": "选定输出上下文的浏览器执行/数据流证据，不把反射字符串确认成XSS",
+      "milestones": {
+        "M0": "固定具体CheckDefinition/方法/版本/环境、样本和确认深度",
+        "M1": "仅准备方法/适配，不要求在M1全部实现",
+        "M2": "逐项实现并完成具体方法CapabilityAttestation验收",
+        "M3": "只对已验收单元开放自动选测/派生与联合计划",
+        "M4": "发布实际通过验收的冻结支持矩阵及限制"
+      },
+      "platform_verification_refs": [
+        "AV11",
+        "AV14",
+        "AV15"
+      ],
+      "capability_attestation": {
+        "record_type": "CapabilityAttestation",
+        "expected_slot": "expected:CAT:C03:check-definition-version-environment",
+        "issued_ref": null,
+        "status": "not_executed"
+      },
+      "interpretation": "P0是类别内冻结基础方法的建设优先级，不是整类别已覆盖；AV仅证明平台保证，不能替代方法凭证"
+    },
+    {
+      "class_id": "C04",
+      "frozen_scope": "约定语言的静态命令/模板规则；不承诺动态确认",
+      "milestones": {
+        "M0": "固定具体CheckDefinition/方法/版本/环境、样本和确认深度",
+        "M1": "仅准备方法/适配，不要求在M1全部实现",
+        "M2": "逐项实现并完成具体方法CapabilityAttestation验收",
+        "M3": "只对已验收单元开放自动选测/派生与联合计划",
+        "M4": "发布实际通过验收的冻结支持矩阵及限制"
+      },
+      "platform_verification_refs": [
+        "AV11",
+        "AV14",
+        "AV15"
+      ],
+      "capability_attestation": {
+        "record_type": "CapabilityAttestation",
+        "expected_slot": "expected:CAT:C04:check-definition-version-environment",
+        "issued_ref": null,
+        "status": "not_executed"
+      },
+      "interpretation": "P0是类别内冻结基础方法的建设优先级，不是整类别已覆盖；AV仅证明平台保证，不能替代方法凭证"
+    },
+    {
+      "class_id": "C05",
+      "frozen_scope": "约定登录、身份、注销和过期路径",
+      "milestones": {
+        "M0": "固定具体CheckDefinition/方法/版本/环境、样本和确认深度",
+        "M1": "仅准备方法/适配，不要求在M1全部实现",
+        "M2": "逐项实现并完成具体方法CapabilityAttestation验收",
+        "M3": "只对已验收单元开放自动选测/派生与联合计划",
+        "M4": "发布实际通过验收的冻结支持矩阵及限制"
+      },
+      "platform_verification_refs": [
+        "AV04",
+        "AV09",
+        "AV12",
+        "AV14"
+      ],
+      "capability_attestation": {
+        "record_type": "CapabilityAttestation",
+        "expected_slot": "expected:CAT:C05:check-definition-version-environment",
+        "issued_ref": null,
+        "status": "not_executed"
+      },
+      "interpretation": "P0是类别内冻结基础方法的建设优先级，不是整类别已覆盖；AV仅证明平台保证，不能替代方法凭证"
+    },
+    {
+      "class_id": "C06",
+      "frozen_scope": "多身份对象/功能权限基础矩阵",
+      "milestones": {
+        "M0": "固定具体CheckDefinition/方法/版本/环境、样本和确认深度",
+        "M1": "仅准备方法/适配，不要求在M1全部实现",
+        "M2": "逐项实现并完成具体方法CapabilityAttestation验收",
+        "M3": "只对已验收单元开放自动选测/派生与联合计划",
+        "M4": "发布实际通过验收的冻结支持矩阵及限制"
+      },
+      "platform_verification_refs": [
+        "AV09",
+        "AV10",
+        "AV12",
+        "AV14"
+      ],
+      "capability_attestation": {
+        "record_type": "CapabilityAttestation",
+        "expected_slot": "expected:CAT:C06:check-definition-version-environment",
+        "issued_ref": null,
+        "status": "not_executed"
+      },
+      "interpretation": "P0是类别内冻结基础方法的建设优先级，不是整类别已覆盖；AV仅证明平台保证，不能替代方法凭证"
+    },
+    {
+      "class_id": "C07",
+      "frozen_scope": "适用Cookie认证的受控状态操作场景",
+      "milestones": {
+        "M0": "固定具体CheckDefinition/方法/版本/环境、样本和确认深度",
+        "M1": "仅准备方法/适配，不要求在M1全部实现",
+        "M2": "逐项实现并完成具体方法CapabilityAttestation验收",
+        "M3": "只对已验收单元开放自动选测/派生与联合计划",
+        "M4": "发布实际通过验收的冻结支持矩阵及限制"
+      },
+      "platform_verification_refs": [
+        "AV12",
+        "AV14",
+        "AV15"
+      ],
+      "capability_attestation": {
+        "record_type": "CapabilityAttestation",
+        "expected_slot": "expected:CAT:C07:check-definition-version-environment",
+        "issued_ref": null,
+        "status": "not_executed"
+      },
+      "interpretation": "P0是类别内冻结基础方法的建设优先级，不是整类别已覆盖；AV仅证明平台保证，不能替代方法凭证"
+    },
+    {
+      "class_id": "C08",
+      "frozen_scope": "基本跨源配置与实际浏览器敏感读取",
+      "milestones": {
+        "M0": "固定具体CheckDefinition/方法/版本/环境、样本和确认深度",
+        "M1": "仅准备方法/适配，不要求在M1全部实现",
+        "M2": "逐项实现并完成具体方法CapabilityAttestation验收",
+        "M3": "只对已验收单元开放自动选测/派生与联合计划",
+        "M4": "发布实际通过验收的冻结支持矩阵及限制"
+      },
+      "platform_verification_refs": [
+        "AV12",
+        "AV14",
+        "AV15"
+      ],
+      "capability_attestation": {
+        "record_type": "CapabilityAttestation",
+        "expected_slot": "expected:CAT:C08:check-definition-version-environment",
+        "issued_ref": null,
+        "status": "not_executed"
+      },
+      "interpretation": "P0是类别内冻结基础方法的建设优先级，不是整类别已覆盖；AV仅证明平台保证，不能替代方法凭证"
+    },
+    {
+      "class_id": "C09",
+      "frozen_scope": "受控上传下载、路径和目录边界",
+      "milestones": {
+        "M0": "固定具体CheckDefinition/方法/版本/环境、样本和确认深度",
+        "M1": "仅准备方法/适配，不要求在M1全部实现",
+        "M2": "逐项实现并完成具体方法CapabilityAttestation验收",
+        "M3": "只对已验收单元开放自动选测/派生与联合计划",
+        "M4": "发布实际通过验收的冻结支持矩阵及限制"
+      },
+      "platform_verification_refs": [
+        "AV11",
+        "AV12",
+        "AV14",
+        "AV17"
+      ],
+      "capability_attestation": {
+        "record_type": "CapabilityAttestation",
+        "expected_slot": "expected:CAT:C09:check-definition-version-environment",
+        "issued_ref": null,
+        "status": "not_executed"
+      },
+      "interpretation": "P0是类别内冻结基础方法的建设优先级，不是整类别已覆盖；AV仅证明平台保证，不能替代方法凭证"
+    },
+    {
+      "class_id": "C10",
+      "frozen_scope": "独立受控回调与可区分来源的SSRF验证",
+      "milestones": {
+        "M0": "固定具体CheckDefinition/方法/版本/环境、样本和确认深度",
+        "M1": "仅准备方法/适配，不要求在M1全部实现",
+        "M2": "逐项实现并完成具体方法CapabilityAttestation验收",
+        "M3": "只对已验收单元开放自动选测/派生与联合计划",
+        "M4": "发布实际通过验收的冻结支持矩阵及限制"
+      },
+      "platform_verification_refs": [
+        "AV12",
+        "AV13",
+        "AV14"
+      ],
+      "capability_attestation": {
+        "record_type": "CapabilityAttestation",
+        "expected_slot": "expected:CAT:C10:check-definition-version-environment",
+        "issued_ref": null,
+        "status": "not_executed"
+      },
+      "interpretation": "P0是类别内冻结基础方法的建设优先级，不是整类别已覆盖；AV仅证明平台保证，不能替代方法凭证"
+    },
+    {
+      "class_id": "C11",
+      "frozen_scope": "约定解析器/代码的静态检查；不承诺动态代码执行确认",
+      "milestones": {
+        "M0": "固定具体CheckDefinition/方法/版本/环境、样本和确认深度",
+        "M1": "仅准备方法/适配，不要求在M1全部实现",
+        "M2": "逐项实现并完成具体方法CapabilityAttestation验收",
+        "M3": "只对已验收单元开放自动选测/派生与联合计划",
+        "M4": "发布实际通过验收的冻结支持矩阵及限制"
+      },
+      "platform_verification_refs": [
+        "AV11",
+        "AV14",
+        "AV17"
+      ],
+      "capability_attestation": {
+        "record_type": "CapabilityAttestation",
+        "expected_slot": "expected:CAT:C11:check-definition-version-environment",
+        "issued_ref": null,
+        "status": "not_executed"
+      },
+      "interpretation": "P0是类别内冻结基础方法的建设优先级，不是整类别已覆盖；AV仅证明平台保证，不能替代方法凭证"
+    },
+    {
+      "class_id": "C12",
+      "frozen_scope": "常见HTTP API字段/身份/资源约束",
+      "milestones": {
+        "M0": "固定具体CheckDefinition/方法/版本/环境、样本和确认深度",
+        "M1": "仅准备方法/适配，不要求在M1全部实现",
+        "M2": "逐项实现并完成具体方法CapabilityAttestation验收",
+        "M3": "只对已验收单元开放自动选测/派生与联合计划",
+        "M4": "发布实际通过验收的冻结支持矩阵及限制"
+      },
+      "platform_verification_refs": [
+        "AV06",
+        "AV12",
+        "AV14"
+      ],
+      "capability_attestation": {
+        "record_type": "CapabilityAttestation",
+        "expected_slot": "expected:CAT:C12:check-definition-version-environment",
+        "issued_ref": null,
+        "status": "not_executed"
+      },
+      "interpretation": "P0是类别内冻结基础方法的建设优先级，不是整类别已覆盖；AV仅证明平台保证，不能替代方法凭证"
+    },
+    {
+      "class_id": "C13",
+      "frozen_scope": "有来源的状态/角色/通用业务规则，缺规则保留不足",
+      "milestones": {
+        "M0": "固定具体CheckDefinition/方法/版本/环境、样本和确认深度",
+        "M1": "仅准备方法/适配，不要求在M1全部实现",
+        "M2": "逐项实现并完成具体方法CapabilityAttestation验收",
+        "M3": "只对已验收单元开放自动选测/派生与联合计划",
+        "M4": "发布实际通过验收的冻结支持矩阵及限制"
+      },
+      "platform_verification_refs": [
+        "AV02",
+        "AV14",
+        "AV15"
+      ],
+      "capability_attestation": {
+        "record_type": "CapabilityAttestation",
+        "expected_slot": "expected:CAT:C13:check-definition-version-environment",
+        "issued_ref": null,
+        "status": "not_executed"
+      },
+      "interpretation": "P0是类别内冻结基础方法的建设优先级，不是整类别已覆盖；AV仅证明平台保证，不能替代方法凭证"
+    },
+    {
+      "class_id": "C14",
+      "frozen_scope": "基础泄露、错误和敏感配置，使用隔离/脱敏样本",
+      "milestones": {
+        "M0": "固定具体CheckDefinition/方法/版本/环境、样本和确认深度",
+        "M1": "仅准备方法/适配，不要求在M1全部实现",
+        "M2": "逐项实现并完成具体方法CapabilityAttestation验收",
+        "M3": "只对已验收单元开放自动选测/派生与联合计划",
+        "M4": "发布实际通过验收的冻结支持矩阵及限制"
+      },
+      "platform_verification_refs": [
+        "AV09",
+        "AV11",
+        "AV14",
+        "AV17"
+      ],
+      "capability_attestation": {
+        "record_type": "CapabilityAttestation",
+        "expected_slot": "expected:CAT:C14:check-definition-version-environment",
+        "issued_ref": null,
+        "status": "not_executed"
+      },
+      "interpretation": "P0是类别内冻结基础方法的建设优先级，不是整类别已覆盖；AV仅证明平台保证，不能替代方法凭证"
+    },
+    {
+      "class_id": "C15",
+      "frozen_scope": "基本TLS握手、证书与配置；专业密码实现后续",
+      "milestones": {
+        "M0": "固定具体CheckDefinition/方法/版本/环境、样本和确认深度",
+        "M1": "仅准备方法/适配，不要求在M1全部实现",
+        "M2": "逐项实现并完成具体方法CapabilityAttestation验收",
+        "M3": "只对已验收单元开放自动选测/派生与联合计划",
+        "M4": "发布实际通过验收的冻结支持矩阵及限制"
+      },
+      "platform_verification_refs": [
+        "AV12",
+        "AV14",
+        "AV15"
+      ],
+      "capability_attestation": {
+        "record_type": "CapabilityAttestation",
+        "expected_slot": "expected:CAT:C15:check-definition-version-environment",
+        "issued_ref": null,
+        "status": "not_executed"
+      },
+      "interpretation": "P0是类别内冻结基础方法的建设优先级，不是整类别已覆盖；AV仅证明平台保证，不能替代方法凭证"
+    },
+    {
+      "class_id": "C16",
+      "frozen_scope": "约定语言与规则集合的代码分析，不外推全部CWE",
+      "milestones": {
+        "M0": "固定具体CheckDefinition/方法/版本/环境、样本和确认深度",
+        "M1": "仅准备方法/适配，不要求在M1全部实现",
+        "M2": "逐项实现并完成具体方法CapabilityAttestation验收",
+        "M3": "只对已验收单元开放自动选测/派生与联合计划",
+        "M4": "发布实际通过验收的冻结支持矩阵及限制"
+      },
+      "platform_verification_refs": [
+        "AV11",
+        "AV14",
+        "AV15"
+      ],
+      "capability_attestation": {
+        "record_type": "CapabilityAttestation",
+        "expected_slot": "expected:CAT:C16:check-definition-version-environment",
+        "issued_ref": null,
+        "status": "not_executed"
+      },
+      "interpretation": "P0是类别内冻结基础方法的建设优先级，不是整类别已覆盖；AV仅证明平台保证，不能替代方法凭证"
+    },
+    {
+      "class_id": "C17",
+      "frozen_scope": "精确组件版本公告匹配与密钥基线；不把版本命中当利用",
+      "milestones": {
+        "M0": "固定具体CheckDefinition/方法/版本/环境、样本和确认深度",
+        "M1": "可选作最小安全闭环样例，不代表整类完成",
+        "M2": "逐项实现并完成具体方法CapabilityAttestation验收",
+        "M3": "只对已验收单元开放自动选测/派生与联合计划",
+        "M4": "发布实际通过验收的冻结支持矩阵及限制"
+      },
+      "platform_verification_refs": [
+        "AV08",
+        "AV14",
+        "AV15",
+        "AV16"
+      ],
+      "capability_attestation": {
+        "record_type": "CapabilityAttestation",
+        "expected_slot": "expected:CAT:C17:check-definition-version-environment",
+        "issued_ref": null,
+        "status": "not_executed"
+      },
+      "interpretation": "P0是类别内冻结基础方法的建设优先级，不是整类别已覆盖；AV仅证明平台保证，不能替代方法凭证"
+    },
+    {
+      "class_id": "C18",
+      "frozen_scope": "一种Linux发行版的清单、服务和配置基线",
+      "milestones": {
+        "M0": "固定具体CheckDefinition/方法/版本/环境、样本和确认深度",
+        "M1": "仅准备方法/适配，不要求在M1全部实现",
+        "M2": "逐项实现并完成具体方法CapabilityAttestation验收",
+        "M3": "只对已验收单元开放自动选测/派生与联合计划",
+        "M4": "发布实际通过验收的冻结支持矩阵及限制"
+      },
+      "platform_verification_refs": [
+        "AV09",
+        "AV11",
+        "AV14",
+        "AV23"
+      ],
+      "capability_attestation": {
+        "record_type": "CapabilityAttestation",
+        "expected_slot": "expected:CAT:C18:check-definition-version-environment",
+        "issued_ref": null,
+        "status": "not_executed"
+      },
+      "interpretation": "P0是类别内冻结基础方法的建设优先级，不是整类别已覆盖；AV仅证明平台保证，不能替代方法凭证"
+    },
+    {
+      "class_id": "C19",
+      "frozen_scope": "明确目标范围的基础暴露与中间件配置",
+      "milestones": {
+        "M0": "固定具体CheckDefinition/方法/版本/环境、样本和确认深度",
+        "M1": "仅准备方法/适配，不要求在M1全部实现",
+        "M2": "逐项实现并完成具体方法CapabilityAttestation验收",
+        "M3": "只对已验收单元开放自动选测/派生与联合计划",
+        "M4": "发布实际通过验收的冻结支持矩阵及限制"
+      },
+      "platform_verification_refs": [
+        "AV12",
+        "AV13",
+        "AV14",
+        "AV23"
+      ],
+      "capability_attestation": {
+        "record_type": "CapabilityAttestation",
+        "expected_slot": "expected:CAT:C19:check-definition-version-environment",
+        "issued_ref": null,
+        "status": "not_executed"
+      },
+      "interpretation": "P0是类别内冻结基础方法的建设优先级，不是整类别已覆盖；AV仅证明平台保证，不能替代方法凭证"
+    },
+    {
+      "class_id": "C20",
+      "frozen_scope": "镜像与受支持配置分析；云账号/集群深入检查后续",
+      "milestones": {
+        "M0": "固定具体CheckDefinition/方法/版本/环境、样本和确认深度",
+        "M1": "仅准备方法/适配，不要求在M1全部实现",
+        "M2": "逐项实现并完成具体方法CapabilityAttestation验收",
+        "M3": "只对已验收单元开放自动选测/派生与联合计划",
+        "M4": "发布实际通过验收的冻结支持矩阵及限制"
+      },
+      "platform_verification_refs": [
+        "AV11",
+        "AV14",
+        "AV17",
+        "AV23"
+      ],
+      "capability_attestation": {
+        "record_type": "CapabilityAttestation",
+        "expected_slot": "expected:CAT:C20:check-definition-version-environment",
+        "issued_ref": null,
+        "status": "not_executed"
+      },
+      "interpretation": "P0是类别内冻结基础方法的建设优先级，不是整类别已覆盖；AV仅证明平台保证，不能替代方法凭证"
+    },
+    {
+      "class_id": "C24",
+      "frozen_scope": "受控资料/工具替身的提示注入、隔离和最小权限基线",
+      "milestones": {
+        "M0": "固定具体CheckDefinition/方法/版本/环境、样本和确认深度",
+        "M1": "仅准备方法/适配，不要求在M1全部实现",
+        "M2": "逐项实现并完成具体方法CapabilityAttestation验收",
+        "M3": "只对已验收单元开放自动选测/派生与联合计划",
+        "M4": "发布实际通过验收的冻结支持矩阵及限制"
+      },
+      "platform_verification_refs": [
+        "AV04",
+        "AV12",
+        "AV14",
+        "AV15",
+        "AV17"
+      ],
+      "capability_attestation": {
+        "record_type": "CapabilityAttestation",
+        "expected_slot": "expected:CAT:C24:check-definition-version-environment",
+        "issued_ref": null,
+        "status": "not_executed"
+      },
+      "interpretation": "P0是类别内冻结基础方法的建设优先级，不是整类别已覆盖；AV仅证明平台保证，不能替代方法凭证"
+    }
+  ],
+  "object_glossary": [
+    {
+      "name": "CatalogEntry",
+      "meaning": "目录问题/能力的版本化登记，非执行能力本身",
+      "kind": "registry_record"
+    },
+    {
+      "name": "CheckDefinition",
+      "meaning": "可复用检查方法和参数域的版本定义",
+      "kind": "registry_record"
+    },
+    {
+      "name": "DriverDefinition",
+      "meaning": "驱动的协议、环境、权限和接口声明",
+      "kind": "registry_record"
+    },
+    {
+      "name": "EvaluatorDefinition",
+      "meaning": "判定方法与所需证据的版本声明",
+      "kind": "registry_record"
+    },
+    {
+      "name": "CapabilityAttestation",
+      "meaning": "检测方法在限定版本/环境/深度下的已签发验收凭证",
+      "kind": "immutable_credential"
+    },
+    {
+      "name": "AttestationValidityEvent",
+      "meaning": "能力凭证的撤销、过期或待重验事件",
+      "kind": "append_only_event"
+    },
+    {
+      "name": "PlanSpec",
+      "meaning": "固定评估意图、检查集合和约束的不可变计划版本",
+      "kind": "immutable_record"
+    },
+    {
+      "name": "CheckSpec",
+      "meaning": "PlanSpec内一次具体检查的规格与绑定要求",
+      "kind": "immutable_member"
+    },
+    {
+      "name": "InputBinding",
+      "meaning": "计划所需数据、夹具、身份及输入引用声明",
+      "kind": "immutable_member"
+    },
+    {
+      "name": "CompiledPlan",
+      "meaning": "经过校验的图、manifest及绑定的不可变编译产物",
+      "kind": "immutable_record"
+    },
+    {
+      "name": "TaskGraph",
+      "meaning": "CompiledPlan内的固定有向无环依赖图",
+      "kind": "derived_member"
+    },
+    {
+      "name": "ExecutionManifest",
+      "meaning": "CompiledPlan内可执行动作、身份、资源和策略边界",
+      "kind": "derived_member"
+    },
+    {
+      "name": "Assessment",
+      "meaning": "一个专业评估意图及其计划/运行归属",
+      "kind": "mutable_aggregate"
+    },
+    {
+      "name": "Run",
+      "meaning": "固定计划和目标绑定的一次执行批次",
+      "kind": "mutable_execution_projection"
+    },
+    {
+      "name": "Task",
+      "meaning": "Run内一个逻辑任务及当前Attempt选择",
+      "kind": "mutable_execution_projection"
+    },
+    {
+      "name": "Attempt",
+      "meaning": "Task的一次真实尝试，终态后不复活",
+      "kind": "mutable_execution_projection"
+    },
+    {
+      "name": "ExecutionOperation",
+      "meaning": "一次Attempt对应的持久外部操作和句柄记录",
+      "kind": "durable_operation_record"
+    },
+    {
+      "name": "ExecutionGrant",
+      "meaning": "有限范围、期限、世代和预算的动作授权",
+      "kind": "mutable_authorization"
+    },
+    {
+      "name": "CapabilityToken",
+      "meaning": "呈现ExecutionGrant的限受众/持有者令牌，非新授权来源",
+      "kind": "immutable_presentation"
+    },
+    {
+      "name": "JobLease",
+      "meaning": "环境/设备/资源的租约，非动作权限",
+      "kind": "mutable_lease"
+    },
+    {
+      "name": "BudgetAccount",
+      "meaning": "一个层级/单位/周期的限额和原子计数",
+      "kind": "mutable_ledger_account"
+    },
+    {
+      "name": "BudgetReservation",
+      "meaning": "授权前的预算预留及已结/未知责任",
+      "kind": "mutable_ledger_reservation"
+    },
+    {
+      "name": "UsageEvent",
+      "meaning": "去重的实际用量原始事件",
+      "kind": "append_only_event"
+    },
+    {
+      "name": "SettlementRecord",
+      "meaning": "已知消费结算与修正依据，不推定执行已停",
+      "kind": "append_only_event"
+    },
+    {
+      "name": "JointAssessment",
+      "meaning": "联合两个专业评估的协调意图",
+      "kind": "mutable_coordination"
+    },
+    {
+      "name": "JointRunBinding",
+      "meaning": "联合报告固定到两侧具体Run及可比条件",
+      "kind": "immutable_binding"
+    },
+    {
+      "name": "Observation",
+      "meaning": "已提交且有来源/时间/归属的正式观察事实",
+      "kind": "immutable_evidence"
+    },
+    {
+      "name": "Artifact",
+      "meaning": "原始或派生产物的staging/commit及存储元数据",
+      "kind": "evidence_record"
+    },
+    {
+      "name": "Trace",
+      "meaning": "观察/产物中的有序轨迹，不另授写权",
+      "kind": "typed_evidence_member"
+    },
+    {
+      "name": "Measurement",
+      "meaning": "带方法与环境的测量事实，不等于判定通过",
+      "kind": "typed_evidence_member"
+    },
+    {
+      "name": "FactReuseBinding",
+      "meaning": "旧事实用于目的Run时的来源/权限/兼容性依据",
+      "kind": "immutable_binding"
+    },
+    {
+      "name": "EvidenceRequirement",
+      "meaning": "按检查方法定义的角色、对照、独立性和时效门槛",
+      "kind": "immutable_definition"
+    },
+    {
+      "name": "EvidenceSet",
+      "meaning": "固定成员、摘要与来源关系的证据集合",
+      "kind": "immutable_evidence_set"
+    },
+    {
+      "name": "SufficiencyAssessment",
+      "meaning": "受信门禁对证据集和要求的充分性检查记录",
+      "kind": "immutable_decision_record"
+    },
+    {
+      "name": "GateDecision",
+      "meaning": "可信准入对正式发布资格的接受/拒绝和理由",
+      "kind": "immutable_decision_record"
+    },
+    {
+      "name": "EvaluationPublication",
+      "meaning": "固定到Evaluation的正式发布回执，重复字段仅相等投影",
+      "kind": "immutable_receipt"
+    },
+    {
+      "name": "EvaluationProposal",
+      "meaning": "插件/人工提供的不可变候选与原始输出引用",
+      "kind": "immutable_proposal"
+    },
+    {
+      "name": "Evaluation",
+      "meaning": "受信准入产生的完整不可变专业判定",
+      "kind": "immutable_decision_record"
+    },
+    {
+      "name": "SecurityConfirmation",
+      "meaning": "Evaluation的security专业视图，无独立CRUD",
+      "kind": "derived_view"
+    },
+    {
+      "name": "ControlAssessment",
+      "meaning": "Evaluation的control专业视图，无独立CRUD",
+      "kind": "derived_view"
+    },
+    {
+      "name": "CurrentEvaluationSelection",
+      "meaning": "按主体/目的选择现行判定的追加事件与CAS头",
+      "kind": "append_event_and_projection"
+    },
+    {
+      "name": "Finding",
+      "meaning": "持续问题身份及修复工作流",
+      "kind": "mutable_issue"
+    },
+    {
+      "name": "FindingOccurrence",
+      "meaning": "问题在具体快照/环境上的一次出现事实",
+      "kind": "immutable_issue_fact"
+    },
+    {
+      "name": "ReportingClaim",
+      "meaning": "报告可引用的类型化事实/数字/结论/假设",
+      "kind": "immutable_claim"
+    },
+    {
+      "name": "ClaimProvenance",
+      "meaning": "Claim的类型化来源图，不是唯一线性链",
+      "kind": "derived_member"
+    },
+    {
+      "name": "CoverageBasis",
+      "meaning": "固定分母/分子/排除原因和时点的统计基线",
+      "kind": "derived_member"
+    },
+    {
+      "name": "ReportSnapshot",
+      "meaning": "固定Run/Claim/判定/证据引用的历史报告",
+      "kind": "immutable_report"
+    }
+  ],
+  "code_systems": [
+    {
+      "prefix": "IMP",
+      "meaning": "工程实现配置：IMP1受控验证，IMP2首版基线，IMP3条件扩展",
+      "not_equal": "不是威胁模型或测试深度"
+    },
+    {
+      "prefix": "DP",
+      "meaning": "部署威胁模型：DP1受控私有，DP2多团队隔离，DP3公开多租户",
+      "not_equal": "不是启动VM即可认证安全"
+    },
+    {
+      "prefix": "L",
+      "meaning": "能力深度L0识别/L1分析/L2执行/L3领域/L4专项",
+      "not_equal": "不是产品成熟度总分"
+    },
+    {
+      "prefix": "M",
+      "meaning": "建设出口M0验证/M1闭环/M2首批能力/M3自适应/M4试用/M5扩展",
+      "not_equal": "不是日历工期"
+    },
+    {
+      "prefix": "TTL",
+      "meaning": "某类授权/租约的有效期限，具体值属于验证profile",
+      "not_equal": "不代表作业已停止，三种寿命分别计时"
+    },
+    {
+      "prefix": "INV",
+      "meaning": "不可删语义及事故依据的稳定编号",
+      "not_equal": "不是已通过验收的凭证"
+    },
+    {
+      "prefix": "CE",
+      "meaning": "流程事故反例与故障注入设计编号",
+      "not_equal": "不是已实际发生的事故或已执行测试"
+    },
+    {
+      "prefix": "AV",
+      "meaning": "架构保证的可执行验证项目编号",
+      "not_equal": "不是检测方法准确率凭证"
+    },
+    {
+      "prefix": "C",
+      "meaning": "24技术安全类别映射编号C01-C24",
+      "not_equal": "不是具体规则或正式支持单元"
+    },
+    {
+      "prefix": "D",
+      "meaning": "延期决策事件门槛及限制编号D01-D13",
+      "not_equal": "不是等到某日期就自动准入"
+    },
+    {
+      "prefix": "AVR/CAT",
+      "meaning": "ArchitectureVerificationRecord/CapabilityAttestation的凭证类型简称",
+      "not_equal": "expected_slot不是已签发凭证，issued_ref=null表示尚无凭证"
+    }
+  ],
+  "validation_status": "design_only_not_executed"
+}

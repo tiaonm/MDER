@@ -1,0 +1,31 @@
+{
+  "schema": "d7-lab-acceptance-oracle/v1",
+  "method_id": "d7-sqli-boolean-sqlite-v1",
+  "origin": "用户批准的受控教学四样例与真实SQLite语义；不是第三方项目成果",
+  "samples": {
+    "V": {
+      "expected": "confirmed_in_lab",
+      "source": "fixtures/vulnerable.py",
+      "reason": "固定三轮真谓词保留id7、假谓词排除并有实际执行trace"
+    },
+    "N": {
+      "expected": "not_detected",
+      "source": "fixtures/normal.py",
+      "reason": "正常数据有效、整个表达式绑定为值"
+    },
+    "F": {
+      "expected": "not_detected",
+      "source": "fixtures/fixed.py",
+      "retest_of": "V实际同版批次",
+      "reason": "仅参数绑定修复，正常功能不退化"
+    },
+    "I": {
+      "expected": "inconclusive",
+      "candidate": true,
+      "source": "fixtures/vulnerable.py",
+      "fault": "外部环境withheld关闭trace交付",
+      "reason": "真实HTTP差异不能补齐缺失SQL运行事实"
+    }
+  },
+  "not_a_detector_input": true
+}

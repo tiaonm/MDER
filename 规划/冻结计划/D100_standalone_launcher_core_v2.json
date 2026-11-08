@@ -1,0 +1,551 @@
+{
+  "schema": "d100-standalone-launcher-core/2",
+  "version": "d90-standalone/0.2.0-rc1",
+  "self_excluded": true,
+  "files": [
+    {
+      "path": "tools/d90_standalone_v2/policy.py",
+      "bytes": 10417,
+      "sha256": "24a3f56a5bd86e3c0c27c50141931544a5c02b78616f0a66e0c8ab71e5a9f1e9"
+    },
+    {
+      "path": "tools/d90_standalone_v2/runner.py",
+      "bytes": 35897,
+      "sha256": "ee8863e33149facc9663524f26109b06996ddeed6cfc9f8c97ab444b749ae182"
+    },
+    {
+      "path": "verification/d90_standalone_v2/test_policy.py",
+      "bytes": 12970,
+      "sha256": "863f6636292d08eb583e9dad54f670a7228470b27672b5784147329ed81cf60e"
+    },
+    {
+      "path": "verification/d90_standalone_v2/check_once.py",
+      "bytes": 5799,
+      "sha256": "1f43195590ed32b147028dbbbfd903a0bf501dd0f8a7929f2cf73f09764c57f3"
+    },
+    {
+      "path": "tools/d90_standalone_v2/README.md",
+      "bytes": 1968,
+      "sha256": "a1dcf2b430e2f671c1e623f7ab1e2173fc7f348a82b7fbae4d4b5fe12b1cd498"
+    },
+    {
+      "path": "规划/冻结计划/D100_standalone_launch_plan_v2.json",
+      "bytes": 2998,
+      "sha256": "27e182338e7200e7159abe7b20a5050ddee41b8fe9ce6e92eb0d293473bf62b5"
+    },
+    {
+      "path": "规划/冻结计划/D100_launcher_engineering_inventory_v2.json",
+      "bytes": 4545,
+      "sha256": "626f450b135a64d2dbc07e90d8d611da6456ef9c99b2fd9374c2658bf7a04a66"
+    },
+    {
+      "path": "runtime/d100/standalone-preparation-20261102-v2/scope.json",
+      "bytes": 884,
+      "sha256": "6eeee3068dad6dd9f4f578abcd7555471ab79d9cbb15c1a85da659fb8260b239"
+    }
+  ],
+  "inputs": [
+    {
+      "bytes": 19683,
+      "path": "engine_revisions/e1_runtimeperf_0_1_0_rc10/artifacts.py",
+      "sha256": "21405e84deafb80b3145cf541036624f09b9dd1d3f5d6da660ae2d01497588e6"
+    },
+    {
+      "bytes": 9596,
+      "path": "engine_revisions/e1_runtimeperf_0_1_0_rc10/canonical.py",
+      "sha256": "c70703ad400cb1f4877c711f1d65ca8b758321295dee85d0a722570814ba7164"
+    },
+    {
+      "bytes": 12889,
+      "path": "engine_revisions/e1_runtimeperf_0_1_0_rc10/engine_artifacts.py",
+      "sha256": "d8783bf54a3f5f69bdd2baff5881e421da68b13a3c05b2bc13fa64a137748f4b"
+    },
+    {
+      "bytes": 13628,
+      "path": "engine_revisions/e1_runtimeperf_0_1_0_rc10/facts.py",
+      "sha256": "cc3511c3f9a73a637e4887d9af8c54f608f56b75d9e133c13b5a721282770038"
+    },
+    {
+      "bytes": 15818,
+      "path": "engine_revisions/e1_runtimeperf_0_1_0_rc10/fixture_support.py",
+      "sha256": "d2544381c137c081a93a2b58ed94ac6d41d1a03c0e2f5d05e8e9f653e7a449c4"
+    },
+    {
+      "bytes": 6095,
+      "path": "engine_revisions/e1_runtimeperf_0_1_0_rc10/ir_syntax.py",
+      "sha256": "9f7f515fc8a7fe01f3c050b8ae6143b125be3735797acb2973107f7d2885715c"
+    },
+    {
+      "bytes": 21560,
+      "path": "engine_revisions/e1_runtimeperf_0_1_0_rc10/javascript.py",
+      "sha256": "1a275125493baae6778faf5d1c2522c57735a12bb4c141108d7b8f2c68f898a0"
+    },
+    {
+      "bytes": 4777,
+      "path": "engine_revisions/e1_runtimeperf_0_1_0_rc10/release.json",
+      "sha256": "cb39ca91e662a0cc92169fc77d1c840b93fd48201ee5a66394fea65d771aeb2f"
+    },
+    {
+      "bytes": 20626,
+      "path": "engine_revisions/e1_runtimeperf_0_1_0_rc10/schema_registry.py",
+      "sha256": "2385277c3a52df9aff0ad4c9a2ca2bb77ed4af288ddb445b304c9d9d2219938e"
+    },
+    {
+      "bytes": 5520,
+      "path": "engine_revisions/e1_runtimeperf_0_1_0_rc10/source.py",
+      "sha256": "6ed3e1d35351459439119d7eda4a6b0882a6ba3ee2116124e3d82757db507b7b"
+    },
+    {
+      "bytes": 15510,
+      "path": "engine_revisions/e1_runtimeperf_0_1_0_rc10/sources.py",
+      "sha256": "3baa5fbc8c4ca49e073bcabc9379bb3ae6d8953670115df5132a04f128ac1a48"
+    },
+    {
+      "bytes": 16216,
+      "path": "engine_revisions/e1_runtimeperf_0_1_0_rc9/schema_registry.py",
+      "sha256": "4987e5f99f97efa5a5acc97b6cce2dfe3bfbdde3b4bd86bbddb5af85f4d746c7"
+    },
+    {
+      "path": "env/d2/Lib/site-packages/psutil-5.9.8.dist-info/METADATA",
+      "bytes": 22363,
+      "sha256": "949401d7571a13b3b43062a6c13b80a2a1361c3da4af20751f844e6ee3750021"
+    },
+    {
+      "path": "env/d2/Lib/site-packages/psutil/__init__.py",
+      "bytes": 91661,
+      "sha256": "8537a71b152d03e62915c697e0c90a211664b504a00d5f37a41b858aeb4802ee"
+    },
+    {
+      "path": "env/d2/Lib/site-packages/psutil/_common.py",
+      "bytes": 30376,
+      "sha256": "ae5bf9d2fa6916938657a00f848984dae6d4696fcb98e3fb82ec777f3e65a83c"
+    },
+    {
+      "path": "env/d2/Lib/site-packages/psutil/_compat.py",
+      "bytes": 15832,
+      "sha256": "ccdecd71fc56b78dc77676cd97d58f75d2ad8ad7c6c7aaaf5d6239222cdc6acb"
+    },
+    {
+      "path": "env/d2/Lib/site-packages/psutil/_psaix.py",
+      "bytes": 19331,
+      "sha256": "81e5c563638e0da71162b5549811f86ff0664f3988f56b289e7190fdcf4f852c"
+    },
+    {
+      "path": "env/d2/Lib/site-packages/psutil/_psbsd.py",
+      "bytes": 32933,
+      "sha256": "d75823dbbf6ec2ad45f0e84562638b7f6788b3b8e1db41176ba9ecaf6ee9434e"
+    },
+    {
+      "path": "env/d2/Lib/site-packages/psutil/_pslinux.py",
+      "bytes": 90409,
+      "sha256": "0830d5114e30aa7cb5f6d3777f05983cbd8d6606ca175dfba9725967b0a524e8"
+    },
+    {
+      "path": "env/d2/Lib/site-packages/psutil/_psosx.py",
+      "bytes": 16764,
+      "sha256": "e36a6574dc6fc5216edf26c542b043aca6f0843fff97f561a4268140af11a678"
+    },
+    {
+      "path": "env/d2/Lib/site-packages/psutil/_psposix.py",
+      "bytes": 8478,
+      "sha256": "3a691ef0cff92237658afdf3f88765c75294015ac7fabd752462afa65d8c6de1"
+    },
+    {
+      "path": "env/d2/Lib/site-packages/psutil/_pssunos.py",
+      "bytes": 26315,
+      "sha256": "c73e73c8308273292fa28bb45b8a1a5840bd1e99f417e19bd0ca62144c799e73"
+    },
+    {
+      "path": "env/d2/Lib/site-packages/psutil/_psutil_windows.pyd",
+      "bytes": 67072,
+      "sha256": "e10b73d6e13a5ae2624630f3d8535c5091ef403db6a00a2798f30874938ee996"
+    },
+    {
+      "path": "env/d2/Lib/site-packages/psutil/_pswindows.py",
+      "bytes": 38904,
+      "sha256": "66eb56cad42640a65fbc56dfa0ba46c6c6e7254dcc8d2aa72c753f38baef7964"
+    },
+    {
+      "path": "env/d2/Scripts/python.exe",
+      "bytes": 274712,
+      "sha256": "864530d708039551a2c672ddd65e5900fbc08b0981479679723a5b468f8082bc"
+    },
+    {
+      "bytes": 620,
+      "path": "execution_profiles/e1_engineering_v18/Dockerfile",
+      "sha256": "3fe8687a9c5744fa2bcb98f16e61c80046ab21009f84aae289a68f0e99fdc65d"
+    },
+    {
+      "bytes": 1706,
+      "path": "execution_profiles/e1_engineering_v18/NOTICE_SCOPE.md",
+      "sha256": "a4390fbefc5710c1446fff654c124616a14028f468227050ec2968936ab1bfb5"
+    },
+    {
+      "bytes": 2822,
+      "path": "execution_profiles/e1_engineering_v18/profile.json",
+      "sha256": "807f41c19b494c0cfec9e04edeada95e7f673aa6580d87f19d607c70feb47f9d"
+    },
+    {
+      "bytes": 209,
+      "path": "execution_profiles/e1_engineering_v18/requirements.lock",
+      "sha256": "4aa6921e7b3c72935afaa182ec0b31ebd50aa2f2cf9be081d79d6eb857ede751"
+    },
+    {
+      "path": "runtime/d100/standalone-preparation-20261102-v2/archive/Run-D90-Standalone.cmd.original.txt",
+      "bytes": 589,
+      "sha256": "77fb3f5f0822d988d324935f176d438fdcc79b4f522f053788418e016a154355"
+    },
+    {
+      "bytes": 79,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/host-backup/install-settings.json",
+      "sha256": "eebe65d4eb5a8606dd82d6d9d4019a3a1bd1a5e82a226c4344d50caca2b2987b"
+    },
+    {
+      "bytes": 891,
+      "path": "runtime/d88/i19-material-deadline-20261102-v1/explicit-confirmation.json",
+      "sha256": "1e055f8adbe086ab0e64c955206b21fb50ac1f3eda10ffc2b7f896efdb0101e0"
+    },
+    {
+      "bytes": 1357,
+      "path": "runtime/d88/i19-material-deadline-20261102-v1/scope-amendment-01.json",
+      "sha256": "6cf57d7115f2154dbea0ae67a084925a593b5fe1fa6809492c0425c30091d1b2"
+    },
+    {
+      "bytes": 1478,
+      "path": "runtime/d88/i19-material-deadline-20261102-v1/scope.json",
+      "sha256": "8ee6989782a01e3115258945f6678370b5d0dab5d7117e001511a6d55b7c22b6"
+    },
+    {
+      "path": "runtime/d89/e1-native-continuation-20261102-v1/unit-comparison.json",
+      "bytes": 283827,
+      "sha256": "23b9fab6fa9536a4a27c1df1ffe4792c13f4602d71f22fdd1fc27399f8697503"
+    },
+    {
+      "path": "runtime/d90/i19-concentrated-20261102-v1/d90-materialize-v18-01-plan.json",
+      "bytes": 987,
+      "sha256": "672a691e2de115d48e4ee1d98ea27e6d07de3e113d51f846c28c41d3a6fd984f"
+    },
+    {
+      "path": "runtime/d90/i19-concentrated-20261102-v1/result.json",
+      "bytes": 5026,
+      "sha256": "290dacdf362c38758f6c8f83bdb48fddec767ea73890ed65b2af4e43064a0562"
+    },
+    {
+      "path": "runtime/d90/i19-concentrated-20261102-v1/scope.json",
+      "bytes": 2322,
+      "sha256": "dce938d3e5c5d0931c008d847ff45713139f2cb34a7132791ec27f328461fad0"
+    },
+    {
+      "path": "runtime/d93/docker-and-native-20261102-v1/budget-delta.json",
+      "bytes": 642,
+      "sha256": "bce96147d6f5f833e90f3f28cb10b759b424db1f1dfeabebb8cb845d52bf136f"
+    },
+    {
+      "path": "runtime/d95/selected-background-stop-20261102-v1/result.json",
+      "bytes": 1779,
+      "sha256": "a492911ce292ef11d7e6a8121a78ec90d9800f8d4db1236d8ed0a8405085d3ab"
+    },
+    {
+      "path": "runtime/d96/codex-docker-process-review-20261102-v1/result.json",
+      "bytes": 1894,
+      "sha256": "718ed7a0a4389e3e2a397fa904777e5785a0314d0f45214ce9e2b61fa13c849d"
+    },
+    {
+      "path": "runtime/d97/standalone-run-01/FINISHED.json",
+      "bytes": 147,
+      "sha256": "f6eebbd3c3c3deadb5dcc06df5b7fc34c4969744fa1b71a4c3352e934f79c234"
+    },
+    {
+      "path": "runtime/d97/standalone-run-01/budget-final.json",
+      "bytes": 373,
+      "sha256": "14ae8eed99362e71e49bfc9ff80d78020cb3af15f8ad409ed6c1c73f306457e1"
+    },
+    {
+      "path": "runtime/d97/standalone-run-01/failure-original.txt",
+      "bytes": 719,
+      "sha256": "74a998b732929d1ed892acd8d673026fea831b053d0336e2d374302233b74b14"
+    },
+    {
+      "path": "runtime/d97/standalone-run-01/result.json",
+      "bytes": 966,
+      "sha256": "a6fdc0117ec3678c14b53c43400ed54207ca89bbe9d7dd11079a4bd821840379"
+    },
+    {
+      "path": "runtime/d99/docker-startup-recurrence-20261102-v1/budget-delta.json",
+      "bytes": 685,
+      "sha256": "b39d7f673493b8f091760d369c7dab638f5c2ac6e0a57fddd9a74febec8b2b34"
+    },
+    {
+      "path": "runtime/d99/docker-startup-recurrence-20261102-v1/inspection-02/result.json",
+      "bytes": 35955,
+      "sha256": "528283661b01d638c3e9080d5ddcd371b79e16ddf20e4b0467afc673bf1e0204"
+    },
+    {
+      "path": "runtime/d99/docker-startup-recurrence-20261102-v1/result-v2.json",
+      "bytes": 3119,
+      "sha256": "5f90644fad31fe72e57e2722973286b8afbbdae66d1acef701e155fb2cc61d05"
+    },
+    {
+      "path": "runtime/e1_acceptance_v18/approvals/d90-adapter-materialize-v18-01.json",
+      "bytes": 577,
+      "sha256": "4904e9bf7a3390696d41b940453075706df2ae6471f49c00628d04c3e172d8c1"
+    },
+    {
+      "bytes": 2088,
+      "path": "verification/e1_acceptance_v18/README.md",
+      "sha256": "9fe5e53c68473efd162f2409389c14f2df07aaa8e9f70dbd9bebcb13c3fcf43f"
+    },
+    {
+      "bytes": 84,
+      "path": "verification/e1_acceptance_v18/__init__.py",
+      "sha256": "92eec553f7afea68b31e27467837f38c2f0e56a7b4f060f1f87e46a3c28e1b8a"
+    },
+    {
+      "bytes": 10727,
+      "path": "verification/e1_acceptance_v18/adapter.py",
+      "sha256": "b705361784cacdb72e16cf8dfbe0ec1482d62f399714204654b1591550a988bd"
+    },
+    {
+      "bytes": 9090,
+      "path": "verification/e1_acceptance_v18/case_inventory.json",
+      "sha256": "29ee0cee7d175388b958a5f3cea8188cef0732bb71c507f4332091729c59b396"
+    },
+    {
+      "bytes": 71320,
+      "path": "verification/e1_acceptance_v18/collect_once.py",
+      "sha256": "1f6dbaa363807af6474f06c9ed56d3ab0c1fc1aadc0550d6e692c728c03d2244"
+    },
+    {
+      "bytes": 507,
+      "path": "verification/e1_acceptance_v18/fixtures/d65-builder-inspect.provenance.json",
+      "sha256": "f5c84b232fa62dffb15617ecfbf9a0b593e70b42769a4dc0782be04ee4cdbe72"
+    },
+    {
+      "bytes": 1397,
+      "path": "verification/e1_acceptance_v18/fixtures/d65-builder-inspect.stdout.txt",
+      "sha256": "1ff66475546eab321e2c7495282a8a7931a5dc818b38d636c4d4d61a4fd4c70d"
+    },
+    {
+      "bytes": 14685,
+      "path": "verification/e1_acceptance_v18/fixtures/namespace-resource-replay.json",
+      "sha256": "eedf8044e0eece935a7345ef02b9f256422f53a928f5b244ba780fa402849a63"
+    },
+    {
+      "bytes": 12846,
+      "path": "verification/e1_acceptance_v18/image_identity.py",
+      "sha256": "65d9668fc63d293a21ba108f852280a0538f4883600555745cdd25435b34567c"
+    },
+    {
+      "bytes": 1982,
+      "path": "verification/e1_acceptance_v18/manage.ps1",
+      "sha256": "5514f9c64655d951c2dbf5cd503987049557ff3b4fa043c5abf742e96a91f23d"
+    },
+    {
+      "bytes": 8460,
+      "path": "verification/e1_acceptance_v18/namespace_resources.py",
+      "sha256": "4f4ad142adf3d7b5d228e70b26f2d46ef92f1ac423e1e6ddf8bb6b2c4d8bfcab"
+    },
+    {
+      "bytes": 1532,
+      "path": "verification/e1_acceptance_v18/public_identity.py",
+      "sha256": "16da8d098fb5d892eaf34e6b5e66e83906a054c98737f82641d2f08818d0ecdc"
+    },
+    {
+      "bytes": 19090,
+      "path": "verification/e1_acceptance_v18/receipts.py",
+      "sha256": "5a5b19592371843f4b347c08d3a736c0e67e6c8578ca327f024325bd79d98999"
+    },
+    {
+      "bytes": 2986,
+      "path": "verification/e1_acceptance_v18/sampling.py",
+      "sha256": "212a88b4f8fc6c70bf4f4909bbbaa940aa5148c20aca90c8b2259175f5ab17ab"
+    },
+    {
+      "bytes": 5931,
+      "path": "verification/e1_acceptance_v18/source_revision.py",
+      "sha256": "d46193d3e97c2fa45257b5ffb7fa9c2714e3d475e8cd2d00597b0186da2c725b"
+    },
+    {
+      "bytes": 12428,
+      "path": "verification/e1_acceptance_v18/test_adapter.py",
+      "sha256": "bace0b05558e4eca39bcb713ab3802712a88ec6b342c6f6f2fd73ec4c590bd86"
+    },
+    {
+      "bytes": 5454,
+      "path": "verification/e1_acceptance_v18/test_d88_codec_boundaries.py",
+      "sha256": "46e5cba4823ce9ba89b15c1537ac7ab9355d45ec4031bb72bebe6deaabdde71e"
+    },
+    {
+      "bytes": 7248,
+      "path": "verification/e1_acceptance_v18/test_d88_final_hotpaths.py",
+      "sha256": "2633ecb3275ede7337c0c5c967a2fc9fffc891741c0de8bd317d6469f2f8d92f"
+    },
+    {
+      "bytes": 13664,
+      "path": "verification/e1_acceptance_v18/test_d88_guards.py",
+      "sha256": "759dd2366fc7551ed9daaa79a8cd6e07f702892f51cbc50b1cad4a1972ba575d"
+    },
+    {
+      "bytes": 9694,
+      "path": "verification/e1_acceptance_v18/test_d90_compiled_dispatch.py",
+      "sha256": "0ddfe36906d39cf64eab3220e7061646f15747231a8e2e0d65bc56467367b620"
+    },
+    {
+      "bytes": 5904,
+      "path": "verification/e1_acceptance_v18/test_fast_codec.py",
+      "sha256": "ceae6e24d715d6f2e66560dbd78892ccfa8e706d5ad48231217e76b8e0209ca4"
+    },
+    {
+      "bytes": 9786,
+      "path": "verification/e1_acceptance_v18/test_image_identity.py",
+      "sha256": "6796965024d2a623b6bd654518139e94937bcdf3fc425c95881fdf21fa11345f"
+    },
+    {
+      "bytes": 3549,
+      "path": "verification/e1_acceptance_v18/test_namespace_resources.py",
+      "sha256": "152373424e9c5a572592c3f005a53ab0ce8556091ec58d3a1291ae2ed4769f4b"
+    },
+    {
+      "bytes": 4176,
+      "path": "verification/e1_acceptance_v18/test_native_slices.py",
+      "sha256": "33803e6f097f8c02274d6b69e58aa2cdf0cbfce9011c70af65eacd84c94b812b"
+    },
+    {
+      "bytes": 3250,
+      "path": "verification/e1_acceptance_v18/test_public_identity.py",
+      "sha256": "dddb10071d92573ddebd358e2cfa90c813db8775521b3fa4880b36ad72793821"
+    },
+    {
+      "bytes": 2956,
+      "path": "verification/e1_acceptance_v18/test_sampling.py",
+      "sha256": "2cb74be3da4ec7475cae5df3d179a217c127bc5362a03aff1eeba22a2cb3c262"
+    },
+    {
+      "bytes": 3249,
+      "path": "verification/e1_acceptance_v18/test_source_revision.py",
+      "sha256": "38474e77ff1af404b51c332fbeaf0435a3ef04194570afadd57f5a2ec4cc4944"
+    },
+    {
+      "bytes": 1952,
+      "path": "verification/e1_acceptance_v18/test_span_boundaries.py",
+      "sha256": "bc7481880ccfa8b981709aeae134536d826a43d9e2cd7a14e2f7c9bdd7bcc26b"
+    },
+    {
+      "bytes": 8329,
+      "path": "verification/e1_acceptance_v18/test_structural_replay.py",
+      "sha256": "b56699ea07778dc7ac8bdb7af4474d1f3d31b583c7ca771e1dd6126c523e4829"
+    },
+    {
+      "bytes": 6368,
+      "path": "verification/e1_acceptance_v18/test_supervision.py",
+      "sha256": "bb72c29f7468275f4f0145531ddc61c67bc70e0b3ca0ae158b48e6d6d58345ae"
+    },
+    {
+      "bytes": 11190,
+      "path": "verification/e1_acceptance_v18/test_validation_runtime.py",
+      "sha256": "543f17afa83242bd2ed45435e5c148a3cf7074fe52d364216935f54b1de5a29c"
+    },
+    {
+      "bytes": 13740,
+      "path": "交付文档/引擎窗口/E0002_E1交接.md",
+      "sha256": "1c2875199c45b8aefd2f550aea25ceaabf2df285c2523e5b9f8e524b61372e51"
+    },
+    {
+      "bytes": 17381,
+      "path": "实施记录/引擎窗口/E0002_E1实现与实际摘要.md",
+      "sha256": "eb513c176f9f616db57ffe71abdc9b0e82e772fed19fd4cc961fb0bfbc477dc5"
+    },
+    {
+      "bytes": 18187,
+      "path": "规划/冻结计划/D56_B1_public_package_binding_v1.json",
+      "sha256": "a322a6b514f1678fb6167dca39d2bc5045314389f706d18b471aef8bcf6aedc7"
+    },
+    {
+      "bytes": 23804,
+      "path": "规划/冻结计划/D57_B1_public_package_acceptance_binding_v1.json",
+      "sha256": "07bd6b57c9bcba0774aae79092b5b133e381d1d2e71025c8c9700e9fd32e5249"
+    },
+    {
+      "bytes": 27945,
+      "path": "规划/冻结计划/D58_E1_case_plan_v1.json",
+      "sha256": "89ac1c42a3e5cd470037638b66b785f96ac634c01285f395cb04b3dd33653ae3"
+    },
+    {
+      "bytes": 9041,
+      "path": "规划/冻结计划/D58_E1_dependencies_v1.json",
+      "sha256": "957096e20d136bf9dce8b1f6dccae38e5992f9d3f7e1278c9ad136a41ae023a2"
+    },
+    {
+      "bytes": 10559,
+      "path": "规划/冻结计划/D58_E1_preparation_binding_v1.json",
+      "sha256": "eeb01e22b9c5425803d306309783575eaf44fcc33b8763eddd8436a6c3e7002f"
+    },
+    {
+      "bytes": 2616,
+      "path": "规划/冻结计划/D58_E1_resources_v1.json",
+      "sha256": "20e5e01783de95b86531de6052cacd777064f1508c368b1182fbbec20b655f0d"
+    },
+    {
+      "path": "规划/冻结计划/D59_E1_acceptance_inventory_v1.json",
+      "bytes": 162300,
+      "sha256": "d83037b4052eb9246f1070eeeabe8506271f4a784c3e50fb682495a150d5d0ae"
+    },
+    {
+      "bytes": 29694,
+      "path": "规划/冻结计划/D59_E1_environment_acceptance_plan_v1.json",
+      "sha256": "e8b2f02d67f28662ed79a9570a5244db2cc7c22a07eb50e7c57fb335f583b714"
+    },
+    {
+      "bytes": 6881,
+      "path": "规划/冻结计划/D59_E1_preparation_binding_v1.json",
+      "sha256": "432b459ea21279d937c9d914f4476fb56ace1be3bb2e41124ff831e91c717b70"
+    },
+    {
+      "bytes": 6736,
+      "path": "规划/冻结计划/D66_S2_adapter_binding_v1.json",
+      "sha256": "49527d8c91d2ce64ddaec98dd34de1dab95cbf090d9b087b2f63ac3dc7487728"
+    },
+    {
+      "bytes": 43912,
+      "path": "规划/冻结计划/D88_E1_runtimeperf_ENV_binding_v5.json",
+      "sha256": "cf7ac9d9815b496b88418c35c96fe2dcceddd9f3b149bb8ce89d087530fe898b"
+    },
+    {
+      "path": "规划/冻结计划/D90_E1_runtimeperf_ENV_binding_v1.json",
+      "bytes": 49399,
+      "sha256": "2c1f630a6e125da37435586a98c95f81239b8282598dbdb8e53162357d0ebb50"
+    }
+  ],
+  "external_inputs": [
+    {
+      "path": "D:\\Docker\\Desktop\\resources\\bin\\docker.exe",
+      "bytes": 44922800,
+      "sha256": "b8f907c73a89c9bd0a88bddb0cb5008728af4dea0d773b3f3614e9f203737e04"
+    },
+    {
+      "path": "D:\\Docker\\Desktop\\Docker Desktop.exe",
+      "bytes": 15720880,
+      "sha256": "6df366e10e81f03e3f7fe77beafb175793a4aa0e4144493693d228e11b16212b"
+    },
+    {
+      "path": "D:\\Docker\\Desktop\\resources\\com.docker.backend.exe",
+      "bytes": 156025776,
+      "sha256": "b04759a33888da302cdbd486a92b3d9d32f01e3770d9efd9aa9d2973d7c15edf"
+    }
+  ],
+  "informational_guidance_only_not_required_for_execution": [
+    {
+      "path": "DEVELOPMENT.md",
+      "bytes": 10236,
+      "sha256": "d2c02b9aeed12d44a7ffd626c1b9f43260aac60a0ef5d39f73ef103c8b5e2699"
+    },
+    {
+      "path": "规划/路线.md",
+      "bytes": 124165,
+      "sha256": "ee686a44eacabf915cdfddcd3aa2b569230f94c15a7092da693a24942d1b71f7"
+    }
+  ],
+  "CMD_is_bound_after_core_to_avoid_circular_hash": true,
+  "engineering52_required_but_not_executed_in_preparation": true,
+  "native_D90_not_executed": true
+}

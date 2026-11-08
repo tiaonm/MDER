@@ -1,0 +1,154 @@
+{
+  "D69_original41_binding": "b08f94ba1f78a6415cfb0f231a3d59e3a10c8850b9fe56b92dc63e39329efa0e",
+  "D72_receipt_binding_raw_sha256": "7c729f4aed2f54f9383a93f76a7772232ac027d14a34abe100812028fe384a57",
+  "E0004_original33_binding": "d7d160b7f0180ee2198f61ef4e4f65fab20365525a0be491e033c5c02d539ab1",
+  "E_does_not_freeze_active_M_dynamic_workspace": "E verifies this original binding file, fixed126 and fixed plan/contract/case/budget plus its approved new targets; legitimate M dynamic status updates are not frozen source drift. Historical status bytes remain snapshots.",
+  "authoring_permission_current": false,
+  "backed_dynamic_updates": 2,
+  "binding_method": "member array sorted POSIX path; each path/bytes/raw SHA; compact UTF8 JSON ensure_ascii=false sort_keys=true comma/colon; raw binding-file SHA separately returned",
+  "binding_self_excluded": true,
+  "composition": "E2B-D73/1",
+  "fixed_component126_unchanged": true,
+  "future_E25_M18_targets_all_absent": true,
+  "future_actual_tool_source_fixture_or_image_sha256_not_claimed": true,
+  "goals": [
+    "G-ADAPT",
+    "G-EXEC",
+    "G-EVIDENCE"
+  ],
+  "known_old_count": 1619,
+  "known_old_unchanged": 1617,
+  "member_count": 20,
+  "members": [
+    {
+      "bytes": 10170,
+      "path": "DEVELOPMENT.md",
+      "sha256": "5c2d216b0c13e5314cdee63f1326e7f275551c90251720998bdb93f347d5165f"
+    },
+    {
+      "bytes": 438,
+      "path": "runtime/d73/e2b-preparation-20261101-v1/authoring-transport-note.json",
+      "sha256": "c48763ded2b5cc758e878a7f1a810bdb1dff210d13a7040a6ba00ef4407e5cc3"
+    },
+    {
+      "bytes": 322239,
+      "path": "runtime/d73/e2b-preparation-20261101-v1/before-identities.json",
+      "sha256": "e731c420276c495d8a5279cc6510f5472672755944dc175f77668ce693d7670e"
+    },
+    {
+      "bytes": 10174,
+      "path": "runtime/d73/e2b-preparation-20261101-v1/before/DEVELOPMENT.md",
+      "sha256": "fd4b1b27bb0d560c4f7b3d2a8ce808d74f7f8b05ac0139d02635ce52a92b20cd"
+    },
+    {
+      "bytes": 113988,
+      "path": "runtime/d73/e2b-preparation-20261101-v1/before/规划/路线.md",
+      "sha256": "187e23650fe46f78f379e9ec349adc2cdd0a75e501bddecd74fec9a435d8fe71"
+    },
+    {
+      "bytes": 25739,
+      "path": "runtime/d73/e2b-preparation-20261101-v1/input-identities.json",
+      "sha256": "d69ca271a4aaa7144327bd671229a63a62f963997aeeb13109b4093df3edd28a"
+    },
+    {
+      "bytes": 1034,
+      "path": "runtime/d73/e2b-preparation-20261101-v1/plan-artifact-identities.json",
+      "sha256": "7ff407866a6e0af7e6d1cd591545419ac579e7a2bd711579b8fa8d25e381e5e6"
+    },
+    {
+      "bytes": 1497,
+      "path": "runtime/d73/e2b-preparation-20261101-v1/preservation-end.json",
+      "sha256": "8290270577ffd0ea5e6d49ccd46c488f2728eab0cfe52248a2eaeec49e4a9aab"
+    },
+    {
+      "bytes": 562,
+      "path": "runtime/d73/e2b-preparation-20261101-v1/scope.json",
+      "sha256": "c4f78d118e11dc34e2c362205e5972ef88b96e630a3726670f6bad693d7548c3"
+    },
+    {
+      "bytes": 30,
+      "path": "runtime/d73/e2b-preparation-20261101-v1/user-request.txt",
+      "sha256": "fa6c4906d9b5681f55b614367199ef76549935d6aa40ab88f7bb054c03f7e622"
+    },
+    {
+      "bytes": 4620,
+      "path": "交付文档/D73_E2B接线准备与确认.md",
+      "sha256": "f6b705831b94b03628fda54efd82e3b37f7e0bbad2e1369f84293dd861ce81d6"
+    },
+    {
+      "bytes": 7067,
+      "path": "交付文档/引擎窗口/E0005_E2B开发任务说明.md",
+      "sha256": "19ab1c3deace84f3ccb54b7e65df72b36ce443ab46a9a4b6e7fed6eab5f1dcc4"
+    },
+    {
+      "bytes": 3198,
+      "path": "实施记录/D73_E2B接线准备任务卡.md",
+      "sha256": "89f09a37bf086d8b722cbe5b111d4432ab197c0e01d7cc9a1b6c4e244e4cf4e1"
+    },
+    {
+      "bytes": 13142,
+      "path": "实施记录/D73_E2B接线方案与差异裁定.md",
+      "sha256": "7f1173ea06b4fddf0481498b11a739ed7686bb3d6d27102886eb57e060f2f981"
+    },
+    {
+      "bytes": 8420,
+      "path": "实施记录/D73_验收记录.md",
+      "sha256": "2d7317e71fcdeda71415a48fc66df03e4fa299504c73b2939e78cb0bc2b2f4df"
+    },
+    {
+      "bytes": 7167,
+      "path": "规划/冻结计划/D73_E2B_acceptance_budget_v1.json",
+      "sha256": "675c5c98458378182f7ea7b3240da29270e2dbe049bb45d4830e295546844c87"
+    },
+    {
+      "bytes": 36533,
+      "path": "规划/冻结计划/D73_E2B_case_plan_v1.json",
+      "sha256": "e06e9d31d6a38a8ac75a2c6859358692f429f7afa6a071dcd681f42ae2b0901f"
+    },
+    {
+      "bytes": 9111,
+      "path": "规划/冻结计划/D73_E2B_contract_and_gates_v1.json",
+      "sha256": "c79d4b8414f701d9c40bb63606a7fa6d2eb7f30686a7615bd5afec1b3e87224c"
+    },
+    {
+      "bytes": 34971,
+      "path": "规划/冻结计划/D73_E2B_scope_v1.json",
+      "sha256": "a103f60bdc787b9cbfb3f6b105e73c90fb1dc75584becbac4891074762396c7b"
+    },
+    {
+      "bytes": 113895,
+      "path": "规划/路线.md",
+      "sha256": "1d20d79bd80606d22cbff3680768e08dfb19dc6f9ebdd671ba5db371748c7ab0"
+    }
+  ],
+  "members_binding_sha256": "c944182f580066cf76ee22a4196cc1ebffc31dd67365b98a40fd90eb31ef1a65",
+  "method_designs_E48_M16_not_written_or_run": true,
+  "next": "new explicit operator author approval for E0005 25 and/or M-D74 18; freeze actual artifacts, then new run approval R1/ENV/R2",
+  "no_Docker_target_platform_model_build_tests_or_capacity_operations": true,
+  "plan_artifacts": {
+    "D73_E2B_acceptance_budget_v1.json": {
+      "bytes": 7167,
+      "path": "规划/冻结计划/D73_E2B_acceptance_budget_v1.json",
+      "sha256": "675c5c98458378182f7ea7b3240da29270e2dbe049bb45d4830e295546844c87"
+    },
+    "D73_E2B_case_plan_v1.json": {
+      "bytes": 36533,
+      "path": "规划/冻结计划/D73_E2B_case_plan_v1.json",
+      "sha256": "e06e9d31d6a38a8ac75a2c6859358692f429f7afa6a071dcd681f42ae2b0901f"
+    },
+    "D73_E2B_contract_and_gates_v1.json": {
+      "bytes": 9111,
+      "path": "规划/冻结计划/D73_E2B_contract_and_gates_v1.json",
+      "sha256": "c79d4b8414f701d9c40bb63606a7fa6d2eb7f30686a7615bd5afec1b3e87224c"
+    },
+    "D73_E2B_scope_v1.json": {
+      "bytes": 34971,
+      "path": "规划/冻结计划/D73_E2B_scope_v1.json",
+      "sha256": "a103f60bdc787b9cbfb3f6b105e73c90fb1dc75584becbac4891074762396c7b"
+    }
+  },
+  "runtime_permission_current": false,
+  "schema": "d73-e2b-preparation-delivery-binding/1",
+  "status": "preparation_complete_source_authoring_and_execution_not_started",
+  "unexpected_old_changes": 0
+}

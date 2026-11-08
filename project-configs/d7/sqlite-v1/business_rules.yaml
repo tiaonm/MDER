@@ -1,0 +1,41 @@
+{
+  "schema": "d7-business-rules/v1",
+  "method_ref": "d7-sqli-boolean-sqlite-v1",
+  "input_point": {
+    "method": "GET",
+    "path": "/items",
+    "parameter": "id",
+    "context": "numeric"
+  },
+  "normal_data": {
+    "items": [
+      {
+        "id": 7,
+        "marker": "synthetic-seven"
+      },
+      {
+        "id": 8,
+        "marker": "synthetic-eight"
+      }
+    ],
+    "missing_id": 9
+  },
+  "comparison_fields": [
+    "id",
+    "marker"
+  ],
+  "request_sequence": [
+    "M",
+    "B",
+    "T",
+    "Fp",
+    "B",
+    "Fp",
+    "T",
+    "B",
+    "T",
+    "Fp",
+    "B",
+    "M"
+  ]
+}

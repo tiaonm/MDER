@@ -1,0 +1,8 @@
+[
+  {"case_id":"e0016-python-http-command","path":"http_request_command.py","files":["http_request_command.py"],"lines":[10,10],"mechanism":"http_server_handler_self_to_command_shell_true","expectation":"candidate","rule_id":"native.command"},
+  {"case_id":"e0016-python-shell-false","path":"http_shell_false.py","files":["http_shell_false.py"],"lines":[9,9],"mechanism":"http_server_handler_shell_false_argument_list","expectation":"normal_negative","rule_id":"native.command"},
+  {"case_id":"e0016-python-http-unregistered","path":"http_unregistered_guard.py","files":["http_unregistered_guard.py"],"lines":[8,8],"mechanism":"http_handler_without_actual_server_registration","expectation":"gap_control","rule_id":"native.command"},
+  {"case_id":"e0016-python-http-plain","path":"http_plain_guard.py","files":["http_plain_guard.py"],"lines":[8,8],"mechanism":"ordinary_class_similar_method_name_is_not_http_identity","expectation":"gap_control","rule_id":"native.command"},
+  {"case_id":"e0016-python-http-db","path":"http_static_database.py","files":["http_static_database.py"],"lines":[17,17],"mechanism":"handler_server_static_constructor_database_field_cursor","expectation":"candidate","rule_id":"native.sql"},
+  {"case_id":"e0016-python-http-db-normal","path":"http_static_database_normal.py","files":["http_static_database_normal.py"],"lines":[16,16],"mechanism":"static_constructor_database_parameterized_query","expectation":"normal_negative","rule_id":"native.sql"}
+]

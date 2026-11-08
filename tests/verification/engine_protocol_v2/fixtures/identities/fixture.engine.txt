@@ -1,0 +1,1 @@
+Synthetic protocol fixture.engine identity; NOT executable/acceptance authority.

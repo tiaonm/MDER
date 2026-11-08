@@ -1,0 +1,435 @@
+{
+  "schema": "security-formal-delivery-contract/v1",
+  "result_fields": [
+    "schema",
+    "mapping_version",
+    "generated_at",
+    "purpose",
+    "native_platform_run",
+    "quality_results_included",
+    "new_target_requests",
+    "new_advisory_queries",
+    "merger_version",
+    "legacy",
+    "groups",
+    "d8_items",
+    "sources",
+    "privacy",
+    "review",
+    "display_views"
+  ],
+  "provenance": {
+    "legacy": "byte-exact pinned old archive result; complete old payload retained under original/sources/legacy",
+    "groups/d6": "legacy:/groups/d6",
+    "groups/d7": "legacy:/groups/d7",
+    "groups/d8_session_lab": "count only four verified controlled_run inputs; embedded retest V not counted again",
+    "d8_items": "frozen Kali producer recomputes original evidence, actual container/kernel closure, scans and report; saved conclusions not trusted",
+    "sources": "digest and actual members of unchanged input archives",
+    "privacy": "per-source real coverage; entire final ZIP actual shape gate; no whole-package literal claim",
+    "manifest": "enumerate final ZIP members except manifest itself, SHA256 and bytes",
+    "report": "closed fields from recomputed summary; no caller text",
+    "display_views": "recomputed original audit/HTTP field projections, closed schema and SHA256; source execution unchanged"
+  },
+  "limits": {
+    "seconds": 300,
+    "members": 4096,
+    "archive_bytes": 16777216,
+    "expanded_bytes": 16777216,
+    "member_bytes": 4194304
+  },
+  "unknown_fields": "reject; immutable legacy payload pinned in full; D8 nested fields recursively checked by pinned producer",
+  "timing_view_schema": {
+    "type": "object",
+    "properties": {
+      "schema": {
+        "type": "string",
+        "maxLength": 512,
+        "enum": [
+          "d8-recorded-time-view/v1"
+        ]
+      },
+      "analysis_id": {
+        "type": "string",
+        "maxLength": 160,
+        "pattern": "[A-Za-z0-9_.:-]{1,160}"
+      },
+      "sample_id": {
+        "type": "string",
+        "maxLength": 512,
+        "enum": [
+          "V",
+          "N",
+          "F",
+          "I"
+        ]
+      },
+      "source_archive_sha256": {
+        "type": "string",
+        "maxLength": 64,
+        "pattern": "[0-9a-f]{64}"
+      },
+      "execution_tool_version": {
+        "type": "string",
+        "maxLength": 512,
+        "enum": [
+          "0.2.0rc1"
+        ]
+      },
+      "projection_tool_version": {
+        "type": "string",
+        "maxLength": 512,
+        "enum": [
+          "0.4.0rc1"
+        ]
+      },
+      "projection_kind": {
+        "type": "string",
+        "maxLength": 512,
+        "enum": [
+          "offline-original-field-projection"
+        ]
+      },
+      "new_target_requests": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 0
+      },
+      "new_advisory_queries": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 0
+      },
+      "source_files": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "maxLength": 512
+            },
+            "sha256": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "[0-9a-f]{64}"
+            },
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8388608
+            }
+          },
+          "required": [
+            "path",
+            "sha256",
+            "size_bytes"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 10
+      },
+      "rows": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "round": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3
+            },
+            "logout_request_id": {
+              "type": "string",
+              "maxLength": 160,
+              "pattern": "[A-Za-z0-9_.:-]{1,160}"
+            },
+            "replay_request_id": {
+              "type": "string",
+              "maxLength": 160,
+              "pattern": "[A-Za-z0-9_.:-]{1,160}"
+            },
+            "client_logout_finished_at": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "client_replay_started_at": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "client_replay_age_seconds": {
+              "type": "number",
+              "minimum": 0
+            },
+            "client_age_origin": {
+              "type": "string",
+              "maxLength": 512,
+              "enum": [
+                "successful_login_response_completed"
+              ]
+            },
+            "logout": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "sequence": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 20
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "maxLength": 160,
+                      "pattern": "[A-Za-z0-9_.:-]{1,160}"
+                    },
+                    "session_fp": {
+                      "type": "string",
+                      "maxLength": 64,
+                      "pattern": "[0-9a-f]{64}"
+                    },
+                    "started_at": {
+                      "type": "string",
+                      "maxLength": 64
+                    },
+                    "finished_at": {
+                      "type": "string",
+                      "maxLength": 64
+                    },
+                    "issued_monotonic": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "observed_monotonic": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "replay_age_seconds": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "status": {
+                      "type": "integer",
+                      "minimum": 100,
+                      "maximum": 599
+                    },
+                    "state_after": {
+                      "type": "string",
+                      "maxLength": 512,
+                      "enum": [
+                        "active",
+                        "revoked"
+                      ]
+                    },
+                    "readback_state": {
+                      "type": "string",
+                      "maxLength": 512,
+                      "enum": [
+                        "active",
+                        "revoked"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "sequence",
+                    "request_id",
+                    "session_fp",
+                    "started_at",
+                    "finished_at",
+                    "issued_monotonic",
+                    "observed_monotonic",
+                    "replay_age_seconds",
+                    "status",
+                    "state_after",
+                    "readback_state"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "replay": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "sequence": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 20
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "maxLength": 160,
+                      "pattern": "[A-Za-z0-9_.:-]{1,160}"
+                    },
+                    "session_fp": {
+                      "type": "string",
+                      "maxLength": 64,
+                      "pattern": "[0-9a-f]{64}"
+                    },
+                    "started_at": {
+                      "type": "string",
+                      "maxLength": 64
+                    },
+                    "finished_at": {
+                      "type": "string",
+                      "maxLength": 64
+                    },
+                    "issued_monotonic": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "observed_monotonic": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "replay_age_seconds": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "status": {
+                      "type": "integer",
+                      "minimum": 100,
+                      "maximum": 599
+                    },
+                    "state_after": {
+                      "type": "string",
+                      "maxLength": 512,
+                      "enum": [
+                        "active",
+                        "revoked"
+                      ]
+                    },
+                    "readback_state": {
+                      "type": "string",
+                      "maxLength": 512,
+                      "enum": [
+                        "active",
+                        "revoked"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "sequence",
+                    "request_id",
+                    "session_fp",
+                    "started_at",
+                    "finished_at",
+                    "issued_monotonic",
+                    "observed_monotonic",
+                    "replay_age_seconds",
+                    "status",
+                    "state_after",
+                    "readback_state"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "replay_http": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 599
+            },
+            "ttl_seconds": {
+              "type": "integer",
+              "minimum": 1800,
+              "maximum": 1800
+            }
+          },
+          "required": [
+            "round",
+            "logout_request_id",
+            "replay_request_id",
+            "client_logout_finished_at",
+            "client_replay_started_at",
+            "client_replay_age_seconds",
+            "client_age_origin",
+            "logout",
+            "replay",
+            "replay_http",
+            "ttl_seconds"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 3
+      }
+    },
+    "required": [
+      "schema",
+      "analysis_id",
+      "sample_id",
+      "source_archive_sha256",
+      "execution_tool_version",
+      "projection_tool_version",
+      "projection_kind",
+      "new_target_requests",
+      "new_advisory_queries",
+      "source_files",
+      "rows"
+    ],
+    "additionalProperties": false
+  },
+  "timing_view_provenance": {
+    "rows/*/logout": "original/session/audit.jsonl joined by logout_request_id, copy listed fields verbatim",
+    "rows/*/replay": "original/session/audit.jsonl joined by replay_request_id, copy listed fields verbatim",
+    "rows/*/client_replay_age_seconds": "original/http/<replay_request_id>/observation.json:/replay_age_seconds_from_login",
+    "rows/*/client_age_origin": "same observation:/replay_age_origin",
+    "rows/*/client_logout_finished_at": "original/http/<logout_request_id>/observation.json:/finished_at",
+    "rows/*/client_replay_started_at": "original/http/<replay_request_id>/observation.json:/started_at",
+    "rows/*/replay_http": "replay observation:/response/status",
+    "rows/*/ttl_seconds": "original/scope.json:/ttl_seconds",
+    "rows/*/round-and-request-ids": "verified original result:/replay_observations",
+    "server_age_origin": "session creation, as recorded by audit.replay_age_seconds; not client login response completion",
+    "display": "format recorded ages to three decimals only; never subtract clock values or substitute client ages for absent server evidence",
+    "missing_server_evidence": "null and 未交付; not zero, not copied from HTTP or cached result",
+    "source_files": "actual source member SHA256 and bytes; unknown derived fields recursively rejected",
+    "new_target_requests": "constant zero, offline projection only"
+  },
+  "display_descriptor_schema": {
+    "type": "object",
+    "properties": {
+      "analysis_id": {
+        "type": "string",
+        "maxLength": 160,
+        "pattern": "[A-Za-z0-9_.:-]{1,160}"
+      },
+      "sample_id": {
+        "type": "string",
+        "maxLength": 512,
+        "enum": [
+          "V",
+          "N",
+          "F",
+          "I"
+        ]
+      },
+      "report_path": {
+        "type": "string",
+        "maxLength": 512
+      },
+      "bindings_path": {
+        "type": "string",
+        "maxLength": 512
+      },
+      "bindings_sha256": {
+        "type": "string",
+        "maxLength": 64,
+        "pattern": "[0-9a-f]{64}"
+      }
+    },
+    "required": [
+      "analysis_id",
+      "sample_id",
+      "report_path",
+      "bindings_path",
+      "bindings_sha256"
+    ],
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "d4-external-tools-preservation/v1",
+  "management_version": "0.4.0rc3",
+  "files": [
+    {
+      "path": "verification/history/rc3/audit_d4_original_resolution.py",
+      "size_bytes": 29842,
+      "sha256": "995f7d88db08f60b784ce9fe732ccdd2be4927cd8ecb348570f8d8291e4ec235"
+    },
+    {
+      "path": "verification/history/rc3/retire_d4_approved_supervisor.py",
+      "size_bytes": 23157,
+      "sha256": "02d38971c51e58b374025176358a608bb701bcdc99c11ca5ef9dff9f164e5fcd"
+    }
+  ]
+}

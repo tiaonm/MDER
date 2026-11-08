@@ -1,0 +1,6 @@
+schema: identity-data/v1
+profile: d2-local-windows-v1
+identity_refs:
+- ref: anonymous
+  credential_source: null
+data_refs: []

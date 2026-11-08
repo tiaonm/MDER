@@ -1,0 +1,226 @@
+{
+  "report_kind": "documentation_v1.2_consistency_not_runtime_validation",
+  "date": "2026-10-22",
+  "delivery_version": "1.2",
+  "runtime_validation": "not_executed",
+  "actual_av_executions": 0,
+  "actual_attestations_issued": 0,
+  "static_checks": {
+    "json_parse_count": 15,
+    "core_objects": 15,
+    "core_fields": 251,
+    "writers": 47,
+    "dimensions": 7,
+    "transitions": 106,
+    "guards": 40,
+    "combination_predicates": 15,
+    "verifications": 25,
+    "invariants": 31,
+    "indexed_statements": 644,
+    "errors": [],
+    "static_only": true,
+    "runtime_validation": "not_executed"
+  },
+  "structure_recheck": {
+    "report": "结构契约复核_v12.json",
+    "expected_match": 26,
+    "cases": 26
+  },
+  "predicate_design_check": {
+    "report": "状态谓词静态校验.json",
+    "expected_match": 20,
+    "cases": 20,
+    "limit": "Only the predicate_ids named by each synthetic fixture; does not validate all transitions or real facts."
+  },
+  "traceability": {
+    "statement_count": 644,
+    "classification_counts": {
+      "normative_clause_or_claim_boundary": 453,
+      "field_contract": 191
+    },
+    "by_document": {
+      "项目架构设计.md": 535,
+      "项目总体规划.md": 109
+    },
+    "invariant_count": 31,
+    "verification_count": 25,
+    "expected_slot_count": 35,
+    "unmapped_normative_clauses": 0,
+    "dangling_references": 0,
+    "path": "statement -> INV -> AV -> unissued expected AVR/CAT slots; real credential links await execution",
+    "index_document_hashes_match": true
+  },
+  "core_dictionary": {
+    "objects": 15,
+    "fields": 251,
+    "supporting_key_interfaces": 36,
+    "reference_fields": 105,
+    "covers_all_platform_objects": false,
+    "ddl_generated": false
+  },
+  "state_contract": {
+    "dimensions": 7,
+    "transitions": 106,
+    "unique_transition_ids": 106,
+    "guards": 40,
+    "combination_predicates": 15
+  },
+  "design_cross_review_resolutions": [
+    "initialization uses create guard G39 rather than existing-row CAS",
+    "completion correction requires actual normal end plus closeout and no unresolved execution",
+    "writers normalized and candidate/admitted result ownership separated",
+    "transition IDs unique; wire subject kinds lower_snake_case",
+    "first evaluation uses existing Task/input binding rather than its own derived result",
+    "SubjectKey revision is immutable and distinct from mutable row_version"
+  ],
+  "documents": {
+    "项目架构设计.md": {
+      "sha256": "e08f6a617b0f59573692e582dc397e6c49698ec08d8edadfd1bd19cbb76f6ce6",
+      "characters": 122667,
+      "headings": 94
+    },
+    "项目总体规划.md": {
+      "sha256": "4819434ca0955beefa6f33c921588e82e01cfbb7db8c2a17f9018bf60ac9897d",
+      "characters": 52210,
+      "headings": 69
+    }
+  },
+  "file_root": "交付文档/",
+  "file_manifest": [
+    {
+      "path": "README.md",
+      "bytes": 2899,
+      "sha256": "3a44a5b949add207cec1eff2fb0e242b5850c6f87f377be50581bc9b75011335"
+    },
+    {
+      "path": "校验工具/validate_v12.py",
+      "bytes": 11043,
+      "sha256": "80176f603c7fcf5c9d6ea3a3a5798ce7fdccbaaeb7f661111d6c23af86eea02b"
+    },
+    {
+      "path": "附录/信息安全问题总目录与检测规划.md",
+      "bytes": 22350,
+      "sha256": "3e0aa01ead8b6c2d99beb928eec6ba27d8173d31a8935b5ba27545f1f82e1111"
+    },
+    {
+      "path": "附录/分级实现矩阵.md",
+      "bytes": 23432,
+      "sha256": "24d1bcbafd65fdcae1e522fac944b4befaf584aaecb0b06e3007d874409e927d"
+    },
+    {
+      "path": "附录/对象写权限矩阵.json",
+      "bytes": 149556,
+      "sha256": "baf9c833eff1c24237c7fc8ad939e2b57f534f6e47753d315a42c004d1a815ec"
+    },
+    {
+      "path": "附录/对象写权限矩阵.md",
+      "bytes": 11716,
+      "sha256": "7c5a4b90ddc8e49d8a24fd42f893d910a3907fa05c831c85561ee9226b7d688c"
+    },
+    {
+      "path": "附录/延后决策日志.md",
+      "bytes": 33956,
+      "sha256": "62663e32640dff9d55d71784d563f1e42fe3f96cd8173943d93d1d59dd17f97a"
+    },
+    {
+      "path": "附录/延期决策.json",
+      "bytes": 39378,
+      "sha256": "811ac69e00e1d51cb49738757dca45dbccdca48038f8f9b0d543df733409dca5"
+    },
+    {
+      "path": "附录/强约束与违反后果.md",
+      "bytes": 30285,
+      "sha256": "06e3fcd5e20f34b809c08cbc49abf5652bc7fa1f06d7da35a2e4b581b93c0f36"
+    },
+    {
+      "path": "附录/强约束台账.json",
+      "bytes": 75416,
+      "sha256": "21ae109a3927c9a14b7aa8fee91ad51fb2526173a6cdac8322bb117d0f8e38ad"
+    },
+    {
+      "path": "附录/术语与范围映射.json",
+      "bytes": 52472,
+      "sha256": "05ab56222609e24a7daf8069901cfe4311e558d661206aba1033916e9609da37"
+    },
+    {
+      "path": "附录/架构契约/契约样例.json",
+      "bytes": 37442,
+      "sha256": "822ee2f6c98f904d2c65d00b2ab68f07219007fcf658cd392a4770b59974e62a"
+    },
+    {
+      "path": "附录/架构契约/结构校验结果.json",
+      "bytes": 75844,
+      "sha256": "e05f7707182dbcb9c2ebdfb028d5b737d68e449ff6da116d8736698603549140"
+    },
+    {
+      "path": "附录/架构契约/结论与授权.schema.json",
+      "bytes": 21308,
+      "sha256": "44c482b5b4a6d8f0b30cf7950d8349125918b7d6afe49196b52eef2cd524e556"
+    },
+    {
+      "path": "附录/架构验证判据.md",
+      "bytes": 115350,
+      "sha256": "673595e0832ec9c08d340e7460f41815338b6d84156db88502494d22166c5fd7"
+    },
+    {
+      "path": "附录/架构验证目录.json",
+      "bytes": 195085,
+      "sha256": "d778bcfe4efebd14cd05473e0cc7f581c2b7264d882df19c69f342b73d5ca125"
+    },
+    {
+      "path": "附录/核心数据字典v0.json",
+      "bytes": 252389,
+      "sha256": "b8663f0dd6215d1a75ffb81b335f231beac66284359b213f8904789e24097dcd"
+    },
+    {
+      "path": "附录/核心数据字典v0.md",
+      "bytes": 112682,
+      "sha256": "2bb978b6fba816491b78449fe4ac8532cf458d8d1ecb59265e07df2b7a3ddbe3"
+    },
+    {
+      "path": "附录/流程反例.json",
+      "bytes": 59653,
+      "sha256": "4cf4c902ff0c98af634412ef0d2fe1a7e796273bfed9ad1fcedfc27b5478eefc"
+    },
+    {
+      "path": "附录/流程反例库.md",
+      "bytes": 44956,
+      "sha256": "00af947d06732a6528c2c4930b9aefeaef8c5dac995bd099278f6050b19917ea"
+    },
+    {
+      "path": "附录/状态机与组合约束.md",
+      "bytes": 61662,
+      "sha256": "202594482fc500c30946c834e0465400e02794821a83f25bc457fae30d5d2250"
+    },
+    {
+      "path": "附录/状态谓词静态校验.json",
+      "bytes": 6150,
+      "sha256": "7d2753e54f06010b31ffe7f5af5a604b2e4bb6facdfb6d507aa8025e3cc5db3e"
+    },
+    {
+      "path": "附录/状态转换契约.json",
+      "bytes": 229550,
+      "sha256": "f9d78385571b86880bfda64ba35e8cfcece4a5aaf657f0701376c9d0a47af953"
+    },
+    {
+      "path": "附录/约束覆盖索引.json",
+      "bytes": 2087302,
+      "sha256": "32f9c5e411d0fd021a212db4f77c0d25c907142fefdb72e9dab9e0c72d54c1af"
+    },
+    {
+      "path": "附录/结构契约复核_v12.json",
+      "bytes": 6304,
+      "sha256": "fbf2425ec866a10a3804992def96fe73f474083707311188e2ed8a4e6cbbca41"
+    },
+    {
+      "path": "项目总体规划.md",
+      "bytes": 121236,
+      "sha256": "4819434ca0955beefa6f33c921588e82e01cfbb7db8c2a17f9018bf60ac9897d"
+    },
+    {
+      "path": "项目架构设计.md",
+      "bytes": 215209,
+      "sha256": "e08f6a617b0f59573692e582dc397e6c49698ec08d8edadfd1bd19cbb76f6ce6"
+    }
+  ]
+}

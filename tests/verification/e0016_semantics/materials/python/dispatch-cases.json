@@ -1,0 +1,98 @@
+[
+  {
+    "case_id": "e0016-dispatch-positive",
+    "path": "dispatch_positive/pkg/operations.py",
+    "files": [
+      "dispatch_positive/pkg/operations.py",
+      "dispatch_positive/pkg/dispatcher.py"
+    ],
+    "lines": [
+      8,
+      8
+    ],
+    "mechanism": "finite_xml_class_registry_http_derived_parameters_positive",
+    "expectation": "candidate",
+    "rule_id": "native.path",
+    "context_files": [
+      "dispatch_positive/settings/views.xml"
+    ],
+    "case_context_files": [
+      "dispatch_positive/settings/views.xml"
+    ],
+    "context_logical_paths": {
+      "dispatch_positive/settings/views.xml": "settings/views.xml"
+    }
+  },
+  {
+    "case_id": "e0016-dispatch-fixed",
+    "path": "dispatch_fixed/pkg/operations.py",
+    "files": [
+      "dispatch_fixed/pkg/operations.py",
+      "dispatch_fixed/pkg/dispatcher.py"
+    ],
+    "lines": [
+      8,
+      8
+    ],
+    "mechanism": "finite_xml_class_registry_http_derived_parameters_fixed",
+    "expectation": "normal_negative",
+    "rule_id": "native.path",
+    "context_files": [
+      "dispatch_fixed/settings/views.xml"
+    ],
+    "case_context_files": [
+      "dispatch_fixed/settings/views.xml"
+    ],
+    "context_logical_paths": {
+      "dispatch_fixed/settings/views.xml": "settings/views.xml"
+    }
+  },
+  {
+    "case_id": "e0016-dispatch-unknown-class",
+    "path": "dispatch_unknown_class/pkg/operations.py",
+    "files": [
+      "dispatch_unknown_class/pkg/operations.py",
+      "dispatch_unknown_class/pkg/dispatcher.py"
+    ],
+    "lines": [
+      8,
+      8
+    ],
+    "mechanism": "finite_xml_class_registry_http_derived_parameters_unknown_class",
+    "expectation": "gap_control",
+    "rule_id": "native.path",
+    "context_files": [
+      "dispatch_unknown_class/settings/views.xml"
+    ],
+    "case_context_files": [
+      "dispatch_unknown_class/settings/views.xml"
+    ],
+    "context_logical_paths": {
+      "dispatch_unknown_class/settings/views.xml": "settings/views.xml"
+    }
+  },
+  {
+    "case_id": "e0016-dispatch-registry-escape",
+    "path": "dispatch_registry_escape/pkg/operations.py",
+    "files": [
+      "dispatch_registry_escape/pkg/operations.py",
+      "dispatch_registry_escape/pkg/dispatcher.py"
+    ],
+    "lines": [
+      8,
+      8
+    ],
+    "mechanism": "finite_xml_class_registry_http_derived_parameters_registry_escape",
+    "expectation": "gap_control",
+    "rule_id": "native.path",
+    "context_files": [
+      "dispatch_registry_escape/settings/views.xml"
+    ],
+    "case_context_files": [
+      "dispatch_registry_escape/settings/views.xml"
+    ],
+    "context_logical_paths": {
+      "dispatch_registry_escape/settings/views.xml": "settings/views.xml"
+    }
+  }
+]

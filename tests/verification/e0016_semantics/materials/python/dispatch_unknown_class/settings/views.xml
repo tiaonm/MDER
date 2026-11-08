@@ -1,0 +1,4 @@
+<attacks>
+<attack><class>LeafPreview</class></attack>
+<attack><class>MissingPreview</class></attack>
+</attacks>

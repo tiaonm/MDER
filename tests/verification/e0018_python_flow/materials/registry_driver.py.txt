@@ -1,0 +1,15 @@
+"""原创阅读目录：仅静态审阅资料，不执行模块或读取文件。"""
+import notebook
+import notebook.entries
+import xml.etree.ElementTree as catalogueXml
+
+
+class ReadingList:
+    entries = []
+    for row in catalogueXml.parse("settings/reading.xml").findall("attack"):
+        selected = getattr(notebook.entries, row.findtext("class"))()
+        entries.append(selected)
+
+    def previews(current):
+        for item in current.entries:
+            item.preview()

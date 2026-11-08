@@ -1,0 +1,50 @@
+{
+  "binding_method": "SHA256 UTF8 JSON sorted-by-POSIX-path member array; ensure_ascii=false, sort_keys=true, compact separators; member path/bytes/raw-sha256; self excluded",
+  "binding_sha256": "640a32d7bf8305e3c4c29f9f4207a4f64ab452a46dbfdc451a9ac9e1cdc4e4aa",
+  "component": "d69-acceptance/0.2.0-rc1",
+  "count": 8,
+  "members": [
+    {
+      "bytes": 5040,
+      "path": "verification/d69_acceptance_v2/README.md",
+      "sha256": "77c7b5ca96b19de545c5b43f8d26ae82823b843aed94beda9d15b74f8617bdcb"
+    },
+    {
+      "bytes": 106,
+      "path": "verification/d69_acceptance_v2/__init__.py",
+      "sha256": "a2381675868b223c4467c570ac65c0ba0b3d34e78ab0c53ebaf58a8d145962d3"
+    },
+    {
+      "bytes": 6169,
+      "path": "verification/d69_acceptance_v2/fixtures/probe_allowlist.json",
+      "sha256": "ee80c23bffe04923a4cd43619a4b0bf1d96151710fec26afd13e9280754ec9e7"
+    },
+    {
+      "bytes": 1812,
+      "path": "verification/d69_acceptance_v2/launch_once.py",
+      "sha256": "4a5896fe4bb466e8ec0621187298aae07ecfa4dbfc46b710a352ec10b13ba3fd"
+    },
+    {
+      "bytes": 7567,
+      "path": "verification/d69_acceptance_v2/process_policy.py",
+      "sha256": "30fecada1fe8abed44745710bd8e5f35a9c098a3ad60703646f8caef5ed9c026"
+    },
+    {
+      "bytes": 15469,
+      "path": "verification/d69_acceptance_v2/stage_runner.py",
+      "sha256": "c5c0e1bcc83d402f5486831d70358187af0c9d57e0f0cfdcf6dbcf1ec27c684e"
+    },
+    {
+      "bytes": 14238,
+      "path": "verification/d69_acceptance_v2/supervisor.py",
+      "sha256": "9e8813504be5a850bbeb3b780a51672f3fdf771470f75936ed38ca67cead9987"
+    },
+    {
+      "bytes": 3531,
+      "path": "verification/d69_acceptance_v2/test_process_policy.py",
+      "sha256": "b838305fe88fa93593bbb2063279b5fbb6f3452e69e57d14656d8989099f8e97"
+    }
+  ],
+  "schema": "d71-eight-tool-identities/1",
+  "status": "authored_not_imported_or_run"
+}

@@ -1,0 +1,5 @@
+<attacks>
+  <attack><class>FileCatalogue</class><heading>Read an entry</heading><route>/entry</route><detail>Original read-only file preview material.</detail><source>Decorative source label, not a source capability.</source></attack>
+  <attack><class>QueryCatalogue</class><heading>Find a title</heading><route>/title</route><detail>Original in-memory catalogue query material.</detail><sink>Decorative destination label, not a sink capability.</sink></attack>
+  <attack><class>FixedCatalogue</class><heading>Read the summary</heading><route>/summary</route><detail>A constant destination is a nearby normal case.</detail></attack>
+</attacks>

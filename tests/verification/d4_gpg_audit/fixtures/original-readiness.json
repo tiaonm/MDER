@@ -1,0 +1,36 @@
+{
+  "schema": "d4-approved-input-revision/v1",
+  "change": "readiness.interval_seconds 2 -> 15 only; 5 attempts / 5 seconds / 1800 run unchanged",
+  "files": {
+    "inventree/startup.yaml": {
+      "original_sha256": "b4ef9fb1c472edda1ae426515819ccd7b0fccd64bdc9db140666f589269d2903",
+      "sha256": "7e74e1bd5d1dff15cf98e87f2f939aded2ad659aa8ff2eef7156039f41efe929",
+      "changed": true
+    },
+    "inventree/identity_data.yaml": {
+      "original_sha256": "1d71812a0782da2e57b821bc201190b26ee7c9f1e1ee29d296eab4c020ac5dd9",
+      "sha256": "1d71812a0782da2e57b821bc201190b26ee7c9f1e1ee29d296eab4c020ac5dd9",
+      "changed": false
+    },
+    "inventree/business_rules.yaml": {
+      "original_sha256": "e4c7c95d9d10e0a400d0c125253584b56fdd3fd350f07d676dcd9910faa2bfe4",
+      "sha256": "e4c7c95d9d10e0a400d0c125253584b56fdd3fd350f07d676dcd9910faa2bfe4",
+      "changed": false
+    },
+    "paperless/startup.yaml": {
+      "original_sha256": "2056be26aedcd0e99e9a9637b8fdaabf9d6659678f6b5cfaad7dd3c0192cec43",
+      "sha256": "1930cd6e0f67ae96d4f8339cbdcad87e4b1bfac98fbc43c2130efdc6091edc70",
+      "changed": true
+    },
+    "paperless/identity_data.yaml": {
+      "original_sha256": "79c2f5a6232ed864099147f17129a27aa66aee04ca79d10a2e28c22ead086070",
+      "sha256": "79c2f5a6232ed864099147f17129a27aa66aee04ca79d10a2e28c22ead086070",
+      "changed": false
+    },
+    "paperless/business_rules.yaml": {
+      "original_sha256": "6658e740737f55d0e6c908ef587d55c0e788b72d890527acd9e8eb0dbb8d7d1b",
+      "sha256": "6658e740737f55d0e6c908ef587d55c0e788b72d890527acd9e8eb0dbb8d7d1b",
+      "changed": false
+    }
+  }
+}

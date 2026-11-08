@@ -1,0 +1,86 @@
+/* 反射卡片的CSS层：外表面负责3D倾斜，Canvas／静态底图／边缘装饰各自独立，不遮挡实际内容点击。 */
+.reflective-card {
+  width: var(--rp-width, 320px);
+  height: var(--rp-height, 500px);
+  max-width: 100%;
+  position: relative;
+  isolation: isolate;
+  touch-action: pan-y;
+}
+/* isolation建立局部叠放上下文，表面以中心为旋转原点，和渲染器倾角约定配合。 */
+.reflective-card__surface {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--rp-radius, 24px);
+  transform-style: preserve-3d;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  box-shadow: 0 25px 65px -25px #172b385c, 0 7px 19px -11px #ffffff9c;
+}
+.reflective-card__canvas,
+.reflective-card__static,
+.reflective-card__edge {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.reflective-card__canvas { z-index: 0; }
+.reflective-card__static {
+  display: none;
+  z-index: 0;
+  background: linear-gradient(119deg, #afbbc1, #e4e8e8 31%, #b7c1c5 55%, #d6dddf 83%, #aab8bf);
+}
+/* WebGL不可用或静态模式时切换CSS渐变；隐藏画布不等于销毁GL资源，释放由JS生命周期负责。 */
+.reflective-card[data-static="true"] .reflective-card__static { display: block; }
+.reflective-card[data-static="true"] .reflective-card__canvas { visibility: hidden; }
+.reflective-card__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 29px 27px 26px;
+  z-index: 1;
+  color: #122d3a;
+  text-shadow: 0 1px 0 #ffffff32;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.reflective-card__top { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+.reflective-card__emblem { width: 33px; height: 34px; position: relative; display: flex; align-items: center; gap: 3px; transform: skewY(-13deg); }
+.reflective-card__emblem i { display: block; width: 7px; height: 25px; border: 1px solid #18374480; background: #ecf0f14d; border-radius: 2px; }
+.reflective-card__emblem i:nth-child(2) { height: 33px; }
+.reflective-card__edition { font: 500 9px/1.4 "Segoe UI", sans-serif; letter-spacing: 1.5px; opacity: .72; white-space: nowrap; }
+.reflective-card__heading { margin-top: 54px; }
+.reflective-card__subtitle { margin: 0 0 13px; font: 600 8px/1.5 "Segoe UI", sans-serif; letter-spacing: 1.6px; max-width: 100%; }
+.reflective-card__heading h2 { color: inherit; margin: 0; font-size: 28px; line-height: 1.4; font-weight: 580; letter-spacing: -.8px; overflow-wrap: anywhere; }
+.reflective-card__body { margin-top: 22px; min-height: 0; flex: 1; position: relative; }
+.reflective-card__bottom { margin-top: auto; padding-top: 20px; }
+.reflective-card__number { margin: 0 0 13px; font: 450 19px/1.5 "Cascadia Mono", Consolas, monospace; letter-spacing: 1.3px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.reflective-card__status { display: inline-flex; align-items: center; gap: 6px; font: 500 9px/1.7 "Segoe UI", "Microsoft YaHei", sans-serif; color: #1e3946; opacity: .77; }
+.reflective-card__status::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+.reflective-card__edge {
+  z-index: 2;
+  border: 1px solid #f8ffff8f;
+  box-shadow: inset 1px 1px 1px #ffffffb3, inset -1px -1px 1px #18323f42;
+}
+/* 产品工作区压缩装饰头尾与留白，保留正文空间，不把演示卡号等视觉元素混入工作流。 */
+.reflective-card--workspace .reflective-card__content { padding:20px 22px; }
+.reflective-card--workspace .reflective-card__top,.reflective-card--workspace .reflective-card__bottom { display:none; }
+.reflective-card--workspace .reflective-card__heading { margin-top:0; }
+.reflective-card--workspace .reflective-card__subtitle { font-size:12px;letter-spacing:0;margin-bottom:6px; }
+.reflective-card--workspace .reflective-card__heading h2 { font-size:19px; letter-spacing:0; }
+.reflective-card--workspace .reflective-card__body { margin-top:8px;flex:0; }
+.reflective-card--workspace .material-boundary { margin-top:0; }
+.reflective-card--workspace .reflective-card__body { font-size: 12px; line-height: 1.8; color: #183846; }
+.reflective-card--workspace .reflective-card__number { font-size: 15px; }
+/* 减少动态偏好时取消will-change提示；是否真正停动画仍由JS偏好监听决定。 */
+@media (prefers-reduced-motion: reduce) {
+  .reflective-card__surface { will-change: auto; }
+}
+@media (max-width: 480px) {
+  .reflective-card__content { padding: 24px; }
+}

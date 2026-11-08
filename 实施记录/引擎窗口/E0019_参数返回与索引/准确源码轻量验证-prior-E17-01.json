@@ -1,0 +1,575 @@
+{
+  "parent_composition_sha256": "8ef32ddc1e12fb245db876efbbc4ad6dc447f751036bab4b8fd629aca1ce545b",
+  "parent_only": false,
+  "author_members": {
+    "security_engine/rules/bindings.py": {
+      "path": "C:/Users/hegua/Documents/ChatGPT/测试/engine_revisions/e0019_parameter_carrier_rc1/security_engine/rules/bindings.py",
+      "sha256": "18f2e882bde5495e103c618d9487deff7d2cce71336e3b2559c9756a3244704a"
+    },
+    "security_engine/rules/engine.py": {
+      "path": "C:/Users/hegua/Documents/ChatGPT/测试/engine_revisions/e0019_parameter_carrier_rc1/security_engine/rules/engine.py",
+      "sha256": "d81a777b915acc200a9f3d8d7244e446778b273ecaf6e3c116bd2dbfa8d1c78d"
+    },
+    "security_engine/rules/parameter_bindings.py": {
+      "path": "C:/Users/hegua/Documents/ChatGPT/测试/engine_revisions/e0019_parameter_carrier_rc1/security_engine/rules/parameter_bindings.py",
+      "sha256": "8c19cb0c68847b33967c4349e787d3a4d6f40957044bf3dba3a774ba5fd68d43"
+    },
+    "security_engine/rules/parameter_values.py": {
+      "path": "C:/Users/hegua/Documents/ChatGPT/测试/engine_revisions/e0019_parameter_carrier_rc1/security_engine/rules/parameter_values.py",
+      "sha256": "292a1d572615bac8ecf3d3756d0b7cf1055f37f8a47dd17956a96eba174845b9"
+    }
+  },
+  "loaded": [
+    {
+      "module": "security_engine.versions",
+      "member": "security_engine/versions.py",
+      "sha256": "14eaf3dc5e8003eba64084c960a56748a9b31dfa79beda0794ac9d919e39d8d3",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine",
+      "member": "security_engine/__init__.py",
+      "sha256": "2319681352f4aea5034cefbdf875b6a63e7e4dd967cd5a5b51bf57a76839eb32",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.development",
+      "member": "security_engine/development/__init__.py",
+      "sha256": "d3bbba7df1bb005b21ed4225411917f8972514a08b10a4cf6d9ad9c658e8c2c5",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules",
+      "member": "security_engine/rules/__init__.py",
+      "sha256": "f900b71bad2196dd6a8a8a71325165841af15cb6872e8d1bb89bf627f053f26e",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.versions",
+      "member": "engine_protocol/versions.py",
+      "sha256": "407133849252ba803b702073ee7f8143f07aaf93eb404144b9ceba138c993f74",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.errors",
+      "member": "engine_protocol/errors.py",
+      "sha256": "1323690520412754d1fbf23aaa2b68bb8fdba74bbd41e460ec80a03705c49237",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.canonical",
+      "member": "engine_protocol/canonical.py",
+      "sha256": "c70703ad400cb1f4877c711f1d65ca8b758321295dee85d0a722570814ba7164",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.bindings",
+      "member": "engine_protocol/bindings.py",
+      "sha256": "6ef0cc4357691dc6b5bfc37de4d3bf296a522019d06bea5c2a5a5d8be24a09e4",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.schema_registry",
+      "member": "engine_protocol/schema_registry.py",
+      "sha256": "2385277c3a52df9aff0ad4c9a2ca2bb77ed4af288ddb445b304c9d9d2219938e",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.references",
+      "member": "engine_protocol/references.py",
+      "sha256": "3f0f0685bd5ee8b7c30af56f22b0c59a3cd43b84ddf64c6250f1ad80f4c5f246",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.sources",
+      "member": "engine_protocol/sources.py",
+      "sha256": "3baa5fbc8c4ca49e073bcabc9379bb3ae6d8953670115df5132a04f128ac1a48",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.jobs",
+      "member": "engine_protocol/jobs.py",
+      "sha256": "c0edf37b6cc5492a06ec4e876aace0592441c41724783096a2defe5019396e7a",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.coverage",
+      "member": "engine_protocol/coverage.py",
+      "sha256": "7ab4789d0cdb5d3772195e243b6361b68e464583d90df7210e49877f802cc62f",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.artifacts",
+      "member": "engine_protocol/artifacts.py",
+      "sha256": "21405e84deafb80b3145cf541036624f09b9dd1d3f5d6da660ae2d01497588e6",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.facts",
+      "member": "engine_protocol/facts.py",
+      "sha256": "cc3511c3f9a73a637e4887d9af8c54f608f56b75d9e133c13b5a721282770038",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.cancellation",
+      "member": "engine_protocol/cancellation.py",
+      "sha256": "c756e13c689dff8debe73c9bcdfa9b310081b676e736e6fcda4115a8156ea6a7",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.events",
+      "member": "engine_protocol/events.py",
+      "sha256": "9feb59107569e90996015f0cd37e8cbfb88ac0b3dce2141f098359517da75c4c",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol",
+      "member": "engine_protocol/__init__.py",
+      "sha256": "4246e2cfa668c0463a811e7b7e894d489d991d6c2f51c92da3224b643a9c8f50",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.rules",
+      "member": "engine_protocol/rules/__init__.py",
+      "sha256": "65c2c795b7eeddd19c9171d42612e0d8a558d9e6d5912bd983a8344153b3fabf",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.catalog",
+      "member": "security_engine/rules/catalog.py",
+      "sha256": "3ac48794addd95009f63f0a42e5a1a89146ea7c5a94a8c3a8d2c202629daa00c",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.development.catalogue",
+      "member": "security_engine/development/catalogue.py",
+      "sha256": "d694e4b2eaa96dbce31ea102d2b5d384b98ab6e4ded4bce6a244db7f3f43ea09",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.development.catalogue_i3",
+      "member": "security_engine/development/catalogue_i3.py",
+      "sha256": "e67f11a24d2aa35101f9058b91f2979597fb7a84336da76188c7e7acb8b07398",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.semantics.versions",
+      "member": "security_engine/semantics/versions.py",
+      "sha256": "0674f4c58eb405b14b1458bf80151207b8599e27aed700971def97c5c58dd406",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.semantics",
+      "member": "security_engine/semantics/__init__.py",
+      "sha256": "66f7d0e31cc8497cc4e81e758dabecd748d31fc8cc10a1021a224a8e9124c01c",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.semantics.ir",
+      "member": "security_engine/semantics/ir.py",
+      "sha256": "6c470bd90e9be6f8b74e260115067463982d95db23316601220a5c845b22055a",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.semantics.limits",
+      "member": "security_engine/semantics/limits.py",
+      "sha256": "6a039cd8437e18e88efef385652f7ef1d6c75c8883a554167dea233c431a9d32",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.semantics.domain",
+      "member": "security_engine/semantics/domain.py",
+      "sha256": "e56e85f0cc623ef976c82a9589f66842685207519de44470e731e0638ec4173d",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.semantics.bindings",
+      "member": "security_engine/semantics/bindings.py",
+      "sha256": "68a216a822db3b8eb89cd16a2ae5eddd643a736f251645b6f3e13fa34236d2b8",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.diagnostics",
+      "member": "security_engine/diagnostics.py",
+      "sha256": "e8c41dc3dd040a6cccf9bf612818bc76549fe1186378dc8000ee410436411497",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.bindings",
+      "member": "security_engine/rules/bindings.py",
+      "sha256": "18f2e882bde5495e103c618d9487deff7d2cce71336e3b2559c9756a3244704a",
+      "owner": "E0019_author_delta"
+    },
+    {
+      "module": "security_engine.semantics.calls",
+      "member": "security_engine/semantics/calls.py",
+      "sha256": "7ad2cf9f9274cb4a09ef8e60ae143992dcc3138970d7f2e0861e528ffdec6035",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.semantics.transfer",
+      "member": "security_engine/semantics/transfer.py",
+      "sha256": "c343f166f97c009acb3754955a6548f8a8063fc58ad014f5a409e75b477b332a",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.semantics.models",
+      "member": "security_engine/semantics/models.py",
+      "sha256": "0ddfd4c3e7969ba9c1339f89c4c03be04d6c266f071d094cf697e78bedcd2002",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.semantics.cfg",
+      "member": "security_engine/semantics/cfg.py",
+      "sha256": "2fc8b38a2b125a32196e7857bdb93b2d510c93602d0a6191aef6541b32682529",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.semantics.completion",
+      "member": "security_engine/semantics/completion.py",
+      "sha256": "0621921ca9adb11381016e1b145d6fe5a175171ce18847d6f9c2f32536e95c12",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.semantics.solver",
+      "member": "security_engine/semantics/solver.py",
+      "sha256": "c1787143ea15351ac5a27c0810f664a65b5956a589abad562946b05c720d00d7",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.semantics.summaries",
+      "member": "security_engine/semantics/summaries.py",
+      "sha256": "544aa5d2833173063e5c1a3b24abb1f1a37cb239b3865ca84e010f4dac58b9df",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic.versions",
+      "member": "engine_protocol/semantic/versions.py",
+      "sha256": "6d4ec373b1212bb6b4dbb8cf402a4f040dad7f337d039dc9c63435cc6deb4b64",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic.errors",
+      "member": "engine_protocol/semantic/errors.py",
+      "sha256": "ee58d37b06f1b9fd7861193abc0919471dd90317658cd9b0c56c6274bc1b1186",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic.records",
+      "member": "engine_protocol/semantic/records.py",
+      "sha256": "f6676ab8291f9c5981bbe554312cd0b308ddc7168167107a841718d68692c7f4",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic.schema_registry",
+      "member": "engine_protocol/semantic/schema_registry.py",
+      "sha256": "01de2c14653433106650d2b9ce4b41bf6753c9f50ea76e433214165ffc92fe6e",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic.references",
+      "member": "engine_protocol/semantic/references.py",
+      "sha256": "b49e6ed5465e0e741b19156b82ba914414f8394c199d45bec251dea88016afdf",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic.manifests",
+      "member": "engine_protocol/semantic/manifests.py",
+      "sha256": "ba2b8051a7337363845693882fc977b985c745470be9c6346fdd92d5d6124d16",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic.models",
+      "member": "engine_protocol/semantic/models.py",
+      "sha256": "f9bdd9765848aa7131f9a475f813f8e014bdd407085bf2c99d6e919d6c7ad295",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic.legacy_b1",
+      "member": "engine_protocol/semantic/legacy_b1.py",
+      "sha256": "aea330f5bd97c2f807e3cc5291d72830e1a4f0428e2e89b3064cdbe5aa81c32a",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic.admission",
+      "member": "engine_protocol/semantic/admission.py",
+      "sha256": "5d46fcd0694a717b0b84a785c10f8ba80ec158fbf6d8ceee564be12a7a077724",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic.artifacts",
+      "member": "engine_protocol/semantic/artifacts.py",
+      "sha256": "87338b67096bc4eeb2de89400a519cc4b9b2b9d9ea94d0e01af9469b5089c968",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic.coverage",
+      "member": "engine_protocol/semantic/coverage.py",
+      "sha256": "3272231fb616f352825fe28c52f912ca4b103d7a97e215998f6e2110cfa07e48",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic.evidence",
+      "member": "engine_protocol/semantic/evidence.py",
+      "sha256": "943eca804e953e19289bde157b6556cc8afc757e3ac6a3fa8a41e88911c7f6d8",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic.events",
+      "member": "engine_protocol/semantic/events.py",
+      "sha256": "63743af15102bd1118181eb690707c85430cfdb7f5690dd4664c6e8db625dbfa",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic.cancellation",
+      "member": "engine_protocol/semantic/cancellation.py",
+      "sha256": "ec42f108a2f6fe34cb75f5910323bce0aa3c095a4c3067be17da816f40f02009",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic",
+      "member": "engine_protocol/semantic/__init__.py",
+      "sha256": "defab77b25ab326932445a12264d5bdb1c5e88294f0101d367a52f02bdf70528",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic_revision1.versions",
+      "member": "engine_protocol/semantic_revision1/versions.py",
+      "sha256": "052b695632642c0b37c1a842a557d96cdeed3ce90a4bb0539c30ff517b07bd2d",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic_revision1.evidence",
+      "member": "engine_protocol/semantic_revision1/evidence.py",
+      "sha256": "65236336f58de35f0937a7933e9bcb84340f00b40a1bc25a78e26fa77e4d916c",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic_revision1.artifacts",
+      "member": "engine_protocol/semantic_revision1/artifacts.py",
+      "sha256": "d2096128ee93a2f3ffc85f3661b8319083adafd05ad39e9ec2d7271f499b15f4",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.semantic_revision1",
+      "member": "engine_protocol/semantic_revision1/__init__.py",
+      "sha256": "9b6935832f85e681903b8dbfa17f240ac0c5a2f22110d60a173f0fb1208ae76e",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.semantics.bridge_versions",
+      "member": "security_engine/semantics/bridge_versions.py",
+      "sha256": "91941d621c3063db9a2ca3f0e7301e61600b965f64c2f080dd9bee5efb77aec1",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.semantics.identity_bridge",
+      "member": "security_engine/semantics/identity_bridge.py",
+      "sha256": "96607a6218d99be6346e2d741f977d47a99decbbf7959d2c6428afddb575caa6",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.semantics.summaries_e2b_v1",
+      "member": "security_engine/semantics/summaries_e2b_v1.py",
+      "sha256": "34190066236d3a11285b1079eb7fde5fb6070cc52519742f193563692427062f",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.solver",
+      "member": "security_engine/rules/solver.py",
+      "sha256": "e11d496e6a7c14079a07f4437452b508c92a91c5ee23b9bbc26c37a0a489d55f",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.arguments",
+      "member": "security_engine/rules/arguments.py",
+      "sha256": "ad76f95745cc3bc979b4c7afbe7aea1a9be427edee5cbc9ecc01cf60aeeaafbd",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.path_effects",
+      "member": "security_engine/rules/path_effects.py",
+      "sha256": "20e694cb0cc41ead36d4cb059617cc311ca98e41f628a6af43a71c197a1b3b37",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.string_effects",
+      "member": "security_engine/rules/string_effects.py",
+      "sha256": "51cd639927cf1b6b2eb21a0e571236b26c294450a7cc79cb29a7a9f163cb5954",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.engine",
+      "member": "security_engine/rules/engine.py",
+      "sha256": "d81a777b915acc200a9f3d8d7244e446778b273ecaf6e3c116bd2dbfa8d1c78d",
+      "owner": "E0019_author_delta"
+    },
+    {
+      "module": "security_engine.rules.usage_arguments",
+      "member": "security_engine/rules/usage_arguments.py",
+      "sha256": "2c647aafc16cbfb997f978f15716c41ec375e8daf5cd28bdfa31329412caec69",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.evidence",
+      "member": "security_engine/rules/evidence.py",
+      "sha256": "18c8c6b26d996c2836f933bb63f6c73da64efcf2632c7816f4f41e9ff0784bb0",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.config_inputs",
+      "member": "security_engine/rules/config_inputs.py",
+      "sha256": "e31b53e6f5389813ee7f442c35386e7c9c7e4c9c210adfaf1e45ddf38f1fc578",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.python_dispatch",
+      "member": "security_engine/rules/python_dispatch.py",
+      "sha256": "fb1bd8ea74b567de58cc975ce509456a63509a65f1e1e7133e40bb2529d1e88b",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.python_http",
+      "member": "security_engine/rules/python_http.py",
+      "sha256": "11d6c0266c1f0546a422b94fa5f4b05555a966cea1cfb00f5c60f6ab4eadc2d3",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.project",
+      "member": "security_engine/project/__init__.py",
+      "sha256": "14579ad81280c3b7dc6ef5c81adbe81c7c3322fb5cbe39636173584afd867e4e",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.project",
+      "member": "engine_protocol/project/__init__.py",
+      "sha256": "55c78ec46573e2809da7841fdeb3e5b9106f4df0290bdb3c989c0b2d7c8e123a",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.project.planner",
+      "member": "security_engine/project/planner.py",
+      "sha256": "e6e6fd02184d935570731c0f24cbd53e08eeb62413b599a010dd9b3ec4e88173",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "engine_protocol.project.redaction",
+      "member": "engine_protocol/project/redaction.py",
+      "sha256": "1972ddb4b31a1c5d0eaa20347711f201651eb776cc0465bf073c24c4ff096d80",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.project.context",
+      "member": "security_engine/project/context.py",
+      "sha256": "77ccf13c058a987f18b2792fc37c8bcc8a6b0276d07b977ddd8f76d1fa329b11",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.project.build",
+      "member": "security_engine/project/build.py",
+      "sha256": "95138ede483e98bfbdf2ea9a9832aa2d99f8927664318c158d44acfb82a218aa",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.limits",
+      "member": "security_engine/limits.py",
+      "sha256": "ff9cf5d31a91c0cee9f2880d09d9686846ad6aa46964d5ffab2d322b3b70f525",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.source",
+      "member": "security_engine/source.py",
+      "sha256": "6ed3e1d35351459439119d7eda4a6b0882a6ba3ee2116124e3d82757db507b7b",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.python_builtins",
+      "member": "security_engine/rules/python_builtins.py",
+      "sha256": "ba1c87527464eb295a01fdda3a82ac90aaa3010cba0a59e240fd0cabf674d2c6",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.python_relations",
+      "member": "security_engine/rules/python_relations.py",
+      "sha256": "decf3dd14e108c54c96e77bf3f5420c4d29cc5330ce9f1cd2dca6bc87d3a2a29",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.commonjs",
+      "member": "security_engine/rules/commonjs.py",
+      "sha256": "c6c0f7096ffdcec4bea2cf032776ea05838c1ac3f462bc8d0ab99881301c3cad",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.api_mutations",
+      "member": "security_engine/rules/api_mutations.py",
+      "sha256": "8150a0bcef04b5e164a61f363ac2c94b154fcecf771c179f73739acb14c102ca",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.semantics.static_exports",
+      "member": "security_engine/semantics/static_exports.py",
+      "sha256": "a5ab721771ade7d0a1374a95b1aca20e7e7b22cea6727b5cdf0a7671419cb79d",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.python_instances",
+      "member": "security_engine/rules/python_instances.py",
+      "sha256": "ed17c27893d1128037e9a39869370c2656748b460cb96de5f2f02aed88ec0e10",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.js_links",
+      "member": "security_engine/rules/js_links.py",
+      "sha256": "7b601de0ef40e374fca68e263ccc8e2ddb581ae42bbae0a3030a3ada5e15b0d6",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.capabilities",
+      "member": "security_engine/rules/capabilities.py",
+      "sha256": "7f7ef4a497ebecfa383e6ef65209b8e9cd84c88684b53a648ccebff7ead4083e",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.commonjs_objects",
+      "member": "security_engine/rules/commonjs_objects.py",
+      "sha256": "b031415b77f39541a47cf849f722ae960c548e80ef54a760ef42fdcc31266291",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.possible_receivers",
+      "member": "security_engine/rules/possible_receivers.py",
+      "sha256": "3d8cec13a7eb1fda170443dbfd07db2cb4fc98e8d65b9c6069c55b3154c30703",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.parameter_bindings",
+      "member": "security_engine/rules/parameter_bindings.py",
+      "sha256": "8c19cb0c68847b33967c4349e787d3a4d6f40957044bf3dba3a774ba5fd68d43",
+      "owner": "E0019_author_delta"
+    },
+    {
+      "module": "security_engine.rules.stdlib_values",
+      "member": "security_engine/rules/stdlib_values.py",
+      "sha256": "d94505c7b4575af7b1665693852ef6b2e2513ab13e3629a8795333f3ca4568d5",
+      "owner": "D146_frozen_member"
+    },
+    {
+      "module": "security_engine.rules.parameter_values",
+      "member": "security_engine/rules/parameter_values.py",
+      "sha256": "292a1d572615bac8ecf3d3756d0b7cf1055f37f8a47dd17956a96eba174845b9",
+      "owner": "E0019_author_delta"
+    }
+  ],
+  "new": {
+    "run": 77,
+    "failures": [],
+    "errors": [],
+    "skipped": []
+  },
+  "host_python": "3.12.3 (tags/v3.12.3:f6650f9, Apr  9 2024, 14:05:25) [MSC v.1938 64 bit (AMD64)]",
+  "source_lower_runs": 0,
+  "native_runs": 0,
+  "target_runs": 0,
+  "product_ai_calls": 0
+}

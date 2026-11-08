@@ -1,0 +1,60 @@
+{
+  "parent_manifest_sha256": "2846f323d41de7c24482eaeaf9aa14037a59f65b5e30e7e5c527c9f949fe663d",
+  "all_syntax_trees_equal": true,
+  "members": [
+    {
+      "maintenance_path": "src/security_engine/semantics/bindings.py",
+      "preimage_sha256": "99646693c868a1f7a8a214f3a8a75169e838e1ca77c8fe2ae7ed06d26c864853",
+      "parent_member": "security_engine/semantics/bindings.py",
+      "parent_sha256": "77d381bbceb108f5ee649b5ee432b9ee77489510f7793d6f1e399a8cec025a71",
+      "byte_equal": false,
+      "syntax_tree_equal_excluding_coordinates": true,
+      "meaning": "source comparison only, not execution/compatibility acceptance"
+    },
+    {
+      "maintenance_path": "src/security_engine/rules/commonjs.py",
+      "preimage_sha256": "44d7a736af6056a85666b9547997a8d6a0642b64d906816e3d8335373dd657e4",
+      "parent_member": "security_engine/rules/commonjs.py",
+      "parent_sha256": "41ca7b700b160a711652cb6d7de47f376a7e3d37ef6a0e243d2fe517b60e89c1",
+      "byte_equal": false,
+      "syntax_tree_equal_excluding_coordinates": true,
+      "meaning": "source comparison only, not execution/compatibility acceptance"
+    },
+    {
+      "maintenance_path": "src/security_engine/rules/bindings.py",
+      "preimage_sha256": "8390fa3b2ac9eb33b2c747a19e40d80214e7d96045e125fecc68f9b2baf4f914",
+      "parent_member": "security_engine/rules/bindings.py",
+      "parent_sha256": "91426b55df815a05d44e5f55f77baefb19bdce2735c27efa958696877354cf37",
+      "byte_equal": false,
+      "syntax_tree_equal_excluding_coordinates": true,
+      "meaning": "source comparison only, not execution/compatibility acceptance"
+    },
+    {
+      "maintenance_path": "src/security_engine/rules/evidence.py",
+      "preimage_sha256": "3414a90ebbfd5e43639fa3715db40fd25c348a7db3651d9264366cf1d6768096",
+      "parent_member": "security_engine/rules/evidence.py",
+      "parent_sha256": "019cbae7554a6e14a9513617706fb4690e9f715fcc01878d94373704759cc98b",
+      "byte_equal": false,
+      "syntax_tree_equal_excluding_coordinates": true,
+      "meaning": "source comparison only, not execution/compatibility acceptance"
+    },
+    {
+      "maintenance_path": "src/security_engine/rules/engine.py",
+      "preimage_sha256": "9478e4515036d29d3dc2943289ea4710a6fcd76b1c01c1b343b74825584fe9e6",
+      "parent_member": "security_engine/rules/engine.py",
+      "parent_sha256": "e336512be2e813b6bac27e8bbc8da72aaa3d0c5fe3a9840e7b2e4ce0d123ff7f",
+      "byte_equal": false,
+      "syntax_tree_equal_excluding_coordinates": true,
+      "meaning": "source comparison only, not execution/compatibility acceptance"
+    },
+    {
+      "maintenance_path": "src/security_engine/project/build.py",
+      "preimage_sha256": "75546aade05eea5fceb703e321ddd5c919e7ac1438ca746aa61254772bda35d2",
+      "parent_member": "security_engine/project/build.py",
+      "parent_sha256": "4f2f6f071e3336645f3d1c5ad2c6ecb9ee45ef8e37f5729f241796f540f51d9d",
+      "byte_equal": false,
+      "syntax_tree_equal_excluding_coordinates": true,
+      "meaning": "source comparison only, not execution/compatibility acceptance"
+    }
+  ]
+}

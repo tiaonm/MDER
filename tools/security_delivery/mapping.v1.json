@@ -1,0 +1,10 @@
+{
+  "schema": "security-verdict-mapping/v1",
+  "version": "v1",
+  "labels": {"finding":"发现","no_finding":"本方法未发现","inconclusive":"无法判定","not_run":"未执行"},
+  "d6": {"命中":"finding","未命中":"no_finding","无法判定":"inconclusive","未执行":"not_run"},
+  "d7": {"confirmed_in_lab":"finding","not_detected":"no_finding","inconclusive":"inconclusive","not_run":"not_run"},
+  "keep_raw_verdict_and_decision_basis": true,
+  "never_add_component_sample_advisory_or_request_counts": true,
+  "native_evaluation": false
+}

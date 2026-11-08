@@ -1,0 +1,763 @@
+{
+  "schema": "e-engine-author-increment/1",
+  "increment": "E0014-I3-conditional-relations",
+  "candidate_name": "e0014-i3",
+  "created_date": "2026-11-07",
+  "timezone": "Asia/Shanghai",
+  "immutable_after_handoff": true,
+  "working_root": "C:/Users/hegua/Documents/ChatGPT/测试",
+  "parent": {
+    "E0013_manifest_sha256": "6905742753bcf1d6539c2eee8ab6cff18517b2703bc2d939178a451542feaa3e",
+    "E0013_archive_sha256": "6ab4d73faf5f145d95279210d9a6c6ff92e7ea988eae0d90161221599727a36a",
+    "native_composition": {
+      "path": "runtime/security/native-engine/v1/compositions/d140-i3-r1/composition-manifest.json",
+      "bytes": 58991,
+      "sha256": "973e67478e66ca0c87d5416a0893264c157e46604608b973dc9cf557619ea69a"
+    }
+  },
+  "delta_only": true,
+  "production_count": 7,
+  "production_members_sha256": "f5caf04920d5c8df28135c026c934ef8e921d653754f1397c1d3931ab33fe01a",
+  "production_binding_schema": "e0014-production-member-binding/1",
+  "production_binding_serialization": "UTF-8 json.dumps(ensure_ascii=False,sort_keys=True,separators=(comma,colon),allow_nan=False); no BOM or final newline",
+  "members": [
+    {
+      "path": "src/security_engine/development/catalogue_i3.py",
+      "bytes": 12002,
+      "sha256": "dd031d1d0951b40bcd52ee2b7846de0718916e944a29944463768864745c36cb",
+      "role": "production",
+      "change": "modified",
+      "parent_sha256": "5828c74938c42f55c2956443e7955f293af3484e4c540a97fd1f6f3f76738681"
+    },
+    {
+      "path": "src/security_engine/rules/bindings.py",
+      "bytes": 39867,
+      "sha256": "ee2cdf8b4533867904292f5c0481d90ce90f9e5279171b29d7ec0bfa10546bda",
+      "role": "production",
+      "change": "modified",
+      "parent_sha256": "50ca16a3515f912fa19db662d222ef6302ce211ba4d126d9b360fe941f162abe"
+    },
+    {
+      "path": "src/security_engine/rules/commonjs.py",
+      "bytes": 12572,
+      "sha256": "1ec57058c0bef995223c6ae3ee307133ce1c10eadfec9c5634bfa02deaabe178",
+      "role": "production",
+      "change": "modified",
+      "parent_sha256": "90a318ee06074ed5ace6e2e47c94c2889844226bda671e47891e5da2e5ada6ec"
+    },
+    {
+      "path": "src/security_engine/rules/commonjs_objects.py",
+      "bytes": 15948,
+      "sha256": "70cd910b9b520656fcb37a67c309ba9071ed2a57cbce1311553b24652ac6e28f",
+      "role": "production",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "src/security_engine/rules/engine.py",
+      "bytes": 13961,
+      "sha256": "327f0c853d17ebf6e4ac072601a9e8f292f8c1d56241e87440bb4c432412f748",
+      "role": "production",
+      "change": "modified",
+      "parent_sha256": "50f44a272f1706bf2958ceb530a6b74103ed04a1ee658be53f38aebc71eec22b"
+    },
+    {
+      "path": "src/security_engine/rules/evidence.py",
+      "bytes": 22283,
+      "sha256": "f8a354dbc43ec2c26c8e2d4c9e99487b54176faad6f7f7f3bfa19218cadd27b2",
+      "role": "production",
+      "change": "modified",
+      "parent_sha256": "1dceaa4e0ca363825354f98c9037e6a61d3c5a75dffad6c418cd0ac8d0df42d1"
+    },
+    {
+      "path": "src/security_engine/rules/python_relations.py",
+      "bytes": 15456,
+      "sha256": "decf3dd14e108c54c96e77bf3f5420c4d29cc5330ce9f1cd2dca6bc87d3a2a29",
+      "role": "production",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/__init__.py",
+      "bytes": 87,
+      "sha256": "31b98eab285fd33edb4dcf888bea8c4ea7a7a831667b19cc74cab0bd0dbd120d",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/frozen_projection.py",
+      "bytes": 1912,
+      "sha256": "d227c6c9cd7c181000d88480352f31193890add35697928fc41bade54247368e",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/javascript/commonjs-cases.json",
+      "bytes": 2631,
+      "sha256": "17ef596540f4acfada2b3694d91cec97ecd1e4d60a62e75ddf99acb770105378",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/javascript/orm_closed/app.js",
+      "bytes": 346,
+      "sha256": "34451a1efd835de2ead70488807c0e6557ba7d211e77d49f70f0d7d7553aad7b",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/javascript/orm_closed/config.js",
+      "bytes": 266,
+      "sha256": "a3001396797c378d98254cabd1df76b01ef8b12cc76eb3ea57481fe536aa166a",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/javascript/orm_parameters/app.js",
+      "bytes": 343,
+      "sha256": "a6a50b03926a9d36ef7b0d2f6493bfe6d821119a63768eccad0bf2afcf47167e",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/javascript/orm_parameters/config.js",
+      "bytes": 266,
+      "sha256": "a3001396797c378d98254cabd1df76b01ef8b12cc76eb3ea57481fe536aa166a",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/javascript/orm_prefix_dynamic/app.js",
+      "bytes": 346,
+      "sha256": "34451a1efd835de2ead70488807c0e6557ba7d211e77d49f70f0d7d7553aad7b",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/javascript/orm_prefix_dynamic/config.js",
+      "bytes": 294,
+      "sha256": "7d2995136dc6338d9c44059dee6a5d7095062f8f3e5e6f0aa364e694a386f384",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/javascript/orm_prefix_escape/app.js",
+      "bytes": 346,
+      "sha256": "34451a1efd835de2ead70488807c0e6557ba7d211e77d49f70f0d7d7553aad7b",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/javascript/orm_prefix_escape/config.js",
+      "bytes": 287,
+      "sha256": "8618191424d1b128c36e778dbc91abae5be1a747f6d7f9acd837c36567a0dee7",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/javascript/orm_promise/app.js",
+      "bytes": 385,
+      "sha256": "9c8908da7586dfb4255c5b04fb5361718fadb899a834cdba86ec448f8681116e",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/javascript/orm_promise/config.js",
+      "bytes": 266,
+      "sha256": "a3001396797c378d98254cabd1df76b01ef8b12cc76eb3ea57481fe536aa166a",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/javascript/orm_unknown_branch/app.js",
+      "bytes": 346,
+      "sha256": "34451a1efd835de2ead70488807c0e6557ba7d211e77d49f70f0d7d7553aad7b",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/javascript/orm_unknown_branch/config.js",
+      "bytes": 235,
+      "sha256": "00bd04f404ea364435e5e266f4274a1dbf08114ac394183894f4061c0662a37e",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/javascript/router-cases.json",
+      "bytes": 5279,
+      "sha256": "daf3786978f050e98f5bb90b95b004bcb90839a38a023ab706572de534abcc89",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/javascript/router_chain_handlers.js",
+      "bytes": 356,
+      "sha256": "eedf74a2705f24239c76c04dd0cdcd326279de3d1d0120ff79f9578c831f0752",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/javascript/router_chain_middleware.js",
+      "bytes": 351,
+      "sha256": "86083759c6f0a28099914440383e63b6b7b342f2d6f183295e4275051af35f53",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/javascript/router_chain_register.js",
+      "bytes": 455,
+      "sha256": "4aa0cdb3dd1744330f2f7c5d9835210205384c60100e845d05b874637cbdb7db",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/javascript/router_command.js",
+      "bytes": 406,
+      "sha256": "8c0bb5b5e193c0aa36c31aeed40d2dc71188f47f3ff84b966be5e8483ef7fd02",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/javascript/router_command_constant.js",
+      "bytes": 325,
+      "sha256": "0d0911accd32150245213484e9186fcb496ac22d22add4667b7902b399c99062",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/javascript/router_computed_write.js",
+      "bytes": 403,
+      "sha256": "d14508cf4f7304538bfd7ce1792b243862c00a8047df1d19938388892b6c9b36",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/javascript/router_fake.js",
+      "bytes": 290,
+      "sha256": "91340e65bdec538783225f1f302223b4847c2c5283d4e30b066dfa15d941835f",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/javascript/router_member_replaced.js",
+      "bytes": 386,
+      "sha256": "d05ee347200a127fe9991416c83234eaac28286a4b4168226483ff899281c139",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/javascript/router_prototype_replaced.js",
+      "bytes": 406,
+      "sha256": "b2df7d1a50434e6c67298388bb4bb07d1bf36ec8495a84e1aac1992af5654f69",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/javascript/router_reassigned.js",
+      "bytes": 365,
+      "sha256": "9b6e69a380c324b85ed621949f0481e01c3fd2f81c17113f35c6f11f63481322",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/javascript/router_shadow.js",
+      "bytes": 419,
+      "sha256": "191912b3ad3f05968e3dbfb7c2538fcbf85dda238dc27a0dcde3364a437cc67a",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/javascript/router_sql.js",
+      "bytes": 441,
+      "sha256": "464e680afd0e3498757824ccb400e4ac4bbbab3bf81572deace62e0c19c3ecb6",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/javascript/router_sql_parameters.js",
+      "bytes": 411,
+      "sha256": "45dbee838b829a0ed1401b49bf6b3c6dd63e181db86202a16d89629890827d7e",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/javascript/router_unapproved_method.js",
+      "bytes": 348,
+      "sha256": "cfd4745c849f88187e82043b6ff5b270aff1440a4ac69bf92249a050eb03e8a6",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/javascript/router_unregistered.js",
+      "bytes": 320,
+      "sha256": "d03135f31ba604a794294fa9aaba7261df5279fa1e6760630fb7580581640d6c",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/python/conditional_query.py",
+      "bytes": 723,
+      "sha256": "13a162c01718fa5b58078a8b3eb194c7df6eccae3f83edee546ae603d46bcad2",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/python/dynamic_wrapper.py",
+      "bytes": 351,
+      "sha256": "66de761c7a7253b61c577a9a07163bb3e61c49328d5ed6bdbf8740f8358601a9",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/python/fixed_query.py",
+      "bytes": 643,
+      "sha256": "dc40e15fbe3509e2e373178a499d56918a54251adc51ea8c08fb63cffd4e34de",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/python/lambda_overwrite.py",
+      "bytes": 370,
+      "sha256": "bc9cba194fb8ea5cd4cbd639b60c2854551e86aff414ec6fc7798f137ec93730",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/python/lambda_shadow.py",
+      "bytes": 318,
+      "sha256": "a177f6ecce1608734f3eb4ac56b70bfce1a20cda29dce6cf98cb1164a8d10f62",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/python/mixed_cursor.py",
+      "bytes": 477,
+      "sha256": "63a07e6ba5454bd73cb1dede5f3360e982f29335d4811e98907692b1d83d4f44",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/python/mixed_driver.py",
+      "bytes": 427,
+      "sha256": "9aa5b706ce1bc8d92e9cbc80d9061b745a32cf338026fe32d16c70a4d3e5a09f",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/python/python-cases.json",
+      "bytes": 2635,
+      "sha256": "290e5faf88545dda4307725337f20063e0718cfaf2bf8bac37ed7e6df9353dba",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/materials/python/unbound_try.py",
+      "bytes": 498,
+      "sha256": "1f54e1b701559b4633355d2595b8488c77b1018dec1c7272f0dbff20ff2bc1e7",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/native-expectation-notes.json",
+      "bytes": 417,
+      "sha256": "b77065a6c81c8ff522ad2c2fce01621e625bef6bf6313a05f6472c8349278ad6",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/native-materials.json",
+      "bytes": 36864,
+      "sha256": "36648a5731b044471346c1e8abb5f9ec898bb27543ae2cc42480d80ac87bb0d0",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/prepare_native_materials.py",
+      "bytes": 3384,
+      "sha256": "1d9cbc615b627a0b59d803dcb166f48d47d3be4f7b08b1f6db07da063adca012",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/run_author.py",
+      "bytes": 3277,
+      "sha256": "a588c091b8c19461be3e824380e12b9efbf3b211766ad072ccdf6b916f358045",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/test_commonjs_relations.py",
+      "bytes": 17452,
+      "sha256": "23aae655249fd69c15fa55ca5509424ba1521c30689f43246df75cece316a235",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/test_development_pack.py",
+      "bytes": 2310,
+      "sha256": "c67d366480c1d113d428983295f585a78942593e6e612127fe5d05835c904299",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/test_material_manifest.py",
+      "bytes": 2624,
+      "sha256": "df1ffe6c40b91eb8863517a706a623ab39074672245b5f0dd046d816516ba1ce",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/test_module_metadata.py",
+      "bytes": 3055,
+      "sha256": "a1e71e911dd298f74e3be51a7841aeef64c55aa3c7bd4f38b625f9d4680b1508",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/test_python_guards.py",
+      "bytes": 2541,
+      "sha256": "419f5679155be16eb24cf1478bdfb05ad15d90383cff80d44a86abdd66e30dc3",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/test_python_relations.py",
+      "bytes": 15890,
+      "sha256": "a10efda9212c380fd25922ff274e8cd0e90caa83772f6ed429f4350aa23025c5",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/e0014_semantics/test_router_relations.py",
+      "bytes": 21010,
+      "sha256": "ea641283dbe94a4ddfa1e48212541200337acdb9392d3d4ed275ff9eaed63dba",
+      "role": "author_verification",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "交付文档/引擎窗口/E0014_通用语义修订/model_pack.json",
+      "bytes": 28058,
+      "sha256": "574a2046f577e214c8b727429f6c9193972719fa663019b24368b0663d36210c",
+      "role": "handoff",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "交付文档/引擎窗口/E0014_通用语义修订/native-expectation-notes.json",
+      "bytes": 417,
+      "sha256": "b77065a6c81c8ff522ad2c2fce01621e625bef6bf6313a05f6472c8349278ad6",
+      "role": "handoff",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "交付文档/引擎窗口/E0014_通用语义修订/native-materials.json",
+      "bytes": 36864,
+      "sha256": "36648a5731b044471346c1e8abb5f9ec898bb27543ae2cc42480d80ac87bb0d0",
+      "role": "handoff",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "交付文档/引擎窗口/E0014_通用语义修订/rule_pack.json",
+      "bytes": 2402,
+      "sha256": "dc69acfee1bf41ea4e04f44369f7d311f5e06d328b60b2bf9d406d1b681eb74c",
+      "role": "handoff",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "交付文档/引擎窗口/E0014_通用语义修订/交付说明.md",
+      "bytes": 4754,
+      "sha256": "d816d4667d22ea96891510fe499d7a7a1e84694038c4f9a2fa99dd2345c03310",
+      "role": "handoff",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0014_通用语义修订/baseline.json",
+      "bytes": 21868,
+      "sha256": "37bf04a6f0e4984e4248b04cf597524ac6617f661059fd7c4a7e68c3591a1232",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0014_通用语义修订/run-author-01.json",
+      "bytes": 1613,
+      "sha256": "365999258d06d7f03cd3c7295f2c2d5136241544e29629efcb81d1b6877a376a",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0014_通用语义修订/run-author-02.json",
+      "bytes": 1613,
+      "sha256": "dbeacd1828c339a6ef7b2f2f790cf480f5e3ebbe27e9f7df0465f81b03b2ac1c",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0014_通用语义修订/run-author-03.json",
+      "bytes": 1613,
+      "sha256": "e5298b56f4d1491ef5a250060ca715c28c2a3a3916876ca7c38bd4612c5d072a",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0014_通用语义修订/run-author-04.json",
+      "bytes": 1613,
+      "sha256": "bab90b81ac71fba9b973b2374026f3d50814ed4f01998dc9d4cb391c97dc3a53",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0014_通用语义修订/run-parent-01.json",
+      "bytes": 2081,
+      "sha256": "fb782ec591b887ecc3e3f7ba0131ce1d2bafa56a6407195e2a278bd3e12a73c6",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0014_通用语义修订/unit-author-01.log",
+      "bytes": 14172,
+      "sha256": "ed3312a09cf8bec42a357ec906e5681b70e18dd1fe36c15b5baf5a2cfbe74687",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0014_通用语义修订/unit-author-02.log",
+      "bytes": 17970,
+      "sha256": "1a6b1c998cda29ae61053954f8fa4f363af3fceff250815e34a9e6fde705dc0e",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0014_通用语义修订/unit-author-03.log",
+      "bytes": 17154,
+      "sha256": "2d004928b3fa0ea0997de2c3e64315a7ec613e294ed236954d92d8853a397a66",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0014_通用语义修订/unit-author-04.log",
+      "bytes": 17399,
+      "sha256": "162784adc4ebf51bb4e5a826d0ad22d498ac20396a3ec071ad2d94b132e6c231",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0014_通用语义修订/unit-parent-01.log",
+      "bytes": 3016,
+      "sha256": "40d4566b28c133565d28ec4c13c09b355a051e76843155063b39cbe90347f8ab",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0014_通用语义修订/任务卡.md",
+      "bytes": 1754,
+      "sha256": "ed5b511e9fd18aea8baaf68c35fc8afab17e25962010bb03370459a74c18a93c",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0014_通用语义修订/准确源码轻量验证-author-01.json",
+      "bytes": 22923,
+      "sha256": "6ea2cbe3b0794a5e60d6dbefd02f07f7e1dc9e097a33ad9b374dd57aa27f698c",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0014_通用语义修订/准确源码轻量验证-author-02.json",
+      "bytes": 23550,
+      "sha256": "781b325bbe139c2f75c6a18d449b3681b5f5644140b2926e90bbfbe1a124790d",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0014_通用语义修订/准确源码轻量验证-author-03.json",
+      "bytes": 22923,
+      "sha256": "7862a2870599adda0237293542d46f900adbdd6badd4e9c1dbbd32bc433ecce2",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0014_通用语义修订/准确源码轻量验证-author-04.json",
+      "bytes": 22923,
+      "sha256": "25e80a7520fa9b683b5d62a0409c1d04273993ce5d0299f5d15d6ed36cd65c78",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0014_通用语义修订/准确源码轻量验证-parent-01.json",
+      "bytes": 22326,
+      "sha256": "5fac68cf563f522f2b75629c4c8883ab879068eb6e57cb5885938efb6c889dfd",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0014_通用语义修订/准确父件源码差异.patch",
+      "bytes": 58423,
+      "sha256": "ef75d640f18a15e037bdacbd7cccc6812ea63aa924d2c09b338c604d6c3a6b7e",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0014_通用语义修订/包与材料摘要.json",
+      "bytes": 964,
+      "sha256": "0ff4d9bd666c954d347259c707b0066bbec6aeea06c2a029c034cf8bc912e22b",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0014_通用语义修订/封存增量.py",
+      "bytes": 9529,
+      "sha256": "6bee7827e4de655bc1256ec3f6f5f351ec270232ad4972dd1f1a0234072617f3",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0014_通用语义修订/根因与CR.md",
+      "bytes": 5485,
+      "sha256": "5167adf1d02b4f0db44c720eb5d962f80da087e8318d97cfab6685910e8de6f1",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    }
+  ],
+  "archive": {
+    "path": "交付文档/引擎窗口/E0014_通用语义修订/source.zip",
+    "bytes": 183605,
+    "sha256": "4f34bf6896cc9cf4b043628d81386bdee7eab723fadbb2e3633455bbd49622cd"
+  },
+  "explicit_pack": {
+    "identity": "e-development-mechanisms/0.2.2-rc1",
+    "rules": 4,
+    "models": 55,
+    "rule_canonical_sha256": "2d56fcf8ff661f1427fdb2b5175066a7bc0c33d00a818bab5faa6975faea2cce",
+    "model_canonical_sha256": "e414267c382a571ac8fe26948f4ed5015e567caa817fa912a8040300bafcd97d",
+    "rule_document": {
+      "path": "交付文档/引擎窗口/E0014_通用语义修订/rule_pack.json",
+      "bytes": 2402,
+      "sha256": "dc69acfee1bf41ea4e04f44369f7d311f5e06d328b60b2bf9d406d1b681eb74c"
+    },
+    "model_document": {
+      "path": "交付文档/引擎窗口/E0014_通用语义修订/model_pack.json",
+      "bytes": 28058,
+      "sha256": "574a2046f577e214c8b727429f6c9193972719fa663019b24368b0663d36210c"
+    },
+    "engine_stage_unchanged": "0.2.0-rc1"
+  },
+  "native_materials": {
+    "path": "交付文档/引擎窗口/E0014_通用语义修订/native-materials.json",
+    "bytes": 36864,
+    "sha256": "36648a5731b044471346c1e8abb5f9ec898bb27543ae2cc42480d80ac87bb0d0"
+  },
+  "validation": {
+    "new": {
+      "run": 84,
+      "passed": 84,
+      "failures": 0,
+      "errors": 0
+    },
+    "legacy_reexecuted": false,
+    "compatibility_claim": false,
+    "log": {
+      "path": "实施记录/引擎窗口/E0014_通用语义修订/unit-author-04.log",
+      "bytes": 17399,
+      "sha256": "162784adc4ebf51bb4e5a826d0ad22d498ac20396a3ec071ad2d94b132e6c231"
+    },
+    "source_map": {
+      "path": "实施记录/引擎窗口/E0014_通用语义修订/准确源码轻量验证-author-04.json",
+      "bytes": 22923,
+      "sha256": "25e80a7520fa9b683b5d62a0409c1d04273993ce5d0299f5d15d6ed36cd65c78"
+    },
+    "source_lower_runs": 0,
+    "native_runs": 0,
+    "target_runs": 0,
+    "product_ai_calls": 0,
+    "host_python": "3.12.3 (tags/v3.12.3:f6650f9, Apr  9 2024, 14:05:25) [MSC v.1938 64 bit (AMD64)]"
+  },
+  "public_cr": [],
+  "semantic_decisions": [
+    {
+      "id": "CR-E0014-01",
+      "state": "M_approved_conditional_DBAPI_with_gaps"
+    },
+    {
+      "id": "CR-E0014-02",
+      "state": "real_C_dynamic_prefix_unresolved_preserve_gap"
+    }
+  ],
+  "native_acceptance_owner": "M",
+  "handoff_note": "84 author checks only; real three targets/native not executed; actual C prefix remains unresolved; do not proceed blindly to full regression"
+}

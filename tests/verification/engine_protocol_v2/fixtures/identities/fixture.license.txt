@@ -1,0 +1,1 @@
+Synthetic protocol fixture.license identity; NOT executable/acceptance authority.

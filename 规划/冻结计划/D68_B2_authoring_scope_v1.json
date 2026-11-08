@@ -1,0 +1,317 @@
+{
+  "author_file_count": 41,
+  "author_files": [
+    {
+      "currently_exists": false,
+      "group": "package",
+      "id": "P01",
+      "operation_if_separately_approved": "add_only",
+      "path": "engine_protocol/semantic/__init__.py"
+    },
+    {
+      "currently_exists": false,
+      "group": "package",
+      "id": "P02",
+      "operation_if_separately_approved": "add_only",
+      "path": "engine_protocol/semantic/versions.py"
+    },
+    {
+      "currently_exists": false,
+      "group": "package",
+      "id": "P03",
+      "operation_if_separately_approved": "add_only",
+      "path": "engine_protocol/semantic/errors.py"
+    },
+    {
+      "currently_exists": false,
+      "group": "package",
+      "id": "P04",
+      "operation_if_separately_approved": "add_only",
+      "path": "engine_protocol/semantic/records.py"
+    },
+    {
+      "currently_exists": false,
+      "group": "package",
+      "id": "P05",
+      "operation_if_separately_approved": "add_only",
+      "path": "engine_protocol/semantic/schema_registry.py"
+    },
+    {
+      "currently_exists": false,
+      "group": "package",
+      "id": "P06",
+      "operation_if_separately_approved": "add_only",
+      "path": "engine_protocol/semantic/references.py"
+    },
+    {
+      "currently_exists": false,
+      "group": "package",
+      "id": "P07",
+      "operation_if_separately_approved": "add_only",
+      "path": "engine_protocol/semantic/admission.py"
+    },
+    {
+      "currently_exists": false,
+      "group": "package",
+      "id": "P08",
+      "operation_if_separately_approved": "add_only",
+      "path": "engine_protocol/semantic/manifests.py"
+    },
+    {
+      "currently_exists": false,
+      "group": "package",
+      "id": "P09",
+      "operation_if_separately_approved": "add_only",
+      "path": "engine_protocol/semantic/models.py"
+    },
+    {
+      "currently_exists": false,
+      "group": "package",
+      "id": "P10",
+      "operation_if_separately_approved": "add_only",
+      "path": "engine_protocol/semantic/artifacts.py"
+    },
+    {
+      "currently_exists": false,
+      "group": "package",
+      "id": "P11",
+      "operation_if_separately_approved": "add_only",
+      "path": "engine_protocol/semantic/coverage.py"
+    },
+    {
+      "currently_exists": false,
+      "group": "package",
+      "id": "P12",
+      "operation_if_separately_approved": "add_only",
+      "path": "engine_protocol/semantic/evidence.py"
+    },
+    {
+      "currently_exists": false,
+      "group": "package",
+      "id": "P13",
+      "operation_if_separately_approved": "add_only",
+      "path": "engine_protocol/semantic/events.py"
+    },
+    {
+      "currently_exists": false,
+      "group": "package",
+      "id": "P14",
+      "operation_if_separately_approved": "add_only",
+      "path": "engine_protocol/semantic/cancellation.py"
+    },
+    {
+      "currently_exists": false,
+      "group": "package",
+      "id": "P15",
+      "operation_if_separately_approved": "add_only",
+      "path": "engine_protocol/semantic/legacy_b1.py"
+    },
+    {
+      "currently_exists": false,
+      "group": "package",
+      "id": "P16",
+      "operation_if_separately_approved": "add_only",
+      "path": "engine_protocol/semantic/README.md"
+    },
+    {
+      "currently_exists": false,
+      "group": "package",
+      "id": "P17",
+      "operation_if_separately_approved": "add_only",
+      "path": "engine_protocol/semantic/schemas/definitions.json"
+    },
+    {
+      "currently_exists": false,
+      "group": "package",
+      "id": "P18",
+      "operation_if_separately_approved": "add_only",
+      "path": "engine_protocol/semantic/schemas/index.json"
+    },
+    {
+      "currently_exists": false,
+      "group": "package",
+      "id": "P19",
+      "operation_if_separately_approved": "add_only",
+      "path": "engine_protocol/semantic/schemas/README.md"
+    },
+    {
+      "currently_exists": false,
+      "group": "verification",
+      "id": "T01",
+      "operation_if_separately_approved": "add_only",
+      "path": "verification/semantic_protocol_v1/__init__.py"
+    },
+    {
+      "currently_exists": false,
+      "group": "verification",
+      "id": "T02",
+      "operation_if_separately_approved": "add_only",
+      "path": "verification/semantic_protocol_v1/support.py"
+    },
+    {
+      "currently_exists": false,
+      "group": "verification",
+      "id": "T03",
+      "operation_if_separately_approved": "add_only",
+      "path": "verification/semantic_protocol_v1/test_identity.py"
+    },
+    {
+      "currently_exists": false,
+      "group": "verification",
+      "id": "T04",
+      "operation_if_separately_approved": "add_only",
+      "path": "verification/semantic_protocol_v1/test_admission.py"
+    },
+    {
+      "currently_exists": false,
+      "group": "verification",
+      "id": "T05",
+      "operation_if_separately_approved": "add_only",
+      "path": "verification/semantic_protocol_v1/test_references.py"
+    },
+    {
+      "currently_exists": false,
+      "group": "verification",
+      "id": "T06",
+      "operation_if_separately_approved": "add_only",
+      "path": "verification/semantic_protocol_v1/test_models.py"
+    },
+    {
+      "currently_exists": false,
+      "group": "verification",
+      "id": "T07",
+      "operation_if_separately_approved": "add_only",
+      "path": "verification/semantic_protocol_v1/test_artifacts.py"
+    },
+    {
+      "currently_exists": false,
+      "group": "verification",
+      "id": "T08",
+      "operation_if_separately_approved": "add_only",
+      "path": "verification/semantic_protocol_v1/test_evidence.py"
+    },
+    {
+      "currently_exists": false,
+      "group": "verification",
+      "id": "T09",
+      "operation_if_separately_approved": "add_only",
+      "path": "verification/semantic_protocol_v1/test_coverage.py"
+    },
+    {
+      "currently_exists": false,
+      "group": "verification",
+      "id": "T10",
+      "operation_if_separately_approved": "add_only",
+      "path": "verification/semantic_protocol_v1/test_events.py"
+    },
+    {
+      "currently_exists": false,
+      "group": "verification",
+      "id": "T11",
+      "operation_if_separately_approved": "add_only",
+      "path": "verification/semantic_protocol_v1/test_cancellation.py"
+    },
+    {
+      "currently_exists": false,
+      "group": "verification",
+      "id": "T12",
+      "operation_if_separately_approved": "add_only",
+      "path": "verification/semantic_protocol_v1/test_legacy.py"
+    },
+    {
+      "currently_exists": false,
+      "group": "verification",
+      "id": "T13",
+      "operation_if_separately_approved": "add_only",
+      "path": "verification/semantic_protocol_v1/test_bytes.py"
+    },
+    {
+      "currently_exists": false,
+      "group": "verification",
+      "id": "T14",
+      "operation_if_separately_approved": "add_only",
+      "path": "verification/semantic_protocol_v1/test_no_side_effects.py"
+    },
+    {
+      "currently_exists": false,
+      "group": "fixtures",
+      "id": "F01",
+      "operation_if_separately_approved": "add_only",
+      "path": "verification/semantic_protocol_v1/fixtures/wire-positive.jsonl"
+    },
+    {
+      "currently_exists": false,
+      "group": "fixtures",
+      "id": "F02",
+      "operation_if_separately_approved": "add_only",
+      "path": "verification/semantic_protocol_v1/fixtures/wire-negative.bin"
+    },
+    {
+      "currently_exists": false,
+      "group": "fixtures",
+      "id": "F03",
+      "operation_if_separately_approved": "add_only",
+      "path": "verification/semantic_protocol_v1/fixtures/vectors.json"
+    },
+    {
+      "currently_exists": false,
+      "group": "fixtures",
+      "id": "F04",
+      "operation_if_separately_approved": "add_only",
+      "path": "verification/semantic_protocol_v1/fixtures/benign_sources.json"
+    },
+    {
+      "currently_exists": false,
+      "group": "fixtures",
+      "id": "F05",
+      "operation_if_separately_approved": "add_only",
+      "path": "verification/semantic_protocol_v1/fixtures/README.md"
+    },
+    {
+      "currently_exists": false,
+      "group": "handoff",
+      "id": "G01",
+      "operation_if_separately_approved": "add_only",
+      "path": "实施记录/D69_B2公共语义包实现任务卡.md"
+    },
+    {
+      "currently_exists": false,
+      "group": "handoff",
+      "id": "G02",
+      "operation_if_separately_approved": "add_only",
+      "path": "实施记录/D69_B2实现与实际摘要.md"
+    },
+    {
+      "currently_exists": false,
+      "group": "handoff",
+      "id": "G03",
+      "operation_if_separately_approved": "add_only",
+      "path": "交付文档/D69_B2公共包交接.md"
+    }
+  ],
+  "case_plan": {
+    "bytes": 29672,
+    "path": "规划/冻结计划/D68_B2_case_plan_v1.json",
+    "sha256": "e4651334d4dffbd4dafe8054ef39b8cd9512120d563d14cbba8b26c04d565605"
+  },
+  "effective_authoring_permission": false,
+  "future_baseline": "B2-D68/1",
+  "future_component_version": "engine_protocol.semantic/0.1.0-rc1",
+  "future_exit": "all 41 actual identities, accurate schema catalog/APIs/error/byte fixture identities and author handoff; still no execution; then user separately approves pure engineering acceptance",
+  "future_protocol_version": "1.1.0-rc1",
+  "must_stop_if_any_target_exists_or_requires_out_of_scope_input": true,
+  "not_allowed": [
+    "modify B1/E1/E0004/D60/D66 or old results",
+    "author E2B boundary/artifacts/worker/T08",
+    "write runtime supervisor or DB/platform/AI/learning/rule release",
+    "install/build/import/AST/compile/self-check/test discovery/execution",
+    "Docker/WSL/services/models",
+    "global registry monkey patch/dict fallback/index job shell",
+    "history delete/migrate/reset/prune or Git/chat/subagent operations"
+  ],
+  "old_b1_18_and_root_exports_schema_registry_versions_read_only": true,
+  "schema": "d68-b2-future-author-scope/1",
+  "scope_does_not_grant_execution": true,
+  "target_actual_package_or_schema_index_SHA256": null,
+  "test_methods_to_author": 96
+}

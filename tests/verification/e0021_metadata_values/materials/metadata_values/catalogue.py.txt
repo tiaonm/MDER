@@ -1,0 +1,2 @@
+"""原创静态索引入口，不执行资料。"""
+label = "Printed reading catalogue"

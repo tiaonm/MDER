@@ -1,0 +1,47 @@
+"""原创HTTP、独立存储字段与条目装配，仅供静态作者分析。"""
+import folio
+import folio.entries
+import sqlite3
+import xml.etree.ElementTree as bookXml
+from http.cookies import SimpleCookie
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.parse import urlparse, parse_qs
+
+
+class FolioServer(HTTPServer):
+    def __init__(current, address, handler):
+        super().__init__(address, handler)
+        current.storage = sqlite3.connect(":memory:")
+
+
+class FolioBoard:
+    entries = []
+    for row in bookXml.parse("settings/folio.xml").findall("attack"):
+        selected = getattr(folio.entries, row.findtext("class"))()
+        entries.append(selected)
+
+    def __init__(current, envelope):
+        current.envelope = envelope
+
+    def render(current):
+        content = "Printed folio"
+        for entry in current.entries:
+            content = entry.execute(current.envelope)
+        return content
+
+
+class FolioHandler(BaseHTTPRequestHandler):
+    level = 3
+
+    def __init__(current, request, address, server):
+        current.cookie = SimpleCookie()
+        super().__init__(request, address, server)
+
+    def do_GET(current):
+        parsed = urlparse(current.path)
+        current.params = parse_qs(parsed.query)
+        current.cookie.load(current.headers.get("Cookie", "EDITION=Printed"))
+        return FolioBoard(current).render()
+
+
+server = FolioServer(("localhost", 0), FolioHandler)

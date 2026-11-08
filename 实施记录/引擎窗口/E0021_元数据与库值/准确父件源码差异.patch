@@ -1,0 +1,901 @@
+--- E20/security_engine/rules/constructor_metadata.py
++++ engine_revisions/e0021_metadata_values_rc1/security_engine/rules/constructor_metadata.py
+@@ -0,0 +1,362 @@
++"""普通元数据构造器的受限类型解释；不执行构造器、super、format或库函数。"""
++from dataclasses import dataclass
++from string import Formatter
++import math
++
++from .library_capabilities import LibraryCapabilities, quote_plus_shape
++
++
++SCALARS = frozenset(('str', 'null', 'bool', 'int', 'float'))
++
++
++@dataclass(frozen=True)
++class ConstructorFields:
++    fields: tuple
++    constructors: tuple
++
++
++class ConstructorMetadata:
++    """只解释明确普通继承链和有限纯语法；任何不透明步骤使整条构造保证失效。"""
++    def __init__(self, bindings, slots):
++        self.b, self.h, self.slots = bindings, bindings.python_http, slots
++        self.capabilities = LibraryCapabilities(bindings)
++        self.cache = {}
++
++    @staticmethod
++    def _literal(expression):
++        if expression.kind != 'literal' or not expression.atom:
++            return None
++        kind, value = expression.atom
++        valid = ((kind == 'str' and type(value) is str and len(value) <= 4096)
++                 or (kind == 'int' and type(value) is int and value.bit_length() <= 4096)
++                 or (kind == 'float' and type(value) is float and math.isfinite(value))
++                 or (kind == 'bool' and type(value) is bool) or (kind == 'null' and value is None))
++        return frozenset((kind,)) if valid else None
++
++    def _parent(self, identity):
++        cls = self.h.classes.get(identity)
++        if (cls is None or not cls.plain_instance or (identity, '*') in self.h.blocked_fields
++                or (identity, '__init__') in self.h.blocked_fields):
++            return False
++        declared_init = dict(cls.methods).get('__init__')
++        if declared_init is not None:
++            declaration = self.b.functions.get(declared_init)
++            if declaration is None or any(parameter.default is not None and self._literal(parameter.default) is None
++                                          for parameter in declaration.parameters):
++                # 默认表达式在函数定义期已经求值；即使本次显式供参或子类不走这个
++                # 基类__init__，也不能跳过opaque()/可变容器默认的未知效果。
++                return False
++        base = self.h.bases.get(identity)
++        if base is None:
++            return None
++        parent = self.h.class_of(base, self.b.functions[cls.owner])
++        if parent in self.h.classes:
++            return parent
++        # object仅可作为确实未遮蔽的零状态根；未知第三方基类不获得透明MRO。
++        owner = self.b.functions[cls.owner]
++        if base.kind == 'name' and base.name == 'object' and self.b.resolver.cell(owner.id, 'object').startswith('external#'):
++            return None
++        return False
++
++    def _bind(self, fn, positional, keywords):
++        if not fn.parameters or fn.parameters[0].kind not in ('positional', 'positional_only'):
++            return None
++        if any(parameter.default is not None and self._literal(parameter.default) is None
++               for parameter in fn.parameters):
++            return None  # 所有默认均受定义期纯度门保护，不仅检查本次恰好未供的槽。
++        values, packs, used, cursor = {}, {}, set(), 0
++        positional = tuple(positional)
++        kwargs_parameter = None
++        for parameter in fn.parameters[1:]:
++            self.b.budget.poll()
++            if parameter.kind == 'vararg':
++                packs[parameter.name] = ('*', positional[cursor:]); cursor = len(positional)
++                continue
++            if parameter.kind == 'kwarg':
++                if kwargs_parameter is not None:
++                    return None
++                kwargs_parameter = parameter.name
++                continue
++            if parameter.kind not in ('positional', 'positional_only', 'keyword_only'):
++                return None
++            if parameter.kind != 'keyword_only' and cursor < len(positional):
++                if parameter.name in keywords:
++                    return None
++                kinds = positional[cursor]; cursor += 1
++            elif parameter.kind != 'positional_only' and parameter.name in keywords:
++                kinds = keywords[parameter.name]; used.add(parameter.name)
++            elif parameter.default is not None:
++                kinds = self._literal(parameter.default)
++            else:
++                return None
++            if not kinds or not kinds <= SCALARS:
++                return None
++            values[parameter.name] = kinds
++        if cursor != len(positional):
++            return None
++        leftovers = {name: kinds for name, kinds in keywords.items() if name not in used}
++        if kwargs_parameter is None and leftovers:
++            return None
++        if kwargs_parameter is not None:
++            packs[kwargs_parameter] = ('**', leftovers)
++        return values, packs
++
++    def _format(self, expression, fn, values, fields, receiver, depth):
++        callee = expression.args[0]
++        if (callee.kind != 'field' or callee.name != 'format' or len(callee.args) != 1
++                or self._literal(callee.args[0]) != frozenset(('str',))):
++            return None
++        template = callee.args[0].atom[1]
++        args = expression.args[1:]
++        labels = expression.labels or ('',) * len(args)
++        if len(args) > 128 or len(labels) != len(args) or any(label in ('*', '**') for label in labels):
++            return None
++        # 未使用的实参仍先求值；不能借format没有引用它来跳过未知调用/副作用。
++        kinds = [self._expression(arg, fn, values, fields, receiver, depth + 1) for arg in args]
++        if any(kind is None or not kind <= SCALARS for kind in kinds):
++            return None
++        named = [name for name in labels if name]
++        if len(named) != len(set(named)):
++            return None
++        positions = [index for index, name in enumerate(labels) if not name]
++        keyed = {name: index for index, name in enumerate(labels) if name}
++        auto, used_auto, used_numeric = 0, False, False
++        try:
++            for _text, name, spec, conversion in Formatter().parse(template):
++                self.b.budget.poll()
++                if name is None:
++                    continue
++                if spec or conversion or any(char in name for char in '.[]'):
++                    return None
++                if name == '':
++                    used_auto = True
++                    if auto >= len(positions):
++                        return None
++                    auto += 1
++                elif name.isascii() and name.isdecimal():
++                    used_numeric = True
++                    if len(name) > 8 or int(name) >= len(positions):
++                        return None
++                elif not name.isidentifier() or name not in keyed:
++                    return None
++                if used_auto and used_numeric:
++                    return None
++        except ValueError:
++            return None
++        return frozenset(('str',))
++
++    def _expression(self, expression, fn, values, fields, receiver, depth=0):
++        self.b.budget.poll(depth=depth)
++        if depth > 24:
++            return None
++        literal = self._literal(expression)
++        if literal is not None:
++            return literal
++        if expression.kind == 'name':
++            return values.get(expression.name)
++        if expression.kind == 'field' and expression.name and len(expression.args) == 1:
++            root = expression.args[0]
++            if root.kind == 'name' and root.name == receiver:
++                return fields.get(expression.name)
++            if self.b.qualify(expression, fn) == 'os.name' and self.capabilities.intact('os.name'):
++                return frozenset(('str',))
++            return None
++        if expression.kind == 'conditional' and len(expression.args) == 3:
++            condition, left, right = expression.args
++            test = self._expression(condition, fn, values, fields, receiver, depth + 1)
++            if not test or not test <= SCALARS:
++                return None
++            if condition.kind == 'literal' and condition.atom:
++                chosen = left if bool(condition.atom[1]) else right
++                return self._expression(chosen, fn, values, fields, receiver, depth + 1)
++            a = self._expression(left, fn, values, fields, receiver, depth + 1)
++            b = self._expression(right, fn, values, fields, receiver, depth + 1)
++            return a | b if a is not None and b is not None else None
++        if expression.kind in ('binary', 'compare_chain'):
++            args = [self._expression(arg, fn, values, fields, receiver, depth + 1) for arg in expression.args]
++            if any(arg is None for arg in args):
++                return None
++            if expression.kind == 'binary' and expression.name in ('Add', '+') and len(args) == 2:
++                return frozenset(('str',)) if args[0] == args[1] == frozenset(('str',)) else None
++            operators = expression.labels if expression.kind == 'compare_chain' else (expression.name,)
++            if len(operators) != len(args) - 1:
++                return None
++            for operator, a, b in zip(operators, args, args[1:]):
++                if operator in ('Eq', 'NotEq', 'Is', 'IsNot') and a <= SCALARS and b <= SCALARS:
++                    continue
++                if operator in ('Lt', 'LtE', 'Gt', 'GtE') and (a | b <= {'int', 'float', 'bool'} or a == b == {'str'}):
++                    continue
++                return None
++            return frozenset(('bool',))
++        if expression.kind == 'call' and expression.args:
++            formatted = self._format(expression, fn, values, fields, receiver, depth + 1)
++            if formatted is not None:
++                return formatted
++            shape = quote_plus_shape(self.b, expression, fn, capabilities=self.capabilities)
++            if shape is None:
++                return None
++            text = self._expression(shape.text, fn, values, fields, receiver, depth + 1)
++            if text != frozenset(('str',)):
++                return None
++            for option in (shape.safe, shape.encoding, shape.errors):
++                if option is not None and self._literal(option) != frozenset(('str',)):
++                    return None
++            return frozenset(('str',))
++        return None
++
++    def _forward(self, expression, fn, packs, values):
++        """只认真实零参builtin super的__init__；*和**须是未改写的准确pack。"""
++        if expression.kind != 'call' or not expression.args:
++            return None
++        callee = expression.args[0]
++        if callee.kind != 'field' or callee.name != '__init__' or len(callee.args) != 1:
++            return None
++        super_call = callee.args[0]
++        if (super_call.kind != 'call' or len(super_call.args) != 1 or super_call.labels
++                or super_call.args[0].kind != 'name' or super_call.args[0].name != 'super'
++                or not self.b.resolver.cell(fn.id, 'super').startswith('external#')):
++            return None
++        args, labels = expression.args[1:], expression.labels or ('',) * (len(expression.args) - 1)
++        if len(args) != len(labels):
++            return None
++        positional, keywords, used = [], {}, set()
++        for argument, label in zip(args, labels):
++            self.b.budget.poll()
++            if label not in ('*', '**'):
++                kinds = values.get(argument.name) if argument.kind == 'name' else self._literal(argument)
++                if kinds is None:
++                    return None
++                if not label:
++                    positional.append(kinds)
++                elif label in keywords:
++                    return None
++                else:
++                    keywords[label] = kinds
++                continue
++            # 原native call的展开实参是裸pack Expr，不能把独立spread包装误当同一协议。
++            if argument.kind != 'name' or argument.name in used:
++                return None
++            used.add(argument.name)
++            packed = packs.get(argument.name)
++            if packed is None or packed[0] != label:
++                return None
++            if label == '*':
++                positional.extend(packed[1])
++            else:
++                if set(keywords) & set(packed[1]):
++                    return None
++                keywords.update(packed[1])
++        # 透明转发不能漏掉含实际值的pack，也不能复制它；空pack允许未转发。
++        if any(name not in used and packed[1] for name, packed in packs.items()):
++            return None
++        return tuple(positional), keywords
++
++    def _initialize(self, identity, positional, keywords, seen=()):
++        self.b.budget.poll(depth=len(seen))
++        if identity in seen or len(seen) >= 16:
++            return None
++        key = (identity, tuple(positional), tuple(sorted(keywords.items())))
++        if key in self.cache:
++            return self.cache[key]
++        parent = self._parent(identity)
++        if parent is False:
++            return None
++        cls = self.h.classes[identity]
++        own_init = dict(cls.methods).get('__init__')
++        if own_init is None:
++            if any(getattr(node, 'name', None) == '__init__' for node in cls.syntax.body):
++                return None
++            if any(any(target.kind == 'name' and target.name == '__init__' for target in statement.targets)
++                   for statement in cls.body.body):
++                return None
++            # 子类没覆盖构造器时才继承原字段；有override必须真实走super，不能回基类补值。
++            if parent is None:
++                result = None if positional or keywords else ConstructorFields((), ())
++            else:
++                result = self._initialize(parent, positional, keywords, (*seen, identity))
++            self.cache[key] = result
++            return result
++        fn = self.b.functions.get(own_init)
++        if fn is None or fn.kind != 'function' or len(fn.body) > 128:
++            return None
++        bound = self._bind(fn, positional, keywords)
++        if bound is None:
++            return None
++        values, packs = bound
++        receiver, fields, constructors, forwarded = fn.parameters[0].name, {}, [fn.id], False
++        for statement in fn.body:
++            self.b.budget.poll()
++            if statement.body or statement.alternate or statement.cleanup or statement.handlers:
++                return None
++            if statement.kind == 'pass':
++                continue
++            if statement.kind == 'eval' and len(statement.expressions) == 1:
++                expression = statement.expressions[0]
++                if self._literal(expression) is not None:
++                    continue
++                call = self._forward(expression, fn, packs, values)
++                if call is None or forwarded or parent is None:
++                    return None
++                forwarded_positional, forwarded_keywords = call
++                inherited = self._initialize(parent, forwarded_positional, forwarded_keywords, (*seen, identity))
++                if inherited is None:
++                    return None
++                # super可能覆盖先前字段；按实际时序生效，后续本地赋值还会再覆盖。
++                fields.update(dict(inherited.fields)); constructors.extend(inherited.constructors); forwarded = True
++                continue
++            if statement.kind == 'return':
++                if statement.expressions and self._literal(statement.expressions[0]) != frozenset(('null',)):
++                    return None
++                break
++            if statement.kind != 'assign' or len(statement.targets) != 1 or len(statement.expressions) != 1:
++                return None
++            target, expression = statement.targets[0], statement.expressions[0]
++            kinds = self._expression(expression, fn, values, fields, receiver)
++            if kinds is None:
++                return None
++            if target.kind == 'name':
++                if target.name == receiver or target.name in packs:
++                    return None
++                values[target.name] = kinds
++            elif (target.kind == 'field' and target.name and len(target.args) == 1
++                  and target.args[0].kind == 'name' and target.args[0].name == receiver
++                  and not target.name.startswith('__') and self.slots._lineage(identity, target.name) is not None):
++                fields[target.name] = kinds  # last有效覆盖，不从基类旧写入恢复被改成None的值。
++            else:
++                return None
++        result = ConstructorFields(tuple(sorted(fields.items())), tuple(sorted(set(constructors))))
++        self.cache[key] = result
++        return result
++
++    def analyze(self, identity, factory, loop_name, argument_type):
++        """外层factory实参必须先由已批准XML元素/字面值证明，展开只能发生在真实wrapper。"""
++        import ast
++        # 类定义期包含整个已知继承链的构造默认表达式，即便某条运行路径没有
++        # 调用基类__init__，也不代表它的未知默认表达式从未执行。
++        ancestor, seen = identity, set()
++        while ancestor is not None:
++            self.b.budget.poll()
++            if ancestor in seen or len(seen) >= 16:
++                return None
++            seen.add(ancestor)
++            ancestor = self._parent(ancestor)
++            if ancestor is False:
++                return None
++        positional, keywords = [], {}
++        if len(factory.args) + len(factory.keywords) > 128:
++            return None
++        for argument in factory.args:
++            if isinstance(argument, ast.Starred):
++                return None
++            kinds = argument_type(argument, loop_name)
++            if kinds is None:
++                return None
++            positional.append(kinds)
++        for keyword in factory.keywords:
++            if keyword.arg is None or keyword.arg in keywords:
++                return None
++            kinds = argument_type(keyword.value, loop_name)
++            if kinds is None:
++                return None
++            keywords[keyword.arg] = kinds
++        return self._initialize(identity, tuple(positional), keywords)
+--- E20/security_engine/rules/library_bindings.py
++++ engine_revisions/e0021_metadata_values_rc1/security_engine/rules/library_bindings.py
+@@ -2,6 +2,7 @@
+ from dataclasses import dataclass
+ 
+ from security_engine.semantics.ir import stable_id
++from .library_capabilities import LibraryCapabilities, quote_plus_shape
+ 
+ 
+ @dataclass(frozen=True)
+@@ -17,7 +18,8 @@
+ class LibraryBindings:
+     def __init__(self, bindings, slots):
+         self.b, self.h, self.slots = bindings, bindings.python_http, slots
+-        self.integrity, self.cli_facts = {}, None
++        self.capabilities = LibraryCapabilities(bindings)
++        self.integrity, self.cli_facts = self.capabilities.integrity, None
+         from .xml_scalar_fields import XmlScalarFields
+         self.xml_fields = XmlScalarFields(bindings, slots)
+ 
+@@ -48,38 +50,8 @@
+         return spec is not None and (spec.module or '').split('.')[0] == package
+ 
+     def intact_library(self, target):
+-        """源码内同包、模块成员写/动态setattr或模块传出，均不沿stdlib标签猜协议。"""
+-        if target in self.integrity:
+-            return self.integrity[target]
+-        first = target.split('.')[0]
+-        if any(path == first + '.py' or path.startswith(first + '/') for path in self.b.units):
+-            self.integrity[target] = False
+-            return False
+-        good = True
+-        for fn in self.b.program.functions:
+-            if fn.language != 'python':
+-                continue
+-            for statement in self.b.statements(fn.body):
+-                self.b.budget.poll()
+-                for assigned in statement.targets:
+-                    if assigned.kind == 'field':
+-                        role = self.b.qualify(self._root(assigned), fn) or ''
+-                        # http.server.request等是内部实例角色，不是stdlib模块；普通
+-                        # 请求字段写不能被误当http模块monkeypatch。
+-                        if (role == first or role.startswith(first + '.')) and self._imported_root(assigned, fn, first):
+-                            good = False
+-                for value in self.h._expressions(statement):
+-                    if value.kind != 'call' or not value.args:
+-                        continue
+-                    for argument in value.args[1:]:
+-                        role = self.b.qualify(argument, fn) or ''
+-                        # 受同一写入门保护的os.name是内建str值，不携模块身份；
+-                        # 将该值传给open/print不等于把os模块或可变函数对象传出。
+-                        if ((role == first or role.startswith(first + '.')) and role != 'os.name'
+-                                and self._imported_root(argument, fn, first)):
+-                            good = False
+-        self.integrity[target] = good
+-        return good
++        """普通值消费不传库capability；模块/函数/类/未知库成员的实际传出与写仍撤销。"""
++        return self.capabilities.intact(target)
+ 
+     def _alias(self, expression, fn, seen=frozenset()):
+         if expression.kind != 'name' or len(seen) >= 16:
+@@ -318,6 +290,12 @@
+             metadata = self.xml_fields.plan(expression, fn)
+             if metadata is not None:
+                 return metadata
++        # quote_plus可带严格字面关键字；保原求值序，metadata与runtime共用同一个形状证明。
++        quoted = quote_plus_shape(self.b, expression, fn, capabilities=self.capabilities)
++        if quoted is not None:
++            return LibraryPlan('rule_library_value', (quoted.guard, *quoted.arguments),
++                               ('library-v1', 'quote_plus', *quoted.argument_names),
++                               conditions=('仅在未改写stdlib及内建str/受限字面encoding/errors成立时适用；不执行编码或证明净化。',))
+         if expression.kind != 'call' or not expression.args or any(expression.labels):
+             return None
+         target = self.b.qualify(expression.args[0], fn)
+--- E20/security_engine/rules/library_capabilities.py
++++ engine_revisions/e0021_metadata_values_rc1/security_engine/rules/library_capabilities.py
+@@ -0,0 +1,287 @@
++"""stdlib能力与普通值的私有分类；不因包名前缀把常量消费当作模块逃逸。"""
++from dataclasses import dataclass
++
++
++# 固定源码依据：已安装CPython 3.12.3 Lib/http/__init__.py，SHA256
++# 420e7f74a3b5062b7cd1eb820962980fcca3cdea512c1fd6b641326f70a54f4e。
++# 这里只保留标准枚举成员名称事实，不import/枚举宿主HTTPStatus，也不信任项目同名类。
++HTTP_STATUS_MEMBERS = frozenset('''
++CONTINUE SWITCHING_PROTOCOLS PROCESSING EARLY_HINTS
++OK CREATED ACCEPTED NON_AUTHORITATIVE_INFORMATION NO_CONTENT RESET_CONTENT PARTIAL_CONTENT
++MULTI_STATUS ALREADY_REPORTED IM_USED
++MULTIPLE_CHOICES MOVED_PERMANENTLY FOUND SEE_OTHER NOT_MODIFIED USE_PROXY TEMPORARY_REDIRECT PERMANENT_REDIRECT
++BAD_REQUEST UNAUTHORIZED PAYMENT_REQUIRED FORBIDDEN NOT_FOUND METHOD_NOT_ALLOWED NOT_ACCEPTABLE
++PROXY_AUTHENTICATION_REQUIRED REQUEST_TIMEOUT CONFLICT GONE LENGTH_REQUIRED PRECONDITION_FAILED
++REQUEST_ENTITY_TOO_LARGE REQUEST_URI_TOO_LONG UNSUPPORTED_MEDIA_TYPE REQUESTED_RANGE_NOT_SATISFIABLE
++EXPECTATION_FAILED IM_A_TEAPOT MISDIRECTED_REQUEST UNPROCESSABLE_ENTITY LOCKED FAILED_DEPENDENCY TOO_EARLY
++UPGRADE_REQUIRED PRECONDITION_REQUIRED TOO_MANY_REQUESTS REQUEST_HEADER_FIELDS_TOO_LARGE UNAVAILABLE_FOR_LEGAL_REASONS
++INTERNAL_SERVER_ERROR NOT_IMPLEMENTED BAD_GATEWAY SERVICE_UNAVAILABLE GATEWAY_TIMEOUT HTTP_VERSION_NOT_SUPPORTED
++VARIANT_ALSO_NEGOTIATES INSUFFICIENT_STORAGE LOOP_DETECTED NOT_EXTENDED NETWORK_AUTHENTICATION_REQUIRED
++'''.split())
++
++MODULES = frozenset(('os', 'os.path', 're', 'http', 'http.cookies', 'http.server',
++                     'urllib', 'urllib.parse', 'argparse', 'codecs'))
++FUNCTIONS = frozenset(('os.getenv', 're.sub', 'urllib.parse.quote_plus',
++                       'codecs.register', 'codecs.unregister', 'codecs.register_error'))
++CLASSES = frozenset(('http.HTTPStatus', 'http.cookies.BaseCookie', 'http.cookies.Morsel',
++                     'http.cookies.SimpleCookie', 'http.server.BaseHTTPRequestHandler',
++                     'http.server.SimpleHTTPRequestHandler', 'http.server.HTTPServer',
++                     'http.server.ThreadingHTTPServer', 'argparse.ArgumentParser'))
++QUOTE_OPTIONS = ('string', 'safe', 'encoding', 'errors')
++ENCODINGS = frozenset(('utf-8', 'utf8', 'ascii', 'us-ascii', 'latin-1', 'latin1', 'iso-8859-1'))
++ERROR_HANDLERS = frozenset(('strict', 'ignore', 'replace', 'backslashreplace', 'xmlcharrefreplace',
++                            'namereplace', 'surrogatepass', 'surrogateescape'))
++
++
++def literal_string(expression):
++    return (expression is not None and expression.kind == 'literal' and expression.atom is not None
++            and expression.atom[0] == 'str' and type(expression.atom[1]) is str
++            and len(expression.atom[1]) <= 4096)
++
++
++def quote_option(name, expression):
++    """可选参数仅字面内建str；未知codec/error handler不能借字面量包装任意回调。"""
++    if not literal_string(expression):
++        return False
++    text = expression.atom[1]
++    return (name == 'safe' or name == 'encoding' and text.lower().replace('_', '-') in ENCODINGS
++            or name == 'errors' and text in ERROR_HANDLERS)
++
++
++def library_root(expression):
++    while expression.kind == 'field' and expression.args:
++        expression = expression.args[0]
++    return expression
++
++
++class LibraryCapabilities:
++    """源码导入身份、成员写与实际capability传出分别证明，不创建运行时库对象。"""
++    def __init__(self, bindings):
++        self.b, self.h = bindings, bindings.python_http
++        self.integrity = {}
++        self._codec_hooks = None
++
++    def _alias(self, expression, fn, seen=frozenset()):
++        if expression is None or expression.kind != 'name' or len(seen) >= 16:
++            return expression, fn
++        cell = self.b.resolver.cell(fn.id, expression.name, self.b.scopes.get(expression.id, fn.id))
++        rows = self.b.definitions.get(cell, ())
++        if (cell in seen or len(rows) != 1 or rows[0][0] not in ('assign', 'declare')
++                or rows[0][1] is None):
++            return expression, fn
++        return self._alias(rows[0][1], self.b.functions[rows[0][2]], seen | {cell})
++
++    def imported_package(self, expression, fn):
++        root, owner, seen = expression, fn, set()
++        for _ in range(16):
++            if root is None:
++                return None
++            key = (owner.id, root.id)
++            if key in seen:
++                return None
++            seen.add(key)
++            plain = library_root(root)
++            resolved, next_owner = self._alias(plain, owner)
++            if resolved is plain:
++                root, owner = plain, next_owner
++                break
++            root, owner = resolved, next_owner
++        else:
++            return None
++        if root.kind != 'name':
++            return None
++        cell = self.b.resolver.cell(owner.id, root.name, self.b.scopes.get(root.id, owner.id))
++        spec = self.b.imports.get(cell)
++        return (spec.module or '').split('.')[0] if spec is not None else None
++
++    def category(self, expression, fn):
++        """分类是静态身份而非纯度证明；unknown库成员仍按可能capability保守处理。"""
++        package = self.imported_package(expression, fn)
++        if package is None:
++            return 'nonlibrary'
++        target = self.b.qualify(expression, fn) or ''
++        if target == 'os.name':
++            return 'value'
++        prefix = 'http.HTTPStatus.'
++        if target.startswith(prefix) and target[len(prefix):] in HTTP_STATUS_MEMBERS:
++            return 'value'
++        if target in MODULES:
++            return 'module'
++        if target in FUNCTIONS:
++            return 'function'
++        if target in CLASSES:
++            return 'class'
++        # 包名和成员拼写不足以证明是普通值；尤其未知HTTPStatus成员不能享常量豁免。
++        return 'unknown'
++
++    def _name_values(self, expression, fn, seen):
++        """may定义只用于追cap来源；多写不挑第一个，循环边不抹掉其它定义分支。"""
++        cell = self.b.resolver.cell(fn.id, expression.name, self.b.scopes.get(expression.id, fn.id))
++        if cell in seen:
++            return (), seen
++        rows = self.b.definitions.get(cell, ())
++        values = tuple((value, self.b.functions[owner]) for kind, value, owner, _scope in rows
++                       if kind in ('assign', 'declare') and value is not None)
++        return values, seen | {cell}
++
++    def _escaping(self, expression, fn, package, depth=0, seen=frozenset()):
++        self.b.budget.poll(depth=depth)
++        if depth >= 24:
++            return True  # 身份追踪超界不反向证明“没有cap”。
++        own = self.imported_package(expression, fn)
++        if own == package:
++            return self.category(expression, fn) != 'value'
++        if expression.kind == 'name':
++            values, nested = self._name_values(expression, fn, seen)
++            return any(self._escaping(value, owner, package, depth + 1, nested) for value, owner in values)
++        # 显式普通容器/结果分支也可能把模块包进去传出；不只认裸Name。
++        if expression.kind in ('array', 'object', 'set', 'logical', 'conditional', 'spread', 'assign_expr'):
++            return any(self._escaping(child, fn, package, depth + 1, seen) for child in expression.args)
++        if expression.kind == 'field' and expression.args:
++            if expression.name:
++                # container[0].member没有已证普通值分类时，不能凭丢掉container关系授豁免。
++                return self._library_reference(expression.args[0], fn, package, depth + 1, seen)
++            return any(self._escaping(child, fn, package, depth + 1, seen) for child in expression.args)
++        return False
++
++    def _library_reference(self, expression, fn, package, depth=0, seen=frozenset()):
++        """写入接收者用的来源追踪：普通枚举也是库对象，成员写不享只读消费豁免。"""
++        self.b.budget.poll(depth=depth)
++        if depth >= 24:
++            return True
++        if self.imported_package(expression, fn) == package:
++            return True
++        if expression.kind == 'name':
++            values, nested = self._name_values(expression, fn, seen)
++            return any(self._library_reference(value, owner, package, depth + 1, nested)
++                       for value, owner in values)
++        if expression.kind in ('array', 'object', 'set', 'logical', 'conditional', 'spread', 'field', 'assign_expr'):
++            return any(self._library_reference(child, fn, package, depth + 1, seen) for child in expression.args)
++        return False
++
++    def _may_codec_mutator(self, expression, fn, depth=0, seen=frozenset()):
++        """callee按有限may别名追踪；conditional或多写不能隐去可能注册回调的分支。"""
++        self.b.budget.poll(depth=depth)
++        if depth >= 24:
++            return True
++        mutators = frozenset(('register', 'unregister', 'register_error'))
++        target = self.b.qualify(expression, fn)
++        if target in ('codecs.register', 'codecs.unregister', 'codecs.register_error'):
++            return True
++        if expression.kind == 'name':
++            cell = self.b.resolver.cell(fn.id, expression.name, self.b.scopes.get(expression.id, fn.id))
++            spec = self.b.imports.get(cell)
++            if spec is not None and spec.module == 'codecs' and spec.imported in mutators:
++                return True
++            values, nested = self._name_values(expression, fn, seen)
++            return any(self._may_codec_mutator(value, owner, depth + 1, nested) for value, owner in values)
++        if expression.kind == 'field' and expression.args:
++            if expression.name in mutators and self._library_reference(expression.args[0], fn, 'codecs', depth + 1, seen):
++                return True
++            if not expression.name:
++                return any(self._may_codec_mutator(child, fn, depth + 1, seen) for child in expression.args)
++        if expression.kind in ('array', 'object', 'set', 'logical', 'conditional', 'spread', 'assign_expr'):
++            children = expression.args[1:] if expression.kind == 'conditional' else expression.args
++            return any(self._may_codec_mutator(child, fn, depth + 1, seen) for child in children)
++        return False
++
++    def intact(self, target):
++        if target in self.integrity:
++            return self.integrity[target]
++        first = target.split('.')[0]
++        if any(path == first + '.py' or path.startswith(first + '/') for path in self.b.units):
++            self.integrity[target] = False
++            return False
++        good = True
++        for fn in self.b.program.functions:
++            if fn.language != 'python':
++                continue
++            for statement in self.b.statements(fn.body):
++                self.b.budget.poll()
++                for assigned in statement.targets:
++                    if assigned.kind == 'field':
++                        if (self.imported_package(assigned, fn) == first
++                                or assigned.name and assigned.args
++                                and self._library_reference(assigned.args[0], fn, first)):
++                            good = False
++                # 单Name局部/模块别名可继续追踪；字段、解构或类体存储不能假定未传出。
++                simple = (statement.kind in ('assign', 'declare') and len(statement.targets) == 1
++                          and statement.targets[0].kind == 'name' and fn.kind != 'class_body')
++                if ((statement.kind in ('assign', 'declare', 'augment') and not simple
++                     or statement.kind == 'return') and any(self._escaping(value, fn, first)
++                                                             for value in statement.expressions)):
++                    good = False
++                for call in self.h._expressions(statement):
++                    if call.kind != 'call' or not call.args:
++                        continue
++                    # setter即便操作已知枚举实例也是真写，不能借普通值豁免掩盖成员修改。
++                    callee = call.args[0]
++                    if (callee.kind == 'name' and callee.name in ('setattr', 'delattr') and len(call.args) >= 2
++                            and self._library_reference(call.args[1], fn, first)):
++                        good = False
++                    if any(self._escaping(arg, fn, first) for arg in call.args[1:]):
++                        good = False
++        self.integrity[target] = good
++        return good
++
++    def quote_codecs_intact(self):
++        """只读看注册/改写/传出，不调用codecs.lookup或任何编码器。"""
++        if self._codec_hooks is not None:
++            return self._codec_hooks
++        good = self.intact('codecs.register')
++        for fn in self.b.program.functions:
++            if fn.language != 'python':
++                continue
++            for statement in self.b.statements(fn.body):
++                for call in self.h._expressions(statement):
++                    self.b.budget.poll()
++                    if call.kind == 'call' and call.args:
++                        if self._may_codec_mutator(call.args[0], fn):
++                            good = False
++        self._codec_hooks = good
++        return good
++
++
++@dataclass(frozen=True)
++class QuotePlusShape:
++    guard: object
++    arguments: tuple
++    argument_names: tuple
++    text: object
++    safe: object = None
++    encoding: object = None
++    errors: object = None
++
++
++def quote_plus_shape(bindings, expression, function, *, capabilities=None):
++    """只证明精确库及实参形状；调用者另证text为plain str，不重放initializer。"""
++    if function.language != 'python' or expression.kind != 'call' or not 2 <= len(expression.args) <= 5:
++        return None
++    if bindings.qualify(expression.args[0], function) != 'urllib.parse.quote_plus':
++        return None
++    capabilities = capabilities if capabilities is not None else LibraryCapabilities(bindings)
++    if not capabilities.intact('urllib.parse.quote_plus') or not capabilities.quote_codecs_intact():
++        return None
++    labels = expression.labels or ('',) * (len(expression.args) - 1)
++    if len(labels) != len(expression.args) - 1:
++        return None
++    names, mapped, positional, keywords = [], {}, 0, False
++    for argument, label in zip(expression.args[1:], labels):
++        bindings.budget.poll()
++        if label in ('*', '**') or label and label not in QUOTE_OPTIONS:
++            return None
++        if label:
++            name, keywords = label, True
++        else:
++            if keywords or positional >= len(QUOTE_OPTIONS):
++                return None
++            name = QUOTE_OPTIONS[positional]
++            positional += 1
++        if name in mapped or name != 'string' and not quote_option(name, argument):
++            return None
++        mapped[name] = argument
++        names.append(name)
++    if 'string' not in mapped:
++        return None
++    return QuotePlusShape(library_root(expression.args[0]), tuple(expression.args[1:]), tuple(names),
++                          mapped['string'], mapped.get('safe'), mapped.get('encoding'), mapped.get('errors'))
+--- E20/security_engine/rules/library_values.py
++++ engine_revisions/e0021_metadata_values_rc1/security_engine/rules/library_values.py
+@@ -4,6 +4,7 @@
+ from security_engine.semantics.domain import Atom, HeapObject, Value
+ from security_engine.semantics.ir import stable_id
+ from security_engine.semantics.transfer import combine
++from .library_capabilities import QUOTE_OPTIONS, quote_option
+ 
+ 
+ def _str(value):
+@@ -48,7 +49,7 @@
+             or not evaluator.normal):
+         return None
+     labels = expression.labels
+-    mode = labels[1] if len(labels) == 2 and labels[0] == 'library-v1' else None
++    mode = labels[1] if len(labels) >= 2 and labels[0] == 'library-v1' else None
+     counts = {'os_name': 1, 'cookie_new': 1, 'cookie_item': 2, 'morsel_value': 1,
+               'cookie_load': 2, 're_sub': 4}
+     values, roots = [], []
+@@ -56,9 +57,24 @@
+         values.append(evaluator.eval(argument, depth + 1)); roots.append(argument.id)
+         if not evaluator.normal:
+             return evaluator.record(expression, Value.unknown('library_argument_raised'), roots)
+-    if mode not in counts or len(values) != counts[mode]:
++    quoted = (mode == 'quote_plus' and 2 <= len(values) <= 5 and len(labels) == len(values) + 1
++              and len(set(labels[2:])) == len(labels) - 2 and 'string' in labels[2:]
++              and all(name in QUOTE_OPTIONS for name in labels[2:]))
++    if not quoted and (mode not in counts or len(labels) != 2 or len(values) != counts[mode]):
+         return evaluator.record(expression, evaluator.unknown_effect('library_protocol_shape_unknown', values), roots)
+-    if mode == 'os_name':
++    if quoted:
++        # 依据已读CPython3.12.3 urllib/parse.py (SHA708c070638fb372ef0c7a8ec7dc38702a2d93a1b1c6598a31682ba05d7269be5)。
++        # 不调用quote/encode/codec lookup；真实参数先各求一次，正常str结果和编码异常独立保留。
++        actual = dict(zip(labels[2:], zip(expression.args[1:], values[1:])))
++        good = all(_str(value) and (name == 'string' or quote_option(name, argument))
++                   for name, (argument, value) in actual.items())
++        if not good:
++            value = evaluator.unknown_effect('quote_plus_protocol_unknown', values[1:])
++        else:
++            evaluator.may_raise('quote_plus_encoding_or_lookup_may_raise')
++            carried = combine(values[1:], evaluator.bounds)
++            value = replace(carried, constants=None, types=frozenset(('str',)), guarantees=frozenset())
++    elif mode == 'os_name':
+         # 不读取宿主os.name；本引擎ABI支持的CPython平台两种结果都保留。
+         value = Value(constants=frozenset((Atom('str', 'posix'), Atom('str', 'nt'))), types=frozenset(('str',)))
+     elif mode == 'cookie_new':
+--- E20/security_engine/rules/xml_scalar_fields.py
++++ engine_revisions/e0021_metadata_values_rc1/security_engine/rules/xml_scalar_fields.py
+@@ -2,6 +2,7 @@
+ import ast
+ from dataclasses import dataclass, replace
+ import re
++from .constructor_metadata import ConstructorMetadata
+ 
+ 
+ _CHILD = re.compile(r'[A-Za-z_][A-Za-z_0-9.-]{0,127}\Z')
+@@ -19,6 +20,7 @@
+     def __init__(self, bindings, slots):
+         self.b, self.h, self.slots = bindings, bindings.python_http, slots
+         self._facts = None
++        self.constructors = ConstructorMetadata(bindings, slots)
+ 
+     def _xml_intact(self):
+         b = self.b
+@@ -67,63 +69,6 @@
+         if len(node.args) == 1:
+             return frozenset(('null', 'str'))
+         return frozenset(('str',)) if self._constant(node.args[1]) == frozenset(('str',)) else None
+-
+-    def _parameter_types(self, function, factory, loop_name):
+-        parameters = function.parameters[1:]
+-        if (not function.parameters or any(p.kind not in ('positional', 'positional_only', 'keyword_only')
+-                                           for p in function.parameters)
+-                or any(isinstance(arg, ast.Starred) for arg in factory.args)):
+-            return None
+-        keywords = {}
+-        for keyword in factory.keywords:
+-            if keyword.arg is None or keyword.arg in keywords:
+-                return None
+-            keywords[keyword.arg] = keyword.value
+-        positional, mapped, used = list(factory.args), {}, set()
+-        for parameter in parameters:
+-            self.b.budget.poll()
+-            if parameter.kind != 'keyword_only' and positional:
+-                if parameter.name in keywords:
+-                    return None
+-                supplied = positional.pop(0)
+-                kinds = self._argument_type(supplied, loop_name)
+-            elif parameter.name in keywords and parameter.kind != 'positional_only':
+-                used.add(parameter.name)
+-                kinds = self._argument_type(keywords[parameter.name], loop_name)
+-            elif parameter.default is not None and parameter.default.kind == 'literal' and parameter.default.atom:
+-                kind, value = parameter.default.atom
+-                kinds = (frozenset((kind,)) if kind in ('str', 'null')
+-                         and (type(value) is str and len(value) <= 4096 or kind == 'null' and value is None) else None)
+-            else:
+-                return None
+-            if kinds is None:
+-                return None
+-            mapped[parameter.name] = kinds
+-        return mapped if not positional and set(keywords) == used else None
+-
+-    def _init(self, identity):
+-        dispatch = self.h.dispatch
+-        fid = dispatch._method(identity, '__init__')
+-        fn = self.b.functions.get(fid)
+-        if fn is None or not fn.parameters:
+-            return None
+-        receiver = fn.parameters[0].name
+-        parameters = {p.name for p in fn.parameters[1:]}
+-        # 不把任意__init__当字段搬运器：仅普通、直接、无分支的形参/字面赋值。
+-        for statement in fn.body:
+-            self.b.budget.poll()
+-            if (statement.kind == 'eval' and len(statement.expressions) == 1
+-                    and statement.expressions[0].kind == 'literal'):
+-                continue
+-            if (statement.kind != 'assign' or len(statement.targets) != 1 or len(statement.expressions) != 1
+-                    or statement.body or statement.alternate or statement.handlers or statement.cleanup):
+-                return None
+-            target, value = statement.targets[0], statement.expressions[0]
+-            if (target.kind != 'field' or not target.args or target.args[0].kind != 'name'
+-                    or target.args[0].name != receiver or self.h._field(target) is None
+-                    or not (value.kind == 'literal' or value.kind == 'name' and value.name in parameters)):
+-                return None
+-        return fn
+ 
+     def _factory(self, owner, field, token, family, selection):
+         """复核唯一append对应的已批准factory；loop row不能被重绑、传出或伪造成元素。"""
+@@ -192,16 +137,15 @@
+                 if identity in rows:
+                     duplicated.add(identity)
+                     continue
+-                fn = self._init(identity)
+-                kinds = self._parameter_types(fn, call, loop_name) if fn is not None else None
+-                if kinds is None:
++                result = self.constructors.analyze(identity, call, loop_name, self._argument_type)
++                if result is None:
+                     duplicated.add(identity)
+                     continue
+                 condition = ('XML普通字段参数仅来自已批准配置' + selection.logical_path + '，SHA256=' + selection.sha256
+                     + '；已发布registry=' + token + '，factory来源=' + owner.path + '，SHA256='
+                     + self.b.units[owner.path].source.sha256 + '；类模块=' + path
+-                    + '，SHA256=' + self.b.units[path].source.sha256 + '；只保证内建str/None形状，不证明内容或运行可达。')
+-                rows[identity] = (fn, kinds, condition)
++                    + '，SHA256=' + self.b.units[path].source.sha256 + '；仅按普通继承和真实透明super/pack顺序证明最终内建标量形状；构造/格式化/编码异常和运行可达仍未证明。')
++                rows[identity] = (result, condition)
+         # 另一显式构造不是本registry的已证实例，不能让开放方法入口继承原参数假设。
+         for fn in self.b.program.functions:
+             for statement in self.b.statements(fn.body):
+@@ -227,14 +171,16 @@
+             lineage = self.slots._lineage(identity, field)
+             if fact is None or lineage is None:
+                 return None
+-            fn, parameters, condition = fact
++            result, condition = fact
++            final = dict(result.fields).get(field)
++            if final is None:
++                return None
++            # 字段按真实constructor执行顺序得到last有效值；后续其它方法写入则
++            # 不再由初始化事实担保，不能拿基类的旧单一赋值覆盖子类新值。
+             writes = [row for owner in lineage for row in self.h.field_writes.get((owner, field), ())]
+-            if len(writes) != 1:
++            if any(self.b.functions[owner].name != '__init__' for _value, owner, _statement in writes):
+                 return None
+-            value, owner, _statement = writes[0]
+-            if owner != fn.id or value.kind != 'name' or value.name not in parameters:
+-                return None
+-            kinds.update(parameters[value.name]); conditions.add(condition)
++            kinds.update(final); conditions.add(condition)
+         role = '|'.join(sorted(kinds))
+         return XmlScalarProof(role, tuple(classes), tuple(sorted(conditions)))
+ 

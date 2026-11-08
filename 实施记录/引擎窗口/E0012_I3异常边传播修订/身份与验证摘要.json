@@ -1,0 +1,513 @@
+{
+  "schema": "e0012-source-and-validation/1",
+  "production_delta": [
+    {
+      "before": {
+        "path": "src/security_engine/rules/engine.py",
+        "role": "production",
+        "bytes": 12121,
+        "sha256": "c0d5a4351234c4ed5f8c3308da50420385567be4e41ec0ec16cf58c4b49d5827",
+        "change": "modified",
+        "parent_sha256": "7b140331c996abacf166b85cdced1b211f56ffec5cad6b8417e5ecdaa2b3f56d"
+      },
+      "after": {
+        "path": "src/security_engine/rules/engine.py",
+        "bytes": 13261,
+        "sha256": "0443637c11af64b271132c91b76c6ead3fcfaca2cf175a070b461a63e3789456"
+      }
+    },
+    {
+      "before": {
+        "path": "src/security_engine/rules/evidence.py",
+        "bytes": 16569,
+        "sha256": "ce82e2cfe4eb0990758a97503b837d5ce32f50b05d1539bc1187067baa10dff9",
+        "role": "production",
+        "change": "modified",
+        "parent_sha256": "635bf72bc23aa60ccc20201ebd2b7587bd862a649bd24b90205e651f241b541a"
+      },
+      "after": {
+        "path": "src/security_engine/rules/evidence.py",
+        "bytes": 21933,
+        "sha256": "1dceaa4e0ca363825354f98c9037e6a61d3c5a75dffad6c418cd0ac8d0df42d1"
+      }
+    }
+  ],
+  "unchanged_other_production": [
+    {
+      "path": "src/security_engine/development/catalogue_i3.py",
+      "bytes": 9718,
+      "sha256": "d9303df9eb24d153d0f1d49773a8891dd787e45277b93446a2d22343fb20451a"
+    },
+    {
+      "path": "src/security_engine/project/build.py",
+      "bytes": 10887,
+      "sha256": "056ad1690524746e107d8e76e2714697560c84638b2b8254ef46ecc5b6864340"
+    },
+    {
+      "path": "src/security_engine/rules/api_mutations.py",
+      "bytes": 2183,
+      "sha256": "8150a0bcef04b5e164a61f363ac2c94b154fcecf771c179f73739acb14c102ca"
+    },
+    {
+      "path": "src/security_engine/rules/bindings.py",
+      "bytes": 31835,
+      "sha256": "c3df2b3ddf27becb45bad9d55e413c3bf38af44e644d0603239be784433bea7d"
+    },
+    {
+      "path": "src/security_engine/rules/capabilities.py",
+      "bytes": 8686,
+      "sha256": "7f7ef4a497ebecfa383e6ef65209b8e9cd84c88684b53a648ccebff7ead4083e"
+    },
+    {
+      "path": "src/security_engine/rules/path_effects.py",
+      "bytes": 2925,
+      "sha256": "20e694cb0cc41ead36d4cb059617cc311ca98e41f628a6af43a71c197a1b3b37"
+    },
+    {
+      "path": "src/security_engine/rules/usage_arguments.py",
+      "bytes": 6716,
+      "sha256": "e862a467a6e947611576ace9a048ee1fb3b78a498f0dde7220cab44b3ceeedce"
+    }
+  ],
+  "protected_unchanged_members": [
+    {
+      "path": "src/security_engine/development/catalogue_i3.py",
+      "bytes": 9718,
+      "sha256": "d9303df9eb24d153d0f1d49773a8891dd787e45277b93446a2d22343fb20451a"
+    },
+    {
+      "path": "src/security_engine/project/build.py",
+      "bytes": 10887,
+      "sha256": "056ad1690524746e107d8e76e2714697560c84638b2b8254ef46ecc5b6864340"
+    },
+    {
+      "path": "src/security_engine/rules/api_mutations.py",
+      "bytes": 2183,
+      "sha256": "8150a0bcef04b5e164a61f363ac2c94b154fcecf771c179f73739acb14c102ca"
+    },
+    {
+      "path": "src/security_engine/rules/capabilities.py",
+      "bytes": 8686,
+      "sha256": "7f7ef4a497ebecfa383e6ef65209b8e9cd84c88684b53a648ccebff7ead4083e"
+    },
+    {
+      "path": "src/security_engine/rules/path_effects.py",
+      "bytes": 2925,
+      "sha256": "20e694cb0cc41ead36d4cb059617cc311ca98e41f628a6af43a71c197a1b3b37"
+    },
+    {
+      "path": "src/security_engine/rules/usage_arguments.py",
+      "bytes": 6716,
+      "sha256": "e862a467a6e947611576ace9a048ee1fb3b78a498f0dde7220cab44b3ceeedce"
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0008/__init__.py",
+      "bytes": 78,
+      "sha256": "bbf0589be5c27c7fb36f50fa889693ed39aff93a8f2377319449b7949aa3ac26"
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0008/native_cases.json",
+      "bytes": 15352,
+      "sha256": "9df70a8f18c2a408d7f079201ea782bc18e332870e48b26c936042760fe35f04"
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0008/test_bindings_i3.py",
+      "bytes": 13115,
+      "sha256": "0ebb7902962c083b07c3939332bcc8c747c500f111214b53f327dfd2d561e10e"
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0008/test_candidates_i3.py",
+      "bytes": 7514,
+      "sha256": "d7f5b9837e9718bbd5797572e2c7387021dbe79adf36433b550fe06bb4c38057"
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0008/test_catalogue_i3.py",
+      "bytes": 6488,
+      "sha256": "4b1c55fa3df6c42dcf19f6c02d1cb991adbf21cd426b152135e3904e44dcf184"
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0008/test_effects_i3.py",
+      "bytes": 4548,
+      "sha256": "0365e07cd81fda9c96cea76f191f00f1bfc067774769f493a9b4240bf52f7c06"
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0008/test_source_syntax.py",
+      "bytes": 1597,
+      "sha256": "eeb3549c61be90540f4fc13ac6ec14affc81621bf84914b05a6821998e9fe26c"
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0008/test_usage_arguments.py",
+      "bytes": 10301,
+      "sha256": "c878f724c7c9074ac84fce8b9a8516aad2e046efa09281fd3ebd7262dec65af8"
+    },
+    {
+      "path": "交付文档/引擎窗口/E0008_I3/model_pack.json",
+      "bytes": 23420,
+      "sha256": "285d9ea802b0a8f152b9bf2e1cc9823b8a8db5d18f1636af312bdd8d9679d70d"
+    },
+    {
+      "path": "交付文档/引擎窗口/E0008_I3/rule_pack.json",
+      "bytes": 2401,
+      "sha256": "a1fdf3a0a639e878d812ae89dae20e6c2c18048ff57f22c74d74bf7c2afa2e6c"
+    },
+    {
+      "path": "交付文档/引擎窗口/E0008_I3/交付说明.md",
+      "bytes": 7168,
+      "sha256": "c7a683804f8122dd5b03397a20ce373d3c18aeca3c42c983c9f0dc8cb5b2062b"
+    },
+    {
+      "path": "交付文档/引擎窗口/E0008_I3/投影与复算.md",
+      "bytes": 4168,
+      "sha256": "30791a2b8260b3eb4b8b8b9b6420470cfd59281d129996766e20b00343e4f719"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0008_连续补齐/baseline.json",
+      "bytes": 5314,
+      "sha256": "dabcb3ed2281e5c1948d9035d1331f68532b165fe3c14f01d3d058b9e7575c96"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0008_连续补齐/unit-all-01.log",
+      "bytes": 45955,
+      "sha256": "c528be385989c1d934cf7eb01fd4b2efa10a6a0045e9d412ed82cb4c6ff966da"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0008_连续补齐/unit-all-02.log",
+      "bytes": 48403,
+      "sha256": "2d72a8aa79b486fd49a272406ce7663d23a57aac16f702b6b207448b71b7abc0"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0008_连续补齐/unit-all-03.log",
+      "bytes": 48797,
+      "sha256": "3295af378ff626b87f478212361a0af374c10f925c663750932ededd3b651c34"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0008_连续补齐/unit-all-04.log",
+      "bytes": 49005,
+      "sha256": "eaffa87c419aed23d7ec00f9a59e09fafa998bcb43c610205ca16991358d1064"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0008_连续补齐/unit-i3-01.log",
+      "bytes": 12404,
+      "sha256": "cab15340c3a2840be529cbc88870985bb82e5ebb5b86f39be199a47ed5d070e6"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0008_连续补齐/任务卡.md",
+      "bytes": 1820,
+      "sha256": "720d078895c4fa7feb904d0b0a4f892d62393f6d540874aa5738a4ae56800f39"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0008_连续补齐/实施与验证记录.md",
+      "bytes": 3199,
+      "sha256": "af4270b7b6857d3b172909c9d089b9608ef83547eafdfad233a02679169d96e4"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0008_连续补齐/最终轻量验证摘要.json",
+      "bytes": 1716,
+      "sha256": "7f9013944344595302ec95142be5271141097ae79a5a5eb093a2b58c0a9c4c17"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0008_连续补齐/最终轻量验证摘要_02.json",
+      "bytes": 1790,
+      "sha256": "2d235e48ac2068ffb0abacb198435b2b405e7a12fb96e7a3e9b203dcf5081a47"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0008_连续补齐/维护源码差异.patch",
+      "bytes": 41032,
+      "sha256": "222eb9b9061e27a344830659806dffa519fefca359b71af81e73d6eb16c5b224"
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0010/__init__.py",
+      "bytes": 81,
+      "sha256": "59a2df39f4f7aca6b6880c20a70be3cef0c89e0e9276ddd512485c66b5210585"
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0010/test_usage_projection.py",
+      "bytes": 7261,
+      "sha256": "b29664239f0b5b16be4c666828525145e35d8bbd80f874e0b85149afb89a6774"
+    },
+    {
+      "path": "交付文档/引擎窗口/E0010_I3缺口修订/交付说明.md",
+      "bytes": 3894,
+      "sha256": "71ca99af889208e3d66823a353150938b72fedf605cac6f50207f66eeee13ee3"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0010_I3缺口修订/baseline.json",
+      "bytes": 3445,
+      "sha256": "3403cb01605892462150ccfd92a8354e3c47b28216514600c43c8299ee928c52"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0010_I3缺口修订/unit-after-01.log",
+      "bytes": 50633,
+      "sha256": "c8f470a80f8c2528311b43871018616ff36d9c1488ec53e3a8a661fe6e460e5f"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0010_I3缺口修订/unit-after-02.log",
+      "bytes": 50853,
+      "sha256": "ef6caaba033b2e6962c378324d812062856d2a1ee148fb8588b2ffcb31d397f9"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0010_I3缺口修订/unit-before-01.log",
+      "bytes": 7793,
+      "sha256": "a624a0241bfc9cd720e9d6bf4179de6c10d7e9b9783d5cbefad1eef431c64223"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0010_I3缺口修订/维护源码差异.patch",
+      "bytes": 1096,
+      "sha256": "2c9d159eb9fa75d44cff2ec748b0b97abcb743f75eea5044e650c91664a5f5e2"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0010_I3缺口修订/身份与验证摘要.json",
+      "bytes": 9669,
+      "sha256": "9c7fd5485ad216b9ba775c0bfe7e1e48183368e810d4308f6e9f02f0d2344e30"
+    },
+    {
+      "path": "src/security_engine/rules/bindings.py",
+      "bytes": 31835,
+      "sha256": "c3df2b3ddf27becb45bad9d55e413c3bf38af44e644d0603239be784433bea7d"
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0011/__init__.py",
+      "bytes": 76,
+      "sha256": "d56a6172128c0fd84d82f52335859e99274d9be5db66033b21bcfca0e92a2604"
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0011/frozen_projection.py",
+      "bytes": 2058,
+      "sha256": "8eb2de77d6125a12b6af16c3ad7cd73c90f8d29c9352bd7c14c50030e746b377"
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0011/test_flow_projection.py",
+      "bytes": 8748,
+      "sha256": "a0b77777eb3d7cbc14d3b9ec581aa089e7dc42082ff42e63fb95ac13627b41a7"
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0011/test_python_route_namespace.py",
+      "bytes": 13179,
+      "sha256": "31f3625524fcaa8cd12aab462fd28c0f2a503b5c32084facb95793f5760086f4"
+    },
+    {
+      "path": "交付文档/引擎窗口/E0011_I3入口修订/交付说明.md",
+      "bytes": 4885,
+      "sha256": "e6ecb35c76e1f0f01cab4367c08ad94e650fab4495dae379ded8e92438d480b9"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0011_I3入口修订/baseline.json",
+      "bytes": 3229,
+      "sha256": "2d58d371534c3f19641b1c6d82881f6b5bd095a79419d666dc45f89ef7045ad5"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0011_I3入口修订/runs-01.json",
+      "bytes": 1273,
+      "sha256": "f9f2d60035c2da50f94c163897b9265ca52838f7c5c98cd059008523ad8d67be"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0011_I3入口修订/runs-02.json",
+      "bytes": 418,
+      "sha256": "9132f26c7d5a04c6703d4edc325016cbd0c2597ac5be3df545872e9eef8241b1"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0011_I3入口修订/runs-03.json",
+      "bytes": 573,
+      "sha256": "15b16879fa44f3cf7ceaee7a9c196d2a771ee3bebd247ba53e16eebf36e66695"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0011_I3入口修订/runs-all-01.json",
+      "bytes": 1386,
+      "sha256": "6c069563c41efd5fc34b72483ff7c7f8b32697c17b7ce4f01a743baf237edc12"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0011_I3入口修订/unit-after-01.log",
+      "bytes": 5892,
+      "sha256": "6248b7c9a110fd59fe6baa7ed870dba3c0d6091903030917abbad37a53f9d963"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0011_I3入口修订/unit-after-02.log",
+      "bytes": 7684,
+      "sha256": "c2f7ff0833065bbea60d915ede82e5636b04769417f6395bb3973ced3b8133f4"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0011_I3入口修订/unit-after-03.log",
+      "bytes": 7498,
+      "sha256": "cbeebe9e17c0e752b353da1da35474513847f99e43e22162aab2ba22c2836f54"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0011_I3入口修订/unit-all-01.log",
+      "bytes": 58247,
+      "sha256": "525383f3414ad60ba86c152c64153a3126844ea80a018688c45510c25bf1cef6"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0011_I3入口修订/unit-before-01.log",
+      "bytes": 12545,
+      "sha256": "e87fa06d17850fef807316353b4d807d4518e7fdd1948a9d3e9c8f94fcd40185"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0011_I3入口修订/准确源码轻量验证.json",
+      "bytes": 19948,
+      "sha256": "4a57475837c671b3e302322c7478a40d55784b9148ee2b484ec0d09f088f1f08"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0011_I3入口修订/真实根因引用.json",
+      "bytes": 7094,
+      "sha256": "aef506d50b1dd33b6d5574764bb55b618ef37a7a5d12f9ce8ab23b0a9e617be4"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0011_I3入口修订/维护源码差异.patch",
+      "bytes": 8090,
+      "sha256": "bc67db49ac4f36b863c5772b2ca8772a377abf5ce38a42a3ecde358f088f59aa"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0011_I3入口修订/身份与验证摘要.json",
+      "bytes": 15381,
+      "sha256": "b1ecb83be4657482ab740e711a5e7b709f6d20e5627e92766b18d1d0f4b3d313"
+    }
+  ],
+  "protected_parent_artifacts": [
+    {
+      "path": "交付文档/引擎窗口/E0008_I3/manifest.json",
+      "bytes": 11882,
+      "sha256": "1e760cecd9494bb71dec62e42782081e2298725540bef7ffb5d9c248efff0a77"
+    },
+    {
+      "path": "交付文档/引擎窗口/E0008_I3/source.zip",
+      "bytes": 108337,
+      "sha256": "43984aea0e3547480e8f03ff860e1350b9c9e32844d1b4157f4119c291306adf"
+    },
+    {
+      "path": "交付文档/引擎窗口/E0010_I3缺口修订/manifest.json",
+      "bytes": 6492,
+      "sha256": "91a3e06ca3f548db58dbec92dc2d3284c632129ab80d13d65a628a6159ee67cb"
+    },
+    {
+      "path": "交付文档/引擎窗口/E0010_I3缺口修订/source.zip",
+      "bytes": 32066,
+      "sha256": "331c693689bdd89ef1dddb029441087d815eb48aa687e4bbf48e68f97c8a49d6"
+    },
+    {
+      "path": "交付文档/引擎窗口/E0011_I3入口修订/manifest.json",
+      "bytes": 8682,
+      "sha256": "039c9d3e4bcc92f4053a159b1cc650d3bb29ed1a5326810ceac013c7f4b075cf"
+    },
+    {
+      "path": "交付文档/引擎窗口/E0011_I3入口修订/source.zip",
+      "bytes": 52724,
+      "sha256": "e0eae3bc8d01df8efe09f52d952c0e250b733c178e600663bac8bf5705ab3098"
+    }
+  ],
+  "native_parent_composition": {
+    "path": "runtime/security/native-engine/v1/compositions/d128-i3-strict-r1/composition-manifest.json",
+    "bytes": 58421,
+    "sha256": "3dc4f2b8685abdc0d823613812eb22b68537d7eabdce5553dd7bcb3611c1d689"
+  },
+  "native_parent_modified_members": [
+    {
+      "bytes": 12121,
+      "path": "security_engine/rules/engine.py",
+      "sha256": "c0d5a4351234c4ed5f8c3308da50420385567be4e41ec0ec16cf58c4b49d5827"
+    },
+    {
+      "bytes": 16569,
+      "path": "security_engine/rules/evidence.py",
+      "sha256": "ce82e2cfe4eb0990758a97503b837d5ce32f50b05d1539bc1187067baa10dff9"
+    }
+  ],
+  "original_references": [
+    {
+      "path": "runtime/security/v1/tasks/st-524ad02653ea5a47a1536a76631a47e2/result.json",
+      "bytes": 3045004,
+      "sha256": "1db5e115cdfc77f9aa3810245f91f6a40dd2d870224c8529c4d7ae8ca1fe6570"
+    },
+    {
+      "path": "runtime/security/v1/tasks/st-524ad02653ea5a47a1536a76631a47e2/stdout.json",
+      "bytes": 3045639,
+      "sha256": "08b21777f7e159015f8633cbd73d10e54ab9646ab56aad00cd42dd02471ac138"
+    },
+    {
+      "path": "runtime/security/v1/tasks/st-524ad02653ea5a47a1536a76631a47e2/request.json",
+      "bytes": 83519,
+      "sha256": "20b23f71d04cfabd84d0ca17ffb3edc3b658bbc2c429594af3d6ddb43f0afd57"
+    },
+    {
+      "path": "runtime/security/v1/tasks/st-524ad02653ea5a47a1536a76631a47e2/composition-manifest.json",
+      "bytes": 58421,
+      "sha256": "3dc4f2b8685abdc0d823613812eb22b68537d7eabdce5553dd7bcb3611c1d689"
+    },
+    {
+      "path": "runtime/security/v1/tasks/st-524ad02653ea5a47a1536a76631a47e2/job/source/introduction/views.py",
+      "bytes": 47382,
+      "sha256": "a25b9fc1a2165dc06b12117744e84a3acda41a3c6578b84854bbec7f8bcffb12"
+    },
+    {
+      "path": "runtime/d126/run-20261105-223358-42ed02/result.json",
+      "bytes": 909,
+      "sha256": "28fc2b7cd5f7f51f9d7011c068889559b1a59abf12d63b6979c0f08f6306bfb5"
+    },
+    {
+      "path": "runtime/d126/platform-run-20261105-223951-88f59e/ss-e0706f54959a5ced806fbd53df68145c/effect-checks.json",
+      "bytes": 2113,
+      "sha256": "2bbccf8b055649a4d05fba2f4e0ab0239d88b97fe823c160eb6d05a0e14f098c"
+    }
+  ],
+  "logs": [
+    {
+      "path": "实施记录/引擎窗口/E0012_I3异常边传播修订/unit-before-01.log",
+      "bytes": 7329,
+      "sha256": "817fc198a8af8323e395ee983dc6377b09dc5400b4339b68cb44da9547e2bb16",
+      "test_count": 18,
+      "state": "failures_4"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0012_I3异常边传播修订/unit-after-01.log",
+      "bytes": 6233,
+      "sha256": "83b5d9a7640aebc324656e6cd9aa924d3423e0f65552c7b162764c9bf6e41c61",
+      "test_count": 18,
+      "state": "failures_3"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0012_I3异常边传播修订/unit-after-02.log",
+      "bytes": 3960,
+      "sha256": "010975be7c3eccfc66f6f844cbf3a0241bd945e8848d3309b3fe1380b079bd2a",
+      "test_count": 18,
+      "state": "passed"
+    },
+    {
+      "path": "实施记录/引擎窗口/E0012_I3异常边传播修订/unit-all-01.log",
+      "bytes": 65488,
+      "sha256": "0bcb3f5b6cfb2649370f84d7d8ac2270cf14de841a62eabe6aa51c724f04cce3",
+      "test_count": 356,
+      "state": "passed"
+    }
+  ],
+  "intermediate_diagnostic": {
+    "path": "实施记录/引擎窗口/E0012_I3异常边传播修订/flow-diagnosis-01.log",
+    "bytes": 2706,
+    "sha256": "f6aff64ba4dee858e82659a792a4acd62cfe9a03457bf272956fcdacc4b52b8c"
+  },
+  "final_tests": {
+    "passed": 356,
+    "new": 33,
+    "old": 323,
+    "native": 0,
+    "lower": 0,
+    "container": 0,
+    "platform": 0,
+    "target": 0,
+    "product_ai": 0
+  },
+  "host": "Windows CPython 3.12.3",
+  "subprocess_timeout_seconds": 30,
+  "exact_source_map": {
+    "path": "实施记录/引擎窗口/E0012_I3异常边传播修订/准确源码轻量验证.json",
+    "bytes": 20367,
+    "sha256": "13fc6625cf707eed1c4d05f703c5fcf4e76bd9a7d9d98b9664c96c39a8bc60a8"
+  },
+  "rule_model_15_23_inputs_expected_unchanged": true,
+  "M_budget_notice": "M reports approved1600;1068 used not reset; E native/CLI0",
+  "public_cr": [],
+  "private_scope_approval": "M expressly confirmed engine.py+evidence.py constrained support repair",
+  "limitations": [
+    "module __file__ availability remains conditional unknown, no host path",
+    "semantic Value remains TOP; known witness is partial and conditional, not security confirmation",
+    "no arbitrary opaque return/property/summary expansion or source recovery without actual declared path argument edges",
+    "original target not re-lowered or executed; independent/native acceptance belongs to M"
+  ]
+}

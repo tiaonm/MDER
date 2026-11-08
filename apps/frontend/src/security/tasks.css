@@ -1,0 +1,2 @@
+/* 任务明确确认控件与观察列表样式；确认框固定自身宽度，文本长摘要仍能换行。 */
+.sec-confirm{display:flex;align-items:flex-start;gap:10px;line-height:1.7}.sec-confirm input{width:auto;margin-top:7px}.sec-task{border:1px solid #d5e0e8;border-radius:8px;margin:18px 0;padding:16px;overflow-wrap:anywhere}.sec-task button{margin:5px 8px 5px 0}.sec-task li{margin:9px 0}.sec-observation{border-top:1px solid #e5edf3;padding:12px 0}.sec-task code{overflow-wrap:anywhere}

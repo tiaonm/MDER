@@ -1,0 +1,9 @@
+rules:
+- id: CTRL.5
+  languages:
+  - python
+  message: tool-validation control
+  patterns:
+  - pattern: print(...)
+  - pattern: len(...)
+  severity: WARNING

@@ -1,0 +1,39 @@
+{
+  "schema": "security-formal-delivery-contract/v1",
+  "result_fields": [
+    "schema",
+    "mapping_version",
+    "generated_at",
+    "purpose",
+    "native_platform_run",
+    "quality_results_included",
+    "new_target_requests",
+    "new_advisory_queries",
+    "merger_version",
+    "legacy",
+    "groups",
+    "d8_items",
+    "sources",
+    "privacy",
+    "review"
+  ],
+  "provenance": {
+    "legacy": "byte-exact pinned old archive result; complete old payload retained under original/sources/legacy",
+    "groups/d6": "legacy:/groups/d6",
+    "groups/d7": "legacy:/groups/d7",
+    "groups/d8_session_lab": "count only four verified controlled_run inputs; embedded retest V not counted again",
+    "d8_items": "frozen local producer recomputes original evidence, closure, scans and report; saved conclusions not trusted",
+    "sources": "digest and actual members of unchanged input archives",
+    "privacy": "per-source real coverage; entire final ZIP actual shape gate; no whole-package literal claim",
+    "manifest": "enumerate final ZIP members except manifest itself, SHA256 and bytes",
+    "report": "closed fields from recomputed summary; no caller text"
+  },
+  "limits": {
+    "seconds": 300,
+    "members": 4096,
+    "archive_bytes": 16777216,
+    "expanded_bytes": 16777216,
+    "member_bytes": 4194304
+  },
+  "unknown_fields": "reject; immutable legacy payload pinned in full; D8 nested fields recursively checked by pinned producer"
+}

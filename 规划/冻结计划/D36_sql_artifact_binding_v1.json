@@ -1,0 +1,80 @@
+{
+  "active_config_policy": {
+    "python-sql-four-v1": [
+      "rules.json"
+    ],
+    "python-sql-models-v1": [
+      "rules.json"
+    ],
+    "python-sql-regression-v1": [
+      "rules.json",
+      "baseline.json"
+    ]
+  },
+  "approval_notice": "制品绑定不是运行批准。下一轮具名确认后，使用显式v4请求，不自动重放旧请求。",
+  "datasets": [
+    {
+      "id": "python-sql-four-v1",
+      "path": "calibration/security-baseline-v1/d36-sql-four.json",
+      "sha256": "c99048c312b56bdd73ad73fa7a0a6732faf48caec72b54d3082fd555c1edd136"
+    },
+    {
+      "id": "python-sql-regression-v1",
+      "path": "calibration/security-baseline-v1/d36-sql-regression.json",
+      "sha256": "d6b9215aa8c922ac367ecc8429213e86790223843ce3e129eea5e53f934bffbd"
+    },
+    {
+      "id": "python-sql-models-v1",
+      "path": "calibration/security-baseline-v1/d36-sql-models.json",
+      "sha256": "5c31f515a08199a6c2b4b52e5ef264034d0473e7ba44245e069638b4e992cf4a"
+    }
+  ],
+  "engine_validation": "not_executed",
+  "execution_authorized": false,
+  "execution_enabled": false,
+  "id": "python-sql-flow-artifacts/v1",
+  "legacy_default_unchanged": true,
+  "model_expectations": "not_executed",
+  "old_results_rewritten": false,
+  "parent_plan": {
+    "path": "规划/冻结计划/D35_python_sql_flow_v1.json",
+    "sha256": "9290d9a882e748407277e1acfe037ed721556d093a65a8df81976c3cb8fa25eb"
+  },
+  "product_source_version": "0.24.0rc1",
+  "reference_sources": [
+    {
+      "bytes": 423,
+      "executed": false,
+      "license": "GPL-3.0",
+      "path": "references/separate_request.py",
+      "sha256": "89db71030f136a205b52ea1aecec7ffb596efca2721ef91522eea4b2075814a4",
+      "url": "https://raw.githubusercontent.com/OWASP-Benchmark/BenchmarkPython/f1291485808b66e20ddb6b01b10dc71b3df8c8ba/helpers/separate_request.py"
+    },
+    {
+      "bytes": 1826,
+      "executed": false,
+      "license": "GPL-3.0",
+      "path": "references/db_sqlite.py",
+      "sha256": "24f852d86bce0ccb0752202ee7736e0c60ad21b637ac5032e001cf888f9d6283",
+      "url": "https://raw.githubusercontent.com/OWASP-Benchmark/BenchmarkPython/f1291485808b66e20ddb6b01b10dc71b3df8c8ba/helpers/db_sqlite.py"
+    },
+    {
+      "bytes": 53789,
+      "executed": false,
+      "license": "PSF-2.0",
+      "path": "references/configparser.py",
+      "sha256": "8d822edd41d1085e0c697f1926f3f98e5c7889b4072361ae88726464b37f6460",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.12.10/Lib/configparser.py"
+    }
+  ],
+  "rule_pack": {
+    "baseline_rules_sha256": "da4b3497901ec4e90f8495b1b974a45d74dcc4e3b7f2d9eebe30f2d1d6e03578",
+    "id": "python-sql-flow/0.1.0-rc1",
+    "new_rules_sha256": "df14e1a8b65438f37f9321126b02cdbf593b5cb4a83d6e86748df4ccc8368623",
+    "path": "rules/python-sql-flow/0.1.0-rc1/manifest.json",
+    "sha256": "158e2e70b4f58ef74fc41f0ce7dfad81b05676786b8cd5ecc458b9a3972a3ea6"
+  },
+  "schema": "python-sql-artifact-binding/v1",
+  "state": "implementation_frozen_awaiting_user_confirmation",
+  "target_checks_started": 0
+}

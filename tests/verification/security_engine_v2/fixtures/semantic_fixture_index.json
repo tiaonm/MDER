@@ -1,0 +1,967 @@
+{
+  "format": "e2a-benign-material-identity/1",
+  "status": "authored_not_imported_not_discovered_not_run",
+  "authority": "test-only material identity; not a public protocol, grant, result or commit",
+  "d62_binding": "46aab232faa80c95b76e7ab2306c89399be07a318aad24a7de0b6564b16c9265",
+  "origin": "original benign E0004 examples; hand-reasoned literal expectations; same AI author, no independent human review",
+  "license": "CC0-1.0 for original examples only",
+  "case_records": 76,
+  "source_files": 80,
+  "source_bytes": 5418,
+  "max_single_source_bytes": 176,
+  "named_methods_authored": 36,
+  "methods_discovered": false,
+  "methods_executed": false,
+  "semantic_oracle_generated_from_subject": false,
+  "files": [
+    {
+      "path": "semantic_cases.json",
+      "bytes": 13711,
+      "sha256": "d24aee2b7007821e2954cf153343a59262e2e2f44d3431d9b9cac6a88d4c03cc"
+    },
+    {
+      "path": "semantic_expectations.json",
+      "bytes": 5468,
+      "sha256": "6ed3835e1bc56b084b10ec4409db8f94cc62ca39275787eb2a643bfa0ed67aa8"
+    },
+    {
+      "path": "SEMANTICS_README.md",
+      "bytes": 4294,
+      "sha256": "6fd6ab2720a403e86b650ee2068c54e7507a4e09ba3de30f7e4a92061ea0a82c"
+    }
+  ],
+  "cases": [
+    {
+      "id": "SD01.py",
+      "scenario": "SD01",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd01.py",
+          "bytes": 48,
+          "sha256": "0c0e7e2f5ce5acf8bfacb721edf64958dd5188571c1fd27079c1e29f86ce1102"
+        }
+      ]
+    },
+    {
+      "id": "SD01.js",
+      "scenario": "SD01",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "sd01.js",
+          "bytes": 51,
+          "sha256": "d8dffaf0ec3e7fda2434c196a8a23d17547fcb59f8a53f3c597752b6c764a7c2"
+        }
+      ]
+    },
+    {
+      "id": "SD02.py",
+      "scenario": "SD02",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd02.py",
+          "bytes": 88,
+          "sha256": "2b575c3b7e58869fd9a3f878875095512fc9984d64631efc738a918b0c086d37"
+        }
+      ]
+    },
+    {
+      "id": "SD02.js",
+      "scenario": "SD02",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "sd02.js",
+          "bytes": 71,
+          "sha256": "bceaebb858418f27af648ecf3e0efe0ee473f8a396cde7187a8b4527decc5e44"
+        }
+      ]
+    },
+    {
+      "id": "SD03.full.py",
+      "scenario": "SD03",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd03.py",
+          "bytes": 95,
+          "sha256": "6448305b3993a572afab66c95e34c7e251b995b9a107b79de55b3c81607b3b27"
+        }
+      ]
+    },
+    {
+      "id": "SD03.one.py",
+      "scenario": "SD03",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd03.py",
+          "bytes": 71,
+          "sha256": "30c54e5c6a5095d321bce2225e5d58872ff51af18b51d7627b38e8723adc0e3a"
+        }
+      ]
+    },
+    {
+      "id": "SD03.full.js",
+      "scenario": "SD03",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "sd03.js",
+          "bytes": 71,
+          "sha256": "c282a7ab19d3408f4bdd6c7bb60e23cbbc5d362bc22b000f3e6f388d18967f52"
+        }
+      ]
+    },
+    {
+      "id": "SD03.one.js",
+      "scenario": "SD03",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "sd03.js",
+          "bytes": 61,
+          "sha256": "3e03c6eb6a81d25b5bf3b65c5ac4114b5d051e2f429fa6d1c3c5c8bff03cdcff"
+        }
+      ]
+    },
+    {
+      "id": "SD04.py",
+      "scenario": "SD04",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd04.py",
+          "bytes": 59,
+          "sha256": "efa5a81f04b9ef057401d00c61e8330b96774266da760e9621f8d46f8a517ce9"
+        }
+      ]
+    },
+    {
+      "id": "SD04.js",
+      "scenario": "SD04",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "sd04.js",
+          "bytes": 53,
+          "sha256": "42b1bad3e4365926692f4bf9dd5cf3fb1b841bf6e30700cbfecaf652adaeb9fd"
+        }
+      ]
+    },
+    {
+      "id": "SD04.unknown.py",
+      "scenario": "SD04",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd04u.py",
+          "bytes": 64,
+          "sha256": "6c47aadeceef0c637c722cb99a3df92a7a60dc055132829475295300aae92f5a"
+        }
+      ]
+    },
+    {
+      "id": "SD04.unknown.js",
+      "scenario": "SD04",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "sd04u.js",
+          "bytes": 57,
+          "sha256": "2b35b72cbe69878911124df41aadbaf7f8a028186e39d1cd2ade8c3db4ef5207"
+        }
+      ]
+    },
+    {
+      "id": "SD05.py",
+      "scenario": "SD05",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd05.py",
+          "bytes": 68,
+          "sha256": "1953858745577797171604437684315ea9f490454eec19974693ea4415346426"
+        }
+      ]
+    },
+    {
+      "id": "SD05.js",
+      "scenario": "SD05",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "sd05.js",
+          "bytes": 67,
+          "sha256": "5562cd57f37315179377f0b28cbfbfd22cdc3d7902e55afb56a57bd0d7812b5e"
+        }
+      ]
+    },
+    {
+      "id": "SD05.back.py",
+      "scenario": "SD05",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd05b.py",
+          "bytes": 74,
+          "sha256": "112fb089ef674e3e5d073d57da014c0eda2cb9313adec1186e7e4080183373bd"
+        }
+      ]
+    },
+    {
+      "id": "SD06.py",
+      "scenario": "SD06",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd06.py",
+          "bytes": 103,
+          "sha256": "74e842e902dde5b5cb9d527384adc5a520615567a1fb0ae41fd542c95d55d62a"
+        }
+      ]
+    },
+    {
+      "id": "SD06.js",
+      "scenario": "SD06",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "sd06.js",
+          "bytes": 74,
+          "sha256": "227c542c10f8cc1c918e0cf031d97ff5ceff6b4ec97146f363417d0f9fcdb2b4"
+        }
+      ]
+    },
+    {
+      "id": "SD07.py",
+      "scenario": "SD07",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd07.py",
+          "bytes": 89,
+          "sha256": "dfd4da4f9b98e305320d665aabb35e9834a703284a694ecdd28ec367286e8100"
+        }
+      ]
+    },
+    {
+      "id": "SD07.js",
+      "scenario": "SD07",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "sd07.js",
+          "bytes": 78,
+          "sha256": "b5486f415b2796aef821e38befbe59ea66e40d6d1981c1f140fa669fc09d44d3"
+        }
+      ]
+    },
+    {
+      "id": "SD08.py",
+      "scenario": "SD08",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd08.py",
+          "bytes": 72,
+          "sha256": "eb885591c0568876c6d1e472a8cb284ef5a749ff6407b30978644b57775913d2"
+        }
+      ]
+    },
+    {
+      "id": "SD08.js",
+      "scenario": "SD08",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "sd08.js",
+          "bytes": 74,
+          "sha256": "660bb4670656cdb17087fe9c037ea6a634643239c4cba0ebb969f07371033235"
+        }
+      ]
+    },
+    {
+      "id": "SD09.py",
+      "scenario": "SD09",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd09.py",
+          "bytes": 82,
+          "sha256": "4b26c0079444544bbafcd2f81928c5f3b2c4e78a308b1ba7af37ca676f25a6c3"
+        }
+      ]
+    },
+    {
+      "id": "SD09.js",
+      "scenario": "SD09",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "sd09.js",
+          "bytes": 68,
+          "sha256": "61141ffad629bbcc540daeb504d010682528b08887d5c1758e40a6fa5eac3b82"
+        }
+      ]
+    },
+    {
+      "id": "SD10.py",
+      "scenario": "SD10",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd10.py",
+          "bytes": 38,
+          "sha256": "56cdce3f6b78e9290b240e8be2e7bee0fde829ec825eeab3d56ce33bb876c2bf"
+        }
+      ]
+    },
+    {
+      "id": "SD10.js",
+      "scenario": "SD10",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "sd10.js",
+          "bytes": 43,
+          "sha256": "089d40fa152e4e53f9b12045ab86b98ca232530f6b48519cb0adf37889f8bd4c"
+        }
+      ]
+    },
+    {
+      "id": "SD10.pure.py",
+      "scenario": "SD10",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd10p.py",
+          "bytes": 31,
+          "sha256": "0e106797c3f4bab976a2159804ceafad340b1aa8f7ffe9c723326f657d9b1f21"
+        }
+      ]
+    },
+    {
+      "id": "SD10.pure.js",
+      "scenario": "SD10",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "sd10p.js",
+          "bytes": 34,
+          "sha256": "76d823b499c289bfd69023ea0cbdbd610a3ce39a593ad94d8db604d6181f97e3"
+        }
+      ]
+    },
+    {
+      "id": "SD11.py",
+      "scenario": "SD11",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd11.py",
+          "bytes": 88,
+          "sha256": "19dffb296c3ce031e1f667774031ea89cac3d719f2bd7f01853025fd15f39175"
+        }
+      ]
+    },
+    {
+      "id": "SD11.js",
+      "scenario": "SD11",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "sd11.js",
+          "bytes": 81,
+          "sha256": "dc418e359b9b95810a98b068a080762a843377872d7dbf91bfa86bdeec016f9e"
+        }
+      ]
+    },
+    {
+      "id": "SD11.shadow.py",
+      "scenario": "SD11",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd11s.py",
+          "bytes": 92,
+          "sha256": "dff245c11e5ed6c95be892213cef13a871b100ac467a1545ad299faa0739984c"
+        }
+      ]
+    },
+    {
+      "id": "SD11.shadow.js",
+      "scenario": "SD11",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "sd11s.js",
+          "bytes": 85,
+          "sha256": "1289565f68c7fc829b281af893f9bc265d10e435421f7e2158312e8f5af833d6"
+        }
+      ]
+    },
+    {
+      "id": "SD12.py",
+      "scenario": "SD12",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd12.py",
+          "bytes": 176,
+          "sha256": "6e27dc25e033cff17473bf1ae9bd4d7a609f7c9289b6f620ca6a3d2c1c13a614"
+        }
+      ]
+    },
+    {
+      "id": "SD12.js",
+      "scenario": "SD12",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "sd12.js",
+          "bytes": 81,
+          "sha256": "6878de6eef386007216b37507196436b34228b2e6e8628bec6f06a64b51e5b4b"
+        }
+      ]
+    },
+    {
+      "id": "SD13.py",
+      "scenario": "SD13",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd13.py",
+          "bytes": 64,
+          "sha256": "011fc38a9d1d96edc606caa1dc21403aefc016034be5171ba5c815acf62df0d2"
+        }
+      ]
+    },
+    {
+      "id": "SD13.js",
+      "scenario": "SD13",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "sd13.js",
+          "bytes": 68,
+          "sha256": "85882758927cc72b5adac621cc2ee6f54cb057c6d37ee5e4360ec984491b907c"
+        }
+      ]
+    },
+    {
+      "id": "SD14.py",
+      "scenario": "SD14",
+      "language": "python",
+      "files": [
+        {
+          "path": "words.py",
+          "bytes": 30,
+          "sha256": "9910e2fc297f8665cc0c7a6a0dcf2522dbe3ad118bdab9b9cb20a4df678557ac"
+        },
+        {
+          "path": "app.py",
+          "bytes": 69,
+          "sha256": "eb94de76fae7815e7e5f95a24b5b355a6e2ca77570b489f95026bf7ec9f51b43"
+        }
+      ]
+    },
+    {
+      "id": "SD14.js",
+      "scenario": "SD14",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "words.js",
+          "bytes": 39,
+          "sha256": "67aa89ba626e2347953383978db41ff80ab894dd66138446fcafedbc910dfbff"
+        },
+        {
+          "path": "app.js",
+          "bytes": 81,
+          "sha256": "77f68eeb44e2765e53765655ec1d49addcb083de3f90c2e87dc07edc67e31989"
+        }
+      ]
+    },
+    {
+      "id": "SD15.py",
+      "scenario": "SD15",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd15.py",
+          "bytes": 95,
+          "sha256": "5600a4e3327c6aa56642a3a0251f487884291de6ef14db019728959a708abd77"
+        }
+      ]
+    },
+    {
+      "id": "SD15.js",
+      "scenario": "SD15",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "sd15.js",
+          "bytes": 72,
+          "sha256": "8132b8edb93fd01c5d42f30fc92c83fae64e9d67489c22a9501a84c676ed3f5c"
+        }
+      ]
+    },
+    {
+      "id": "SD16.py",
+      "scenario": "SD16",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd16.py",
+          "bytes": 126,
+          "sha256": "376ea3964d32bb8483ddf0c53689370a84d12aac27dd0a2843c984de822f3b32"
+        }
+      ]
+    },
+    {
+      "id": "SD16.js",
+      "scenario": "SD16",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "sd16.js",
+          "bytes": 122,
+          "sha256": "4028c01df54c1684661470a6d57a483bd25169d1721a23edaec1447c71b723a5"
+        }
+      ]
+    },
+    {
+      "id": "SD17.py",
+      "scenario": "SD17",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd17.py",
+          "bytes": 144,
+          "sha256": "51823170aef4a9c2e56af4cb7c77ae6461fb6d94f1d17ad8cb62a491898ad03c"
+        }
+      ]
+    },
+    {
+      "id": "SD17.js",
+      "scenario": "SD17",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "sd17.js",
+          "bytes": 136,
+          "sha256": "c79886df0ce4e477026a4b79b429b6ae31d5c7e966bd834c9b1852ff9ffb70bd"
+        }
+      ]
+    },
+    {
+      "id": "SD18.py",
+      "scenario": "SD18",
+      "language": "python",
+      "files": [
+        {
+          "path": "left.py",
+          "bytes": 40,
+          "sha256": "cf48e31fd726bebe047d8d551c4711c5c856d5a678134f125265a69c437eb0dc"
+        },
+        {
+          "path": "right.py",
+          "bytes": 38,
+          "sha256": "0993b4dee519d453dadfb6adaae34521293f99288c8647c04bc06e2648b80870"
+        }
+      ]
+    },
+    {
+      "id": "SD18.js",
+      "scenario": "SD18",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "left.js",
+          "bytes": 50,
+          "sha256": "1cceb64481d5f40b0abd6b043ff6a7cc593b33ba03ff60cc5be18c4ae107fd8d"
+        },
+        {
+          "path": "right.js",
+          "bytes": 48,
+          "sha256": "6309dad35e7b46f471b598c9e52a00511828cb7324be24e9fdacba1bb575a5ac"
+        }
+      ]
+    },
+    {
+      "id": "SD19.py",
+      "scenario": "SD19",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd19.py",
+          "bytes": 92,
+          "sha256": "6a128ced740f0b072bcae9861ed8790830338940a0fa0392cc52165f9509d857"
+        }
+      ]
+    },
+    {
+      "id": "SD19.js",
+      "scenario": "SD19",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "sd19.js",
+          "bytes": 63,
+          "sha256": "b2b7e50169396f9937412af6eb6a7be1bbe4f28b02cef44613e97c38a4c540bc"
+        }
+      ]
+    },
+    {
+      "id": "SD20.py",
+      "scenario": "SD20",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd20.py",
+          "bytes": 70,
+          "sha256": "ea41d3f230feb3369b95132a7fcbe6a38d8558b10928c6069924724791c7093a"
+        }
+      ]
+    },
+    {
+      "id": "SD20.js",
+      "scenario": "SD20",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "sd20.js",
+          "bytes": 52,
+          "sha256": "94b29634c2b0eff7162a53a27fe2d88910cd7d5d8e7e78be2a7f2452537b75b6"
+        }
+      ]
+    },
+    {
+      "id": "SD21.py",
+      "scenario": "SD21",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd21.py",
+          "bytes": 45,
+          "sha256": "6ea811695f267012dbaf54d5eb854d99d3db6899fe57d7d62c6d1591a9c3d0a1"
+        }
+      ]
+    },
+    {
+      "id": "SD21.js",
+      "scenario": "SD21",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "sd21.js",
+          "bytes": 136,
+          "sha256": "9d3b141f4ec7bd7dcd61fa9ee53a614972c9b201b5810575cd80876e744cb3fc"
+        }
+      ]
+    },
+    {
+      "id": "SD21.effect.py",
+      "scenario": "SD21",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd21e.py",
+          "bytes": 37,
+          "sha256": "43bdfa733a0a0490bf9c2740d7e2b6730a6fbbc1c4e9b0e133aeb4ffd48f293f"
+        }
+      ]
+    },
+    {
+      "id": "SD21.effect.js",
+      "scenario": "SD21",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "sd21e.js",
+          "bytes": 38,
+          "sha256": "f3d4e772fe9d69f8e09a45f98de48f267c18de0e90df482577b318af26c54089"
+        }
+      ]
+    },
+    {
+      "id": "SD22.js",
+      "scenario": "SD22",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "sd22.js",
+          "bytes": 170,
+          "sha256": "2ebefd3e57f2de924deb51bff179e900d43d957cee9f26773c1b90f86ab204de"
+        }
+      ]
+    },
+    {
+      "id": "SD23.py",
+      "scenario": "SD23",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd23.py",
+          "bytes": 62,
+          "sha256": "5dcb1b00948fece256de4af81a5d20d2c202f4ce68f5b070848c45695365d76b"
+        }
+      ]
+    },
+    {
+      "id": "SD23.js",
+      "scenario": "SD23",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "sd23.js",
+          "bytes": 67,
+          "sha256": "545b19a9672d2d24e31872740d769dc844a7cd27e42fb200ac82e0d97329eed6"
+        }
+      ]
+    },
+    {
+      "id": "SD24.py",
+      "scenario": "SD24",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd24.py",
+          "bytes": 139,
+          "sha256": "9b37396d704cc66bc91fcf6f50bb83ca7976ce66c4f7418bd0cab016d9c97ad7"
+        }
+      ]
+    },
+    {
+      "id": "SD24.js",
+      "scenario": "SD24",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "sd24.js",
+          "bytes": 139,
+          "sha256": "fe9c48a850eeb684680fcce306ad782897b8558f18e50aeb6a4fd00379d18336"
+        }
+      ]
+    },
+    {
+      "id": "SD25.py",
+      "scenario": "SD25",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd25.py",
+          "bytes": 56,
+          "sha256": "4db62c5557ca81a80b22164a3f8b483f804ee1f840d7d98053393ff52a303df0"
+        }
+      ]
+    },
+    {
+      "id": "SD25.star.py",
+      "scenario": "SD25",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd25s.py",
+          "bytes": 86,
+          "sha256": "852bc17459f3f0f42f7bce88ae05e8811fa67ce93d47c83854e82e87b903ccb7"
+        }
+      ]
+    },
+    {
+      "id": "SD25.js",
+      "scenario": "SD25",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "sd25.js",
+          "bytes": 56,
+          "sha256": "f10ed465164e737ad02b559555e9a422c03da035dd82abc1b2a2e214d2e95264"
+        }
+      ]
+    },
+    {
+      "id": "SD26.py",
+      "scenario": "SD26",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd26.py",
+          "bytes": 14,
+          "sha256": "78e0ceb11df00d16c2e3db2745a266a67d368b2237126be82ff8ee2b721d83a4"
+        }
+      ]
+    },
+    {
+      "id": "SD26.js",
+      "scenario": "SD26",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "sd26.js",
+          "bytes": 14,
+          "sha256": "136114415287c1a26d0dbf2a03654bd2e13ef4dffdf3b06b1cb524d558428c61"
+        }
+      ]
+    },
+    {
+      "id": "SD27.py",
+      "scenario": "SD27",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd27.py",
+          "bytes": 28,
+          "sha256": "5a9974b5f75988fb351e211698afff20c6035eb48248455e9584a62c1b86d1eb"
+        }
+      ]
+    },
+    {
+      "id": "SD27.js",
+      "scenario": "SD27",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "sd27.js",
+          "bytes": 30,
+          "sha256": "cb420247d5949c88fec6cb2d0174cb635d67032747d6b82195fa2ab9101f1f62"
+        }
+      ]
+    },
+    {
+      "id": "SD28.py",
+      "scenario": "SD28",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd28.py",
+          "bytes": 37,
+          "sha256": "2137dc9e4a63b9d7805715eda8196931e32e4afdadba3bcd81be5b6369cecbc7"
+        }
+      ]
+    },
+    {
+      "id": "SD28.js",
+      "scenario": "SD28",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "sd28.js",
+          "bytes": 39,
+          "sha256": "624d9084703d806d480173a67f1056e82406034e0fe91ef9327d4817f7f4875d"
+        }
+      ]
+    },
+    {
+      "id": "SD29.py",
+      "scenario": "SD29",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd29.py",
+          "bytes": 68,
+          "sha256": "74601ac11bec9f76b25fef778d5e3276e92feac5db876c9bcea2b785d9e570c6"
+        }
+      ]
+    },
+    {
+      "id": "SD30.py",
+      "scenario": "SD30",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd30.py",
+          "bytes": 27,
+          "sha256": "916e376691d30b7b1b9d13ee9edc72403b808bfb231ddbdf4df5cdbc3b7f958d"
+        }
+      ]
+    },
+    {
+      "id": "SD31.py",
+      "scenario": "SD31",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd31.py",
+          "bytes": 64,
+          "sha256": "d5f82575594dfeb6af3a3886ff7d9c29fafb84ee0e9db42d6cc32d415fef4587"
+        }
+      ]
+    },
+    {
+      "id": "SD32.py",
+      "scenario": "SD32",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd32.py",
+          "bytes": 65,
+          "sha256": "d4b3249868f43179129137c885f169139a590764468e79f8c02077a2f174b873"
+        }
+      ]
+    },
+    {
+      "id": "SD33.py",
+      "scenario": "SD33",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd33.py",
+          "bytes": 28,
+          "sha256": "5a9974b5f75988fb351e211698afff20c6035eb48248455e9584a62c1b86d1eb"
+        }
+      ]
+    },
+    {
+      "id": "SD34.py",
+      "scenario": "SD34",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd34.py",
+          "bytes": 28,
+          "sha256": "5a9974b5f75988fb351e211698afff20c6035eb48248455e9584a62c1b86d1eb"
+        }
+      ]
+    },
+    {
+      "id": "SD35.py",
+      "scenario": "SD35",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd35.py",
+          "bytes": 27,
+          "sha256": "55f7ab0624b7375099c61203c16e19fd94256ec23f749829fc77ac59f3f475d8"
+        }
+      ]
+    },
+    {
+      "id": "SD36.py",
+      "scenario": "SD36",
+      "language": "python",
+      "files": [
+        {
+          "path": "sd36.py",
+          "bytes": 13,
+          "sha256": "312199ffb260cd330adab8db74902a1f8d7a4d77cdceb2af128545ec7becb510"
+        }
+      ]
+    },
+    {
+      "id": "SD36.js",
+      "scenario": "SD36",
+      "language": "javascript",
+      "files": [
+        {
+          "path": "sd36.js",
+          "bytes": 19,
+          "sha256": "e0df7ef0b5f7eabb9b130b18eabe0fee4e9d914760b8e6506d6fe97d9eb41b1b"
+        }
+      ]
+    }
+  ]
+}

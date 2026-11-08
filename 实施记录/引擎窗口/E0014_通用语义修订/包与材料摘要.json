@@ -1,0 +1,21 @@
+{
+  "identity": "e-development-mechanisms/0.2.2-rc1",
+  "rule_canonical_sha256": "2d56fcf8ff661f1427fdb2b5175066a7bc0c33d00a818bab5faa6975faea2cce",
+  "model_canonical_sha256": "e414267c382a571ac8fe26948f4ed5015e567caa817fa912a8040300bafcd97d",
+  "production_members_sha256": "f5caf04920d5c8df28135c026c934ef8e921d653754f1397c1d3931ab33fe01a",
+  "native_materials": {
+    "path": "交付文档/引擎窗口/E0014_通用语义修订/native-materials.json",
+    "bytes": 36864,
+    "sha256": "36648a5731b044471346c1e8abb5f9ec898bb27543ae2cc42480d80ac87bb0d0"
+  },
+  "rules": {
+    "path": "交付文档/引擎窗口/E0014_通用语义修订/rule_pack.json",
+    "bytes": 2402,
+    "sha256": "dc69acfee1bf41ea4e04f44369f7d311f5e06d328b60b2bf9d406d1b681eb74c"
+  },
+  "models": {
+    "path": "交付文档/引擎窗口/E0014_通用语义修订/model_pack.json",
+    "bytes": 28058,
+    "sha256": "574a2046f577e214c8b727429f6c9193972719fa663019b24368b0663d36210c"
+  }
+}

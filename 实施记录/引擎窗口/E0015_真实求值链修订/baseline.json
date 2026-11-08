@@ -1,0 +1,469 @@
+{
+  "schema": "e0015-author-baseline/1",
+  "root": "C:\\Users\\hegua\\Documents\\ChatGPT\\测试",
+  "parent_sha256": "6b5b73969264f3e9baa2a65d590385100af8a2144b457d7f9212e3214e5b50e2",
+  "rows": [
+    {
+      "member": "security_engine/__init__.py",
+      "parent_sha256": "2319681352f4aea5034cefbdf875b6a63e7e4dd967cd5a5b51bf57a76839eb32",
+      "parent_bytes": 207,
+      "workspace_sha256": "e3a09ff9360ca151b7ea98a354e70d7224c0f77c9ec4dab62d7ac09840328861"
+    },
+    {
+      "member": "security_engine/artifacts.py",
+      "parent_sha256": "d8783bf54a3f5f69bdd2baff5881e421da68b13a3c05b2bc13fa64a137748f4b",
+      "parent_bytes": 12889,
+      "workspace_sha256": "8abf0bb15f0179a59c43ac48d6a604625377b902ffaf83739117065b5a48a1d8"
+    },
+    {
+      "member": "security_engine/boundary.py",
+      "parent_sha256": "ca888104c18b71b5f04ab4dc2d370d25f4f2eddddb649c843c480caa3e2a20c9",
+      "parent_bytes": 10451,
+      "workspace_sha256": "72a954e5b45a3c395d630a3d5352d09604d0b29cb7cd34fb911bb4d4acda79ac"
+    },
+    {
+      "member": "security_engine/development/__init__.py",
+      "parent_sha256": "d3bbba7df1bb005b21ed4225411917f8972514a08b10a4cf6d9ad9c658e8c2c5",
+      "parent_bytes": 92,
+      "workspace_sha256": "d3bbba7df1bb005b21ed4225411917f8972514a08b10a4cf6d9ad9c658e8c2c5"
+    },
+    {
+      "member": "security_engine/development/catalogue.py",
+      "parent_sha256": "d694e4b2eaa96dbce31ea102d2b5d384b98ab6e4ded4bce6a244db7f3f43ea09",
+      "parent_bytes": 4378,
+      "workspace_sha256": "d694e4b2eaa96dbce31ea102d2b5d384b98ab6e4ded4bce6a244db7f3f43ea09"
+    },
+    {
+      "member": "security_engine/development/catalogue_i3.py",
+      "parent_sha256": "dd031d1d0951b40bcd52ee2b7846de0718916e944a29944463768864745c36cb",
+      "parent_bytes": 12002,
+      "workspace_sha256": "dd031d1d0951b40bcd52ee2b7846de0718916e944a29944463768864745c36cb"
+    },
+    {
+      "member": "security_engine/experience/__init__.py",
+      "parent_sha256": "a179f1884aa0169e108c0cc506b8c2e2d5ddab310117c6a5459bbe59778caaad",
+      "parent_bytes": 550,
+      "workspace_sha256": "a179f1884aa0169e108c0cc506b8c2e2d5ddab310117c6a5459bbe59778caaad"
+    },
+    {
+      "member": "security_engine/experience/compiler.py",
+      "parent_sha256": "d658b815abb12c0d517cab548baf5f99887b9d0339a64088f18fb08abf4024d8",
+      "parent_bytes": 5396,
+      "workspace_sha256": "d658b815abb12c0d517cab548baf5f99887b9d0339a64088f18fb08abf4024d8"
+    },
+    {
+      "member": "security_engine/experience/evaluation.py",
+      "parent_sha256": "df40fc22c78815f73693fbd0fe0a083a1204cc6f1dc4ed3b5185ed209baa231c",
+      "parent_bytes": 10136,
+      "workspace_sha256": "df40fc22c78815f73693fbd0fe0a083a1204cc6f1dc4ed3b5185ed209baa231c"
+    },
+    {
+      "member": "security_engine/experience/m_adapter.py",
+      "parent_sha256": "fa5946212ae17948a8312dc09225b7edd5d9ec0d73ca7cd1e205e39134465754",
+      "parent_bytes": 6317,
+      "workspace_sha256": "fa5946212ae17948a8312dc09225b7edd5d9ec0d73ca7cd1e205e39134465754"
+    },
+    {
+      "member": "security_engine/experience/types.py",
+      "parent_sha256": "1fbd8896e9fe6c423302d931d99aa69a245b5f25da177a564f9c0d8770a82ee5",
+      "parent_bytes": 6848,
+      "workspace_sha256": "1fbd8896e9fe6c423302d931d99aa69a245b5f25da177a564f9c0d8770a82ee5"
+    },
+    {
+      "member": "security_engine/frontends/__init__.py",
+      "parent_sha256": "529c960d908a2354a07fbd32da5a9163f0f67e158db6623d17e55e5f9692266e",
+      "parent_bytes": 83,
+      "workspace_sha256": "cbcfde0513bf18d1c65a770a65817d1c8131c075adb22efeb04bb7f849c74bfa"
+    },
+    {
+      "member": "security_engine/frontends/base.py",
+      "parent_sha256": "6fe02626842ace7a2e1c05ce558701e7e6e3ab6aebe2b879202d7c11f400b10d",
+      "parent_bytes": 1817,
+      "workspace_sha256": "7569fedcb57723305b2121a50c36a45257d665a78fa3248f915b02eb758424b1"
+    },
+    {
+      "member": "security_engine/frontends/javascript.py",
+      "parent_sha256": "1a275125493baae6778faf5d1c2522c57735a12bb4c141108d7b8f2c68f898a0",
+      "parent_bytes": 21560,
+      "workspace_sha256": "eb060dcc642aec6764cb8b5fccef826e3e2f6cb476bb86c5b2a1293a8c3f7364"
+    },
+    {
+      "member": "security_engine/frontends/python.py",
+      "parent_sha256": "b5ae7c949497dc313b3a72071b92ab64eb081b8417dfb81775417078ac5771e7",
+      "parent_bytes": 10792,
+      "workspace_sha256": "01b83a3f018e6abba04c93a7c5128c1b43e85d105487297fe458a1753f3f65f8"
+    },
+    {
+      "member": "security_engine/index/__init__.py",
+      "parent_sha256": "2c13b64e707df397fe8789d3fdf4b36edc19cd840f29fd50be788f03da987872",
+      "parent_bytes": 83,
+      "workspace_sha256": "416cdd8e422220100de797a738b1ebb9024eac6ce216bbfa51c52fd12e44f212"
+    },
+    {
+      "member": "security_engine/index/dependencies.py",
+      "parent_sha256": "5aaa220821c9175ea3c4ee9e32f05a2ee416eed9f65b5ad0037822d680bbfe8e",
+      "parent_bytes": 7448,
+      "workspace_sha256": "a1363f5b8f1a793e61672a872e13b5487d4224219721dcd7794911a439740b5c"
+    },
+    {
+      "member": "security_engine/index/project.py",
+      "parent_sha256": "5bdd45239be9529fdc75abe8bfec67bdb41de111798539388774625b4f05fc8b",
+      "parent_bytes": 14337,
+      "workspace_sha256": "aacbc91bdde5c83af6e7f0e6f21c930bfefd4e12f2146af79b59c8c607694f41"
+    },
+    {
+      "member": "security_engine/ir/__init__.py",
+      "parent_sha256": "b89717092f7776e2349f4099ee647c331524c0f95d878183e31ecae9e2a618eb",
+      "parent_bytes": 81,
+      "workspace_sha256": "1cc11853249d37844bab0fa93d76cabe7ed8fece268b6d2841bfcad818239413"
+    },
+    {
+      "member": "security_engine/ir/syntax.py",
+      "parent_sha256": "9f7f515fc8a7fe01f3c050b8ae6143b125be3735797acb2973107f7d2885715c",
+      "parent_bytes": 6095,
+      "workspace_sha256": "caa46f6f8b02b4ab677bb2ea89cc78155e59ece7403a4585127955be1995f258"
+    },
+    {
+      "member": "security_engine/limits.py",
+      "parent_sha256": "ff9cf5d31a91c0cee9f2880d09d9686846ad6aa46964d5ffab2d322b3b70f525",
+      "parent_bytes": 5622,
+      "workspace_sha256": "1d3d7d7d08ce903d6f6be8af133aa1c0f9a8b1d59db45fae408d0ebbe5a02f60"
+    },
+    {
+      "member": "security_engine/project/__init__.py",
+      "parent_sha256": "14579ad81280c3b7dc6ef5c81adbe81c7c3322fb5cbe39636173584afd867e4e",
+      "parent_bytes": 102,
+      "workspace_sha256": "988747858c14861725029aef505b27217808d951dc2115846349998e187b40c7"
+    },
+    {
+      "member": "security_engine/project/build.py",
+      "parent_sha256": "c9a142aeee0339f64a2b924d9169d8785b7b605d691f87a0f96233f7edc0a390",
+      "parent_bytes": 11357,
+      "workspace_sha256": "c9a142aeee0339f64a2b924d9169d8785b7b605d691f87a0f96233f7edc0a390"
+    },
+    {
+      "member": "security_engine/project/context.py",
+      "parent_sha256": "77ccf13c058a987f18b2792fc37c8bcc8a6b0276d07b977ddd8f76d1fa329b11",
+      "parent_bytes": 3894,
+      "workspace_sha256": "aa77019c39b6d2680b628e97d755d4b5e8cd4a69eea02b30e8eb5dc2b6be9fad"
+    },
+    {
+      "member": "security_engine/project/planner.py",
+      "parent_sha256": "03aa184c99d698faeecabf694a05c391cbeef399d9864718ac0a977c60866fae",
+      "parent_bytes": 4418,
+      "workspace_sha256": "03aa184c99d698faeecabf694a05c391cbeef399d9864718ac0a977c60866fae"
+    },
+    {
+      "member": "security_engine/rules/__init__.py",
+      "parent_sha256": "f900b71bad2196dd6a8a8a71325165841af15cb6872e8d1bb89bf627f053f26e",
+      "parent_bytes": 165,
+      "workspace_sha256": "1ed533a27e8a650c3c76e25e6db3655f0cafb1539f8cc1ea252d98dac3071fb1"
+    },
+    {
+      "member": "security_engine/rules/api_mutations.py",
+      "parent_sha256": "8150a0bcef04b5e164a61f363ac2c94b154fcecf771c179f73739acb14c102ca",
+      "parent_bytes": 2183,
+      "workspace_sha256": "8150a0bcef04b5e164a61f363ac2c94b154fcecf771c179f73739acb14c102ca"
+    },
+    {
+      "member": "security_engine/rules/arguments.py",
+      "parent_sha256": "ad76f95745cc3bc979b4c7afbe7aea1a9be427edee5cbc9ecc01cf60aeeaafbd",
+      "parent_bytes": 1756,
+      "workspace_sha256": "ad76f95745cc3bc979b4c7afbe7aea1a9be427edee5cbc9ecc01cf60aeeaafbd"
+    },
+    {
+      "member": "security_engine/rules/bindings.py",
+      "parent_sha256": "ee2cdf8b4533867904292f5c0481d90ce90f9e5279171b29d7ec0bfa10546bda",
+      "parent_bytes": 39867,
+      "workspace_sha256": "ee2cdf8b4533867904292f5c0481d90ce90f9e5279171b29d7ec0bfa10546bda"
+    },
+    {
+      "member": "security_engine/rules/capabilities.py",
+      "parent_sha256": "7f7ef4a497ebecfa383e6ef65209b8e9cd84c88684b53a648ccebff7ead4083e",
+      "parent_bytes": 8686,
+      "workspace_sha256": "7f7ef4a497ebecfa383e6ef65209b8e9cd84c88684b53a648ccebff7ead4083e"
+    },
+    {
+      "member": "security_engine/rules/catalog.py",
+      "parent_sha256": "3ac48794addd95009f63f0a42e5a1a89146ea7c5a94a8c3a8d2c202629daa00c",
+      "parent_bytes": 4480,
+      "workspace_sha256": "589e996a401e141fc8ce20698f32afea88b3e45aa817aa0b248d2f6aa49a6559"
+    },
+    {
+      "member": "security_engine/rules/commonjs.py",
+      "parent_sha256": "1ec57058c0bef995223c6ae3ee307133ce1c10eadfec9c5634bfa02deaabe178",
+      "parent_bytes": 12572,
+      "workspace_sha256": "1ec57058c0bef995223c6ae3ee307133ce1c10eadfec9c5634bfa02deaabe178"
+    },
+    {
+      "member": "security_engine/rules/commonjs_objects.py",
+      "parent_sha256": "70cd910b9b520656fcb37a67c309ba9071ed2a57cbce1311553b24652ac6e28f",
+      "parent_bytes": 15948,
+      "workspace_sha256": "70cd910b9b520656fcb37a67c309ba9071ed2a57cbce1311553b24652ac6e28f"
+    },
+    {
+      "member": "security_engine/rules/engine.py",
+      "parent_sha256": "327f0c853d17ebf6e4ac072601a9e8f292f8c1d56241e87440bb4c432412f748",
+      "parent_bytes": 13961,
+      "workspace_sha256": "327f0c853d17ebf6e4ac072601a9e8f292f8c1d56241e87440bb4c432412f748"
+    },
+    {
+      "member": "security_engine/rules/evidence.py",
+      "parent_sha256": "f8a354dbc43ec2c26c8e2d4c9e99487b54176faad6f7f7f3bfa19218cadd27b2",
+      "parent_bytes": 22283,
+      "workspace_sha256": "f8a354dbc43ec2c26c8e2d4c9e99487b54176faad6f7f7f3bfa19218cadd27b2"
+    },
+    {
+      "member": "security_engine/rules/framework.py",
+      "parent_sha256": "d5d849e511b6d0578c7ffd3a1b4cd17843169fb0ee4f65555051e2a21a1cb678",
+      "parent_bytes": 5441,
+      "workspace_sha256": "d08e5b9674a5f3b93e0b3b0236142f5b354a4c05a4df554671aa89875124338a"
+    },
+    {
+      "member": "security_engine/rules/js_links.py",
+      "parent_sha256": "8205d53c71bae54722ed00362a8bdbc64698fb51479aef02a6c6003887d6c94d",
+      "parent_bytes": 11117,
+      "workspace_sha256": "8205d53c71bae54722ed00362a8bdbc64698fb51479aef02a6c6003887d6c94d"
+    },
+    {
+      "member": "security_engine/rules/js_trivia.py",
+      "parent_sha256": "25c9d3158fa84697233af576f12a3ef23f217a85e2f54a309800f81bb4910c46",
+      "parent_bytes": 9065,
+      "workspace_sha256": "25c9d3158fa84697233af576f12a3ef23f217a85e2f54a309800f81bb4910c46"
+    },
+    {
+      "member": "security_engine/rules/path_effects.py",
+      "parent_sha256": "20e694cb0cc41ead36d4cb059617cc311ca98e41f628a6af43a71c197a1b3b37",
+      "parent_bytes": 2925,
+      "workspace_sha256": "20e694cb0cc41ead36d4cb059617cc311ca98e41f628a6af43a71c197a1b3b37"
+    },
+    {
+      "member": "security_engine/rules/python_relations.py",
+      "parent_sha256": "decf3dd14e108c54c96e77bf3f5420c4d29cc5330ce9f1cd2dca6bc87d3a2a29",
+      "parent_bytes": 15456,
+      "workspace_sha256": "decf3dd14e108c54c96e77bf3f5420c4d29cc5330ce9f1cd2dca6bc87d3a2a29"
+    },
+    {
+      "member": "security_engine/rules/runner.py",
+      "parent_sha256": "1fb755876e4f74345ec49713e1b12fbd4f3a682991654cf258ea368bb20abbcb",
+      "parent_bytes": 8038,
+      "workspace_sha256": "1fb755876e4f74345ec49713e1b12fbd4f3a682991654cf258ea368bb20abbcb"
+    },
+    {
+      "member": "security_engine/rules/solver.py",
+      "parent_sha256": "e11d496e6a7c14079a07f4437452b508c92a91c5ee23b9bbc26c37a0a489d55f",
+      "parent_bytes": 5667,
+      "workspace_sha256": "2e648a01848c94356b79069ac878e18caa35f3b1c53e4ee6dec65fb07c2b7bd5"
+    },
+    {
+      "member": "security_engine/rules/string_effects.py",
+      "parent_sha256": "51cd639927cf1b6b2eb21a0e571236b26c294450a7cc79cb29a7a9f163cb5954",
+      "parent_bytes": 3538,
+      "workspace_sha256": "51cd639927cf1b6b2eb21a0e571236b26c294450a7cc79cb29a7a9f163cb5954"
+    },
+    {
+      "member": "security_engine/rules/usage_arguments.py",
+      "parent_sha256": "2c647aafc16cbfb997f978f15716c41ec375e8daf5cd28bdfa31329412caec69",
+      "parent_bytes": 6974,
+      "workspace_sha256": "2c647aafc16cbfb997f978f15716c41ec375e8daf5cd28bdfa31329412caec69"
+    },
+    {
+      "member": "security_engine/rules/worker.py",
+      "parent_sha256": "f8b8a95e89df5a20b3c0bc085a25fc8cdb28463b80e259e1e554d16755595dd3",
+      "parent_bytes": 3296,
+      "workspace_sha256": "2a46b0e07a8bb8158c04a4b8c2e322b0bb905c7bac5bc47fed259146b4b934d5"
+    },
+    {
+      "member": "security_engine/semantics/__init__.py",
+      "parent_sha256": "66f7d0e31cc8497cc4e81e758dabecd748d31fc8cc10a1021a224a8e9124c01c",
+      "parent_bytes": 242,
+      "workspace_sha256": "5ce73e352758a1b007d45460a735e2e08525d2e275f66c32316aa43b62317951"
+    },
+    {
+      "member": "security_engine/semantics/artifacts.py",
+      "parent_sha256": "dbf16e8e4805f97367fd1a7570dc33247de33d8b0fb98f6cb8af899b31fc79fe",
+      "parent_bytes": 41709,
+      "workspace_sha256": "88dee96e939749c3e8ee3b91d5dfcb3aeb87a712ce22e6c54d972c9343c7face"
+    },
+    {
+      "member": "security_engine/semantics/bindings.py",
+      "parent_sha256": "68a216a822db3b8eb89cd16a2ae5eddd643a736f251645b6f3e13fa34236d2b8",
+      "parent_bytes": 12898,
+      "workspace_sha256": "68a216a822db3b8eb89cd16a2ae5eddd643a736f251645b6f3e13fa34236d2b8"
+    },
+    {
+      "member": "security_engine/semantics/boundary.py",
+      "parent_sha256": "49f49428763d6d97e9bc213a1e3176d05aca2d3e553e57f16f77ccf95c1a3b0f",
+      "parent_bytes": 7834,
+      "workspace_sha256": "3e57f522b2cdb3a5b0dcd974a6cd6518c9c72a0357a3ff3f3533cd29939e2e6b"
+    },
+    {
+      "member": "security_engine/semantics/bridge_types.py",
+      "parent_sha256": "bbaec044bff1858d97c9583b6a189a8f86a6c80857062b40150e65f9a134557c",
+      "parent_bytes": 3718,
+      "workspace_sha256": "7da7be2c11f7cf18283110e4c0eaca94c82903c5f05ed504088b982e3c44adbc"
+    },
+    {
+      "member": "security_engine/semantics/bridge_versions.py",
+      "parent_sha256": "91941d621c3063db9a2ca3f0e7301e61600b965f64c2f080dd9bee5efb77aec1",
+      "parent_bytes": 643,
+      "workspace_sha256": "7e9f9ea52fd50e2127965f3f5e3dd07086215dc7d0e8bd69cb6e1b4bb70f8bc6"
+    },
+    {
+      "member": "security_engine/semantics/calls.py",
+      "parent_sha256": "7ad2cf9f9274cb4a09ef8e60ae143992dcc3138970d7f2e0861e528ffdec6035",
+      "parent_bytes": 4061,
+      "workspace_sha256": "eb9a42e363dec7605992491a28e7f103efd76f413cc4c10dc52fa78ff8e25853"
+    },
+    {
+      "member": "security_engine/semantics/cfg.py",
+      "parent_sha256": "2fc8b38a2b125a32196e7857bdb93b2d510c93602d0a6191aef6541b32682529",
+      "parent_bytes": 13667,
+      "workspace_sha256": "b65c35d429d1497ff0be6e92a0e47f01d31543933448a43a827e8ac7f0abc3fe"
+    },
+    {
+      "member": "security_engine/semantics/closeout.py",
+      "parent_sha256": "9f49bc6398b74c2b4ce584712567ebe17b97259fe37132f9357d78c2f123fb12",
+      "parent_bytes": 5717,
+      "workspace_sha256": "8d7b0149ce43447b3a9a358a9a5a503efc3f916902d7a736f70918df71328872"
+    },
+    {
+      "member": "security_engine/semantics/completion.py",
+      "parent_sha256": "0621921ca9adb11381016e1b145d6fe5a175171ce18847d6f9c2f32536e95c12",
+      "parent_bytes": 3279,
+      "workspace_sha256": null
+    },
+    {
+      "member": "security_engine/semantics/domain.py",
+      "parent_sha256": "a950add54660aacb5b3820a29aee9e60ae46d311f84e3b8ad90aeb980132a69d",
+      "parent_bytes": 8566,
+      "workspace_sha256": "b8be5c0523eeb0422d253d100be86f3adedc7e37fda81ea2f512f6f51e953ba3"
+    },
+    {
+      "member": "security_engine/semantics/identity_bridge.py",
+      "parent_sha256": "96607a6218d99be6346e2d741f977d47a99decbbf7959d2c6428afddb575caa6",
+      "parent_bytes": 3993,
+      "workspace_sha256": "14f8bf0364a4041e7260071eafd6bc3144d85d1d9cc2d1f66420801f04f034a8"
+    },
+    {
+      "member": "security_engine/semantics/invalidation.py",
+      "parent_sha256": "76d4dbc36aab2aa0fff2fc2aef206c43298b209c442ca52130e1ba5494a2c23b",
+      "parent_bytes": 8732,
+      "workspace_sha256": "bfb2068a1dd3a94bb90fad1363d01a43ec724856b2aef5d5f0b6bd644f983fd0"
+    },
+    {
+      "member": "security_engine/semantics/ir.py",
+      "parent_sha256": "6c470bd90e9be6f8b74e260115067463982d95db23316601220a5c845b22055a",
+      "parent_bytes": 5507,
+      "workspace_sha256": "4ecfc2e7cdd5a26f647172c65ab7d6c073446af5833d8c559cdc72919419aa63"
+    },
+    {
+      "member": "security_engine/semantics/limits.py",
+      "parent_sha256": "6a039cd8437e18e88efef385652f7ef1d6c75c8883a554167dea233c431a9d32",
+      "parent_bytes": 7979,
+      "workspace_sha256": "9f80d106c130222b2eb74ee5d73c626c3872f22a534808aad74ccf34c669ecc6"
+    },
+    {
+      "member": "security_engine/semantics/lowering/__init__.py",
+      "parent_sha256": "60c8f2c6a5611c9ca48e353c2c3407a9aa709ee7710e889b28a99a1ba8a9aa4d",
+      "parent_bytes": 85,
+      "workspace_sha256": "cf5c941d54a6c967bf3aa868fc3a91dd049df7cec01e729dafe78b010ed6f1aa"
+    },
+    {
+      "member": "security_engine/semantics/lowering/common.py",
+      "parent_sha256": "d21a4c725ed187c560e622724d7fa4b029c10733e48a18fb6a9e837e2ed854bb",
+      "parent_bytes": 4656,
+      "workspace_sha256": "c493f01a9fd4ed98ab10b17c9a3af65ccc63709db6112581e7dc8219af6bc51c"
+    },
+    {
+      "member": "security_engine/semantics/lowering/javascript.py",
+      "parent_sha256": "2b62f0bba77253a436a1129a3502c7678c73a7e545c884f3f180cb070cdd16d5",
+      "parent_bytes": 24967,
+      "workspace_sha256": "4d8a05da26bd1a6989c6046a46cc7586e8f29939e44195bb101094f76b3b1502"
+    },
+    {
+      "member": "security_engine/semantics/lowering/javascript_native_v1.py",
+      "parent_sha256": "2b62f0bba77253a436a1129a3502c7678c73a7e545c884f3f180cb070cdd16d5",
+      "parent_bytes": 24967,
+      "workspace_sha256": "a833d6a5e2e8b1acda7068ea52d3e8c19626c4ad4c7dcf804f7933fbf37d60b0"
+    },
+    {
+      "member": "security_engine/semantics/lowering/python.py",
+      "parent_sha256": "c51634034b9e52ff5f64c128787b24056a749c599a9429b6423653a5afe125f7",
+      "parent_bytes": 17874,
+      "workspace_sha256": "c51634034b9e52ff5f64c128787b24056a749c599a9429b6423653a5afe125f7"
+    },
+    {
+      "member": "security_engine/semantics/models.py",
+      "parent_sha256": "0ddfd4c3e7969ba9c1339f89c4c03be04d6c266f071d094cf697e78bedcd2002",
+      "parent_bytes": 3825,
+      "workspace_sha256": "002aeeeb84aa8564eb1b57a83f90cecd89b8a0c650599d6fd49c23c3778929cf"
+    },
+    {
+      "member": "security_engine/semantics/solver.py",
+      "parent_sha256": "c1787143ea15351ac5a27c0810f664a65b5956a589abad562946b05c720d00d7",
+      "parent_bytes": 6036,
+      "workspace_sha256": "5890675d25833722d12462db694d870242e074a94ff4b5cee7d598d93a1749b6"
+    },
+    {
+      "member": "security_engine/semantics/static_exports.py",
+      "parent_sha256": "f8a9cf10c969dc6ed34053fea8dcad2943527da904ec1e9a05a6c6e1e55fa1ed",
+      "parent_bytes": 11210,
+      "workspace_sha256": "f8a9cf10c969dc6ed34053fea8dcad2943527da904ec1e9a05a6c6e1e55fa1ed"
+    },
+    {
+      "member": "security_engine/semantics/summaries.py",
+      "parent_sha256": "544aa5d2833173063e5c1a3b24abb1f1a37cb239b3865ca84e010f4dac58b9df",
+      "parent_bytes": 27320,
+      "workspace_sha256": "9ae23811b6d21632abf2e5042aceaaa2cd501b80c65869077dffdeb69ba23e96"
+    },
+    {
+      "member": "security_engine/semantics/summaries_e2b_v1.py",
+      "parent_sha256": "34190066236d3a11285b1079eb7fde5fb6070cc52519742f193563692427062f",
+      "parent_bytes": 10206,
+      "workspace_sha256": "c03461d61d5644b6bd695fc21446d603b4a4da854bf29f2992d44d5eae224a72"
+    },
+    {
+      "member": "security_engine/semantics/transfer.py",
+      "parent_sha256": "1f7e13ebf54984115ee092589c67b5a45157a50b0b81c55eef4a86cf61295a15",
+      "parent_bytes": 36706,
+      "workspace_sha256": "1f7e13ebf54984115ee092589c67b5a45157a50b0b81c55eef4a86cf61295a15"
+    },
+    {
+      "member": "security_engine/semantics/versions.py",
+      "parent_sha256": "0674f4c58eb405b14b1458bf80151207b8599e27aed700971def97c5c58dd406",
+      "parent_bytes": 640,
+      "workspace_sha256": "8558e04dd4defa67113c8d5b370643cbf0b88946e83b0f669494e883abe1671c"
+    },
+    {
+      "member": "security_engine/semantics/witness.py",
+      "parent_sha256": "0582afc6af174e3a41941c74c976c46d93b05c78cd0814dc4a820ca9f70a4d44",
+      "parent_bytes": 4592,
+      "workspace_sha256": "516f9a2e1f40da2a352e44e13b96dc0265d2a5bf27b1b07b233efff58353b578"
+    },
+    {
+      "member": "security_engine/semantics/worker.py",
+      "parent_sha256": "e0dd0cb651f37b498f33be793d71c5fbabdb7ab1e7f6df4f41a2fd6290b7af24",
+      "parent_bytes": 10685,
+      "workspace_sha256": "42511aa85801d2ae5f8a1855c56cea849585d3a920d040127eac38ddd1eb495a"
+    },
+    {
+      "member": "security_engine/source.py",
+      "parent_sha256": "6ed3e1d35351459439119d7eda4a6b0882a6ba3ee2116124e3d82757db507b7b",
+      "parent_bytes": 5520,
+      "workspace_sha256": "a04868e70ad98936b539c7ef319b8debe8b8afa6fbc1b0606602939f6187b193"
+    },
+    {
+      "member": "security_engine/versions.py",
+      "parent_sha256": "14eaf3dc5e8003eba64084c960a56748a9b31dfa79beda0794ac9d919e39d8d3",
+      "parent_bytes": 1022,
+      "workspace_sha256": "395f8f0e214064c7fd60ee4e5a2044c0aa184f76daaaf8a775d329c3d9509fa6"
+    },
+    {
+      "member": "security_engine/worker.py",
+      "parent_sha256": "f79a40c9b462d768ab0d032efad6737a9444fe50b11303e88cd0a738fb9fec15",
+      "parent_bytes": 15588,
+      "workspace_sha256": "1366e2eaeccf3c448227927696acc88138b59aeeb7bbfe68f2f870ba5b3a9015"
+    }
+  ]
+}

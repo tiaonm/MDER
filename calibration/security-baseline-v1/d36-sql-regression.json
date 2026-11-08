@@ -1,0 +1,793 @@
+{
+  "cases": [
+    {
+      "end_line": 6,
+      "expected": true,
+      "expected_source": {
+        "file_sha256": "be9b0a3fc62d713ed4cd622eaee7d1e9a07ec95783cf1b51b19eb8e1c7885897",
+        "kind": "preexisting-model-annotation",
+        "line": 5,
+        "model_version": "security-baseline/0.1.0"
+      },
+      "id": "model-py-django-debug-001-positive",
+      "path": "models/settings_positive.py",
+      "reason": "D26预先写入的具名模式正/正常对照；不是实际漏洞真值。",
+      "rule_ids": [
+        "PY.DJANGO.DEBUG-001"
+      ],
+      "start_line": 6,
+      "stratum": "declared-model-patterns"
+    },
+    {
+      "end_line": 11,
+      "expected": true,
+      "expected_source": {
+        "file_sha256": "be9b0a3fc62d713ed4cd622eaee7d1e9a07ec95783cf1b51b19eb8e1c7885897",
+        "kind": "preexisting-model-annotation",
+        "line": 10,
+        "model_version": "security-baseline/0.1.0"
+      },
+      "id": "model-py-sql-dynamic-001-positive",
+      "path": "models/settings_positive.py",
+      "reason": "D26预先写入的具名模式正/正常对照；不是实际漏洞真值。",
+      "rule_ids": [
+        "PY.SQL.DYNAMIC-001",
+        "PY.SQL.REQUEST-TO-EXEC-002",
+        "PY.SQL.MODELED-FLOW-003"
+      ],
+      "start_line": 11,
+      "stratum": "declared-model-patterns"
+    },
+    {
+      "end_line": 16,
+      "expected": true,
+      "expected_source": {
+        "file_sha256": "be9b0a3fc62d713ed4cd622eaee7d1e9a07ec95783cf1b51b19eb8e1c7885897",
+        "kind": "preexisting-model-annotation",
+        "line": 15,
+        "model_version": "security-baseline/0.1.0"
+      },
+      "id": "model-py-process-shell-001-positive",
+      "path": "models/settings_positive.py",
+      "reason": "D26预先写入的具名模式正/正常对照；不是实际漏洞真值。",
+      "rule_ids": [
+        "PY.PROCESS.SHELL-001"
+      ],
+      "start_line": 16,
+      "stratum": "declared-model-patterns"
+    },
+    {
+      "end_line": 20,
+      "expected": true,
+      "expected_source": {
+        "file_sha256": "be9b0a3fc62d713ed4cd622eaee7d1e9a07ec95783cf1b51b19eb8e1c7885897",
+        "kind": "preexisting-model-annotation",
+        "line": 19,
+        "model_version": "security-baseline/0.1.0"
+      },
+      "id": "model-py-crypto-weak-001-positive",
+      "path": "models/settings_positive.py",
+      "reason": "D26预先写入的具名模式正/正常对照；不是实际漏洞真值。",
+      "rule_ids": [
+        "PY.CRYPTO.WEAK-001"
+      ],
+      "start_line": 20,
+      "stratum": "declared-model-patterns"
+    },
+    {
+      "end_line": 6,
+      "expected": false,
+      "expected_source": {
+        "file_sha256": "f72055ea5985535b74643e5a2b3da7c64d676372352d50f8a3c28fb167cc8d3b",
+        "kind": "preexisting-model-annotation",
+        "line": 5,
+        "model_version": "security-baseline/0.1.0"
+      },
+      "id": "model-py-django-debug-001-normal",
+      "path": "models/settings_normal.py",
+      "reason": "D26预先写入的具名模式正/正常对照；不是实际漏洞真值。",
+      "rule_ids": [
+        "PY.DJANGO.DEBUG-001"
+      ],
+      "start_line": 6,
+      "stratum": "declared-model-patterns"
+    },
+    {
+      "end_line": 11,
+      "expected": false,
+      "expected_source": {
+        "file_sha256": "f72055ea5985535b74643e5a2b3da7c64d676372352d50f8a3c28fb167cc8d3b",
+        "kind": "preexisting-model-annotation",
+        "line": 10,
+        "model_version": "security-baseline/0.1.0"
+      },
+      "id": "model-py-sql-dynamic-001-normal",
+      "path": "models/settings_normal.py",
+      "reason": "D26预先写入的具名模式正/正常对照；不是实际漏洞真值。",
+      "rule_ids": [
+        "PY.SQL.DYNAMIC-001",
+        "PY.SQL.REQUEST-TO-EXEC-002",
+        "PY.SQL.MODELED-FLOW-003"
+      ],
+      "start_line": 11,
+      "stratum": "declared-model-patterns"
+    },
+    {
+      "end_line": 16,
+      "expected": false,
+      "expected_source": {
+        "file_sha256": "f72055ea5985535b74643e5a2b3da7c64d676372352d50f8a3c28fb167cc8d3b",
+        "kind": "preexisting-model-annotation",
+        "line": 15,
+        "model_version": "security-baseline/0.1.0"
+      },
+      "id": "model-py-process-shell-001-normal",
+      "path": "models/settings_normal.py",
+      "reason": "D26预先写入的具名模式正/正常对照；不是实际漏洞真值。",
+      "rule_ids": [
+        "PY.PROCESS.SHELL-001"
+      ],
+      "start_line": 16,
+      "stratum": "declared-model-patterns"
+    },
+    {
+      "end_line": 20,
+      "expected": false,
+      "expected_source": {
+        "file_sha256": "f72055ea5985535b74643e5a2b3da7c64d676372352d50f8a3c28fb167cc8d3b",
+        "kind": "preexisting-model-annotation",
+        "line": 19,
+        "model_version": "security-baseline/0.1.0"
+      },
+      "id": "model-py-crypto-weak-001-normal",
+      "path": "models/settings_normal.py",
+      "reason": "D26预先写入的具名模式正/正常对照；不是实际漏洞真值。",
+      "rule_ids": [
+        "PY.CRYPTO.WEAK-001"
+      ],
+      "start_line": 20,
+      "stratum": "declared-model-patterns"
+    },
+    {
+      "end_line": 7,
+      "expected": true,
+      "expected_source": {
+        "file_sha256": "f8c734b3491280c987c157476ccaefca95f80f9cf3edbe4f4289c95c2c7a326b",
+        "kind": "preexisting-model-annotation",
+        "line": 6,
+        "model_version": "security-baseline/0.1.0"
+      },
+      "id": "model-js-nosql-input-001-positive",
+      "path": "models/positive.js",
+      "reason": "D26预先写入的具名模式正/正常对照；不是实际漏洞真值。",
+      "rule_ids": [
+        "JS.NOSQL.INPUT-001"
+      ],
+      "start_line": 7,
+      "stratum": "declared-model-patterns"
+    },
+    {
+      "end_line": 12,
+      "expected": true,
+      "expected_source": {
+        "file_sha256": "f8c734b3491280c987c157476ccaefca95f80f9cf3edbe4f4289c95c2c7a326b",
+        "kind": "preexisting-model-annotation",
+        "line": 11,
+        "model_version": "security-baseline/0.1.0"
+      },
+      "id": "model-js-process-shell-001-positive",
+      "path": "models/positive.js",
+      "reason": "D26预先写入的具名模式正/正常对照；不是实际漏洞真值。",
+      "rule_ids": [
+        "JS.PROCESS.SHELL-001"
+      ],
+      "start_line": 12,
+      "stratum": "declared-model-patterns"
+    },
+    {
+      "end_line": 16,
+      "expected": true,
+      "expected_source": {
+        "file_sha256": "f8c734b3491280c987c157476ccaefca95f80f9cf3edbe4f4289c95c2c7a326b",
+        "kind": "preexisting-model-annotation",
+        "line": 15,
+        "model_version": "security-baseline/0.1.0"
+      },
+      "id": "model-js-crypto-weak-001-positive",
+      "path": "models/positive.js",
+      "reason": "D26预先写入的具名模式正/正常对照；不是实际漏洞真值。",
+      "rule_ids": [
+        "JS.CRYPTO.WEAK-001"
+      ],
+      "start_line": 16,
+      "stratum": "declared-model-patterns"
+    },
+    {
+      "end_line": 19,
+      "expected": true,
+      "expected_source": {
+        "file_sha256": "f8c734b3491280c987c157476ccaefca95f80f9cf3edbe4f4289c95c2c7a326b",
+        "kind": "preexisting-model-annotation",
+        "line": 18,
+        "model_version": "security-baseline/0.1.0"
+      },
+      "id": "model-js-tls-verify-001-positive",
+      "path": "models/positive.js",
+      "reason": "D26预先写入的具名模式正/正常对照；不是实际漏洞真值。",
+      "rule_ids": [
+        "JS.TLS.VERIFY-001"
+      ],
+      "start_line": 19,
+      "stratum": "declared-model-patterns"
+    },
+    {
+      "end_line": 6,
+      "expected": false,
+      "expected_source": {
+        "file_sha256": "1f05a5a25bbc18d6e882fae3ad29bebd5f8470b19c37cfdf9e5c7197a1e6a40b",
+        "kind": "preexisting-model-annotation",
+        "line": 5,
+        "model_version": "security-baseline/0.1.0"
+      },
+      "id": "model-js-nosql-input-001-normal",
+      "path": "models/normal.js",
+      "reason": "D26预先写入的具名模式正/正常对照；不是实际漏洞真值。",
+      "rule_ids": [
+        "JS.NOSQL.INPUT-001"
+      ],
+      "start_line": 6,
+      "stratum": "declared-model-patterns"
+    },
+    {
+      "end_line": 10,
+      "expected": false,
+      "expected_source": {
+        "file_sha256": "1f05a5a25bbc18d6e882fae3ad29bebd5f8470b19c37cfdf9e5c7197a1e6a40b",
+        "kind": "preexisting-model-annotation",
+        "line": 9,
+        "model_version": "security-baseline/0.1.0"
+      },
+      "id": "model-js-process-shell-001-normal",
+      "path": "models/normal.js",
+      "reason": "D26预先写入的具名模式正/正常对照；不是实际漏洞真值。",
+      "rule_ids": [
+        "JS.PROCESS.SHELL-001"
+      ],
+      "start_line": 10,
+      "stratum": "declared-model-patterns"
+    },
+    {
+      "end_line": 14,
+      "expected": false,
+      "expected_source": {
+        "file_sha256": "1f05a5a25bbc18d6e882fae3ad29bebd5f8470b19c37cfdf9e5c7197a1e6a40b",
+        "kind": "preexisting-model-annotation",
+        "line": 13,
+        "model_version": "security-baseline/0.1.0"
+      },
+      "id": "model-js-crypto-weak-001-normal",
+      "path": "models/normal.js",
+      "reason": "D26预先写入的具名模式正/正常对照；不是实际漏洞真值。",
+      "rule_ids": [
+        "JS.CRYPTO.WEAK-001"
+      ],
+      "start_line": 14,
+      "stratum": "declared-model-patterns"
+    },
+    {
+      "end_line": 17,
+      "expected": false,
+      "expected_source": {
+        "file_sha256": "1f05a5a25bbc18d6e882fae3ad29bebd5f8470b19c37cfdf9e5c7197a1e6a40b",
+        "kind": "preexisting-model-annotation",
+        "line": 16,
+        "model_version": "security-baseline/0.1.0"
+      },
+      "id": "model-js-tls-verify-001-normal",
+      "path": "models/normal.js",
+      "reason": "D26预先写入的具名模式正/正常对照；不是实际漏洞真值。",
+      "rule_ids": [
+        "JS.TLS.VERIFY-001"
+      ],
+      "start_line": 17,
+      "stratum": "declared-model-patterns"
+    },
+    {
+      "cwe": "CWE-78",
+      "end_line": 63,
+      "expected": true,
+      "expected_source": {
+        "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+        "file_sha256": "6396f37c97cfd0c018db3d8750095ce6c678a083f83620cfb3e88fe27a46bb0c",
+        "kind": "upstream-csv",
+        "line": 166,
+        "test_id": "BenchmarkTest00165"
+      },
+      "id": "owasp-benchmarktest00165",
+      "path": "owasp/testcode/BenchmarkTest00165.py",
+      "reason": "上游原标签；规则映射在运行前固定。完整文件作为该测试单元，未启动应用。",
+      "rule_ids": [
+        "PY.PROCESS.SHELL-001"
+      ],
+      "start_line": 1,
+      "stratum": "owasp-upstream-labels"
+    },
+    {
+      "cwe": "CWE-78",
+      "end_line": 64,
+      "expected": true,
+      "expected_source": {
+        "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+        "file_sha256": "6396f37c97cfd0c018db3d8750095ce6c678a083f83620cfb3e88fe27a46bb0c",
+        "kind": "upstream-csv",
+        "line": 167,
+        "test_id": "BenchmarkTest00166"
+      },
+      "id": "owasp-benchmarktest00166",
+      "path": "owasp/testcode/BenchmarkTest00166.py",
+      "reason": "上游原标签；规则映射在运行前固定。完整文件作为该测试单元，未启动应用。",
+      "rule_ids": [
+        "PY.PROCESS.SHELL-001"
+      ],
+      "start_line": 1,
+      "stratum": "owasp-upstream-labels"
+    },
+    {
+      "cwe": "CWE-78",
+      "end_line": 69,
+      "expected": false,
+      "expected_source": {
+        "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+        "file_sha256": "6396f37c97cfd0c018db3d8750095ce6c678a083f83620cfb3e88fe27a46bb0c",
+        "kind": "upstream-csv",
+        "line": 351,
+        "test_id": "BenchmarkTest00350"
+      },
+      "id": "owasp-benchmarktest00350",
+      "path": "owasp/testcode/BenchmarkTest00350.py",
+      "reason": "上游原标签；规则映射在运行前固定。完整文件作为该测试单元，未启动应用。",
+      "rule_ids": [
+        "PY.PROCESS.SHELL-001"
+      ],
+      "start_line": 1,
+      "stratum": "owasp-upstream-labels"
+    },
+    {
+      "cwe": "CWE-78",
+      "end_line": 67,
+      "expected": false,
+      "expected_source": {
+        "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+        "file_sha256": "6396f37c97cfd0c018db3d8750095ce6c678a083f83620cfb3e88fe27a46bb0c",
+        "kind": "upstream-csv",
+        "line": 513,
+        "test_id": "BenchmarkTest00512"
+      },
+      "id": "owasp-benchmarktest00512",
+      "path": "owasp/testcode/BenchmarkTest00512.py",
+      "reason": "上游原标签；规则映射在运行前固定。完整文件作为该测试单元，未启动应用。",
+      "rule_ids": [
+        "PY.PROCESS.SHELL-001"
+      ],
+      "start_line": 1,
+      "stratum": "owasp-upstream-labels"
+    },
+    {
+      "cwe": "CWE-89",
+      "end_line": 56,
+      "expected": true,
+      "expected_source": {
+        "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+        "file_sha256": "6396f37c97cfd0c018db3d8750095ce6c678a083f83620cfb3e88fe27a46bb0c",
+        "kind": "upstream-csv",
+        "line": 100,
+        "test_id": "BenchmarkTest00099"
+      },
+      "id": "owasp-benchmarktest00099",
+      "path": "owasp/testcode/BenchmarkTest00099.py",
+      "reason": "上游原标签；规则映射在运行前固定。完整文件作为该测试单元，未启动应用。",
+      "rule_ids": [
+        "PY.SQL.DYNAMIC-001",
+        "PY.SQL.REQUEST-TO-EXEC-002",
+        "PY.SQL.MODELED-FLOW-003"
+      ],
+      "start_line": 1,
+      "stratum": "owasp-upstream-labels"
+    },
+    {
+      "cwe": "CWE-89",
+      "end_line": 56,
+      "expected": true,
+      "expected_source": {
+        "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+        "file_sha256": "6396f37c97cfd0c018db3d8750095ce6c678a083f83620cfb3e88fe27a46bb0c",
+        "kind": "upstream-csv",
+        "line": 284,
+        "test_id": "BenchmarkTest00283"
+      },
+      "id": "owasp-benchmarktest00283",
+      "path": "owasp/testcode/BenchmarkTest00283.py",
+      "reason": "上游原标签；规则映射在运行前固定。完整文件作为该测试单元，未启动应用。",
+      "rule_ids": [
+        "PY.SQL.DYNAMIC-001",
+        "PY.SQL.REQUEST-TO-EXEC-002",
+        "PY.SQL.MODELED-FLOW-003"
+      ],
+      "start_line": 1,
+      "stratum": "owasp-upstream-labels"
+    },
+    {
+      "cwe": "CWE-89",
+      "end_line": 57,
+      "expected": false,
+      "expected_source": {
+        "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+        "file_sha256": "6396f37c97cfd0c018db3d8750095ce6c678a083f83620cfb3e88fe27a46bb0c",
+        "kind": "upstream-csv",
+        "line": 12,
+        "test_id": "BenchmarkTest00011"
+      },
+      "id": "owasp-benchmarktest00011",
+      "path": "owasp/testcode/BenchmarkTest00011.py",
+      "reason": "上游原标签；规则映射在运行前固定。完整文件作为该测试单元，未启动应用。",
+      "rule_ids": [
+        "PY.SQL.DYNAMIC-001",
+        "PY.SQL.REQUEST-TO-EXEC-002",
+        "PY.SQL.MODELED-FLOW-003"
+      ],
+      "start_line": 1,
+      "stratum": "owasp-upstream-labels"
+    },
+    {
+      "cwe": "CWE-89",
+      "end_line": 58,
+      "expected": false,
+      "expected_source": {
+        "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+        "file_sha256": "6396f37c97cfd0c018db3d8750095ce6c678a083f83620cfb3e88fe27a46bb0c",
+        "kind": "upstream-csv",
+        "line": 13,
+        "test_id": "BenchmarkTest00012"
+      },
+      "id": "owasp-benchmarktest00012",
+      "path": "owasp/testcode/BenchmarkTest00012.py",
+      "reason": "上游原标签；规则映射在运行前固定。完整文件作为该测试单元，未启动应用。",
+      "rule_ids": [
+        "PY.SQL.DYNAMIC-001",
+        "PY.SQL.REQUEST-TO-EXEC-002",
+        "PY.SQL.MODELED-FLOW-003"
+      ],
+      "start_line": 1,
+      "stratum": "owasp-upstream-labels"
+    },
+    {
+      "cwe": "CWE-328",
+      "end_line": 76,
+      "expected": true,
+      "expected_source": {
+        "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+        "file_sha256": "6396f37c97cfd0c018db3d8750095ce6c678a083f83620cfb3e88fe27a46bb0c",
+        "kind": "upstream-csv",
+        "line": 55,
+        "test_id": "BenchmarkTest00054"
+      },
+      "id": "owasp-benchmarktest00054",
+      "path": "owasp/testcode/BenchmarkTest00054.py",
+      "reason": "上游原标签；规则映射在运行前固定。完整文件作为该测试单元，未启动应用。",
+      "rule_ids": [
+        "PY.CRYPTO.WEAK-001"
+      ],
+      "start_line": 1,
+      "stratum": "owasp-upstream-labels"
+    },
+    {
+      "cwe": "CWE-328",
+      "end_line": 77,
+      "expected": true,
+      "expected_source": {
+        "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+        "file_sha256": "6396f37c97cfd0c018db3d8750095ce6c678a083f83620cfb3e88fe27a46bb0c",
+        "kind": "upstream-csv",
+        "line": 58,
+        "test_id": "BenchmarkTest00057"
+      },
+      "id": "owasp-benchmarktest00057",
+      "path": "owasp/testcode/BenchmarkTest00057.py",
+      "reason": "上游原标签；规则映射在运行前固定。完整文件作为该测试单元，未启动应用。",
+      "rule_ids": [
+        "PY.CRYPTO.WEAK-001"
+      ],
+      "start_line": 1,
+      "stratum": "owasp-upstream-labels"
+    },
+    {
+      "cwe": "CWE-328",
+      "end_line": 72,
+      "expected": false,
+      "expected_source": {
+        "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+        "file_sha256": "6396f37c97cfd0c018db3d8750095ce6c678a083f83620cfb3e88fe27a46bb0c",
+        "kind": "upstream-csv",
+        "line": 56,
+        "test_id": "BenchmarkTest00055"
+      },
+      "id": "owasp-benchmarktest00055",
+      "path": "owasp/testcode/BenchmarkTest00055.py",
+      "reason": "上游原标签；规则映射在运行前固定。完整文件作为该测试单元，未启动应用。",
+      "rule_ids": [
+        "PY.CRYPTO.WEAK-001"
+      ],
+      "start_line": 1,
+      "stratum": "owasp-upstream-labels"
+    },
+    {
+      "cwe": "CWE-328",
+      "end_line": 74,
+      "expected": false,
+      "expected_source": {
+        "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+        "file_sha256": "6396f37c97cfd0c018db3d8750095ce6c678a083f83620cfb3e88fe27a46bb0c",
+        "kind": "upstream-csv",
+        "line": 57,
+        "test_id": "BenchmarkTest00056"
+      },
+      "id": "owasp-benchmarktest00056",
+      "path": "owasp/testcode/BenchmarkTest00056.py",
+      "reason": "上游原标签；规则映射在运行前固定。完整文件作为该测试单元，未启动应用。",
+      "rule_ids": [
+        "PY.CRYPTO.WEAK-001"
+      ],
+      "start_line": 1,
+      "stratum": "owasp-upstream-labels"
+    }
+  ],
+  "engine": "semgrep-ce",
+  "expected_rule_pack_sha256": "158e2e70b4f58ef74fc41f0ce7dfad81b05676786b8cd5ecc458b9a3972a3ea6",
+  "file_origins": {
+    "models/normal.js": {
+      "local_path": "verification/fixtures/d26_semgrep/normal.js",
+      "origin": "project-authored-D26-frozen-models"
+    },
+    "models/positive.js": {
+      "local_path": "verification/fixtures/d26_semgrep/positive.js",
+      "origin": "project-authored-D26-frozen-models"
+    },
+    "models/settings_normal.py": {
+      "local_path": "verification/fixtures/d26_semgrep/settings_normal.py",
+      "origin": "project-authored-D26-frozen-models"
+    },
+    "models/settings_positive.py": {
+      "local_path": "verification/fixtures/d26_semgrep/settings_positive.py",
+      "origin": "project-authored-D26-frozen-models"
+    },
+    "owasp/testcode/BenchmarkTest00011.py": {
+      "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+      "local_path": "calibration/security-baseline-v1/third-party/owasp-python-f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00011.py",
+      "origin": "OWASP-Benchmark/BenchmarkPython"
+    },
+    "owasp/testcode/BenchmarkTest00012.py": {
+      "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+      "local_path": "calibration/security-baseline-v1/third-party/owasp-python-f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00012.py",
+      "origin": "OWASP-Benchmark/BenchmarkPython"
+    },
+    "owasp/testcode/BenchmarkTest00054.py": {
+      "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+      "local_path": "calibration/security-baseline-v1/third-party/owasp-python-f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00054.py",
+      "origin": "OWASP-Benchmark/BenchmarkPython"
+    },
+    "owasp/testcode/BenchmarkTest00055.py": {
+      "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+      "local_path": "calibration/security-baseline-v1/third-party/owasp-python-f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00055.py",
+      "origin": "OWASP-Benchmark/BenchmarkPython"
+    },
+    "owasp/testcode/BenchmarkTest00056.py": {
+      "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+      "local_path": "calibration/security-baseline-v1/third-party/owasp-python-f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00056.py",
+      "origin": "OWASP-Benchmark/BenchmarkPython"
+    },
+    "owasp/testcode/BenchmarkTest00057.py": {
+      "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+      "local_path": "calibration/security-baseline-v1/third-party/owasp-python-f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00057.py",
+      "origin": "OWASP-Benchmark/BenchmarkPython"
+    },
+    "owasp/testcode/BenchmarkTest00099.py": {
+      "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+      "local_path": "calibration/security-baseline-v1/third-party/owasp-python-f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00099.py",
+      "origin": "OWASP-Benchmark/BenchmarkPython"
+    },
+    "owasp/testcode/BenchmarkTest00165.py": {
+      "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+      "local_path": "calibration/security-baseline-v1/third-party/owasp-python-f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00165.py",
+      "origin": "OWASP-Benchmark/BenchmarkPython"
+    },
+    "owasp/testcode/BenchmarkTest00166.py": {
+      "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+      "local_path": "calibration/security-baseline-v1/third-party/owasp-python-f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00166.py",
+      "origin": "OWASP-Benchmark/BenchmarkPython"
+    },
+    "owasp/testcode/BenchmarkTest00283.py": {
+      "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+      "local_path": "calibration/security-baseline-v1/third-party/owasp-python-f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00283.py",
+      "origin": "OWASP-Benchmark/BenchmarkPython"
+    },
+    "owasp/testcode/BenchmarkTest00350.py": {
+      "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+      "local_path": "calibration/security-baseline-v1/third-party/owasp-python-f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00350.py",
+      "origin": "OWASP-Benchmark/BenchmarkPython"
+    },
+    "owasp/testcode/BenchmarkTest00512.py": {
+      "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+      "local_path": "calibration/security-baseline-v1/third-party/owasp-python-f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00512.py",
+      "origin": "OWASP-Benchmark/BenchmarkPython"
+    }
+  },
+  "id": "python-sql-regression-v1",
+  "limitations": [
+    "有限、预选数据集；不代表实际用户项目或全部漏洞的检测准确率。",
+    "没有可靠预期、解析不完整、未纳入方法的单元不算TN或FN；另计覆盖。",
+    "匹配仅限具名规则/公告与位置，额外未标注观察不自动算真报或误报。",
+    "D36新评价独立保存；不修改D28原5漏项或16.7%成绩。",
+    "两个新规则可能重叠命中，按原单元计分，不以条数凑命中。"
+  ],
+  "name": "原28单元新规则包回归",
+  "reference_files": [
+    {
+      "bytes": 45094,
+      "path": "calibration/security-baseline-v1/third-party/owasp-python-f1291485808b66e20ddb6b01b10dc71b3df8c8ba/expectedresults-0.1.csv",
+      "sha256": "6396f37c97cfd0c018db3d8750095ce6c678a083f83620cfb3e88fe27a46bb0c"
+    },
+    {
+      "bytes": 35149,
+      "path": "calibration/security-baseline-v1/third-party/owasp-python-f1291485808b66e20ddb6b01b10dc71b3df8c8ba/LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "bytes": 2079,
+      "path": "calibration/security-baseline-v1/third-party/owasp-python-f1291485808b66e20ddb6b01b10dc71b3df8c8ba/README.md",
+      "sha256": "1c8fa4662051425f6aa360ebb13c61383ad41826541f81658806fa35d892ed46"
+    },
+    {
+      "bytes": 979,
+      "path": "verification/fixtures/d26_semgrep/README.md",
+      "sha256": "8aeff8eaacc96543f07559d10be06937a0a0f820ae597875e8df4d04e70ae154"
+    }
+  ],
+  "references": [
+    {
+      "title": "Semgrep规则测试约定",
+      "url": "https://docs.semgrep.dev/writing-rules/testing-rules"
+    },
+    {
+      "title": "指标公式",
+      "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+    },
+    {
+      "title": "Django官方2023-07-03公告",
+      "url": "https://www.djangoproject.com/weblog/2023/jul/03/security-releases/"
+    },
+    {
+      "title": "OWASP固定源码与原标签",
+      "url": "https://github.com/OWASP-Benchmark/BenchmarkPython/tree/f1291485808b66e20ddb6b01b10dc71b3df8c8ba"
+    }
+  ],
+  "schema": "security-calibration-dataset/v1",
+  "scope": "platform_calibration_only",
+  "selection": {
+    "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+    "full_upstream_units": 1230,
+    "new_pack_only": true,
+    "parent_dataset_sha256": "36bfb73892c461fadd5bb8ba12c36f33a0cc8dc64fc3f23ee1093841494f0fd2",
+    "policy": "CWE78/89/328每类按测试ID排序取前2正例、前2正常对照；另纳入D26原16模式对照。",
+    "selected_test_ids": [
+      "BenchmarkTest00165",
+      "BenchmarkTest00166",
+      "BenchmarkTest00350",
+      "BenchmarkTest00512",
+      "BenchmarkTest00099",
+      "BenchmarkTest00283",
+      "BenchmarkTest00011",
+      "BenchmarkTest00012",
+      "BenchmarkTest00054",
+      "BenchmarkTest00057",
+      "BenchmarkTest00055",
+      "BenchmarkTest00056"
+    ],
+    "upstream_files_modified": false,
+    "upstream_license": "GPL-3.0"
+  },
+  "source_files": [
+    {
+      "bytes": 622,
+      "path": "models/normal.js",
+      "sha256": "1f05a5a25bbc18d6e882fae3ad29bebd5f8470b19c37cfdf9e5c7197a1e6a40b"
+    },
+    {
+      "bytes": 638,
+      "path": "models/positive.js",
+      "sha256": "f8c734b3491280c987c157476ccaefca95f80f9cf3edbe4f4289c95c2c7a326b"
+    },
+    {
+      "bytes": 600,
+      "path": "models/settings_normal.py",
+      "sha256": "f72055ea5985535b74643e5a2b3da7c64d676372352d50f8a3c28fb167cc8d3b"
+    },
+    {
+      "bytes": 541,
+      "path": "models/settings_positive.py",
+      "sha256": "be9b0a3fc62d713ed4cd622eaee7d1e9a07ec95783cf1b51b19eb8e1c7885897"
+    },
+    {
+      "bytes": 1759,
+      "path": "owasp/testcode/BenchmarkTest00011.py",
+      "sha256": "89c30b95eb2bfd6978be29cd0a7f883f006606ce5c958f0747e25e551ac2a7d1"
+    },
+    {
+      "bytes": 1797,
+      "path": "owasp/testcode/BenchmarkTest00012.py",
+      "sha256": "fd90bac85ce2fe311dedb3372dc8ec4037dbe6de2d4955bcc89cdb56187cffd7"
+    },
+    {
+      "bytes": 2202,
+      "path": "owasp/testcode/BenchmarkTest00054.py",
+      "sha256": "a044f00dc96ee8031ed7b9787e72e523e7c0d986abf610a2415ca59ff4e04173"
+    },
+    {
+      "bytes": 2154,
+      "path": "owasp/testcode/BenchmarkTest00055.py",
+      "sha256": "2bab66f9210adf8060290a5c1a8df49b30acd5d8a03d9972ba650cc4a2f7ada4"
+    },
+    {
+      "bytes": 2196,
+      "path": "owasp/testcode/BenchmarkTest00056.py",
+      "sha256": "1146d921d217c539b8c591f4d60dbfc91c82ebfbc8d3beab1843199e01e86d34"
+    },
+    {
+      "bytes": 2205,
+      "path": "owasp/testcode/BenchmarkTest00057.py",
+      "sha256": "9c218ea29a77aab845a18c190e279d688d67b58167e44aadb88c61c760035ba7"
+    },
+    {
+      "bytes": 1695,
+      "path": "owasp/testcode/BenchmarkTest00099.py",
+      "sha256": "70a1ae553181b4ea78e6dec87c0c7ca73fdf1a9babbfeec062ea3465a8e64f8c"
+    },
+    {
+      "bytes": 1664,
+      "path": "owasp/testcode/BenchmarkTest00165.py",
+      "sha256": "11ed0026305523bca64fc4b16190f59e84074a9ff266a64c884ec9b2839457fb"
+    },
+    {
+      "bytes": 1764,
+      "path": "owasp/testcode/BenchmarkTest00166.py",
+      "sha256": "54ada57a1c31ebd7b19e93833bad94d85f9d01e73364b5a1b0a3f7d3ecda922d"
+    },
+    {
+      "bytes": 1665,
+      "path": "owasp/testcode/BenchmarkTest00283.py",
+      "sha256": "bf968127a920a0a08989f45faeb2e61ffadf2ab23d46730b4ebd96c1c0929ab4"
+    },
+    {
+      "bytes": 1920,
+      "path": "owasp/testcode/BenchmarkTest00350.py",
+      "sha256": "52eeea7199c73ff35fdb3e260ed647337df16f962f40a7e5b2e2854eed3c6476"
+    },
+    {
+      "bytes": 1901,
+      "path": "owasp/testcode/BenchmarkTest00512.py",
+      "sha256": "6fea4f65eb817b5051660be2a3cdc3378356fc7a8aab31dda3cf8cc3b2f4015d"
+    }
+  ],
+  "strata": [
+    {
+      "expected_units": 16,
+      "id": "declared-model-patterns",
+      "name": "项目具名模式对照（非第三方真值）"
+    },
+    {
+      "expected_units": 12,
+      "id": "owasp-upstream-labels",
+      "name": "OWASP原标签有限子集"
+    }
+  ],
+  "version": "1.0.0"
+}

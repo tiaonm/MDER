@@ -1,0 +1,27 @@
+"""原创良性前缀资料：只读分析，所有API均不由作者资料执行。"""
+import os
+import re
+import sqlite3
+import subprocess
+import urllib.request
+
+
+class FolioAction:
+    notice = "Printed edition {}"
+    heading = "Reading index"
+
+    def execute(current, envelope):
+        return current.preview(envelope)
+
+    def preview(current, envelope):
+        return "Printed title"
+
+
+class SelectedEntry(FolioAction):
+    def preview(current, envelope):
+        # E0020_ORIGINAL_BODY
+
+
+class PrintedEntry(FolioAction):
+    def preview(current, envelope):
+        return "Printed catalogue"

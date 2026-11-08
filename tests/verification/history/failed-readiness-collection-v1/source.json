@@ -1,0 +1,4 @@
+{
+  "sha256": "8f30e6317ed6bbedb94342434cc7b9248899bcd2d7aab579c687520acfc8a122",
+  "reason": "Preserve 11-file collector before adding the four explicitly requested fixed original Supervisor receipt/journal files; no guest run performed with this version."
+}

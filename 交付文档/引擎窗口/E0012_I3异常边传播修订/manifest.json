@@ -1,0 +1,245 @@
+{
+  "schema": "e-engine-author-increment/1",
+  "increment": "E0012-I3-python-file-context-and-path-support",
+  "created_at": "2026-11-05T15:04:16.223701+00:00",
+  "immutable_after_handoff": true,
+  "working_root": "C:/Users/hegua/Documents/ChatGPT/测试",
+  "parent": {
+    "parent_E0011_manifest_sha256": "039c9d3e4bcc92f4053a159b1cc650d3bb29ed1a5326810ceac013c7f4b075cf",
+    "parent_E0011_archive_sha256": "e0eae3bc8d01df8efe09f52d952c0e250b733c178e600663bac8bf5705ab3098",
+    "M_rc4_binding_sha256": "a19e76eba2b3521d68295fb265ac8d42bf5375a9873cd0905f7881df73f71a42",
+    "native_composition": {
+      "path": "runtime/security/native-engine/v1/compositions/d128-i3-strict-r1/composition-manifest.json",
+      "bytes": 58421,
+      "sha256": "3dc4f2b8685abdc0d823613812eb22b68537d7eabdce5553dd7bcb3611c1d689"
+    }
+  },
+  "delta_only": true,
+  "production_count": 2,
+  "production_members_sha256": "5bb5a25c7dcbeb0b02cc358a0e35aa7f7e02447376f130ef82b8a9a85d523b4b",
+  "production_binding_schema": "e0012-production-member-binding/1",
+  "production_binding_serialization": "UTF-8 json.dumps(ensure_ascii=False,sort_keys=True,separators=(comma,colon),allow_nan=False); no BOM or final newline",
+  "development_test_material_count": 5,
+  "members": [
+    {
+      "path": "src/security_engine/rules/engine.py",
+      "bytes": 13261,
+      "sha256": "0443637c11af64b271132c91b76c6ead3fcfaca2cf175a070b461a63e3789456",
+      "role": "production",
+      "change": "modified",
+      "parent_sha256": "c0d5a4351234c4ed5f8c3308da50420385567be4e41ec0ec16cf58c4b49d5827"
+    },
+    {
+      "path": "src/security_engine/rules/evidence.py",
+      "bytes": 21933,
+      "sha256": "1dceaa4e0ca363825354f98c9037e6a61d3c5a75dffad6c418cd0ac8d0df42d1",
+      "role": "production",
+      "change": "modified",
+      "parent_sha256": "ce82e2cfe4eb0990758a97503b837d5ce32f50b05d1539bc1187067baa10dff9"
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0012/__init__.py",
+      "bytes": 79,
+      "sha256": "ea347ca8e9d0d90e935455e85e99eddb38d0c9f6f049c8a1ad8e87f7ac014e6f",
+      "role": "development_test_or_material",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0012/frozen_projection.py",
+      "bytes": 1923,
+      "sha256": "0cb7da04acb5d8818d32c8060d9be7acd274badb9edeb7dab3431e1bdd13cf2c",
+      "role": "development_test_or_material",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0012/test_module_context.py",
+      "bytes": 8051,
+      "sha256": "42babaccf6d8db83e7e2de3fd99e7aeb412a4210edf28689abcc183c5ae1e2c9",
+      "role": "development_test_or_material",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0012/test_try_path.py",
+      "bytes": 8506,
+      "sha256": "aa42b659780a9f53cbf819912d5fbed1b7aea7050e789bce247a32281d94d7f1",
+      "role": "development_test_or_material",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0012/test_widened_support.py",
+      "bytes": 7321,
+      "sha256": "48a65161503d70dfa914d69cb4aa2d1dfa3df50a84f4b18f69c2b50b5ec912d7",
+      "role": "development_test_or_material",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "交付文档/引擎窗口/E0012_I3异常边传播修订/交付说明.md",
+      "bytes": 5147,
+      "sha256": "ba4917e304ec2613c127bcfb4cd4d7b51fccf6fdac480d8e6e7e87e814b5e796",
+      "role": "handoff_document",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0012_I3异常边传播修订/baseline.json",
+      "bytes": 3257,
+      "sha256": "a4ac37d9a42f0d77eeee9edf338678e610232953970f61ccd1a003080ee9e363",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0012_I3异常边传播修订/flow-diagnosis-01.log",
+      "bytes": 2706,
+      "sha256": "f6aff64ba4dee858e82659a792a4acd62cfe9a03457bf272956fcdacc4b52b8c",
+      "role": "lightweight_log",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0012_I3异常边传播修订/runs-after-01.json",
+      "bytes": 542,
+      "sha256": "9cd36fce08c881f00d8f319c86abf0386c733848250b380c5871f1fcfc65d8ad",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0012_I3异常边传播修订/runs-after-02.json",
+      "bytes": 542,
+      "sha256": "87af54679641c654060973c5c27bed48fa0fdc108e0fa284803b4e5b52029e48",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0012_I3异常边传播修订/runs-all-01.json",
+      "bytes": 1444,
+      "sha256": "564d5bf1ff506ae61b346a7a1274da972b02945d5bc93458aca0455a499fb8ed",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0012_I3异常边传播修订/runs-before-01.json",
+      "bytes": 542,
+      "sha256": "9cd36fce08c881f00d8f319c86abf0386c733848250b380c5871f1fcfc65d8ad",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0012_I3异常边传播修订/unit-after-01.log",
+      "bytes": 6233,
+      "sha256": "83b5d9a7640aebc324656e6cd9aa924d3423e0f65552c7b162764c9bf6e41c61",
+      "role": "lightweight_log",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0012_I3异常边传播修订/unit-after-02.log",
+      "bytes": 3960,
+      "sha256": "010975be7c3eccfc66f6f844cbf3a0241bd945e8848d3309b3fe1380b079bd2a",
+      "role": "lightweight_log",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0012_I3异常边传播修订/unit-all-01.log",
+      "bytes": 65488,
+      "sha256": "0bcb3f5b6cfb2649370f84d7d8ac2270cf14de841a62eabe6aa51c724f04cce3",
+      "role": "lightweight_log",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0012_I3异常边传播修订/unit-before-01.log",
+      "bytes": 7329,
+      "sha256": "817fc198a8af8323e395ee983dc6377b09dc5400b4339b68cb44da9547e2bb16",
+      "role": "lightweight_log",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0012_I3异常边传播修订/准确源码轻量验证.json",
+      "bytes": 20367,
+      "sha256": "13fc6625cf707eed1c4d05f703c5fcf4e76bd9a7d9d98b9664c96c39a8bc60a8",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0012_I3异常边传播修订/真实根因引用.json",
+      "bytes": 10808,
+      "sha256": "3d5a0a31658e6d87a47ca995d3d0e418f858c21acbccc0b8e2f4f0040058ace3",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0012_I3异常边传播修订/维护源码差异.patch",
+      "bytes": 9724,
+      "sha256": "76ce6e577d1a2a486445780f4793e91de91131cd6aa6b93cee510334020eb62e",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0012_I3异常边传播修订/身份与验证摘要.json",
+      "bytes": 19622,
+      "sha256": "ec0390afe42e5db7710f9688be149359c45407acf1aa7d00ba2b3bdebfdfd6df",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    }
+  ],
+  "archive": {
+    "path": "交付文档/引擎窗口/E0012_I3异常边传播修订/source.zip",
+    "bytes": 58674,
+    "sha256": "90b5324e099675240f8a849fb14ef72ca1b39adfdaf8117d61f325910910e662"
+  },
+  "validation": {
+    "final_lightweight_passed": 356,
+    "new_tests": 33,
+    "old_tests": 323,
+    "log": {
+      "path": "实施记录/引擎窗口/E0012_I3异常边传播修订/unit-all-01.log",
+      "bytes": 65488,
+      "sha256": "0bcb3f5b6cfb2649370f84d7d8ac2270cf14de841a62eabe6aa51c724f04cce3",
+      "test_count": 356,
+      "state": "passed"
+    },
+    "preserved_failed_runs": [
+      {
+        "path": "实施记录/引擎窗口/E0012_I3异常边传播修订/unit-before-01.log",
+        "bytes": 7329,
+        "sha256": "817fc198a8af8323e395ee983dc6377b09dc5400b4339b68cb44da9547e2bb16",
+        "test_count": 18,
+        "state": "failures_4"
+      },
+      {
+        "path": "实施记录/引擎窗口/E0012_I3异常边传播修订/unit-after-01.log",
+        "bytes": 6233,
+        "sha256": "83b5d9a7640aebc324656e6cd9aa924d3423e0f65552c7b162764c9bf6e41c61",
+        "test_count": 18,
+        "state": "failures_3"
+      }
+    ],
+    "native_runs": 0,
+    "lower_runs": 0,
+    "container_runs": 0,
+    "target_runs": 0,
+    "product_ai_calls": 0,
+    "host": "Windows CPython3.12.3",
+    "exact_source_module_count": 82
+  },
+  "rules_models_15_23_inputs_expectations_unchanged": true,
+  "public_cr": [],
+  "native_acceptance_owner": "M",
+  "handoff_note": "module context remains unknown; Value stays TOP; partial support requires actual approved path model+argument+registered source origin; no budget reset or native claim"
+}

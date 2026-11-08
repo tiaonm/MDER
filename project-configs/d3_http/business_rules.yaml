@@ -1,0 +1,38 @@
+schema: business-rules/v1
+profile: d3-local-windows-v1
+scenarios:
+  normal:
+    check:
+      method: GET
+      path: /health
+      port: 18761
+      request_timeout_seconds: 6
+    run_deadline_seconds: 10
+  deadline:
+    check:
+      method: GET
+      path: /slow
+      port: 18761
+      request_timeout_seconds: 6
+    run_deadline_seconds: 2
+  manual_cancel:
+    check:
+      method: GET
+      path: /slow
+      port: 18761
+      request_timeout_seconds: 6
+    run_deadline_seconds: 10
+  connection_failure:
+    check:
+      method: GET
+      path: /health
+      port: 18762
+      request_timeout_seconds: 1
+    run_deadline_seconds: 10
+  http_timeout:
+    check:
+      method: GET
+      path: /slow
+      port: 18761
+      request_timeout_seconds: 1
+    run_deadline_seconds: 10

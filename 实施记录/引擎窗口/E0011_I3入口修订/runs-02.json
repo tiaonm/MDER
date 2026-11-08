@@ -1,0 +1,13 @@
+{
+  "command": [
+    "C:\\Users\\hegua\\Documents\\ChatGPT\\测试\\env\\d2\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "-c",
+    "import sys;sys.path[:0]=['src','tests'];import unittest;unittest.main(module=None,argv=['unittest','discover','-s','tests/verification/security_engine_v2/e0011','-t','tests','-v'])"
+  ],
+  "timeout_seconds": 30,
+  "exit_code": 1,
+  "log": "unit-after-02.log"
+}

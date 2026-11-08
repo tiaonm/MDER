@@ -1,0 +1,159 @@
+{
+  "API_required": [
+    "validate_semantic_job",
+    "validate_model_bundle with actual ModelInputs",
+    "validate_source_scope / B1 prepare_owned using granted original bytes only",
+    "canonical_record_id / scope_seed_digest / make_object_ref / make_artifact_ref",
+    "encode_page / verify_directory / verify_semantic_bundle",
+    "validate_origin / validate_evidence_closure",
+    "population_plan / validate_coverage",
+    "SemanticEventStream / encode_event / SemanticCancellationLatch / validate_checkpoint",
+    "finalization_decision with M-origin actual FinalizationContext"
+  ],
+  "D66_status": "author-only 32+H8/S2 not run; actual worker image digest not delivered",
+  "E0004_36_runtime_grade": "not_run",
+  "E0004_author_binding": "d7d160b7f0180ee2198f61ef4e4f65fab20365525a0be491e033c5c02d539ab1",
+  "M_harness_component": "e2b-acceptance/0.1.0-rc1",
+  "composition": "E2B-D73/1",
+  "decisions": [
+    {
+      "decision": "D72 closes public engineering prerequisite only. Author E2B against actual frozen API without circularly requiring finished integration. Overall closure still needs real E projection/worker/current provenance plus M runtime/finalization evidence.",
+      "id": "CR02-03"
+    },
+    {
+      "decision": "New derived core file, never edit frozen summaries.py. At publication/start_round catch sites cancelled/job_deadline propagate to bounded closeout. No free sealed pass/process/new summary after control stop. BE031-034 hit actual sites.",
+      "id": "F01"
+    },
+    {
+      "decision": "Public IDs always remap using D69 canonical typed seed. Revised solve key explicitly encodes all Value/Atom/Bounds/context fields, typed finite numeric atoms and sorted semantic sets; no repr/frozenset iteration/unknown object fallback. Keep old internal proof/CFG references consistent and remap together; disable all cache reuse in E2B. BE001-006 include two fresh-process proofs.",
+      "id": "F02"
+    },
+    {
+      "decision": "Choose engineering-only cumulative_reservation_shared with exact old numeric ceilings. Each Job needs matching implementation/budget/capability + current trusted M deviation, not granted by this plan. Absence denies. Never relabel live_peak_shared or OS memory equivalence.",
+      "id": "F03"
+    },
+    {
+      "decision": "Freeze population before any constructor/context/lowering, wrap entire entry path. Missing PrivateResult maps to honest not_run/partial/failed checkpoint/result with original failure; no empty complete success.",
+      "id": "F04"
+    },
+    {
+      "decision": "Only edge-specific proven callee-summary transition supports exact expansion. Missing transition remains unresolved/gap or unproven path omitted. If closure invalid header may be absent with honest checkpoint/coverage; do not infer edge from bool(summary_refs), do not edit old witness.py.",
+      "id": "F05"
+    }
+  ],
+  "deferred": [
+    "AI Broker/provider/experience/learning/rule release",
+    "persistent cache/ancestor auto reuse",
+    "platform/frontend/database activation and atomic production commit",
+    "all algorithm/capacity/precision claims beyond named receipts"
+  ],
+  "dependencies": {
+    "binding_compatible_ABI": [
+      13,
+      15
+    ],
+    "exact_native_image_digest": null,
+    "grammar_abi": 15,
+    "native_installed_or_license_closed": false,
+    "native_target": {
+      "base_amd64_manifest_digest": "sha256:623674a14ef93d052bb9b0de4dbf5f28eb578a35263838941cc8aa43213c1487",
+      "lineage": "Docker Official Image python:3.12.16-slim-bookworm",
+      "platform": "linux/amd64",
+      "python": "CPython 3.12.16"
+    },
+    "new_third_party_dependencies": 0,
+    "policy": "No Windows wheel/version fallback, extras/sdist/resolution/model SDK/network. Source PSF/MIT notice evidence does not prove actual image/wheel notice closure or redistribution permission.",
+    "pure_host": "existing env/d2 CPython3.12.3; stdlib/fixed public/B1 only; no native lowering",
+    "wheels": [
+      {
+        "artifact_url": "https://files.pythonhosted.org/packages/39/d1/b95f545e9fc5001b8a78636ef942a4e4e536580caa6a99e73dd0a02e87aa/tree_sitter-0.25.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "file": "tree_sitter-0.25.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "license": "MIT",
+        "name": "tree-sitter",
+        "notice_text": {
+          "bytes": 1088,
+          "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/binding-LICENSE.txt",
+          "sha256": "1af0790543fffac99dd3bd290bf83ca963f4f8029065eb6f35638f4df863ae8e"
+        },
+        "publisher_bytes": 635418,
+        "publisher_sha256": "b43a9e4c89d4d0839de27cd4d6902d33396de700e9ff4c5ab7631f277a85ead9",
+        "version": "0.25.2"
+      },
+      {
+        "artifact_url": "https://files.pythonhosted.org/packages/5f/c4/7da74ecdcd8a398f88bd003a87c65403b5fe0e958cdd43fbd5fd4a398fcf/tree_sitter_javascript-0.25.0-cp310-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+        "file": "tree_sitter_javascript-0.25.0-cp310-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+        "license": "MIT",
+        "name": "tree-sitter-javascript",
+        "notice_text": {
+          "bytes": 1080,
+          "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/grammar-fixed-LICENSE.txt",
+          "sha256": "2e0110e07abef7c2548b26ec9d6969775617ca539a0dc8dbeeb14d6452c711d1"
+        },
+        "publisher_bytes": 99728,
+        "publisher_sha256": "9dc04ba91fc8583344e57c1f1ed5b2c97ecaaf47480011b92fbeab8dda96db75",
+        "version": "0.25.0"
+      }
+    ]
+  },
+  "existing_base_private": "security-engine-semantics/0.1.0-rc1; e2-semantic/1; e2-flow/1; E2A-D62/1",
+  "gates": [
+    {
+      "exit": "new user approval of E25 add-only author scope, then actual E48/source16/core-delta identities frozen; no running",
+      "id": "A-E"
+    },
+    {
+      "exit": "new separate user approval of M18 author scope, actual M16/profile/material identities frozen; no running. Disjoint author lanes may parallel after both grants, no subagent automatically spawned",
+      "id": "A-M"
+    },
+    {
+      "exit": "new actual-identity/budget approval; pure Windows E36/M8/import and exactly two identity probes; no native version/parser bypass",
+      "id": "R1"
+    },
+    {
+      "exit": "D66 actual identity and separate 32/H8/S2/fixed dependency/build/ABI scope approved and passed, exact environment B1 100/E1 80 separately accepted as required; no D72 substitution or inherited runtime grant",
+      "id": "ENV"
+    },
+    {
+      "exit": "ENV closed and actual image/SBOM/notices/profile/tool/E members frozen and separately approved; Linux original96/originalE36/newE48/M8-native once, first failure stops, no build/download",
+      "id": "R2"
+    },
+    {
+      "exit": "actual typed source/provenance/coverage/OS cleanup/staging receipts reviewed; named engineering composition only, no production or automatic E3",
+      "id": "INTEGRATION"
+    }
+  ],
+  "new_bridge_component": "security-engine-semantic-bridge/0.1.0-rc1",
+  "new_private_core_revision": "e2b-core/0.1.1-rc1",
+  "old_B1": "package0.1.0-rc1/wire1.0.0-rc1/B1-D56/1",
+  "origin_and_artifact_contract": [
+    "original BOM/CRLF preserved, B1 token span/anchor distinct; no guessed precise location",
+    "seed->IDs->pages->directory->header->result acyclic, exact bytes verified",
+    "crossfact requires actual original bodies/directory/current grant/commit, not only IDs",
+    "input file population before computation, failed parse function totals unknown not zero",
+    "static_only=true/security_confirmation=false, no runtime_trace/no-path-means-safe",
+    "worker cannot supply trusted context/launch expected producer/OS receipts/admission",
+    "owned persistent output bind retains evidence after exit, scratch tmpfs only; never assume tmpfs evidence survives"
+  ],
+  "public": "engine_protocol.semantic/0.1.0-rc1; wire1.1.0-rc1; B2-D68/1",
+  "public_engineering_gate": "passed_D72_4tool_40schema_36literal_96methods_on_Windows3.12.3_only",
+  "public_engineering_receipt": {
+    "bytes": 38508,
+    "path": "runtime/d72/d69-repeat-20261101T131740Z-d641c35c/delivery-binding.json",
+    "sha256": "7c729f4aed2f54f9383a93f76a7772232ac027d14a34abe100812028fe384a57"
+  },
+  "roles": {
+    "E": [
+      "strict semantic Job admission using actual public API",
+      "current explicit SourceEntry/SourceUnit/SourcePermit only",
+      "revised core, typed artifact projection/origins/static witness",
+      "bounded worker events/checkpoint/result, not OS exit/commit"
+    ],
+    "M": [
+      "current trusted approval/grant/commit/model/license context and bounded original-byte reader",
+      "OS/Docker resource/argv ownership and byte collection/actual stop/exit receipts",
+      "external validation/finalization staging eligibility after actual observation; no platform DB integration in E2B",
+      "new opt-in fixed profile/harness, approved budgets and history preservation"
+    ]
+  },
+  "schema": "d73-e2b-contract-gates/1"
+}

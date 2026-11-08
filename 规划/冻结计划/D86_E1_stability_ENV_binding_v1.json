@@ -1,0 +1,332 @@
+{
+  "base_engine_API_version": "0.1.0-rc1",
+  "date": "2026-11-02",
+  "execution_authority": "Latest operator request to finish this E1 stage, within remaining1 build/1 repair batch and totalDocker240; no E2/M/target/platform/model.",
+  "fixed_input_references": [
+    {
+      "bytes": 6881,
+      "path": "规划/冻结计划/D59_E1_preparation_binding_v1.json",
+      "sha256": "432b459ea21279d937c9d914f4476fb56ace1be3bb2e41124ff831e91c717b70"
+    },
+    {
+      "bytes": 29694,
+      "path": "规划/冻结计划/D59_E1_environment_acceptance_plan_v1.json",
+      "sha256": "e8b2f02d67f28662ed79a9570a5244db2cc7c22a07eb50e7c57fb335f583b714"
+    },
+    {
+      "bytes": 162300,
+      "path": "规划/冻结计划/D59_E1_acceptance_inventory_v1.json",
+      "sha256": "d83037b4052eb9246f1070eeeabe8506271f4a784c3e50fb682495a150d5d0ae"
+    },
+    {
+      "bytes": 18187,
+      "path": "规划/冻结计划/D56_B1_public_package_binding_v1.json",
+      "sha256": "a322a6b514f1678fb6167dca39d2bc5045314389f706d18b471aef8bcf6aedc7"
+    },
+    {
+      "bytes": 23804,
+      "path": "规划/冻结计划/D57_B1_public_package_acceptance_binding_v1.json",
+      "sha256": "07bd6b57c9bcba0774aae79092b5b133e381d1d2e71025c8c9700e9fd32e5249"
+    },
+    {
+      "bytes": 10559,
+      "path": "规划/冻结计划/D58_E1_preparation_binding_v1.json",
+      "sha256": "eeb01e22b9c5425803d306309783575eaf44fcc33b8763eddd8436a6c3e7002f"
+    },
+    {
+      "bytes": 9041,
+      "path": "规划/冻结计划/D58_E1_dependencies_v1.json",
+      "sha256": "957096e20d136bf9dce8b1f6dccae38e5992f9d3f7e1278c9ad136a41ae023a2"
+    },
+    {
+      "bytes": 2616,
+      "path": "规划/冻结计划/D58_E1_resources_v1.json",
+      "sha256": "20e5e01783de95b86531de6052cacd777064f1508c368b1182fbbec20b655f0d"
+    },
+    {
+      "bytes": 27945,
+      "path": "规划/冻结计划/D58_E1_case_plan_v1.json",
+      "sha256": "89ac1c42a3e5cd470037638b66b785f96ac634c01285f395cb04b3dd33653ae3"
+    },
+    {
+      "bytes": 13740,
+      "path": "交付文档/引擎窗口/E0002_E1交接.md",
+      "sha256": "1c2875199c45b8aefd2f550aea25ceaabf2df285c2523e5b9f8e524b61372e51"
+    },
+    {
+      "bytes": 17381,
+      "path": "实施记录/引擎窗口/E0002_E1实现与实际摘要.md",
+      "sha256": "eb513c176f9f616db57ffe71abdc9b0e82e772fed19fd4cc961fb0bfbc477dc5"
+    },
+    {
+      "bytes": 6736,
+      "path": "规划/冻结计划/D66_S2_adapter_binding_v1.json",
+      "sha256": "49527d8c91d2ce64ddaec98dd34de1dab95cbf090d9b087b2f63ac3dc7487728"
+    },
+    {
+      "bytes": 79,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/host-backup/install-settings.json",
+      "sha256": "eebe65d4eb5a8606dd82d6d9d4019a3a1bd1a5e82a226c4344d50caca2b2987b"
+    }
+  ],
+  "member_count": 29,
+  "members": [
+    {
+      "bytes": 21560,
+      "path": "engine_revisions/e1_stability_0_1_0_rc3/javascript.py",
+      "sha256": "1a275125493baae6778faf5d1c2522c57735a12bb4c141108d7b8f2c68f898a0"
+    },
+    {
+      "bytes": 1511,
+      "path": "engine_revisions/e1_stability_0_1_0_rc3/release.json",
+      "sha256": "e1dbe361875378cfe5e3f48bc5d6d4321e5b4ee407c5779267bde1bd3f6f17a2"
+    },
+    {
+      "bytes": 4861,
+      "path": "engine_revisions/e1_stability_0_1_0_rc3/source.py",
+      "sha256": "a5e3693a420fd4e7c1d72ddcce7bc96d2ec3a1e812543d1d8a8cf0bf75d8bfa3"
+    },
+    {
+      "bytes": 619,
+      "path": "execution_profiles/e1_engineering_v8/Dockerfile",
+      "sha256": "80a9234d88d2247c6d8a91c1de79549706f3ba94a180d9086a7067764f24f6e3"
+    },
+    {
+      "bytes": 1705,
+      "path": "execution_profiles/e1_engineering_v8/NOTICE_SCOPE.md",
+      "sha256": "0f0236b2de957c24f4977e3f927aa81533b79302eaae97195265cee1638f77db"
+    },
+    {
+      "bytes": 2819,
+      "path": "execution_profiles/e1_engineering_v8/profile.json",
+      "sha256": "921056d31c997879395765b3d304f684ef085d64f9364008228b372487d7b033"
+    },
+    {
+      "bytes": 209,
+      "path": "execution_profiles/e1_engineering_v8/requirements.lock",
+      "sha256": "4aa6921e7b3c72935afaa182ec0b31ebd50aa2f2cf9be081d79d6eb857ede751"
+    },
+    {
+      "bytes": 2087,
+      "path": "verification/e1_acceptance_v8/README.md",
+      "sha256": "a04d3be6569a9a60fd96db363d4d93559e3bc2d55b0f92c4d6172ac2ec6e6e3e"
+    },
+    {
+      "bytes": 83,
+      "path": "verification/e1_acceptance_v8/__init__.py",
+      "sha256": "643eb8dde1e03f57c345d898fef5bf88c88b7be2514137f6b412c7cf16a84e48"
+    },
+    {
+      "bytes": 10727,
+      "path": "verification/e1_acceptance_v8/adapter.py",
+      "sha256": "b705361784cacdb72e16cf8dfbe0ec1482d62f399714204654b1591550a988bd"
+    },
+    {
+      "bytes": 9049,
+      "path": "verification/e1_acceptance_v8/case_inventory.json",
+      "sha256": "51e165e790cd5643f36e3a06c91f99c4e20ab5b88d5ebd46998ba1cbb50b1c79"
+    },
+    {
+      "bytes": 70698,
+      "path": "verification/e1_acceptance_v8/collect_once.py",
+      "sha256": "a67525cf9c175c7c8da1786337b0bbac8d11c65cf34c3a2c7e3c2564f5f43e64"
+    },
+    {
+      "bytes": 507,
+      "path": "verification/e1_acceptance_v8/fixtures/d65-builder-inspect.provenance.json",
+      "sha256": "f5c84b232fa62dffb15617ecfbf9a0b593e70b42769a4dc0782be04ee4cdbe72"
+    },
+    {
+      "bytes": 1397,
+      "path": "verification/e1_acceptance_v8/fixtures/d65-builder-inspect.stdout.txt",
+      "sha256": "1ff66475546eab321e2c7495282a8a7931a5dc818b38d636c4d4d61a4fd4c70d"
+    },
+    {
+      "bytes": 14685,
+      "path": "verification/e1_acceptance_v8/fixtures/namespace-resource-replay.json",
+      "sha256": "eedf8044e0eece935a7345ef02b9f256422f53a928f5b244ba780fa402849a63"
+    },
+    {
+      "bytes": 12846,
+      "path": "verification/e1_acceptance_v8/image_identity.py",
+      "sha256": "65d9668fc63d293a21ba108f852280a0538f4883600555745cdd25435b34567c"
+    },
+    {
+      "bytes": 1982,
+      "path": "verification/e1_acceptance_v8/manage.ps1",
+      "sha256": "5514f9c64655d951c2dbf5cd503987049557ff3b4fa043c5abf742e96a91f23d"
+    },
+    {
+      "bytes": 8458,
+      "path": "verification/e1_acceptance_v8/namespace_resources.py",
+      "sha256": "afb8fee30ccbe2aa9024789cabfd5f0098b115ea9d8e0b62e30f2419e70eab4e"
+    },
+    {
+      "bytes": 1242,
+      "path": "verification/e1_acceptance_v8/public_identity.py",
+      "sha256": "8fed4ff177f341017086bde149bb8442a9c3dd354af63712a11d479b9e4b3d56"
+    },
+    {
+      "bytes": 17763,
+      "path": "verification/e1_acceptance_v8/receipts.py",
+      "sha256": "6b6fea7c7caa3f23dfaf805a61eb0c01a8211ac72172d1a3cad6e601608a1366"
+    },
+    {
+      "bytes": 4186,
+      "path": "verification/e1_acceptance_v8/source_revision.py",
+      "sha256": "92c8c8d1a071c734168d901762f642eff9dbae46e348b80da00067a6e73afa8e"
+    },
+    {
+      "bytes": 12422,
+      "path": "verification/e1_acceptance_v8/test_adapter.py",
+      "sha256": "57f667a5be72ab3ad8f64461caa91a4abbe5ca2276ab1d79f6fa9bd6f2a53082"
+    },
+    {
+      "bytes": 9786,
+      "path": "verification/e1_acceptance_v8/test_image_identity.py",
+      "sha256": "6796965024d2a623b6bd654518139e94937bcdf3fc425c95881fdf21fa11345f"
+    },
+    {
+      "bytes": 3547,
+      "path": "verification/e1_acceptance_v8/test_namespace_resources.py",
+      "sha256": "6a170ab2b1fae967b190a8f427bab158d040de97a0b66389f9dbf69c0ea02e42"
+    },
+    {
+      "bytes": 4176,
+      "path": "verification/e1_acceptance_v8/test_native_slices.py",
+      "sha256": "33803e6f097f8c02274d6b69e58aa2cdf0cbfce9011c70af65eacd84c94b812b"
+    },
+    {
+      "bytes": 2435,
+      "path": "verification/e1_acceptance_v8/test_public_identity.py",
+      "sha256": "52c35eaa83ae1754bd2f0089dd645cafd88d9bd331d6f9e50d9a785b553857af"
+    },
+    {
+      "bytes": 3246,
+      "path": "verification/e1_acceptance_v8/test_source_revision.py",
+      "sha256": "543b6bd8c00edcea5775e26f4a2c7e66cb1bb33df6093f4e846a497fd858fa02"
+    },
+    {
+      "bytes": 1952,
+      "path": "verification/e1_acceptance_v8/test_span_boundaries.py",
+      "sha256": "bc7481880ccfa8b981709aeae134536d826a43d9e2cd7a14e2f7c9bdd7bcc26b"
+    },
+    {
+      "bytes": 6367,
+      "path": "verification/e1_acceptance_v8/test_supervision.py",
+      "sha256": "0a470f5e1198b7f2097ec0c153aceaec7ec01b0090cd3acda4fdd3b81506afe5"
+    }
+  ],
+  "new_engineering_method_groups": {
+    "test_image_identity": [
+      "verification.e1_acceptance_v8.test_image_identity.ImageIdentityTests.test_i01_OCI_gzip_target_and_config_distinct",
+      "verification.e1_acceptance_v8.test_image_identity.ImageIdentityTests.test_i02_classic_uncompressed",
+      "verification.e1_acceptance_v8.test_image_identity.ImageIdentityTests.test_i03_OCI_plain_layer",
+      "verification.e1_acceptance_v8.test_image_identity.ImageIdentityTests.test_i04_fixed_config_mismatch",
+      "verification.e1_acceptance_v8.test_image_identity.ImageIdentityTests.test_i05_fixed_manifest_mismatch",
+      "verification.e1_acceptance_v8.test_image_identity.ImageIdentityTests.test_i06_compressed_layer_corruption",
+      "verification.e1_acceptance_v8.test_image_identity.ImageIdentityTests.test_i07_uncompressed_diffID_mismatch",
+      "verification.e1_acceptance_v8.test_image_identity.ImageIdentityTests.test_i08_manifest_blob_corruption",
+      "verification.e1_acceptance_v8.test_image_identity.ImageIdentityTests.test_i09_duplicate_archive_member",
+      "verification.e1_acceptance_v8.test_image_identity.ImageIdentityTests.test_i10_path_traversal",
+      "verification.e1_acceptance_v8.test_image_identity.ImageIdentityTests.test_i11_outer_link",
+      "verification.e1_acceptance_v8.test_image_identity.ImageIdentityTests.test_i12_wrong_platform",
+      "verification.e1_acceptance_v8.test_image_identity.ImageIdentityTests.test_i13_missing_config",
+      "verification.e1_acceptance_v8.test_image_identity.ImageIdentityTests.test_i14_inspected_layer_chain_mismatch",
+      "verification.e1_acceptance_v8.test_image_identity.ImageIdentityTests.test_i15_multiple_exported_targets",
+      "verification.e1_acceptance_v8.test_image_identity.ImageIdentityTests.test_i16_unknown_layer_compression",
+      "verification.e1_acceptance_v8.test_image_identity.ImageIdentityTests.test_i17_runtime_configID_positive",
+      "verification.e1_acceptance_v8.test_image_identity.ImageIdentityTests.test_i18_runtime_wrong_association_rejected",
+      "verification.e1_acceptance_v8.test_image_identity.ImageIdentityTests.test_i19_inspected_descriptor_size_mismatch",
+      "verification.e1_acceptance_v8.test_image_identity.ImageIdentityTests.test_i20_classic_pinned_repo_digest_required",
+      "verification.e1_acceptance_v8.test_image_identity.ImageIdentityTests.test_i21_real_metadata_shape_without_config_field",
+      "verification.e1_acceptance_v8.test_image_identity.ImageIdentityTests.test_i22_present_wrong_build_config_rejected",
+      "verification.e1_acceptance_v8.test_image_identity.ImageIdentityTests.test_i23_absent_both_build_proofs_rejected",
+      "verification.e1_acceptance_v8.test_image_identity.ImageIdentityTests.test_i24_build_descriptor_or_iid_mismatch_rejected"
+    ],
+    "test_namespace_resources": [
+      "verification.e1_acceptance_v8.test_namespace_resources.NamespaceResourceTests.test_001_actual_source_replay",
+      "verification.e1_acceptance_v8.test_namespace_resources.NamespaceResourceTests.test_002_engine_id_not_label",
+      "verification.e1_acceptance_v8.test_namespace_resources.NamespaceResourceTests.test_003_daemon_restart_detected",
+      "verification.e1_acceptance_v8.test_namespace_resources.NamespaceResourceTests.test_004_namespace_change_detected",
+      "verification.e1_acceptance_v8.test_namespace_resources.NamespaceResourceTests.test_005_incomplete_framing_rejected",
+      "verification.e1_acceptance_v8.test_namespace_resources.NamespaceResourceTests.test_006_multiple_daemons_not_guessed",
+      "verification.e1_acceptance_v8.test_namespace_resources.NamespaceResourceTests.test_007_other_data_root_rejected",
+      "verification.e1_acceptance_v8.test_namespace_resources.NamespaceResourceTests.test_008_device_mismatch_rejected",
+      "verification.e1_acceptance_v8.test_namespace_resources.NamespaceResourceTests.test_009_wrong_df_device_rejected",
+      "verification.e1_acceptance_v8.test_namespace_resources.NamespaceResourceTests.test_010_negative_available_rejected",
+      "verification.e1_acceptance_v8.test_namespace_resources.NamespaceResourceTests.test_011_invalid_block_units_rejected",
+      "verification.e1_acceptance_v8.test_namespace_resources.NamespaceResourceTests.test_012_duplicate_field_rejected",
+      "verification.e1_acceptance_v8.test_namespace_resources.NamespaceResourceTests.test_013_malformed_mount_not_accepted",
+      "verification.e1_acceptance_v8.test_namespace_resources.NamespaceResourceTests.test_014_zero_free_is_zero_not_pass_label",
+      "verification.e1_acceptance_v8.test_namespace_resources.NamespaceResourceTests.test_015_lower_real_observation_used",
+      "verification.e1_acceptance_v8.test_namespace_resources.NamespaceResourceTests.test_016_changed_end_engine_not_accepted"
+    ],
+    "test_native_slices": [
+      "verification.e1_acceptance_v8.test_native_slices.NativeSliceTests.test_n01_complete_no_progress_callback",
+      "verification.e1_acceptance_v8.test_native_slices.NativeSliceTests.test_n02_real_timeout_resumes_same_parser",
+      "verification.e1_acceptance_v8.test_native_slices.NativeSliceTests.test_n03_early_failure_not_replayed",
+      "verification.e1_acceptance_v8.test_native_slices.NativeSliceTests.test_n04_foreign_ValueError_not_replayed",
+      "verification.e1_acceptance_v8.test_native_slices.NativeSliceTests.test_n05_cancel_before_native_call",
+      "verification.e1_acceptance_v8.test_native_slices.NativeSliceTests.test_n06_cancel_between_slices",
+      "verification.e1_acceptance_v8.test_native_slices.NativeSliceTests.test_n07_file_deadline_preserved",
+      "verification.e1_acceptance_v8.test_native_slices.NativeSliceTests.test_n08_read_interrupt_preserved",
+      "verification.e1_acceptance_v8.test_native_slices.NativeSliceTests.test_n09_total_slices_are_bounded",
+      "verification.e1_acceptance_v8.test_native_slices.NativeSliceTests.test_n10_no_tree_is_not_invented",
+      "verification.e1_acceptance_v8.test_native_slices.NativeSliceTests.test_n11_custom_poll_interval_not_weakened",
+      "verification.e1_acceptance_v8.test_native_slices.NativeSliceTests.test_n12_unexpected_native_error_not_hidden"
+    ],
+    "test_public_identity": [
+      "verification.e1_acceptance_v8.test_public_identity.PublicIdentityTests.test_p01_actual_frozen_B1_import",
+      "verification.e1_acceptance_v8.test_public_identity.PublicIdentityTests.test_p02_tool_version_is_not_public_version",
+      "verification.e1_acceptance_v8.test_public_identity.PublicIdentityTests.test_p03_wrong_import_path",
+      "verification.e1_acceptance_v8.test_public_identity.PublicIdentityTests.test_p04_missing_export",
+      "verification.e1_acceptance_v8.test_public_identity.PublicIdentityTests.test_p05_wrong_wire_version",
+      "verification.e1_acceptance_v8.test_public_identity.PublicIdentityTests.test_p06_wrong_baseline",
+      "verification.e1_acceptance_v8.test_public_identity.PublicIdentityTests.test_p07_binding_cannot_redefine_subject_to_tool",
+      "verification.e1_acceptance_v8.test_public_identity.PublicIdentityTests.test_p08_missing_required_module_identity"
+    ],
+    "test_source_revision": [
+      "verification.e1_acceptance_v8.test_source_revision.SourceRevisionTests.test_m01_exact_revision",
+      "verification.e1_acceptance_v8.test_source_revision.SourceRevisionTests.test_m02_extra_mapping_rejected",
+      "verification.e1_acceptance_v8.test_source_revision.SourceRevisionTests.test_m03_different_target_rejected",
+      "verification.e1_acceptance_v8.test_source_revision.SourceRevisionTests.test_m04_changed_baseline_rejected",
+      "verification.e1_acceptance_v8.test_source_revision.SourceRevisionTests.test_m05_source_path_traversal_rejected",
+      "verification.e1_acceptance_v8.test_source_revision.SourceRevisionTests.test_m06_backup_path_traversal_rejected",
+      "verification.e1_acceptance_v8.test_source_revision.SourceRevisionTests.test_m07_changed_original_inventory_rejected",
+      "verification.e1_acceptance_v8.test_source_revision.SourceRevisionTests.test_m08_actual_source_byte_mismatch_rejected",
+      "verification.e1_acceptance_v8.test_source_revision.SourceRevisionTests.test_m09_explicit_projection_binds_new_target",
+      "verification.e1_acceptance_v8.test_source_revision.SourceRevisionTests.test_m10_unmapped_input_not_rewritten",
+      "verification.e1_acceptance_v8.test_source_revision.SourceRevisionTests.test_m11_conflicting_originals_rejected",
+      "verification.e1_acceptance_v8.test_source_revision.SourceRevisionTests.test_m12_actual_original_and_new_bytes_both_verified",
+      "verification.e1_acceptance_v8.test_source_revision.SourceRevisionTests.test_m13_source_size_bool_rejected",
+      "verification.e1_acceptance_v8.test_source_revision.SourceRevisionTests.test_m14_missing_revision_field_rejected",
+      "verification.e1_acceptance_v8.test_source_revision.SourceRevisionTests.test_m15_base_API_not_silently_upgraded",
+      "verification.e1_acceptance_v8.test_source_revision.SourceRevisionTests.test_m16_unknown_mapping_fields_rejected"
+    ],
+    "test_span_boundaries": [
+      "verification.e1_acceptance_v8.test_span_boundaries.SpanBoundaryTests.test_s01_empty_file_interval",
+      "verification.e1_acceptance_v8.test_span_boundaries.SpanBoundaryTests.test_s02_zero_width_in_nonempty_source",
+      "verification.e1_acceptance_v8.test_span_boundaries.SpanBoundaryTests.test_s03_reversed_interval",
+      "verification.e1_acceptance_v8.test_span_boundaries.SpanBoundaryTests.test_s04_nonempty_one_byte_remains_valid",
+      "verification.e1_acceptance_v8.test_span_boundaries.SpanBoundaryTests.test_s05_empty_file_EOF_anchor_remains_valid",
+      "verification.e1_acceptance_v8.test_span_boundaries.SpanBoundaryTests.test_s06_BOM_CRLF_Unicode_mapping_unchanged",
+      "verification.e1_acceptance_v8.test_span_boundaries.SpanBoundaryTests.test_s07_split_UTF8_scalar_remains_rejected",
+      "verification.e1_acceptance_v8.test_span_boundaries.SpanBoundaryTests.test_s08_types_and_bounds_remain_rejected"
+    ]
+  },
+  "not_original_E0002_bytes": true,
+  "parent_binding_raw_sha256": "789fa714c31d8ae295e0fad90f856aba4998fe52cdc2c7de47648b85f8c8072b",
+  "repair": "Keep verified span fix and use pinned native timeout/resume slices with forced budget polls instead of unsafe progress trampoline. Original100/80/oracles/resources/dependencies untouched.",
+  "repair_round": "D86",
+  "schema": "d66-e1-authored-tools/1",
+  "self_excluded": true,
+  "source_artifact_version": "e1-stability/0.1.0-rc3",
+  "source_revision_ref": {
+    "bytes": 1511,
+    "path": "engine_revisions/e1_stability_0_1_0_rc3/release.json",
+    "sha256": "e1dbe361875378cfe5e3f48bc5d6d4321e5b4ee407c5779267bde1bd3f6f17a2"
+  },
+  "status": "authored_actual_bytes_not_yet_tested",
+  "tool_version": "0.2.5-rc1"
+}

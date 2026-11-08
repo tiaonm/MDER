@@ -1,0 +1,2 @@
+New rules: project-authored, Apache-2.0. baseline.json is an unchanged copy of security-baseline/0.1.0 rules.json.
+OWASP reference helper sources: GPL-3.0, see references/OWASP-LICENSE. They are read-only modeling references, not executable inputs. CPython configparser.py: PSF-2.0; see references/CPYTHON-LICENSE. No Semgrep community rule files copied.

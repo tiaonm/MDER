@@ -1,0 +1,63 @@
+{
+  "A1_accepted": false,
+  "A1_cleanup": {
+    "bytes": 209,
+    "path": "runtime/offline-a1/0.2.0-rc1/acceptance/a1v2-a7d03635064e454295fdcf737834dcc6/cleanup.json",
+    "sha256": "1d4d454f61167acc6c7c40cce6d53675b7589c52c1f2ce3f1235025d69185bb2"
+  },
+  "A1_original_result": {
+    "bytes": 368,
+    "path": "runtime/offline-a1/0.2.0-rc1/acceptance/a1v2-a7d03635064e454295fdcf737834dcc6/result.json",
+    "sha256": "cd6d58daee1b4a337a6b328e158924f21ad57ae1405126c22775d288b2d72d42"
+  },
+  "A1_receipts_JUnit": {
+    "bytes": 2848,
+    "path": "runtime/d50/acceptance/offline-a1-v2-20261031-v1/A1-receipts-junit.xml",
+    "sha256": "56d85033e435739568db6d4c8ca9373a65ef257d961196b1088fdce5df970e38"
+  },
+  "A2_gate_open": false,
+  "approved_actual_input_sha256": "0b25b6a6e47f62ba3db8e9de9f7072fb95755cb7243bde839e78499dd36c0ffe",
+  "authorizes_more_execution": false,
+  "command_status": {
+    "bytes": 3513,
+    "path": "runtime/d50/acceptance/offline-a1-v2-20261031-v1/A1-command-status.json",
+    "sha256": "a720a01a85a4fbf9a782acbabc10bbab24f64a658225aba8d086195a92565b19"
+  },
+  "engineering_JUnit": {
+    "bytes": 2738,
+    "path": "runtime/offline-a1/0.2.0-rc1/engineering/engineering-52289d25ae2946c9875200328e302a15/junit.xml",
+    "sha256": "ce4d365e926218c1aa8f08203ebe43897e25532255713121ba06264752892eb4"
+  },
+  "engineering_passed": true,
+  "engineering_result": {
+    "bytes": 1153,
+    "path": "runtime/offline-a1/0.2.0-rc1/engineering/engineering-52289d25ae2946c9875200328e302a15/result.json",
+    "sha256": "d047d5ce54566d48f63521f51b4770a54d7ff8c43ed093f8907761f17e3c7fc2"
+  },
+  "extra_budget_requires_confirmation": true,
+  "method_version": "offline-a1/0.2.0-rc1",
+  "old_or_current_failed_originals_overwritten": false,
+  "platform_source_version": "0.25.0rc2",
+  "private_local_not_customer_export": true,
+  "raw_run_index": {
+    "bytes": 31540,
+    "path": "runtime/d50/acceptance/offline-a1-v2-20261031-v1/raw-run-index.json",
+    "sha256": "be242ade8ba32d1e1deb5860054e123d0a8b2d597667c1e0662ea09351b18a6c"
+  },
+  "schema": "d50-offline-A1-v2-execution-result-binding/v1",
+  "scope": {
+    "bytes": 807,
+    "path": "runtime/d50/acceptance/offline-a1-v2-20261031-v1/scope.json",
+    "sha256": "33a680f7851f1bf9a3e910e06bf1db2752663f2dffdf3de1c2716a801c829665"
+  },
+  "stream_diagnosis": {
+    "bytes": 1374,
+    "path": "runtime/d50/acceptance/offline-a1-v2-20261031-v1/stream-framing-diagnosis.json",
+    "sha256": "afa8f0aaeda23b3619eb1877623bb0b58def106d9f4b8107864fbe360f76f1ee"
+  },
+  "summary": {
+    "bytes": 3019,
+    "path": "runtime/d50/acceptance/offline-a1-v2-20261031-v1/summary.json",
+    "sha256": "35797a27851adb492cf2748b25aa4257f32659a84fea9999f9431d07bee7d006"
+  }
+}

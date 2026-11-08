@@ -1,0 +1,2091 @@
+{
+  "schema_version": "1.2",
+  "updated_on": "2026-10-22",
+  "scope": "architecture_invariants_and_counterexamples",
+  "runtime_validation": "not_executed",
+  "invariants": [
+    {
+      "id": "INV01",
+      "title": "范围与双中心独立",
+      "rule": "安全评估不依赖质量 Project；目标、凭据、证据与派生结果逐 Scope 授权。",
+      "consequence": "参见 CE06 的事故链",
+      "minimal_guard": "同一鉴权函数覆盖 API、事件、下载与报告，显式保存源/目的范围；单活动 Scope 也不省略标识。",
+      "on_violation": "拒绝越界读写和发布，隔离受影响访问路径，保留访问审计并核查已产生的派生引用。",
+      "cases": "CE06",
+      "consequence_refs": [
+        "CE06"
+      ],
+      "verification_refs": [
+        "AV09",
+        "AV10",
+        "AV23"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV09:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV10:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV23:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ],
+      "case_refs": [
+        "CE06"
+      ],
+      "verification_status": "design_mapped_runtime_not_executed"
+    },
+    {
+      "id": "INV02",
+      "title": "目标基线与漂移",
+      "rule": "运行固定目标快照、身份、环境与时间；变化生成新基线。",
+      "consequence": "参见 CE08 的事故链",
+      "minimal_guard": "Run 直接绑定 snapshot/identity/environment，发现漂移记录事件并检查兼容性。",
+      "on_violation": "阻止不兼容事实进入新结论，旧报告保留原基线；重新评估形成新版本。",
+      "cases": "CE08",
+      "consequence_refs": [
+        "CE08"
+      ],
+      "verification_refs": [
+        "AV10",
+        "AV16"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV10:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV16:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ],
+      "case_refs": [
+        "CE08"
+      ],
+      "verification_status": "design_mapped_runtime_not_executed"
+    },
+    {
+      "id": "INV03",
+      "title": "计划与派生不可变",
+      "rule": "计划、编译图、规则引用不可变；新增动作通过新版本或关联 Run 重新准入。",
+      "consequence": "参见 CE09、CE08 的事故链",
+      "minimal_guard": "固定 DAG、版本摘要、显式派生边和总预算；同规格复测可引用原计划但仍新建 Run。",
+      "on_violation": "拒绝未编译分支与循环/超限派生，保留原运行，补测走新准入。",
+      "cases": "CE09,CE08",
+      "consequence_refs": [
+        "CE09",
+        "CE08"
+      ],
+      "verification_refs": [
+        "AV02",
+        "AV12"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV12:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ],
+      "case_refs": [
+        "CE08",
+        "CE09"
+      ],
+      "verification_status": "design_mapped_runtime_not_executed"
+    },
+    {
+      "id": "INV04",
+      "title": "执行与判定分维度",
+      "rule": "completed、pass、verified、cancelled 和 cleaned 不能互推；终态由真实回执和收集契约决定。",
+      "consequence": "参见 CE01、CE07 的事故链",
+      "minimal_guard": "收尾检查必需回执/产物，停止与清理分别核实；已有事实但不足判定可 completed+inconclusive。",
+      "on_violation": "阻断不合法终态，按事实保留 collecting/error/unknown；阻止明确结论，保留独立清理责任。",
+      "cases": "CE01,CE07",
+      "consequence_refs": [
+        "CE01",
+        "CE07"
+      ],
+      "verification_refs": [
+        "AV04",
+        "AV05",
+        "AV08",
+        "AV19"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV04:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV05:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV08:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV19:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ],
+      "case_refs": [
+        "CE01",
+        "CE07"
+      ],
+      "verification_status": "design_mapped_runtime_not_executed"
+    },
+    {
+      "id": "INV05",
+      "title": "启动和副作用幂等",
+      "rule": "同 Attempt 重投复用 operation_id，真实新尝试使用新标识；未知副作用不盲重跑。",
+      "consequence": "参见 CE02 的事故链",
+      "minimal_guard": "Supervisor 先持久登记再创建，资源带标识，查询原句柄；逻辑业务幂等键跨适用重试稳定。",
+      "on_violation": "暂停危险重试并对账真实资源，保留首次失败和全部责任，不能把未知当未执行。",
+      "cases": "CE02",
+      "consequence_refs": [
+        "CE02"
+      ],
+      "verification_refs": [
+        "AV01",
+        "AV03",
+        "AV05",
+        "AV21",
+        "AV25"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV01:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV03:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV05:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV21:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV25:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ],
+      "case_refs": [
+        "CE02"
+      ],
+      "verification_status": "design_mapped_runtime_not_executed"
+    },
+    {
+      "id": "INV06",
+      "title": "动作授权与撤销期限",
+      "rule": "资源租约、身份寿命、动作授权分开；续租不扩大范围、身份或上限。",
+      "consequence": "参见 CE07 的事故链",
+      "minimal_guard": "有限有效期、持有者/世代校验、renew 重检；续租失败停止新动作，真实停止另行核实。",
+      "on_violation": "拒绝过期/撤销授权与新动作；不可核实停止维持 unknown，保留费用和清理责任。",
+      "cases": "CE07",
+      "consequence_refs": [
+        "CE07"
+      ],
+      "verification_refs": [
+        "AV03",
+        "AV04",
+        "AV13"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV03:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV04:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV13:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ],
+      "case_refs": [
+        "CE07"
+      ],
+      "verification_status": "design_mapped_runtime_not_executed"
+    },
+    {
+      "id": "INV07",
+      "title": "全部适用预算原子约束",
+      "rule": "同单位同周期维护限额，一笔授权同时满足 Task/Run/Assessment/Scope/Workspace 的已配置上限。",
+      "consequence": "参见 CE03 的事故链",
+      "minimal_guard": "一个预算服务、一组表；固定顺序锁定全部适用账户并同事务提交。仅在单活动 Scope，或共同祖先账户也受原子保护时，才以 Scope 串行锁简化；跨 Scope 共享 Workspace 不能各自独立放行。",
+      "on_violation": "任一账户不足整笔拒绝，不发可执行授权或启动消息；超额仍入账并冻结受影响的新授权。",
+      "cases": "CE03",
+      "consequence_refs": [
+        "CE03"
+      ],
+      "verification_refs": [
+        "AV02",
+        "AV06",
+        "AV07",
+        "AV09",
+        "AV13"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV06:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV07:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV09:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV13:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ],
+      "case_refs": [
+        "CE03"
+      ],
+      "verification_status": "design_mapped_runtime_not_executed"
+    },
+    {
+      "id": "INV08",
+      "title": "未知消费保留责任",
+      "rule": "超时、取消和预留过期不自动释放未知消费；真实迟到费用照实结算。",
+      "consequence": "参见 CE04 的事故链",
+      "minimal_guard": "reserved/committed/released/expired_unsettled 分开，消费事件去重，释放需要可靠未启动或结算依据。",
+      "on_violation": "保留未结责任，异常进入协调队列，追加实际费用而非截断到预算上限。",
+      "cases": "CE04",
+      "consequence_refs": [
+        "CE04"
+      ],
+      "verification_refs": [
+        "AV04",
+        "AV06",
+        "AV07",
+        "AV21",
+        "AV25"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV04:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV06:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV07:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV21:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV25:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ],
+      "case_refs": [
+        "CE04"
+      ],
+      "verification_status": "design_mapped_runtime_not_executed"
+    },
+    {
+      "id": "INV09",
+      "title": "不可信计算隔离",
+      "rule": "构建、测试、解析及第三方判定代码不获得控制面或宿主管理能力。",
+      "consequence": "参见 CE09 的事故链",
+      "minimal_guard": "受信 Supervisor 与不可信进程分身份/文件/网络；允许的作业类型按隔离验收开放。",
+      "on_violation": "拒绝未验收作业类型，隔离异常执行域并核查凭据暴露，不以宽权限直连救急。",
+      "cases": "CE09",
+      "consequence_refs": [
+        "CE09"
+      ],
+      "verification_refs": [
+        "AV11",
+        "AV23"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV11:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV23:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ],
+      "case_refs": [
+        "CE09"
+      ],
+      "verification_status": "design_mapped_runtime_not_executed"
+    },
+    {
+      "id": "INV10",
+      "title": "动作级代理边界",
+      "rule": "APG/受控驱动校验最终目标、方法、资源、身份、令牌与共享配额，默认拒绝。",
+      "consequence": "参见 CE09、CE07 的事故链",
+      "minimal_guard": "单 APG 加共享数据库计数可起步；无必需策略/额度则拒绝，专项协议独立准入。",
+      "on_violation": "拒绝动作并留 ProxyAuditRecord；不退回直连，未确认的外部结果保留未知。",
+      "cases": "CE09,CE07",
+      "consequence_refs": [
+        "CE09",
+        "CE07"
+      ],
+      "verification_refs": [
+        "AV12",
+        "AV13"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV12:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV13:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ],
+      "case_refs": [
+        "CE07",
+        "CE09"
+      ],
+      "verification_status": "design_mapped_runtime_not_executed"
+    },
+    {
+      "id": "INV11",
+      "title": "凭据与数据流最小化",
+      "rule": "真实凭据不进入模型、普通日志及跨范围目录，身份按任务和目标限定。",
+      "consequence": "参见 CE09、CE06 的事故链",
+      "minimal_guard": "凭据网关、短期引用、脱敏产物和出口策略；执行器只持适用能力。",
+      "on_violation": "阻止外发/越界读取，记录暴露范围；按组织处置策略轮换凭据并复查相关授权。",
+      "cases": "CE09,CE06",
+      "consequence_refs": [
+        "CE09",
+        "CE06"
+      ],
+      "verification_refs": [
+        "AV09",
+        "AV11",
+        "AV17",
+        "AV23"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV09:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV11:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV17:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV23:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ],
+      "case_refs": [
+        "CE06",
+        "CE09"
+      ],
+      "verification_status": "design_mapped_runtime_not_executed"
+    },
+    {
+      "id": "INV12",
+      "title": "证据提交与收尾",
+      "rule": "临时产物与 committed 事实分开，必需收集项完整后才收尾。",
+      "consequence": "参见 CE01 的事故链",
+      "minimal_guard": "staging、manifest、摘要/归属核对、幂等提交与对账；允许只有规范要求的执行回执而无漏洞产物。",
+      "on_violation": "留在收集或进入采集错误/缺口，不发布无依据结论；不自动删除存疑 committed 对象。",
+      "cases": "CE01",
+      "consequence_refs": [
+        "CE01"
+      ],
+      "verification_refs": [
+        "AV05",
+        "AV08",
+        "AV21"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV05:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV08:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV21:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ],
+      "case_refs": [
+        "CE01"
+      ],
+      "verification_status": "design_mapped_runtime_not_executed"
+    },
+    {
+      "id": "INV13",
+      "title": "可信结论准入",
+      "rule": "插件只提案；正式结论核验真实门禁、证据、主体和要求，不接受自报满足。",
+      "consequence": "参见 CE05 的事故链",
+      "minimal_guard": "少量确定性门禁加受限写角色，人工复核仍走门禁；提案原件不可改。",
+      "on_violation": "拒绝 Publication 并保留原因；若已发布，追加异常/撤回适用声明并重评，保留历史。",
+      "cases": "CE05",
+      "consequence_refs": [
+        "CE05"
+      ],
+      "verification_refs": [
+        "AV08",
+        "AV14",
+        "AV18"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV08:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV14:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV18:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:sql-injection-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ],
+      "case_refs": [
+        "CE05"
+      ],
+      "verification_status": "design_mapped_runtime_not_executed"
+    },
+    {
+      "id": "INV14",
+      "title": "证据充分性与根来源",
+      "rule": "对照、重复与独立性按方法定义，派生包装不增加根来源数量。",
+      "consequence": "参见 CE05 的事故链",
+      "minimal_guard": "固定 EvidenceRequirement，按根观察/采集通道检查 EvidenceSet，材料与实测保证分开。",
+      "on_violation": "保持候选或证据不足；补充真实对照/来源后新判定，不能改低门槛来消除积压。",
+      "cases": "CE05",
+      "consequence_refs": [
+        "CE05"
+      ],
+      "verification_refs": [
+        "AV10",
+        "AV14",
+        "AV18"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV10:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV14:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV18:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:sql-injection-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ],
+      "case_refs": [
+        "CE05"
+      ],
+      "verification_status": "design_mapped_runtime_not_executed"
+    },
+    {
+      "id": "INV15",
+      "title": "模型与预期来源",
+      "rule": "模型输出是候选/解释，业务预期有来源，生成代码先编译授权。",
+      "consequence": "参见 CE09 的事故链",
+      "minimal_guard": "规则/需求分级、候选编译、模型网关台账；客观断言与主观评分分别保存。",
+      "on_violation": "拒绝未授权动作和无来源事实，保留候选及缺口，确定性合格路径可继续。",
+      "cases": "CE09",
+      "consequence_refs": [
+        "CE09"
+      ],
+      "verification_refs": [
+        "AV12",
+        "AV15",
+        "AV17",
+        "AV24"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV12:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV15:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV17:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ],
+      "case_refs": [
+        "CE09"
+      ],
+      "verification_status": "design_mapped_runtime_not_executed"
+    },
+    {
+      "id": "INV16",
+      "title": "报告与覆盖分母",
+      "rule": "正式数字来自固定集合和版本，未知/未执行/不适用分别呈现。",
+      "consequence": "参见 CE01、CE08 的事故链",
+      "minimal_guard": "结构化 ReportingClaim、CoverageBasis 和固定 RunSelectionManifest，零分母不报100%。",
+      "on_violation": "阻止来源缺失或集合不一致的新发布；原报告追加异常与新版本，不修改历史事实。",
+      "cases": "CE01,CE08",
+      "consequence_refs": [
+        "CE01",
+        "CE08"
+      ],
+      "verification_refs": [
+        "AV02",
+        "AV10",
+        "AV15",
+        "AV24"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV10:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV15:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ],
+      "case_refs": [
+        "CE01",
+        "CE08"
+      ],
+      "verification_status": "design_mapped_runtime_not_executed"
+    },
+    {
+      "id": "INV17",
+      "title": "能力验收及四维状态",
+      "rule": "目录、实现、验收、可用及本次适用分开，正式支持匹配有效凭证。",
+      "consequence": "参见 CE05 的事故链",
+      "minimal_guard": "静态版本清单和证据包即可，不需图数据库；实验结果有标签，凭证覆盖检查方法及参数域。",
+      "on_violation": "返回未验收/待重验/缺环境等真实状态，阻止越界能力声明及明确结论。",
+      "cases": "CE05",
+      "consequence_refs": [
+        "CE05"
+      ],
+      "verification_refs": [
+        "AV10",
+        "AV14",
+        "AV15",
+        "AV16",
+        "AV18",
+        "AV24"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV10:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV14:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV15:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV16:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV18:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:sql-injection-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ],
+      "case_refs": [
+        "CE05"
+      ],
+      "verification_status": "design_mapped_runtime_not_executed"
+    },
+    {
+      "id": "INV18",
+      "title": "现行判定与历史版本",
+      "rule": "现行选择按主体/目的，旧评价与固定报告不可被覆盖。",
+      "consequence": "参见 CE08 的事故链",
+      "minimal_guard": "追加 Evaluation/选择记录和并发版本；规则更新只重匹配，不自动升级确认。",
+      "on_violation": "拒绝错主体选择，保留冲突与旧结果；针对受影响实例新评估，不全局关单。",
+      "cases": "CE08",
+      "consequence_refs": [
+        "CE08"
+      ],
+      "verification_refs": [
+        "AV02",
+        "AV16",
+        "AV20"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV16:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV20:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ],
+      "case_refs": [
+        "CE08"
+      ],
+      "verification_status": "design_mapped_runtime_not_executed"
+    },
+    {
+      "id": "INV19",
+      "title": "人工与专项任务语义",
+      "rule": "人员等待、超期、材料缺失及控制无效分别处理，实验绑定停止/恢复条件。",
+      "consequence": "参见 CE10 的事故链",
+      "minimal_guard": "任务负责人/期限/升级记录，等待不占 Worker，材料与实验保留来源及审查。",
+      "on_violation": "记录 SLA/资源缺口，补交产生新证据和判定；不因等待自动下安全结论。",
+      "cases": "CE10",
+      "consequence_refs": [
+        "CE10"
+      ],
+      "verification_refs": [
+        "AV19",
+        "AV20"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV19:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV20:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ],
+      "case_refs": [
+        "CE10"
+      ],
+      "verification_status": "design_mapped_runtime_not_executed"
+    },
+    {
+      "id": "INV20",
+      "title": "审计独立锚定",
+      "rule": "持久事件、序号、真实锚点回执及未锚定窗口如实记录。",
+      "consequence": "参见 CE12 的事故链",
+      "minimal_guard": "单分区、单检查点作业和独立外部锚点即可；未知回执不等于已锚定。",
+      "on_violation": "保留缺口并按策略冻结需要该保证的新动作；核验已锚定前缀，不追认历史保护。",
+      "cases": "CE12",
+      "consequence_refs": [
+        "CE12"
+      ],
+      "verification_refs": [
+        "AV13",
+        "AV22",
+        "AV25"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV13:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV22:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV25:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ],
+      "case_refs": [
+        "CE12"
+      ],
+      "verification_status": "design_mapped_runtime_not_executed"
+    },
+    {
+      "id": "INV21",
+      "title": "对账与修复分权",
+      "rule": "查询失败不当空集合，扫描差异不直接授权删除、停止或调账。",
+      "consequence": "参见 CE11、CE04 的事故链",
+      "minimal_guard": "自动生成只读差异清单，人工经授权处置；过期授权和危险重跑仍即时阻断。",
+      "on_violation": "保持 unknown/差异和责任，暂停相应自动修复，核实后按既有策略操作。",
+      "cases": "CE11,CE04",
+      "consequence_refs": [
+        "CE11",
+        "CE04"
+      ],
+      "verification_refs": [
+        "AV08",
+        "AV21",
+        "AV25"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV08:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV21:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV25:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ],
+      "case_refs": [
+        "CE04",
+        "CE11"
+      ],
+      "verification_status": "design_mapped_runtime_not_executed"
+    },
+    {
+      "id": "INV22",
+      "title": "灾备恢复屏障",
+      "rule": "数据库回退后先隔离旧世代并核对外部作业、证据和消费，再恢复调度。",
+      "consequence": "参见 CE11 的事故链",
+      "minimal_guard": "可演练的人工恢复步骤配新授权屏障，逐 Scope 对账解锁，供应方失败保留未知。",
+      "on_violation": "阻止新授权与自动重试，未核实范围继续暂停；不以恢复页面在线替代安全恢复。",
+      "cases": "CE11",
+      "consequence_refs": [
+        "CE11"
+      ],
+      "verification_refs": [
+        "AV25"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV25:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ],
+      "case_refs": [
+        "CE11"
+      ],
+      "verification_status": "design_mapped_runtime_not_executed"
+    },
+    {
+      "id": "INV23",
+      "title": "SSRF来源区分",
+      "rule": "执行器 APG 出站与目标的回调观测分开，普通客户端访问不确认为目标请求。",
+      "consequence": "参见 CE05、CE09 的事故链",
+      "minimal_guard": "独立 Collector、唯一关联标识和可取得的请求来源/目标行为证据。",
+      "on_violation": "拒绝确认或保留候选，重做可区分来源的观察；APG拒绝仅记平台策略违规。",
+      "cases": "CE05,CE09",
+      "consequence_refs": [
+        "CE05",
+        "CE09"
+      ],
+      "verification_refs": [
+        "AV13"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV13:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ],
+      "case_refs": [
+        "CE05",
+        "CE09"
+      ],
+      "verification_status": "design_mapped_runtime_not_executed"
+    },
+    {
+      "id": "INV24",
+      "title": "接入与解析不升级真实性",
+      "rule": "输入隔离解析，解析成功不将原件或派生物升级为可信事实。",
+      "consequence": "参见 CE09、CE10 的事故链",
+      "minimal_guard": "解析沙箱、路径/展开/资源上限、原件及派生关系，未知活动内容不执行。",
+      "on_violation": "隔离/拒绝输入并保留错误，不绕过解析边界或发布来源真实性结论。",
+      "cases": "CE09,CE10",
+      "consequence_refs": [
+        "CE09",
+        "CE10"
+      ],
+      "verification_refs": [
+        "AV11",
+        "AV17"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV11:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV17:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ],
+      "case_refs": [
+        "CE09",
+        "CE10"
+      ],
+      "verification_status": "design_mapped_runtime_not_executed"
+    },
+    {
+      "id": "INV25",
+      "title": "复现上下文与测量边界",
+      "rule": "实际参数、缺失条件、外部模型和测量环境明确记录，不把种子或镜像等同确定性。",
+      "consequence": "参见 CE08 的事故链",
+      "minimal_guard": "按 Attempt 保存版本化上下文；确定性、回放、统计复现和条件不足分别标注。",
+      "on_violation": "限制结论适用范围，必要重测；不能补造当时参数或掩盖无法复现点。",
+      "cases": "CE08",
+      "consequence_refs": [
+        "CE08"
+      ],
+      "verification_refs": [
+        "AV16",
+        "AV18",
+        "AV24",
+        "AV25"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV16:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV18:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:sql-injection-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV25:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ],
+      "case_refs": [
+        "CE08"
+      ],
+      "verification_status": "design_mapped_runtime_not_executed"
+    },
+    {
+      "id": "INV26",
+      "title": "模块所有权与契约",
+      "rule": "合并进程或表不等于任意模块/插件可写所有状态，正式写接口仍有权限与版本约束。",
+      "consequence": "参见 CE05、CE09 的事故链",
+      "minimal_guard": "模块化单体、命令入口、不可变JSON和关键关联列；门禁发布写权限单独受限。",
+      "on_violation": "拒绝绕过所有者的写入，核查受影响主体与引用；物理拆表作为纠正实现而非重写事实。",
+      "cases": "CE05,CE09",
+      "consequence_refs": [
+        "CE05",
+        "CE09"
+      ],
+      "verification_refs": [
+        "AV01",
+        "AV02",
+        "AV03",
+        "AV14",
+        "AV22",
+        "AV24"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV01:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV03:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV14:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV22:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ],
+      "case_refs": [
+        "CE05",
+        "CE09"
+      ],
+      "verification_status": "design_mapped_runtime_not_executed"
+    },
+    {
+      "id": "INV27",
+      "title": "目录范围与能力承诺",
+      "rule": "21形态、24技术类别、40域是组织范围，不是所有环境均已自动检测的证明。",
+      "consequence": "参见 CE01、CE10 的事故链",
+      "minimal_guard": "逐能力环境/方法/深度声明、明确缺口，标准仅作映射和版本来源。",
+      "on_violation": "更正支持与报告声明，保留未知风险，不通过改分母维持通过率。",
+      "cases": "CE01,CE10",
+      "consequence_refs": [
+        "CE01",
+        "CE10"
+      ],
+      "verification_refs": [
+        "AV15",
+        "AV24",
+        "AV25"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV15:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV25:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ],
+      "case_refs": [
+        "CE01",
+        "CE10"
+      ],
+      "verification_status": "design_mapped_runtime_not_executed"
+    },
+    {
+      "id": "INV28",
+      "title": "威胁模型与部署配置",
+      "rule": "DP档、团队信任、原生设备和公开接入按威胁模型准入，不能只按组织名称决定隔离。",
+      "consequence": "参见 CE09、CE06 的事故链",
+      "minimal_guard": "DP1受控范围内起步，新信任域和作业类型先验证，专项驱动明确接口。",
+      "on_violation": "拒绝新增未验收接入，限制到已验证范围；满足触发门槛后再切换配置档。",
+      "cases": "CE09,CE06",
+      "consequence_refs": [
+        "CE09",
+        "CE06"
+      ],
+      "verification_refs": [
+        "AV11",
+        "AV23",
+        "AV24"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV11:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV23:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ],
+      "case_refs": [
+        "CE06",
+        "CE09"
+      ],
+      "verification_status": "design_mapped_runtime_not_executed"
+    },
+    {
+      "id": "INV29",
+      "title": "资源和性能结论",
+      "rule": "执行资源、目标与负载端分开观测，公平性、预算和停止条件共同约束压力。",
+      "consequence": "参见 CE03、CE08 的事故链",
+      "minimal_guard": "少量固定槽位与互斥环境可先用，采集两端及业务成功/一致性，不引入复杂调度也保留限额。",
+      "on_violation": "限制并发/负载并标测量不足，重新验证配置后才扩大运行与容量声明。",
+      "cases": "CE03,CE08",
+      "consequence_refs": [
+        "CE03",
+        "CE08"
+      ],
+      "verification_refs": [
+        "AV06",
+        "AV19",
+        "AV24",
+        "AV25"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV06:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV19:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV25:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ],
+      "case_refs": [
+        "CE03",
+        "CE08"
+      ],
+      "verification_status": "design_mapped_runtime_not_executed"
+    },
+    {
+      "id": "INV30",
+      "title": "分级与延后门槛",
+      "rule": "可简化物理实现，不延后首次开放所依赖的不变量；延期项触发后先限制能力。",
+      "consequence": "参见 CE01、CE12 的事故链",
+      "minimal_guard": "IMP配置、D日志事件门槛、责任与可观察关闭证据；结构/流程设计与运行验证分别记录。",
+      "on_violation": "暂停越过门槛的受影响接入，不伪造关闭或已验证状态；补齐证据后再解锁。",
+      "cases": "CE01,CE12",
+      "consequence_refs": [
+        "CE01",
+        "CE12"
+      ],
+      "verification_refs": [
+        "AV09",
+        "AV15",
+        "AV22",
+        "AV23",
+        "AV25"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV09:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV15:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV22:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV23:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV25:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ],
+      "case_refs": [
+        "CE01",
+        "CE12"
+      ],
+      "verification_status": "design_mapped_runtime_not_executed"
+    },
+    {
+      "id": "INV31",
+      "title": "测试方法与能力适配",
+      "rule": "场景、驱动、观察和判定方法匹配目标能力，不以单轮或单平台结果替代多轮、多环境和跨形态实测。",
+      "consequence": "参见 CE08、CE09 的事故链",
+      "minimal_guard": "固定用户目标、角色、状态与结束条件；各适用形态真实执行，使用留出项目验证选测而非预写演示。",
+      "on_violation": "撤下超出方法范围的支持/覆盖声明，保留未测缺口，增加适用方法并实测；不以高平均分掩盖关键链路缺失。",
+      "cases": "CE08,CE09",
+      "consequence_refs": [
+        "CE08",
+        "CE09"
+      ],
+      "verification_refs": [
+        "AV12",
+        "AV15",
+        "AV18",
+        "AV24"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV12:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV15:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV18:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:sql-injection-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ],
+      "case_refs": [
+        "CE08",
+        "CE09"
+      ],
+      "verification_status": "design_mapped_runtime_not_executed"
+    }
+  ],
+  "traceability_semantics": "verification_refs map design obligations, attestation_refs are unissued expected slots. Neither is runtime proof."
+}

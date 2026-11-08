@@ -1,0 +1,18 @@
+# 私有语义组件的作者版本与固定依赖身份，不是当前环境已安装、公共任务已启用或真实验收通过的证明。
+"""Author identity, not an installed-environment or acceptance receipt."""
+
+COMPONENT_ID = "security-engine-semantics"
+COMPONENT_VERSION = "0.1.0-rc1"
+IR_VERSION = "e2-semantic/1"
+FLOW_VERSION = "e2-flow/1"
+COMPOSITION = "E2A-D62/1"
+D62_BINDING = "46aab232faa80c95b76e7ab2306c89399be07a318aad24a7de0b6564b16c9265"
+E0002_BINDING = "9d20d953a3095308a4125d8756d5742406f600c2676cf4878ba329778804e62f"
+PUBLIC_BASELINE = "B1-D56/1"
+PUBLIC_PACKAGE_VERSION = "0.1.0-rc1"
+PUBLIC_WIRE_VERSION = "1.0.0-rc1"
+PYTHON_VERSION = (3, 12, 16)
+TREE_SITTER_VERSION = "0.25.2"
+JAVASCRIPT_VERSION = "0.25.0"
+GRAMMAR_ABI = 15
+SEMANTIC_PUBLIC_JOB_ENABLED = False

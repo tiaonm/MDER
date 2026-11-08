@@ -1,0 +1,230 @@
+{
+  "schema": "e-engine-author-increment/1",
+  "increment": "E0011-I3-python-route-namespace-repair",
+  "created_at": "2026-11-05T14:23:08.833313+00:00",
+  "immutable_after_handoff": true,
+  "working_root": "C:/Users/hegua/Documents/ChatGPT/测试",
+  "parent": {
+    "parent_E0010_manifest_sha256": "91a3e06ca3f548db58dbec92dc2d3284c632129ab80d13d65a628a6159ee67cb",
+    "parent_E0010_archive_sha256": "331c693689bdd89ef1dddb029441087d815eb48aa687e4bbf48e68f97c8a49d6",
+    "parent_E0010_production_members_sha256": "f6719a39aac8e27c1c9ea5bcc4235f97d05ce1316e1e6f38683c9b7e1c4e1acb",
+    "M_binding_sha256": "9458a19dcf3045c3bf543e7c6864dab170b4a79af22651470204acf180c64129",
+    "native_composition": {
+      "path": "runtime/security/native-engine/v1/compositions/d127-i3-strict-r1/composition-manifest.json",
+      "bytes": 58421,
+      "sha256": "5bf3f35269f9e1f1a875e934e498f1a58d7a5c2666e8b045ae15cd9d3d7323e9"
+    }
+  },
+  "delta_only": true,
+  "production_count": 1,
+  "production_members_sha256": "cdeac4fbc9872ae7f30469d36fb7582e3d6f98209fa213dae165cf59ab355b84",
+  "production_binding_schema": "e0011-production-member-binding/1",
+  "production_binding_serialization": "UTF-8 json.dumps(ensure_ascii=False,sort_keys=True,separators=(comma,colon),allow_nan=False); no BOM or final newline",
+  "development_test_material_count": 4,
+  "members": [
+    {
+      "path": "src/security_engine/rules/bindings.py",
+      "bytes": 31835,
+      "sha256": "c3df2b3ddf27becb45bad9d55e413c3bf38af44e644d0603239be784433bea7d",
+      "role": "production",
+      "change": "modified",
+      "parent_sha256": "0254be4b97bd6fa66cf6179a539ba065ea34798f671a0eaf6dd91e0463564cca"
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0011/__init__.py",
+      "bytes": 76,
+      "sha256": "d56a6172128c0fd84d82f52335859e99274d9be5db66033b21bcfca0e92a2604",
+      "role": "development_test_or_material",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0011/frozen_projection.py",
+      "bytes": 2058,
+      "sha256": "8eb2de77d6125a12b6af16c3ad7cd73c90f8d29c9352bd7c14c50030e746b377",
+      "role": "development_test_or_material",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0011/test_flow_projection.py",
+      "bytes": 8748,
+      "sha256": "a0b77777eb3d7cbc14d3b9ec581aa089e7dc42082ff42e63fb95ac13627b41a7",
+      "role": "development_test_or_material",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "tests/verification/security_engine_v2/e0011/test_python_route_namespace.py",
+      "bytes": 13179,
+      "sha256": "31f3625524fcaa8cd12aab462fd28c0f2a503b5c32084facb95793f5760086f4",
+      "role": "development_test_or_material",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "交付文档/引擎窗口/E0011_I3入口修订/交付说明.md",
+      "bytes": 4885,
+      "sha256": "e6ecb35c76e1f0f01cab4367c08ad94e650fab4495dae379ded8e92438d480b9",
+      "role": "handoff_document",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0011_I3入口修订/baseline.json",
+      "bytes": 3229,
+      "sha256": "2d58d371534c3f19641b1c6d82881f6b5bd095a79419d666dc45f89ef7045ad5",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0011_I3入口修订/runs-01.json",
+      "bytes": 1273,
+      "sha256": "f9f2d60035c2da50f94c163897b9265ca52838f7c5c98cd059008523ad8d67be",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0011_I3入口修订/runs-02.json",
+      "bytes": 418,
+      "sha256": "9132f26c7d5a04c6703d4edc325016cbd0c2597ac5be3df545872e9eef8241b1",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0011_I3入口修订/runs-03.json",
+      "bytes": 573,
+      "sha256": "15b16879fa44f3cf7ceaee7a9c196d2a771ee3bebd247ba53e16eebf36e66695",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0011_I3入口修订/runs-all-01.json",
+      "bytes": 1386,
+      "sha256": "6c069563c41efd5fc34b72483ff7c7f8b32697c17b7ce4f01a743baf237edc12",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0011_I3入口修订/unit-after-01.log",
+      "bytes": 5892,
+      "sha256": "6248b7c9a110fd59fe6baa7ed870dba3c0d6091903030917abbad37a53f9d963",
+      "role": "lightweight_log",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0011_I3入口修订/unit-after-02.log",
+      "bytes": 7684,
+      "sha256": "c2f7ff0833065bbea60d915ede82e5636b04769417f6395bb3973ced3b8133f4",
+      "role": "lightweight_log",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0011_I3入口修订/unit-after-03.log",
+      "bytes": 7498,
+      "sha256": "cbeebe9e17c0e752b353da1da35474513847f99e43e22162aab2ba22c2836f54",
+      "role": "lightweight_log",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0011_I3入口修订/unit-all-01.log",
+      "bytes": 58247,
+      "sha256": "525383f3414ad60ba86c152c64153a3126844ea80a018688c45510c25bf1cef6",
+      "role": "lightweight_log",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0011_I3入口修订/unit-before-01.log",
+      "bytes": 12545,
+      "sha256": "e87fa06d17850fef807316353b4d807d4518e7fdd1948a9d3e9c8f94fcd40185",
+      "role": "lightweight_log",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0011_I3入口修订/准确源码轻量验证.json",
+      "bytes": 19948,
+      "sha256": "4a57475837c671b3e302322c7478a40d55784b9148ee2b484ec0d09f088f1f08",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0011_I3入口修订/真实根因引用.json",
+      "bytes": 7094,
+      "sha256": "aef506d50b1dd33b6d5574764bb55b618ef37a7a5d12f9ce8ab23b0a9e617be4",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0011_I3入口修订/维护源码差异.patch",
+      "bytes": 8090,
+      "sha256": "bc67db49ac4f36b863c5772b2ca8772a377abf5ce38a42a3ecde358f088f59aa",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "实施记录/引擎窗口/E0011_I3入口修订/身份与验证摘要.json",
+      "bytes": 15381,
+      "sha256": "b1ecb83be4657482ab740e711a5e7b709f6d20e5627e92766b18d1d0f4b3d313",
+      "role": "author_record",
+      "change": "new",
+      "parent_sha256": null
+    }
+  ],
+  "archive": {
+    "path": "交付文档/引擎窗口/E0011_I3入口修订/source.zip",
+    "bytes": 52724,
+    "sha256": "e0eae3bc8d01df8efe09f52d952c0e250b733c178e600663bac8bf5705ab3098"
+  },
+  "validation": {
+    "final_lightweight_passed": 323,
+    "new_tests": 33,
+    "old_tests": 290,
+    "log": {
+      "path": "实施记录/引擎窗口/E0011_I3入口修订/unit-all-01.log",
+      "bytes": 58247,
+      "sha256": "525383f3414ad60ba86c152c64153a3126844ea80a018688c45510c25bf1cef6",
+      "test_count": 323,
+      "state": "passed"
+    },
+    "preserved_failed_runs": [
+      {
+        "path": "实施记录/引擎窗口/E0011_I3入口修订/unit-before-01.log",
+        "bytes": 12545,
+        "sha256": "e87fa06d17850fef807316353b4d807d4518e7fdd1948a9d3e9c8f94fcd40185",
+        "test_count": 26,
+        "state": "errors_7"
+      },
+      {
+        "path": "实施记录/引擎窗口/E0011_I3入口修订/unit-after-02.log",
+        "bytes": 7684,
+        "sha256": "c2f7ff0833065bbea60d915ede82e5636b04769417f6395bb3973ced3b8133f4",
+        "test_count": 28,
+        "state": "import_error_1"
+      }
+    ],
+    "native_runs": 0,
+    "lower_runs": 0,
+    "container_runs": 0,
+    "target_runs": 0,
+    "product_ai_calls": 0,
+    "host": "Windows CPython 3.12.3",
+    "exact_source_module_count": 82
+  },
+  "rules_models_23_inputs_expectations_unchanged": true,
+  "public_cr": [],
+  "native_acceptance_owner": "M",
+  "handoff_note": "strict role from exact namespace/declaration; unknown decorator retained; no budget reset or native claim"
+}

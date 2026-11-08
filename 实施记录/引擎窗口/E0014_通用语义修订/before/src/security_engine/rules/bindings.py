@@ -1,0 +1,583 @@
+# 规则模型身份来自词法单元、导入／构造及受限框架事实，不仅凭函数或参数拼写。
+"""Model binding uses lexical cells/imports/constructors, not callee spelling."""
+from dataclasses import replace
+from hashlib import sha256
+from security_engine.semantics.ir import Expr, Statement, Program, stable_id
+from security_engine.semantics.bindings import Resolver, names
+
+
+DBAPI_DRIVERS = frozenset(('sqlite3', 'psycopg2', 'pymysql', 'pymssql', 'cx_Oracle'))
+
+
+def field(expr):
+    if expr.name:
+        return expr.name
+    if len(expr.args) > 1 and expr.args[1].kind == 'literal' and expr.args[1].atom:
+        value = expr.args[1].atom[1]
+        return str(value) if type(value) in (str, int) else None
+    return None
+
+
+def expressions(statement):
+    pending = list((*statement.expressions, *statement.targets))
+    while pending:
+        item = pending.pop()
+        yield item
+        pending.extend(item.args)
+
+
+def entry_family(language, first_parameter, *, django, express):
+    """Framework presence in another language must not overwrite this role."""
+    if language == 'python' and django and first_parameter == 'request':
+        return 'django'
+    if language == 'javascript' and express and first_parameter in ('req', 'request'):
+        return 'express'
+    return None
+
+
+class ModelBindings:
+    # 收集参数、定义、导入历史及表达式作用域，再建立具名框架角色和JS能力链接；重定义保持歧义。
+    def __init__(self, program, catalogue, budget, framework_facts=None):
+        self.program, self.catalogue, self.budget = program, catalogue, budget
+        self.resolver = Resolver(program, budget)
+        self.functions = {f.id: f for f in program.functions}
+        self.units = {u.source.path: u for u in program.units}
+        self.framework_facts = framework_facts or {}
+        # 已登记I3来源模型要求明确入口，不把req/request拼写本身升级为来源身份。
+        self.explicit_entries = any(m['id'] in ('e-i3.django-input', 'e-i3.express-input') for m in catalogue.models)
+        self.orm_origins = {}
+        # A project-local replacement for Django is not the approved framework.
+        self.external_django = not any(p == 'django.py' or p.startswith('django/') for p in self.units)
+        self.definitions, self.imports, self.function_names = {}, {}, {}
+        self.import_history = {}
+        self.dbapi_choices = {}
+        self.scopes, self.parameter_roles, self.sources, self.calls = {}, {}, {}, {}
+        self.entry_conditions = {}
+        self.activations, self.ambiguities = set(), set()
+        self.usage_gaps = []
+        self.project_express = any((s.module or '').removeprefix('node:') == 'express'
+                                   for u in program.units for s in u.imports)
+        for fn in program.functions:
+            for p in fn.parameters:
+                cell = self.resolver.cell(fn.id, p.name, for_write=True)
+                self.definitions.setdefault(cell, []).append(('parameter', None, fn.id, fn.id))
+            for stmt in self.statements(fn.body):
+                budget.poll()
+                scope = self.resolver.scope(fn.id, stmt)
+                for expr in expressions(stmt):
+                    self.scopes[expr.id] = scope
+                    if expr.kind in ('assign_expr', 'augment_expr') and len(expr.args) > 1:
+                        for name in names(expr.args[0]):
+                            cell = self.resolver.cell(fn.id, name, scope, for_write=True)
+                            value = expr.args[1] if expr.kind == 'assign_expr' else None
+                            self.definitions.setdefault(cell, []).append(('assignment_expression', value, fn.id, scope))
+                if stmt.kind == 'import' and stmt.labels:
+                    spec = self.units[fn.path].imports[int(stmt.labels[0])]
+                    cell = self.resolver.cell(fn.id, stmt.name, scope, for_write=True)
+                    self.imports[cell] = spec
+                    self.import_history.setdefault(cell, []).append(spec)
+                    self.definitions.setdefault(cell, []).append(('import', None, fn.id, scope))
+                for target in stmt.targets:
+                    for name in names(target):
+                        cell = self.resolver.cell(fn.id, name, scope, for_write=True)
+                        value = stmt.expressions[0] if len(stmt.expressions) == 1 and stmt.kind in ('assign', 'declare', 'with') else None
+                        # A destructured import binds a member, never the whole
+                        # module. Keep this projection private to API binding;
+                        # do not rewrite E1/E2 statements or their runtime state.
+                        if value is not None and target.kind == 'object':
+                            projected = None
+                            for key, member in zip(target.args[::2],target.args[1::2]):
+                                if name in set(names(member)) and key.kind=='literal' and key.atom and key.atom[0]=='str':
+                                    projected = replace(value,id=stable_id('model_binding_member',value.id,member.id),
+                                        kind='field',args=(value,),name=key.atom[1],atom=None,labels=())
+                            value = projected
+                        self.definitions.setdefault(cell, []).append((stmt.kind, value, fn.id, scope))
+                        if stmt.kind == 'function' and stmt.name in self.functions:
+                            self.function_names[cell] = stmt.name
+        from .commonjs import CommonJS
+        self.cjs = CommonJS(self)
+        from .api_mutations import ApiMutations
+        self.api_mutations = ApiMutations(self)
+        for fn in program.functions:
+            unit = self.units[fn.path]
+            # Conditional entry clues are labelled; a parameter name alone is
+            # not declared an externally reachable endpoint.
+            django = any((s.module or '').startswith('django') for s in unit.imports)
+            family = entry_family(fn.language, fn.parameters[0].name, django=django, express=self.project_express) if fn.parameters else None
+            if family == 'django' and not self.explicit_entries:
+                self.role(fn, 0, 'django.request', 'Django风格参数；路由到达性未静态闭合')
+            if family == 'express' and not self.explicit_entries:
+                self.role(fn, 0, 'express.request', 'Express项目中的处理器形态；实际路由/中间件条件待核')
+                if len(fn.parameters) > 1 and fn.parameters[1].name in ('res', 'response'):
+                    self.role(fn, 1, 'express.response', '响应对象的运行时角色仍以框架条件为前提')
+        from .js_links import JsLinks
+        self.js_links = JsLinks(self)
+        # 成员写入检查必须先于路由登记；被替换的app.get不能再授予回调框架身份。
+        self.routes()
+        self.js_links.bind()
+        from .capabilities import CapabilityLinks
+        self.capability_links = CapabilityLinks(self)
+        if self.explicit_entries:
+            self.unproven_entries()
+
+    def unproven_entries(self):
+        """请求样式字段只能提示缺口，不能反过来证明任何参数是HTTP输入。"""
+        from .capabilities import CapabilityGap
+        seen = set()
+        for fn in self.program.functions:
+            params = {p.name:p for p in fn.parameters}
+            for stmt in self.statements(fn.body):
+                for item in expressions(stmt):
+                    self.budget.poll()
+                    if item.kind not in ('field','optional_field') or not item.args or field(item) not in ('GET','POST','query','body','params','headers'):
+                        continue
+                    root = item.args[0]
+                    if root.kind != 'name' or root.name not in params:
+                        continue
+                    cell = self.resolver.cell(fn.id,root.name,self.scopes.get(root.id,fn.id))
+                    if cell in self.parameter_roles or cell in seen:
+                        continue
+                    seen.add(cell)
+                    self.capability_links.gaps.append(CapabilityGap(fn.id,root.name,params[root.name].origin,
+                        'framework_parameter_identity_unproven'))
+
+    @staticmethod
+    def statements(body):
+        pending = list(reversed(body))
+        while pending:
+            stmt = pending.pop()
+            yield stmt
+            pending.extend(reversed((*stmt.body, *stmt.alternate, *stmt.cleanup,
+                                     *(s for h in stmt.handlers for s in h.body))))
+
+    # 只有唯一原始参数定义才能登记条件性角色，已重绑定参数不晋级框架身份。
+    def role(self, fn, index, value, condition):
+        p = fn.parameters[index]
+        cell = self.resolver.cell(fn.id, p.name, for_write=True)
+        defs = self.definitions.get(cell, ())
+        if len(defs) == 1 and defs[0][0] == 'parameter':
+            self.parameter_roles[cell] = (value, condition)
+
+    def namespace_index(self):
+        # 复用既有静态声明/覆盖索引，不执行包初始化；缓存归属仍为当前私有Resolver。
+        if not hasattr(self.resolver, '_export_links'):
+            from security_engine.semantics.static_exports import StaticExports
+            self.resolver._export_links = StaticExports(self.resolver)
+        return self.resolver._export_links
+
+    @staticmethod
+    def namespace_unit_usable(unit):
+        # partial可来自无关表达式；解析/资源中断则不能证明声明集合完整。
+        return unit.processing_state not in ('failed', 'not_run') and not any(
+            d.reason in ('file_deadline', 'parse_lower_deadline', 'parser_or_lowering_resource',
+                         'python_parse_failed', 'shared_graph', 'traversal_depth', 'function_population', 'diagnostic_limit')
+            for d in unit.diagnostics)
+
+    def python_namespace(self, expr, fn, depth=0, seen=frozenset()):
+        """仅恢复唯一词法导入/别名的模块身份，不把父包与子模块两路径当函数候选。"""
+        self.budget.poll(depth=depth)
+        if fn.language != 'python' or depth > 16 or expr.kind != 'name':
+            return ()
+        cell = self.resolver.cell(fn.id, expr.name, self.scopes.get(expr.id, fn.id))
+        defs = self.definitions.get(cell, ())
+        if cell in seen or len(defs) != 1:
+            return ()
+        owner = self.functions[defs[0][2]]
+        unit, index = self.units[owner.path], self.namespace_index()
+        # 局部参数/条件导入不继承模块同名import；别名也必须是唯一顶层赋值。
+        if (cell != unit.module_id + '#' + expr.name or owner.path in index.blocked
+                or not self.namespace_unit_usable(unit)):
+            return ()
+        rows = index.definitions.get((owner.path, expr.name), ())
+        if len(rows) != 1:
+            return ()
+        if rows[0][0] == 'value' and rows[0][1] is not None:
+            return self.python_namespace(rows[0][1], owner, depth + 1, seen | {cell})
+        if rows[0][0] != 'import' or cell not in self.imports:
+            return ()
+        spec = self.imports[cell]
+        if spec.namespace:
+            # import pkg.child（无as）绑定pkg，不是child；暂不推测这类字段链。
+            if spec.module and '.' in spec.module and spec.local == spec.module.split('.')[0]:
+                return ()
+            paths = self.resolver.locate(unit, spec)
+        else:
+            paths = index.namespace_paths(unit, spec)
+            others = set(self.resolver.locate(unit, spec)) - set(paths)
+            for path in others:
+                # from pkg import child只有父包未提供同名值/动态导出时，才采用唯一子模块。
+                if (not path.endswith('/__init__.py') or not self.namespace_unit_usable(self.units[path])
+                        or path in index.blocked or (path, spec.imported) in index.mutated
+                        or index.definitions.get((path, spec.imported))):
+                    return ()
+        if len(paths) != 1 or not self.namespace_unit_usable(self.units[paths[0]]):
+            return ()
+        return paths
+
+    def python_member_functions(self, expr, fn):
+        """按具体顶层声明证明回调；整文件partial不是任意成员已知，也不是全部未知。"""
+        paths = self.python_namespace(expr.args[0], fn)
+        name, index = field(expr), self.namespace_index()
+        if len(paths) != 1 or name is None:
+            return ()
+        path = paths[0]
+        rows = index.definitions.get((path, name), ())
+        if path in index.blocked or (path, name) in index.mutated or len(rows) != 1 or rows[0][0] != 'function':
+            return ()
+        target = self.functions.get(rows[0][1])
+        if target is None or target.parent != self.units[path].module_id or target.kind != 'function':
+            return ()
+        return (target.id,)
+
+    # 本地可解析模块不冒充外部API；Django默认Model需真实框架语法事实且没有项目内替代。
+    def imported(self, fn, spec):
+        module = (spec.module or '').removeprefix('node:')
+        if fn.language == 'python' and (module == 'dbapi' or module.startswith(('dbapi.', 'builtin.')) or module == 'builtin'):
+            # dbapi是本绑定器内部规范身份；任意同名外部包不能凭字符串伪造批准驱动。
+            return None
+        if fn.language == 'javascript' and (module == 'sequelize.instance' or module.startswith('sequelize.instance.')):
+            return None  # 内部实例身份不是一个可按包名自报的外部模块。
+        node_builtin = fn.language == 'javascript' and module in ('fs', 'path', 'crypto', 'child_process', 'http', 'https')
+        located = self.resolver.locate(self.units[fn.path], spec)
+        if not node_builtin and located:
+            if self.external_django and fn.language == 'python' and len(located) == 1 and spec.imported:
+                # A local class import is not an immutable manager capability:
+                # reject module-visible overrides of that imported receiver.
+                final = self.framework_facts.get(fn.path, {}).get('imports', {}).get(spec.local)
+                if final != (spec.module, spec.imported, spec.level):
+                    return None
+                target = located[0]
+                node = self.framework_facts.get(target, {}).get('models', {}).get(spec.imported)
+                if node is not None:
+                    self.orm_origins[(fn.path, spec.local)] = (target, node.lineno, self.units[target].source.sha256)
+                    return 'django.model'
+            return None
+        if module.startswith(('.', '/')):
+            return None
+        if spec.imported and spec.imported not in ('default', '*'):
+            result = module + '.' + spec.imported
+            if fn.language == 'javascript' and (result == 'sequelize.instance' or result.startswith('sequelize.instance.')):
+                return None  # ESM具名导入也不能自报内部实例/方法身份。
+            return result
+        if fn.language == 'python' and spec.namespace and spec.local == module.split('.')[0]:
+            return module.split('.')[0]
+        return module
+
+    def dbapi_module(self, cell):
+        """只合并封闭模块配置分支的批准驱动；不是把任意多定义接收者归为数据库。"""
+        if cell in self.dbapi_choices:
+            return 'dbapi' if self.dbapi_choices[cell] else None
+        self.dbapi_choices[cell] = ()
+        defs = self.definitions.get(cell, ())
+        if len(defs) < 2 or any(d[0] != 'import' for d in defs) or len({d[2] for d in defs}) != 1:
+            return None
+        owner = self.functions[defs[0][2]]
+        if owner.language != 'python' or owner.kind != 'module':
+            return None
+        unit = self.units[owner.path]
+        specs = self.import_history.get(cell, ())
+        if any(s.imported == '*' for s in unit.imports):
+            return None  # star可覆盖原模块别名，不以两个已知标签代替封闭绑定集合。
+        if len(specs) != len(defs) or any(s.level or not s.namespace or s.imported or
+                s.module not in DBAPI_DRIVERS or self.resolver.locate(unit, s) for s in specs):
+            return None
+
+        def paths(body, depth=0):
+            self.budget.poll(depth=depth)
+            if depth > 16:
+                return None
+            states = {(None, 0)}
+            for stmt in body:
+                self.budget.poll()
+                assigned = self.resolver.cell(owner.id, stmt.name, self.resolver.scope(owner.id, stmt),
+                                              for_write=True) if stmt.kind == 'import' else None
+                if assigned == cell:
+                    spec = unit.imports[int(stmt.labels[0])]
+                    states = {(spec.module, min(count + 1, 2)) for _, count in states}
+                elif stmt.kind == 'if':
+                    left, right = paths(stmt.body, depth + 1), paths(stmt.alternate, depth + 1)
+                    if left is None or right is None:
+                        return None
+                    branches = left | right
+                    states = {(next_value if next_count else previous, min(count + next_count, 2))
+                              for previous, count in states for next_value, next_count in branches}
+                elif stmt.body or stmt.alternate or stmt.cleanup or stmt.handlers:
+                    # try/循环/with内的导入并不提供这里需要的封闭if选择证明。
+                    for nested in self.statements((stmt,)):
+                        if nested.kind == 'import' and self.resolver.cell(owner.id, nested.name,
+                                self.resolver.scope(owner.id, nested), for_write=True) == cell:
+                            return None
+                if len(states) > 16:
+                    return None
+            return states
+
+        states = paths(owner.body)
+        if not states or any(count != 1 or driver not in DBAPI_DRIVERS for driver, count in states):
+            return None
+        self.dbapi_choices[cell] = tuple(sorted({driver for driver, _ in states}))
+        return 'dbapi'
+
+    # 有界递归恢复支持的别名／导入／构造身份，动态属性替换、冲突定义和未支持值返回未知。
+    def qualify(self, expr, fn, scope=None, depth=0, seen=frozenset()):
+        self.budget.poll(depth=depth)
+        if depth > 16:
+            return None
+        scope = scope or self.scopes.get(expr.id, fn.id)
+        if expr.kind == 'name':
+            cell = self.resolver.cell(fn.id, expr.name, scope)
+            defs = self.definitions.get(cell, ())
+            if cell in self.parameter_roles and len(defs) == 1:
+                return self.parameter_roles[cell][0]
+            if cell in self.imports and len(defs) == 1:
+                return self.intact(self.imported(fn, self.imports[cell]), fn)
+            if fn.language == 'python' and cell in self.imports and len(defs) > 1 and self.dbapi_module(cell):
+                return self.intact('dbapi', fn)
+            # Only syntax-proven final module imports/classes may resolve a
+            # duplicated import. Local/conditional assignments never use this.
+            owner = self.resolver.layouts.get(cell.rsplit('#', 1)[0])
+            facts = self.framework_facts.get(fn.path, {})
+            module_read = fn.kind != 'module' and (owner is None or self.functions[owner.owner].kind == 'module')
+            if fn.language == 'python' and self.external_django and module_read:
+                final = facts.get('imports', {}).get(expr.name)
+                spec = self.imports.get(cell)
+                history = self.import_history.get(cell, ())
+                identities = {(s.module, s.imported, s.level, s.namespace) for s in history}
+                if (final and spec and len(identities) == 1 and all(d[0] == 'import' for d in defs)
+                        and final == (spec.module, spec.imported, spec.level)):
+                    # Same module-scope API imported twice is one identity, not
+                    # two possible receivers. Final AST evidence still excludes
+                    # assignments/deletions, conditional-only and conflicting imports.
+                    return self.imported(fn, spec)
+                if final and spec and all(d[0] == 'import' for d in defs) and final == (spec.module, spec.imported, spec.level):
+                    imported = self.imported(fn, spec)
+                    if imported == 'django.model':
+                        return imported
+                node = facts.get('models', {}).get(expr.name)
+                if node is not None:
+                    self.orm_origins[(fn.path, expr.name)] = (fn.path, node.lineno, self.units[fn.path].source.sha256)
+                    return 'django.model'
+            if len(defs) == 1 and defs[0][1] is not None and cell not in seen:
+                _, value, fid, at = defs[0]
+                return self.qualify(value, self.functions[fid], at, depth + 1, seen | {cell})
+            if cell in self.function_names and len(defs) == 1:
+                return 'local:' + self.function_names[cell]
+            if defs:
+                if len(defs) > 1:
+                    self.ambiguities.add((fn.path, expr.name))
+                return None
+            if cell.startswith('external#'):
+                if fn.language == 'javascript' and expr.name in ('__dirname','__filename'):
+                    unit=self.units[fn.path]
+                    if unit.imports and not unit.exports and not fn.path.endswith('.mjs'):
+                        return 'builtin.'+expr.name
+                allowed = ({'input', 'str', 'int', 'open', 'eval', 'exec', 'print'} if fn.language == 'python' else
+                           {'String', 'Number', 'parseInt', 'eval', 'Function', 'fetch', 'decodeURIComponent', 'process', 'console'})
+                if expr.name in allowed:
+                    return self.intact('builtin.' + expr.name, fn)
+                if fn.language == 'javascript' and expr.name == 'require':
+                    return 'builtin.require'
+            return None
+        if expr.kind in ('field', 'optional_field') and expr.args:
+            if hasattr(self, 'js_links') and fn.language == 'javascript' and self.js_links.modified(expr, fn):
+                self.ambiguities.add((fn.path, 'modified API member'))
+                return None
+            if fn.language == 'javascript' and hasattr(self, 'cjs') and hasattr(self.cjs, 'capability'):
+                capability = self.cjs.capability(expr, fn)
+                if capability:
+                    return self.intact(capability, fn)
+            name, owner = field(expr), self.qualify(expr.args[0], fn, scope, depth + 1, seen)
+            result = owner + '.' + name if name is not None and owner else None
+            if result in ('sequelize.instance', 'dbapi.connection', 'dbapi.cursor'):
+                return None  # 这些身份必须来自获准构造/闭合导出，不由普通属性拼出。
+            return self.intact(result, fn)
+        if expr.kind == 'binary' and expr.name in ('Div', '/') and len(expr.args) == 2 and fn.language == 'python':
+            # Path / segment仍是Path；没有已绑定左接收者时不猜重载运算符。
+            if self.qualify(expr.args[0], fn, scope, depth + 1, seen) == 'pathlib.Path':
+                return 'pathlib.Path'
+        if expr.kind == 'literal' and expr.atom and expr.atom[0] == 'str':
+            return 'builtin.str.literal'
+        if expr.kind in ('call', 'construct') and expr.args:
+            target = self.qualify(expr.args[0], fn, scope, depth + 1, seen)
+            if target == 'builtin.require' and len(expr.args) == 2 and expr.args[1].atom and expr.args[1].atom[0] == 'str':
+                name = expr.args[1].atom[1].removeprefix('node:')
+                if name == 'sequelize.instance' or name.startswith('sequelize.instance.'):
+                    return None
+                return name if not name.startswith(('.', '/')) else None
+            # JSON等已登记来源返回类可继续词法传播；同名普通方法不因此获得请求身份。
+            model = self.catalogue.resolve(fn.language, target or '', roles={'constructor', 'flow', 'sanitize', 'source'})
+            if model and model['returns_class']:
+                if (model['returns_class'] == 'sequelize.instance' and hasattr(self, 'js_links')
+                        and self.js_links.constructor_modified(expr.args[0], fn)):
+                    self.ambiguities.add((fn.path, 'modified Sequelize constructor prototype'))
+                    return None
+                return model['returns_class']
+            if expr.kind == 'call' and hasattr(self, 'capability_links'):
+                return self.capability_links.return_role(expr, fn)
+        return None
+
+    def intact(self, target, fn):
+        if hasattr(self, 'api_mutations') and self.api_mutations.modified(target):
+            self.ambiguities.add((fn.path, 'modified API member: ' + target))
+            return None
+        if (target == 'dbapi.connect' and hasattr(self, 'api_mutations')
+                and any(self.api_mutations.modified(driver + '.connect') for driver in DBAPI_DRIVERS)):
+            # 另一个明确驱动别名上的connect改写也不能在抽象家族身份中复活。
+            self.ambiguities.add((fn.path, 'modified approved DB-API connect'))
+            return None
+        return target
+
+    def local_functions(self, expr, fn):
+        if fn.language == 'javascript' and hasattr(self, 'cjs'):
+            found = self.cjs.functions(expr, fn)
+            if found:
+                return found
+        if expr.kind == 'function' and expr.name in self.functions:
+            return (expr.name,)
+        if expr.kind == 'name':
+            cell = self.resolver.cell(fn.id, expr.name, self.scopes.get(expr.id, fn.id))
+            if cell in self.function_names and len(self.definitions.get(cell, ())) == 1:
+                return (self.function_names[cell],)
+            value = self.resolver.import_value(fn.id, expr.name)
+            return tuple(sorted(value.functions & self.functions.keys())) if value and not value.unknowns else ()
+        if expr.kind == 'field' and expr.args and expr.args[0].kind == 'name':
+            if fn.language == 'python':
+                return self.python_member_functions(expr, fn)
+            value = self.resolver.import_value(fn.id, expr.args[0].name)
+            if value is not None and field(expr):
+                member = self.resolver.module_member(value.points, field(expr))
+                return tuple(sorted(member.functions & self.functions.keys())) if not member.unknowns else ()
+        return ()
+
+    # 静态路由关联只为实际处理器参数附条件身份，不证明运行时到达或权限。
+    def routes(self):
+        for fn in self.program.functions:
+            for stmt in self.statements(fn.body):
+                for expr in expressions(stmt):
+                    if expr.kind != 'call' or not expr.args:
+                        continue
+                    target = self.qualify(expr.args[0], fn)
+                    model = self.catalogue.resolve(fn.language, target or '', roles={'route'})
+                    if model is None:
+                        continue
+                    # Flask路径参数不是请求对象；路由角色仅在已有明确框架语义中登记。
+                    family = ('django' if fn.language == 'python' and (target or '').startswith(('django.urls.', 'django.conf.urls.'))
+                              else 'express' if fn.language == 'javascript' and (target or '').startswith('express.') else None)
+                    if family is None:
+                        continue
+                    self.activations.add((model['id'], target))
+                    for argument in expr.args[1:]:
+                        for fid in self.local_functions(argument, fn):
+                            handler = self.functions[fid]
+                            if handler.parameters:
+                                condition = '静态路由登记关联原声明；不证明包初始化、运行时可达或权限'
+                                declaration = next((s for s in self.functions[handler.parent].body
+                                                    if s.kind == 'function' and s.name == fid), None) if handler.parent in self.functions else None
+                                if ('decorator_replacement_unknown' in handler.unknowns
+                                        or declaration is not None and 'decorated' in declaration.labels):
+                                    condition += '；原声明体仅条件适用，装饰器替换/透传未证实'
+                                self.role(handler, 0, family + '.request', condition)
+                                self.entry_conditions.setdefault(fid, set()).add(condition + '；登记来自' + fn.path + '#' + expr.id
+                                    + '，SHA256=' + expr.origin.file_sha256 + '；目标声明SHA256=' + handler.origin.file_sha256)
+                                if family == 'express' and len(handler.parameters) > 1:
+                                    self.role(handler, 1, 'express.response', '静态处理器响应参数关联')
+
+    # 只改内部私有IR以绑定获准模型，来源token绑定源摘要和节点；不改源字节或执行源码。
+    def transform(self):
+        def expr(value, fn, *, guard=False):
+            self.budget.poll()
+            scope = self.scopes.get(value.id, fn.id)
+            if not guard and fn.language == 'javascript' and value.kind == 'name':
+                target=self.qualify(value,fn,scope)
+                intrinsic=self.catalogue.resolve('javascript',target or '',roles={'intrinsic'})
+                if intrinsic:
+                    self.activations.add((intrinsic['id'],target))
+                    return replace(value,kind='rule_intrinsic',name=intrinsic['id'])
+                if target in ('express.application','express.router'):
+                    cell=self.resolver.cell(fn.id,value.name,scope)
+                    owner=self.resolver.layouts.get(cell.rsplit('#',1)[0])
+                    if owner and owner.owner != fn.id and self.functions[owner.owner].kind == 'module':
+                        # A specific source-proved framework constructor, NOT
+                        # arbitrary captured globals or a local TDZ repair.
+                        return replace(value,kind='rule_object',name=target)
+            if not guard and value.kind == 'name' and self.qualify(value, fn, scope) == 'django.model':
+                # Proved default Model class import; not a fabricated closure or
+                # an arbitrary unbound global. Operations on it remain unknown
+                # unless separately modelled (filter/save/construct may throw).
+                return replace(value, kind='rule_object', name='django.model')
+            if not guard and value.kind in ('field', 'optional_field', 'call'):
+                target = self.qualify(value.args[0], fn, scope) if value.kind == 'call' and value.args else self.qualify(value, fn, scope)
+                model = self.catalogue.resolve(fn.language, target or '', roles={'source'})
+                method_source = target in ('flask.request.get_json', 'express.request.get', 'express.request.header')
+                allowed = (value.kind == 'call' if method_source else value.kind != 'call' or target == 'builtin.input' or
+                           (target or '').rsplit('.', 1)[-1] in ('get', 'getlist', 'get_json', 'header'))
+                if model and allowed:
+                    token = 'source:' + sha256((value.origin.file_sha256 + value.id + model['id']).encode()).hexdigest()
+                    self.sources[token] = {'token': token, 'model': model, 'target': target,
+                        'origin': value.origin, 'function_id': fn.id,
+                        'conditions': ['接口身份来自静态绑定；框架/运行时按声明模型提供此输入时适用。']
+                            + sorted(self.entry_conditions.get(fn.id, ())) + self.capability_links.conditions(value, fn)}
+                    self.activations.add((model['id'], target))
+                    actual = value.args[1:] if value.kind == 'call' else ()
+                    return replace(value, kind='rule_source', name=token, args=tuple(expr(x, fn) for x in actual))
+            if value.kind in ('call', 'optional_call', 'construct') and value.args:
+                target = self.qualify(value.args[0], fn, scope)
+                model = self.catalogue.resolve(fn.language, target or '', roles={'sink', 'flow', 'sanitize', 'constructor', 'route', 'structural', 'opaque', 'callback'})
+                if target in ('builtin.str.literal.format', 'builtin.str.format') and value.args[0].kind not in ('field', 'optional_field'):
+                    model = None  # 方法别名没有此处可证明的实际receiver，不把bound method当字符串。
+                if model:
+                    conditions = []
+                    if (target or '').startswith('dbapi.'):
+                        conditions.append('仅静态批准DB-API驱动选择与构造身份；具体驱动、配置分支可达、连接成功及paramstyle仍需复核。')
+                    if target == 'django.model.objects.raw':
+                        pending = [value.args[0]]
+                        while pending:
+                            part = pending.pop(); pending.extend(part.args)
+                            origin = self.orm_origins.get((fn.path, part.name)) if part.kind == 'name' else None
+                            if origin:
+                                conditions.append('Django默认objects模型身份来自' + origin[0] + ':' + str(origin[1]) + '，SHA256=' + origin[2] + '；动态改写/自定义管理器不在本模型范围。')
+                    self.calls[value.id] = {'model': model, 'target': target, 'origin': value.origin, 'conditions': conditions}
+                    self.activations.add((model['id'], target))
+                    callee = value.args[0]
+                    receiver = callee.args[0] if callee.kind in ('field', 'optional_field') else callee
+                    guard_expr = expr(receiver, fn, guard=True)
+                    bound = replace(callee, kind='rule_callee', name='model:' + model['id'], args=(guard_expr,))
+                    if target in ('builtin.str.literal.format', 'builtin.str.format'):
+                        # bound format的模板在实际receiver；额外参数是否使用由受限字段投影决定。
+                        actual = (receiver, *value.args[1:])
+                        labels = ('', *(value.labels or ('',) * (len(value.args) - 1)))
+                        self.calls[value.id]['conditions'].append('字符串格式化仅受限字面字段投影；转换/任意对象效果未证明')
+                        return replace(value, args=(bound, *(expr(x, fn) for x in actual)), labels=labels)
+                    from .path_effects import receiver_argument
+                    if receiver_argument(target, model):
+                        # Path.read_text()的路径在receiver而非内容/mode槽；真实注入值和证明一起求值。
+                        actual = (receiver, *value.args[1:])
+                        labels = ('', *(value.labels or ('',) * (len(value.args) - 1)))
+                        self.calls[value.id]['conditions'].append('路径参数来自明确Path实例receiver；未执行文件操作或证明根目录/符号链接约束。')
+                        return replace(value, args=(bound, *(expr(x, fn) for x in actual)), labels=labels)
+                    return replace(value, args=(bound, *(expr(x, fn) for x in value.args[1:])))
+                if fn.language == 'javascript' and value.kind == 'call':
+                    targets = self.js_links.targets(value.args[0], fn)
+                    callee = value.args[0]
+                    relative_function = (len(targets)==1 and self.functions[targets[0]].path!=fn.path
+                        and not self.js_links.modified(callee,fn))
+                    if (len(targets) == 1 and (relative_function or (callee.kind in ('field','optional_field')
+                            and len(self.js_links.instance(callee.args[0],fn)) == 1))):
+                        # The actual source call still uses the native summary
+                        # engine and argument/evidence binding. No source token
+                        # is created just because a parameter has a familiar name.
+                        bound = replace(callee, kind='rule_local_callee', name=targets[0],
+                                        args=(expr(callee.args[0] if callee.kind in ('field','optional_field')else callee, fn, guard=True),))
+                        return replace(value, args=(bound, *(expr(x, fn) for x in value.args[1:])))
+            return replace(value, args=tuple(expr(x, fn, guard=guard) for x in value.args))
+
+        def statement(value, fn):
+            return replace(value, expressions=tuple(expr(x, fn) for x in value.expressions),
+                           targets=tuple(expr(x, fn, guard=True) for x in value.targets),
+                           body=tuple(statement(x, fn) for x in value.body),
+                           alternate=tuple(statement(x, fn) for x in value.alternate),
+                           cleanup=tuple(statement(x, fn) for x in value.cleanup),
+                           handlers=tuple(replace(h, body=tuple(statement(x, fn) for x in h.body),
+                                                  test=expr(h.test, fn) if h.test else None) for h in value.handlers))
+        units = tuple(replace(u, functions=tuple(replace(fn, body=tuple(statement(s, fn) for s in fn.body))
+                                                 for fn in u.functions)) for u in self.program.units)
+        return Program(units)

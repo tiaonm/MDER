@@ -1,0 +1,15 @@
+{
+  "automatic_rollback": false,
+  "default_upload_limit": 10,
+  "effective_upload_limit": 11,
+  "extension_calibration": {
+    "dataset_id": "python-process-crypto-models-v1",
+    "dataset_sha256": "d712c1ce104802e0a5f91697282cff67dde33b91e0bdf816adc265ede4016874"
+  },
+  "history_deletion": false,
+  "id": "d44-source-capacity/1.0.0",
+  "other_limits_unchanged": true,
+  "proposal_sha256": "95cb934bb541db014c04314d614724c813e4cd389f5128ed97c01d7536675052",
+  "schema": "security-intake-capacity/v1",
+  "workspace": "dc2e2fdaaacb7ce1be9814f08a4018412f5f199c27cf457a690b2e33150d523b"
+}

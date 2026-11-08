@@ -1,0 +1,20 @@
+{
+  "schema": "e0020-native-expectation-notes/1",
+  "scope": "original_author_development_not_independent",
+  "groups": 9,
+  "positive": 5,
+  "normal": 2,
+  "unsupported_guard": 2,
+  "native_executed": false,
+  "legacy_materials_changed": false,
+  "original_native25_exempted": false,
+  "positive_precondition": "Precise normal instance/builtin protocol and parameter present/index normal branch; possible construction/missing/index/regex exceptions retained.",
+  "exact_sql_api": "sqlite3.cursor.execute",
+  "source_contract": "same original outer token/Origin/model SHA and rule_source to sink argument",
+  "cookie_content_provenance": "unresolved; TOP and located gap; no new cookie source model",
+  "evaluation_owner": "M",
+  "original_resource_standard": {
+    "available_ram_gib": 4,
+    "per_file_ms": 5000
+  }
+}

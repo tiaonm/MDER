@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<!-- 旧工作台静态壳：这里只登记文档及同源资源入口，真实资料和执行前置由模块回读。 -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>质量与安全工作台 · 工作台</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/materials.css">
+  <!-- 工作台控制器与反射材质模块分别加载；加载标签存在不代表模块构建或服务已就绪。 -->
+  <script type="module" src="/static/app.js"></script>
+  <script type="module" src="/static/materials.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 导航状态与计数由控制器填充，初始说明保留限定目标，不把历史入口称通用执行。 -->
+    <aside class="sidebar" aria-label="工作台导航">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">Q</span><span>质量与安全<span class="brand-sub">项目工作台</span></span></a>
+      <div class="workspace"><span class="workspace-dot"></span><div><strong id="workspace-name">本地工作空间</strong><small>单操作者 · 本机访问</small></div></div>
+      <div class="nav-label">工作空间</div>
+      <nav>
+        <a class="nav-item" href="/security"><span aria-hidden="true">◇</span>安全项目（新）</a>
+        <button class="nav-item active" data-view="home"><span aria-hidden="true">▦</span>工作台</button>
+        <button class="nav-item" data-view="tests"><span aria-hidden="true">▷</span>测试</button>
+        <button class="nav-item" data-view="runs" title="仅固定 InvenTree 依赖清单可在前置核清后执行"><span aria-hidden="true">◇</span>安全检查<span id="runs-nav-state" class="nav-state">固定清单</span></button>
+        <button class="nav-item" data-view="history"><span aria-hidden="true">▤</span>报告与历史<span id="history-nav-count" class="nav-count">—</span></button>
+      </nav>
+      <div class="nav-label center-label">管理</div>
+      <nav class="secondary-nav">
+        <button class="nav-item" data-view="subjects"><span aria-hidden="true">▧</span>项目与资产<span id="subject-nav-count" class="nav-count">—</span></button>
+        <button class="nav-item" data-view="plans" title="编辑、审阅高级计划"><span aria-hidden="true">≡</span>高级计划<span id="plans-nav-count" class="nav-state">可创建</span></button>
+        <button class="nav-item" data-view="capabilities" title="查看能力实现、验证范围与执行状态"><span aria-hidden="true">ⓘ</span>能力与范围<span id="capabilities-nav-state" class="nav-state">状态</span></button>
+      </nav>
+      <details class="sidebar-history-filter"><summary>历史结果筛选</summary>
+      <div class="domain-filter" role="group" aria-label="专业中心筛选">
+        <button class="domain-item active" data-domain="">全部历史<span aria-hidden="true">↗</span></button>
+        <button class="domain-item" data-domain="quality"><i class="domain-dot quality"></i>质量历史</button>
+        <button class="domain-item" data-domain="security"><i class="domain-dot security"></i>安全历史</button>
+      </div>
+      </details>
+      <div class="sidebar-bottom"><div class="closed-label"><span class="closed-dot"></span><span id="execution-scope-label">当前支持范围</span></div><p id="execution-scope-detail">测试：Flaskr 固定提交。安全：InvenTree 固定依赖清单。历史结果单独保留。</p></div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar"><div class="breadcrumb">工作空间<span>/</span><strong id="breadcrumb-current">工作台</strong></div><div class="topbar-right"><span class="local-badge"><i></i>本地控制台</span><span class="operator" id="operator-name">本地操作者</span></div></header>
+      <!-- 各视图保留稳定挂载ID及hidden状态，模块据此切换，不在HTML中复制真实结果。 -->
+      <main id="main-content">
+        <div id="startup-error" class="notice error" hidden></div>
+        <section id="home-view" class="view"><div id="home-root"><div class="loading-placeholder">正在读取工作台…</div></div></section>
+        <section id="tests-view" class="view" hidden><div id="tests-root"></div></section>
+        <section id="subjects-view" class="view" hidden>
+          <div class="page-heading subject-page-heading"><div><h1>项目与资产</h1><p>管理登记资料、关联历史与证据。</p></div></div>
+          <div class="subject-toolbar">
+            <label class="search-box"><span aria-hidden="true">⌕</span><input id="subject-search" type="search" placeholder="搜索名称、目标或版本" aria-label="搜索项目或资产"></label>
+            <div class="subject-toolbar-actions"><button class="button secondary" data-open-import>导入历史</button><button class="button primary" id="new-subject"><span aria-hidden="true">＋</span>登记项目／资产</button></div>
+          </div>
+          <div class="subject-workbench">
+            <section class="subject-list-pane" aria-label="登记对象列表">
+              <div class="section-heading"><h2>已登记对象 <span id="subject-count" class="count">—</span></h2><div class="section-tools"><button class="button small ghost" id="refresh-subjects">刷新</button></div></div>
+              <div class="subject-list-columns" aria-hidden="true"><span>对象</span><span>类型</span><span>关联检查</span><span></span></div>
+              <div id="subjects-list" class="subject-list"><div class="loading-placeholder">正在读取登记资料…</div></div>
+            </section>
+            <aside id="subject-detail" class="subject-detail" aria-label="选中对象详情">
+              <div id="subject-detail-body"><div class="subject-detail-empty">选择左侧对象，查看登记资料与关联历史。</div></div>
+            </aside>
+          </div>
+          <div class="boundary-note"><span aria-hidden="true">ⓘ</span><p>产品关联保留原始目标、版本和执行来源；登记的身份引用不代表执行授权。</p></div>
+        </section>
+
+        <!-- 历史质量／安全材料独立浏览，导入和产品关联不改原始目标、执行时间或判定。 -->
+        <section id="history-view" class="view" hidden>
+          <div class="page-heading"><div><h1>报告与历史</h1><p>查看已保存的历史质量、安全报告与证据。本次新测试报告可从“测试”进入。</p></div><button class="button secondary" data-open-import><span aria-hidden="true">↓</span>导入历史来源</button></div>
+          <div class="history-toolbar"><label class="search-box"><span aria-hidden="true">⌕</span><input id="history-search" type="search" placeholder="搜索目标、方法、原始标识或结果" aria-label="搜索历史记录"></label><label class="select-label">关联对象<select id="history-subject"><option value="">全部历史</option></select></label><button class="button small secondary" id="refresh-history">刷新</button></div>
+          <div id="history-context" class="notice info" hidden></div>
+          <div class="list-summary"><span id="history-count">正在读取历史…</span><span class="muted">时间：北京时间（UTC+8）</span></div>
+          <div class="history-groups" id="history-groups"></div>
+          <table class="history-table" hidden aria-hidden="true"><tbody id="history-rows"></tbody></table>
+          <div id="history-empty" class="empty-state" hidden></div>
+          <div class="boundary-note"><span aria-hidden="true">ⓘ</span><p>导入时间与历史执行时间分列。字节核对通过仅说明材料与记录摘要一致，不代表能力认证、独立复核或本轮新执行。</p></div>
+        </section>
+
+        <section id="plans-view" class="view" hidden><div id="plans-root"></div></section>
+        <section id="runs-view" class="view" hidden><div id="runs-root"></div></section>
+        <section id="capabilities-view" class="view" hidden>
+          <div class="page-heading"><div><h1>能力目录</h1><p>查看每项方法的实现进度、已验证范围和执行可用性。</p></div><span class="badge neutral">能力状态</span></div>
+          <div class="notice info">仅固定依赖清单具备原生任务入口，开放状态以当前运行前置为准；其他执行关闭。历史验证范围继续保留。</div>
+          <div id="capabilities-list" class="capability-grid"></div>
+        </section>
+      </main>
+      <footer class="main-footer"><span>运行已有测试 · 检查安全问题 · 留下真实结果</span><details class="product-source-note"><summary>版本与来源说明</summary><div class="product-source-details"><p>历史材料保留原始目标、方法、实际批次和证据来源，导入不会增加新执行。新测试任务与依赖检查分别保存。</p><p>登记版本、工具版本及材料缺口可在每项记录的来源信息中查看。</p><div id="sidebar-version" class="version">产品工作台</div></div></details></footer>
+    </div>
+  </div>
+
+  <!-- 登记表只接收目标与配置／身份引用，行版本隐藏字段供更新冲突核对，不收凭据原文。 -->
+  <dialog id="subject-dialog" class="modal form-modal drawer" aria-labelledby="subject-dialog-title"><form id="subject-form"><div class="modal-heading"><div><div class="eyebrow">REGISTRATION</div><h2 id="subject-dialog-title">登记项目／资产</h2></div><button class="icon-button" type="button" data-close-dialog aria-label="关闭登记窗口">×</button></div><p class="modal-intro">登记资料与历史执行事实分别保存。请勿填写密码、令牌或私钥。</p><input id="subject-id" type="hidden"><input id="subject-version" type="hidden"><div class="form-grid"><label>对象类型<select id="subject-kind" name="kind" required><option value="project">项目</option><option value="asset_group">独立资产组</option></select></label><label>名称 <span class="required">*</span><input id="subject-name" name="name" maxlength="160" required autocomplete="off" placeholder="例如：库存管理项目"></label><label>目标版本 <span class="required">*</span><input id="subject-revision" name="revision" maxlength="256" required placeholder="版本号、提交或基线标识"></label><label>目标／入口 <span class="required">*</span><input id="subject-target" name="target" maxlength="2048" required placeholder="登记地址、组件清单或目标说明"></label><label>运行配置引用<input id="subject-profile" name="profile" maxlength="256" placeholder="仅保存配置名称或引用"></label><label>身份引用<input id="subject-identity" name="identity_ref" maxlength="256" placeholder="仅保存引用，不填写凭据"></label><label class="full">备注<textarea id="subject-notes" name="notes" maxlength="4000" rows="3" placeholder="用途、范围或已知限制"></textarea></label></div><div id="subject-form-error" class="notice error" hidden></div><div class="modal-actions"><button class="button secondary" type="button" data-close-dialog>取消</button><button class="button primary" id="save-subject" type="submit">保存登记</button></div></form></dialog>
+
+  <!-- 历史导入抽屉只接入已登记来源，不自动触发检测或新增真实运行。 -->
+  <dialog id="import-dialog" class="modal import-modal drawer" aria-labelledby="import-dialog-title"><div class="modal-heading"><div><div class="eyebrow">HISTORICAL SOURCES</div><h2 id="import-dialog-title">导入历史来源</h2></div><button class="icon-button" data-close-dialog aria-label="关闭导入窗口">×</button></div><p class="modal-intro">仅接入已登记的本地来源包。导入保留历史原值，不触发检测；导入后可将记录关联到项目或资产。</p><div id="import-status" class="notice" hidden></div><div id="sources-list" class="source-list"></div><div class="modal-actions"><button class="button secondary" data-close-dialog>完成</button></div></dialog>
+
+  <!-- 原报告、证据目录和来源分栏；文本预览及完整包下载分开，资料缺口由控制器正面显示。 -->
+  <dialog id="record-dialog" class="modal record-modal drawer" aria-labelledby="record-title"><div class="modal-heading"><div><div class="eyebrow" id="record-domain-label">HISTORICAL RECORD</div><h2 id="record-title">历史记录</h2></div><button class="icon-button" data-close-dialog aria-label="关闭记录详情">×</button></div><div id="record-loading" class="loading-placeholder">正在读取报告和证据目录…</div><div id="record-content" hidden><div id="record-badges" class="record-badges"></div><div class="detail-grid" id="record-fields"></div><div id="record-limitations" class="notice warning" hidden></div><div class="association-panel"><div><h3>产品关联</h3><p>只改变浏览归属，历史目标与原始Scope保持原值。</p></div><div class="association-controls"><select id="record-association" aria-label="选择关联项目或资产"></select><button class="button secondary small" id="link-record">关联</button></div><div id="record-links" class="linked-subjects"></div></div><div class="record-tabs" role="tablist" aria-label="报告与证据"><button class="active" data-record-tab="report" role="tab" aria-selected="true">原报告</button><button data-record-tab="evidence" role="tab" aria-selected="false">证据目录 <span id="evidence-count"></span></button><button data-record-tab="source" role="tab" aria-selected="false">来源信息</button><a id="download-package" class="button small ghost" href="#">下载完整来源包 ↗</a></div><div id="report-panel" class="record-panel"><div class="preview-toolbar"><span id="preview-label">原报告 · 文本预览</span><a id="download-preview" class="button small ghost" href="#" hidden>下载此文件</a></div><div id="preview-integrity" class="notice" hidden></div><pre id="report-preview" class="text-preview">选择报告或证据以查看原始文本。</pre></div><div id="evidence-panel" class="record-panel" hidden><label class="search-box evidence-search"><span aria-hidden="true">⌕</span><input id="evidence-search" type="search" aria-label="搜索证据文件" placeholder="按文件路径筛选证据"></label><div id="evidence-summary" class="muted"></div><div id="evidence-files" class="evidence-files"></div></div><div id="source-panel" class="record-panel" hidden><div class="detail-grid" id="source-fields"></div><div id="source-metadata"></div><p class="boundary-text">来源包与历史原件只读。当前登记资料、导入或关联操作不会回写源文件，也不会创建原生Run或正式Evaluation。</p></div></div><div id="record-error" class="notice error" hidden></div></dialog>
+
+  <!-- 状态通知使用aria-live，文本由控制器写入，不插入来源HTML。 -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

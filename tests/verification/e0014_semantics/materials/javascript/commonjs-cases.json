@@ -1,0 +1,98 @@
+[
+  {
+    "case_id": "js-orm-closed",
+    "files": [
+      "orm_closed/config.js",
+      "orm_closed/app.js"
+    ],
+    "mechanism": "全已知构造配置分支经模块普通对象字段装配导出，Router输入影响实际SQL文本。",
+    "expectation": "candidate",
+    "rule_id": "native.sql",
+    "path": "orm_closed/app.js",
+    "lines": [
+      8,
+      8
+    ],
+    "requires_model_target": "sequelize.instance.query"
+  },
+  {
+    "case_id": "js-orm-promise",
+    "files": [
+      "orm_promise/config.js",
+      "orm_promise/app.js"
+    ],
+    "mechanism": "此前组合文本变量及普通options对象的query在promise链之前登记实际sink。",
+    "expectation": "candidate",
+    "rule_id": "native.sql",
+    "path": "orm_promise/app.js",
+    "lines": [
+      8,
+      8
+    ],
+    "requires_model_target": "sequelize.instance.query"
+  },
+  {
+    "case_id": "js-orm-parameters",
+    "files": [
+      "orm_parameters/config.js",
+      "orm_parameters/app.js"
+    ],
+    "mechanism": "固定SQL文本与replacements输入分离，不把值载荷当SQL结构。",
+    "expectation": "normal_negative",
+    "rule_id": "native.sql",
+    "path": "orm_parameters/app.js",
+    "lines": [
+      8,
+      8
+    ],
+    "requires_model_target": "sequelize.instance.query"
+  },
+  {
+    "case_id": "js-orm-unknown-branch",
+    "files": [
+      "orm_unknown_branch/config.js",
+      "orm_unknown_branch/app.js"
+    ],
+    "mechanism": "配置分支含普通对象，不按connection或query拼写假定实例身份。",
+    "expectation": "gap_control",
+    "rule_id": "native.sql",
+    "path": "orm_unknown_branch/app.js",
+    "lines": [
+      8,
+      8
+    ],
+    "forbidden_model_target": "sequelize.instance.query"
+  },
+  {
+    "case_id": "js-orm-prefix-dynamic",
+    "files": [
+      "orm_prefix_dynamic/config.js",
+      "orm_prefix_dynamic/app.js"
+    ],
+    "mechanism": "前缀未知键可能改原型，后续静态赋值不证明普通own数据写。",
+    "expectation": "gap_control",
+    "rule_id": "native.sql",
+    "path": "orm_prefix_dynamic/app.js",
+    "lines": [
+      8,
+      8
+    ],
+    "forbidden_model_target": "sequelize.instance.query"
+  },
+  {
+    "case_id": "js-orm-prefix-escape",
+    "files": [
+      "orm_prefix_escape/config.js",
+      "orm_prefix_escape/app.js"
+    ],
+    "mechanism": "聚合对象已逃逸可被设置setter或原型，后续赋值不恢复闭合实例证明。",
+    "expectation": "gap_control",
+    "rule_id": "native.sql",
+    "path": "orm_prefix_escape/app.js",
+    "lines": [
+      8,
+      8
+    ],
+    "forbidden_model_target": "sequelize.instance.query"
+  }
+]

@@ -1,0 +1,68 @@
+{
+  "schema": "se.rule_pack/1",
+  "id": "e-development-mechanisms",
+  "version": "0.2.1-rc1",
+  "license": "CC0-1.0",
+  "rules": [
+    {
+      "id": "native.sql",
+      "cwe": "CWE-89",
+      "title": "查询结构来自外部输入的条件候选",
+      "severity": "medium",
+      "reason": "静态来源关系与模型条件成立；真实环境和可利用性未验证。",
+      "repair": "按接口语义使用结构/参数分离、明确允许域或避免不必要解释器。",
+      "languages": [
+        "python",
+        "javascript"
+      ],
+      "references": [
+        "https://cwe.mitre.org/data/definitions/89.html"
+      ]
+    },
+    {
+      "id": "native.ssrf",
+      "cwe": "CWE-918",
+      "title": "外部输入影响目的地址的条件候选",
+      "severity": "medium",
+      "reason": "静态来源关系与模型条件成立；真实环境和可利用性未验证。",
+      "repair": "按接口语义使用结构/参数分离、明确允许域或避免不必要解释器。",
+      "languages": [
+        "python",
+        "javascript"
+      ],
+      "references": [
+        "https://cwe.mitre.org/data/definitions/918.html"
+      ]
+    },
+    {
+      "id": "native.command",
+      "cwe": "CWE-78",
+      "title": "显式命令解释上下文中的条件候选",
+      "severity": "medium",
+      "reason": "静态来源关系与模型条件成立；真实环境和可利用性未验证。",
+      "repair": "按接口语义使用结构/参数分离、明确允许域或避免不必要解释器。",
+      "languages": [
+        "python",
+        "javascript"
+      ],
+      "references": [
+        "https://cwe.mitre.org/data/definitions/78.html"
+      ]
+    },
+    {
+      "id": "native.path",
+      "cwe": "CWE-22",
+      "title": "外部输入影响文件路径使用的条件候选",
+      "severity": "medium",
+      "reason": "在实际API绑定及来源传播成立时，文件路径或文件响应根目录受输入影响；规范化不等于目录约束，实际根目录、文件系统、授权和部署仍须核对。",
+      "repair": "使用明确可信根目录与受限相对路径，并结合真实文件系统及授权复核；不把字符串前缀或规范化当作充分限制。",
+      "languages": [
+        "python",
+        "javascript"
+      ],
+      "references": [
+        "https://cwe.mitre.org/data/definitions/22.html"
+      ]
+    }
+  ]
+}

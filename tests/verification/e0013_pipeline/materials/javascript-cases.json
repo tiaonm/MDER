@@ -1,0 +1,72 @@
+[
+  {
+    "case_id": "js-exports-handler-route",
+    "files": ["exports_route/handlers.js", "exports_route/app.js"],
+    "mechanism": "真实Express路由关联相对CommonJS命名function表达式导出；不按形参拼写认来源",
+    "expectation": "candidate", "rule_id": "native.path", "path": "exports_route/handlers.js", "lines": [4, 4],
+    "requires_model_target": "fs.readFileSync"
+  },
+  {
+    "case_id": "js-unregistered-export-is-not-request",
+    "files": ["exports_unregistered/handlers.js", "exports_unregistered/app.js"],
+    "mechanism": "普通对象实参和未登记导出没有HTTP身份；未知保留，不视为安全",
+    "expectation": "gap_control", "rule_id": "native.path", "path": "exports_unregistered/handlers.js", "lines": [4, 4],
+    "forbidden_model_target": "express.request.query.document"
+  },
+  {
+    "case_id": "js-sequelize-raw-query-object-export",
+    "files": ["sequelize_raw/models/index.js", "sequelize_raw/handler.js", "sequelize_raw/app.js"],
+    "mechanism": "闭合导出对象内明确Sequelize实例；仅raw query的实际SQL文本参数",
+    "expectation": "candidate", "rule_id": "native.sql", "path": "sequelize_raw/handler.js", "lines": [4, 4],
+    "requires_model_target": "sequelize.instance.query"
+  },
+  {
+    "case_id": "js-sequelize-bind-values-not-query-text",
+    "files": ["sequelize_parameters/models/index.js", "sequelize_parameters/handler.js", "sequelize_parameters/app.js"],
+    "mechanism": "固定SQL文本与结构replacements分离，参数载荷不作查询结构来源",
+    "expectation": "normal_negative", "rule_id": "native.sql", "path": "sequelize_parameters/handler.js", "lines": [4, 4],
+    "requires_model_target": "sequelize.instance.query"
+  },
+  {
+    "case_id": "js-structured-where-not-raw-sql",
+    "files": ["structured_where/models/index.js", "structured_where/handler.js", "structured_where/app.js"],
+    "mechanism": "Model.findAll的结构where不是raw SQL文本；未建模关系只留缺口",
+    "expectation": "gap_control", "rule_id": "native.sql", "path": "structured_where/handler.js", "lines": [4, 4],
+    "forbidden_model_target": "sequelize.instance.findAll"
+  },
+  {
+    "case_id": "js-mutated-api-is-not-original-member",
+    "files": ["member_replaced/handlers.js", "member_replaced/app.js"],
+    "mechanism": "已改写fs成员不能恢复原API模型；未知保留，不冒充正常安全负例",
+    "expectation": "gap_control", "rule_id": "native.path", "path": "member_replaced/handlers.js", "lines": [5, 5],
+    "forbidden_model_target": "fs.readFileSync"
+  },
+  {
+    "case_id": "js-conditional-branch-retains-bound-source",
+    "files": ["ternary_source/app.js"],
+    "mechanism": "未知条件分支继续使用规则求值器，不把已绑定rule_source降为普通未知表达式",
+    "expectation": "candidate", "rule_id": "native.path", "path": "ternary_source/app.js", "lines": [7, 7],
+    "requires_model_target": "fs.readFileSync"
+  },
+  {
+    "case_id": "js-logical-right-source",
+    "files": ["logical_source/app.js"],
+    "mechanism": "明确false的逻辑或进入右侧实际来源，保留短路语义",
+    "expectation": "candidate", "rule_id": "native.path", "path": "logical_source/app.js", "lines": [7, 7],
+    "requires_model_target": "fs.readFileSync"
+  },
+  {
+    "case_id": "js-else-and-return-comment",
+    "files": ["else_comment/app.js"],
+    "mechanism": "else_clause保持语句分支，真实return注释不占据值槽",
+    "expectation": "candidate", "rule_id": "native.path", "path": "else_comment/app.js", "lines": [7, 7],
+    "requires_model_target": "fs.readFileSync"
+  },
+  {
+    "case_id": "js-return-comment-through-wrapper",
+    "files": ["return_comment/helper.js", "return_comment/app.js"],
+    "mechanism": "CommonJS包装器return注释不替代实际参数返回；保留真实摘要关系",
+    "expectation": "candidate", "rule_id": "native.path", "path": "return_comment/app.js", "lines": [7, 7],
+    "requires_model_target": "fs.readFileSync"
+  }
+]

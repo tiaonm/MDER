@@ -1,0 +1,86 @@
+{
+  "working_root": "C:\\Users\\hegua\\Documents\\ChatGPT\\测试",
+  "E0008_manifest_sha256": "1e760cecd9494bb71dec62e42782081e2298725540bef7ffb5d9c248efff0a77",
+  "E0008_archive_sha256": "43984aea0e3547480e8f03ff860e1350b9c9e32844d1b4157f4119c291306adf",
+  "production_preimages": [
+    {
+      "path": "src/security_engine/development/catalogue_i3.py",
+      "role": "production",
+      "bytes": 9718,
+      "sha256": "d9303df9eb24d153d0f1d49773a8891dd787e45277b93446a2d22343fb20451a",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "src/security_engine/project/build.py",
+      "role": "production",
+      "bytes": 10887,
+      "sha256": "056ad1690524746e107d8e76e2714697560c84638b2b8254ef46ecc5b6864340",
+      "change": "modified",
+      "parent_sha256": "3550fe9a82727a815fa4b1b2c4ef07c21d614b362b7ba6483e01e5571813fbac"
+    },
+    {
+      "path": "src/security_engine/rules/api_mutations.py",
+      "role": "production",
+      "bytes": 2183,
+      "sha256": "8150a0bcef04b5e164a61f363ac2c94b154fcecf771c179f73739acb14c102ca",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "src/security_engine/rules/bindings.py",
+      "role": "production",
+      "bytes": 26765,
+      "sha256": "0254be4b97bd6fa66cf6179a539ba065ea34798f671a0eaf6dd91e0463564cca",
+      "change": "modified",
+      "parent_sha256": "cdca82c774526404ea915dc6f0158bc81f4bf54ec7feebd87429ebc5f4e29ff8"
+    },
+    {
+      "path": "src/security_engine/rules/capabilities.py",
+      "role": "production",
+      "bytes": 8686,
+      "sha256": "7f7ef4a497ebecfa383e6ef65209b8e9cd84c88684b53a648ccebff7ead4083e",
+      "change": "modified",
+      "parent_sha256": "e56ea95fde429b8a3385e05b686f128d4fe5a067512a58bd5b148abfd8cf5265"
+    },
+    {
+      "path": "src/security_engine/rules/engine.py",
+      "role": "production",
+      "bytes": 12121,
+      "sha256": "c0d5a4351234c4ed5f8c3308da50420385567be4e41ec0ec16cf58c4b49d5827",
+      "change": "modified",
+      "parent_sha256": "7b140331c996abacf166b85cdced1b211f56ffec5cad6b8417e5ecdaa2b3f56d"
+    },
+    {
+      "path": "src/security_engine/rules/evidence.py",
+      "role": "production",
+      "bytes": 16506,
+      "sha256": "635bf72bc23aa60ccc20201ebd2b7587bd862a649bd24b90205e651f241b541a",
+      "change": "modified",
+      "parent_sha256": "3307e572bb1ff9a2628c7396ed5a51e3838545ac63d81fe2d424cbbe96760e1b"
+    },
+    {
+      "path": "src/security_engine/rules/path_effects.py",
+      "role": "production",
+      "bytes": 2925,
+      "sha256": "20e694cb0cc41ead36d4cb059617cc311ca98e41f628a6af43a71c197a1b3b37",
+      "change": "new",
+      "parent_sha256": null
+    },
+    {
+      "path": "src/security_engine/rules/usage_arguments.py",
+      "role": "production",
+      "bytes": 6716,
+      "sha256": "e862a467a6e947611576ace9a048ee1fb3b78a498f0dde7220cab44b3ceeedce",
+      "change": "new",
+      "parent_sha256": null
+    }
+  ],
+  "failure_result_path": "runtime/d126/run-20261105-211229-1befb5/native-result.json",
+  "failure_result_sha256": "dce466cfe35e8bc9ee289e411699289af9ed1282e3e60dbb716ef81b289bfa51",
+  "M_input_binding_sha256": "f3138c15fc78cd47431c9cd0afffa73751fad61773b6bf150815626df9362bb4",
+  "edit_scope": [
+    "src/security_engine/rules/evidence.py"
+  ],
+  "cross_file_attribution": "M notified grader too narrow; no invented summary references"
+}

@@ -1,0 +1,9 @@
+# 本工程按原字节记录规则/模型/源码摘要，禁止Git自动换行转换改变冻结身份。
+* -text
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary

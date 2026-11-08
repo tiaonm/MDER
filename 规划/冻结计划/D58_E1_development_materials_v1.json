@@ -1,0 +1,392 @@
+{
+  "B1_fixed_fixture_refs": [
+    {
+      "bytes": 1148,
+      "path": "verification/engine_protocol_v2/fixtures/authority.json",
+      "sha256": "627e4d09929628dec2f86cb5844bb199811e79597992e2d119febbcd6db660fd"
+    },
+    {
+      "bytes": 3699,
+      "path": "verification/engine_protocol_v2/fixtures/bundle_members/out/j.s.fixture/a.s.fixture/coverage.json",
+      "sha256": "d1a9082de4e706ffac232a2eb28b975e2f6ea727ab2048b69af43bb10d03cd01"
+    },
+    {
+      "bytes": 403,
+      "path": "verification/engine_protocol_v2/fixtures/bundle_members/out/j.s.fixture/a.s.fixture/diagnostic.directory.json",
+      "sha256": "9e7e4b95c23c58e1da7bc352959ef66670db32715f7bec09f9a910cbf2ba8609"
+    },
+    {
+      "bytes": 2046,
+      "path": "verification/engine_protocol_v2/fixtures/bundle_members/out/j.s.fixture/a.s.fixture/edge.00000.jsonl",
+      "sha256": "499bddcf040c4a133b29188690fc832eaa674ba5195900c832f8b530e4392e99"
+    },
+    {
+      "bytes": 656,
+      "path": "verification/engine_protocol_v2/fixtures/bundle_members/out/j.s.fixture/a.s.fixture/edge.directory.json",
+      "sha256": "bb986b08f395b9ed4803d954b4e8f76dff8856e9b85ad9a54a2ae5764563c09d"
+    },
+    {
+      "bytes": 4080,
+      "path": "verification/engine_protocol_v2/fixtures/bundle_members/out/j.s.fixture/a.s.fixture/header.json",
+      "sha256": "fea0fd836afd4773b546b250378e581c19b0bb56498e6e2b164c027c0a96cf40"
+    },
+    {
+      "bytes": 412,
+      "path": "verification/engine_protocol_v2/fixtures/bundle_members/out/j.s.fixture/a.s.fixture/index.00000.jsonl",
+      "sha256": "e9ffd82735da2bae4e21d926e0e17d7a785bfdaa7cfec2cba7a8015b8a9cba87"
+    },
+    {
+      "bytes": 653,
+      "path": "verification/engine_protocol_v2/fixtures/bundle_members/out/j.s.fixture/a.s.fixture/index.directory.json",
+      "sha256": "00e00771d5d52e4317e3ab4311378c7d4aca7622e0bf9439a29276b4e48d7893"
+    },
+    {
+      "bytes": 1780,
+      "path": "verification/engine_protocol_v2/fixtures/bundle_members/out/j.s.fixture/a.s.fixture/node.00000.jsonl",
+      "sha256": "397427b414ed83d9d2f48b2bc00d5a40fbff7194a4c7987602cc56f17fd7b822"
+    },
+    {
+      "bytes": 643,
+      "path": "verification/engine_protocol_v2/fixtures/bundle_members/out/j.s.fixture/a.s.fixture/node.directory.json",
+      "sha256": "e7b9c3974e91b37d02496a5da4600e40c5220921bac3a8b7c110c49031ab5fbb"
+    },
+    {
+      "bytes": 6519,
+      "path": "verification/engine_protocol_v2/fixtures/bundle_members/out/j.s.fixture/a.s.fixture/result.json",
+      "sha256": "70468e1df22c5469ab31d70c7403cde08299f14e8703ad44472bfab3b622f1f8"
+    },
+    {
+      "bytes": 386,
+      "path": "verification/engine_protocol_v2/fixtures/cancel-request.json",
+      "sha256": "deb124277a720df13883f26f0bb2ef961b2fe976d8825e55d95b76a451a7258f"
+    },
+    {
+      "bytes": 2678,
+      "path": "verification/engine_protocol_v2/fixtures/canonical-vectors.json",
+      "sha256": "d95e2a9c801d53f3cdc6a9ec9a9d53e844c5d838102d0f53d8e2956c35d9e3dd"
+    },
+    {
+      "bytes": 10428,
+      "path": "verification/engine_protocol_v2/fixtures/coordinate-input.json",
+      "sha256": "9fcb9004657596c2ee46b89bb975886be445c9d4cd71fbaa103e75694bccddc6"
+    },
+    {
+      "bytes": 3380,
+      "path": "verification/engine_protocol_v2/fixtures/fixture-index.json",
+      "sha256": "e99a2d2a1bbada862068109bf7823f66ed9ae9aa831f8ce5ae00bca6b1bc8c96"
+    },
+    {
+      "bytes": 38592,
+      "path": "verification/engine_protocol_v2/fixtures/golden-projection.json",
+      "sha256": "c0c93f213d8498f25d52922398b2fd322b6199200f62e638e60c30c64bfd903e"
+    },
+    {
+      "bytes": 81,
+      "path": "verification/engine_protocol_v2/fixtures/identities/fixture.engine.txt",
+      "sha256": "2b953516ea0b8b6751e39f899f14c9d87e13167b5fd1724ad619f68344fd39c9"
+    },
+    {
+      "bytes": 82,
+      "path": "verification/engine_protocol_v2/fixtures/identities/fixture.license.txt",
+      "sha256": "4e5c86e4ef56b3cbcc8801f0184b5c90537f62134dc1fe5da4c598fb49455abe"
+    },
+    {
+      "bytes": 81,
+      "path": "verification/engine_protocol_v2/fixtures/identities/fixture.python.txt",
+      "sha256": "2f78e53d9bec4dc92bd9ee5319eee21a3a28d269581fc82cbdd07ea1bedc0288"
+    },
+    {
+      "bytes": 10180,
+      "path": "verification/engine_protocol_v2/fixtures/index-input.json",
+      "sha256": "4ee9aeabf6e043a0f779a11ec2c5a10014fee0c71e0b48aff847bc56a9c9fc3c"
+    },
+    {
+      "bytes": 16313,
+      "path": "verification/engine_protocol_v2/fixtures/normal-events.jsonl",
+      "sha256": "549811710e77a0c2ec9b2f75a7fe8bfed038ed08e2ad5b5673d9617b2164a7fe"
+    },
+    {
+      "bytes": 1676,
+      "path": "verification/engine_protocol_v2/fixtures/source-vectors.json",
+      "sha256": "dad6d7c53869dfccb1ffee5752d4dedb737bc0069a8287b4b2b94348426fd093"
+    },
+    {
+      "bytes": 24,
+      "path": "verification/engine_protocol_v2/fixtures/sources/coordinates.py",
+      "sha256": "559dc2fc8136af5a39f14cd7a485d5c33562305c8fe60af77bf7194e0a65fa2b"
+    },
+    {
+      "bytes": 6,
+      "path": "verification/engine_protocol_v2/fixtures/sources/sample.py",
+      "sha256": "9e26bf369911c45c243c684147b23fc9e1dcfcf257d299a1c632016a6fcd33f4"
+    }
+  ],
+  "B1_fixture_classification": "synthetic engineering vectors only; authority/identity text is not real approval/license/worker identity",
+  "baseline": "E1-D58/1",
+  "client_date": "2026-11-01",
+  "future_E1_fixture_scope": "new benign owned syntax and index examples authored inside exact whitelist only; no executable apps, external requests, vulnerability payloads or production labels; actual bytes/hashes frozen after E1 authoring",
+  "holdout_access": false,
+  "no_full_project_copy_or_migration": true,
+  "old_sources_or_results_modified": false,
+  "quota_change": false,
+  "read_only_project_subsets": [
+    {
+      "README_identity_not_permission_to_execute": {
+        "bytes": 7156,
+        "path": "runtime/security/v1/workspaces/dc2e2fdaaacb7ce1be9814f08a4018412f5f199c27cf457a690b2e33150d523b/uploads/su-c4ca7cc9605f5508a15fee0a3b8fcd57/source/README.md",
+        "sha256": "3c9be9e60ca412b5febe3d09e0ab7dae14111f37d8713981680fb5dc745d48c4"
+      },
+      "files": [
+        {
+          "language": "python",
+          "logical_path": "manage.py",
+          "physical_reference": {
+            "bytes": 626,
+            "path": "runtime/security/v1/workspaces/dc2e2fdaaacb7ce1be9814f08a4018412f5f199c27cf457a690b2e33150d523b/uploads/su-c4ca7cc9605f5508a15fee0a3b8fcd57/source/manage.py",
+            "sha256": "0f325d3db369aff8fae40cde3c931fceb6b8396d3057191ab47cb25c566c32c5"
+          }
+        },
+        {
+          "language": "python",
+          "logical_path": "pygoat/__init__.py",
+          "physical_reference": {
+            "bytes": 0,
+            "path": "runtime/security/v1/workspaces/dc2e2fdaaacb7ce1be9814f08a4018412f5f199c27cf457a690b2e33150d523b/uploads/su-c4ca7cc9605f5508a15fee0a3b8fcd57/source/pygoat/__init__.py",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "language": "python",
+          "logical_path": "pygoat/asgi.py",
+          "physical_reference": {
+            "bytes": 389,
+            "path": "runtime/security/v1/workspaces/dc2e2fdaaacb7ce1be9814f08a4018412f5f199c27cf457a690b2e33150d523b/uploads/su-c4ca7cc9605f5508a15fee0a3b8fcd57/source/pygoat/asgi.py",
+            "sha256": "7fa0190869a3b0df0142c5b2d2eb8a38d949a1dfb62cb85886122eba9d81b616"
+          }
+        },
+        {
+          "language": "python",
+          "logical_path": "pygoat/urls.py",
+          "physical_reference": {
+            "bytes": 1109,
+            "path": "runtime/security/v1/workspaces/dc2e2fdaaacb7ce1be9814f08a4018412f5f199c27cf457a690b2e33150d523b/uploads/su-c4ca7cc9605f5508a15fee0a3b8fcd57/source/pygoat/urls.py",
+            "sha256": "2a3171e5559a3a659f3ce00f1cc535ee49bfc8b7121948439839ea48bbf1f51b"
+          }
+        },
+        {
+          "language": "python",
+          "logical_path": "pygoat/wsgi.py",
+          "physical_reference": {
+            "bytes": 389,
+            "path": "runtime/security/v1/workspaces/dc2e2fdaaacb7ce1be9814f08a4018412f5f199c27cf457a690b2e33150d523b/uploads/su-c4ca7cc9605f5508a15fee0a3b8fcd57/source/pygoat/wsgi.py",
+            "sha256": "68ebb2e5ea4b9819dd59f5cc71d798f1102762964a3308156a5402ec31c825eb"
+          }
+        },
+        {
+          "language": "python",
+          "logical_path": "introduction/__init__.py",
+          "physical_reference": {
+            "bytes": 0,
+            "path": "runtime/security/v1/workspaces/dc2e2fdaaacb7ce1be9814f08a4018412f5f199c27cf457a690b2e33150d523b/uploads/su-c4ca7cc9605f5508a15fee0a3b8fcd57/source/introduction/__init__.py",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "language": "python",
+          "logical_path": "introduction/apps.py",
+          "physical_reference": {
+            "bytes": 99,
+            "path": "runtime/security/v1/workspaces/dc2e2fdaaacb7ce1be9814f08a4018412f5f199c27cf457a690b2e33150d523b/uploads/su-c4ca7cc9605f5508a15fee0a3b8fcd57/source/introduction/apps.py",
+            "sha256": "0b0a167fb960652c2cf030622bc33811ea49824dc4506d2fb56d5837e9e9ab1f"
+          }
+        },
+        {
+          "language": "python",
+          "logical_path": "introduction/forms.py",
+          "physical_reference": {
+            "bytes": 486,
+            "path": "runtime/security/v1/workspaces/dc2e2fdaaacb7ce1be9814f08a4018412f5f199c27cf457a690b2e33150d523b/uploads/su-c4ca7cc9605f5508a15fee0a3b8fcd57/source/introduction/forms.py",
+            "sha256": "f9915e52123503792fa2f397f88263ee25c5f8c91b95f9c6a90217699e1c0375"
+          }
+        },
+        {
+          "language": "python",
+          "logical_path": "introduction/models.py",
+          "physical_reference": {
+            "bytes": 3341,
+            "path": "runtime/security/v1/workspaces/dc2e2fdaaacb7ce1be9814f08a4018412f5f199c27cf457a690b2e33150d523b/uploads/su-c4ca7cc9605f5508a15fee0a3b8fcd57/source/introduction/models.py",
+            "sha256": "5444ade4dc1b51454c4154e71877d5b65298205b7f1aaf6b4554661c8039bb4d"
+          }
+        },
+        {
+          "language": "python",
+          "logical_path": "introduction/urls.py",
+          "physical_reference": {
+            "bytes": 7594,
+            "path": "runtime/security/v1/workspaces/dc2e2fdaaacb7ce1be9814f08a4018412f5f199c27cf457a690b2e33150d523b/uploads/su-c4ca7cc9605f5508a15fee0a3b8fcd57/source/introduction/urls.py",
+            "sha256": "2ee18262ab9b605909e752834b2e9a5661051f82d4d3056d9faabd398e4240e7"
+          }
+        }
+      ],
+      "license": {
+        "allowed_use_scope": "user-provided local read-only analysis input only; no copying into engine/examples/published packages or external sharing",
+        "expression": null,
+        "release_gate": "source license/provenance must be resolved before any copying/redistribution; not a grant of distribution rights",
+        "status": "no root LICENSE in this supplied snapshot and no license declaration found in provided README; do not invent one"
+      },
+      "parent_manifest": {
+        "bytes": 9422,
+        "path": "runtime/d26/acceptance/environment-rc4-f9ad370310e0421d9001ad294b636fde/pygoat-regression/artifacts/source-manifest.json",
+        "sha256": "3264c9e50563e3274a742ab0dbdfeae60d9cdaff4936ae1830de016abc9bb318"
+      },
+      "project": "PyGoat",
+      "purpose": "static frontend/index development only, not vulnerability labels or production target whitelist",
+      "selected_bytes": 14033,
+      "selected_files": 10,
+      "snapshot_identity_from_legacy_manifest": {
+        "id": "ss-b844c3a01af25dd99a4519ab35f753fd",
+        "name": "PyGoat",
+        "project_id": "b844c3a0-1af2-5dd9-9a45-19ab35f753fd",
+        "selection_sha256": "4bfeabdde7022ba716be827c79c9e8c6c3ecd5492bee73513f3bc7609f77f4e3",
+        "source_sha256": "982ff1ba7c6eba8a350824f5d286f93ec095b3b6ef56b303537a96a95dcec3dc",
+        "upload_id": "su-c4ca7cc9605f5508a15fee0a3b8fcd57",
+        "version_label": "v2.0.1 / c11e8429349cc05ff38564d3bf7ef09fb2411874"
+      },
+      "split": "development",
+      "whole_project_coverage_claimed": false
+    },
+    {
+      "README_identity_not_permission_to_execute": {
+        "bytes": 5602,
+        "path": "runtime/security/v1/workspaces/dc2e2fdaaacb7ce1be9814f08a4018412f5f199c27cf457a690b2e33150d523b/uploads/su-b0aab0d7d2e052568fdc19a5ec5fce90/source/README.md",
+        "sha256": "a5bc3fa229f3fc602d9454f867020bf60923a38513b21c776469d788646dcc68"
+      },
+      "files": [
+        {
+          "language": "javascript",
+          "logical_path": "config/config.js",
+          "physical_reference": {
+            "bytes": 367,
+            "path": "runtime/security/v1/workspaces/dc2e2fdaaacb7ce1be9814f08a4018412f5f199c27cf457a690b2e33150d523b/uploads/su-b0aab0d7d2e052568fdc19a5ec5fce90/source/config/config.js",
+            "sha256": "35e2879b1b626163db0833751de0329cb5c94c84fd9a8b259259400034f96646"
+          }
+        },
+        {
+          "language": "javascript",
+          "logical_path": "config/env/all.js",
+          "physical_reference": {
+            "bytes": 477,
+            "path": "runtime/security/v1/workspaces/dc2e2fdaaacb7ce1be9814f08a4018412f5f199c27cf457a690b2e33150d523b/uploads/su-b0aab0d7d2e052568fdc19a5ec5fce90/source/config/env/all.js",
+            "sha256": "6e67bf70fed2c739b2314f4d0a3cfaa59b9ad437448a54005883a65ffc1c5968"
+          }
+        },
+        {
+          "language": "javascript",
+          "logical_path": "config/env/development.js",
+          "physical_reference": {
+            "bytes": 1060,
+            "path": "runtime/security/v1/workspaces/dc2e2fdaaacb7ce1be9814f08a4018412f5f199c27cf457a690b2e33150d523b/uploads/su-b0aab0d7d2e052568fdc19a5ec5fce90/source/config/env/development.js",
+            "sha256": "5bde357003303e5b49eaca036f201fa184387271b9069f62944ef2e366897a29"
+          }
+        },
+        {
+          "language": "javascript",
+          "logical_path": "config/env/production.js",
+          "physical_reference": {
+            "bytes": 21,
+            "path": "runtime/security/v1/workspaces/dc2e2fdaaacb7ce1be9814f08a4018412f5f199c27cf457a690b2e33150d523b/uploads/su-b0aab0d7d2e052568fdc19a5ec5fce90/source/config/env/production.js",
+            "sha256": "8222b8169ee86f25cdccd84d340340060ae3f0cff55e2ea9d344d7c332733b71"
+          }
+        },
+        {
+          "language": "javascript",
+          "logical_path": "config/env/test.js",
+          "physical_reference": {
+            "bytes": 318,
+            "path": "runtime/security/v1/workspaces/dc2e2fdaaacb7ce1be9814f08a4018412f5f199c27cf457a690b2e33150d523b/uploads/su-b0aab0d7d2e052568fdc19a5ec5fce90/source/config/env/test.js",
+            "sha256": "b48cd5c17fc9639c1c4198fced69b438c2b0c7fe70e80f0113bcd0d86cd583a5"
+          }
+        },
+        {
+          "language": "javascript",
+          "logical_path": "app/routes/index.js",
+          "physical_reference": {
+            "bytes": 3294,
+            "path": "runtime/security/v1/workspaces/dc2e2fdaaacb7ce1be9814f08a4018412f5f199c27cf457a690b2e33150d523b/uploads/su-b0aab0d7d2e052568fdc19a5ec5fce90/source/app/routes/index.js",
+            "sha256": "6deaa2419f559115f72df083dd9f9c66de442845a605d310b29f78de1bab7e19"
+          }
+        },
+        {
+          "language": "javascript",
+          "logical_path": "app/routes/error.js",
+          "physical_reference": {
+            "bytes": 287,
+            "path": "runtime/security/v1/workspaces/dc2e2fdaaacb7ce1be9814f08a4018412f5f199c27cf457a690b2e33150d523b/uploads/su-b0aab0d7d2e052568fdc19a5ec5fce90/source/app/routes/error.js",
+            "sha256": "8ff7d1eb197e9ca5a8ebaf8c616b9628266b51c4bfd51a33423ae6ec59e085c6"
+          }
+        },
+        {
+          "language": "javascript",
+          "logical_path": "server.js",
+          "physical_reference": {
+            "bytes": 4753,
+            "path": "runtime/security/v1/workspaces/dc2e2fdaaacb7ce1be9814f08a4018412f5f199c27cf457a690b2e33150d523b/uploads/su-b0aab0d7d2e052568fdc19a5ec5fce90/source/server.js",
+            "sha256": "ca34dbf4764cc15311d4445efe1b33a52cdfa710223dd1551308d5dfa4a0497f"
+          }
+        },
+        {
+          "language": "javascript",
+          "logical_path": "app/data/allocations-dao.js",
+          "physical_reference": {
+            "bytes": 3944,
+            "path": "runtime/security/v1/workspaces/dc2e2fdaaacb7ce1be9814f08a4018412f5f199c27cf457a690b2e33150d523b/uploads/su-b0aab0d7d2e052568fdc19a5ec5fce90/source/app/data/allocations-dao.js",
+            "sha256": "db42a102d1f264ceb51859f6c6d2108d3784e03b06a637d30337e88f54410e97"
+          }
+        },
+        {
+          "language": "javascript",
+          "logical_path": "app/assets/js/chart/chart-data-morris.js",
+          "physical_reference": {
+            "bytes": 3694,
+            "path": "runtime/security/v1/workspaces/dc2e2fdaaacb7ce1be9814f08a4018412f5f199c27cf457a690b2e33150d523b/uploads/su-b0aab0d7d2e052568fdc19a5ec5fce90/source/app/assets/js/chart/chart-data-morris.js",
+            "sha256": "44133918327deaeedc597cc248c56f2aec2a3783e9859c1ac4db92097e7b0aa6"
+          }
+        }
+      ],
+      "license": {
+        "expression": "Apache-2.0",
+        "local_license": {
+          "bytes": 10273,
+          "path": "runtime/security/v1/workspaces/dc2e2fdaaacb7ce1be9814f08a4018412f5f199c27cf457a690b2e33150d523b/uploads/su-b0aab0d7d2e052568fdc19a5ec5fce90/source/LICENSE",
+          "sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68"
+        },
+        "notice_obligations": "retain license/copyright/NOTICE where provided; no source copies or redistribution this stage"
+      },
+      "parent_manifest": {
+        "bytes": 8055,
+        "path": "runtime/d26/acceptance/environment-rc4-f9ad370310e0421d9001ad294b636fde/nodegoat-regression/artifacts/source-manifest.json",
+        "sha256": "bcce64e22069f66d66d3ff868d6cb1141ce7afd36b1390677eead3bc7fc1aed3"
+      },
+      "project": "NodeGoat",
+      "purpose": "static frontend/index development only, not vulnerability labels or production target whitelist",
+      "selected_bytes": 18215,
+      "selected_files": 10,
+      "snapshot_identity_from_legacy_manifest": {
+        "id": "ss-6cc7dd5e85b952358c6890e4be87da6f",
+        "name": "NodeGoat v1.4 · 策略v2",
+        "project_id": "6cc7dd5e-85b9-5235-8c68-90e4be87da6f",
+        "selection_sha256": "920892862d6f204070a5164e927b99c02c3ea5330c1cd7beb353ef3afd1e0d48",
+        "source_sha256": "c23b2c886cc4515261aa728dae086661b3ce8dc40e66f3bb51ea7ae864dbda45",
+        "upload_id": "su-b0aab0d7d2e052568fdc19a5ec5fce90",
+        "version_label": "v1.4 / 9e35cae25f5c6226c30c7d9b03987005affb2888"
+      },
+      "split": "development",
+      "whole_project_coverage_claimed": false
+    }
+  ],
+  "registered_new_sources": 0,
+  "schema": "d58-e1-development-materials/v1",
+  "source_hash_is_job_identity_not_algorithm_whitelist": true,
+  "unresolved_imports_outside_subset": "explicit unknown/missing dependency; do not fetch or read undeclared files",
+  "visibility": "E author development only; no holdout/validation labels, credentials, databases or unrelated runtime"
+}

@@ -1,0 +1,7 @@
+{
+  "legacy_archive_sha256": "495a80d534f2a17cc9feb490643e0ab52bcc3aaaa65c735420c3feab061d8d67",
+  "producer_baseline": "runtime/b017/baselines/b017-blackbox-0.1.0rc1.json",
+  "producer_baseline_sha256": "552926c75f2bb443ac54849763c4adf63ffd1d8d5b96f2a045951ee8b5567125",
+  "producer_release": "releases/b017-blackbox-0.1.0rc1",
+  "python_executable_sha256": "ceabb31054d429f57cb3825775677eeaf0db35fdabbc5ff6aef661c037154b00"
+}

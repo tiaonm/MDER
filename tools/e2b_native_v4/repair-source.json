@@ -1,0 +1,10 @@
+{
+  "schema": "d103-ordinary-adapter-repair/1",
+  "old_sources_and_failed_run_retained": true,
+  "cause": "Owner must match frozen e2b-[a-z0-9-]{8,64}; new adapter used d103-* and was correctly rejected in method11 before Docker.",
+  "change": "Use e2b-d103-* exact owner, not weaken policy; new version and new output.",
+  "previous_result": "runtime/d103/native-acceptance-20261102-v1/engineering/result.json",
+  "original_D73_methods_or_oracles_changed": false,
+  "Docker_before_repair": 0,
+  "engineering_batch": 2
+}

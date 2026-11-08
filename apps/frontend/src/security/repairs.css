@@ -1,0 +1,13 @@
+/* 修复前后资料双列展示，680px以下叠为单列；历史左边线仅分组，不代表已验证修复。 */
+.repair-workbench{border-top:2px solid #d9e9f2;margin-top:24px;padding-top:20px;min-width:0;overflow-wrap:anywhere}
+.repair-workbench header,.retest-report header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.repair-workbench form,.repair-compare-controls{display:grid;gap:12px;margin:16px 0}
+.repair-workbench label{display:grid;gap:6px;min-width:0}
+.repair-workbench input,.repair-workbench select,.repair-workbench textarea{width:100%;max-width:100%;box-sizing:border-box;font:inherit;border:1px solid #bcd0df;border-radius:5px;padding:9px;color:inherit;background:#fff}
+.repair-workbench textarea{min-height:84px;resize:vertical}.repair-history article{border-left:3px solid #a7c9dc;padding:12px;margin:12px 0;background:#f5f9fb}
+.repair-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.repair-pair section{padding:12px;border:1px solid #d5e3ed;border-radius:6px;min-width:0}
+.retest-report{padding:16px;margin-top:20px;border:1px solid #b9d0e0;border-radius:7px;min-width:0}.repair-workbench pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:400px;overflow:auto;background:#eef5f9;padding:12px}
+.repair-table-scroll{max-width:100%;overflow-x:auto}.repair-table-scroll table{width:100%;min-width:580px;table-layout:fixed;border-collapse:collapse}.repair-table-scroll th,.repair-table-scroll td{padding:10px;vertical-align:top;border-bottom:1px solid #dae6ee;text-align:left;overflow-wrap:anywhere}
+/* 宽比较表只在自身容器横滚，分页控件允许换行，避免按钮被挤出屏幕。 */
+.repair-pagination{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+@media(max-width:680px){.repair-pair{grid-template-columns:minmax(0,1fr)}.retest-report{padding:10px}}

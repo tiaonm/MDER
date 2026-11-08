@@ -1,0 +1,166 @@
+{
+  "schema": "e0015-approved-source-ref-check/1",
+  "scope_ref": "runtime/d141/targeted/evaluation-scope.json",
+  "scope_sha256": "2a376c73f7323f6244978f45198239fb9cf04d0fd68f9cbfa95e6312043e4f96",
+  "source_count": 13,
+  "files": [
+    {
+      "project": "breakableflask",
+      "path": "main.py",
+      "language": "python",
+      "source_ref": {
+        "path": "runtime/d134/holdout-private/breakableflask/source/main.py",
+        "bytes": 26250,
+        "sha256": "b98331ab2e75c2a63ebd1b276cac9b5d094dc6f6228d5a9d76b889ce13c80aec"
+      },
+      "status": "identity_checked_read_only",
+      "data_use": "development_regression"
+    },
+    {
+      "project": "dvna",
+      "path": "config/db.js",
+      "language": "javascript",
+      "source_ref": {
+        "path": "runtime/d134/holdout-private/dvna/source/config/db.js",
+        "bytes": 241,
+        "sha256": "ca6e8b87dced610ba27cb06ec6b7aac7bc4da2a5c562078236f759efd4eac545"
+      },
+      "status": "identity_checked_read_only",
+      "data_use": "development_regression"
+    },
+    {
+      "project": "dvna",
+      "path": "config/server.js",
+      "language": "javascript",
+      "source_ref": {
+        "path": "runtime/d134/holdout-private/dvna/source/config/server.js",
+        "bytes": 128,
+        "sha256": "350c5d01d7f2d384b0626009641d6eda9358a031a787f0336b2dc29e1d555ad4"
+      },
+      "status": "identity_checked_read_only",
+      "data_use": "development_regression"
+    },
+    {
+      "project": "dvna",
+      "path": "config/vulns.js",
+      "language": "javascript",
+      "source_ref": {
+        "path": "runtime/d134/holdout-private/dvna/source/config/vulns.js",
+        "bytes": 634,
+        "sha256": "9f9c017610c65a90fb6264b180768744a99b2f7ebd605943560db616260144b2"
+      },
+      "status": "identity_checked_read_only",
+      "data_use": "development_regression"
+    },
+    {
+      "project": "dvna",
+      "path": "core/appHandler.js",
+      "language": "javascript",
+      "source_ref": {
+        "path": "runtime/d134/holdout-private/dvna/source/core/appHandler.js",
+        "bytes": 5637,
+        "sha256": "0fc237589d5a9e73450d089f97124fb943d68222f70df0e973a8b9acfe2ebb6b"
+      },
+      "status": "identity_checked_read_only",
+      "data_use": "development_regression"
+    },
+    {
+      "project": "dvna",
+      "path": "core/authHandler.js",
+      "language": "javascript",
+      "source_ref": {
+        "path": "runtime/d134/holdout-private/dvna/source/core/authHandler.js",
+        "bytes": 2506,
+        "sha256": "ceb187b1c60a30f46fc6bc89d8b0181a9d0b3fcad9b49e60fc13ed013be7bc5c"
+      },
+      "status": "identity_checked_read_only",
+      "data_use": "development_regression"
+    },
+    {
+      "project": "dvna",
+      "path": "core/passport.js",
+      "language": "javascript",
+      "source_ref": {
+        "path": "runtime/d134/holdout-private/dvna/source/core/passport.js",
+        "bytes": 3077,
+        "sha256": "37a03736d67cc431fa6f1db46f7a1d8a12dac5fa7b621dd1175932d5e2b78321"
+      },
+      "status": "identity_checked_read_only",
+      "data_use": "development_regression"
+    },
+    {
+      "project": "dvna",
+      "path": "models/index.js",
+      "language": "javascript",
+      "source_ref": {
+        "path": "runtime/d134/holdout-private/dvna/source/models/index.js",
+        "bytes": 1360,
+        "sha256": "5743dad530aefa7da0153320369967ea8b8bd146a0abd9be3191a5f01e140803"
+      },
+      "status": "identity_checked_read_only",
+      "data_use": "development_regression"
+    },
+    {
+      "project": "dvna",
+      "path": "models/product.js",
+      "language": "javascript",
+      "source_ref": {
+        "path": "runtime/d134/holdout-private/dvna/source/models/product.js",
+        "bytes": 636,
+        "sha256": "a844a176059933e918c5a32300fac4a044910ffe8ac89b44734c8ad12183cf12"
+      },
+      "status": "identity_checked_read_only",
+      "data_use": "development_regression"
+    },
+    {
+      "project": "dvna",
+      "path": "models/user.js",
+      "language": "javascript",
+      "source_ref": {
+        "path": "runtime/d134/holdout-private/dvna/source/models/user.js",
+        "bytes": 750,
+        "sha256": "5ed4e449afd4faeb8fb2fc939ec289df1871432ea1d30f69d05fafd3e7b9acaf"
+      },
+      "status": "identity_checked_read_only",
+      "data_use": "development_regression"
+    },
+    {
+      "project": "dvna",
+      "path": "routes/app.js",
+      "language": "javascript",
+      "source_ref": {
+        "path": "runtime/d134/holdout-private/dvna/source/routes/app.js",
+        "bytes": 2272,
+        "sha256": "339023b38a30dc1d79136b964092c8e35c1702a133521e0a56ce5683d6a0e9bc"
+      },
+      "status": "identity_checked_read_only",
+      "data_use": "development_regression"
+    },
+    {
+      "project": "dvna",
+      "path": "routes/main.js",
+      "language": "javascript",
+      "source_ref": {
+        "path": "runtime/d134/holdout-private/dvna/source/routes/main.js",
+        "bytes": 1752,
+        "sha256": "d10329f12ff7ce4f1bcd5374f37f9b43a3b6bae8dae3805425b8c1b7e85b73c6"
+      },
+      "status": "identity_checked_read_only",
+      "data_use": "development_regression"
+    },
+    {
+      "project": "dvna",
+      "path": "server.js",
+      "language": "javascript",
+      "source_ref": {
+        "path": "runtime/d134/holdout-private/dvna/source/server.js",
+        "bytes": 1050,
+        "sha256": "46fea6b48ee71281ee4448224879e7b2633e2acbf8acb496298a33cef1598524"
+      },
+      "status": "identity_checked_read_only",
+      "data_use": "development_regression"
+    }
+  ],
+  "source_execution": false,
+  "reference_labels_read": false
+}

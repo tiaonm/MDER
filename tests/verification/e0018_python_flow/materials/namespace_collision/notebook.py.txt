@@ -1,0 +1,2 @@
+"""原创同名入口标签；不作为精确子模块的替代目标。"""
+label = "Printed reading entry"

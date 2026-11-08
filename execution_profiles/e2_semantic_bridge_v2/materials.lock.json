@@ -1,0 +1,45 @@
+{
+  "SBOM": null,
+  "actual_image_digest": null,
+  "actual_wheel_or_ABI_grade": "not_run",
+  "base_image": "python@sha256:623674a14ef93d052bb9b0de4dbf5f28eb578a35263838941cc8aa43213c1487",
+  "component": "e2b-acceptance/0.2.0-rc1",
+  "composition": "E2B-D75/1",
+  "grammar_abi": 15,
+  "installed_notice_receipt": null,
+  "materialization_permission": false,
+  "new_dependencies": 0,
+  "platform": "linux/amd64",
+  "python": "3.12.16",
+  "runtime_ready": false,
+  "schema": "e2b.material-lock/1",
+  "source_license_is_not_binary_closure": true,
+  "wheels": [
+    {
+      "file": "tree_sitter-0.25.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "license": "MIT",
+      "name": "tree-sitter",
+      "notice_text": {
+        "bytes": 1088,
+        "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/binding-LICENSE.txt",
+        "sha256": "1af0790543fffac99dd3bd290bf83ca963f4f8029065eb6f35638f4df863ae8e"
+      },
+      "publisher_bytes": 635418,
+      "publisher_sha256": "b43a9e4c89d4d0839de27cd4d6902d33396de700e9ff4c5ab7631f277a85ead9",
+      "version": "0.25.2"
+    },
+    {
+      "file": "tree_sitter_javascript-0.25.0-cp310-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+      "license": "MIT",
+      "name": "tree-sitter-javascript",
+      "notice_text": {
+        "bytes": 1080,
+        "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/grammar-fixed-LICENSE.txt",
+        "sha256": "2e0110e07abef7c2548b26ec9d6969775617ca539a0dc8dbeeb14d6452c711d1"
+      },
+      "publisher_bytes": 99728,
+      "publisher_sha256": "9dc04ba91fc8583344e57c1f1ed5b2c97ecaaf47480011b92fbeab8dda96db75",
+      "version": "0.25.0"
+    }
+  ]
+}

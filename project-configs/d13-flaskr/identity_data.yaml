@@ -1,0 +1,7 @@
+schema: d13-public-input-identity/v1
+source: public-github-repository
+operator_authorization: user-2026-10-26-open-source-project-integration
+credential_required: false
+target_network: none
+container_user: '65532:65532'
+test_data: upstream-temporary-sqlite-fixture

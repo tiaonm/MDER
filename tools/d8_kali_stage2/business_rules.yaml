@@ -1,0 +1,14 @@
+{
+  "batch_seconds": 600,
+  "case_seconds": 120,
+  "cleanup_seconds": 180,
+  "formal_requests": 20,
+  "method_id": "d8-server-session-logout-v1",
+  "protected_marker": "synthetic-private-A",
+  "request_seconds": 5,
+  "rounds": 3,
+  "schema": "d8-kali-rules/v1",
+  "stage": "four-case",
+  "ttl_seconds": 1800,
+  "user_ref": "u-alice"
+}

@@ -1,0 +1,119 @@
+{
+  "D69_full41_binding": "b08f94ba1f78a6415cfb0f231a3d59e3a10c8850b9fe56b92dc63e39329efa0e",
+  "D69_members_identity_file": "runtime\\d70\\d69-public-20261101T124511Z-6da37051\\d69-input-identities.json",
+  "allowed_writes": [
+    "C:\\Users\\hegua\\Documents\\ChatGPT\\测试\\runtime\\d70\\d69-public-20261101T124511Z-6da37051",
+    "C:\\Users\\hegua\\Documents\\ChatGPT\\测试\\规划\\冻结计划\\D70_D69_public_acceptance_v1.json",
+    "C:\\Users\\hegua\\Documents\\ChatGPT\\测试\\实施记录\\D70_D69公共包验收任务卡.md",
+    "C:\\Users\\hegua\\Documents\\ChatGPT\\测试\\实施记录\\D70_验收记录.md",
+    "C:\\Users\\hegua\\Documents\\ChatGPT\\测试\\交付文档\\D70_D69公共包验收结果与下一步.md",
+    "minimal backed-up DEVELOPMENT.md/规划/路线.md status updates"
+  ],
+  "budget": {
+    "automatic_retries": 0,
+    "cpu_hard_quota": null,
+    "cpu_hard_quota_not_claimed": true,
+    "fail_fast": true,
+    "log_poll_seconds": 0.1,
+    "log_threshold_may_overshoot_one_poll_no_truncation_or_deletion": true,
+    "ordered_stage_invocations_max": 4,
+    "overall_wall_seconds": 300,
+    "owned_process_cleanup_seconds": 5,
+    "stage_import_probe_children_max": 6,
+    "stage_tree_active_process_limit": 4,
+    "stage_tree_memory_bytes": 536870912,
+    "stdout_stderr_total_stop_threshold_bytes": 16777216,
+    "subject_python_process_launches_total_max": 10,
+    "supervisor_invocations": 1
+  },
+  "case_plan": {
+    "bytes": 29672,
+    "path": "规划/冻结计划/D68_B2_case_plan_v1.json",
+    "sha256": "e4651334d4dffbd4dafe8054ef39b8cd9512120d563d14cbba8b26c04d565605"
+  },
+  "contract_plan": {
+    "bytes": 47444,
+    "path": "规划/冻结计划/D68_B2_contract_plan_v1.json",
+    "sha256": "5da9d2b13d77ca67dd46647394a002ceae60142200ee0777a596b0ea8a8d3ace"
+  },
+  "expected_python": [
+    3,
+    12,
+    3
+  ],
+  "failure_rule": "Any identity/setup/timeout/log/quota/exit/stage assertion failure stops further subject stages. No fix or retry. Ordinary owned-process cleanup and evidence/report writes only.",
+  "forbidden": [
+    "modify D69/B1/E1/E0004/D66 or tests/oracles/fixtures",
+    "platform/target/Docker/WSL start or stop",
+    "model/provider/network calls",
+    "install/build/compileall or broad test discovery",
+    "S2/32/H8/public100/E180/E236/A1/A2/capacity/lifecycle special checks",
+    "delete/move/reset history or retry under another method/environment"
+  ],
+  "goals": [
+    "G-ADAPT",
+    "G-EXEC",
+    "G-EVIDENCE"
+  ],
+  "literal_layers": "S03 36 subcases once; S04 includes the original two vector methods again only if all earlier stages succeeded. This is planned independent method coverage, not failure retry or added methods.",
+  "log_scope": {
+    "per_stage": [
+      "stdout.bin",
+      "stderr.bin",
+      "launch.json",
+      "process-receipt.json",
+      "result.json",
+      "junit.xml",
+      "unit-events.jsonl (or method-events.jsonl)"
+    ],
+    "top": [
+      "plan snapshot",
+      "runner source/identities",
+      "before/input/source snapshots",
+      "supervisor stdout/stderr/exit",
+      "ordered stage summary",
+      "original failure",
+      "owned JobObject exit/active0/memory receipt",
+      "final old-reference comparison"
+    ]
+  },
+  "public_component": "engine_protocol.semantic/0.1.0-rc1",
+  "python_executable": {
+    "bytes": 274712,
+    "path": "env/d2/Scripts/python.exe",
+    "sha256": "864530d708039551a2c672ddd65e5900fbc08b0981479679723a5b468f8082bc"
+  },
+  "run_root": "C:\\Users\\hegua\\Documents\\ChatGPT\\测试\\runtime\\d70\\d69-public-20261101T124511Z-6da37051",
+  "schema": "d70-d69-public-acceptance-plan/1",
+  "stages": [
+    {
+      "attempts": 1,
+      "id": "S01",
+      "name": "environment_and_public_import",
+      "timeout_seconds": 15
+    },
+    {
+      "attempts": 1,
+      "id": "S02",
+      "name": "40_schema_catalog_documents_and_closed_field_contract",
+      "timeout_seconds": 45
+    },
+    {
+      "attempts": 1,
+      "id": "S03",
+      "name": "12_positive_24_negative_literal_vectors",
+      "timeout_seconds": 45
+    },
+    {
+      "attempts": 1,
+      "id": "S04",
+      "name": "96_exact_named_methods_failfast",
+      "timeout_seconds": 180
+    }
+  ],
+  "unrun_after_failure": "All following stages and remaining planned methods stay not_run; no blanket96 result.",
+  "user_authorization": "latest D69 public package acceptance request only",
+  "version": "d69-acceptance/0.1.0-rc1",
+  "wire": "1.1.0-rc1",
+  "work_root": "C:\\Users\\hegua\\Documents\\ChatGPT\\测试"
+}

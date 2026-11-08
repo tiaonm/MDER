@@ -1,0 +1,180 @@
+# 有界词法JS能力传播，不模拟运行时对象或原型；未知实参和成员替换会阻止能力提升。
+"""Bounded lexical capability links, never a runtime object/prototype emulator.
+
+Resolve direct local constructor methods and API callback parameter identities.
+All links retain conditional framework identity; conflicting/unknown actual
+arguments and property replacements prevent capability promotion.
+"""
+from .bindings import field, expressions
+
+
+class JsLinks:
+    # 登记直接this方法与实际成员写入，后续替换／删除和原型变更使相应链接失效。
+    def __init__(self, bindings):
+        self.b = bindings
+        self.methods, self.replaced, self.calls = {}, set(), []
+        self.member_writes = set()
+        self.conditions = {}
+        self._targets_cache = {}
+        for fn in bindings.program.functions:
+            if fn.language != 'javascript':
+                continue
+            direct = {stmt.id for stmt in fn.body}
+            for stmt in bindings.statements(fn.body):
+                bindings.budget.poll()
+                writes = [(t, stmt.expressions[0] if len(stmt.expressions) == 1 else None, stmt.id in direct) for t in stmt.targets]
+                # JavaScript expression assignments are assign_expr inside an
+                # eval statement, NOT Statement.targets (unlike declarations).
+                for item in expressions(stmt):
+                    if item.kind in ('assign_expr', 'augment_expr') and len(item.args) > 1:
+                        direct_assignment = stmt.id in direct and len(stmt.expressions) == 1 and stmt.expressions[0].id == item.id
+                        writes.append((item.args[0], item.args[1] if item.kind == 'assign_expr' else None, direct_assignment))
+                    elif item.kind == 'unary' and item.name == 'delete' and item.args:
+                        writes.append((item.args[0], None, False))
+                for target, value, certain in writes:
+                    if target.kind in ('field', 'optional_field') and target.args:
+                        name = field(target)
+                        receiver = target.args[0]
+                        # Frozen E2 lowers JS `this` as opaque(name='this').
+                        # Use that exact syntax ONLY for a lexical method index;
+                        # do not fabricate a runtime this object or clear the gap.
+                        is_this = receiver.name == 'this' and receiver.kind in ('name','opaque') and not receiver.args
+                        if is_this:
+                            if value and value.kind == 'function' and certain:
+                                self.methods.setdefault((fn.id, name), []).append(value.name)
+                            else:
+                                self.replaced.add((fn.id,name or '*'))
+                        elif name:
+                            key = self.member_key(target, fn)
+                            if key:
+                                self.member_writes.add(key)
+                            owner = target.args[0]
+                            if owner.kind in ('field','optional_field') and field(owner) == 'prototype' and owner.args:
+                                for fid in bindings.local_functions(owner.args[0],fn):
+                                    self.replaced.add((fid,name))
+                for expr in expressions(stmt):
+                    if expr.kind in ('call', 'construct') and expr.args:
+                        self.calls.append((fn, expr))
+        if len(self.calls) > 20000:
+            from security_engine.semantics.limits import BudgetStop
+            raise BudgetStop('binding_link_population')
+        self.member_index = {}
+        for key in self.member_writes:
+            self.member_index.setdefault(key[:2],set()).add(key[2])
+
+    # 通过唯一名称别名归一成员键，外部绑定附文件域；不能把相同拼写当相同对象。
+    def member_key(self, expr, fn):
+        names = []
+        while expr.kind in ('field', 'optional_field') and expr.args:
+            name = field(expr)
+            if name is None:
+                return None
+            names.append(name); expr = expr.args[0]
+        if expr.kind != 'name':
+            return None
+        cell = self.b.resolver.cell(fn.id, expr.name, self.b.scopes.get(expr.id, fn.id))
+        seen = set()
+        while cell not in seen:
+            seen.add(cell); defs = self.b.definitions.get(cell, ())
+            if len(defs) != 1 or defs[0][1] is None or defs[0][1].kind != 'name':
+                break
+            _, alias, fid, at = defs[0]
+            cell = self.b.resolver.cell(fid, alias.name, at)
+        return (fn.path if cell.startswith('external#') else '', cell, tuple(reversed(names)))
+
+    def modified(self, expr, fn):
+        key = self.member_key(expr, fn)
+        return key is not None and any(key[2][:i] in self.member_index.get(key[:2],()) for i in range(1,len(key[2])+1))
+
+    def instance(self, expr, fn, depth=0, seen=frozenset()):
+        self.b.budget.poll(depth=depth)
+        if depth > 12:
+            return ()
+        if expr.kind == 'construct' and expr.args:
+            return self.b.local_functions(expr.args[0], fn)
+        if expr.kind == 'name':
+            cell = self.b.resolver.cell(fn.id, expr.name, self.b.scopes.get(expr.id, fn.id))
+            defs = self.b.definitions.get(cell, ())
+            if len(defs) == 1 and defs[0][1] is not None and cell not in seen:
+                _, value, fid, _ = defs[0]
+                return self.instance(value, self.b.functions[fid], depth + 1, seen | {cell})
+        return ()
+
+    def targets(self, callee, fn):
+        key = (fn.id, callee.id)
+        if key in self._targets_cache:
+            return self._targets_cache[key]
+        found = self._targets(callee,fn)
+        self._targets_cache[key] = found
+        return found
+
+    # 先排除已改成员，再接受唯一直接函数或唯一构造实例的稳定方法。
+    def _targets(self, callee, fn):
+        if callee.kind in ('field','optional_field') and self.modified(callee,fn):
+            return ()
+        direct = self.b.local_functions(callee, fn)
+        if direct:
+            return direct
+        if callee.kind in ('field', 'optional_field') and callee.args:
+            name = field(callee)
+            if not name:
+                return ()
+            owners = self.instance(callee.args[0], fn)
+            if len(owners) == 1:
+                if (owners[0],name) in self.replaced or (owners[0],'*') in self.replaced:
+                    return ()
+                values = self.methods.get((owners[0], name), ())
+                return tuple(values) if len(values) == 1 else ()
+        return ()
+
+    # 回调模型只给实际参数条件身份；最多八轮传播且所有已知来参必须唯一一致，未知调用者不被忽略。
+    def bind(self):
+        b = self.b
+        # A callback is not executed here. It supplies a declared, conditional
+        # API identity only to its actual lexical parameter, never to a name.
+        for fn, call in self.calls:
+            target = b.qualify(call.args[0], fn)
+            model = b.catalogue.resolve('javascript', target or '', roles={'callback'})
+            if not model:
+                continue
+            index = model['argument'] + 1
+            if index < len(call.args):
+                for fid in b.local_functions(call.args[index], fn):
+                    handler = b.functions[fid]
+                    if len(handler.parameters) > 1:
+                        b.role(handler, 1, model['returns_class'],
+                               '已绑定MongoDB连接回调的第二参数；legacy Db形态/真实驱动版本仍待运行时复核')
+                        b.activations.add((model['id'], target))
+        # At most eight lexical capability hops; each round rebuilds actual
+        # incoming constraints. A differently typed/unknown caller blocks it.
+        for _ in range(8):
+            incoming = {}
+            for caller, call in self.calls:
+                b.budget.poll()
+                for fid in self.targets(call.args[0], caller):
+                    callee = b.functions[fid]
+                    for index, parameter in enumerate(callee.parameters):
+                        if index + 1 >= len(call.args):
+                            value = None
+                        else:
+                            arg = call.args[index + 1]
+                            # Neutral self-forwarding constructor recursion.
+                            if fid == caller.id and arg.kind == 'name' and arg.name == parameter.name:
+                                continue
+                            value = b.qualify(arg, caller)
+                        cell = b.resolver.cell(fid, parameter.name, for_write=True)
+                        incoming.setdefault(cell, []).append((value, callee, index))
+            changed = False
+            for cell, rows in incoming.items():
+                values = {row[0] for row in rows}
+                if len(values) != 1 or None in values:
+                    continue
+                value = next(iter(values))
+                if not value.startswith(('mongodb.', 'mongoose.')):
+                    continue
+                fn, index = rows[0][1:]
+                if cell not in b.parameter_roles:
+                    b.role(fn, index, value, '源代码唯一实参身份传播；构造器/回调实际运行与对象替换仍须复核')
+                    changed = cell in b.parameter_roles or changed
+            if not changed:
+                break

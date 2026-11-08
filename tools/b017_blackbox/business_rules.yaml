@@ -1,0 +1,25 @@
+{
+  "cleanup_seconds": 180,
+  "execution_seconds": 300,
+  "finding_confirmation_enabled": false,
+  "formal_expected": 15,
+  "formal_seconds": 120,
+  "http_method": "GET",
+  "method": "boolean-http-difference",
+  "queries": {
+    "baseline_after": "",
+    "baseline_before": "",
+    "false": "')) AND (1=2) AND deletedAt IS NULL-- ",
+    "literal": "__b017_no_match_20261026__",
+    "true": "')) AND (1=1) AND deletedAt IS NULL-- "
+  },
+  "ready_attempts": 6,
+  "ready_interval_seconds": 2,
+  "request_seconds": 5,
+  "response_bytes": 65536,
+  "rounds": 3,
+  "schema": "b017-business/v1",
+  "sql_trace": "absent",
+  "stop_seconds": 15,
+  "url": "http://127.0.0.1:18779/rest/products/search"
+}

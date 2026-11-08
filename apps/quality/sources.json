@@ -1,0 +1,67 @@
+{
+  "kind": "new_d4_source_basis",
+  "architecture_version": "1.3",
+  "planning_version": "0.2",
+  "active_slice": "D4",
+  "old_starter_restored": false,
+  "sources": [
+    {
+      "path": "框架设计/项目框架设计.md",
+      "sha256": "717a4c6cfe02944fd3cb8f163a4284136833e650665b24d0918debf9ccb28303"
+    },
+    {
+      "path": "规划/规划.md",
+      "sha256": "74244a176ebf92657c99875afc4a5d974d0b8c95cb8a69ffd5f2a53d72b16b62"
+    },
+    {
+      "path": "规划/tools/check_project_portability.py",
+      "sha256": "09853b7d3ec8d6da312231c7b501cad22c099a346e44e9ee739c3a8a0f3035e8"
+    },
+    {
+      "path": "框架设计/契约快照/core_dictionary.v0.json",
+      "sha256": "b8663f0dd6215d1a75ffb81b335f231beac66284359b213f8904789e24097dcd"
+    },
+    {
+      "path": "框架设计/契约快照/object_write_permissions.v0.json",
+      "sha256": "baf9c833eff1c24237c7fc8ad939e2b57f534f6e47753d315a42c004d1a815ec"
+    },
+    {
+      "path": "框架设计/契约快照/state_contract.v0.json",
+      "sha256": "f9d78385571b86880bfda64ba35e8cfcece4a5aaf657f0701376c9d0a47af953"
+    },
+    {
+      "path": "实施记录/D2_实施选择.md",
+      "sha256": "934821a1d39c04db0b5b24eebbe484b511928034475b2a9c275f11402320a5ba"
+    },
+    {
+      "path": "实施记录/D3_实施选择.md",
+      "sha256": "26bfa73bd03c354f1bb3910851c9a6712b84305e91d6e18eb05f397a30657fb6"
+    },
+    {
+      "path": "实施记录/D3_未知恢复补充选择.md",
+      "sha256": "798e9c5790408c0c5b05d4b277cd7421cdd6b6890eb4e8422f31438f0e0c07e0"
+    },
+    {
+      "path": "实施记录/D4_实施选择.md",
+      "sha256": "213565bcab09ff74c1eb97f9d684ff5d86dfb658db5e5d0aef9855b4114bcadc"
+    },
+    {
+      "path": "实施记录/D4_已创建未启动_未知复核补充选择.md",
+      "sha256": "8935f66c11c494a4496bf187c748f0b8bbf365d41e497da04419aa224dd1e6b9"
+    },
+    {
+      "path": "实施记录/D4_依赖来源差异与有限清单.md",
+      "sha256": "34e94794590bbf1af2ed1260e64ffa8b5d8e6b183fd6f70687df682603e8920e"
+    },
+    {
+      "path": "实施记录/D4_管理复核Mount顺序差异补充选择.md",
+      "sha256": "3fdbbfd1f0daedd7153927556f7fb6a44247e9793cca74832b9869f3d2e9a3af"
+    }
+  ],
+  "previous_release": "0.4.0rc3",
+  "approved_profile": "d4-linux-private-v1",
+  "report_format": "customer-observation-report/template-v3",
+  "report_revision": "v5",
+  "change_scope": "Approved exact RC3 pre-dispatch Mounts-order failure correction: independent full-spec checks on all four inspect objects, canonical comparison ignoring only top-level Mounts order; preserve duplicates/all fields/other arrays and all historical unknowns. RC4 two-project acceptance uses one original baseline.",
+  "approved_management_profile": "d4-created-never-started-management/v1"
+}

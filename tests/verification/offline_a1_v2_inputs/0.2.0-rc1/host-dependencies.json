@@ -1,0 +1,709 @@
+{
+  "packages": [
+    {
+      "distribution": "psutil",
+      "files": [
+        {
+          "bytes": 1577,
+          "path": "env/d2/Lib/site-packages/psutil-5.9.8.dist-info/LICENSE",
+          "sha256": "c7adc4d5d1337a548b967421f1fbe258b93033a0417708fd6f4e38f8ecbceb80"
+        },
+        {
+          "bytes": 22363,
+          "path": "env/d2/Lib/site-packages/psutil-5.9.8.dist-info/METADATA",
+          "sha256": "949401d7571a13b3b43062a6c13b80a2a1361c3da4af20751f844e6ee3750021"
+        },
+        {
+          "bytes": 100,
+          "path": "env/d2/Lib/site-packages/psutil-5.9.8.dist-info/WHEEL",
+          "sha256": "f845f90d0ccd190128c8bf7d43ed0fd3e0fe0976dfa9a7de9da01e89243f51f9"
+        },
+        {
+          "bytes": 91661,
+          "path": "env/d2/Lib/site-packages/psutil/__init__.py",
+          "sha256": "8537a71b152d03e62915c697e0c90a211664b504a00d5f37a41b858aeb4802ee"
+        },
+        {
+          "bytes": 30376,
+          "path": "env/d2/Lib/site-packages/psutil/_common.py",
+          "sha256": "ae5bf9d2fa6916938657a00f848984dae6d4696fcb98e3fb82ec777f3e65a83c"
+        },
+        {
+          "bytes": 15832,
+          "path": "env/d2/Lib/site-packages/psutil/_compat.py",
+          "sha256": "ccdecd71fc56b78dc77676cd97d58f75d2ad8ad7c6c7aaaf5d6239222cdc6acb"
+        },
+        {
+          "bytes": 19331,
+          "path": "env/d2/Lib/site-packages/psutil/_psaix.py",
+          "sha256": "81e5c563638e0da71162b5549811f86ff0664f3988f56b289e7190fdcf4f852c"
+        },
+        {
+          "bytes": 32933,
+          "path": "env/d2/Lib/site-packages/psutil/_psbsd.py",
+          "sha256": "d75823dbbf6ec2ad45f0e84562638b7f6788b3b8e1db41176ba9ecaf6ee9434e"
+        },
+        {
+          "bytes": 90409,
+          "path": "env/d2/Lib/site-packages/psutil/_pslinux.py",
+          "sha256": "0830d5114e30aa7cb5f6d3777f05983cbd8d6606ca175dfba9725967b0a524e8"
+        },
+        {
+          "bytes": 16764,
+          "path": "env/d2/Lib/site-packages/psutil/_psosx.py",
+          "sha256": "e36a6574dc6fc5216edf26c542b043aca6f0843fff97f561a4268140af11a678"
+        },
+        {
+          "bytes": 8478,
+          "path": "env/d2/Lib/site-packages/psutil/_psposix.py",
+          "sha256": "3a691ef0cff92237658afdf3f88765c75294015ac7fabd752462afa65d8c6de1"
+        },
+        {
+          "bytes": 26315,
+          "path": "env/d2/Lib/site-packages/psutil/_pssunos.py",
+          "sha256": "c73e73c8308273292fa28bb45b8a1a5840bd1e99f417e19bd0ca62144c799e73"
+        },
+        {
+          "bytes": 67072,
+          "path": "env/d2/Lib/site-packages/psutil/_psutil_windows.pyd",
+          "sha256": "e10b73d6e13a5ae2624630f3d8535c5091ef403db6a00a2798f30874938ee996"
+        },
+        {
+          "bytes": 38904,
+          "path": "env/d2/Lib/site-packages/psutil/_pswindows.py",
+          "sha256": "66eb56cad42640a65fbc56dfa0ba46c6c6e7254dcc8d2aa72c753f38baef7964"
+        },
+        {
+          "bytes": 66796,
+          "path": "env/d2/Lib/site-packages/psutil/tests/__init__.py",
+          "sha256": "39a329962069c11fcfb378e4b1241160e9bfe9ca4fe4ffa9a48e978118fbf20a"
+        },
+        {
+          "bytes": 281,
+          "path": "env/d2/Lib/site-packages/psutil/tests/__main__.py",
+          "sha256": "8f4a20d0ca1e9ad28f4f681b374bc9337f4e5677f1c0446f28bc99efb8c3367f"
+        },
+        {
+          "bytes": 11849,
+          "path": "env/d2/Lib/site-packages/psutil/tests/runner.py",
+          "sha256": "971daef1c6fc052706d8e1a68010025cec727060c32f528b128848e7d5297738"
+        },
+        {
+          "bytes": 4722,
+          "path": "env/d2/Lib/site-packages/psutil/tests/test_aix.py",
+          "sha256": "e5b745ef9e9c1235f7a8f6c03feea3598860f21d67b5f33f0b21920ed11e1a59"
+        },
+        {
+          "bytes": 21877,
+          "path": "env/d2/Lib/site-packages/psutil/tests/test_bsd.py",
+          "sha256": "6593f0b2b52dbc0181172bd80d88ededa3f871874d179da23313823936f49727"
+        },
+        {
+          "bytes": 22218,
+          "path": "env/d2/Lib/site-packages/psutil/tests/test_connections.py",
+          "sha256": "7fc60211a2e98c9e15b137082f98fe81d53b18665480b864dc5b1d7d015b67e8"
+        },
+        {
+          "bytes": 13347,
+          "path": "env/d2/Lib/site-packages/psutil/tests/test_contracts.py",
+          "sha256": "829e9d6f6c4c3b310124dfbc47e3c5a31e46701702d07e769e8c54e02ad44644"
+        },
+        {
+          "bytes": 94880,
+          "path": "env/d2/Lib/site-packages/psutil/tests/test_linux.py",
+          "sha256": "b27e8b497b9239c49989162f383e692ceb461a02b0d6fcf753d73bebfab75e8a"
+        },
+        {
+          "bytes": 15508,
+          "path": "env/d2/Lib/site-packages/psutil/tests/test_memleaks.py",
+          "sha256": "a2186036a14cd5f97e7fcd853086bf28f4105c0ea60da7200ed49f51d399224a"
+        },
+        {
+          "bytes": 36131,
+          "path": "env/d2/Lib/site-packages/psutil/tests/test_misc.py",
+          "sha256": "814dc0a3c9941d0a3ff72b91aa878108d67b56500813b015e956115bfb5552d6"
+        },
+        {
+          "bytes": 6813,
+          "path": "env/d2/Lib/site-packages/psutil/tests/test_osx.py",
+          "sha256": "0821cfb05f367366353d56f79813c34eb64545307f5a3f66b20a843b103dd114"
+        },
+        {
+          "bytes": 17880,
+          "path": "env/d2/Lib/site-packages/psutil/tests/test_posix.py",
+          "sha256": "0bd6b9a1ee9e58c1a10e27739001aa6867294e882ad3d74c114e43586083d8f1"
+        },
+        {
+          "bytes": 63171,
+          "path": "env/d2/Lib/site-packages/psutil/tests/test_process.py",
+          "sha256": "a87334bda04abdff703fed9b4dfbb3009733f7f0a224b0322874d9a20cbd9f2f"
+        },
+        {
+          "bytes": 16576,
+          "path": "env/d2/Lib/site-packages/psutil/tests/test_process_all.py",
+          "sha256": "e721d1c581fc5e3c123ab545b76a833deca27e6700312b454db3cd49b0e6e24a"
+        },
+        {
+          "bytes": 1355,
+          "path": "env/d2/Lib/site-packages/psutil/tests/test_sunos.py",
+          "sha256": "e7f150babcf5fa58b03a06c766eacd10f4a39b47a02551f4369d463506d6b22c"
+        },
+        {
+          "bytes": 38011,
+          "path": "env/d2/Lib/site-packages/psutil/tests/test_system.py",
+          "sha256": "03690c3ae05dde9fd33d77d422955ef743c656988c6554dbcdaac3d3cd392e24"
+        },
+        {
+          "bytes": 15281,
+          "path": "env/d2/Lib/site-packages/psutil/tests/test_testutils.py",
+          "sha256": "0a79f422262edd5f46293a40f00c412b77ef94cbdd38aa25d962392f9bfd25ae"
+        },
+        {
+          "bytes": 12914,
+          "path": "env/d2/Lib/site-packages/psutil/tests/test_unicode.py",
+          "sha256": "d5a175aa896b6d7785f4d496f1fcf71e180471f327ac2f3c3030229aa11a47a9"
+        },
+        {
+          "bytes": 36265,
+          "path": "env/d2/Lib/site-packages/psutil/tests/test_windows.py",
+          "sha256": "577e027fa347f43766d59a91eadee27bc2e1fd0eac352e8c2385026e00f214ee"
+        }
+      ],
+      "imported_by_this_freeze": false,
+      "version": "5.9.8"
+    },
+    {
+      "distribution": "psycopg",
+      "files": [
+        {
+          "bytes": 4369,
+          "path": "env/d2/Lib/site-packages/psycopg-3.3.6.dist-info/METADATA",
+          "sha256": "351960397d6b386beae931f5bfd945e8c1212e9505017d1b15c72d4c33bb00af"
+        },
+        {
+          "bytes": 91,
+          "path": "env/d2/Lib/site-packages/psycopg-3.3.6.dist-info/WHEEL",
+          "sha256": "61532836a2b3111b7ec23519c09df7c41180c27165fb872a6d8913b566b88ad1"
+        },
+        {
+          "bytes": 7652,
+          "path": "env/d2/Lib/site-packages/psycopg-3.3.6.dist-info/licenses/LICENSE.txt",
+          "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
+        },
+        {
+          "bytes": 3423,
+          "path": "env/d2/Lib/site-packages/psycopg/__init__.py",
+          "sha256": "5f1607a193cb63e60a0c5687209d2bd0e3029760b9559e9968f31d6b5d82c778"
+        },
+        {
+          "bytes": 2238,
+          "path": "env/d2/Lib/site-packages/psycopg/_acompat.py",
+          "sha256": "68e10b300b9182d2ee8cb9634e249efd0555c7784e2daafb4151b214ca38951e"
+        },
+        {
+          "bytes": 11008,
+          "path": "env/d2/Lib/site-packages/psycopg/_adapters_map.py",
+          "sha256": "590d3280c97a0158ae63abf50fd077029ef8a523fca19981daa03d1617c46dd9"
+        },
+        {
+          "bytes": 5387,
+          "path": "env/d2/Lib/site-packages/psycopg/_capabilities.py",
+          "sha256": "00dc9a63cc9ac76a20494f95f478b69c6aa775728b195574358bc634b7cb70c5"
+        },
+        {
+          "bytes": 872,
+          "path": "env/d2/Lib/site-packages/psycopg/_cmodule.py",
+          "sha256": "d7bb5516799ff9ace28653ae3b4ff51dd3c3b578d435fedbf56a27cda7b40011"
+        },
+        {
+          "bytes": 3004,
+          "path": "env/d2/Lib/site-packages/psycopg/_column.py",
+          "sha256": "9ba6a71e0b2bc220a1b7cc594b136d3d65a8024f03687839337632ca26c71571"
+        },
+        {
+          "bytes": 1504,
+          "path": "env/d2/Lib/site-packages/psycopg/_compat.py",
+          "sha256": "89e1b9447b88e4fcaf405971fa74ff597eb464809c234415d8ea4129e1d229f2"
+        },
+        {
+          "bytes": 24343,
+          "path": "env/d2/Lib/site-packages/psycopg/_connection_base.py",
+          "sha256": "14115b0bdcb81125b3c340340b4e8e674bb1ae03f4b320c94c2b93d30462f36e"
+        },
+        {
+          "bytes": 6680,
+          "path": "env/d2/Lib/site-packages/psycopg/_connection_info.py",
+          "sha256": "40bfda115d97ffaff560c8a0ce5426447f8b525f9bd241459c93cc2797546b83"
+        },
+        {
+          "bytes": 3501,
+          "path": "env/d2/Lib/site-packages/psycopg/_conninfo_attempts.py",
+          "sha256": "9e081d1fe49a639f4cf0f2d54bce359ac6b7524acc2ed9b170cc0dd004fec7d3"
+        },
+        {
+          "bytes": 3590,
+          "path": "env/d2/Lib/site-packages/psycopg/_conninfo_attempts_async.py",
+          "sha256": "7fe10d9b648df37f6f89689c7389cda6abac077eac5cfc58e5320c0c8002eb54"
+        },
+        {
+          "bytes": 3164,
+          "path": "env/d2/Lib/site-packages/psycopg/_conninfo_utils.py",
+          "sha256": "008bda02cdd0a7c7b029fcfced01ba9fdbbd67da0e862f1089306c799b013575"
+        },
+        {
+          "bytes": 9735,
+          "path": "env/d2/Lib/site-packages/psycopg/_copy.py",
+          "sha256": "63d3768d0b84fcc2b933e9ee9c9ed9ad1dc6a4b7ce9d49ff2d10b2637e2f70e2"
+        },
+        {
+          "bytes": 9974,
+          "path": "env/d2/Lib/site-packages/psycopg/_copy_async.py",
+          "sha256": "8cbdbf6f70a00eacefd1691695db72a087be0241b0a1c00f335f179b502b34ae"
+        },
+        {
+          "bytes": 14312,
+          "path": "env/d2/Lib/site-packages/psycopg/_copy_base.py",
+          "sha256": "bb69b06712ccac85830ef5a03b99dbfca12c6fd2d9498139d8f15ddfbe05a0d9"
+        },
+        {
+          "bytes": 23103,
+          "path": "env/d2/Lib/site-packages/psycopg/_cursor_base.py",
+          "sha256": "6aa7e17b57fe37f343809ead45ebba3764666afebfee1517fe930a9ea74186e7"
+        },
+        {
+          "bytes": 7852,
+          "path": "env/d2/Lib/site-packages/psycopg/_dns.py",
+          "sha256": "cb875217ac94b534ce620630150cae25872851f0625d94a419e691ab07464625"
+        },
+        {
+          "bytes": 4599,
+          "path": "env/d2/Lib/site-packages/psycopg/_encodings.py",
+          "sha256": "c1d38d5e91eb380f27e028ab170fbcf23d053afc2d7b53cd08e8f2f78a0ecc9c"
+        },
+        {
+          "bytes": 1691,
+          "path": "env/d2/Lib/site-packages/psycopg/_enums.py",
+          "sha256": "e6009e7ffb187bd51d684e27fd198359e1784df40ec1015e8a48eb933f588af2"
+        },
+        {
+          "bytes": 1875,
+          "path": "env/d2/Lib/site-packages/psycopg/_oids.py",
+          "sha256": "98923c1db46b4ec6cad0b2209e71b9c4f1fede1c4d51c968b6a52eae6ca8dacd"
+        },
+        {
+          "bytes": 2165,
+          "path": "env/d2/Lib/site-packages/psycopg/_pipeline.py",
+          "sha256": "1448864658cefa7aee20a61bb7255f6fc49b832c1c377b520789e46cb70e9f1a"
+        },
+        {
+          "bytes": 2108,
+          "path": "env/d2/Lib/site-packages/psycopg/_pipeline_async.py",
+          "sha256": "af9c9a8670382419329b1f5352ac1af75994959ca7c0b32a5385fdfa5037c25f"
+        },
+        {
+          "bytes": 6669,
+          "path": "env/d2/Lib/site-packages/psycopg/_pipeline_base.py",
+          "sha256": "29130f212fd29dbe20271f9f5aab031c21c0af3cb3d82c93e54d8dc86e1e4d48"
+        },
+        {
+          "bytes": 6398,
+          "path": "env/d2/Lib/site-packages/psycopg/_preparing.py",
+          "sha256": "6a0b8fd83c42d4a5abf0692d26a8522711cf0fedb2d2aa261e61b76344791fd2"
+        },
+        {
+          "bytes": 11919,
+          "path": "env/d2/Lib/site-packages/psycopg/_py_transformer.py",
+          "sha256": "71f3f2cf2a2ff289130111497bcc6d2a8fe7a5569d2214310d28dea4968f5902"
+        },
+        {
+          "bytes": 15724,
+          "path": "env/d2/Lib/site-packages/psycopg/_queries.py",
+          "sha256": "c217b09decc0c1ca1e6577847f029e8b96a99a5ac4315a81ba026121d4886410"
+        },
+        {
+          "bytes": 4662,
+          "path": "env/d2/Lib/site-packages/psycopg/_server_cursor.py",
+          "sha256": "d755e04f921482e123a25012c49df4d5d3ba3581d0b7f85307b6ea51aacfb82b"
+        },
+        {
+          "bytes": 4711,
+          "path": "env/d2/Lib/site-packages/psycopg/_server_cursor_async.py",
+          "sha256": "00aa44fa3b06443373730acefa3a43311babdd5c0858f36db11691fd864e3c24"
+        },
+        {
+          "bytes": 7537,
+          "path": "env/d2/Lib/site-packages/psycopg/_server_cursor_base.py",
+          "sha256": "6514d1e38e8899aaf52353949c8db2a43dccb0445d885986433d5ba0dce19cde"
+        },
+        {
+          "bytes": 2000,
+          "path": "env/d2/Lib/site-packages/psycopg/_struct.py",
+          "sha256": "c9adfa9064ebd2e1e55f2b53a3b427ff4732d0f951d89f8157ed27a8c51732b7"
+        },
+        {
+          "bytes": 3529,
+          "path": "env/d2/Lib/site-packages/psycopg/_tpc.py",
+          "sha256": "34b89f229756a6121bc1a04fbcb3d2699ffe0e8b5eebbc94ebb7bd53402891e4"
+        },
+        {
+          "bytes": 451,
+          "path": "env/d2/Lib/site-packages/psycopg/_transformer.py",
+          "sha256": "9839012ee4b16d70c6d537243e0232649c74d329f951753c0e5b8e1a61d68c06"
+        },
+        {
+          "bytes": 5617,
+          "path": "env/d2/Lib/site-packages/psycopg/_tstrings.py",
+          "sha256": "ef006e5f209dfbb131592ad1d84d67a9a9235372df8e2cc9c4422ca83a67b870"
+        },
+        {
+          "bytes": 10644,
+          "path": "env/d2/Lib/site-packages/psycopg/_typeinfo.py",
+          "sha256": "4d0379716cbf7afb8a65b2d9f73aec7a2262e287ff2876c35467ac8f824d3a75"
+        },
+        {
+          "bytes": 3165,
+          "path": "env/d2/Lib/site-packages/psycopg/_typemod.py",
+          "sha256": "db9b9a84d73fd56d404a4810d58d0886366dc84455625c6b744abb5dc083aed6"
+        },
+        {
+          "bytes": 1186,
+          "path": "env/d2/Lib/site-packages/psycopg/_tz.py",
+          "sha256": "ffe5b4233b3ce1462b6c06372350a2706524d2783e6e808c668e47e61d23f6e8"
+        },
+        {
+          "bytes": 3126,
+          "path": "env/d2/Lib/site-packages/psycopg/_wrappers.py",
+          "sha256": "c0a66dfdaafc42e46010a0bab6ec1a9985c2c01d4fec8650b268187553a50215"
+        },
+        {
+          "bytes": 7770,
+          "path": "env/d2/Lib/site-packages/psycopg/abc.py",
+          "sha256": "baf849305426e84fe07c9a9459b22aef402a3a5294458f461f3178836fb50e38"
+        },
+        {
+          "bytes": 5195,
+          "path": "env/d2/Lib/site-packages/psycopg/adapt.py",
+          "sha256": "7d957b9c6a6a57650ac22c4bbb9d24d5f6ffb20d2e9ba4ae575ac21959f5dfa3"
+        },
+        {
+          "bytes": 2681,
+          "path": "env/d2/Lib/site-packages/psycopg/client_cursor.py",
+          "sha256": "9d1a376dc91c2a3de764601c5f3aec3cfe3984431f6b195e8159def7031d6b3f"
+        },
+        {
+          "bytes": 20665,
+          "path": "env/d2/Lib/site-packages/psycopg/connection.py",
+          "sha256": "0095cbe8262b43645f54611b817226ecab68a24252a1d38afbdfdc6d72573ab4"
+        },
+        {
+          "bytes": 22963,
+          "path": "env/d2/Lib/site-packages/psycopg/connection_async.py",
+          "sha256": "bd0ac75cb2404140265f31a630192fcbf5d4f5cc6f05290fc096fe78cd18a37b"
+        },
+        {
+          "bytes": 4470,
+          "path": "env/d2/Lib/site-packages/psycopg/conninfo.py",
+          "sha256": "631ef5f5943996a67cabef87f6272a2c62763e35d70ee6db484e4c51b80c6f27"
+        },
+        {
+          "bytes": 806,
+          "path": "env/d2/Lib/site-packages/psycopg/copy.py",
+          "sha256": "fd5ef68e9d835ebd931ecaa8f52e9c6a1bde328d10b819777e78a0b74ac699b7"
+        },
+        {
+          "bytes": 439,
+          "path": "env/d2/Lib/site-packages/psycopg/crdb/__init__.py",
+          "sha256": "674c11bec482fc2a5a38159f5828a5c0fd2c37a037f88561403e5c95d826fdd1"
+        },
+        {
+          "bytes": 7296,
+          "path": "env/d2/Lib/site-packages/psycopg/crdb/_types.py",
+          "sha256": "5a836d4f48e6eebbdb4c43ecac360241c0ae9565da901644918f36d9a32f23c1"
+        },
+        {
+          "bytes": 2758,
+          "path": "env/d2/Lib/site-packages/psycopg/crdb/connection.py",
+          "sha256": "32cfafe6e10e7d23962af75c671edddd54d75df8b9a13cbf1a14c22350a0d704"
+        },
+        {
+          "bytes": 11116,
+          "path": "env/d2/Lib/site-packages/psycopg/cursor.py",
+          "sha256": "9fedba5e8322628df838d749a7f48a7b9082601ab3b4d552ce594c5487f13e0f"
+        },
+        {
+          "bytes": 11426,
+          "path": "env/d2/Lib/site-packages/psycopg/cursor_async.py",
+          "sha256": "871ee328c590531f6247031d5db0aa6080b0778c76bfe0665ee4816eebf9a300"
+        },
+        {
+          "bytes": 3309,
+          "path": "env/d2/Lib/site-packages/psycopg/dbapi20.py",
+          "sha256": "650c28c7130ee0e1eeb8b674ea9d7d556809b6615b2d7e58b8b1dbca3345d982"
+        },
+        {
+          "bytes": 46563,
+          "path": "env/d2/Lib/site-packages/psycopg/errors.py",
+          "sha256": "5eb9165a2a69c07a4c9b8f534382c10ec83e83f63e57c1854ee2ed950dd39a17"
+        },
+        {
+          "bytes": 12476,
+          "path": "env/d2/Lib/site-packages/psycopg/generators.py",
+          "sha256": "1adbf3a0f12548d70844cd4369c87f2cec69060562307dcbbc9b6ff5eb57f681"
+        },
+        {
+          "bytes": 6439,
+          "path": "env/d2/Lib/site-packages/psycopg/postgres.py",
+          "sha256": "8352089a046488c9f2e4eade607666a27908fc254d8ce169518005996bc2a143"
+        },
+        {
+          "bytes": 3976,
+          "path": "env/d2/Lib/site-packages/psycopg/pq/__init__.py",
+          "sha256": "6d3f05b1b5a02896fb0a4fb690c8ae810928f459c355d70426ec1be7448f50e5"
+        },
+        {
+          "bytes": 3098,
+          "path": "env/d2/Lib/site-packages/psycopg/pq/_debug.py",
+          "sha256": "84c2ae1f125cf6bd6c0a30b168f2a5e5eddab65f1e7fa79d818d2490a98b63ff"
+        },
+        {
+          "bytes": 6004,
+          "path": "env/d2/Lib/site-packages/psycopg/pq/_enums.py",
+          "sha256": "fa1a16d893690911b3dfc89a2fd0f44eb740b541c869fb96170252b264722216"
+        },
+        {
+          "bytes": 22497,
+          "path": "env/d2/Lib/site-packages/psycopg/pq/_pq_ctypes.py",
+          "sha256": "4d69fb3e81431671a930e8193522b32c22fd8ea597da83961e577dbb7701f12f"
+        },
+        {
+          "bytes": 8095,
+          "path": "env/d2/Lib/site-packages/psycopg/pq/abc.py",
+          "sha256": "55d9619e21dbc7d550f352290326633c38a6cd278f5c68c35022a2f2e979939b"
+        },
+        {
+          "bytes": 6726,
+          "path": "env/d2/Lib/site-packages/psycopg/pq/misc.py",
+          "sha256": "7feab07068b7853ae6f7890bfd2100c598fc9e7e42edb2571d2c413339a805f0"
+        },
+        {
+          "bytes": 42415,
+          "path": "env/d2/Lib/site-packages/psycopg/pq/pq_ctypes.py",
+          "sha256": "c0698c4e9298fb8a5bc5eb340d6a061457d01fe657a63b1be4b67eb52de3ea72"
+        },
+        {
+          "bytes": 1159,
+          "path": "env/d2/Lib/site-packages/psycopg/raw_cursor.py",
+          "sha256": "b647435931002abf5374de517078483dd01d62c9e0b39a199a642dfb6850c264"
+        },
+        {
+          "bytes": 7959,
+          "path": "env/d2/Lib/site-packages/psycopg/rows.py",
+          "sha256": "335c03c4a58517c28cf5091e8e3ddafc97548418eebfeb959ab630e2f0465bdb"
+        },
+        {
+          "bytes": 19116,
+          "path": "env/d2/Lib/site-packages/psycopg/sql.py",
+          "sha256": "ce7b5378d4a767aa6a04d602cbe9a1b2f5f17ab2a9e775ede0cde094535a6fe8"
+        },
+        {
+          "bytes": 10060,
+          "path": "env/d2/Lib/site-packages/psycopg/transaction.py",
+          "sha256": "f89cce45506110593f930bc6d5111bced43b122b70266b6b4eb279bba014c8b4"
+        },
+        {
+          "bytes": 181,
+          "path": "env/d2/Lib/site-packages/psycopg/types/__init__.py",
+          "sha256": "24f02457811f917c1db2befafd4d43b10575f5cf1a40d481ea482e7786e15de3"
+        },
+        {
+          "bytes": 15230,
+          "path": "env/d2/Lib/site-packages/psycopg/types/array.py",
+          "sha256": "844d5a43312eb476040fa0e2447021b59d9a6011612a11d89f4277f4dba15648"
+        },
+        {
+          "bytes": 1163,
+          "path": "env/d2/Lib/site-packages/psycopg/types/bool.py",
+          "sha256": "d062501be0a6e4fe4d807f137cb363f67fdee5c930e365e7b110629d7d24e39c"
+        },
+        {
+          "bytes": 18316,
+          "path": "env/d2/Lib/site-packages/psycopg/types/composite.py",
+          "sha256": "30baa7be61267ef6999efb70bb33a894bfc3cc3b205225de7a95583a37d3a496"
+        },
+        {
+          "bytes": 25476,
+          "path": "env/d2/Lib/site-packages/psycopg/types/datetime.py",
+          "sha256": "3adf8bdb81c672a25f45b0827ed2f0ffd04bb07e243c7f7e98056b23887bd623"
+        },
+        {
+          "bytes": 7479,
+          "path": "env/d2/Lib/site-packages/psycopg/types/enum.py",
+          "sha256": "8886f50774cc27175ba6da9a46fcdbf764b9214e5247463c76f54e922c2ca2e4"
+        },
+        {
+          "bytes": 7076,
+          "path": "env/d2/Lib/site-packages/psycopg/types/hstore.py",
+          "sha256": "0ad1386aafc27396d5ce3411387ecd1d5e433b12bcf675d3559a253e646b2fb1"
+        },
+        {
+          "bytes": 9712,
+          "path": "env/d2/Lib/site-packages/psycopg/types/json.py",
+          "sha256": "a9fcd3e703c669d8361ab560f6aa4718798a600a972f8cad0f5f5973e967a7dc"
+        },
+        {
+          "bytes": 17862,
+          "path": "env/d2/Lib/site-packages/psycopg/types/multirange.py",
+          "sha256": "213ba8130ef6938a0cfb77efea627b4dddffdf29c5daeff2db5f516d3fc4859a"
+        },
+        {
+          "bytes": 6732,
+          "path": "env/d2/Lib/site-packages/psycopg/types/net.py",
+          "sha256": "875bc9f05a68e1e909a4c32288dca6d7a10c8949b2885b5a86ab1066e69945c3"
+        },
+        {
+          "bytes": 666,
+          "path": "env/d2/Lib/site-packages/psycopg/types/none.py",
+          "sha256": "832fce26a13562c949d91222c7412adf1d01f083dfa07f8671cdac40c20ed12c"
+        },
+        {
+          "bytes": 17320,
+          "path": "env/d2/Lib/site-packages/psycopg/types/numeric.py",
+          "sha256": "b79f750a10a34c5229b9562f570fb740a860f67a1f6ae82e8bb36fcdbb6151b2"
+        },
+        {
+          "bytes": 3273,
+          "path": "env/d2/Lib/site-packages/psycopg/types/numpy.py",
+          "sha256": "34f2d46c31723632af3533fa761a14bb5abcd2ddde41d1ebae77ad28083c95b8"
+        },
+        {
+          "bytes": 21447,
+          "path": "env/d2/Lib/site-packages/psycopg/types/range.py",
+          "sha256": "9f393c0e2e8b61340594134fa2cb6cad9707ecc5ab6440dd2379031b35e47bdd"
+        },
+        {
+          "bytes": 2594,
+          "path": "env/d2/Lib/site-packages/psycopg/types/shapely.py",
+          "sha256": "9efde4ecd69211befd6937417d788d55195bae0a65721ba1b2100bd270a59d29"
+        },
+        {
+          "bytes": 7547,
+          "path": "env/d2/Lib/site-packages/psycopg/types/string.py",
+          "sha256": "6dc91fd65d6abf45027e10c4b50392f1ee6c3a58059587bf1e7c6564d06545b9"
+        },
+        {
+          "bytes": 1589,
+          "path": "env/d2/Lib/site-packages/psycopg/types/uuid.py",
+          "sha256": "4c341a03c5b116f55244e20b9dcdd2135199f12a4b34293f3ecd6e0ddfdcb718"
+        },
+        {
+          "bytes": 232,
+          "path": "env/d2/Lib/site-packages/psycopg/version.py",
+          "sha256": "24b5a8a6b22c0b91d5725ca19fb2f355f56936d65853e5282d0c0018c1019587"
+        },
+        {
+          "bytes": 18643,
+          "path": "env/d2/Lib/site-packages/psycopg/waiting.py",
+          "sha256": "fba2719003f3871bf9587e8ad68b2cef2ecdc77e93323b0853507e081f385cbd"
+        }
+      ],
+      "imported_by_this_freeze": false,
+      "version": "3.3.6"
+    },
+    {
+      "distribution": "psycopg-binary",
+      "files": [
+        {
+          "bytes": 2777,
+          "path": "env/d2/Lib/site-packages/psycopg_binary-3.3.6.dist-info/METADATA",
+          "sha256": "f2c36698ee3d46dc3bdc90d87baa7001914abc3535b20bd6f260d4e422b88463"
+        },
+        {
+          "bytes": 101,
+          "path": "env/d2/Lib/site-packages/psycopg_binary-3.3.6.dist-info/WHEEL",
+          "sha256": "f767fbbf21c4fc6662c119c3d88d39bc24ff4b7f54be4472ba0b980c028e19bf"
+        },
+        {
+          "bytes": 7817,
+          "path": "env/d2/Lib/site-packages/psycopg_binary-3.3.6.dist-info/licenses/LICENSE.txt",
+          "sha256": "7d3a95e5e06978064ed3f8e2b7c8f845e7fd8a405294727cc708f94cb83b8059"
+        },
+        {
+          "bytes": 5364736,
+          "path": "env/d2/Lib/site-packages/psycopg_binary.libs/libcrypto-3-x64-be130c995d77647726840da339a25e7c.dll",
+          "sha256": "be130c995d77647726840da339a25e7ce1570004fc13646cbb80e7c7c8271df3"
+        },
+        {
+          "bytes": 334848,
+          "path": "env/d2/Lib/site-packages/psycopg_binary.libs/libpq-2832d2d0f1d965fed5f6607d1ec4d5e6.dll",
+          "sha256": "d7f14ef4e6b7281c799fa782252449c3998eb68f69de46d396db4b84841666be"
+        },
+        {
+          "bytes": 877056,
+          "path": "env/d2/Lib/site-packages/psycopg_binary.libs/libssl-3-x64-7a52a2d16f04909443b674186e53f119.dll",
+          "sha256": "68eff5149d35e69f6f666c2afebc04dc746c9d966346d833ad47b903368b41ee"
+        },
+        {
+          "bytes": 747,
+          "path": "env/d2/Lib/site-packages/psycopg_binary/__init__.py",
+          "sha256": "712ff217ff67595f391b6dd2a0e148c78a6e74f3e8f4a66116f873c0e49395b4"
+        },
+        {
+          "bytes": 585728,
+          "path": "env/d2/Lib/site-packages/psycopg_binary/_psycopg.cp312-win_amd64.pyd",
+          "sha256": "c2720de84fa4b91cdfdaadf021cfff5fecb5cd39e4f4168a26da888222c2cc56"
+        },
+        {
+          "bytes": 828,
+          "path": "env/d2/Lib/site-packages/psycopg_binary/_uuid.py",
+          "sha256": "2633b6ad77a795a71162e6142e1e9180710ff8cee04f7d905ace29cfe8e2493e"
+        },
+        {
+          "bytes": 238592,
+          "path": "env/d2/Lib/site-packages/psycopg_binary/pq.cp312-win_amd64.pyd",
+          "sha256": "a2013a7347ef363cb7423ee005b50ec0e459a24156458366e181700f7f26a98e"
+        },
+        {
+          "bytes": 258,
+          "path": "env/d2/Lib/site-packages/psycopg_binary/version.py",
+          "sha256": "36512bd262d81378f6237882ef16cdeb4802410ba635dcf87879e5011c14aa45"
+        }
+      ],
+      "imported_by_this_freeze": false,
+      "version": "3.3.6"
+    },
+    {
+      "distribution": "typing_extensions",
+      "files": [
+        {
+          "bytes": 3310,
+          "path": "env/d2/Lib/site-packages/typing_extensions-4.16.0.dist-info/METADATA",
+          "sha256": "b05084ca1d50879865178d9fff9fabeab61bdfb1f361bfbde95421ffc8f9be46"
+        },
+        {
+          "bytes": 82,
+          "path": "env/d2/Lib/site-packages/typing_extensions-4.16.0.dist-info/WHEEL",
+          "sha256": "1b68144734c4b66791f27add5d425f3620775585718a03d0f9b110ba3a4d88db"
+        },
+        {
+          "bytes": 13936,
+          "path": "env/d2/Lib/site-packages/typing_extensions-4.16.0.dist-info/licenses/LICENSE",
+          "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+        },
+        {
+          "bytes": 165012,
+          "path": "env/d2/Lib/site-packages/typing_extensions.py",
+          "sha256": "4040ca1a1ecbee00d1385c12a93084d1c5bd46f0b774f07e5ae7e91c4f55e696"
+        }
+      ],
+      "imported_by_this_freeze": false,
+      "version": "4.16.0"
+    }
+  ],
+  "python": {
+    "executable": "C:\\Users\\hegua\\Documents\\ChatGPT\\测试\\env\\d2\\Scripts\\python.exe",
+    "source_inspection_only": true,
+    "version": "3.12.3 (tags/v3.12.3:f6650f9, Apr  9 2024, 14:05:25) [MSC v.1938 64 bit (AMD64)]"
+  },
+  "runtime_importability_not_tested": true,
+  "schema": "offline-a1-host-dependency-identities/v2"
+}

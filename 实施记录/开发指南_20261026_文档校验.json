@@ -1,0 +1,94 @@
+{
+  "scope": "文档及文件保持性核对；不属于产品测试、目标执行、方法验收、AV或CAT",
+  "date": "2026-10-26",
+  "status": "passed",
+  "manual_lines": 60,
+  "changed_manual_rules": [
+    "1.1",
+    "1.2",
+    "3.1"
+  ],
+  "agents_safety_section_preserved": true,
+  "guide_file_count": 6,
+  "local_link_count": 147,
+  "external_links": "本次未逐一联网复验；上游来源在本会话已做只读评估，采用前仍需锁定提交",
+  "goal_codes": [
+    "G-PROFILE",
+    "G-PLAN",
+    "G-QUALITY",
+    "G-SECURITY",
+    "G-EXEC",
+    "G-EVIDENCE",
+    "G-RETEST",
+    "G-ADAPT"
+  ],
+  "protected_source": {
+    "count": 521,
+    "unchanged": true,
+    "changed": [],
+    "added": [],
+    "removed": []
+  },
+  "documents": [
+    {
+      "path": "AGENTS.md",
+      "lines": 16,
+      "sha256": "2e83842886518e2f39ec48ac515b63c846aa572679e6838ad824314a3e8da610"
+    },
+    {
+      "path": "DEVELOPMENT.md",
+      "lines": 60,
+      "sha256": "55a89a34546bb224ad433423130a46abb819f9911b55983eee15840796157382"
+    },
+    {
+      "path": "开发指南/01_产品目标与能力主线.md",
+      "lines": 174,
+      "sha256": "aba0deffc4d7b70c0ff7d31a2b28fbded76a9bd6951d56fefd9b9cbf51ec6f9d"
+    },
+    {
+      "path": "开发指南/02_单人开发与交付流程.md",
+      "lines": 182,
+      "sha256": "4082340d9cb3d744c7acff9ce677bc54370cb5d09cb5d052b065fceee6310688"
+    },
+    {
+      "path": "开发指南/03_开源技能选用与接入.md",
+      "lines": 206,
+      "sha256": "0a677759dc6a9d0e85f54b7a7eae57c6163e889f975eaca23c05f4e803f99e4c"
+    },
+    {
+      "path": "开发指南/04_轮次任务与验收模板.md",
+      "lines": 129,
+      "sha256": "954c2f95604ffee697664baa86df5ab6045690f2ee83c8b71b4d7aeb8c897e7e"
+    },
+    {
+      "path": "开发指南/05_状态决策与协作治理.md",
+      "lines": 120,
+      "sha256": "9bbf1c5232ff6d542cc3ee44bf5699c4684be108505a5509ed7c079d42e69917"
+    },
+    {
+      "path": "开发指南/README.md",
+      "lines": 66,
+      "sha256": "a503470cc3f79d912ca5e6db634f09fdb78cdf22cf0a39354c733926e51536f9"
+    },
+    {
+      "path": "规划/规划.md",
+      "lines": 253,
+      "sha256": "5039c3f013905236fd0b586ffcb79955dd8d1582b6105ac1fe4e11fecb255809"
+    },
+    {
+      "path": "规划/backlog.md",
+      "lines": 189,
+      "sha256": "c2dfd32be89352683a00ea2678a1178687baa74b8897848a2bd40625eb8d5370"
+    },
+    {
+      "path": "实施记录/开发指南_20261026_修订记录.md",
+      "lines": 47,
+      "sha256": "d6edded4b718c62dc806ed8f4297522dba749a3cf240a32eed77803a959ba94d"
+    }
+  ],
+  "errors": [],
+  "ai_document_review": {
+    "status": "no_blocking_document_issue_found",
+    "independent_human_review": false
+  }
+}

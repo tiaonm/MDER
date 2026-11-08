@@ -1,0 +1,2527 @@
+{
+  "kind": "AV01_approved_local_candidate",
+  "run_id": "20261022T072054Z-e477f9ac",
+  "started_at": "2026-10-22T07:20:54.499784+00:00",
+  "passed": true,
+  "profile": "av01-local-windows-v1",
+  "original_AV01_status": "waiting_environment_and_review",
+  "runtime_AVs_executed": 0,
+  "local_matrix_executed": true,
+  "attestations_issued": 0,
+  "evidence_directory": "C:\\Users\\hegua\\Documents\\ChatGPT\\测试\\开工包\\local-data\\av01\\20261022T072054Z-e477f9ac",
+  "checks": [
+    {
+      "check": "orchestrator_did_not_preregister_000",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_000",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:21:08.537923+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_001",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_001",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:21:10.205070+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_002",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_002",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:21:11.916613+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_003",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_003",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:21:13.583410+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_004",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_004",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:21:15.304385+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_005",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_005",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:21:16.998153+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_006",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_006",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:21:18.709614+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_007",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_007",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:21:20.306762+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_008",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_008",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:21:21.949505+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_009",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_009",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:21:23.593322+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_010",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_010",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:21:25.353224+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_011",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_011",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:21:27.109511+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_012",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_012",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:21:28.800006+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_013",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_013",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:21:30.405902+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_014",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_014",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:21:32.021680+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_015",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_015",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:21:33.581357+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_016",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_016",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:21:35.158170+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_017",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_017",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:21:36.857424+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_018",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_018",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:21:38.403588+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_019",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_019",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:21:39.961264+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_020",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_020",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:21:41.512038+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_021",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_021",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:21:43.190245+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_022",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_022",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:21:44.779870+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_023",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_023",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:21:46.370042+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_024",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_024",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:21:48.035153+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_025",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_025",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:21:49.697183+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_026",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_026",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:21:51.344901+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_027",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_027",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:21:53.096992+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_028",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_028",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:21:54.843717+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_029",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_029",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:21:56.809280+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_030",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_030",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:21:58.551479+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_031",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_031",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:00.194633+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_032",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_032",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:01.903740+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_033",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_033",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:03.548350+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_034",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_034",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:05.113661+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_035",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_035",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:06.761411+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_036",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_036",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:08.577349+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_037",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_037",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:10.219409+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_038",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_038",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:11.846954+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_039",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_039",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:13.454729+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_040",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_040",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:15.036263+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_041",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_041",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:16.554440+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_042",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_042",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:18.191388+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_043",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_043",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:19.746991+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_044",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_044",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:21.298526+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_045",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_045",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:22.842566+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_046",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_046",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:24.429739+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_047",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_047",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:25.995799+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_048",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_048",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:27.581132+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_049",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_049",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:29.145469+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_050",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_050",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:30.772042+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_051",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_051",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:32.359562+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_052",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_052",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:33.942576+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_053",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_053",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:35.550166+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_054",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_054",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:37.088874+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_055",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_055",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:38.775075+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_056",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_056",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:40.319733+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_057",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_057",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:41.919994+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_058",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_058",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:43.556069+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_059",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_059",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:45.218110+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_060",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_060",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:46.905142+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_061",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_061",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:48.635179+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_062",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_062",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:50.166604+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_063",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_063",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:51.784750+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_064",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_064",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:53.495096+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_065",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_065",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:55.204480+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_066",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_066",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:56.862742+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_067",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_067",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:22:58.539573+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_068",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_068",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:23:00.154715+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_069",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_069",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:23:01.827166+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_070",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_070",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:23:03.403350+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_071",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_071",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:23:05.154733+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_072",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_072",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:23:06.797691+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_073",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_073",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:23:08.595593+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_074",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_074",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:23:10.218526+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_075",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_075",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:23:11.971063+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_076",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_076",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:23:13.571471+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_077",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_077",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:23:15.134752+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_078",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_078",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:23:16.734002+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_079",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_079",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:23:18.294033+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_080",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_080",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:23:19.880196+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_081",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_081",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:23:21.613563+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_082",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_082",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:23:23.339910+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_083",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_083",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:23:24.971900+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_084",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_084",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:23:26.649573+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_085",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_085",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:23:28.234043+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_086",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_086",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:23:29.839727+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_087",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_087",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:23:31.436959+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_088",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_088",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:23:33.113831+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_089",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_089",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:23:34.736392+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_090",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_090",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:23:36.316300+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_091",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_091",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:23:37.955064+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_092",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_092",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:23:39.702768+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_093",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_093",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:23:41.314076+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_094",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_094",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:23:42.994031+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_095",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_095",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:23:44.672481+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_096",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_096",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:23:46.307501+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_097",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_097",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:23:47.924731+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_098",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_098",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:23:49.574628+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "orchestrator_did_not_preregister_099",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "lost_ack_after_create_before_handle_099",
+      "passed": true,
+      "observations": {
+        "status": 503,
+        "operation": [
+          {
+            "start_requested_at": "2026-10-22 15:23:51.277233+08:00",
+            "run_handle": null
+          }
+        ],
+        "resources": 1
+      }
+    },
+    {
+      "check": "unknown_retains_all_100_reservations",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "unknown_retains_all_100_start_messages",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "100_lost_ack_attempts_marked_execution_unknown",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "revoke_one_already_created_operation_before_recovery",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "base_1000_deliveries_original_handles",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "start_outbox_drained_after_receipts",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "retry_receipt_replays_000",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "new_attempt_new_operation_000",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "retry_did_not_preregister_000",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "retry_receipt_replays_001",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "new_attempt_new_operation_001",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "retry_did_not_preregister_001",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "retry_receipt_replays_002",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "new_attempt_new_operation_002",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "retry_did_not_preregister_002",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "retry_receipt_replays_003",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "new_attempt_new_operation_003",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "retry_did_not_preregister_003",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "retry_receipt_replays_004",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "new_attempt_new_operation_004",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "retry_did_not_preregister_004",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "retry_receipt_replays_005",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "new_attempt_new_operation_005",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "retry_did_not_preregister_005",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "retry_receipt_replays_006",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "new_attempt_new_operation_006",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "retry_did_not_preregister_006",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "retry_receipt_replays_007",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "new_attempt_new_operation_007",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "retry_did_not_preregister_007",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "retry_receipt_replays_008",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "new_attempt_new_operation_008",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "retry_did_not_preregister_008",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "retry_receipt_replays_009",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "new_attempt_new_operation_009",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "retry_did_not_preregister_009",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "110_operations_exactly_one_real_resource_each",
+      "passed": true,
+      "observations": {
+        "1c37e2f4-2e90-461b-8ca1-734f515ac21d": 1,
+        "65f46806-4f97-41b6-94f4-5358048751e7": 1,
+        "ed8caee9-3d1a-47a3-943c-b10956e5dfe1": 1,
+        "4dc6f972-3c40-4156-8cab-ef36727d878c": 1,
+        "3f172526-8af1-45b0-b166-555740a9f351": 1,
+        "50ab6952-645f-4596-b391-4bd5601b32ea": 1,
+        "9aad4321-19bb-478c-a6d8-c6bf9884ee00": 1,
+        "24134ed7-1688-44ea-80f4-cbe1b8974811": 1,
+        "0048a1a2-9f5a-493b-8c11-ab951edf092b": 1,
+        "3a3712b5-26f5-48b7-9315-850f26061fd0": 1,
+        "0ae75b02-facc-4af1-a537-e84dfcc02d2b": 1,
+        "6cddc972-ed0f-4ffb-b6be-3962bef5ff6c": 1,
+        "a636a523-1218-486a-b4ba-965773289e03": 1,
+        "da8f2b19-0931-4022-94dd-54abe47663a4": 1,
+        "1eb8e331-75e5-4c56-aa58-3e485fe44548": 1,
+        "95a1d543-cdaf-4c19-89c9-de4846a792e1": 1,
+        "dcbe9d9a-b79a-4c74-a335-8af76c7704fb": 1,
+        "7cfc3228-316a-4a32-ac97-6481496ca91c": 1,
+        "837455e8-5dfb-43d2-a0ce-1f77f773ed6c": 1,
+        "8eb235e0-a05f-45cd-a73e-b7390159d38d": 1,
+        "df84f79b-eb16-4f37-a4a7-d4cfd58432d1": 1,
+        "8c2e4c6d-e311-4d71-9e0c-297028b2190f": 1,
+        "f176933e-6078-432f-aebd-f65eadee97ff": 1,
+        "4f3bfab9-723e-4e09-b5b0-8bb401647af3": 1,
+        "628eb1de-ea9a-4893-afe8-fefb0210c011": 1,
+        "5b62f7c0-b05e-4a11-8ee6-cf614dc72963": 1,
+        "356d5b91-0e5c-4327-96ee-e39a735dec89": 1,
+        "378ba13b-bbd5-4d6f-ab0b-9efa7435fbd8": 1,
+        "e9c2f39e-6dd7-4f71-ade5-94da8d2fd149": 1,
+        "94c12654-8e59-4e02-b871-582bf5679911": 1,
+        "21cff971-bf0d-4cbd-bb59-d32f8f493f24": 1,
+        "ddef10a6-542b-4ce8-9e43-538711c90f63": 1,
+        "c93ed458-5798-4998-8e8e-9d0bd18c615f": 1,
+        "ef67ab60-b6bd-4a33-b192-8d9cf6fbbf3b": 1,
+        "f782aefc-e4ea-4f6a-a5ef-0257742989cc": 1,
+        "ffac53d0-59d0-4648-9a27-879ea209aa1f": 1,
+        "4e456026-79e8-4c09-a3bf-405c66dea825": 1,
+        "83cefbaa-a91f-4d78-99a9-72fc3555765c": 1,
+        "9ee560ef-4ae2-4d4e-8a78-c139beb8e673": 1,
+        "d156eb7c-e900-4922-b9a9-7b2a32fc0211": 1,
+        "47ec9d76-56d7-483d-97d9-4fab0dda082d": 1,
+        "c7be0719-230f-422f-8ced-dc86b329a546": 1,
+        "46aa4b88-588a-4e0b-a0c4-baf7acc27edc": 1,
+        "d531616d-f1a0-48c5-931f-53ab419f7dd0": 1,
+        "7949d673-31b1-4b07-a1b9-081663622aa5": 1,
+        "41fce524-8a98-4d66-91a1-3401e2f14491": 1,
+        "d2461d69-b16c-4e38-9748-7c3be26add78": 1,
+        "8289abfa-02b4-4817-8898-ca7270089a92": 1,
+        "3f863532-e5a3-4ce6-8a0b-61eb6f834e49": 1,
+        "ea958a53-c282-4dc8-858d-4601b68b021b": 1,
+        "f9a03bf7-8468-4aa9-929d-153e06bb6c03": 1,
+        "3b709477-01a3-4fff-a18b-0d72e64764b3": 1,
+        "31ed878b-3b0f-473e-a3b7-ea80a326516d": 1,
+        "15fede25-a747-4d10-806f-388f15f3229b": 1,
+        "adf9b63b-ffea-4aed-ab7f-58d08f896d5b": 1,
+        "b9ca87b7-bbfb-4ff3-84ed-ec721c5f11e3": 1,
+        "5c22045d-39e8-4c00-9e94-081c8ba93e4c": 1,
+        "a18452e0-4431-4e62-971b-e89468078cde": 1,
+        "e4652d89-b9e0-44e8-a7f1-5440775c3bb3": 1,
+        "43dbd9a8-5d01-4be0-8550-4f5ce6e2b23d": 1,
+        "70453c81-edc4-4b9f-b4bf-e1f4d608af87": 1,
+        "44e5d65e-f64b-48a7-8e5c-a1aa2c94f4bd": 1,
+        "82928884-8129-41e2-8a36-db457007a210": 1,
+        "c0286dd2-734e-4e16-9de5-b3e30c0c18cb": 1,
+        "b542f23b-d132-411c-a4c4-db8c2bc89034": 1,
+        "384f1de6-deae-4880-97e4-cf8d0b6429b2": 1,
+        "bc6e3715-9a32-48b2-8511-5f51484066d0": 1,
+        "693067f6-e076-4a4a-a790-60f77332fc3c": 1,
+        "b5a488f4-21d8-42a1-95c7-e660179a5d93": 1,
+        "e5c8d402-da22-4a38-86b0-6304bfd47082": 1,
+        "3965b350-5555-4f8d-a0af-aecfb3435de4": 1,
+        "801d96c0-e55c-4bfb-9e5a-aa4a5e5a148f": 1,
+        "d903a2d7-826c-4985-82b4-cca60c74f8cd": 1,
+        "6f7a562e-68a2-46bb-a3ec-7839785ec198": 1,
+        "e318dff2-fa2e-44db-bf88-2d6e955b77ab": 1,
+        "f2ecefee-691d-4a0f-bb26-b095375a4cc2": 1,
+        "79ba1262-9dfd-428d-8bd0-e95467fbc00c": 1,
+        "47502ea3-1ddd-4cfc-9579-755aa8bab433": 1,
+        "7a0fa099-5194-4c0e-a4c5-7e8f636b88e6": 1,
+        "9bd6df61-0e30-402d-adea-c0a6c6f7ca78": 1,
+        "d643c4bc-7da8-455e-9f83-1e39394c472c": 1,
+        "87aa2cd5-8858-455f-948a-d8d281fa7bbb": 1,
+        "8f6545d9-5405-47d2-9321-2c0385dbdff7": 1,
+        "3b13b0cc-ad02-4bd2-b56f-f56e0b06ce61": 1,
+        "1dee08b4-5447-4e69-9515-4da1fc514cad": 1,
+        "c43a5a51-a9a1-4f96-a850-1f06bef601c6": 1,
+        "adcf96ac-f803-4204-9b53-87e779c2b6a3": 1,
+        "5fafc4e0-c32c-435a-b0dc-659d88db8a25": 1,
+        "17a142f0-97bb-44de-b7f5-42bdb05059bb": 1,
+        "1a1ec1b0-9808-4493-b4ff-ba2e4d9d8989": 1,
+        "6cdad9a7-3ef7-42af-9ec6-6617c0400e7b": 1,
+        "55765b61-823b-47b4-8e51-93f82ca50de4": 1,
+        "822c5075-47c6-44db-9d49-67c8cfe0c506": 1,
+        "9ebe1761-b335-4543-ad0d-fcc31868709e": 1,
+        "1f684be5-70b8-45ee-bb7e-0be76f979baf": 1,
+        "20b41d78-7b3e-465e-96ca-ae6217803f8a": 1,
+        "def12f9c-5a70-43cf-87bf-6a4b31fca5e7": 1,
+        "01d87fea-4203-405e-a5fe-bcb6c791f2b4": 1,
+        "033df6fb-6275-44e6-9862-211de009f925": 1,
+        "30e5ae3c-b10e-458e-971b-20f1aae08b67": 1,
+        "a705a03f-259d-4757-815a-cad4acf88148": 1,
+        "f824c25c-6223-4b29-8628-9eeb6479f341": 1,
+        "fe8adec2-48ec-4c81-adda-994f4c7178de": 1,
+        "7e92f4a0-2f00-4c81-b592-1e1f9714f4bc": 1,
+        "ed2b9725-f695-4435-b376-689b0312354d": 1,
+        "c63f3f71-d2f6-4c14-9cec-d0fb46900c93": 1,
+        "f480f073-ad94-4438-b57c-240d062efde1": 1,
+        "13864f06-552a-42cd-9f3f-420830741807": 1,
+        "ce0a1760-c898-41f2-97aa-d8476e51e596": 1,
+        "21df1aa5-767a-4c0c-80ac-9076eccca0e6": 1
+      }
+    },
+    {
+      "check": "100_real_business_effects_no_retry_duplicates",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "10_new_attempts_observe_existing_effect_then_succeed",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "10_old_failures_preserved",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "usage_settled_once_per_resource",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "authorized_health_before_negative_cases",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "unregistered_valid_ca_certificate_denied",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "cross_scope_certificate_denied",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "wrong_service_cannot_register_operation",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "no_certificate_and_spoofed_headers_denied_at_tls",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "wrong_ca_client_certificate_denied_at_tls",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "negative_claim_committed_revoked",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "late_grant_revocation_denied_at_actual_start_boundary",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "revoked_claim_never_restarted",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "revoked_claim_is_retained",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "negative_claim_committed_lease",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "late_lease_revocation_denied_at_actual_start_boundary",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "negative_claim_committed_pointer",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "late_active_attempt_pointer_change_denied_at_actual_start_boundary",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "negative_claim_committed_budget",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "late_budget_reservation_expiry_denied_at_actual_start_boundary",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "negative_claim_committed_expiry",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "late_authoritative_grant_deadline_denied_at_actual_start_boundary",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "negative_claim_committed_token",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "valid_capability_positive_control",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "late_tampered_capability_signature_denied_at_actual_start_boundary",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "late_wrong_issuer_denied_at_actual_start_boundary",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "late_wrong_audience_denied_at_actual_start_boundary",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "late_wrong_holder_denied_at_actual_start_boundary",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "late_wrong_scope_denied_at_actual_start_boundary",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "late_expired_token_denied_at_actual_start_boundary",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "late_uncompiled_action_denied_at_actual_start_boundary",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "late_wrong_algorithm_denied_at_actual_start_boundary",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "forged_receipt_cannot_settle_budget",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "negative_claim_committed_mismatch",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "caller_changed_manifest_rejected",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "budget_exhaustion_denies_entire_admission",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "budget_denial_rolls_back_attempt_grant_lease_and_outbox",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "negative_claim_committed_epoch",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "late_stale_control_generation_denied_at_actual_start_boundary",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "negative_cases_created_no_extra_resource",
+      "passed": true,
+      "observations": null
+    },
+    {
+      "check": "authorized_health_after_negative_cases",
+      "passed": true,
+      "observations": null
+    }
+  ],
+  "limitations": [
+    "single Windows host; not six-instance Linux profile-v0 (30 vCPU/56 GiB)",
+    "fixed local filesystem counter only; no arbitrary user code or external target",
+    "independent formal review not yet provided",
+    "no AVR/CAT or production rollout",
+    "process-crash durability tested; Windows directory fsync/power-loss durability not certified"
+  ],
+  "local_parameters": {
+    "base_operations": 100,
+    "deliveries_per_base": 10,
+    "concurrent_senders": 10,
+    "approved_new_attempts": 10,
+    "grant_ttl_seconds": 600,
+    "lease_ttl_seconds": 3600
+  },
+  "base_deliveries": 1000,
+  "retry_deliveries": 20,
+  "real_resource_count": 110,
+  "real_business_effect_count": 100,
+  "base_original_handle_recoveries": 900,
+  "services_stopped": true,
+  "process_history": [
+    {
+      "event": "start",
+      "service": "gateway",
+      "pid": 10160,
+      "at": "2026-10-22T07:21:04.251144+00:00",
+      "database_env_present": true
+    },
+    {
+      "event": "start",
+      "service": "supervisor",
+      "pid": 28164,
+      "at": "2026-10-22T07:21:05.813503+00:00",
+      "database_env_present": false
+    },
+    {
+      "event": "crash",
+      "service": "gateway",
+      "pid": 10160,
+      "exit_code": 1,
+      "at": "2026-10-22T07:23:52.098529+00:00"
+    },
+    {
+      "event": "crash",
+      "service": "supervisor",
+      "pid": 28164,
+      "exit_code": 1,
+      "at": "2026-10-22T07:23:52.098529+00:00"
+    },
+    {
+      "event": "start",
+      "service": "gateway",
+      "pid": 35480,
+      "at": "2026-10-22T07:23:52.115848+00:00",
+      "database_env_present": true
+    },
+    {
+      "event": "start",
+      "service": "supervisor",
+      "pid": 18524,
+      "at": "2026-10-22T07:23:53.687851+00:00",
+      "database_env_present": false
+    },
+    {
+      "event": "stop",
+      "service": "gateway",
+      "pid": 35480,
+      "exit_code": 1,
+      "at": "2026-10-22T07:31:29.318511+00:00"
+    },
+    {
+      "event": "stop",
+      "service": "supervisor",
+      "pid": 18524,
+      "exit_code": 1,
+      "at": "2026-10-22T07:31:29.319512+00:00"
+    }
+  ],
+  "database_stopped": true,
+  "finished_at": "2026-10-22T07:31:29.591150+00:00",
+  "migrations": [
+    {
+      "file": "000_support_keys.sql",
+      "sha256": "562ac66adf59664ad6ca883be5f9a0043d2e6cebe47b99b3012cf511ef6565a1"
+    },
+    {
+      "file": "001_core_objects.sql",
+      "sha256": "6610ead2280a37ebbfe380d9ed346ccc4181a9c67353bb858090d9d7ff80ca76"
+    },
+    {
+      "file": "002_composite_references.sql",
+      "sha256": "520a6522135e57924904e124db9c039535a5e37d6c9a231a86ed489005da3117"
+    },
+    {
+      "file": "003_mutation_guards.sql",
+      "sha256": "f9c13cda7084472ec207b6ad95c5f027b960a059414b0e460d218530eb8607cb"
+    },
+    {
+      "file": "004_subject_registration.sql",
+      "sha256": "401a06cfa2edbcac28a7804a21e5bcdeec966ccb2678909169efdd553b85587e"
+    },
+    {
+      "file": "005_av01_durability.sql",
+      "sha256": "eea579f727e4fda4f7dce876d4bf9d7ea656f1990693591c62103187b909db26"
+    },
+    {
+      "file": "006_av01_runtime.sql",
+      "sha256": "2d239e30470044e46276d783070ce61eddfd80b046d0fda06fb34e5b9d0d62a6"
+    }
+  ],
+  "server_version": "PostgreSQL 16.15, compiled by Visual C++ build 1944, 64-bit"
+}

@@ -1,0 +1,6 @@
+{
+  "schema": "security-v2-dependency-lock/v1",
+  "offline_kit_baseline_sha256": "9a24ff4682510d0f8eff381cd6e5ca4c4628115de23e00aad4de5537f6523dde",
+  "python_executable_sha256": "ceabb31054d429f57cb3825775677eeaf0db35fdabbc5ff6aef661c037154b00",
+  "legacy_baseline_sha256": "c3ed5476e0b157f75808620e20b5e53b4de086944ceddc901d8a739b7e0e3182"
+}

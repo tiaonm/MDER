@@ -1,0 +1,682 @@
+{
+  "schema": "e0016-native-materials/1",
+  "author_owned": true,
+  "source_execution": false,
+  "native_executed": false,
+  "not_independent_holdout": true,
+  "case_isolation": "each_case_files_and_case_context_files_is_a_separate_job",
+  "groups": [
+    {
+      "name": "python",
+      "files": [
+        {
+          "path": "dispatch_fixed/pkg/dispatcher.py",
+          "language": "python",
+          "content": "import xml.etree.ElementTree as configParser\nfrom . import operations\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlparse, parse_qs\nclass ReviewLedger:\n    entries = []\n    for configrow in configParser.parse(\"settings/views.xml\").findall(\"attack\"):\n        selected = getattr(operations, configrow.findtext(\"class\"))()\n        entries.append(selected)\n    def execute(current, envelope):\n        for item in current.entries:\n            item.execute(envelope)\nclass PreviewHandler(BaseHTTPRequestHandler):\n    def do_GET(current):\n        parsed = urlparse(current.path)\n        current.params = parse_qs(parsed.query)\n        return ReviewLedger().execute(current)\nserver = HTTPServer((\"localhost\", 0), PreviewHandler)\n",
+          "bytes": 762,
+          "sha256": "2edbcb6ba803ff9c3becc22d1b7dab7f5ae0cf9051b0bf7ff8669338b3401b58"
+        },
+        {
+          "path": "dispatch_fixed/pkg/operations.py",
+          "language": "python",
+          "content": "class ReviewBase:\n    def execute(current, envelope):\n        return current.review(envelope)\n    def review(current, envelope):\n        return None\nclass LeafPreview(ReviewBase):\n    def review(current, envelope):\n        return open(\"catalogue.txt\")\nclass SummaryPreview(ReviewBase):\n    def review(current, envelope):\n        return open(\"summary.txt\")\n",
+          "bytes": 356,
+          "sha256": "04c178949430ef06ca35984724fdf13068af799338152a31ce8652de33ce4d62"
+        },
+        {
+          "path": "dispatch_positive/pkg/dispatcher.py",
+          "language": "python",
+          "content": "import xml.etree.ElementTree as configParser\nfrom . import operations\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlparse, parse_qs\nclass ReviewLedger:\n    entries = []\n    for configrow in configParser.parse(\"settings/views.xml\").findall(\"attack\"):\n        selected = getattr(operations, configrow.findtext(\"class\"))()\n        entries.append(selected)\n    def execute(current, envelope):\n        for item in current.entries:\n            item.execute(envelope)\nclass PreviewHandler(BaseHTTPRequestHandler):\n    def do_GET(current):\n        parsed = urlparse(current.path)\n        current.params = parse_qs(parsed.query)\n        return ReviewLedger().execute(current)\nserver = HTTPServer((\"localhost\", 0), PreviewHandler)\n",
+          "bytes": 762,
+          "sha256": "2edbcb6ba803ff9c3becc22d1b7dab7f5ae0cf9051b0bf7ff8669338b3401b58"
+        },
+        {
+          "path": "dispatch_positive/pkg/operations.py",
+          "language": "python",
+          "content": "class ReviewBase:\n    def execute(current, envelope):\n        return current.review(envelope)\n    def review(current, envelope):\n        return None\nclass LeafPreview(ReviewBase):\n    def review(current, envelope):\n        return open(envelope.params[\"leaf\"])\nclass SummaryPreview(ReviewBase):\n    def review(current, envelope):\n        return open(\"summary.txt\")\n",
+          "bytes": 364,
+          "sha256": "fcaee0c2638785d023dd02e9ef9558a95877fbf75553f2122ae6c6f5ad156e5a"
+        },
+        {
+          "path": "dispatch_registry_escape/pkg/dispatcher.py",
+          "language": "python",
+          "content": "import xml.etree.ElementTree as configParser\nfrom . import operations\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlparse, parse_qs\nclass ReviewLedger:\n    entries = []\n    for configrow in configParser.parse(\"settings/views.xml\").findall(\"attack\"):\n        selected = getattr(operations, configrow.findtext(\"class\"))()\n        entries.append(selected)\n    observe(entries)\n    def execute(current, envelope):\n        for item in current.entries:\n            item.execute(envelope)\nclass PreviewHandler(BaseHTTPRequestHandler):\n    def do_GET(current):\n        parsed = urlparse(current.path)\n        current.params = parse_qs(parsed.query)\n        return ReviewLedger().execute(current)\nserver = HTTPServer((\"localhost\", 0), PreviewHandler)\n",
+          "bytes": 783,
+          "sha256": "b02dcf2462a68c41c9989aad48123b603a09008bfc747675afd1eb789be994a5"
+        },
+        {
+          "path": "dispatch_registry_escape/pkg/operations.py",
+          "language": "python",
+          "content": "class ReviewBase:\n    def execute(current, envelope):\n        return current.review(envelope)\n    def review(current, envelope):\n        return None\nclass LeafPreview(ReviewBase):\n    def review(current, envelope):\n        return open(envelope.params[\"leaf\"])\nclass SummaryPreview(ReviewBase):\n    def review(current, envelope):\n        return open(\"summary.txt\")\n",
+          "bytes": 364,
+          "sha256": "fcaee0c2638785d023dd02e9ef9558a95877fbf75553f2122ae6c6f5ad156e5a"
+        },
+        {
+          "path": "dispatch_unknown_class/pkg/dispatcher.py",
+          "language": "python",
+          "content": "import xml.etree.ElementTree as configParser\nfrom . import operations\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlparse, parse_qs\nclass ReviewLedger:\n    entries = []\n    for configrow in configParser.parse(\"settings/views.xml\").findall(\"attack\"):\n        selected = getattr(operations, configrow.findtext(\"class\"))()\n        entries.append(selected)\n    def execute(current, envelope):\n        for item in current.entries:\n            item.execute(envelope)\nclass PreviewHandler(BaseHTTPRequestHandler):\n    def do_GET(current):\n        parsed = urlparse(current.path)\n        current.params = parse_qs(parsed.query)\n        return ReviewLedger().execute(current)\nserver = HTTPServer((\"localhost\", 0), PreviewHandler)\n",
+          "bytes": 762,
+          "sha256": "2edbcb6ba803ff9c3becc22d1b7dab7f5ae0cf9051b0bf7ff8669338b3401b58"
+        },
+        {
+          "path": "dispatch_unknown_class/pkg/operations.py",
+          "language": "python",
+          "content": "class ReviewBase:\n    def execute(current, envelope):\n        return current.review(envelope)\n    def review(current, envelope):\n        return None\nclass LeafPreview(ReviewBase):\n    def review(current, envelope):\n        return open(envelope.params[\"leaf\"])\nclass SummaryPreview(ReviewBase):\n    def review(current, envelope):\n        return open(\"summary.txt\")\n",
+          "bytes": 364,
+          "sha256": "fcaee0c2638785d023dd02e9ef9558a95877fbf75553f2122ae6c6f5ad156e5a"
+        },
+        {
+          "path": "http_plain_guard.py",
+          "language": "python",
+          "content": "\"\"\"原创身份负例：非请求类拥有相似名字/属性，不成为HTTP来源。\"\"\"\nfrom http.server import HTTPServer\nimport subprocess\n\n\nclass OrdinaryPanel:\n    def do_REVIEW(envelope):\n        return subprocess.check_output(\"printf %s \" + envelope.path, shell=True)\n\n\ndef configure(address):\n    return HTTPServer(address, OrdinaryPanel)\n",
+          "bytes": 348,
+          "sha256": "de41e800370434f51ce959a0c247b516402da0540b46cbe7271ec58b2462d685"
+        },
+        {
+          "path": "http_request_command.py",
+          "language": "python",
+          "content": "\"\"\"原创静态回归资料；由分析器读取，不启动HTTP服务器或执行命令。\"\"\"\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nimport subprocess\n\n\nclass ReviewEndpoint(BaseHTTPRequestHandler):\n    def do_REVIEW(envelope):\n        requested_text = envelope.path\n        command_text = \"printf %s \" + requested_text\n        return subprocess.check_output(command_text, shell=True)\n\n\ndef configure(address):\n    return HTTPServer(address, ReviewEndpoint)\n",
+          "bytes": 479,
+          "sha256": "d1a6402469dc4b59f4b0d0efee179e972e83354ddc67461c6e5b41bc022f4411"
+        },
+        {
+          "path": "http_shell_false.py",
+          "language": "python",
+          "content": "\"\"\"原创正常对照：同一HTTP来源不等于shell解释器文本。\"\"\"\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nimport subprocess\n\n\nclass ReviewEndpoint(BaseHTTPRequestHandler):\n    def do_REVIEW(envelope):\n        requested_text = envelope.path\n        return subprocess.check_output([\"review-display\", requested_text], shell=False)\n\n\ndef configure(address):\n    return HTTPServer(address, ReviewEndpoint)\n",
+          "bytes": 430,
+          "sha256": "17f99227d9ab17b7f7efb61a43d051ace431b54eef4355214c83f9180703e777"
+        },
+        {
+          "path": "http_static_database.py",
+          "language": "python",
+          "content": "\"\"\"原创跨实例字段回归：请求self.server到明确初始化的连接/游标。\"\"\"\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nimport sqlite3\n\n\nclass RecordsHost(HTTPServer):\n    def __init__(current, *args, **kwargs):\n        super().__init__(*args, **kwargs)\n        current.storage = sqlite3.connect(\":memory:\")\n\n\nclass RecordsEndpoint(BaseHTTPRequestHandler):\n    def do_REVIEW(envelope):\n        live_cursor = envelope.server.storage.cursor()\n        requested_text = envelope.path\n        query_text = \"SELECT title FROM records WHERE code = '\" + requested_text + \"'\"\n        return live_cursor.execute(query_text)\n\n\ndef configure(address):\n    return RecordsHost(address, RecordsEndpoint)\n",
+          "bytes": 719,
+          "sha256": "eeb748b1ebfbcab0ebae228e0feb54f6842a7e5af64ed763bc3608a1508c550a"
+        },
+        {
+          "path": "http_static_database_normal.py",
+          "language": "python",
+          "content": "\"\"\"原创正常对照：连接身份成立，SQL文本与请求参数严格分槽。\"\"\"\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nimport sqlite3\n\n\nclass RecordsHost(HTTPServer):\n    def __init__(current, *args, **kwargs):\n        super().__init__(*args, **kwargs)\n        current.storage = sqlite3.connect(\":memory:\")\n\n\nclass RecordsEndpoint(BaseHTTPRequestHandler):\n    def do_REVIEW(envelope):\n        live_cursor = envelope.server.storage.cursor()\n        requested_text = envelope.path\n        return live_cursor.execute(\"SELECT title FROM records WHERE code = ?\", [requested_text])\n\n\ndef configure(address):\n    return RecordsHost(address, RecordsEndpoint)\n",
+          "bytes": 679,
+          "sha256": "1726ac6602dcce043b6ebf55b772f9ab4aca089cd65ca43fc7fe404ecb33a10e"
+        },
+        {
+          "path": "http_unregistered_guard.py",
+          "language": "python",
+          "content": "\"\"\"原创未支持守门：没有服务器绑定，不能仅凭do_/path拼写赋请求身份。\"\"\"\nfrom http.server import BaseHTTPRequestHandler\nimport subprocess\n\n\nclass UnregisteredPanel(BaseHTTPRequestHandler):\n    def do_REVIEW(envelope):\n        return subprocess.check_output(\"printf %s \" + envelope.path, shell=True)\n",
+          "bytes": 325,
+          "sha256": "7b678a84dee45eaa3ee4c72f1a812eb6a20141087dbb082603e1f2c76e6d8216"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "dispatch_fixed/settings/views.xml",
+          "logical_path": "settings/views.xml",
+          "role": "xml_static_context",
+          "content": "<attacks>\n<attack><class>LeafPreview</class></attack>\n<attack><class>SummaryPreview</class></attack>\n</attacks>\n",
+          "bytes": 112,
+          "sha256": "32054e57e8fea69a67a475c80179db4306a7377d3b0183bae91c44d41aab2199"
+        },
+        {
+          "path": "dispatch_positive/settings/views.xml",
+          "logical_path": "settings/views.xml",
+          "role": "xml_static_context",
+          "content": "<attacks>\n<attack><class>LeafPreview</class></attack>\n<attack><class>SummaryPreview</class></attack>\n</attacks>\n",
+          "bytes": 112,
+          "sha256": "32054e57e8fea69a67a475c80179db4306a7377d3b0183bae91c44d41aab2199"
+        },
+        {
+          "path": "dispatch_registry_escape/settings/views.xml",
+          "logical_path": "settings/views.xml",
+          "role": "xml_static_context",
+          "content": "<attacks>\n<attack><class>LeafPreview</class></attack>\n<attack><class>SummaryPreview</class></attack>\n</attacks>\n",
+          "bytes": 112,
+          "sha256": "32054e57e8fea69a67a475c80179db4306a7377d3b0183bae91c44d41aab2199"
+        },
+        {
+          "path": "dispatch_unknown_class/settings/views.xml",
+          "logical_path": "settings/views.xml",
+          "role": "xml_static_context",
+          "content": "<attacks>\n<attack><class>LeafPreview</class></attack>\n<attack><class>MissingPreview</class></attack>\n</attacks>\n",
+          "bytes": 112,
+          "sha256": "6c96ac7e753be1af0869e739198acb0032ce5668a56f0447ad5aef33007ff073"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0016-python-http-command",
+          "path": "http_request_command.py",
+          "mechanism": "http_server_handler_self_to_command_shell_true",
+          "start_line": 10,
+          "end_line": 10,
+          "purpose": "positive",
+          "candidate_expected": true,
+          "rule_id": "native.command",
+          "case_files": [
+            "http_request_command.py"
+          ],
+          "case_context_files": []
+        },
+        {
+          "id": "e0016-python-shell-false",
+          "path": "http_shell_false.py",
+          "mechanism": "http_server_handler_shell_false_argument_list",
+          "start_line": 9,
+          "end_line": 9,
+          "purpose": "normal",
+          "candidate_expected": false,
+          "rule_id": "native.command",
+          "case_files": [
+            "http_shell_false.py"
+          ],
+          "case_context_files": []
+        },
+        {
+          "id": "e0016-python-http-unregistered",
+          "path": "http_unregistered_guard.py",
+          "mechanism": "http_handler_without_actual_server_registration",
+          "start_line": 8,
+          "end_line": 8,
+          "purpose": "unsupported_guard",
+          "candidate_expected": false,
+          "rule_id": "native.command",
+          "case_files": [
+            "http_unregistered_guard.py"
+          ],
+          "case_context_files": []
+        },
+        {
+          "id": "e0016-python-http-plain",
+          "path": "http_plain_guard.py",
+          "mechanism": "ordinary_class_similar_method_name_is_not_http_identity",
+          "start_line": 8,
+          "end_line": 8,
+          "purpose": "unsupported_guard",
+          "candidate_expected": false,
+          "rule_id": "native.command",
+          "case_files": [
+            "http_plain_guard.py"
+          ],
+          "case_context_files": []
+        },
+        {
+          "id": "e0016-python-http-db",
+          "path": "http_static_database.py",
+          "mechanism": "handler_server_static_constructor_database_field_cursor",
+          "start_line": 17,
+          "end_line": 17,
+          "purpose": "positive",
+          "candidate_expected": true,
+          "rule_id": "native.sql",
+          "case_files": [
+            "http_static_database.py"
+          ],
+          "case_context_files": []
+        },
+        {
+          "id": "e0016-python-http-db-normal",
+          "path": "http_static_database_normal.py",
+          "mechanism": "static_constructor_database_parameterized_query",
+          "start_line": 16,
+          "end_line": 16,
+          "purpose": "normal",
+          "candidate_expected": false,
+          "rule_id": "native.sql",
+          "case_files": [
+            "http_static_database_normal.py"
+          ],
+          "case_context_files": []
+        },
+        {
+          "id": "e0016-dispatch-positive",
+          "path": "dispatch_positive/pkg/operations.py",
+          "mechanism": "finite_xml_class_registry_http_derived_parameters_positive",
+          "start_line": 8,
+          "end_line": 8,
+          "purpose": "positive",
+          "candidate_expected": true,
+          "rule_id": "native.path",
+          "case_files": [
+            "dispatch_positive/pkg/operations.py",
+            "dispatch_positive/pkg/dispatcher.py"
+          ],
+          "case_context_files": [
+            "dispatch_positive/settings/views.xml"
+          ]
+        },
+        {
+          "id": "e0016-dispatch-fixed",
+          "path": "dispatch_fixed/pkg/operations.py",
+          "mechanism": "finite_xml_class_registry_http_derived_parameters_fixed",
+          "start_line": 8,
+          "end_line": 8,
+          "purpose": "normal",
+          "candidate_expected": false,
+          "rule_id": "native.path",
+          "case_files": [
+            "dispatch_fixed/pkg/operations.py",
+            "dispatch_fixed/pkg/dispatcher.py"
+          ],
+          "case_context_files": [
+            "dispatch_fixed/settings/views.xml"
+          ]
+        },
+        {
+          "id": "e0016-dispatch-unknown-class",
+          "path": "dispatch_unknown_class/pkg/operations.py",
+          "mechanism": "finite_xml_class_registry_http_derived_parameters_unknown_class",
+          "start_line": 8,
+          "end_line": 8,
+          "purpose": "unsupported_guard",
+          "candidate_expected": false,
+          "rule_id": "native.path",
+          "case_files": [
+            "dispatch_unknown_class/pkg/operations.py",
+            "dispatch_unknown_class/pkg/dispatcher.py"
+          ],
+          "case_context_files": [
+            "dispatch_unknown_class/settings/views.xml"
+          ]
+        },
+        {
+          "id": "e0016-dispatch-registry-escape",
+          "path": "dispatch_registry_escape/pkg/operations.py",
+          "mechanism": "finite_xml_class_registry_http_derived_parameters_registry_escape",
+          "start_line": 8,
+          "end_line": 8,
+          "purpose": "unsupported_guard",
+          "candidate_expected": false,
+          "rule_id": "native.path",
+          "case_files": [
+            "dispatch_registry_escape/pkg/operations.py",
+            "dispatch_registry_escape/pkg/dispatcher.py"
+          ],
+          "case_context_files": [
+            "dispatch_registry_escape/settings/views.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "javascript",
+      "files": [
+        {
+          "path": "capture_const_base/route.js",
+          "language": "javascript",
+          "content": "// 原创良性作者资料：只供静态分析，不启动Web或读取文件。\nconst web = require('express');\nconst directoryOps = require('node:path');\nconst storage = require('node:fs');\nconst baseRoot = directoryOps.join(__dirname, 'assets', 'records');\nconst ledger = web.Router();\nledger.get('/record-preview', (message, view) => {\n  const requestedName = message.query.asset || '';\n  const selectedPath = directoryOps.join(baseRoot, requestedName);\n  storage.readFile(selectedPath, (problem, bytes) => {\n    if (problem) return view.status(404).end();\n    return view.send(bytes);\n  });\n});\nmodule.exports = ledger;\n",
+          "bytes": 626,
+          "sha256": "bd9d908c4b08713fd6d5d6af8aa04bd7a1267949982523d4b6d7085f1203e35f"
+        },
+        {
+          "path": "capture_const_normal/route.js",
+          "language": "javascript",
+          "content": "// 固定目的近似正常例；查询展示名不参与文件路径。\nconst web = require('express');\nconst directoryOps = require('node:path');\nconst storage = require('node:fs');\nconst baseRoot = directoryOps.join(__dirname, 'assets', 'records');\nconst ledger = web.Router();\nledger.get('/record-preview', (message, view) => {\n  const displayName = message.query.asset || '';\n  const selectedPath = directoryOps.join(baseRoot, 'catalogue.txt');\n  storage.readFile(selectedPath, (problem, bytes) => {\n    if (problem) return view.status(404).end();\n    return view.send(bytes);\n  });\n});\nmodule.exports = ledger;\n",
+          "bytes": 617,
+          "sha256": "eae65c4bdf32946504954f8a85b69df86a5f084a36d00f6b5ec060948c0cff34"
+        },
+        {
+          "path": "capture_shadow_guard/route.js",
+          "language": "javascript",
+          "content": "// 局部同名路径对象不继承外部包模型，不因熟悉的成员名扩大身份。\nconst web = require('express');\nconst directoryOps = require('node:path');\nconst storage = require('node:fs');\nconst baseRoot = directoryOps.join(__dirname, 'assets', 'records');\nconst ledger = web.Router();\nledger.get('/record-preview', (message, view) => {\n  const directoryOps = message.locals;\n  const selectedPath = directoryOps.join(baseRoot, message.query.asset);\n  storage.readFile(selectedPath, (problem, bytes) => {\n    if (problem) return view.status(404).end();\n    return view.send(bytes);\n  });\n});\nmodule.exports = ledger;\n",
+          "bytes": 632,
+          "sha256": "20160bb74a7001474bbb5ba14b0c392a713a9622afa450d0bf9159f9693d4718"
+        },
+        {
+          "path": "value_concat/route.js",
+          "language": "javascript",
+          "content": "const mount = require(\"express\").Router();\nconst repository = require(\"./store\");\nasync function renderCard(requestPacket, replyPacket) {\n  {\n    let memberName = requestPacket.body.memberName;\n    let memberKey = requestPacket.body.memberKey;\n    console.log(memberName);\n    return await repository.lookup(memberName, memberKey);\n  }\n}\nmount.post(\"/ledger/view\", renderCard);\nmodule.exports = mount;\n",
+          "bytes": 402,
+          "sha256": "e3aaa9d5c140874048224c4742b8cd6e399b3ba7dd833c66856fd49442a50228"
+        },
+        {
+          "path": "value_concat/store.js",
+          "language": "javascript",
+          "content": "const PoolMaker = require(\"pg\").Pool;\nconst connectionPool = new PoolMaker({});\nfunction lookupCard(namePart, keyPart) {\n  console.log(\"lookup requested\");\n  const statementText = \"SELECT title FROM ledger WHERE label = '\" + namePart + \"' AND pin = '\" + keyPart + \"'\";\n  return connectionPool.query(statementText);\n}\nmodule.exports.lookup = lookupCard;\n",
+          "bytes": 353,
+          "sha256": "3f8f571831aacc6b26c79bdde132e2ce451bfac8282cdcab271a698ec267a880"
+        },
+        {
+          "path": "value_fetch/route.js",
+          "language": "javascript",
+          "content": "const mount = require(\"express\").Router();\nasync function retrieveDocument(requestPacket, replyPacket) {\n  {\n    const destination = requestPacket.body.destination;\n    console.log(destination);\n    return await fetch(destination, { headers: { Label: requestPacket.body.clientLabel }, signal: AbortSignal.timeout(1200) });\n  }\n}\nmount.post(\"/document/remote\", retrieveDocument);\nmodule.exports = mount;\n",
+          "bytes": 403,
+          "sha256": "2cae23681dd9a27de7798bf083ab63871ffc81e90040f4d0356ce82a91298fc8"
+        },
+        {
+          "path": "value_fetch_fixed/route.js",
+          "language": "javascript",
+          "content": "const mount = require(\"express\").Router();\nasync function retrieveDocument(requestPacket, replyPacket) {\n  {\n    const destination = \"https://documents.invalid/fixed\";\n    console.log(destination);\n    return await fetch(destination, { headers: { Label: requestPacket.body.clientLabel }, signal: AbortSignal.timeout(1200) });\n  }\n}\nmount.post(\"/document/remote\", retrieveDocument);\nmodule.exports = mount;\n",
+          "bytes": 406,
+          "sha256": "8f78fabc79571d7bf4aee5b13abafe1fff04d252a96f6b2113166621025b3290"
+        },
+        {
+          "path": "value_fetch_shadow/route.js",
+          "language": "javascript",
+          "content": "const mount = require(\"express\").Router();\nasync function retrieveDocument(requestPacket, replyPacket, fetch) {\n  {\n    const destination = requestPacket.body.destination;\n    console.log(destination);\n    return await fetch(destination, { headers: { Label: requestPacket.body.clientLabel }, signal: AbortSignal.timeout(1200) });\n  }\n}\nmount.post(\"/document/remote\", retrieveDocument);\nmodule.exports = mount;\n",
+          "bytes": 410,
+          "sha256": "7a9df182d963243f27d3915fa2d9130040b0950a78d8dc33665e86f660a4a568"
+        },
+        {
+          "path": "value_fixed/route.js",
+          "language": "javascript",
+          "content": "const mount = require(\"express\").Router();\nconst repository = require(\"./store\");\nasync function renderCard(requestPacket, replyPacket) {\n  {\n    let memberName = requestPacket.body.memberName;\n    let memberKey = requestPacket.body.memberKey;\n    console.log(memberName);\n    return await repository.lookup(memberName, memberKey);\n  }\n}\nmount.post(\"/ledger/view\", renderCard);\nmodule.exports = mount;\n",
+          "bytes": 402,
+          "sha256": "e3aaa9d5c140874048224c4742b8cd6e399b3ba7dd833c66856fd49442a50228"
+        },
+        {
+          "path": "value_fixed/store.js",
+          "language": "javascript",
+          "content": "const PoolMaker = require(\"pg\").Pool;\nconst connectionPool = new PoolMaker({});\nfunction lookupCard(namePart, keyPart) {\n  console.log(\"lookup requested\");\n  const statementText = \"SELECT title FROM ledger WHERE label = 'approved'\";\n  return connectionPool.query(statementText);\n}\nmodule.exports.lookup = lookupCard;\n",
+          "bytes": 317,
+          "sha256": "43a68b653b4f9e53abb9a83374dd733aa464b1d6316b4ea53f8cdc50b02a8ec9"
+        },
+        {
+          "path": "value_parameterized/route.js",
+          "language": "javascript",
+          "content": "const mount = require(\"express\").Router();\nconst repository = require(\"./store\");\nasync function renderCard(requestPacket, replyPacket) {\n  {\n    let memberName = requestPacket.body.memberName;\n    let memberKey = requestPacket.body.memberKey;\n    console.log(memberName);\n    return await repository.lookup(memberName, memberKey);\n  }\n}\nmount.post(\"/ledger/view\", renderCard);\nmodule.exports = mount;\n",
+          "bytes": 402,
+          "sha256": "e3aaa9d5c140874048224c4742b8cd6e399b3ba7dd833c66856fd49442a50228"
+        },
+        {
+          "path": "value_parameterized/store.js",
+          "language": "javascript",
+          "content": "const PoolMaker = require(\"pg\").Pool;\nconst connectionPool = new PoolMaker({});\nfunction lookupCard(namePart, keyPart) {\n  console.log(\"lookup requested\");\n  const statementText = \"SELECT title FROM ledger WHERE label = $1 AND pin = $2\";\n  return connectionPool.query(statementText, [namePart, keyPart]);\n}\nmodule.exports.lookup = lookupCard;\n",
+          "bytes": 343,
+          "sha256": "4667c75384c3d8b47905d15e6d369941389d440d4612fd326a8e457ec7618160"
+        },
+        {
+          "path": "value_path/route.js",
+          "language": "javascript",
+          "content": "const pathApi = require(\"path\");\nconst fileApi = require(\"fs\");\nconst mount = require(\"express\").Router();\nconst DOCUMENT_ROOT = pathApi.join(__dirname, \"documents\");\nfunction readDocument(requestPacket, replyPacket) {\n  {\n    const selectedName = requestPacket.query.document;\n    const selectedPath = pathApi.join(DOCUMENT_ROOT, selectedName);\n    return fileApi.readFile(selectedPath);\n  }\n}\nmount.get(\"/document/local\", readDocument);\nmodule.exports = mount;\n",
+          "bytes": 463,
+          "sha256": "0ca299e6a541abd4997c942132c7698a30063dc1daffcf6ebf9089c681970a3c"
+        },
+        {
+          "path": "value_path_fixed/route.js",
+          "language": "javascript",
+          "content": "const pathApi = require(\"path\");\nconst fileApi = require(\"fs\");\nconst mount = require(\"express\").Router();\nconst DOCUMENT_ROOT = pathApi.join(__dirname, \"documents\");\nfunction readDocument(requestPacket, replyPacket) {\n  {\n    const selectedName = \"approved.txt\";\n    const selectedPath = pathApi.join(DOCUMENT_ROOT, selectedName);\n    return fileApi.readFile(selectedPath);\n  }\n}\nmount.get(\"/document/local\", readDocument);\nmodule.exports = mount;\n",
+          "bytes": 449,
+          "sha256": "0e8591fe08dbdc73c6b04fb01e6526820954248b93c18180ce020b8e7996963a"
+        },
+        {
+          "path": "value_path_tdz/route.js",
+          "language": "javascript",
+          "content": "const pathApi = require(\"path\");\nconst fileApi = require(\"fs\");\nconst mount = require(\"express\").Router();\nconst DOCUMENT_ROOT = pathApi.join(__dirname, \"documents\");\nfunction readDocument(requestPacket, replyPacket) {\n  {\n    console.log(selectedName);\n    const selectedName = requestPacket.query.document;\n    const selectedPath = pathApi.join(DOCUMENT_ROOT, selectedName);\n    return fileApi.readFile(selectedPath);\n  }\n}\nmount.get(\"/document/local\", readDocument);\nmodule.exports = mount;\n",
+          "bytes": 494,
+          "sha256": "a8aef9bdfd15db02f4fe9f8feebaec0a8ccd2aa81d22b6324dcef6a50aef1522"
+        },
+        {
+          "path": "value_reassigned/route.js",
+          "language": "javascript",
+          "content": "const mount = require(\"express\").Router();\nconst repository = require(\"./store\");\nasync function renderCard(requestPacket, replyPacket) {\n  {\n    let memberName = requestPacket.body.memberName;\n    let memberKey = requestPacket.body.memberKey;\n    console.log(memberName);\n    memberName = \"approved-name\";\n    memberKey = \"approved-key\";\n    return await repository.lookup(memberName, memberKey);\n  }\n}\nmount.post(\"/ledger/view\", renderCard);\nmodule.exports = mount;\n",
+          "bytes": 468,
+          "sha256": "b040cd7b984f1aed52e62248d29eea2c9a84a0f69fda86a525d29881c95ba9ba"
+        },
+        {
+          "path": "value_reassigned/store.js",
+          "language": "javascript",
+          "content": "const PoolMaker = require(\"pg\").Pool;\nconst connectionPool = new PoolMaker({});\nfunction lookupCard(namePart, keyPart) {\n  console.log(\"lookup requested\");\n  const statementText = \"SELECT title FROM ledger WHERE label = '\" + namePart + \"' AND pin = '\" + keyPart + \"'\";\n  return connectionPool.query(statementText);\n}\nmodule.exports.lookup = lookupCard;\n",
+          "bytes": 353,
+          "sha256": "3f8f571831aacc6b26c79bdde132e2ce451bfac8282cdcab271a698ec267a880"
+        },
+        {
+          "path": "value_shadow/route.js",
+          "language": "javascript",
+          "content": "const mount = require(\"express\").Router();\nconst repository = require(\"./store\");\nasync function renderCard(requestPacket, replyPacket, repository) {\n  {\n    let memberName = requestPacket.body.memberName;\n    let memberKey = requestPacket.body.memberKey;\n    console.log(memberName);\n    return await repository.lookup(memberName, memberKey);\n  }\n}\nmount.post(\"/ledger/view\", renderCard);\nmodule.exports = mount;\n",
+          "bytes": 414,
+          "sha256": "aed476403e9ce5e35f22f365ed9695f72d06b89eb76577ce1e010bacc32c66d3"
+        },
+        {
+          "path": "value_shadow/store.js",
+          "language": "javascript",
+          "content": "const PoolMaker = require(\"pg\").Pool;\nconst connectionPool = new PoolMaker({});\nfunction lookupCard(namePart, keyPart) {\n  console.log(\"lookup requested\");\n  const statementText = \"SELECT title FROM ledger WHERE label = '\" + namePart + \"' AND pin = '\" + keyPart + \"'\";\n  return connectionPool.query(statementText);\n}\nmodule.exports.lookup = lookupCard;\n",
+          "bytes": 353,
+          "sha256": "3f8f571831aacc6b26c79bdde132e2ce451bfac8282cdcab271a698ec267a880"
+        },
+        {
+          "path": "value_template/route.js",
+          "language": "javascript",
+          "content": "const mount = require(\"express\").Router();\nconst repository = require(\"./store\");\nasync function renderCard(requestPacket, replyPacket) {\n  {\n    let memberName = requestPacket.body.memberName;\n    let memberKey = requestPacket.body.memberKey;\n    console.log(memberName);\n    return await repository.lookup(memberName, memberKey);\n  }\n}\nmount.post(\"/ledger/view\", renderCard);\nmodule.exports = mount;\n",
+          "bytes": 402,
+          "sha256": "e3aaa9d5c140874048224c4742b8cd6e399b3ba7dd833c66856fd49442a50228"
+        },
+        {
+          "path": "value_template/store.js",
+          "language": "javascript",
+          "content": "const PoolMaker = require(\"pg\").Pool;\nconst connectionPool = new PoolMaker({});\nfunction lookupCard(namePart, keyPart) {\n  console.log(\"lookup requested\");\n  const statementText = `SELECT title FROM ledger WHERE label = '${namePart}' AND pin = '${keyPart}'`;\n  return connectionPool.query(statementText);\n}\nmodule.exports.lookup = lookupCard;\n",
+          "bytes": 343,
+          "sha256": "46c5b9d72581d922645732b565a934f67dea7c9444e763f0b2086fe8d279fa5b"
+        }
+      ],
+      "context_files": [],
+      "cases": [
+        {
+          "id": "e0016-capture-const-path-input",
+          "path": "capture_const_base/route.js",
+          "mechanism": "stable_module_const_scalar_capture",
+          "start_line": 10,
+          "end_line": 10,
+          "purpose": "positive",
+          "candidate_expected": true,
+          "rule_id": "native.path",
+          "case_files": [
+            "capture_const_base/route.js"
+          ],
+          "case_context_files": []
+        },
+        {
+          "id": "e0016-capture-const-fixed-path",
+          "path": "capture_const_normal/route.js",
+          "mechanism": "stable_module_const_nearby_fixed_destination",
+          "start_line": 10,
+          "end_line": 10,
+          "purpose": "normal",
+          "candidate_expected": false,
+          "rule_id": "native.path",
+          "case_files": [
+            "capture_const_normal/route.js"
+          ],
+          "case_context_files": []
+        },
+        {
+          "id": "e0016-capture-shadowed-path-member",
+          "path": "capture_shadow_guard/route.js",
+          "mechanism": "captured_const_does_not_prove_shadowed_api",
+          "start_line": 10,
+          "end_line": 10,
+          "purpose": "unsupported_guard",
+          "candidate_expected": false,
+          "rule_id": "native.path",
+          "case_files": [
+            "capture_shadow_guard/route.js"
+          ],
+          "case_context_files": []
+        },
+        {
+          "id": "e0016-value-cross-file-concat",
+          "path": "value_concat/store.js",
+          "mechanism": "cross_file_two_arguments_block_owned_log_concat",
+          "start_line": 6,
+          "end_line": 6,
+          "purpose": "positive",
+          "candidate_expected": true,
+          "rule_id": "native.sql",
+          "case_files": [
+            "value_concat/store.js",
+            "value_concat/route.js"
+          ],
+          "case_context_files": [],
+          "requires_model_target": "pg.Pool.query"
+        },
+        {
+          "id": "e0016-value-cross-file-template",
+          "path": "value_template/store.js",
+          "mechanism": "cross_file_two_arguments_template",
+          "start_line": 6,
+          "end_line": 6,
+          "purpose": "positive",
+          "candidate_expected": true,
+          "rule_id": "native.sql",
+          "case_files": [
+            "value_template/store.js",
+            "value_template/route.js"
+          ],
+          "case_context_files": [],
+          "requires_model_target": "pg.Pool.query"
+        },
+        {
+          "id": "e0016-value-parameterized-query",
+          "path": "value_parameterized/store.js",
+          "mechanism": "query_text_values_separate",
+          "start_line": 6,
+          "end_line": 6,
+          "purpose": "normal",
+          "candidate_expected": false,
+          "rule_id": "native.sql",
+          "case_files": [
+            "value_parameterized/store.js",
+            "value_parameterized/route.js"
+          ],
+          "case_context_files": [],
+          "requires_model_target": "pg.Pool.query"
+        },
+        {
+          "id": "e0016-value-fixed-query",
+          "path": "value_fixed/store.js",
+          "mechanism": "fixed_query_unrelated_input",
+          "start_line": 6,
+          "end_line": 6,
+          "purpose": "normal",
+          "candidate_expected": false,
+          "rule_id": "native.sql",
+          "case_files": [
+            "value_fixed/store.js",
+            "value_fixed/route.js"
+          ],
+          "case_context_files": [],
+          "requires_model_target": "pg.Pool.query"
+        },
+        {
+          "id": "e0016-value-reassigned-arguments",
+          "path": "value_reassigned/store.js",
+          "mechanism": "latest_argument_reassignment",
+          "start_line": 6,
+          "end_line": 6,
+          "purpose": "normal",
+          "candidate_expected": false,
+          "rule_id": "native.sql",
+          "case_files": [
+            "value_reassigned/store.js",
+            "value_reassigned/route.js"
+          ],
+          "case_context_files": [],
+          "requires_model_target": "pg.Pool.query"
+        },
+        {
+          "id": "e0016-value-shadowed-module",
+          "path": "value_shadow/route.js",
+          "mechanism": "module_alias_parameter_shadow",
+          "start_line": 8,
+          "end_line": 8,
+          "purpose": "unsupported_guard",
+          "candidate_expected": false,
+          "rule_id": "native.sql",
+          "case_files": [
+            "value_shadow/store.js",
+            "value_shadow/route.js"
+          ],
+          "case_context_files": []
+        },
+        {
+          "id": "e0016-value-fetch-option-effect",
+          "path": "value_fetch/route.js",
+          "mechanism": "async_url_before_unknown_option_effect",
+          "start_line": 6,
+          "end_line": 6,
+          "purpose": "positive",
+          "candidate_expected": true,
+          "rule_id": "native.ssrf",
+          "case_files": [
+            "value_fetch/route.js"
+          ],
+          "case_context_files": [],
+          "requires_model_target": "builtin.fetch"
+        },
+        {
+          "id": "e0016-value-fixed-destination",
+          "path": "value_fetch_fixed/route.js",
+          "mechanism": "fixed_url_not_headers_or_signal",
+          "start_line": 6,
+          "end_line": 6,
+          "purpose": "normal",
+          "candidate_expected": false,
+          "rule_id": "native.ssrf",
+          "case_files": [
+            "value_fetch_fixed/route.js"
+          ],
+          "case_context_files": [],
+          "requires_model_target": "builtin.fetch"
+        },
+        {
+          "id": "e0016-value-shadowed-fetch",
+          "path": "value_fetch_shadow/route.js",
+          "mechanism": "builtin_fetch_parameter_shadow",
+          "start_line": 6,
+          "end_line": 6,
+          "purpose": "unsupported_guard",
+          "candidate_expected": false,
+          "rule_id": "native.ssrf",
+          "case_files": [
+            "value_fetch_shadow/route.js"
+          ],
+          "case_context_files": [],
+          "forbidden_model_target": "builtin.fetch"
+        },
+        {
+          "id": "e0016-value-closed-path-capture",
+          "path": "value_path/route.js",
+          "mechanism": "module_const_path_initializer_actual_evaluation",
+          "start_line": 9,
+          "end_line": 9,
+          "purpose": "positive",
+          "candidate_expected": true,
+          "rule_id": "native.path",
+          "case_files": [
+            "value_path/route.js"
+          ],
+          "case_context_files": [],
+          "requires_model_target": "fs.readFile"
+        },
+        {
+          "id": "e0016-value-fixed-captured-path",
+          "path": "value_path_fixed/route.js",
+          "mechanism": "fixed_name_still_evaluates_capture",
+          "start_line": 9,
+          "end_line": 9,
+          "purpose": "normal",
+          "candidate_expected": false,
+          "rule_id": "native.path",
+          "case_files": [
+            "value_path_fixed/route.js"
+          ],
+          "case_context_files": [],
+          "requires_model_target": "fs.readFile"
+        },
+        {
+          "id": "e0016-value-preceding-tdz",
+          "path": "value_path_tdz/route.js",
+          "mechanism": "preceding_tdz_stops_normal_sink",
+          "start_line": 10,
+          "end_line": 10,
+          "purpose": "unsupported_guard",
+          "candidate_expected": false,
+          "rule_id": "native.path",
+          "case_files": [
+            "value_path_tdz/route.js"
+          ],
+          "case_context_files": []
+        }
+      ]
+    }
+  ]
+}

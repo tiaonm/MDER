@@ -1,0 +1,12 @@
+{
+  "command": [
+    "C:\\Users\\hegua\\Documents\\ChatGPT\\测试\\env\\d2\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "-c",
+    "import sys,json\nfrom pathlib import Path\nsys.path.insert(0,'tests')\nfrom verification.e0013_pipeline.frozen_projection import CandidateProjection\np=CandidateProjection(Path.cwd()).install()\nimport unittest\nloader=unittest.TestLoader();new=loader.discover('tests/verification/e0013_pipeline',top_level_dir='tests')\nn=unittest.TextTestRunner(verbosity=2).run(new)\nold=unittest.TestSuite()\nfor name in ('e0012','e0011','e0010','e0008','e0007'):\n old.addTests(loader.discover('tests/verification/security_engine_v2/'+name,top_level_dir='tests'))\no=unittest.TextTestRunner(verbosity=2).run(old)\nreport={'parent_composition_sha256':'35aa80cce2cfcd6342af6cd51ae50a3772cf676ef4a017d28353b938c57fcabe','author_members':{k:{'path':v[0].as_posix(),'sha256':v[2]}for k,v in p.author_members.items()},'loaded':p.loaded,'new':{'run':n.testsRun,'failures':[(x.id(),y)for x,y in n.failures],'errors':[(x.id(),y)for x,y in n.errors]},'old':{'run':o.testsRun,'failures':[(x.id(),y)for x,y in o.failures],'errors':[(x.id(),y)for x,y in o.errors]},'host_python':sys.version,'native_runs':0,'source_lower_runs':0,'target_runs':0,'product_ai_calls':0}\nwith Path('实施记录/引擎窗口/E0013_通用流水线修订/准确源码轻量验证-03.json').open('x',encoding='utf-8')as f:json.dump(report,f,ensure_ascii=False,indent=2)\np.close();raise SystemExit(not(n.wasSuccessful()and o.wasSuccessful()))\n"
+  ],
+  "exit_code": 1,
+  "timeout_seconds": 30
+}

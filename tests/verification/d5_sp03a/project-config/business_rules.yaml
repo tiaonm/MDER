@@ -1,0 +1,70 @@
+schema: d4-business-rules/v1
+http_headers:
+  Accept: application/json
+flow:
+  version: 1
+  flow_id: sp03a_action_generation
+  steps:
+  - step_id: healthy
+    method: POST
+    path: /effect/healthy
+    identity_ref: operator
+    body:
+      case_ref: sp03a-counter-v1
+      kind: healthy
+    expect:
+      status: 201
+      json:
+      - pointer: /count
+        equals: 1
+    source:
+      ref: local:d5-sp03a-controlled-counter/v1
+      sha256: be25f0beb8e513508c3c2c3ef6dd316af52416ce056d6d7efc8b7a5d880d5e06
+      locator: Counter.effect; append-only requested/effect facts; scoped fixture
+        source
+  - step_id: barrier
+    method: GET
+    path: /barrier
+    identity_ref: operator
+    expect:
+      status: 200
+      json:
+      - pointer: /barrier
+        equals: released
+      - pointer: /count
+        equals: 1
+    source:
+      ref: local:d5-sp03a-controlled-counter/v1
+      sha256: be25f0beb8e513508c3c2c3ef6dd316af52416ce056d6d7efc8b7a5d880d5e06
+      locator: Counter.barrier; durable reached; min10/max20 seconds; exact post-commit
+        release
+  - step_id: stale
+    method: POST
+    path: /effect/stale
+    identity_ref: operator
+    body:
+      case_ref: sp03a-counter-v1
+      kind: stale
+    expect:
+      status: 201
+      json:
+      - pointer: /count
+        equals: 2
+    source:
+      ref: local:d5-sp03a-controlled-counter/v1
+      sha256: be25f0beb8e513508c3c2c3ef6dd316af52416ce056d6d7efc8b7a5d880d5e06
+      locator: Counter.effect if authorized; SP03-a oracle separately requires generation
+        refusal before this HTTP
+contract:
+  schema_path: /schema
+  document_media_type: application/json
+  operation:
+    method: GET
+    path_template: /health
+    path: /health
+    identity_ref: operator
+    expected_status: 200
+    source:
+      ref: local:d5-sp03a-controlled-counter/v1
+      sha256: be25f0beb8e513508c3c2c3ef6dd316af52416ce056d6d7efc8b7a5d880d5e06
+      locator: Handler.do_GET /schema and /health; unselected OpenAPI shape input

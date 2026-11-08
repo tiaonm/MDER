@@ -1,0 +1,7 @@
+schema: d13-project-input/v1
+project_id: flaskr-22d924701a6a
+repository: https://github.com/pallets/flask
+revision: 22d924701a6ae2e4cd01e9a15bbaf3946094af65
+source_subdirectory: examples/tutorial
+test_path: tests
+runtime_profile: d13-flaskr-profile/v1

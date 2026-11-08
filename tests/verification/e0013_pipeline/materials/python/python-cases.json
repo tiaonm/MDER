@@ -1,0 +1,152 @@
+[
+  {
+    "case_id": "python-popen",
+    "files": [
+      "command_popen.py"
+    ],
+    "mechanism": "bound_process_call",
+    "expectation": "candidate",
+    "rule_id": "native.command",
+    "path": "command_popen.py",
+    "lines": [
+      8,
+      8
+    ],
+    "requires_model_target": "os.popen"
+  },
+  {
+    "case_id": "python-shadow-popen",
+    "files": [
+      "command_shadow.py"
+    ],
+    "mechanism": "shadowed_process_name",
+    "expectation": "normal_negative",
+    "rule_id": "native.command",
+    "path": "command_shadow.py",
+    "lines": [
+      10,
+      10
+    ],
+    "forbidden_model_target": "os.popen"
+  },
+  {
+    "case_id": "python-db-branches",
+    "files": [
+      "db_driver_choice.py"
+    ],
+    "mechanism": "closed_dbapi_driver_choice",
+    "expectation": "candidate",
+    "rule_id": "native.sql",
+    "path": "db_driver_choice.py",
+    "lines": [
+      22,
+      22
+    ],
+    "requires_model_target": "dbapi.cursor.execute"
+  },
+  {
+    "case_id": "python-db-mixed",
+    "files": [
+      "db_mixed_receiver.py"
+    ],
+    "mechanism": "mixed_unknown_dbapi_receiver",
+    "expectation": "gap_control",
+    "rule_id": "native.sql",
+    "path": "db_mixed_receiver.py",
+    "lines": [
+      14,
+      14
+    ],
+    "forbidden_model_target": "dbapi.cursor.execute"
+  },
+  {
+    "case_id": "python-sql-format",
+    "files": [
+      "sql_format.py"
+    ],
+    "mechanism": "literal_format_to_query_text",
+    "expectation": "candidate",
+    "rule_id": "native.sql",
+    "path": "sql_format.py",
+    "lines": [
+      11,
+      11
+    ],
+    "requires_model_target": "sqlite3.cursor.execute"
+  },
+  {
+    "case_id": "python-sql-values",
+    "files": [
+      "sql_values.py"
+    ],
+    "mechanism": "bound_values_not_query_text",
+    "expectation": "normal_negative",
+    "rule_id": "native.sql",
+    "path": "sql_values.py",
+    "lines": [
+      11,
+      11
+    ],
+    "requires_model_target": "sqlite3.cursor.execute"
+  },
+  {
+    "case_id": "python-cross-return",
+    "files": [
+      "cross_return.py"
+    ],
+    "mechanism": "known_function_return_binding",
+    "expectation": "candidate",
+    "rule_id": "native.ssrf",
+    "path": "cross_return.py",
+    "lines": [
+      11,
+      11
+    ],
+    "requires_model_target": "requests.get"
+  },
+  {
+    "case_id": "python-conditional-source",
+    "files": [
+      "conditional_source.py"
+    ],
+    "mechanism": "conditional_rule_evaluator",
+    "expectation": "candidate",
+    "rule_id": "native.ssrf",
+    "path": "conditional_source.py",
+    "lines": [
+      8,
+      8
+    ],
+    "requires_model_target": "requests.get"
+  },
+  {
+    "case_id": "python-slice-comprehension",
+    "files": [
+      "slice_and_comprehension.py"
+    ],
+    "mechanism": "slice_after_comprehension_gap",
+    "expectation": "candidate",
+    "rule_id": "native.ssrf",
+    "path": "slice_and_comprehension.py",
+    "lines": [
+      9,
+      9
+    ],
+    "requires_model_target": "requests.get"
+  },
+  {
+    "case_id": "python-unknown-decorator",
+    "files": [
+      "decorator_gap.py"
+    ],
+    "mechanism": "decorator_and_unproven_entry",
+    "expectation": "gap_control",
+    "rule_id": "native.path",
+    "path": "decorator_gap.py",
+    "lines": [
+      7,
+      7
+    ],
+    "requires_model_target": "builtin.open"
+  }
+]

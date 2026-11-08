@@ -1,0 +1,124 @@
+{
+  "schema": "stage8-preparation-plan/v1",
+  "document_id": "D30-stage8A-20261030",
+  "status": "design_only",
+  "execution_enabled": false,
+  "product_registration": false,
+  "assistant_downloaded_or_locally_verified": false,
+  "metadata_read_date": "2026-10-30",
+  "scope": "准备固定制品；不启动、安装、部署或对目标执行检查",
+  "target": {
+    "name": "OWASP Juice Shop",
+    "version": "20.3.0",
+    "git_commit": "f189f521266f42c6bd05884468292000cee852ed",
+    "artifact_platform": "linux-x64",
+    "artifact_node_abi_family": "22",
+    "future_capture_origin": "http://127.0.0.1:13080",
+    "deployment_status": "not_observed",
+    "deployed_by_this_task": false
+  },
+  "proposed_method": {
+    "id": "http-passive-evidence",
+    "version": "0.1.0-design",
+    "input": "用户提供且先脱敏的HAR 1.2响应材料",
+    "target_requests_by_analysis_worker": 0,
+    "zap_mode": "safe",
+    "har_send_requests": false,
+    "alert_refs_allowlist": [
+      "10021",
+      "10038-1",
+      "10010"
+    ],
+    "registered": false,
+    "implemented": false,
+    "accepted": false
+  },
+  "artifacts": [
+    {
+      "id": "zap-core",
+      "version": "2.17.0",
+      "status": "release",
+      "filename": "ZAP_2.17.0_Core.zip",
+      "url": "https://github.com/zaproxy/zaproxy/releases/download/v2.17.0/ZAP_2.17.0_Core.zip",
+      "sha256": "0cb73b7f72d12c263fb61de304edb82a455d7aa4e1813c216c061765c306f5b7",
+      "metadata_source": "https://github.com/zaproxy/zaproxy/releases/tag/v2.17.0"
+    },
+    {
+      "id": "commonlib",
+      "version": "1.44.0",
+      "status": "release",
+      "filename": "commonlib-release-1.44.0.zap",
+      "url": "https://github.com/zaproxy/zap-extensions/releases/download/commonlib-v1.44.0/commonlib-release-1.44.0.zap",
+      "sha256": "6450205e07248c20e9c8de185268cf1cd571f3cec7f7c0e5d10178b2126834f9",
+      "metadata_source": "https://raw.githubusercontent.com/zaproxy/zap-admin/master/ZapVersions-2.17.xml"
+    },
+    {
+      "id": "network",
+      "version": "0.32.0",
+      "status": "beta",
+      "filename": "network-beta-0.32.0.zap",
+      "url": "https://github.com/zaproxy/zap-extensions/releases/download/network-v0.32.0/network-beta-0.32.0.zap",
+      "sha256": "443e84a0f74023356e179d75e1c8073809758ed4e14c8625911cc52f779538ef",
+      "metadata_source": "https://raw.githubusercontent.com/zaproxy/zap-admin/master/ZapVersions-2.17.xml"
+    },
+    {
+      "id": "pscan",
+      "version": "0.6.0",
+      "status": "alpha",
+      "filename": "pscan-alpha-0.6.0.zap",
+      "url": "https://github.com/zaproxy/zap-extensions/releases/download/pscan-v0.6.0/pscan-alpha-0.6.0.zap",
+      "sha256": "269ff66f0d8a8012f156e90e13238606a8d503b99521170649b62c9aa7295927",
+      "metadata_source": "https://raw.githubusercontent.com/zaproxy/zap-admin/master/ZapVersions-2.17.xml"
+    },
+    {
+      "id": "pscanrules",
+      "version": "77",
+      "status": "release",
+      "filename": "pscanrules-release-77.zap",
+      "url": "https://github.com/zaproxy/zap-extensions/releases/download/pscanrules-v77/pscanrules-release-77.zap",
+      "sha256": "d10b7efa8dd11c94d695cf61fc8658ba71c15d2c660d27e12063d53bd5f81352",
+      "metadata_source": "https://raw.githubusercontent.com/zaproxy/zap-admin/master/ZapVersions-2.17.xml"
+    },
+    {
+      "id": "exim",
+      "version": "0.22.0",
+      "status": "beta",
+      "filename": "exim-beta-0.22.0.zap",
+      "url": "https://github.com/zaproxy/zap-extensions/releases/download/exim-v0.22.0/exim-beta-0.22.0.zap",
+      "sha256": "80ce526c6366f053c5428f663cfc6abdab313616475cdcf0b296e33fdb146f57",
+      "metadata_source": "https://raw.githubusercontent.com/zaproxy/zap-admin/master/ZapVersions-2.17.xml"
+    },
+    {
+      "id": "juice-shop",
+      "version": "20.3.0",
+      "status": "release",
+      "filename": "juice-shop-20.3.0_node22_linux_x64.tgz",
+      "url": "https://github.com/juice-shop/juice-shop/releases/download/v20.3.0/juice-shop-20.3.0_node22_linux_x64.tgz",
+      "sha256": "6148dcce8fe7d990a86bf8457a0e9a07821c127d498c76da1a3bc7dba12a77e5",
+      "metadata_source": "https://github.com/juice-shop/juice-shop/releases/expanded_assets/v20.3.0"
+    },
+    {
+      "id": "temurin-jre",
+      "version": "21.0.13+9",
+      "status": "release",
+      "filename": "OpenJDK21U-jre_x64_linux_hotspot_21.0.13_9.tar.gz",
+      "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jre_x64_linux_hotspot_21.0.13_9.tar.gz",
+      "sha256": "a535a1df9c6284d9618872984e026ae0352d1f7e9e0605425c0e6114f47351dd",
+      "metadata_source": "https://github.com/adoptium/temurin21-binaries/releases/expanded_assets/jdk-21.0.13%2B9"
+    }
+  ],
+  "unresolved_before_execution": [
+    "Node.js 22的确切补丁版、官方制品摘要与支持状态尚未冻结；node22制品名不是Node可执行文件的精确身份",
+    "Linux glibc x64基础镜像digest、构建配方、最终工具/目标镜像digest、SBOM及许可证清单尚未冻结",
+    "ZAP与五个扩展包的实际兼容性、有效规则配置和零目标请求隔离尚未实现或验收",
+    "HAR输入/证据schema、runner/适配器、保密门与停止/重启责任尚未实现或验收",
+    "正常消息采集方式、目标绑定与当前批次执行授权尚未具备"
+  ],
+  "limitations": [
+    "官方元数据摘要不等于本机文件已下载或校验",
+    "本文件不是平台引擎登记、运行profile或正式证据schema",
+    "不使用latest、stable、主版本标签或市场自动更新替代精确版本",
+    "本阶段不关闭任何旧结果、漏项或覆盖缺口"
+  ]
+}
+

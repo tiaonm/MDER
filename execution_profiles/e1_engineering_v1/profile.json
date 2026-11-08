@@ -1,0 +1,67 @@
+{
+  "schema": "e1-engineering-profile/1",
+  "version": "0.1.0-rc1",
+  "d59_sha256": "432b459ea21279d937c9d914f4476fb56ace1be3bb2e41124ff831e91c717b70",
+  "host": {
+    "os": "Windows",
+    "python": [3, 12, 3],
+    "backend": "existing_local_Docker_Desktop_WSL2",
+    "required_running_distribution": "docker-desktop",
+    "minimum_windows_available_ram": 4294967296,
+    "minimum_linux_mem_available": 2147483648,
+    "evidence_free_bytes": 2147483648,
+    "docker_volume_free_bytes": 2147483648,
+    "same_volume_free_bytes": 4294967296
+  },
+  "worker": {
+    "python": [3, 12, 16],
+    "architecture": "amd64",
+    "os": "linux",
+    "uid": 65532,
+    "gid": 65532,
+    "memory_bytes": 1073741824,
+    "memory_swap_bytes": 1073741824,
+    "cpu_nanos": 2000000000,
+    "pids": 64,
+    "scratch_bytes": 134217728,
+    "network": "none",
+    "read_only_root": true,
+    "cap_drop": ["ALL"],
+    "no_new_privileges": true,
+    "published_ports": [],
+    "extra_mounts": []
+  },
+  "limits": {
+    "stdout_bytes": 8388608,
+    "stderr_bytes": 1048576,
+    "record_bytes": 65536,
+    "evidence_bytes": 536870912,
+    "evidence_members": 4096,
+    "materialized_directory_bytes": 2147483648,
+    "image_archive_bytes": 1073741824,
+    "accepted_compressed_input_payload_bytes": 134217728,
+    "method_seconds": 5,
+    "nonmethod_seconds": 15,
+    "soft_stop_seconds": 2,
+    "hard_stop_seconds": 5,
+    "exit_observation_seconds": 10,
+    "automatic_retries": 0
+  },
+  "phase_limits": {
+    "Materialize": {"docker_calls": 24, "wall_seconds": 1200},
+    "Public100": {"docker_calls": 12, "wall_seconds": 300},
+    "Engine80": {"docker_calls": 12, "wall_seconds": 1200},
+    "harness8": {"methods": 8, "wall_seconds": 60},
+    "abi": {"methods": 0, "wall_seconds": 30}
+  },
+  "roots": {
+    "runtime": "runtime/e1_acceptance_v1",
+    "approval": "runtime/e1_acceptance_v1/approvals",
+    "worker_project": "/opt/project",
+    "worker_vendor": "/opt/vendor",
+    "worker_output": "/evidence"
+  },
+  "base_image": "python@sha256:623674a14ef93d052bb9b0de4dbf5f28eb578a35263838941cc8aa43213c1487",
+  "target_startup_or_platform_activation": false,
+  "distribution_or_production_approval": false
+}

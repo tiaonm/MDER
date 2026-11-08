@@ -1,0 +1,8 @@
+ARG PREPARED_IMAGE
+FROM ${PREPARED_IMAGE}
+COPY --chown=65532:65532 source/ /work/
+COPY container_entry.py /opt/d13_entry.py
+WORKDIR /work
+ENV PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
+USER 65532:65532
+ENTRYPOINT ["python", "-I", "-B", "/opt/d13_entry.py"]

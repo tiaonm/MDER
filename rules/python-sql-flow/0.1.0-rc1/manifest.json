@@ -1,0 +1,166 @@
+{
+  "base_pack": {
+    "id": "security-baseline/0.1.0",
+    "manifest_sha256": "0f387cd11f7685e410e864254b2fe84713c30e24a09e467248cb1fbf463a544e",
+    "rules_sha256": "da4b3497901ec4e90f8495b1b974a45d74dcc4e3b7f2d9eebe30f2d1d6e03578"
+  },
+  "default": false,
+  "engine": "semgrep-ce",
+  "engine_version": "1.179.0",
+  "files": [
+    {
+      "bytes": 9458,
+      "path": "baseline.json",
+      "sha256": "da4b3497901ec4e90f8495b1b974a45d74dcc4e3b7f2d9eebe30f2d1d6e03578"
+    },
+    {
+      "bytes": 11130,
+      "path": "rules.json",
+      "sha256": "df14e1a8b65438f37f9321126b02cdbf593b5cb4a83d6e86748df4ccc8368623"
+    }
+  ],
+  "id": "python-sql-flow/0.1.0-rc1",
+  "languages": [
+    "python",
+    "javascript"
+  ],
+  "license": "Apache-2.0 new rules; GPL-3.0 OWASP references; PSF-2.0 CPython reference",
+  "limitations": [
+    "只新增Python SQL模型；JS仍为原4规则，不是新JS能力。",
+    "规则摘要只证明字节身份，不证明语法有效、命中或准确率。"
+  ],
+  "new_languages": [
+    "python"
+  ],
+  "new_rule_ids": [
+    "PY.SQL.REQUEST-TO-EXEC-002",
+    "PY.SQL.MODELED-FLOW-003"
+  ],
+  "origin": "project-authored two rules; byte-identical legacy baseline bundled for regression; no upstream rules copied",
+  "reference_files": [
+    {
+      "bytes": 11358,
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "bytes": 357,
+      "path": "NOTICE",
+      "sha256": "05320454c5d5a5e744123c3359ce7c6d448c764b8daa73e0c19642cf7a9df9a4"
+    },
+    {
+      "bytes": 2100,
+      "path": "model-contract.json",
+      "sha256": "4f0e89886f961574b0e8e80e3df8536698bd756c761448e0f9d60ee46ebeef6f"
+    },
+    {
+      "bytes": 35149,
+      "path": "references/OWASP-LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "bytes": 13936,
+      "path": "references/CPYTHON-LICENSE",
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+    },
+    {
+      "bytes": 423,
+      "path": "references/separate_request.py",
+      "sha256": "89db71030f136a205b52ea1aecec7ffb596efca2721ef91522eea4b2075814a4"
+    },
+    {
+      "bytes": 1826,
+      "path": "references/db_sqlite.py",
+      "sha256": "24f852d86bce0ccb0752202ee7736e0c60ad21b637ac5032e001cf888f9d6283"
+    },
+    {
+      "bytes": 53789,
+      "path": "references/configparser.py",
+      "sha256": "8d822edd41d1085e0c697f1926f3f98e5c7889b4072361ae88726464b37f6460"
+    }
+  ],
+  "rules": [
+    {
+      "cwe": "CWE-89",
+      "id": "PY.SQL.DYNAMIC-001",
+      "language": "python",
+      "limitation": "不覆盖跨函数/跨文件及自定义包装器；数据库接收者类型待核。",
+      "model": "Django/Flask request读取；execute或executescript的单个SQL参数；同函数流。",
+      "review_required": true
+    },
+    {
+      "cwe": "CWE-78",
+      "id": "PY.PROCESS.SHELL-001",
+      "language": "python",
+      "limitation": "不把shell=False参数数组归入本规则；自定义调用及跨函数未建模。",
+      "model": "request读取至os.system/popen或subprocess shell=True；同函数。",
+      "review_required": true
+    },
+    {
+      "cwe": "CWE-327",
+      "id": "PY.CRYPTO.WEAK-001",
+      "language": "python",
+      "limitation": "缓存校验等用途可能合理；不证明密码学用途或部署。",
+      "model": "hashlib.md5/sha1及Crypto.Cipher.DES.new调用。",
+      "review_required": true
+    },
+    {
+      "cwe": "CWE-489",
+      "id": "PY.DJANGO.DEBUG-001",
+      "language": "python",
+      "limitation": "配置声明不是实际生产生效；动态赋值/环境开关不在本规则。",
+      "model": "settings*.py或settings目录中DEBUG=True声明。",
+      "review_required": true
+    },
+    {
+      "cwe": "CWE-943",
+      "id": "JS.NOSQL.INPUT-001",
+      "language": "javascript",
+      "limitation": "数据库接收者类型、验证器和封装待核；可能误报，不证明权限问题。",
+      "model": "req.body/query/params至find/findOne的首参数；同函数。",
+      "review_required": true
+    },
+    {
+      "cwe": "CWE-78",
+      "id": "JS.PROCESS.SHELL-001",
+      "language": "javascript",
+      "limitation": "不覆盖execFile/spawn及自定义封装；模块别名是否解析须由实际规则验收。",
+      "model": "req对象读取至child_process.exec/execSync；同函数。",
+      "review_required": true
+    },
+    {
+      "cwe": "CWE-327",
+      "id": "JS.CRYPTO.WEAK-001",
+      "language": "javascript",
+      "limitation": "只检查这两种摘要，不代表全部弱加密；普通校验不自动认定漏洞。",
+      "model": "crypto.createHash的md5或sha1常量调用。",
+      "review_required": true
+    },
+    {
+      "cwe": "CWE-295",
+      "id": "JS.TLS.VERIFY-001",
+      "language": "javascript",
+      "limitation": "对象可能不是TLS配置；环境及运行作用域未核。",
+      "model": "rejectUnauthorized:false对象属性，或NODE_TLS_REJECT_UNAUTHORIZED=0声明。",
+      "review_required": true
+    },
+    {
+      "cwe": "CWE-89",
+      "id": "PY.SQL.REQUEST-TO-EXEC-002",
+      "language": "python",
+      "limitation": "CE同函数、无别名追踪；只建模显式字符串操作和同键单写。多写/动态键/跨函数、其他数据库包装器不承诺支持；兼容性与负例均待引擎验证。",
+      "model": "Flask读取→显式字符串传播→具名SQLite cursor的SQL文本参数",
+      "review_required": true
+    },
+    {
+      "cwe": "CWE-89",
+      "id": "PY.SQL.MODELED-FLOW-003",
+      "language": "python",
+      "limitation": "CE同函数、无别名追踪；只建模显式字符串操作和同键单写。多写/动态键/跨函数、其他数据库包装器不承诺支持；兼容性与负例均待引擎验证。",
+      "model": "前述输入及固定request_wrapper；ConfigParser/字典同键单写读取→SQLite SQL文本",
+      "review_required": true
+    }
+  ],
+  "schema": "security-rule-pack/v2",
+  "validation": "written-not-executed"
+}

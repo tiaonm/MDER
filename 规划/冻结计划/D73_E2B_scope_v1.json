@@ -1,0 +1,1018 @@
+{
+  "E_gate_rule": "Compare fixed component members + D73 scope/contract/case/budget identities; read latest dynamic guidance. Do not freeze entire active M workspace. New target collision or fixed byte drift stops.",
+  "allowed_narrow_derivative": "Only new summaries_e2b_v1.py derives frozen summaries.py: absolute imports, consistent legacy internal proof IDs, corrected control catches/try enclosure/canonical solve key. List all delta ranges in E0005; no monkeypatch or whole package fork.",
+  "author_exit": [
+    "exact add-only files authored without execution",
+    "freeze actual members/source16/core-delta and recompare fixed inputs",
+    "E48/M16 merely authored; no import/compile/AST/help/dryrun/discovery",
+    "new explicit actual-identity and budget confirmation before R1/R2/materialization"
+  ],
+  "composition": "E2B-D73/1",
+  "current_dynamic_entries_are_not_E_freeze_gate": [
+    "DEVELOPMENT.md",
+    "规划/路线.md"
+  ],
+  "current_integration_code_permission": false,
+  "current_plan_is_not_source_whitelist_activation": true,
+  "current_runtime_permission": false,
+  "files": [
+    {
+      "exists_at_D73": false,
+      "id": "L19",
+      "operation": "add_only",
+      "owner": "E",
+      "path": "security_engine/semantics/boundary.py",
+      "purpose": "B2 job/M context -> admitted source/permit and revised core"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "L20",
+      "operation": "add_only",
+      "owner": "E",
+      "path": "security_engine/semantics/artifacts.py",
+      "purpose": "typed records/pages/directory/header and closed ID/ref map"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "L21",
+      "operation": "add_only",
+      "owner": "E",
+      "path": "security_engine/semantics/worker.py",
+      "purpose": "explicit opt-in bounded worker/events/cancel, no activation/commit"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "L22",
+      "operation": "add_only",
+      "owner": "E",
+      "path": "security_engine/semantics/bridge_types.py",
+      "purpose": "immutable non-wire M material views, not alternate wire"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "L23",
+      "operation": "add_only",
+      "owner": "E",
+      "path": "security_engine/semantics/identity_bridge.py",
+      "purpose": "public canonical seeds and typed private solve key, no repr"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "L24",
+      "operation": "add_only",
+      "owner": "E",
+      "path": "security_engine/semantics/closeout.py",
+      "purpose": "population before calls, exact stop/checkpoint/result, metadata-only closeout"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "L25",
+      "operation": "add_only",
+      "owner": "E",
+      "path": "security_engine/semantics/summaries_e2b_v1.py",
+      "purpose": "new versioned derivative of old summaries.py: narrow F01/F02/F04 delta only"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "L26",
+      "operation": "add_only",
+      "owner": "E",
+      "path": "security_engine/semantics/bridge_versions.py",
+      "purpose": "new composition, old version/flag stays read-only"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "L27",
+      "operation": "add_only",
+      "owner": "E",
+      "path": "security_engine/semantics/BRIDGE_README.md",
+      "purpose": "support, source delta, unrun gaps"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "T08",
+      "operation": "add_only",
+      "owner": "E",
+      "path": "verification/security_engine_v2/test_semantic_boundary.py",
+      "purpose": "6 admission methods"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "T12",
+      "operation": "add_only",
+      "owner": "E",
+      "path": "verification/security_engine_v2/test_semantic_bridge_identity.py",
+      "purpose": "6 identity methods"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "T13",
+      "operation": "add_only",
+      "owner": "E",
+      "path": "verification/security_engine_v2/test_semantic_bridge_inputs.py",
+      "purpose": "6 actual raw source/native methods"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "T14",
+      "operation": "add_only",
+      "owner": "E",
+      "path": "verification/security_engine_v2/test_semantic_bridge_artifacts.py",
+      "purpose": "6 artifact methods"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "T15",
+      "operation": "add_only",
+      "owner": "E",
+      "path": "verification/security_engine_v2/test_semantic_bridge_coverage.py",
+      "purpose": "6 coverage/cap methods"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "T16",
+      "operation": "add_only",
+      "owner": "E",
+      "path": "verification/security_engine_v2/test_semantic_bridge_control.py",
+      "purpose": "6 actual control catch-boundary methods"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "T17",
+      "operation": "add_only",
+      "owner": "E",
+      "path": "verification/security_engine_v2/test_semantic_bridge_events.py",
+      "purpose": "6 event/checkpoint methods"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "T18",
+      "operation": "add_only",
+      "owner": "E",
+      "path": "verification/security_engine_v2/test_semantic_bridge_integration.py",
+      "purpose": "6 actual native bridge methods"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "T19",
+      "operation": "add_only",
+      "owner": "E",
+      "path": "verification/security_engine_v2/support_semantic_bridge.py",
+      "purpose": "benign full typed builders; no subject-generated expected output"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "T20",
+      "operation": "add_only",
+      "owner": "E",
+      "path": "verification/security_engine_v2/fixtures/semantic_bridge_cases.json",
+      "purpose": "16 benign sources, 8 Python/8 JS, actual hashes later"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "T21",
+      "operation": "add_only",
+      "owner": "E",
+      "path": "verification/security_engine_v2/fixtures/semantic_bridge_expectations.json",
+      "purpose": "48 hand/literal expected predicates, not subject-generated golden"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "T22",
+      "operation": "add_only",
+      "owner": "E",
+      "path": "verification/security_engine_v2/fixtures/semantic_bridge_fixture_index.json",
+      "purpose": "exact bytes/hash/license/visibility"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "T23",
+      "operation": "add_only",
+      "owner": "E",
+      "path": "verification/security_engine_v2/fixtures/SEMANTIC_BRIDGE_README.md",
+      "purpose": "engineering material provenance"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "ED1",
+      "operation": "add_only",
+      "owner": "E",
+      "path": "实施记录/引擎窗口/E0005_E2B实现任务卡.md",
+      "purpose": "E scope/no-run record"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "ED2",
+      "operation": "add_only",
+      "owner": "E",
+      "path": "实施记录/引擎窗口/E0005_E2B实现与实际摘要.md",
+      "purpose": "actual member/fixture/core-delta hash ledger"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "ED3",
+      "operation": "add_only",
+      "owner": "E",
+      "path": "交付文档/引擎窗口/E0005_E2B交接.md",
+      "purpose": "actual author delivery, no runtime grade"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "MP1",
+      "operation": "add_only",
+      "owner": "M",
+      "path": "execution_profiles/e2_semantic_bridge_v1/Dockerfile",
+      "purpose": "new recipe, fixed D58 base/two wheels, no tag/fetch fallback"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "MP2",
+      "operation": "add_only",
+      "owner": "M",
+      "path": "execution_profiles/e2_semantic_bridge_v1/profile.json",
+      "purpose": "nonroot/no-network/readonly and bounded owned output"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "MP3",
+      "operation": "add_only",
+      "owner": "M",
+      "path": "execution_profiles/e2_semantic_bridge_v1/materials.lock.json",
+      "purpose": "exact source/wheel receipts, image digest unknown until approved build"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "MP4",
+      "operation": "add_only",
+      "owner": "M",
+      "path": "execution_profiles/e2_semantic_bridge_v1/NOTICE_SCOPE.md",
+      "purpose": "PSF/MIT notice closure, no redistribution inference"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "MV1",
+      "operation": "add_only",
+      "owner": "M",
+      "path": "verification/e2b_acceptance_v1/__init__.py",
+      "purpose": "identity, no side effects"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "MV2",
+      "operation": "add_only",
+      "owner": "M",
+      "path": "verification/e2b_acceptance_v1/policy.py",
+      "purpose": "class-preserving exact process policy and counted once-only journal"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "MV3",
+      "operation": "add_only",
+      "owner": "M",
+      "path": "verification/e2b_acceptance_v1/resources.py",
+      "purpose": "Windows pure Job guard and serial Linux owner/resource/exit observation"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "MV4",
+      "operation": "add_only",
+      "owner": "M",
+      "path": "verification/e2b_acceptance_v1/receipts.py",
+      "purpose": "raw logs/hash/snapshots/history/staging receipt, no DB commit"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "MV5",
+      "operation": "add_only",
+      "owner": "M",
+      "path": "verification/e2b_acceptance_v1/run_once.py",
+      "purpose": "explicit separately approved R1 or R2, no automatic chain/build"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "MV6",
+      "operation": "add_only",
+      "owner": "M",
+      "path": "verification/e2b_acceptance_v1/test_contracts.py",
+      "purpose": "8 pure supervision methods"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "MV7",
+      "operation": "add_only",
+      "owner": "M",
+      "path": "verification/e2b_acceptance_v1/test_native.py",
+      "purpose": "8 real native lifecycle methods, no actions at import"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "MV8",
+      "operation": "add_only",
+      "owner": "M",
+      "path": "verification/e2b_acceptance_v1/fixtures/supervision_cases.json",
+      "purpose": "benign normal/cancel/EOF/exit/provenance scenarios"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "MV9",
+      "operation": "add_only",
+      "owner": "M",
+      "path": "verification/e2b_acceptance_v1/fixtures/supervision_worker.py",
+      "purpose": "neutral fault worker, separate identity and grade from real engine"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "MV10",
+      "operation": "add_only",
+      "owner": "M",
+      "path": "verification/e2b_acceptance_v1/README.md",
+      "purpose": "operator inputs/outputs/unknowns"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "MV11",
+      "operation": "add_only",
+      "owner": "M",
+      "path": "verification/e2b_acceptance_v1/case_inventory.json",
+      "purpose": "exact E48/M16 partition, no broad discovery"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "MD1",
+      "operation": "add_only",
+      "owner": "M",
+      "path": "实施记录/D74_E2B接线验收工具任务卡.md",
+      "purpose": "M author-only scope"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "MD2",
+      "operation": "add_only",
+      "owner": "M",
+      "path": "实施记录/D74_E2B接线验收工具实际摘要.md",
+      "purpose": "actual tool/profile material identities"
+    },
+    {
+      "exists_at_D73": false,
+      "id": "MD3",
+      "operation": "add_only",
+      "owner": "M",
+      "path": "交付文档/D74_E2B接线验收工具交接.md",
+      "purpose": "M actual delivery awaiting runtime confirmation"
+    }
+  ],
+  "fixed_component_count": 126,
+  "fixed_components": [
+    {
+      "bytes": 7609,
+      "path": "engine_protocol/README.md",
+      "sha256": "be2cc22b172190375531350bbcf30537a1892843a659c00a2b82023db0abea7a"
+    },
+    {
+      "bytes": 4534,
+      "path": "engine_protocol/__init__.py",
+      "sha256": "4246e2cfa668c0463a811e7b7e894d489d991d6c2f51c92da3224b643a9c8f50"
+    },
+    {
+      "bytes": 17070,
+      "path": "engine_protocol/artifacts.py",
+      "sha256": "c5ca4b53ad91855daeac2430975fbff9ff0fed6246306ceb0a65aeeeeb98d66f"
+    },
+    {
+      "bytes": 2355,
+      "path": "engine_protocol/bindings.py",
+      "sha256": "6ef0cc4357691dc6b5bfc37de4d3bf296a522019d06bea5c2a5a5d8be24a09e4"
+    },
+    {
+      "bytes": 5399,
+      "path": "engine_protocol/cancellation.py",
+      "sha256": "c756e13c689dff8debe73c9bcdfa9b310081b676e736e6fcda4115a8156ea6a7"
+    },
+    {
+      "bytes": 4864,
+      "path": "engine_protocol/canonical.py",
+      "sha256": "191471b45eb1dd2f5058dce59c4be05465eaf26d6b1bcc25baa24ed06964ba85"
+    },
+    {
+      "bytes": 9882,
+      "path": "engine_protocol/coverage.py",
+      "sha256": "7ab4789d0cdb5d3772195e243b6361b68e464583d90df7210e49877f802cc62f"
+    },
+    {
+      "bytes": 1199,
+      "path": "engine_protocol/errors.py",
+      "sha256": "1323690520412754d1fbf23aaa2b68bb8fdba74bbd41e460ec80a03705c49237"
+    },
+    {
+      "bytes": 10387,
+      "path": "engine_protocol/events.py",
+      "sha256": "9feb59107569e90996015f0cd37e8cbfb88ac0b3dce2141f098359517da75c4c"
+    },
+    {
+      "bytes": 12364,
+      "path": "engine_protocol/facts.py",
+      "sha256": "9a3b24b27c9f3d6d8bf743384f03cecfaa57547b02c2de3288168d6d417c7d02"
+    },
+    {
+      "bytes": 11080,
+      "path": "engine_protocol/jobs.py",
+      "sha256": "c0edf37b6cc5492a06ec4e876aace0592441c41724783096a2defe5019396e7a"
+    },
+    {
+      "bytes": 8147,
+      "path": "engine_protocol/references.py",
+      "sha256": "3f0f0685bd5ee8b7c30af56f22b0c59a3cd43b84ddf64c6250f1ad80f4c5f246"
+    },
+    {
+      "bytes": 8793,
+      "path": "engine_protocol/schema_registry.py",
+      "sha256": "9ada9bfb974d70c255dde790c0bd441d3acd99bab379b5ce8cbae2a91669fc45"
+    },
+    {
+      "bytes": 1247,
+      "path": "engine_protocol/schemas/README.md",
+      "sha256": "7d0617ed6d18d4458a80008c3c8d3c372e5f07c7eb73aa4e19f34b09a5199f18"
+    },
+    {
+      "bytes": 54207,
+      "path": "engine_protocol/schemas/definitions.json",
+      "sha256": "1ec274ab96657350faab86e93b00df249c7156c4a63d5d8ae1567066401b33bc"
+    },
+    {
+      "bytes": 5504,
+      "path": "engine_protocol/schemas/index.json",
+      "sha256": "9abb3c14de4101580f53eb106338a17251c769402e9f87c4c6725b7ebef9b157"
+    },
+    {
+      "bytes": 8542,
+      "path": "engine_protocol/semantic/README.md",
+      "sha256": "1da6513362e15e5aa6c7657f99fb0974b3904a1076dd81ba6e5feba7ac5bdaee"
+    },
+    {
+      "bytes": 2684,
+      "path": "engine_protocol/semantic/__init__.py",
+      "sha256": "defab77b25ab326932445a12264d5bdb1c5e88294f0101d367a52f02bdf70528"
+    },
+    {
+      "bytes": 9462,
+      "path": "engine_protocol/semantic/admission.py",
+      "sha256": "5d46fcd0694a717b0b84a785c10f8ba80ec158fbf6d8ceee564be12a7a077724"
+    },
+    {
+      "bytes": 13533,
+      "path": "engine_protocol/semantic/artifacts.py",
+      "sha256": "87338b67096bc4eeb2de89400a519cc4b9b2b9d9ea94d0e01af9469b5089c968"
+    },
+    {
+      "bytes": 6169,
+      "path": "engine_protocol/semantic/cancellation.py",
+      "sha256": "ec42f108a2f6fe34cb75f5910323bce0aa3c095a4c3067be17da816f40f02009"
+    },
+    {
+      "bytes": 9595,
+      "path": "engine_protocol/semantic/coverage.py",
+      "sha256": "3272231fb616f352825fe28c52f912ca4b103d7a97e215998f6e2110cfa07e48"
+    },
+    {
+      "bytes": 1705,
+      "path": "engine_protocol/semantic/errors.py",
+      "sha256": "ee58d37b06f1b9fd7861193abc0919471dd90317658cd9b0c56c6274bc1b1186"
+    },
+    {
+      "bytes": 4152,
+      "path": "engine_protocol/semantic/events.py",
+      "sha256": "63743af15102bd1118181eb690707c85430cfdb7f5690dd4664c6e8db625dbfa"
+    },
+    {
+      "bytes": 18156,
+      "path": "engine_protocol/semantic/evidence.py",
+      "sha256": "943eca804e953e19289bde157b6556cc8afc757e3ac6a3fa8a41e88911c7f6d8"
+    },
+    {
+      "bytes": 7464,
+      "path": "engine_protocol/semantic/legacy_b1.py",
+      "sha256": "aea330f5bd97c2f807e3cc5291d72830e1a4f0428e2e89b3064cdbe5aa81c32a"
+    },
+    {
+      "bytes": 2525,
+      "path": "engine_protocol/semantic/manifests.py",
+      "sha256": "ba2b8051a7337363845693882fc977b985c745470be9c6346fdd92d5d6124d16"
+    },
+    {
+      "bytes": 3738,
+      "path": "engine_protocol/semantic/models.py",
+      "sha256": "f9bdd9765848aa7131f9a475f813f8e014bdd407085bf2c99d6e919d6c7ad295"
+    },
+    {
+      "bytes": 4609,
+      "path": "engine_protocol/semantic/records.py",
+      "sha256": "f6676ab8291f9c5981bbe554312cd0b308ddc7168167107a841718d68692c7f4"
+    },
+    {
+      "bytes": 9506,
+      "path": "engine_protocol/semantic/references.py",
+      "sha256": "b49e6ed5465e0e741b19156b82ba914414f8394c199d45bec251dea88016afdf"
+    },
+    {
+      "bytes": 12317,
+      "path": "engine_protocol/semantic/schema_registry.py",
+      "sha256": "01de2c14653433106650d2b9ce4b41bf6753c9f50ea76e433214165ffc92fe6e"
+    },
+    {
+      "bytes": 1199,
+      "path": "engine_protocol/semantic/schemas/README.md",
+      "sha256": "abf80d37ffa08951ee761773ca569e77f192e453723042f1547b8ac96b174fdb"
+    },
+    {
+      "bytes": 61368,
+      "path": "engine_protocol/semantic/schemas/definitions.json",
+      "sha256": "532555ff2fdabc34841b1d81e04878742423e25cbbb9df7ee071426a24e148a7"
+    },
+    {
+      "bytes": 6319,
+      "path": "engine_protocol/semantic/schemas/index.json",
+      "sha256": "de027cb08b48f4762e3c39849de5596ee99efd815db8d7e1c46ed3937caa523f"
+    },
+    {
+      "bytes": 3699,
+      "path": "engine_protocol/semantic/versions.py",
+      "sha256": "6d4ec373b1212bb6b4dbb8cf402a4f040dad7f337d039dc9c63435cc6deb4b64"
+    },
+    {
+      "bytes": 15291,
+      "path": "engine_protocol/sources.py",
+      "sha256": "067c9b26791c90753a0a877eb7c743f53cf5e593c8ea11a46975283f005c8f82"
+    },
+    {
+      "bytes": 1394,
+      "path": "engine_protocol/versions.py",
+      "sha256": "407133849252ba803b702073ee7f8143f07aaf93eb404144b9ceba138c993f74"
+    },
+    {
+      "bytes": 9601,
+      "path": "security_engine/README.md",
+      "sha256": "2611f0df829219d16ebe2932cd3126b148c3bbcf9420196289d015e82eb0d0cc"
+    },
+    {
+      "bytes": 21260,
+      "path": "security_engine/THIRD_PARTY_NOTICES.md",
+      "sha256": "6aaaf37f2a432e24aa671c92e3b42607440ea79eba3aa0e4670a03a60cfc4bc5"
+    },
+    {
+      "bytes": 207,
+      "path": "security_engine/__init__.py",
+      "sha256": "2319681352f4aea5034cefbdf875b6a63e7e4dd967cd5a5b51bf57a76839eb32"
+    },
+    {
+      "bytes": 12252,
+      "path": "security_engine/artifacts.py",
+      "sha256": "6164508a31d4b570dd75648a06c1bec62bb11fb1490e15221c1aa85829706cf8"
+    },
+    {
+      "bytes": 10451,
+      "path": "security_engine/boundary.py",
+      "sha256": "ca888104c18b71b5f04ab4dc2d370d25f4f2eddddb649c843c480caa3e2a20c9"
+    },
+    {
+      "bytes": 83,
+      "path": "security_engine/frontends/__init__.py",
+      "sha256": "529c960d908a2354a07fbd32da5a9163f0f67e158db6623d17e55e5f9692266e"
+    },
+    {
+      "bytes": 1817,
+      "path": "security_engine/frontends/base.py",
+      "sha256": "6fe02626842ace7a2e1c05ce558701e7e6e3ab6aebe2b879202d7c11f400b10d"
+    },
+    {
+      "bytes": 20542,
+      "path": "security_engine/frontends/javascript.py",
+      "sha256": "95bb82b2d8b027a05598a4c8be08ea86b67c9266ecff9bf8dd68333ed9af2988"
+    },
+    {
+      "bytes": 10792,
+      "path": "security_engine/frontends/python.py",
+      "sha256": "b5ae7c949497dc313b3a72071b92ab64eb081b8417dfb81775417078ac5771e7"
+    },
+    {
+      "bytes": 83,
+      "path": "security_engine/index/__init__.py",
+      "sha256": "2c13b64e707df397fe8789d3fdf4b36edc19cd840f29fd50be788f03da987872"
+    },
+    {
+      "bytes": 7448,
+      "path": "security_engine/index/dependencies.py",
+      "sha256": "5aaa220821c9175ea3c4ee9e32f05a2ee416eed9f65b5ad0037822d680bbfe8e"
+    },
+    {
+      "bytes": 14337,
+      "path": "security_engine/index/project.py",
+      "sha256": "5bdd45239be9529fdc75abe8bfec67bdb41de111798539388774625b4f05fc8b"
+    },
+    {
+      "bytes": 81,
+      "path": "security_engine/ir/__init__.py",
+      "sha256": "b89717092f7776e2349f4099ee647c331524c0f95d878183e31ecae9e2a618eb"
+    },
+    {
+      "bytes": 5852,
+      "path": "security_engine/ir/syntax.py",
+      "sha256": "c4c82fe05f8908c336e7176a57ca578d88d689ab64bef1d0d204bb9ee50219b7"
+    },
+    {
+      "bytes": 5622,
+      "path": "security_engine/limits.py",
+      "sha256": "ff9cf5d31a91c0cee9f2880d09d9686846ad6aa46964d5ffab2d322b3b70f525"
+    },
+    {
+      "bytes": 10958,
+      "path": "security_engine/semantics/README.md",
+      "sha256": "2a1ca2afd66590689b1ead1607582443039ac0aa22c3a098c8597d0564df0bc1"
+    },
+    {
+      "bytes": 242,
+      "path": "security_engine/semantics/__init__.py",
+      "sha256": "66f7d0e31cc8497cc4e81e758dabecd748d31fc8cc10a1021a224a8e9124c01c"
+    },
+    {
+      "bytes": 10678,
+      "path": "security_engine/semantics/bindings.py",
+      "sha256": "77d381bbceb108f5ee649b5ee432b9ee77489510f7793d6f1e399a8cec025a71"
+    },
+    {
+      "bytes": 4061,
+      "path": "security_engine/semantics/calls.py",
+      "sha256": "7ad2cf9f9274cb4a09ef8e60ae143992dcc3138970d7f2e0861e528ffdec6035"
+    },
+    {
+      "bytes": 13667,
+      "path": "security_engine/semantics/cfg.py",
+      "sha256": "2fc8b38a2b125a32196e7857bdb93b2d510c93602d0a6191aef6541b32682529"
+    },
+    {
+      "bytes": 8566,
+      "path": "security_engine/semantics/domain.py",
+      "sha256": "a950add54660aacb5b3820a29aee9e60ae46d311f84e3b8ad90aeb980132a69d"
+    },
+    {
+      "bytes": 8732,
+      "path": "security_engine/semantics/invalidation.py",
+      "sha256": "76d4dbc36aab2aa0fff2fc2aef206c43298b209c442ca52130e1ba5494a2c23b"
+    },
+    {
+      "bytes": 5507,
+      "path": "security_engine/semantics/ir.py",
+      "sha256": "6c470bd90e9be6f8b74e260115067463982d95db23316601220a5c845b22055a"
+    },
+    {
+      "bytes": 7979,
+      "path": "security_engine/semantics/limits.py",
+      "sha256": "6a039cd8437e18e88efef385652f7ef1d6c75c8883a554167dea233c431a9d32"
+    },
+    {
+      "bytes": 85,
+      "path": "security_engine/semantics/lowering/__init__.py",
+      "sha256": "60c8f2c6a5611c9ca48e353c2c3407a9aa709ee7710e889b28a99a1ba8a9aa4d"
+    },
+    {
+      "bytes": 4656,
+      "path": "security_engine/semantics/lowering/common.py",
+      "sha256": "d21a4c725ed187c560e622724d7fa4b029c10733e48a18fb6a9e837e2ed854bb"
+    },
+    {
+      "bytes": 23750,
+      "path": "security_engine/semantics/lowering/javascript.py",
+      "sha256": "46e8d8347f1b7b129eab01e119a39567c12a54e87274d75782dae8abddaed03e"
+    },
+    {
+      "bytes": 15391,
+      "path": "security_engine/semantics/lowering/python.py",
+      "sha256": "232a03d8ffa6d4663641aa4bf5ffa54a959f174a9d419392addcd881a510ced8"
+    },
+    {
+      "bytes": 3825,
+      "path": "security_engine/semantics/models.py",
+      "sha256": "0ddfd4c3e7969ba9c1339f89c4c03be04d6c266f071d094cf697e78bedcd2002"
+    },
+    {
+      "bytes": 5113,
+      "path": "security_engine/semantics/solver.py",
+      "sha256": "1d9651fabf20b77c860334fddc88757b53f254dfe8989ab2be6142b372e4b824"
+    },
+    {
+      "bytes": 27320,
+      "path": "security_engine/semantics/summaries.py",
+      "sha256": "544aa5d2833173063e5c1a3b24abb1f1a37cb239b3865ca84e010f4dac58b9df"
+    },
+    {
+      "bytes": 31882,
+      "path": "security_engine/semantics/transfer.py",
+      "sha256": "7368665c5fa5f1b868e3fbe9832068d5a4645b75f27cfb5a0540ade93111f2fb"
+    },
+    {
+      "bytes": 640,
+      "path": "security_engine/semantics/versions.py",
+      "sha256": "0674f4c58eb405b14b1458bf80151207b8599e27aed700971def97c5c58dd406"
+    },
+    {
+      "bytes": 4592,
+      "path": "security_engine/semantics/witness.py",
+      "sha256": "0582afc6af174e3a41941c74c976c46d93b05c78cd0814dc4a820ca9f70a4d44"
+    },
+    {
+      "bytes": 4485,
+      "path": "security_engine/source.py",
+      "sha256": "7bb26dcde09ee03a4c2f5793bc4d2f27ba24cc08545944be4c16336bcccb098f"
+    },
+    {
+      "bytes": 1022,
+      "path": "security_engine/versions.py",
+      "sha256": "14eaf3dc5e8003eba64084c960a56748a9b31dfa79beda0794ac9d919e39d8d3"
+    },
+    {
+      "bytes": 15588,
+      "path": "security_engine/worker.py",
+      "sha256": "f79a40c9b462d768ab0d032efad6737a9444fe50b11303e88cd0a738fb9fec15"
+    },
+    {
+      "bytes": 3711,
+      "path": "verification/security_engine_v2/README.md",
+      "sha256": "1affe1ca19654c1404303966f4c1cac9015883141418bf3285ad311c3f4f8a31"
+    },
+    {
+      "bytes": 89,
+      "path": "verification/security_engine_v2/__init__.py",
+      "sha256": "737364ff00a438533a9c74c1eed7cfcf22a48cdebd2453326c9828235494300a"
+    },
+    {
+      "bytes": 2584,
+      "path": "verification/security_engine_v2/fixtures/README.md",
+      "sha256": "b11ba327e07bb67624b033d85d205d6bd51b66357c02866d6a56ef37854fb12e"
+    },
+    {
+      "bytes": 4294,
+      "path": "verification/security_engine_v2/fixtures/SEMANTICS_README.md",
+      "sha256": "6fd6ab2720a403e86b650ee2068c54e7507a4e09ba3de30f7e4a92061ea0a82c"
+    },
+    {
+      "bytes": 87000,
+      "path": "verification/security_engine_v2/fixtures/cases.json",
+      "sha256": "5f6d65fb08222440e61c951a6e0c0b0a2d7147410d8c0310e1c0bff55ad1eb58"
+    },
+    {
+      "bytes": 26518,
+      "path": "verification/security_engine_v2/fixtures/expectations.json",
+      "sha256": "c82a7b56af476ffbea296a12e495812f642d24a02a9d8077eb5a8f976d52c369"
+    },
+    {
+      "bytes": 1156,
+      "path": "verification/security_engine_v2/fixtures/fixture-index.json",
+      "sha256": "015cb90afa61d806e9cae3eb52550ed6e57fcb50154828e50a79f0720a8086e9"
+    },
+    {
+      "bytes": 13711,
+      "path": "verification/security_engine_v2/fixtures/semantic_cases.json",
+      "sha256": "d24aee2b7007821e2954cf153343a59262e2e2f44d3431d9b9cac6a88d4c03cc"
+    },
+    {
+      "bytes": 5468,
+      "path": "verification/security_engine_v2/fixtures/semantic_expectations.json",
+      "sha256": "6ed3835e1bc56b084b10ec4409db8f94cc62ca39275787eb2a643bfa0ed67aa8"
+    },
+    {
+      "bytes": 23885,
+      "path": "verification/security_engine_v2/fixtures/semantic_fixture_index.json",
+      "sha256": "040d784b2792178a43cc8048a1d025f84a1e9dba36de1a91c1d677de1535ce46"
+    },
+    {
+      "bytes": 15564,
+      "path": "verification/security_engine_v2/support.py",
+      "sha256": "60f70a406e36641f602222e449f4fe51b7a6648dc81bd13b046a9ba1a2196648"
+    },
+    {
+      "bytes": 5132,
+      "path": "verification/security_engine_v2/support_semantics.py",
+      "sha256": "190a656216d2b3ba0cdc510458563962ede926cf835023d7cfa4ea9c9bf5c031"
+    },
+    {
+      "bytes": 9042,
+      "path": "verification/security_engine_v2/test_boundary.py",
+      "sha256": "beb8a4db31fac4efd6a4cd153af4e6eb2c063307765ce13983098eed719ec8da"
+    },
+    {
+      "bytes": 8136,
+      "path": "verification/security_engine_v2/test_frontends.py",
+      "sha256": "8625423be8283f79a046d327ed61dc577fe78d1f69238f37cc8244101e7d1dc1"
+    },
+    {
+      "bytes": 9507,
+      "path": "verification/security_engine_v2/test_index.py",
+      "sha256": "2533fa0fa60659bb2b732432463c2aef2e9dfbe5a33f25c2e240568ff6ee2ce5"
+    },
+    {
+      "bytes": 11979,
+      "path": "verification/security_engine_v2/test_semantic_calls.py",
+      "sha256": "ffec8eaf19eabd97ebe54fe680d819ab2f30e70ec22b2e352bc79beac8cae42a"
+    },
+    {
+      "bytes": 7614,
+      "path": "verification/security_engine_v2/test_semantic_cfg.py",
+      "sha256": "46ec971f6d848d3759d6573f11200efc4dd9c35ec63728328a87773bf981d732"
+    },
+    {
+      "bytes": 6294,
+      "path": "verification/security_engine_v2/test_semantic_domain.py",
+      "sha256": "f0257c7079564465639d5c405fb8a7ac13793b58834e0bbe806558bed1311d42"
+    },
+    {
+      "bytes": 7141,
+      "path": "verification/security_engine_v2/test_semantic_incremental.py",
+      "sha256": "98f5cd827de44d8460410c82fe1ce0192c6dc74d44e0ddf52b8baba3b18d93a7"
+    },
+    {
+      "bytes": 6658,
+      "path": "verification/security_engine_v2/test_semantic_lowering.py",
+      "sha256": "2a88b07b1de20d70d68f3c21ba93576cf8e75ec5d22406bdcc3e11d2bc15f6fd"
+    },
+    {
+      "bytes": 5152,
+      "path": "verification/security_engine_v2/test_semantic_solver.py",
+      "sha256": "5dd732086e1da74078e78150f100d5fbf904215c1f2fa01562d16c6b71c5c5f7"
+    },
+    {
+      "bytes": 7106,
+      "path": "verification/security_engine_v2/test_sources.py",
+      "sha256": "68d44e133702cc245ff2c7dfea6dedd8538c6c18870b0c1886b83f3678806fbe"
+    },
+    {
+      "bytes": 72,
+      "path": "verification/semantic_protocol_v1/__init__.py",
+      "sha256": "10b10a4d7236f11f8cc0236a74f5bc4c9d22af9c76fd57eef44420c4adcd8e48"
+    },
+    {
+      "bytes": 1380,
+      "path": "verification/semantic_protocol_v1/fixtures/README.md",
+      "sha256": "19ecd93f441c9a49a9a5044027822a6c531ca8b41f8f34df563793c28802d656"
+    },
+    {
+      "bytes": 5288,
+      "path": "verification/semantic_protocol_v1/fixtures/benign_sources.json",
+      "sha256": "35f7182a3a52a29fe43d2c950e004aed336c18d4486ef2f271c4a8ff9c9537d1"
+    },
+    {
+      "bytes": 10583,
+      "path": "verification/semantic_protocol_v1/fixtures/vectors.json",
+      "sha256": "e005a900d973b2c64ce63ff37b42274e018dd10ffe3c1cd18bc3e9c431071def"
+    },
+    {
+      "bytes": 4674,
+      "path": "verification/semantic_protocol_v1/fixtures/wire-negative.bin",
+      "sha256": "c6a3c8550f0aff77fb98c709a0a2e49079bf8f97bc04edfeff9360e207d6ed89"
+    },
+    {
+      "bytes": 4792,
+      "path": "verification/semantic_protocol_v1/fixtures/wire-positive.jsonl",
+      "sha256": "98c99f4770718a0a6b72be6f01e0654d98a86ff5ebe7b96a559d3e19c71ea285"
+    },
+    {
+      "bytes": 24248,
+      "path": "verification/semantic_protocol_v1/support.py",
+      "sha256": "f0cfdfe519b872503d5027c77b3d995a22ea4439418f9082b2028ca398803944"
+    },
+    {
+      "bytes": 2672,
+      "path": "verification/semantic_protocol_v1/test_admission.py",
+      "sha256": "9b4841b816255f796d3c0e2c9ece9c9cfbda6dbad2ceb2647e54cd1559a53b04"
+    },
+    {
+      "bytes": 3417,
+      "path": "verification/semantic_protocol_v1/test_artifacts.py",
+      "sha256": "21a601117909eea19ae8c33d5572bb0de86c6aebe2ad37c38cdb5d2d0e62fe86"
+    },
+    {
+      "bytes": 3758,
+      "path": "verification/semantic_protocol_v1/test_bytes.py",
+      "sha256": "d6f5d86254406d6a9ba3f92daaf8cb649f697365152ab76955ef305efc07f94f"
+    },
+    {
+      "bytes": 3378,
+      "path": "verification/semantic_protocol_v1/test_cancellation.py",
+      "sha256": "d078514bee3fa30157990f62e243767b2271ad998a0b32781e35564f18c7822e"
+    },
+    {
+      "bytes": 3363,
+      "path": "verification/semantic_protocol_v1/test_coverage.py",
+      "sha256": "e6ff825ed9e43cdd0e312a76b2afa6d35612917f50abdc2bdae2c73ad8dfa417"
+    },
+    {
+      "bytes": 3941,
+      "path": "verification/semantic_protocol_v1/test_events.py",
+      "sha256": "163a907dac54c27f88aa33eb15c85e3d61d489dbbfa26395969919377d876143"
+    },
+    {
+      "bytes": 3812,
+      "path": "verification/semantic_protocol_v1/test_evidence.py",
+      "sha256": "567b96cba772761263bacbef23ad73535cb977d3a73574cd85502004d85e1731"
+    },
+    {
+      "bytes": 2372,
+      "path": "verification/semantic_protocol_v1/test_identity.py",
+      "sha256": "9a179b64f0beab4dba4be6f3c899dc315c299aea9ffc324363e102378126a4e2"
+    },
+    {
+      "bytes": 3233,
+      "path": "verification/semantic_protocol_v1/test_legacy.py",
+      "sha256": "0b72e3beb837be2c6f8c0b6c2c87ab29ecd0db606f789dd2f2cf69ed53413d4f"
+    },
+    {
+      "bytes": 1922,
+      "path": "verification/semantic_protocol_v1/test_models.py",
+      "sha256": "be61304ad1f4f0bb934a470f0f72772166cb9341c6cf7b25c5323c104590f701"
+    },
+    {
+      "bytes": 2779,
+      "path": "verification/semantic_protocol_v1/test_no_side_effects.py",
+      "sha256": "dfb2c98517656baacb221bce9d1f73e1d32b3fd65d28dfc3fb3af796fb7bc7f5"
+    },
+    {
+      "bytes": 2924,
+      "path": "verification/semantic_protocol_v1/test_references.py",
+      "sha256": "67d016f1012d8e76438abfc5f33773d75f4da99fb418333814a8af2dd8d71182"
+    },
+    {
+      "bytes": 5166,
+      "path": "交付文档/D69_B2公共包交接.md",
+      "sha256": "55aaafb1390965c8b23a37f2e7f3084ca64ca416280c627f264789990822ff8b"
+    },
+    {
+      "bytes": 13740,
+      "path": "交付文档/引擎窗口/E0002_E1交接.md",
+      "sha256": "1c2875199c45b8aefd2f550aea25ceaabf2df285c2523e5b9f8e524b61372e51"
+    },
+    {
+      "bytes": 6124,
+      "path": "交付文档/引擎窗口/E0004_E2交接.md",
+      "sha256": "f413008923d73787028647c81301e768548d28e8b741f71933b336f525e1a1e4"
+    },
+    {
+      "bytes": 1683,
+      "path": "实施记录/D69_B2公共语义包实现任务卡.md",
+      "sha256": "e3a5c98ff0fd26d06ee26115b1f236d4db44843f54cb9c8de5bec1c153c7888e"
+    },
+    {
+      "bytes": 37158,
+      "path": "实施记录/D69_B2实现与实际摘要.md",
+      "sha256": "273d3aa75bbc366b4be10c5778cb2266376b434da97c99cde40e113c58c56777"
+    },
+    {
+      "bytes": 17381,
+      "path": "实施记录/引擎窗口/E0002_E1实现与实际摘要.md",
+      "sha256": "eb513c176f9f616db57ffe71abdc9b0e82e772fed19fd4cc961fb0bfbc477dc5"
+    },
+    {
+      "bytes": 2177,
+      "path": "实施记录/引擎窗口/E0002_E1实现任务卡.md",
+      "sha256": "41343cf255ea58ee40190448f7347a1065c928940f01c026a373257b61515c12"
+    },
+    {
+      "bytes": 36716,
+      "path": "实施记录/引擎窗口/E0003_E2增量文件与接口提案.md",
+      "sha256": "5003743db3e4d3e0c08080112e8e6e078d55b463d48ef549a0261826f4448985"
+    },
+    {
+      "bytes": 39891,
+      "path": "实施记录/引擎窗口/E0003_E2语义分析设计.md",
+      "sha256": "6369adc32a7f36bca8af26b70adb7bccfb1e074253a26b2b55e70769711c67ef"
+    },
+    {
+      "bytes": 15334,
+      "path": "实施记录/引擎窗口/E0004_E2实现与实际摘要.md",
+      "sha256": "c0d4c273581e665ec1b52c0a3dafcb5651829064660a3fd49765decda80dd1de"
+    },
+    {
+      "bytes": 1867,
+      "path": "实施记录/引擎窗口/E0004_E2实现任务卡.md",
+      "sha256": "7a0ada7c5269d46db41762fbb2e910478fdcb5effcad0eeafb42c36399fb4553"
+    }
+  ],
+  "future_E_owner": "E0005 after explicit new author approval",
+  "future_M_owner": "D74 after explicit new author approval; paths disjoint",
+  "future_counts": {
+    "E_add_only": 25,
+    "E_exact_methods_to_author": 48,
+    "M_add_only": 18,
+    "M_exact_methods_to_author": 16,
+    "total": 43
+  },
+  "protected_read_only": [
+    "all existing E0004/B1/E1/D69/D66 files and old results/failures",
+    "root requirements/versions/AGENTS/platform/frontend/database/rules/models",
+    "other owner future files"
+  ],
+  "schema": "d73-e2b-future-author-scope/1",
+  "source_baseline_receipt": {
+    "bytes": 25739,
+    "path": "runtime/d73/e2b-preparation-20261101-v1/input-identities.json",
+    "sha256": "d69ca271a4aaa7144327bd671229a63a62f963997aeeb13109b4093df3edd28a"
+  },
+  "status": "planning_frozen_not_authorized"
+}

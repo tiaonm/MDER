@@ -1,0 +1,619 @@
+{
+  "author_revision_reason": "New V31 incorrectly exercised read_grants (not uniqueItems). Use two distinct source_refs in one grant (actually uniqueItems). Same assertion and original100/80; rc9 production source bytes unchanged. Prior125/124pass/1fail retained; no build used.",
+  "base_engine_API_version": "0.1.0-rc1",
+  "date": "2026-11-02",
+  "engineering_v31_new_input_note": "Two distinct structurally valid content references in the source_refs array declared uniqueItems by the immutable original schema; no production approval or changed original fixture.",
+  "execution_authority": "Actual user confirmed runtime/d88/i19-material-deadline-20261102-v1/scope-amendment-01.json; one final build, unchanged original100/80/5s/schema/oracles.",
+  "fixed_input_references": [
+    {
+      "bytes": 6881,
+      "path": "规划/冻结计划/D59_E1_preparation_binding_v1.json",
+      "sha256": "432b459ea21279d937c9d914f4476fb56ace1be3bb2e41124ff831e91c717b70"
+    },
+    {
+      "bytes": 29694,
+      "path": "规划/冻结计划/D59_E1_environment_acceptance_plan_v1.json",
+      "sha256": "e8b2f02d67f28662ed79a9570a5244db2cc7c22a07eb50e7c57fb335f583b714"
+    },
+    {
+      "bytes": 162300,
+      "path": "规划/冻结计划/D59_E1_acceptance_inventory_v1.json",
+      "sha256": "d83037b4052eb9246f1070eeeabe8506271f4a784c3e50fb682495a150d5d0ae"
+    },
+    {
+      "bytes": 18187,
+      "path": "规划/冻结计划/D56_B1_public_package_binding_v1.json",
+      "sha256": "a322a6b514f1678fb6167dca39d2bc5045314389f706d18b471aef8bcf6aedc7"
+    },
+    {
+      "bytes": 23804,
+      "path": "规划/冻结计划/D57_B1_public_package_acceptance_binding_v1.json",
+      "sha256": "07bd6b57c9bcba0774aae79092b5b133e381d1d2e71025c8c9700e9fd32e5249"
+    },
+    {
+      "bytes": 10559,
+      "path": "规划/冻结计划/D58_E1_preparation_binding_v1.json",
+      "sha256": "eeb01e22b9c5425803d306309783575eaf44fcc33b8763eddd8436a6c3e7002f"
+    },
+    {
+      "bytes": 9041,
+      "path": "规划/冻结计划/D58_E1_dependencies_v1.json",
+      "sha256": "957096e20d136bf9dce8b1f6dccae38e5992f9d3f7e1278c9ad136a41ae023a2"
+    },
+    {
+      "bytes": 2616,
+      "path": "规划/冻结计划/D58_E1_resources_v1.json",
+      "sha256": "20e5e01783de95b86531de6052cacd777064f1508c368b1182fbbec20b655f0d"
+    },
+    {
+      "bytes": 27945,
+      "path": "规划/冻结计划/D58_E1_case_plan_v1.json",
+      "sha256": "89ac1c42a3e5cd470037638b66b785f96ac634c01285f395cb04b3dd33653ae3"
+    },
+    {
+      "bytes": 13740,
+      "path": "交付文档/引擎窗口/E0002_E1交接.md",
+      "sha256": "1c2875199c45b8aefd2f550aea25ceaabf2df285c2523e5b9f8e524b61372e51"
+    },
+    {
+      "bytes": 17381,
+      "path": "实施记录/引擎窗口/E0002_E1实现与实际摘要.md",
+      "sha256": "eb513c176f9f616db57ffe71abdc9b0e82e772fed19fd4cc961fb0bfbc477dc5"
+    },
+    {
+      "bytes": 6736,
+      "path": "规划/冻结计划/D66_S2_adapter_binding_v1.json",
+      "sha256": "49527d8c91d2ce64ddaec98dd34de1dab95cbf090d9b087b2f63ac3dc7487728"
+    },
+    {
+      "bytes": 79,
+      "path": "runtime/d64/docker-host-path-20261101-041115bdd0/host-backup/install-settings.json",
+      "sha256": "eebe65d4eb5a8606dd82d6d9d4019a3a1bd1a5e82a226c4344d50caca2b2987b"
+    },
+    {
+      "bytes": 1478,
+      "path": "runtime/d88/i19-material-deadline-20261102-v1/scope.json",
+      "sha256": "8ee6989782a01e3115258945f6678370b5d0dab5d7117e001511a6d55b7c22b6"
+    },
+    {
+      "bytes": 891,
+      "path": "runtime/d88/i19-material-deadline-20261102-v1/explicit-confirmation.json",
+      "sha256": "1e055f8adbe086ab0e64c955206b21fb50ac1f3eda10ffc2b7f896efdb0101e0"
+    },
+    {
+      "bytes": 1357,
+      "path": "runtime/d88/i19-material-deadline-20261102-v1/scope-amendment-01.json",
+      "sha256": "6cf57d7115f2154dbea0ae67a084925a593b5fe1fa6809492c0425c30091d1b2"
+    }
+  ],
+  "implementation_and_wire_versions_are_separate": true,
+  "material_producer_revision": {
+    "only_empty_capability_cell_construction_changed": true,
+    "original_method_assertion_oracle_and_schema_bytes_unchanged": true,
+    "original_preserved": true,
+    "target": "verification/security_engine_v2/support.py"
+  },
+  "member_count": 45,
+  "members": [
+    {
+      "bytes": 19683,
+      "path": "engine_revisions/e1_runtimeperf_0_1_0_rc9/artifacts.py",
+      "sha256": "21405e84deafb80b3145cf541036624f09b9dd1d3f5d6da660ae2d01497588e6"
+    },
+    {
+      "bytes": 9596,
+      "path": "engine_revisions/e1_runtimeperf_0_1_0_rc9/canonical.py",
+      "sha256": "c70703ad400cb1f4877c711f1d65ca8b758321295dee85d0a722570814ba7164"
+    },
+    {
+      "bytes": 12889,
+      "path": "engine_revisions/e1_runtimeperf_0_1_0_rc9/engine_artifacts.py",
+      "sha256": "d8783bf54a3f5f69bdd2baff5881e421da68b13a3c05b2bc13fa64a137748f4b"
+    },
+    {
+      "bytes": 13628,
+      "path": "engine_revisions/e1_runtimeperf_0_1_0_rc9/facts.py",
+      "sha256": "cc3511c3f9a73a637e4887d9af8c54f608f56b75d9e133c13b5a721282770038"
+    },
+    {
+      "bytes": 15818,
+      "path": "engine_revisions/e1_runtimeperf_0_1_0_rc9/fixture_support.py",
+      "sha256": "d2544381c137c081a93a2b58ed94ac6d41d1a03c0e2f5d05e8e9f653e7a449c4"
+    },
+    {
+      "bytes": 6095,
+      "path": "engine_revisions/e1_runtimeperf_0_1_0_rc9/ir_syntax.py",
+      "sha256": "9f7f515fc8a7fe01f3c050b8ae6143b125be3735797acb2973107f7d2885715c"
+    },
+    {
+      "bytes": 21560,
+      "path": "engine_revisions/e1_runtimeperf_0_1_0_rc9/javascript.py",
+      "sha256": "1a275125493baae6778faf5d1c2522c57735a12bb4c141108d7b8f2c68f898a0"
+    },
+    {
+      "bytes": 4766,
+      "path": "engine_revisions/e1_runtimeperf_0_1_0_rc9/release.json",
+      "sha256": "297c8ffc8b9039d6609a22689f23bdefd2df966447d76bdaa8b596bb7f3eb563"
+    },
+    {
+      "bytes": 16216,
+      "path": "engine_revisions/e1_runtimeperf_0_1_0_rc9/schema_registry.py",
+      "sha256": "4987e5f99f97efa5a5acc97b6cce2dfe3bfbdde3b4bd86bbddb5af85f4d746c7"
+    },
+    {
+      "bytes": 5520,
+      "path": "engine_revisions/e1_runtimeperf_0_1_0_rc9/source.py",
+      "sha256": "6ed3e1d35351459439119d7eda4a6b0882a6ba3ee2116124e3d82757db507b7b"
+    },
+    {
+      "bytes": 15510,
+      "path": "engine_revisions/e1_runtimeperf_0_1_0_rc9/sources.py",
+      "sha256": "3baa5fbc8c4ca49e073bcabc9379bb3ae6d8953670115df5132a04f128ac1a48"
+    },
+    {
+      "bytes": 620,
+      "path": "execution_profiles/e1_engineering_v17/Dockerfile",
+      "sha256": "d0e9e6ca5d43d8cee116e2daa6439ae81e3f664c12ea008feb18a05f0bf7f812"
+    },
+    {
+      "bytes": 1706,
+      "path": "execution_profiles/e1_engineering_v17/NOTICE_SCOPE.md",
+      "sha256": "82008cf676008f76c85b4c48128578d6ea73b86dc80a2a37a315b3b7d6fce467"
+    },
+    {
+      "bytes": 2822,
+      "path": "execution_profiles/e1_engineering_v17/profile.json",
+      "sha256": "857366c38462893b4c98d82cf4a421c544a968639692a24e1b0786e43e22bc85"
+    },
+    {
+      "bytes": 209,
+      "path": "execution_profiles/e1_engineering_v17/requirements.lock",
+      "sha256": "4aa6921e7b3c72935afaa182ec0b31ebd50aa2f2cf9be081d79d6eb857ede751"
+    },
+    {
+      "bytes": 84,
+      "path": "verification/e1_acceptance_v17/__init__.py",
+      "sha256": "28da4afcc5f7ac345ec1dec903d1c68726e0770fb43dada7c2d4e125446eee59"
+    },
+    {
+      "bytes": 10727,
+      "path": "verification/e1_acceptance_v17/adapter.py",
+      "sha256": "b705361784cacdb72e16cf8dfbe0ec1482d62f399714204654b1591550a988bd"
+    },
+    {
+      "bytes": 9090,
+      "path": "verification/e1_acceptance_v17/case_inventory.json",
+      "sha256": "c6dfad08b05b8b34962897adaca7afbe1e9970e741e36c6db9a39bd9eb6766a8"
+    },
+    {
+      "bytes": 71320,
+      "path": "verification/e1_acceptance_v17/collect_once.py",
+      "sha256": "bbed8d10e37f466d3f26733d9881524e63e65be38fd76fb90fd33bf3d07984d4"
+    },
+    {
+      "bytes": 507,
+      "path": "verification/e1_acceptance_v17/fixtures/d65-builder-inspect.provenance.json",
+      "sha256": "f5c84b232fa62dffb15617ecfbf9a0b593e70b42769a4dc0782be04ee4cdbe72"
+    },
+    {
+      "bytes": 1397,
+      "path": "verification/e1_acceptance_v17/fixtures/d65-builder-inspect.stdout.txt",
+      "sha256": "1ff66475546eab321e2c7495282a8a7931a5dc818b38d636c4d4d61a4fd4c70d"
+    },
+    {
+      "bytes": 14685,
+      "path": "verification/e1_acceptance_v17/fixtures/namespace-resource-replay.json",
+      "sha256": "eedf8044e0eece935a7345ef02b9f256422f53a928f5b244ba780fa402849a63"
+    },
+    {
+      "bytes": 12846,
+      "path": "verification/e1_acceptance_v17/image_identity.py",
+      "sha256": "65d9668fc63d293a21ba108f852280a0538f4883600555745cdd25435b34567c"
+    },
+    {
+      "bytes": 1982,
+      "path": "verification/e1_acceptance_v17/manage.ps1",
+      "sha256": "5514f9c64655d951c2dbf5cd503987049557ff3b4fa043c5abf742e96a91f23d"
+    },
+    {
+      "bytes": 8460,
+      "path": "verification/e1_acceptance_v17/namespace_resources.py",
+      "sha256": "a04ea03d959f595800e02b44bba39c7695e03bba64c0b02d002a79eaa10d8ddd"
+    },
+    {
+      "bytes": 1532,
+      "path": "verification/e1_acceptance_v17/public_identity.py",
+      "sha256": "16da8d098fb5d892eaf34e6b5e66e83906a054c98737f82641d2f08818d0ecdc"
+    },
+    {
+      "bytes": 2088,
+      "path": "verification/e1_acceptance_v17/README.md",
+      "sha256": "696cc1f0f8432062fdf917ab1eec4c63d4aa7a4c21dd4e6540e56beb56b9cda2"
+    },
+    {
+      "bytes": 19090,
+      "path": "verification/e1_acceptance_v17/receipts.py",
+      "sha256": "e947cf5780a34a1d682be74e052b76181f8e646ac4937f6a493d189975eec74f"
+    },
+    {
+      "bytes": 2986,
+      "path": "verification/e1_acceptance_v17/sampling.py",
+      "sha256": "212a88b4f8fc6c70bf4f4909bbbaa940aa5148c20aca90c8b2259175f5ab17ab"
+    },
+    {
+      "bytes": 5919,
+      "path": "verification/e1_acceptance_v17/source_revision.py",
+      "sha256": "46bcbd823abc37e0dc6edba060ddc5270acb2ac3a53367ed0b0942fe5fd15de7"
+    },
+    {
+      "bytes": 12428,
+      "path": "verification/e1_acceptance_v17/test_adapter.py",
+      "sha256": "e921661a1a8ac93988f844d183b4ab0311306c7569818a5bfecb7dfe44670655"
+    },
+    {
+      "bytes": 5454,
+      "path": "verification/e1_acceptance_v17/test_d88_codec_boundaries.py",
+      "sha256": "46e5cba4823ce9ba89b15c1537ac7ab9355d45ec4031bb72bebe6deaabdde71e"
+    },
+    {
+      "bytes": 7248,
+      "path": "verification/e1_acceptance_v17/test_d88_final_hotpaths.py",
+      "sha256": "2633ecb3275ede7337c0c5c967a2fc9fffc891741c0de8bd317d6469f2f8d92f"
+    },
+    {
+      "bytes": 13664,
+      "path": "verification/e1_acceptance_v17/test_d88_guards.py",
+      "sha256": "759dd2366fc7551ed9daaa79a8cd6e07f702892f51cbc50b1cad4a1972ba575d"
+    },
+    {
+      "bytes": 5904,
+      "path": "verification/e1_acceptance_v17/test_fast_codec.py",
+      "sha256": "ceae6e24d715d6f2e66560dbd78892ccfa8e706d5ad48231217e76b8e0209ca4"
+    },
+    {
+      "bytes": 9786,
+      "path": "verification/e1_acceptance_v17/test_image_identity.py",
+      "sha256": "6796965024d2a623b6bd654518139e94937bcdf3fc425c95881fdf21fa11345f"
+    },
+    {
+      "bytes": 3549,
+      "path": "verification/e1_acceptance_v17/test_namespace_resources.py",
+      "sha256": "017665f1d6db2fd0e26f3c062f66bfbeeaf0ea4e18cf44159ac7aea01918e4b7"
+    },
+    {
+      "bytes": 4176,
+      "path": "verification/e1_acceptance_v17/test_native_slices.py",
+      "sha256": "33803e6f097f8c02274d6b69e58aa2cdf0cbfce9011c70af65eacd84c94b812b"
+    },
+    {
+      "bytes": 3249,
+      "path": "verification/e1_acceptance_v17/test_public_identity.py",
+      "sha256": "0bc336c32bade4cddeb83122a4638cb7ea508d4fded1ee9e64d318e1c511c404"
+    },
+    {
+      "bytes": 2956,
+      "path": "verification/e1_acceptance_v17/test_sampling.py",
+      "sha256": "2cb74be3da4ec7475cae5df3d179a217c127bc5362a03aff1eeba22a2cb3c262"
+    },
+    {
+      "bytes": 3248,
+      "path": "verification/e1_acceptance_v17/test_source_revision.py",
+      "sha256": "23b5ffe9228a88a206238e3f23f87e19303219d9dd30e858b5d1692da6efd504"
+    },
+    {
+      "bytes": 1952,
+      "path": "verification/e1_acceptance_v17/test_span_boundaries.py",
+      "sha256": "bc7481880ccfa8b981709aeae134536d826a43d9e2cd7a14e2f7c9bdd7bcc26b"
+    },
+    {
+      "bytes": 8329,
+      "path": "verification/e1_acceptance_v17/test_structural_replay.py",
+      "sha256": "b56699ea07778dc7ac8bdb7af4474d1f3d31b583c7ca771e1dd6126c523e4829"
+    },
+    {
+      "bytes": 6368,
+      "path": "verification/e1_acceptance_v17/test_supervision.py",
+      "sha256": "be2ab3dd869ea1530a1f820abea5c0bf8deb4a6356182d03cba269f09868f381"
+    },
+    {
+      "bytes": 11190,
+      "path": "verification/e1_acceptance_v17/test_validation_runtime.py",
+      "sha256": "543f17afa83242bd2ed45435e5c148a3cf7074fe52d364216935f54b1de5a29c"
+    }
+  ],
+  "new_engineering_method_groups": {
+    "test_d88_codec_boundaries": [
+      "verification.e1_acceptance_v17.test_d88_codec_boundaries.CodecBoundaryTests.test_k01_ascii_closed_domain_exact_bytes",
+      "verification.e1_acceptance_v17.test_d88_codec_boundaries.CodecBoundaryTests.test_k02_overlong_ascii_still_rejected_at_exact_path",
+      "verification.e1_acceptance_v17.test_d88_codec_boundaries.CodecBoundaryTests.test_k03_unicode_scalar_and_byte_caps_unchanged",
+      "verification.e1_acceptance_v17.test_d88_codec_boundaries.CodecBoundaryTests.test_k04_ascii_leaf_depth_boundary_unchanged",
+      "verification.e1_acceptance_v17.test_d88_codec_boundaries.CodecBoundaryTests.test_k05_subclass_float_and_unsafe_integer_not_fast_leaves",
+      "verification.e1_acceptance_v17.test_d88_codec_boundaries.CodecBoundaryTests.test_k06_snapshot_copies_containers_not_immutable_leaf_aliases",
+      "verification.e1_acceptance_v17.test_d88_codec_boundaries.CodecBoundaryTests.test_k07_whole_quoted_token_path_is_actually_used",
+      "verification.e1_acceptance_v17.test_d88_codec_boundaries.CodecBoundaryTests.test_k08_unclosed_quote_falls_back_not_false_depth_error",
+      "verification.e1_acceptance_v17.test_d88_codec_boundaries.CodecBoundaryTests.test_k09_escape_lexer_dense_differential",
+      "verification.e1_acceptance_v17.test_d88_codec_boundaries.CodecBoundaryTests.test_k10_string_type_length_pattern_order_differential",
+      "verification.e1_acceptance_v17.test_d88_codec_boundaries.CodecBoundaryTests.test_k11_string_const_enum_strict_type_differential",
+      "verification.e1_acceptance_v17.test_d88_codec_boundaries.CodecBoundaryTests.test_k12_empty_enum_and_nonstring_constant_not_admitted",
+      "verification.e1_acceptance_v17.test_d88_codec_boundaries.CodecBoundaryTests.test_k13_ref_wrapper_default_cap_not_removed",
+      "verification.e1_acceptance_v17.test_d88_codec_boundaries.CodecBoundaryTests.test_k14_scalar_sibling_constraint_not_dropped",
+      "verification.e1_acceptance_v17.test_d88_codec_boundaries.CodecBoundaryTests.test_k15_nested_domain_random_valid_and_invalid",
+      "verification.e1_acceptance_v17.test_d88_codec_boundaries.CodecBoundaryTests.test_k16_snapshot_negative_domain_and_depth_differential"
+    ],
+    "test_d88_final_hotpaths": [
+      "verification.e1_acceptance_v17.test_d88_final_hotpaths.SpanHotpathTests.test_a01_private_interval_matches_wire_positions",
+      "verification.e1_acceptance_v17.test_d88_final_hotpaths.SpanHotpathTests.test_a02_builder_validates_offsets_without_discarded_wire",
+      "verification.e1_acceptance_v17.test_d88_final_hotpaths.SpanHotpathTests.test_a03_bad_private_interval_rejected",
+      "verification.e1_acceptance_v17.test_d88_final_hotpaths.SpanHotpathTests.test_a04_real_wire_still_full_schema_checked",
+      "verification.e1_acceptance_v17.test_d88_final_hotpaths.SpanHotpathTests.test_a05_wire_bytes_match_full_public_validator",
+      "verification.e1_acceptance_v17.test_d88_final_hotpaths.SpanHotpathTests.test_a06_returned_span_cannot_rewrite_later_call",
+      "verification.e1_acceptance_v17.test_d88_final_hotpaths.SpanHotpathTests.test_a07_BOM_CRLF_Unicode_exact",
+      "verification.e1_acceptance_v17.test_d88_final_hotpaths.SpanHotpathTests.test_a08_empty_and_EOF_anchor_not_interval",
+      "verification.e1_acceptance_v17.test_d88_final_hotpaths.SingletonTests.test_q01_singleton_full_owned_domain_then_no_encoding",
+      "verification.e1_acceptance_v17.test_d88_final_hotpaths.SingletonTests.test_q02_default_kernel_still_checks_domain",
+      "verification.e1_acceptance_v17.test_d88_final_hotpaths.SingletonTests.test_q03_public_encode_singleton_float_rejected",
+      "verification.e1_acceptance_v17.test_d88_final_hotpaths.SingletonTests.test_q04_public_decode_singleton_bad_type_rejected",
+      "verification.e1_acceptance_v17.test_d88_final_hotpaths.SingletonTests.test_q05_two_equal_objects_still_rejected",
+      "verification.e1_acceptance_v17.test_d88_final_hotpaths.SingletonTests.test_q06_bool_int_still_distinct_and_multivalue_encoded",
+      "verification.e1_acceptance_v17.test_d88_final_hotpaths.SingletonTests.test_q07_owned_domain_byte_and_depth_proof_still_required",
+      "verification.e1_acceptance_v17.test_d88_final_hotpaths.SingletonTests.test_q08_mode_is_static_private_not_wire_option",
+      "verification.e1_acceptance_v17.test_d88_final_hotpaths.StringPreflightTests.test_t01_structures_inside_complete_strings_ignored",
+      "verification.e1_acceptance_v17.test_d88_final_hotpaths.StringPreflightTests.test_t02_unclosed_quote_exact_fallback",
+      "verification.e1_acceptance_v17.test_d88_final_hotpaths.StringPreflightTests.test_t03_odd_even_escaped_quote_runs",
+      "verification.e1_acceptance_v17.test_d88_final_hotpaths.StringPreflightTests.test_t04_exact_depth_boundary",
+      "verification.e1_acceptance_v17.test_d88_final_hotpaths.StringPreflightTests.test_t05_unbalanced_close_preserves_code",
+      "verification.e1_acceptance_v17.test_d88_final_hotpaths.StringPreflightTests.test_t06_invalid_control_still_rejected_by_parser",
+      "verification.e1_acceptance_v17.test_d88_final_hotpaths.StringPreflightTests.test_t07_dense_random_lexer_equivalence",
+      "verification.e1_acceptance_v17.test_d88_final_hotpaths.StringPreflightTests.test_t08_large_single_incomplete_token_is_bounded"
+    ],
+    "test_d88_guards": [
+      "verification.e1_acceptance_v17.test_d88_guards.DeadlineTests.test_d01_exact5000_positive",
+      "verification.e1_acceptance_v17.test_d88_guards.DeadlineTests.test_d02_batched6820_replay_rejected",
+      "verification.e1_acceptance_v17.test_d88_guards.DeadlineTests.test_d03_late_receiver_result_rejected",
+      "verification.e1_acceptance_v17.test_d88_guards.DeadlineTests.test_d04_late_receiver_subtest_rejected",
+      "verification.e1_acceptance_v17.test_d88_guards.DeadlineTests.test_d05_late_end_cannot_claim_short_duration",
+      "verification.e1_acceptance_v17.test_d88_guards.DeadlineTests.test_d06_deadline_is_sticky",
+      "verification.e1_acceptance_v17.test_d88_guards.DeadlineTests.test_d07_producer_ceil_not_truncate",
+      "verification.e1_acceptance_v17.test_d88_guards.DeadlineTests.test_d08_clock_and_type_negatives",
+      "verification.e1_acceptance_v17.test_d88_guards.UnionTests.test_u01_disjoint_tagged_positive",
+      "verification.e1_acceptance_v17.test_d88_guards.UnionTests.test_u02_tag_match_never_skips_full_constraints",
+      "verification.e1_acceptance_v17.test_d88_guards.UnionTests.test_u03_missing_unknown_tag_rejected",
+      "verification.e1_acceptance_v17.test_d88_guards.UnionTests.test_u04_ambiguous_oneof_still_rejected",
+      "verification.e1_acceptance_v17.test_d88_guards.UnionTests.test_u05_nullable_object_not_pruned",
+      "verification.e1_acceptance_v17.test_d88_guards.UnionTests.test_u06_optional_tag_not_pruned",
+      "verification.e1_acceptance_v17.test_d88_guards.UnionTests.test_u07_ref_sibling_constraints_still_applied",
+      "verification.e1_acceptance_v17.test_d88_guards.UnionTests.test_u08_strict_tag_types_and_referenced_guard",
+      "verification.e1_acceptance_v17.test_d88_guards.WriterTests.test_w01_actual_page_bytes_equal_original_literal",
+      "verification.e1_acceptance_v17.test_d88_guards.WriterTests.test_w02_order_and_duplicates_rejected",
+      "verification.e1_acceptance_v17.test_d88_guards.WriterTests.test_w03_full_schema_not_bypassed",
+      "verification.e1_acceptance_v17.test_d88_guards.WriterTests.test_w04_generator_mutation_cannot_rewrite_prior_bytes",
+      "verification.e1_acceptance_v17.test_d88_guards.WriterTests.test_w05_record_count_and_page_caps",
+      "verification.e1_acceptance_v17.test_d88_guards.WriterTests.test_w06_line_bytes_gate_includes_lf",
+      "verification.e1_acceptance_v17.test_d88_guards.WriterTests.test_w07_budget_cancel_remains_enforced",
+      "verification.e1_acceptance_v17.test_d88_guards.WriterTests.test_w08_empty_directory_and_unknown_kind",
+      "verification.e1_acceptance_v17.test_d88_guards.ReferenceTests.test_f01_all_fields_and_order_identity",
+      "verification.e1_acceptance_v17.test_d88_guards.ReferenceTests.test_f02_bool_int_types_distinct",
+      "verification.e1_acceptance_v17.test_d88_guards.ReferenceTests.test_f03_nested_or_nonjson_rejected",
+      "verification.e1_acceptance_v17.test_d88_guards.ReferenceTests.test_f04_current_reference_not_success_cache",
+      "verification.e1_acceptance_v17.test_d88_guards.ReferenceTests.test_f05_reference_membership_does_not_hash_objects",
+      "verification.e1_acceptance_v17.test_d88_guards.ReferenceTests.test_f06_original_projection_and_current_bytes",
+      "verification.e1_acceptance_v17.test_d88_guards.ReferenceTests.test_f07_forged_algorithm_not_authorized",
+      "verification.e1_acceptance_v17.test_d88_guards.ReferenceTests.test_f08_forged_dependency_not_authorized",
+      "verification.e1_acceptance_v17.test_d88_guards.MaterialTests.test_b01_empty_capability_valid",
+      "verification.e1_acceptance_v17.test_d88_guards.MaterialTests.test_b02_empty_sources_and_frontends_stay_empty",
+      "verification.e1_acceptance_v17.test_d88_guards.MaterialTests.test_b03_five_populations_zero_units",
+      "verification.e1_acceptance_v17.test_d88_guards.MaterialTests.test_b04_old_empty_cells_still_rejected",
+      "verification.e1_acceptance_v17.test_d88_guards.MaterialTests.test_b05_no_production_or_acceptance_claim",
+      "verification.e1_acceptance_v17.test_d88_guards.MaterialTests.test_b06_nonempty_python_exact_original_material",
+      "verification.e1_acceptance_v17.test_d88_guards.MaterialTests.test_b07_nonempty_mixed_exact_original_material",
+      "verification.e1_acceptance_v17.test_d88_guards.MaterialTests.test_b08_reseal_preserves_zero_source_denominator"
+    ],
+    "test_fast_codec": [
+      "verification.e1_acceptance_v17.test_fast_codec.FastCodecTests.test_c01_ascii_limit_exact",
+      "verification.e1_acceptance_v17.test_fast_codec.FastCodecTests.test_c02_unicode_byte_limit_exact",
+      "verification.e1_acceptance_v17.test_fast_codec.FastCodecTests.test_c03_escape_automaton_valid_values",
+      "verification.e1_acceptance_v17.test_fast_codec.FastCodecTests.test_c04_quoted_brackets_not_depth",
+      "verification.e1_acceptance_v17.test_fast_codec.FastCodecTests.test_c05_depth_checked_before_json_parser",
+      "verification.e1_acceptance_v17.test_fast_codec.FastCodecTests.test_c06_unbalanced_close_rejected",
+      "verification.e1_acceptance_v17.test_fast_codec.FastCodecTests.test_c07_depth_lexer_differential",
+      "verification.e1_acceptance_v17.test_fast_codec.FastCodecTests.test_c08_snapshot_bytes_equal_legacy",
+      "verification.e1_acceptance_v17.test_fast_codec.FastCodecTests.test_c09_bare_ref_reuses_same_constraints",
+      "verification.e1_acceptance_v17.test_fast_codec.FastCodecTests.test_c10_ref_sibling_constraints_not_dropped",
+      "verification.e1_acceptance_v17.test_fast_codec.FastCodecTests.test_c11_ref_wrapper_default_caps_not_dropped",
+      "verification.e1_acceptance_v17.test_fast_codec.FastCodecTests.test_c12_owned_snapshot_not_caller_alias",
+      "verification.e1_acceptance_v17.test_fast_codec.FastCodecTests.test_c13_parent_record_rejects_invalid_origin_schema",
+      "verification.e1_acceptance_v17.test_fast_codec.FastCodecTests.test_c14_parent_record_rejects_unknown_nested_field",
+      "verification.e1_acceptance_v17.test_fast_codec.FastCodecTests.test_c15_contextual_position_not_removed",
+      "verification.e1_acceptance_v17.test_fast_codec.FastCodecTests.test_c16_contextual_reference_not_removed"
+    ],
+    "test_image_identity": [
+      "verification.e1_acceptance_v17.test_image_identity.ImageIdentityTests.test_i01_OCI_gzip_target_and_config_distinct",
+      "verification.e1_acceptance_v17.test_image_identity.ImageIdentityTests.test_i02_classic_uncompressed",
+      "verification.e1_acceptance_v17.test_image_identity.ImageIdentityTests.test_i03_OCI_plain_layer",
+      "verification.e1_acceptance_v17.test_image_identity.ImageIdentityTests.test_i04_fixed_config_mismatch",
+      "verification.e1_acceptance_v17.test_image_identity.ImageIdentityTests.test_i05_fixed_manifest_mismatch",
+      "verification.e1_acceptance_v17.test_image_identity.ImageIdentityTests.test_i06_compressed_layer_corruption",
+      "verification.e1_acceptance_v17.test_image_identity.ImageIdentityTests.test_i07_uncompressed_diffID_mismatch",
+      "verification.e1_acceptance_v17.test_image_identity.ImageIdentityTests.test_i08_manifest_blob_corruption",
+      "verification.e1_acceptance_v17.test_image_identity.ImageIdentityTests.test_i09_duplicate_archive_member",
+      "verification.e1_acceptance_v17.test_image_identity.ImageIdentityTests.test_i10_path_traversal",
+      "verification.e1_acceptance_v17.test_image_identity.ImageIdentityTests.test_i11_outer_link",
+      "verification.e1_acceptance_v17.test_image_identity.ImageIdentityTests.test_i12_wrong_platform",
+      "verification.e1_acceptance_v17.test_image_identity.ImageIdentityTests.test_i13_missing_config",
+      "verification.e1_acceptance_v17.test_image_identity.ImageIdentityTests.test_i14_inspected_layer_chain_mismatch",
+      "verification.e1_acceptance_v17.test_image_identity.ImageIdentityTests.test_i15_multiple_exported_targets",
+      "verification.e1_acceptance_v17.test_image_identity.ImageIdentityTests.test_i16_unknown_layer_compression",
+      "verification.e1_acceptance_v17.test_image_identity.ImageIdentityTests.test_i17_runtime_configID_positive",
+      "verification.e1_acceptance_v17.test_image_identity.ImageIdentityTests.test_i18_runtime_wrong_association_rejected",
+      "verification.e1_acceptance_v17.test_image_identity.ImageIdentityTests.test_i19_inspected_descriptor_size_mismatch",
+      "verification.e1_acceptance_v17.test_image_identity.ImageIdentityTests.test_i20_classic_pinned_repo_digest_required",
+      "verification.e1_acceptance_v17.test_image_identity.ImageIdentityTests.test_i21_real_metadata_shape_without_config_field",
+      "verification.e1_acceptance_v17.test_image_identity.ImageIdentityTests.test_i22_present_wrong_build_config_rejected",
+      "verification.e1_acceptance_v17.test_image_identity.ImageIdentityTests.test_i23_absent_both_build_proofs_rejected",
+      "verification.e1_acceptance_v17.test_image_identity.ImageIdentityTests.test_i24_build_descriptor_or_iid_mismatch_rejected"
+    ],
+    "test_namespace_resources": [
+      "verification.e1_acceptance_v17.test_namespace_resources.NamespaceResourceTests.test_001_actual_source_replay",
+      "verification.e1_acceptance_v17.test_namespace_resources.NamespaceResourceTests.test_002_engine_id_not_label",
+      "verification.e1_acceptance_v17.test_namespace_resources.NamespaceResourceTests.test_003_daemon_restart_detected",
+      "verification.e1_acceptance_v17.test_namespace_resources.NamespaceResourceTests.test_004_namespace_change_detected",
+      "verification.e1_acceptance_v17.test_namespace_resources.NamespaceResourceTests.test_005_incomplete_framing_rejected",
+      "verification.e1_acceptance_v17.test_namespace_resources.NamespaceResourceTests.test_006_multiple_daemons_not_guessed",
+      "verification.e1_acceptance_v17.test_namespace_resources.NamespaceResourceTests.test_007_other_data_root_rejected",
+      "verification.e1_acceptance_v17.test_namespace_resources.NamespaceResourceTests.test_008_device_mismatch_rejected",
+      "verification.e1_acceptance_v17.test_namespace_resources.NamespaceResourceTests.test_009_wrong_df_device_rejected",
+      "verification.e1_acceptance_v17.test_namespace_resources.NamespaceResourceTests.test_010_negative_available_rejected",
+      "verification.e1_acceptance_v17.test_namespace_resources.NamespaceResourceTests.test_011_invalid_block_units_rejected",
+      "verification.e1_acceptance_v17.test_namespace_resources.NamespaceResourceTests.test_012_duplicate_field_rejected",
+      "verification.e1_acceptance_v17.test_namespace_resources.NamespaceResourceTests.test_013_malformed_mount_not_accepted",
+      "verification.e1_acceptance_v17.test_namespace_resources.NamespaceResourceTests.test_014_zero_free_is_zero_not_pass_label",
+      "verification.e1_acceptance_v17.test_namespace_resources.NamespaceResourceTests.test_015_lower_real_observation_used",
+      "verification.e1_acceptance_v17.test_namespace_resources.NamespaceResourceTests.test_016_changed_end_engine_not_accepted"
+    ],
+    "test_native_slices": [
+      "verification.e1_acceptance_v17.test_native_slices.NativeSliceTests.test_n01_complete_no_progress_callback",
+      "verification.e1_acceptance_v17.test_native_slices.NativeSliceTests.test_n02_real_timeout_resumes_same_parser",
+      "verification.e1_acceptance_v17.test_native_slices.NativeSliceTests.test_n03_early_failure_not_replayed",
+      "verification.e1_acceptance_v17.test_native_slices.NativeSliceTests.test_n04_foreign_ValueError_not_replayed",
+      "verification.e1_acceptance_v17.test_native_slices.NativeSliceTests.test_n05_cancel_before_native_call",
+      "verification.e1_acceptance_v17.test_native_slices.NativeSliceTests.test_n06_cancel_between_slices",
+      "verification.e1_acceptance_v17.test_native_slices.NativeSliceTests.test_n07_file_deadline_preserved",
+      "verification.e1_acceptance_v17.test_native_slices.NativeSliceTests.test_n08_read_interrupt_preserved",
+      "verification.e1_acceptance_v17.test_native_slices.NativeSliceTests.test_n09_total_slices_are_bounded",
+      "verification.e1_acceptance_v17.test_native_slices.NativeSliceTests.test_n10_no_tree_is_not_invented",
+      "verification.e1_acceptance_v17.test_native_slices.NativeSliceTests.test_n11_custom_poll_interval_not_weakened",
+      "verification.e1_acceptance_v17.test_native_slices.NativeSliceTests.test_n12_unexpected_native_error_not_hidden"
+    ],
+    "test_public_identity": [
+      "verification.e1_acceptance_v17.test_public_identity.PublicIdentityTests.test_p01_actual_frozen_B1_import",
+      "verification.e1_acceptance_v17.test_public_identity.PublicIdentityTests.test_p02_tool_version_is_not_public_version",
+      "verification.e1_acceptance_v17.test_public_identity.PublicIdentityTests.test_p03_wrong_import_path",
+      "verification.e1_acceptance_v17.test_public_identity.PublicIdentityTests.test_p04_missing_export",
+      "verification.e1_acceptance_v17.test_public_identity.PublicIdentityTests.test_p05_wrong_wire_version",
+      "verification.e1_acceptance_v17.test_public_identity.PublicIdentityTests.test_p06_wrong_baseline",
+      "verification.e1_acceptance_v17.test_public_identity.PublicIdentityTests.test_p07_binding_cannot_redefine_subject_to_tool",
+      "verification.e1_acceptance_v17.test_public_identity.PublicIdentityTests.test_p08_missing_required_module_identity",
+      "verification.e1_acceptance_v17.test_public_identity.PublicIdentityTests.test_p09_new_runtime_is_not_original_D56_byte_grade",
+      "verification.e1_acceptance_v17.test_public_identity.PublicIdentityTests.test_p10_changed_public_source_cannot_pass_identity"
+    ],
+    "test_sampling": [
+      "verification.e1_acceptance_v17.test_sampling.SamplingTests.test_o01_held_frames_are_value_only",
+      "verification.e1_acceptance_v17.test_sampling.SamplingTests.test_o02_no_native_watchdog",
+      "verification.e1_acceptance_v17.test_sampling.SamplingTests.test_o03_sample_and_frame_bounds",
+      "verification.e1_acceptance_v17.test_sampling.SamplingTests.test_o04_missing_thread_is_not_success",
+      "verification.e1_acceptance_v17.test_sampling.SamplingTests.test_o05_invalid_limits_rejected",
+      "verification.e1_acceptance_v17.test_sampling.SamplingTests.test_o06_single_use_and_exit",
+      "verification.e1_acceptance_v17.test_sampling.SamplingTests.test_o07_observer_error_is_retained",
+      "verification.e1_acceptance_v17.test_sampling.SamplingTests.test_o08_no_samples_no_grade"
+    ],
+    "test_source_revision": [
+      "verification.e1_acceptance_v17.test_source_revision.SourceRevisionTests.test_m01_exact_revision",
+      "verification.e1_acceptance_v17.test_source_revision.SourceRevisionTests.test_m02_extra_mapping_rejected",
+      "verification.e1_acceptance_v17.test_source_revision.SourceRevisionTests.test_m03_different_target_rejected",
+      "verification.e1_acceptance_v17.test_source_revision.SourceRevisionTests.test_m04_changed_baseline_rejected",
+      "verification.e1_acceptance_v17.test_source_revision.SourceRevisionTests.test_m05_source_path_traversal_rejected",
+      "verification.e1_acceptance_v17.test_source_revision.SourceRevisionTests.test_m06_backup_path_traversal_rejected",
+      "verification.e1_acceptance_v17.test_source_revision.SourceRevisionTests.test_m07_changed_original_inventory_rejected",
+      "verification.e1_acceptance_v17.test_source_revision.SourceRevisionTests.test_m08_actual_source_byte_mismatch_rejected",
+      "verification.e1_acceptance_v17.test_source_revision.SourceRevisionTests.test_m09_explicit_projection_binds_new_target",
+      "verification.e1_acceptance_v17.test_source_revision.SourceRevisionTests.test_m10_unmapped_input_not_rewritten",
+      "verification.e1_acceptance_v17.test_source_revision.SourceRevisionTests.test_m11_conflicting_originals_rejected",
+      "verification.e1_acceptance_v17.test_source_revision.SourceRevisionTests.test_m12_actual_original_and_new_bytes_both_verified",
+      "verification.e1_acceptance_v17.test_source_revision.SourceRevisionTests.test_m13_source_size_bool_rejected",
+      "verification.e1_acceptance_v17.test_source_revision.SourceRevisionTests.test_m14_missing_revision_field_rejected",
+      "verification.e1_acceptance_v17.test_source_revision.SourceRevisionTests.test_m15_base_API_not_silently_upgraded",
+      "verification.e1_acceptance_v17.test_source_revision.SourceRevisionTests.test_m16_unknown_mapping_fields_rejected"
+    ],
+    "test_span_boundaries": [
+      "verification.e1_acceptance_v17.test_span_boundaries.SpanBoundaryTests.test_s01_empty_file_interval",
+      "verification.e1_acceptance_v17.test_span_boundaries.SpanBoundaryTests.test_s02_zero_width_in_nonempty_source",
+      "verification.e1_acceptance_v17.test_span_boundaries.SpanBoundaryTests.test_s03_reversed_interval",
+      "verification.e1_acceptance_v17.test_span_boundaries.SpanBoundaryTests.test_s04_nonempty_one_byte_remains_valid",
+      "verification.e1_acceptance_v17.test_span_boundaries.SpanBoundaryTests.test_s05_empty_file_EOF_anchor_remains_valid",
+      "verification.e1_acceptance_v17.test_span_boundaries.SpanBoundaryTests.test_s06_BOM_CRLF_Unicode_mapping_unchanged",
+      "verification.e1_acceptance_v17.test_span_boundaries.SpanBoundaryTests.test_s07_split_UTF8_scalar_remains_rejected",
+      "verification.e1_acceptance_v17.test_span_boundaries.SpanBoundaryTests.test_s08_types_and_bounds_remain_rejected"
+    ],
+    "test_structural_replay": [
+      "verification.e1_acceptance_v17.test_structural_replay.StructuralReplayTests.test_r01_same_bytes_still_read_twice",
+      "verification.e1_acceptance_v17.test_structural_replay.StructuralReplayTests.test_r02_empty_second_read_rejected",
+      "verification.e1_acceptance_v17.test_structural_replay.StructuralReplayTests.test_r03_changed_second_bytes_rejected",
+      "verification.e1_acceptance_v17.test_structural_replay.StructuralReplayTests.test_r04_fresh_call_has_no_prior_witness",
+      "verification.e1_acceptance_v17.test_structural_replay.StructuralReplayTests.test_r05_disabled_cache_gets_full_checks",
+      "verification.e1_acceptance_v17.test_structural_replay.StructuralReplayTests.test_r06_byte_and_page_caps_enforced",
+      "verification.e1_acceptance_v17.test_structural_replay.StructuralReplayTests.test_r07_public_api_has_no_replay_switch",
+      "verification.e1_acceptance_v17.test_structural_replay.StructuralReplayTests.test_r08_parsed_rows_are_not_cached_or_shared",
+      "verification.e1_acceptance_v17.test_structural_replay.StructuralReplayTests.test_r09_kind_and_metadata_are_in_key",
+      "verification.e1_acceptance_v17.test_structural_replay.StructuralReplayTests.test_r10_actual_record_count_checked_on_replay",
+      "verification.e1_acceptance_v17.test_structural_replay.StructuralReplayTests.test_r11_key_range_checked_on_replay",
+      "verification.e1_acceptance_v17.test_structural_replay.StructuralReplayTests.test_r12_scope_checked_even_with_witness",
+      "verification.e1_acceptance_v17.test_structural_replay.StructuralReplayTests.test_r13_hash_checked_even_on_cache_hit",
+      "verification.e1_acceptance_v17.test_structural_replay.StructuralReplayTests.test_r14_oversized_cache_never_admits_bytes",
+      "verification.e1_acceptance_v17.test_structural_replay.StructuralReplayTests.test_r15_full_schema_first_pass_and_byte_proof_second",
+      "verification.e1_acceptance_v17.test_structural_replay.StructuralReplayTests.test_r16_no_replay_can_cover_noncanonical_new_bytes",
+      "verification.e1_acceptance_v17.test_structural_replay.StructuralReplayTests.test_r17_public_decode_same_immutable_payload_digest",
+      "verification.e1_acceptance_v17.test_structural_replay.StructuralReplayTests.test_r18_decode_rejects_noncanonical_input",
+      "verification.e1_acceptance_v17.test_structural_replay.StructuralReplayTests.test_r19_decode_still_checks_full_schema",
+      "verification.e1_acceptance_v17.test_structural_replay.StructuralReplayTests.test_r20_decode_still_checks_nested_boolean_type",
+      "verification.e1_acceptance_v17.test_structural_replay.StructuralReplayTests.test_r21_encode_page_valid_bytes_unchanged",
+      "verification.e1_acceptance_v17.test_structural_replay.StructuralReplayTests.test_r22_encode_page_invalid_record_rejected",
+      "verification.e1_acceptance_v17.test_structural_replay.StructuralReplayTests.test_r23_decode_caps_before_parsing",
+      "verification.e1_acceptance_v17.test_structural_replay.StructuralReplayTests.test_r24_fact_projection_does_not_reuse_witness_across_calls"
+    ],
+    "test_validation_runtime": [
+      "verification.e1_acceptance_v17.test_validation_runtime.ValidationRuntimeTests.test_v01_valid_job_unchanged_digest",
+      "verification.e1_acceptance_v17.test_validation_runtime.ValidationRuntimeTests.test_v02_warm_bool_integer_rejected",
+      "verification.e1_acceptance_v17.test_validation_runtime.ValidationRuntimeTests.test_v03_warm_missing_required_rejected",
+      "verification.e1_acceptance_v17.test_validation_runtime.ValidationRuntimeTests.test_v04_warm_unknown_field_rejected",
+      "verification.e1_acceptance_v17.test_validation_runtime.ValidationRuntimeTests.test_v05_nonnullable_null_rejected",
+      "verification.e1_acceptance_v17.test_validation_runtime.ValidationRuntimeTests.test_v06_nullable_field_preserved",
+      "verification.e1_acceptance_v17.test_validation_runtime.ValidationRuntimeTests.test_v07_pattern_rejected",
+      "verification.e1_acceptance_v17.test_validation_runtime.ValidationRuntimeTests.test_v08_unsupported_vocabulary_rejected",
+      "verification.e1_acceptance_v17.test_validation_runtime.ValidationRuntimeTests.test_v09_remote_ref_rejected",
+      "verification.e1_acceptance_v17.test_validation_runtime.ValidationRuntimeTests.test_v10_cycle_rejected_before_compile",
+      "verification.e1_acceptance_v17.test_validation_runtime.ValidationRuntimeTests.test_v11_oneof_zero_rejected",
+      "verification.e1_acceptance_v17.test_validation_runtime.ValidationRuntimeTests.test_v12_oneof_multiple_rejected",
+      "verification.e1_acceptance_v17.test_validation_runtime.ValidationRuntimeTests.test_v13_anyof_positive_and_negative",
+      "verification.e1_acceptance_v17.test_validation_runtime.ValidationRuntimeTests.test_v14_allof_constraints_retained",
+      "verification.e1_acceptance_v17.test_validation_runtime.ValidationRuntimeTests.test_v15_enum_and_const_strict_types",
+      "verification.e1_acceptance_v17.test_validation_runtime.ValidationRuntimeTests.test_v16_unique_items_not_skipped",
+      "verification.e1_acceptance_v17.test_validation_runtime.ValidationRuntimeTests.test_v17_array_limits_retained",
+      "verification.e1_acceptance_v17.test_validation_runtime.ValidationRuntimeTests.test_v18_string_limits_retained",
+      "verification.e1_acceptance_v17.test_validation_runtime.ValidationRuntimeTests.test_v19_integer_range_retained",
+      "verification.e1_acceptance_v17.test_validation_runtime.ValidationRuntimeTests.test_v20_registry_index_tamper_rejected",
+      "verification.e1_acceptance_v17.test_validation_runtime.ValidationRuntimeTests.test_v21_registry_bundle_tamper_rejected",
+      "verification.e1_acceptance_v17.test_validation_runtime.ValidationRuntimeTests.test_v22_failed_load_does_not_cache_success",
+      "verification.e1_acceptance_v17.test_validation_runtime.ValidationRuntimeTests.test_v23_exported_schema_copy_cannot_mutate_cache",
+      "verification.e1_acceptance_v17.test_validation_runtime.ValidationRuntimeTests.test_v24_frozen_registry_and_records",
+      "verification.e1_acceptance_v17.test_validation_runtime.ValidationRuntimeTests.test_v25_differential_registered_definitions",
+      "verification.e1_acceptance_v17.test_validation_runtime.ValidationRuntimeTests.test_v26_unknown_schema_never_falls_back",
+      "verification.e1_acceptance_v17.test_validation_runtime.ValidationRuntimeTests.test_v27_unicode_scalar_positive_negative",
+      "verification.e1_acceptance_v17.test_validation_runtime.ValidationRuntimeTests.test_v28_codec_domain_and_caps_retained",
+      "verification.e1_acceptance_v17.test_validation_runtime.ValidationRuntimeTests.test_v29_literal_bytes_unchanged",
+      "verification.e1_acceptance_v17.test_validation_runtime.ValidationRuntimeTests.test_v30_warmed_validator_checks_changed_data",
+      "verification.e1_acceptance_v17.test_validation_runtime.ValidationRuntimeTests.test_v31_definition_checked_once_input_checked_each_call",
+      "verification.e1_acceptance_v17.test_validation_runtime.ValidationRuntimeTests.test_v32_nested_ref_and_unknown_field_still_rejected"
+    ]
+  },
+  "not_original_D56_implementation_bytes": true,
+  "not_original_E0002_bytes": true,
+  "parent_binding_raw_sha256": "fd2eff90d274bf9ba3b31acdc12450ca808af0158b736e40b87b626bfc3c2ab9",
+  "profile_evidence_ref": {
+    "bytes": 22294,
+    "path": "runtime/d88/i19-material-deadline-20261102-v1/d88-rc8-profile-B09-01/result.json",
+    "sha256": "728edb556ff41184b8ea3f1746cdba28dd070eaaa71bd435ada208abdce1a8a2"
+  },
+  "public_runtime_artifact": "b1-runtime-perf/0.1.0-rc7",
+  "repair": "Public emitted spans keep full schema/domain/size/source-coordinate validation. Private IR still validates exact raw offsets. No private or public wire skip flag; static trusted registry can omit redundant singleton uniqueness encoding only after checked_snapshot_bytes/loads_canonical. Multi-value uniqueness remains exact canonical encoding.",
+  "repair_round": "D88",
+  "schema": "d66-e1-authored-tools/1",
+  "self_excluded": true,
+  "source_artifact_version": "e1-runtimeperf/0.1.0-rc9",
+  "source_revision_ref": {
+    "bytes": 4766,
+    "path": "engine_revisions/e1_runtimeperf_0_1_0_rc9/release.json",
+    "sha256": "297c8ffc8b9039d6609a22689f23bdefd2df966447d76bdaa8b596bb7f3eb563"
+  },
+  "status": "authored_actual_bytes_not_yet_tested",
+  "tool_version": "0.2.11-rc2"
+}

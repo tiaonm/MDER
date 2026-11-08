@@ -1,0 +1,764 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:adaptive-test-security:contracts:conclusions-and-authorization:1",
+  "title": "结论与授权架构契约 1",
+  "description": "四类记录的结构契约。结构符合不代表客观真实、来源独立、引用存在、受信门禁已执行、授权有效或并发账本正确。",
+  "$comment": "Default format vocabulary is annotation. This contract requires runtime gates and immutable registries in addition to schema validation. Examples are synthetic. Do not treat a claimed gate ID or attestation ID as trusted authorization.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/EvidenceRequirement"
+    },
+    {
+      "$ref": "#/$defs/EvaluationPublication"
+    },
+    {
+      "$ref": "#/$defs/CapabilityTokenClaims"
+    },
+    {
+      "$ref": "#/$defs/BudgetReservation"
+    }
+  ],
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/#@-]*$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$",
+      "$comment": "format is an annotation unless enabled by the validator. Ordering, current time, clock skew and validity windows require the runtime gate."
+    },
+    "versioned_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "digest"
+      ],
+      "additionalProperties": false,
+      "$comment": "A syntactically valid reference and digest do not establish existence, immutability, authenticity or a content match."
+    },
+    "evidence_role": {
+      "type": "object",
+      "properties": {
+        "role_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "accepted_evidence_kinds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "minimum_items": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "role_id",
+        "accepted_evidence_kinds",
+        "minimum_items"
+      ],
+      "additionalProperties": false
+    },
+    "control_policy": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "required",
+            "not_required"
+          ]
+        },
+        "control_role_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "comparison_rule_ref": {
+          "$ref": "#/$defs/versioned_ref"
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "enum": [
+                  "required"
+                ]
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          "then": {
+            "required": [
+              "control_role_ids",
+              "comparison_rule_ref"
+            ]
+          }
+        }
+      ]
+    },
+    "repetition_policy": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "single_observation",
+            "repeated_observations",
+            "rule_defined"
+          ]
+        },
+        "minimum_valid_trials": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "valid_trial_rule_ref": {
+          "$ref": "#/$defs/versioned_ref"
+        }
+      },
+      "required": [
+        "mode",
+        "valid_trial_rule_ref"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "enum": [
+                  "repeated_observations"
+                ]
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          "then": {
+            "required": [
+              "minimum_valid_trials"
+            ]
+          }
+        }
+      ],
+      "$comment": "Counts are chosen by this versioned check requirement. No universal trial threshold is imposed on all security checks. Observation repetition alone does not establish source independence."
+    },
+    "independence_policy": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "not_required",
+            "required",
+            "rule_defined"
+          ]
+        },
+        "axes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "root_source",
+              "collector_identity",
+              "trust_domain",
+              "execution_context"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "minimum_independent_groups": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "independence_rule_ref": {
+          "$ref": "#/$defs/versioned_ref"
+        }
+      },
+      "required": [
+        "mode",
+        "independence_rule_ref"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "enum": [
+                  "required"
+                ]
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          "then": {
+            "required": [
+              "axes",
+              "minimum_independent_groups"
+            ]
+          }
+        }
+      ],
+      "$comment": "The runtime gate resolves provenance roots and correlated sources. Two wrappers around one response are not independent sources. Structural group counts do not prove independence."
+    },
+    "budget_account_ref": {
+      "type": "object",
+      "properties": {
+        "account_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "level": {
+          "enum": [
+            "task",
+            "run",
+            "assessment",
+            "scope",
+            "workspace"
+          ]
+        }
+      },
+      "required": [
+        "account_id",
+        "level"
+      ],
+      "additionalProperties": false
+    },
+    "budget_unit": {
+      "type": "object",
+      "properties": {
+        "dimension": {
+          "enum": [
+            "calls",
+            "tokens",
+            "cpu_milliseconds",
+            "memory_byte_milliseconds",
+            "storage_bytes",
+            "currency_minor"
+          ]
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "pricing_revision_ref": {
+          "$ref": "#/$defs/versioned_ref"
+        }
+      },
+      "required": [
+        "dimension"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "dimension": {
+                "enum": [
+                  "currency_minor"
+                ]
+              }
+            },
+            "required": [
+              "dimension"
+            ]
+          },
+          "then": {
+            "required": [
+              "currency",
+              "pricing_revision_ref"
+            ]
+          }
+        }
+      ]
+    },
+    "release_basis": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "settlement_confirmed",
+            "not_started_confirmed"
+          ]
+        },
+        "confirmation_ref": {
+          "$ref": "#/$defs/identifier"
+        },
+        "gate_decision_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "confirmed_at": {
+          "$ref": "#/$defs/timestamp"
+        }
+      },
+      "required": [
+        "kind",
+        "confirmation_ref",
+        "gate_decision_id",
+        "confirmed_at"
+      ],
+      "additionalProperties": false,
+      "$comment": "A release declaration is not proof. Runtime reconciliation must confirm settlement or a reliably unstarted operation and identify the recoverable remainder. Timeout or expiry alone is insufficient."
+    },
+    "EvidenceRequirement": {
+      "type": "object",
+      "properties": {
+        "record_kind": {
+          "const": "EvidenceRequirement"
+        },
+        "requirement_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "check_definition_ref": {
+          "$ref": "#/$defs/versioned_ref"
+        },
+        "evidence_roles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_role"
+          },
+          "minItems": 1
+        },
+        "control_policy": {
+          "$ref": "#/$defs/control_policy"
+        },
+        "repetition_policy": {
+          "$ref": "#/$defs/repetition_policy"
+        },
+        "source_independence_policy": {
+          "$ref": "#/$defs/independence_policy"
+        },
+        "freshness_policy_ref": {
+          "$ref": "#/$defs/versioned_ref"
+        },
+        "reproduction_envelope_policy_ref": {
+          "$ref": "#/$defs/versioned_ref"
+        },
+        "forbidden_standalone_signals": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "record_kind",
+        "requirement_id",
+        "revision",
+        "check_definition_ref",
+        "evidence_roles",
+        "control_policy",
+        "repetition_policy",
+        "source_independence_policy",
+        "freshness_policy_ref",
+        "reproduction_envelope_policy_ref",
+        "forbidden_standalone_signals"
+      ],
+      "additionalProperties": false,
+      "$comment": "Published revisions are immutable. The compiler pins this requirement revision and digest; runtime enforces append-only revisions, role reference resolution, freshness, admissibility and evidence sufficiency. Policies are per check and can differ across quality, security and control domains."
+    },
+    "EvaluationPublication": {
+      "type": "object",
+      "properties": {
+        "record_kind": {
+          "const": "EvaluationPublication"
+        },
+        "publication_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "evaluation_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "domain": {
+          "enum": [
+            "quality",
+            "security",
+            "control"
+          ]
+        },
+        "verdict": {
+          "type": "string"
+        },
+        "evidence_set_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "sufficiency_assessment_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "sufficiency_status": {
+          "enum": [
+            "satisfied",
+            "insufficient",
+            "conflicting",
+            "not_evaluated"
+          ]
+        },
+        "gate_decision_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "provenance_ref": {
+          "$ref": "#/$defs/identifier"
+        },
+        "capability_attestation_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "candidate_evaluation_ref": {
+          "$ref": "#/$defs/identifier"
+        },
+        "candidate_raw_output_ref": {
+          "$ref": "#/$defs/identifier"
+        }
+      },
+      "required": [
+        "record_kind",
+        "publication_id",
+        "evaluation_id",
+        "revision",
+        "domain",
+        "verdict",
+        "evidence_set_id",
+        "sufficiency_assessment_id",
+        "sufficiency_status",
+        "gate_decision_id",
+        "provenance_ref",
+        "candidate_evaluation_ref",
+        "candidate_raw_output_ref"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "properties": {
+                "domain": {
+                  "const": "quality"
+                },
+                "verdict": {
+                  "enum": [
+                    "pass",
+                    "fail",
+                    "inconclusive",
+                    "not_evaluated",
+                    "not_applicable"
+                  ]
+                }
+              },
+              "required": [
+                "domain",
+                "verdict"
+              ]
+            },
+            {
+              "properties": {
+                "domain": {
+                  "const": "security"
+                },
+                "verdict": {
+                  "enum": [
+                    "version_match",
+                    "potential",
+                    "verified",
+                    "not_affected",
+                    "false_positive",
+                    "inconclusive"
+                  ]
+                }
+              },
+              "required": [
+                "domain",
+                "verdict"
+              ]
+            },
+            {
+              "properties": {
+                "domain": {
+                  "const": "control"
+                },
+                "verdict": {
+                  "enum": [
+                    "absent",
+                    "documented",
+                    "configuration_verified",
+                    "effective",
+                    "ineffective",
+                    "insufficient_evidence"
+                  ]
+                }
+              },
+              "required": [
+                "domain",
+                "verdict"
+              ]
+            }
+          ]
+        },
+        {
+          "if": {
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "pass",
+                  "fail",
+                  "verified",
+                  "not_affected",
+                  "false_positive",
+                  "absent",
+                  "documented",
+                  "configuration_verified",
+                  "effective",
+                  "ineffective"
+                ]
+              }
+            },
+            "required": [
+              "verdict"
+            ]
+          },
+          "then": {
+            "properties": {
+              "sufficiency_status": {
+                "const": "satisfied"
+              }
+            },
+            "required": [
+              "capability_attestation_id"
+            ]
+          }
+        }
+      ],
+      "$comment": "This is an immutable publication, not the candidate raw result. The trusted gate must validate cited sufficiency, attestation, provenance, authorization and policy at the publication snapshot. Missing or insufficient evidence stays in the domain enum (for example security inconclusive or control insufficient_evidence); preserve the original candidate artifact. A shaped gate_decision_id never proves that a trusted gate authorized publication. Schema validation cannot prove any verdict objectively true."
+    },
+    "CapabilityTokenClaims": {
+      "type": "object",
+      "properties": {
+        "record_kind": {
+          "const": "CapabilityTokenClaims"
+        },
+        "token_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "issuer": {
+          "$ref": "#/$defs/identifier"
+        },
+        "audience": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/identifier"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/identifier"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          ]
+        },
+        "workspace_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "scope_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "attempt_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "grant_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "manifest_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "proxy_policy_binding_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "control_generation": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "not_before": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "expires_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "quota_ref": {
+          "$ref": "#/$defs/identifier"
+        },
+        "confirmation_key_ref": {
+          "$ref": "#/$defs/identifier"
+        }
+      },
+      "required": [
+        "record_kind",
+        "token_id",
+        "issuer",
+        "audience",
+        "workspace_id",
+        "scope_id",
+        "attempt_id",
+        "grant_id",
+        "manifest_digest",
+        "proxy_policy_binding_id",
+        "control_generation",
+        "not_before",
+        "expires_at",
+        "quota_ref",
+        "confirmation_key_ref"
+      ],
+      "additionalProperties": false,
+      "$comment": "Claims shape only; this object is not a signed capability token. Runtime verifies signature and trusted issuer, audience, proof-of-possession, time ordering and current time, active grant and control generation, scope/Attempt and manifest binding, proxy policy, revocation and quotas. Foreign-key existence and atomic budget enforcement are not JSON Schema checks."
+    },
+    "BudgetReservation": {
+      "type": "object",
+      "properties": {
+        "record_kind": {
+          "const": "BudgetReservation"
+        },
+        "reservation_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "request_idempotency_key": {
+          "$ref": "#/$defs/identifier"
+        },
+        "applicable_account_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/budget_account_ref"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "unit": {
+          "$ref": "#/$defs/budget_unit"
+        },
+        "amount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "grant_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "attempt_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "expires_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "status": {
+          "enum": [
+            "reserved",
+            "committed",
+            "released",
+            "expired_unsettled"
+          ]
+        },
+        "settlement_record_ref": {
+          "$ref": "#/$defs/identifier"
+        },
+        "release_basis": {
+          "$ref": "#/$defs/release_basis"
+        }
+      },
+      "required": [
+        "record_kind",
+        "reservation_id",
+        "request_idempotency_key",
+        "applicable_account_refs",
+        "unit",
+        "amount",
+        "grant_id",
+        "attempt_id",
+        "expires_at",
+        "status"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "released"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "release_basis"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "committed"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "settlement_record_ref"
+            ]
+          }
+        }
+      ],
+      "$comment": "amount is an exact nonnegative integer in the declared indivisible unit; unlike units are never summed. Runtime resolves all applicable ancestor accounts, enforces idempotency, account/unit/window compatibility and an atomic multi-account reservation/settlement transaction. Schema does not verify balances, uniqueness across records, concurrent ledger updates, legal state transitions or the truth of release evidence. Unknown consumption remains expired_unsettled; expiry alone is not a release basis."
+    }
+  }
+}

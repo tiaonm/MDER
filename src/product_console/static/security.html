@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN">
+<!-- 安全项目入口静态壳；构建资源与实际API状态分别核，不把加载占位当就绪。 -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>安全项目 · 来源与适用计划</title>
+  <link rel="stylesheet" href="/static/security.css">
+  <!-- 安全中心由同源模块挂载，HTML本身不派发任务或建立真实检查结果。 -->
+  <script type="module" src="/static/security.js"></script>
+</head>
+<body>
+  <!-- 此占位在模块未就绪时持续显示，保留构建／加载排查提示，不伪造空成功页面。 -->
+  <div id="security-root"><p>安全工作台正在加载；若持续停留，请先按阶段2说明构建前端，再查看浏览器加载错误。</p></div>
+</body>
+</html>

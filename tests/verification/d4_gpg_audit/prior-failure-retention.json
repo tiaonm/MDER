@@ -1,0 +1,34 @@
+{
+  "files": [
+    {
+      "path": "/srv/quality-platform-d4-6a76cca0b89a/acceptance/rc7/paperless/20261024T093947Z-56fd63a4/pytest-28f094bb-0d90-48ee-a72e-881b70473b71.zip",
+      "sha256": "977c0be105133b6ddf0af592eaf2ae21f828e95cf57ec2181566c9ecf9fb3c70"
+    },
+    {
+      "path": "/srv/quality-platform-d4-6a76cca0b89a/database-audits/rc7/paperless-gpg-failure/20261024T095004Z-4a95549df876/result.json",
+      "sha256": "b185052f9f4b64507e9c8a53cf7de03be90ae3a17b6f32478d1bad879cf18130"
+    },
+    {
+      "path": "/srv/quality-platform-d4-6a76cca0b89a/supervisor/rc7/paperless/32c22d55-814c-420d-953f-1f61efaeca25/journal.json",
+      "sha256": "94808e02b9d8511f751a8a6df93b6481e891c6886193aff0f27ab96a8a0ea975"
+    },
+    {
+      "path": "/srv/quality-platform-d4-6a76cca0b89a/supervisor/rc7/paperless/32c22d55-814c-420d-953f-1f61efaeca25/receipt.json",
+      "sha256": "5a0a33ad5300fc8ad3803a6d6cfb47eb567d00137a2149dfac698f4f1b83491b"
+    },
+    {
+      "path": "/srv/quality-platform-d4-6a76cca0b89a/supervisor/rc7/paperless/8f627384-c89d-4ca3-9504-0ccd1a943b0f/journal.json",
+      "sha256": "ee1a3abc7055d2487128a321a1319e3203e14e02abfb3c36161f4f30a8696ebb"
+    },
+    {
+      "path": "/srv/quality-platform-d4-6a76cca0b89a/supervisor/rc7/paperless/8f627384-c89d-4ca3-9504-0ccd1a943b0f/receipt.json",
+      "sha256": "2c3b2c0e8f561fa6a8e38db74186311839d6a59648ed326e7133ac8db320597a"
+    }
+  ],
+  "original_database": "quality_d4_rc7",
+  "run_ids": [
+    "28f094bb-0d90-48ee-a72e-881b70473b71",
+    "b314c105-2b1d-45e6-afa3-e9cd19226a02"
+  ],
+  "schema": "d4-gpg-old-failure-retention/v1"
+}

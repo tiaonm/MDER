@@ -1,0 +1,5 @@
+schema: identity-data/v1
+phase: D1
+identity_refs: []
+data_refs: []
+note: This controlled health endpoint has no target account or credentials.

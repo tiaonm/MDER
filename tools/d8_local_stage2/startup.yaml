@@ -1,0 +1,8 @@
+{
+  "schema": "d8-local-startup/v1",
+  "profile_id": "d8-local-windows-v2",
+  "host": "127.0.0.1",
+  "port": 18768,
+  "stage": "four-case",
+  "isolation": "windows_process_not_container"
+}

@@ -1,0 +1,12 @@
+{
+  "command": [
+    "C:\\Users\\hegua\\Documents\\ChatGPT\\测试\\env\\d2\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "-c",
+    "import sys;sys.path.insert(0,'tests');from pathlib import Path;from verification.e0013_pipeline.frozen_projection import CandidateProjection;p=CandidateProjection(Path.cwd()).install();import unittest;unittest.main(module=None,argv=['unittest','discover','-s','tests/verification/e0013_pipeline','-t','tests','-v'])"
+  ],
+  "exit_code": 1,
+  "timeout_seconds": 30
+}

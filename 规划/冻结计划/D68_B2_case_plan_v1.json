@@ -1,0 +1,900 @@
+{
+  "benign_source_materials": {
+    "existing_M_owned_B1_positive_fixture_read_only_reference_permitted": true,
+    "max_records": 16,
+    "max_source_bytes": 65536,
+    "no_real_target_secret_holdout_or_third_party_copy": true
+  },
+  "component_target": "engine_protocol.semantic/0.1.0-rc1",
+  "execution_permission": false,
+  "future_pure_host_profile": "existing env/d2 CPython3.12.3, standard library plus frozen B1, no Docker/native/model/platform required; execution separately approved",
+  "groups": {
+    "admission": 8,
+    "artifacts": 8,
+    "bytes": 8,
+    "cancellation": 8,
+    "coverage": 8,
+    "events": 8,
+    "evidence": 8,
+    "identity": 8,
+    "legacy": 8,
+    "models": 8,
+    "no_side_effects": 8,
+    "references": 8
+  },
+  "literal_vectors": {
+    "counted_as_subcases_not_additional_methods": true,
+    "expected_bytes_codes_and_hashes_written_without_subject_or_parser_execution": true,
+    "negative": 24,
+    "positive": 12
+  },
+  "method_count": 96,
+  "methods": [
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "identity",
+      "id": "B2-201",
+      "intent": "versions_exact",
+      "method_id": "verification.semantic_protocol_v1.test_identity.IdentityTests.test_b201_versions_exact",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "identity",
+      "id": "B2-202",
+      "intent": "closed_fields_and_types",
+      "method_id": "verification.semantic_protocol_v1.test_identity.IdentityTests.test_b202_closed_fields_and_types",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "identity",
+      "id": "B2-203",
+      "intent": "binding_complete",
+      "method_id": "verification.semantic_protocol_v1.test_identity.IdentityTests.test_b203_binding_complete",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "identity",
+      "id": "B2-204",
+      "intent": "record_id_seed_canonical",
+      "method_id": "verification.semantic_protocol_v1.test_identity.IdentityTests.test_b204_record_id_seed_canonical",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "identity",
+      "id": "B2-205",
+      "intent": "record_id_semantic_set_order",
+      "method_id": "verification.semantic_protocol_v1.test_identity.IdentityTests.test_b205_record_id_semantic_set_order",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "identity",
+      "id": "B2-206",
+      "intent": "ordered_program_order_preserved",
+      "method_id": "verification.semantic_protocol_v1.test_identity.IdentityTests.test_b206_ordered_program_order_preserved",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "identity",
+      "id": "B2-207",
+      "intent": "value_projection_bounded",
+      "method_id": "verification.semantic_protocol_v1.test_identity.IdentityTests.test_b207_value_projection_bounded",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "identity",
+      "id": "B2-208",
+      "intent": "no_private_repr_identity",
+      "method_id": "verification.semantic_protocol_v1.test_identity.IdentityTests.test_b208_no_private_repr_identity",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "admission",
+      "id": "B2-209",
+      "intent": "nonnull_plan_and_expectation",
+      "method_id": "verification.semantic_protocol_v1.test_admission.AdmissionTests.test_b209_nonnull_plan_and_expectation",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "admission",
+      "id": "B2-210",
+      "intent": "untrusted_plan_rejected",
+      "method_id": "verification.semantic_protocol_v1.test_admission.AdmissionTests.test_b210_untrusted_plan_rejected",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "admission",
+      "id": "B2-211",
+      "intent": "candidate_not_production_ready",
+      "method_id": "verification.semantic_protocol_v1.test_admission.AdmissionTests.test_b211_candidate_not_production_ready",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "admission",
+      "id": "B2-212",
+      "intent": "engineering_explicit_grant",
+      "method_id": "verification.semantic_protocol_v1.test_admission.AdmissionTests.test_b212_engineering_explicit_grant",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "admission",
+      "id": "B2-213",
+      "intent": "source_manifest_closure",
+      "method_id": "verification.semantic_protocol_v1.test_admission.AdmissionTests.test_b213_source_manifest_closure",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "admission",
+      "id": "B2-214",
+      "intent": "release_dependency_pins",
+      "method_id": "verification.semantic_protocol_v1.test_admission.AdmissionTests.test_b214_release_dependency_pins",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "admission",
+      "id": "B2-215",
+      "intent": "live_profile_cumulative_impl_rejected",
+      "method_id": "verification.semantic_protocol_v1.test_admission.AdmissionTests.test_b215_live_profile_cumulative_impl_rejected",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "admission",
+      "id": "B2-216",
+      "intent": "cumulative_exception_explicit_approval",
+      "method_id": "verification.semantic_protocol_v1.test_admission.AdmissionTests.test_b216_cumulative_exception_explicit_approval",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "references",
+      "id": "B2-217",
+      "intent": "source_read_scope_current",
+      "method_id": "verification.semantic_protocol_v1.test_references.ReferenceTests.test_b217_source_read_scope_current",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "references",
+      "id": "B2-218",
+      "intent": "same_hash_cross_scope_rejected",
+      "method_id": "verification.semantic_protocol_v1.test_references.ReferenceTests.test_b218_same_hash_cross_scope_rejected",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "references",
+      "id": "B2-219",
+      "intent": "cross_attempt_uncommitted_rejected",
+      "method_id": "verification.semantic_protocol_v1.test_references.ReferenceTests.test_b219_cross_attempt_uncommitted_rejected",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "references",
+      "id": "B2-220",
+      "intent": "exact_bytes_and_schema_ref",
+      "method_id": "verification.semantic_protocol_v1.test_references.ReferenceTests.test_b220_exact_bytes_and_schema_ref",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "references",
+      "id": "B2-221",
+      "intent": "local_external_discriminator",
+      "method_id": "verification.semantic_protocol_v1.test_references.ReferenceTests.test_b221_local_external_discriminator",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "references",
+      "id": "B2-222",
+      "intent": "legacy_envelope_identity_kept",
+      "method_id": "verification.semantic_protocol_v1.test_references.ReferenceTests.test_b222_legacy_envelope_identity_kept",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "references",
+      "id": "B2-223",
+      "intent": "ancestor_read_explicit_scope",
+      "method_id": "verification.semantic_protocol_v1.test_references.ReferenceTests.test_b223_ancestor_read_explicit_scope",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "references",
+      "id": "B2-224",
+      "intent": "stale_grant_rejected",
+      "method_id": "verification.semantic_protocol_v1.test_references.ReferenceTests.test_b224_stale_grant_rejected",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "models",
+      "id": "B2-225",
+      "intent": "explicit_empty_bundle",
+      "method_id": "verification.semantic_protocol_v1.test_models.ModelTests.test_b225_explicit_empty_bundle",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "models",
+      "id": "B2-226",
+      "intent": "omitted_models_not_empty",
+      "method_id": "verification.semantic_protocol_v1.test_models.ModelTests.test_b226_omitted_models_not_empty",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "models",
+      "id": "B2-227",
+      "intent": "declarative_effect_no_code",
+      "method_id": "verification.semantic_protocol_v1.test_models.ModelTests.test_b227_declarative_effect_no_code",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "models",
+      "id": "B2-228",
+      "intent": "license_refs_required",
+      "method_id": "verification.semantic_protocol_v1.test_models.ModelTests.test_b228_license_refs_required",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "models",
+      "id": "B2-229",
+      "intent": "model_revision_fixed",
+      "method_id": "verification.semantic_protocol_v1.test_models.ModelTests.test_b229_model_revision_fixed",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "models",
+      "id": "B2-230",
+      "intent": "withdrawn_model_rejected",
+      "method_id": "verification.semantic_protocol_v1.test_models.ModelTests.test_b230_withdrawn_model_rejected",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "models",
+      "id": "B2-231",
+      "intent": "model_applicability_exact",
+      "method_id": "verification.semantic_protocol_v1.test_models.ModelTests.test_b231_model_applicability_exact",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "models",
+      "id": "B2-232",
+      "intent": "model_set_drift_rejected",
+      "method_id": "verification.semantic_protocol_v1.test_models.ModelTests.test_b232_model_set_drift_rejected",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "artifacts",
+      "id": "B2-233",
+      "intent": "valid_multi_kind_directory",
+      "method_id": "verification.semantic_protocol_v1.test_artifacts.ArtifactTests.test_b233_valid_multi_kind_directory",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "artifacts",
+      "id": "B2-234",
+      "intent": "duplicate_disordered_keys",
+      "method_id": "verification.semantic_protocol_v1.test_artifacts.ArtifactTests.test_b234_duplicate_disordered_keys",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "artifacts",
+      "id": "B2-235",
+      "intent": "wrong_page_bytes_digest",
+      "method_id": "verification.semantic_protocol_v1.test_artifacts.ArtifactTests.test_b235_wrong_page_bytes_digest",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "artifacts",
+      "id": "B2-236",
+      "intent": "wrong_record_schema_producer",
+      "method_id": "verification.semantic_protocol_v1.test_artifacts.ArtifactTests.test_b236_wrong_record_schema_producer",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "artifacts",
+      "id": "B2-237",
+      "intent": "target_ids_and_kinds",
+      "method_id": "verification.semantic_protocol_v1.test_artifacts.ArtifactTests.test_b237_target_ids_and_kinds",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "artifacts",
+      "id": "B2-238",
+      "intent": "page_line_member_boundaries",
+      "method_id": "verification.semantic_protocol_v1.test_artifacts.ArtifactTests.test_b238_page_line_member_boundaries",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "artifacts",
+      "id": "B2-239",
+      "intent": "shared_evidence_limit",
+      "method_id": "verification.semantic_protocol_v1.test_artifacts.ArtifactTests.test_b239_shared_evidence_limit",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "artifacts",
+      "id": "B2-240",
+      "intent": "header_no_self_hash_cycle",
+      "method_id": "verification.semantic_protocol_v1.test_artifacts.ArtifactTests.test_b240_header_no_self_hash_cycle",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "evidence",
+      "id": "B2-241",
+      "intent": "span_bom_crlf_exact",
+      "method_id": "verification.semantic_protocol_v1.test_evidence.EvidenceTests.test_b241_span_bom_crlf_exact",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "evidence",
+      "id": "B2-242",
+      "intent": "anchor_not_value",
+      "method_id": "verification.semantic_protocol_v1.test_evidence.EvidenceTests.test_b242_anchor_not_value",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "evidence",
+      "id": "B2-243",
+      "intent": "derived_nonempty_premises",
+      "method_id": "verification.semantic_protocol_v1.test_evidence.EvidenceTests.test_b243_derived_nonempty_premises",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "evidence",
+      "id": "B2-244",
+      "intent": "witness_dependency_dag",
+      "method_id": "verification.semantic_protocol_v1.test_evidence.EvidenceTests.test_b244_witness_dependency_dag",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "evidence",
+      "id": "B2-245",
+      "intent": "cfg_call_cycles_not_proof_cycles",
+      "method_id": "verification.semantic_protocol_v1.test_evidence.EvidenceTests.test_b245_cfg_call_cycles_not_proof_cycles",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "evidence",
+      "id": "B2-246",
+      "intent": "self_support_or_missing_parent",
+      "method_id": "verification.semantic_protocol_v1.test_evidence.EvidenceTests.test_b246_self_support_or_missing_parent",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "evidence",
+      "id": "B2-247",
+      "intent": "edge_specific_summary_depth5",
+      "method_id": "verification.semantic_protocol_v1.test_evidence.EvidenceTests.test_b247_edge_specific_summary_depth5",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "evidence",
+      "id": "B2-248",
+      "intent": "static_only_not_runtime_security",
+      "method_id": "verification.semantic_protocol_v1.test_evidence.EvidenceTests.test_b248_static_only_not_runtime_security",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "coverage",
+      "id": "B2-249",
+      "intent": "manifest_not_run_denominator",
+      "method_id": "verification.semantic_protocol_v1.test_coverage.CoverageTests.test_b249_manifest_not_run_denominator",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "coverage",
+      "id": "B2-250",
+      "intent": "failed_parse_unknown_total",
+      "method_id": "verification.semantic_protocol_v1.test_coverage.CoverageTests.test_b250_failed_parse_unknown_total",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "coverage",
+      "id": "B2-251",
+      "intent": "processing_partition",
+      "method_id": "verification.semantic_protocol_v1.test_coverage.CoverageTests.test_b251_processing_partition",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "coverage",
+      "id": "B2-252",
+      "intent": "population_revision_monotonic",
+      "method_id": "verification.semantic_protocol_v1.test_coverage.CoverageTests.test_b252_population_revision_monotonic",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "coverage",
+      "id": "B2-253",
+      "intent": "overflow_in_eight",
+      "method_id": "verification.semantic_protocol_v1.test_coverage.CoverageTests.test_b253_overflow_in_eight",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "coverage",
+      "id": "B2-254",
+      "intent": "unknown_callee_in_128",
+      "method_id": "verification.semantic_protocol_v1.test_coverage.CoverageTests.test_b254_unknown_callee_in_128",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "coverage",
+      "id": "B2-255",
+      "intent": "loss_reason_affected_refs",
+      "method_id": "verification.semantic_protocol_v1.test_coverage.CoverageTests.test_b255_loss_reason_affected_refs",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "coverage",
+      "id": "B2-256",
+      "intent": "empty_denominator_not_100",
+      "method_id": "verification.semantic_protocol_v1.test_coverage.CoverageTests.test_b256_empty_denominator_not_100",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "events",
+      "id": "B2-257",
+      "intent": "strict_lf_framing",
+      "method_id": "verification.semantic_protocol_v1.test_events.EventTests.test_b257_strict_lf_framing",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "events",
+      "id": "B2-258",
+      "intent": "duplicate_bom_truncated_multijson",
+      "method_id": "verification.semantic_protocol_v1.test_events.EventTests.test_b258_duplicate_bom_truncated_multijson",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "events",
+      "id": "B2-259",
+      "intent": "attempt_stream_seq_independent",
+      "method_id": "verification.semantic_protocol_v1.test_events.EventTests.test_b259_attempt_stream_seq_independent",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "events",
+      "id": "B2-260",
+      "intent": "out_of_order_postterminal",
+      "method_id": "verification.semantic_protocol_v1.test_events.EventTests.test_b260_out_of_order_postterminal",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "events",
+      "id": "B2-261",
+      "intent": "artifact_not_commit",
+      "method_id": "verification.semantic_protocol_v1.test_events.EventTests.test_b261_artifact_not_commit",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "events",
+      "id": "B2-262",
+      "intent": "cancel_no_success_terminal",
+      "method_id": "verification.semantic_protocol_v1.test_events.EventTests.test_b262_cancel_no_success_terminal",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "events",
+      "id": "B2-263",
+      "intent": "failure_reason_not_counter_alias",
+      "method_id": "verification.semantic_protocol_v1.test_events.EventTests.test_b263_failure_reason_not_counter_alias",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "events",
+      "id": "B2-264",
+      "intent": "eof_distinct_real_exit",
+      "method_id": "verification.semantic_protocol_v1.test_events.EventTests.test_b264_eof_distinct_real_exit",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "cancellation",
+      "id": "B2-265",
+      "intent": "latch_not_cleared",
+      "method_id": "verification.semantic_protocol_v1.test_cancellation.CancellationTests.test_b265_latch_not_cleared",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "cancellation",
+      "id": "B2-266",
+      "intent": "attempt_nonce_time",
+      "method_id": "verification.semantic_protocol_v1.test_cancellation.CancellationTests.test_b266_attempt_nonce_time",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "cancellation",
+      "id": "B2-267",
+      "intent": "checkpoint_partition",
+      "method_id": "verification.semantic_protocol_v1.test_cancellation.CancellationTests.test_b267_checkpoint_partition",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "cancellation",
+      "id": "B2-268",
+      "intent": "late_cancel_result_not_stageable",
+      "method_id": "verification.semantic_protocol_v1.test_cancellation.CancellationTests.test_b268_late_cancel_result_not_stageable",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "cancellation",
+      "id": "B2-269",
+      "intent": "deadline_not_publication_limit",
+      "method_id": "verification.semantic_protocol_v1.test_cancellation.CancellationTests.test_b269_deadline_not_publication_limit",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "cancellation",
+      "id": "B2-270",
+      "intent": "missing_os_exit_unknown",
+      "method_id": "verification.semantic_protocol_v1.test_cancellation.CancellationTests.test_b270_missing_os_exit_unknown",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "cancellation",
+      "id": "B2-271",
+      "intent": "receipt_never_commit",
+      "method_id": "verification.semantic_protocol_v1.test_cancellation.CancellationTests.test_b271_receipt_never_commit",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "cancellation",
+      "id": "B2-272",
+      "intent": "restart_not_auto_submit",
+      "method_id": "verification.semantic_protocol_v1.test_cancellation.CancellationTests.test_b272_restart_not_auto_submit",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "legacy",
+      "id": "B2-273",
+      "intent": "b1_files_exports_unchanged",
+      "method_id": "verification.semantic_protocol_v1.test_legacy.LegacyTests.test_b273_b1_files_exports_unchanged",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "legacy",
+      "id": "B2-274",
+      "intent": "b1_rejects_analyze",
+      "method_id": "verification.semantic_protocol_v1.test_legacy.LegacyTests.test_b274_b1_rejects_analyze",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "legacy",
+      "id": "B2-275",
+      "intent": "no_old_protocol_rewrite",
+      "method_id": "verification.semantic_protocol_v1.test_legacy.LegacyTests.test_b275_no_old_protocol_rewrite",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "legacy",
+      "id": "B2-276",
+      "intent": "b1_positive_bytes_valid",
+      "method_id": "verification.semantic_protocol_v1.test_legacy.LegacyTests.test_b276_b1_positive_bytes_valid",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "legacy",
+      "id": "B2-277",
+      "intent": "foreign_e1_factset_grant",
+      "method_id": "verification.semantic_protocol_v1.test_legacy.LegacyTests.test_b277_foreign_e1_factset_grant",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "legacy",
+      "id": "B2-278",
+      "intent": "legacy_span_pair_exact",
+      "method_id": "verification.semantic_protocol_v1.test_legacy.LegacyTests.test_b278_legacy_span_pair_exact",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "legacy",
+      "id": "B2-279",
+      "intent": "no_index_shell_semantic_job",
+      "method_id": "verification.semantic_protocol_v1.test_legacy.LegacyTests.test_b279_no_index_shell_semantic_job",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "legacy",
+      "id": "B2-280",
+      "intent": "adapter_exact_schema_pair",
+      "method_id": "verification.semantic_protocol_v1.test_legacy.LegacyTests.test_b280_adapter_exact_schema_pair",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "bytes",
+      "id": "B2-281",
+      "intent": "literal_positive12",
+      "method_id": "verification.semantic_protocol_v1.test_bytes.ByteTests.test_b281_literal_positive12",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "bytes",
+      "id": "B2-282",
+      "intent": "literal_negative24",
+      "method_id": "verification.semantic_protocol_v1.test_bytes.ByteTests.test_b282_literal_negative24",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "bytes",
+      "id": "B2-283",
+      "intent": "unicode_and_number_atoms",
+      "method_id": "verification.semantic_protocol_v1.test_bytes.ByteTests.test_b283_unicode_and_number_atoms",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "bytes",
+      "id": "B2-284",
+      "intent": "unknown_schema_remote_ref",
+      "method_id": "verification.semantic_protocol_v1.test_bytes.ByteTests.test_b284_unknown_schema_remote_ref",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "bytes",
+      "id": "B2-285",
+      "intent": "no_json_float_nan_duplicate",
+      "method_id": "verification.semantic_protocol_v1.test_bytes.ByteTests.test_b285_no_json_float_nan_duplicate",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "bytes",
+      "id": "B2-286",
+      "intent": "fixture_bytes_not_subject_golden",
+      "method_id": "verification.semantic_protocol_v1.test_bytes.ByteTests.test_b286_fixture_bytes_not_subject_golden",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "bytes",
+      "id": "B2-287",
+      "intent": "jsonl_page_exact",
+      "method_id": "verification.semantic_protocol_v1.test_bytes.ByteTests.test_b287_jsonl_page_exact",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "bytes",
+      "id": "B2-288",
+      "intent": "manifest_inventory_self_exclusion",
+      "method_id": "verification.semantic_protocol_v1.test_bytes.ByteTests.test_b288_manifest_inventory_self_exclusion",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "no_side_effects",
+      "id": "B2-289",
+      "intent": "import_no_schema_reads",
+      "method_id": "verification.semantic_protocol_v1.test_no_side_effects.SideEffectTests.test_b289_import_no_schema_reads",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "no_side_effects",
+      "id": "B2-290",
+      "intent": "import_no_target_fs",
+      "method_id": "verification.semantic_protocol_v1.test_no_side_effects.SideEffectTests.test_b290_import_no_target_fs",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "no_side_effects",
+      "id": "B2-291",
+      "intent": "import_no_process_network",
+      "method_id": "verification.semantic_protocol_v1.test_no_side_effects.SideEffectTests.test_b291_import_no_process_network",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "no_side_effects",
+      "id": "B2-292",
+      "intent": "no_provider_or_model_calls",
+      "method_id": "verification.semantic_protocol_v1.test_no_side_effects.SideEffectTests.test_b292_no_provider_or_model_calls",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "no_side_effects",
+      "id": "B2-293",
+      "intent": "reader_not_path_resolver",
+      "method_id": "verification.semantic_protocol_v1.test_no_side_effects.SideEffectTests.test_b293_reader_not_path_resolver",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "no_side_effects",
+      "id": "B2-294",
+      "intent": "receipt_not_authorization",
+      "method_id": "verification.semantic_protocol_v1.test_no_side_effects.SideEffectTests.test_b294_receipt_not_authorization",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "no_side_effects",
+      "id": "B2-295",
+      "intent": "missing_dep_no_install",
+      "method_id": "verification.semantic_protocol_v1.test_no_side_effects.SideEffectTests.test_b295_missing_dep_no_install",
+      "run": false
+    },
+    {
+      "authored": false,
+      "discovered": false,
+      "group": "no_side_effects",
+      "id": "B2-296",
+      "intent": "no_global_registration",
+      "method_id": "verification.semantic_protocol_v1.test_no_side_effects.SideEffectTests.test_b296_no_global_registration",
+      "run": false
+    }
+  ],
+  "not_E1_80_E2_36_or_D66_32": true,
+  "schema": "d68-b2-case-author-plan/1"
+}

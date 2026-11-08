@@ -1,0 +1,2 @@
+"""原创同名入口标签，不替代已显式导入的精确子模块。"""
+label = "Printed reading collection"

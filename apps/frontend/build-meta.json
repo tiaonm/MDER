@@ -1,0 +1,1695 @@
+{
+  "inputs": {
+    "node_modules/react/cjs/react.production.js": {
+      "bytes": 18040,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/react/index.js": {
+      "bytes": 186,
+      "imports": [
+        {
+          "path": "node_modules/react/cjs/react.production.js",
+          "kind": "require-call",
+          "original": "./cjs/react.production.js"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/scheduler/cjs/scheduler.production.js": {
+      "bytes": 10181,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/scheduler/index.js": {
+      "bytes": 194,
+      "imports": [
+        {
+          "path": "node_modules/scheduler/cjs/scheduler.production.js",
+          "kind": "require-call",
+          "original": "./cjs/scheduler.production.js"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/react-dom/cjs/react-dom.production.js": {
+      "bytes": 7326,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "require-call",
+          "original": "react"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/react-dom/index.js": {
+      "bytes": 1359,
+      "imports": [
+        {
+          "path": "node_modules/react-dom/cjs/react-dom.production.js",
+          "kind": "require-call",
+          "original": "./cjs/react-dom.production.js"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/react-dom/cjs/react-dom-client.production.js": {
+      "bytes": 625168,
+      "imports": [
+        {
+          "path": "node_modules/scheduler/index.js",
+          "kind": "require-call",
+          "original": "scheduler"
+        },
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "require-call",
+          "original": "react"
+        },
+        {
+          "path": "node_modules/react-dom/index.js",
+          "kind": "require-call",
+          "original": "react-dom"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/react-dom/client.js": {
+      "bytes": 1373,
+      "imports": [
+        {
+          "path": "node_modules/react-dom/cjs/react-dom-client.production.js",
+          "kind": "require-call",
+          "original": "./cjs/react-dom-client.production.js"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/gsap/gsap-core.js": {
+      "bytes": 171676,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/gsap/CSSPlugin.js": {
+      "bytes": 65156,
+      "imports": [
+        {
+          "path": "node_modules/gsap/gsap-core.js",
+          "kind": "import-statement",
+          "original": "./gsap-core.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/gsap/index.js": {
+      "bytes": 664,
+      "imports": [
+        {
+          "path": "node_modules/gsap/gsap-core.js",
+          "kind": "import-statement",
+          "original": "./gsap-core.js"
+        },
+        {
+          "path": "node_modules/gsap/CSSPlugin.js",
+          "kind": "import-statement",
+          "original": "./CSSPlugin.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@gsap/react/src/index.js": {
+      "bytes": 2325,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "node_modules/gsap/index.js",
+          "kind": "import-statement",
+          "original": "gsap"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/shaders/passes.js": {
+      "bytes": 3914,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/reflection-engine.js": {
+      "bytes": 21343,
+      "imports": [
+        {
+          "path": "src/shaders/passes.js",
+          "kind": "import-statement",
+          "original": "./shaders/passes.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/reflective.css": {
+      "bytes": 4536,
+      "imports": []
+    },
+    "node_modules/react/cjs/react-jsx-runtime.production.js": {
+      "bytes": 976,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/react/jsx-runtime.js": {
+      "bytes": 210,
+      "imports": [
+        {
+          "path": "node_modules/react/cjs/react-jsx-runtime.production.js",
+          "kind": "require-call",
+          "original": "./cjs/react-jsx-runtime.production.js"
+        }
+      ],
+      "format": "cjs"
+    },
+    "src/ReflectiveCard.jsx": {
+      "bytes": 4607,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "node_modules/gsap/index.js",
+          "kind": "import-statement",
+          "original": "gsap"
+        },
+        {
+          "path": "node_modules/@gsap/react/src/index.js",
+          "kind": "import-statement",
+          "original": "@gsap/react"
+        },
+        {
+          "path": "src/reflection-engine.js",
+          "kind": "import-statement",
+          "original": "./reflection-engine.js"
+        },
+        {
+          "path": "src/reflective.css",
+          "kind": "import-statement",
+          "original": "./reflective.css"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../src/product_console/static/ledger.js": {
+      "bytes": 4475,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/PlanReferences.css": {
+      "bytes": 14778,
+      "imports": []
+    },
+    "src/PlanReferences.jsx": {
+      "bytes": 30819,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "node_modules/gsap/index.js",
+          "kind": "import-statement",
+          "original": "gsap"
+        },
+        {
+          "path": "node_modules/@gsap/react/src/index.js",
+          "kind": "import-statement",
+          "original": "@gsap/react"
+        },
+        {
+          "path": "../../src/product_console/static/ledger.js",
+          "kind": "import-statement",
+          "original": "../../../src/product_console/static/ledger.js"
+        },
+        {
+          "path": "src/PlanReferences.css",
+          "kind": "import-statement",
+          "original": "./PlanReferences.css"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/plans.css": {
+      "bytes": 15959,
+      "imports": []
+    },
+    "src/PlansPanel.jsx": {
+      "bytes": 32936,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "node_modules/gsap/index.js",
+          "kind": "import-statement",
+          "original": "gsap"
+        },
+        {
+          "path": "node_modules/@gsap/react/src/index.js",
+          "kind": "import-statement",
+          "original": "@gsap/react"
+        },
+        {
+          "path": "src/PlanReferences.jsx",
+          "kind": "import-statement",
+          "original": "./PlanReferences.jsx"
+        },
+        {
+          "path": "src/plans.css",
+          "kind": "import-statement",
+          "original": "./plans.css"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/NativeRunsPanel.css": {
+      "bytes": 17491,
+      "imports": []
+    },
+    "src/NativeRunsPanel.jsx": {
+      "bytes": 39072,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/NativeRunsPanel.css",
+          "kind": "import-statement",
+          "original": "./NativeRunsPanel.css"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/Workbench.css": {
+      "bytes": 24211,
+      "imports": []
+    },
+    "src/ProjectPlanning.css": {
+      "bytes": 8839,
+      "imports": []
+    },
+    "src/ProjectPlanning.jsx": {
+      "bytes": 18246,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/ProjectPlanning.css",
+          "kind": "import-statement",
+          "original": "./ProjectPlanning.css"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/ImportedTestExecution.css": {
+      "bytes": 6497,
+      "imports": []
+    },
+    "src/ImportedTestExecution.jsx": {
+      "bytes": 23544,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/ImportedTestExecution.css",
+          "kind": "import-statement",
+          "original": "./ImportedTestExecution.css"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/SupplementalTests.css": {
+      "bytes": 2887,
+      "imports": []
+    },
+    "src/SupplementalTests.jsx": {
+      "bytes": 16241,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/SupplementalTests.css",
+          "kind": "import-statement",
+          "original": "./SupplementalTests.css"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/MaterialReview.css": {
+      "bytes": 4501,
+      "imports": []
+    },
+    "src/MaterialReview.jsx": {
+      "bytes": 23484,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/MaterialReview.css",
+          "kind": "import-statement",
+          "original": "./MaterialReview.css"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/Followups.css": {
+      "bytes": 5037,
+      "imports": []
+    },
+    "src/Followups.jsx": {
+      "bytes": 27023,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/Followups.css",
+          "kind": "import-statement",
+          "original": "./Followups.css"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/JointDelivery.css": {
+      "bytes": 5644,
+      "imports": []
+    },
+    "src/JointDelivery.jsx": {
+      "bytes": 35686,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/JointDelivery.css",
+          "kind": "import-statement",
+          "original": "./JointDelivery.css"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/Workbench.jsx": {
+      "bytes": 56403,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/Workbench.css",
+          "kind": "import-statement",
+          "original": "./Workbench.css"
+        },
+        {
+          "path": "src/ProjectPlanning.jsx",
+          "kind": "import-statement",
+          "original": "./ProjectPlanning.jsx"
+        },
+        {
+          "path": "src/ImportedTestExecution.jsx",
+          "kind": "import-statement",
+          "original": "./ImportedTestExecution.jsx"
+        },
+        {
+          "path": "src/SupplementalTests.jsx",
+          "kind": "import-statement",
+          "original": "./SupplementalTests.jsx"
+        },
+        {
+          "path": "src/MaterialReview.jsx",
+          "kind": "import-statement",
+          "original": "./MaterialReview.jsx"
+        },
+        {
+          "path": "src/Followups.jsx",
+          "kind": "import-statement",
+          "original": "./Followups.jsx"
+        },
+        {
+          "path": "src/JointDelivery.jsx",
+          "kind": "import-statement",
+          "original": "./JointDelivery.jsx"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/demo.css": {
+      "bytes": 1824,
+      "imports": []
+    },
+    "src/main.jsx": {
+      "bytes": 4186,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "node_modules/react-dom/client.js",
+          "kind": "import-statement",
+          "original": "react-dom/client"
+        },
+        {
+          "path": "src/ReflectiveCard.jsx",
+          "kind": "import-statement",
+          "original": "./ReflectiveCard.jsx"
+        },
+        {
+          "path": "src/PlansPanel.jsx",
+          "kind": "import-statement",
+          "original": "./PlansPanel.jsx"
+        },
+        {
+          "path": "src/NativeRunsPanel.jsx",
+          "kind": "import-statement",
+          "original": "./NativeRunsPanel.jsx"
+        },
+        {
+          "path": "src/Workbench.jsx",
+          "kind": "import-statement",
+          "original": "./Workbench.jsx"
+        },
+        {
+          "path": "src/demo.css",
+          "kind": "import-statement",
+          "original": "./demo.css"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/security/api.js": {
+      "bytes": 2158,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/security/intake.js": {
+      "bytes": 5529,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/security/tasks.css": {
+      "bytes": 501,
+      "imports": []
+    },
+    "src/security/OSVTasks.jsx": {
+      "bytes": 9538,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/security/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "src/security/tasks.css",
+          "kind": "import-statement",
+          "original": "./tasks.css"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/security/SQLRuleSelection.jsx": {
+      "bytes": 5926,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/security/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/security/ProcessCryptoRuleSelection.jsx": {
+      "bytes": 6082,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/security/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/security/SemgrepTasks.jsx": {
+      "bytes": 11025,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/security/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "src/security/tasks.css",
+          "kind": "import-statement",
+          "original": "./tasks.css"
+        },
+        {
+          "path": "src/security/SQLRuleSelection.jsx",
+          "kind": "import-statement",
+          "original": "./SQLRuleSelection.jsx"
+        },
+        {
+          "path": "src/security/ProcessCryptoRuleSelection.jsx",
+          "kind": "import-statement",
+          "original": "./ProcessCryptoRuleSelection.jsx"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/security/native-selection-state.mjs": {
+      "bytes": 14094,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/security/NativeTasks.jsx": {
+      "bytes": 12351,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/security/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "src/security/native-selection-state.mjs",
+          "kind": "import-statement",
+          "original": "./native-selection-state.mjs"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/security/project-analysis-state.mjs": {
+      "bytes": 2395,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/security/project-analysis.css": {
+      "bytes": 848,
+      "imports": []
+    },
+    "src/security/ProjectAnalysis.jsx": {
+      "bytes": 7723,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/security/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "src/security/project-analysis-state.mjs",
+          "kind": "import-statement",
+          "original": "./project-analysis-state.mjs"
+        },
+        {
+          "path": "src/security/project-analysis.css",
+          "kind": "import-statement",
+          "original": "./project-analysis.css"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/security/kernel-draft-state.mjs": {
+      "bytes": 5952,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/security/EngineKernelDrafts.jsx": {
+      "bytes": 6663,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/security/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "src/security/kernel-draft-state.mjs",
+          "kind": "import-statement",
+          "original": "./kernel-draft-state.mjs"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/security/engine-run-evaluation-state.mjs": {
+      "bytes": 7791,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/security/EngineRunEvaluation.jsx": {
+      "bytes": 6346,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/security/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "src/security/engine-run-evaluation-state.mjs",
+          "kind": "import-statement",
+          "original": "./engine-run-evaluation-state.mjs"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/security/engine-integration-state.mjs": {
+      "bytes": 10136,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/security/engine-integration.css": {
+      "bytes": 2916,
+      "imports": []
+    },
+    "src/security/EngineIntegration.jsx": {
+      "bytes": 19086,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/security/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "src/security/EngineKernelDrafts.jsx",
+          "kind": "import-statement",
+          "original": "./EngineKernelDrafts.jsx"
+        },
+        {
+          "path": "src/security/EngineRunEvaluation.jsx",
+          "kind": "import-statement",
+          "original": "./EngineRunEvaluation.jsx"
+        },
+        {
+          "path": "src/security/engine-integration-state.mjs",
+          "kind": "import-statement",
+          "original": "./engine-integration-state.mjs"
+        },
+        {
+          "path": "src/security/engine-integration.css",
+          "kind": "import-statement",
+          "original": "./engine-integration.css"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/security/ai-state.mjs": {
+      "bytes": 1966,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/security/ai.css": {
+      "bytes": 1202,
+      "imports": []
+    },
+    "src/security/rule-state.mjs": {
+      "bytes": 2463,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/security/external-state.mjs": {
+      "bytes": 4339,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/security/ExternalDatasetPanel.jsx": {
+      "bytes": 8330,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/security/external-state.mjs",
+          "kind": "import-statement",
+          "original": "./external-state.mjs"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/security/RuleWorkbench.jsx": {
+      "bytes": 19023,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/security/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "src/security/rule-state.mjs",
+          "kind": "import-statement",
+          "original": "./rule-state.mjs"
+        },
+        {
+          "path": "src/security/ExternalDatasetPanel.jsx",
+          "kind": "import-statement",
+          "original": "./ExternalDatasetPanel.jsx"
+        },
+        {
+          "path": "src/security/external-state.mjs",
+          "kind": "import-statement",
+          "original": "./external-state.mjs"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/security/AIWorkbench.jsx": {
+      "bytes": 24708,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/security/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "src/security/ai-state.mjs",
+          "kind": "import-statement",
+          "original": "./ai-state.mjs"
+        },
+        {
+          "path": "src/security/ai.css",
+          "kind": "import-statement",
+          "original": "./ai.css"
+        },
+        {
+          "path": "src/security/RuleWorkbench.jsx",
+          "kind": "import-statement",
+          "original": "./RuleWorkbench.jsx"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/security/findings.css": {
+      "bytes": 2643,
+      "imports": []
+    },
+    "src/security/FindingAssessment.jsx": {
+      "bytes": 7128,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/security/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/security/repairs.css": {
+      "bytes": 1896,
+      "imports": []
+    },
+    "src/security/RepairWorkbench.jsx": {
+      "bytes": 14023,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/security/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "src/security/repairs.css",
+          "kind": "import-statement",
+          "original": "./repairs.css"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/security/FindingsWorkbench.jsx": {
+      "bytes": 20473,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/security/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "src/security/findings.css",
+          "kind": "import-statement",
+          "original": "./findings.css"
+        },
+        {
+          "path": "src/security/FindingAssessment.jsx",
+          "kind": "import-statement",
+          "original": "./FindingAssessment.jsx"
+        },
+        {
+          "path": "src/security/RepairWorkbench.jsx",
+          "kind": "import-statement",
+          "original": "./RepairWorkbench.jsx"
+        },
+        {
+          "path": "src/security/native-selection-state.mjs",
+          "kind": "import-statement",
+          "original": "./native-selection-state.mjs"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/security/assessment.css": {
+      "bytes": 2591,
+      "imports": []
+    },
+    "src/security/CalibrationWorkbench.jsx": {
+      "bytes": 11878,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/security/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "src/security/assessment.css",
+          "kind": "import-statement",
+          "original": "./assessment.css"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/security/http-intake.js": {
+      "bytes": 5284,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/security/HTTPCaptures.jsx": {
+      "bytes": 4605,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/security/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/security/HTTPRetests.jsx": {
+      "bytes": 6641,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/security/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/security/HTTPMaterials.css": {
+      "bytes": 336,
+      "imports": []
+    },
+    "src/security/HTTPMaterials.jsx": {
+      "bytes": 14889,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/security/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "src/security/http-intake.js",
+          "kind": "import-statement",
+          "original": "./http-intake.js"
+        },
+        {
+          "path": "src/security/HTTPCaptures.jsx",
+          "kind": "import-statement",
+          "original": "./HTTPCaptures.jsx"
+        },
+        {
+          "path": "src/security/HTTPRetests.jsx",
+          "kind": "import-statement",
+          "original": "./HTTPRetests.jsx"
+        },
+        {
+          "path": "src/security/HTTPMaterials.css",
+          "kind": "import-statement",
+          "original": "./HTTPMaterials.css"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/security/SecurityWorkbench.jsx": {
+      "bytes": 18174,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/security/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "src/security/intake.js",
+          "kind": "import-statement",
+          "original": "./intake.js"
+        },
+        {
+          "path": "src/security/OSVTasks.jsx",
+          "kind": "import-statement",
+          "original": "./OSVTasks.jsx"
+        },
+        {
+          "path": "src/security/SemgrepTasks.jsx",
+          "kind": "import-statement",
+          "original": "./SemgrepTasks.jsx"
+        },
+        {
+          "path": "src/security/NativeTasks.jsx",
+          "kind": "import-statement",
+          "original": "./NativeTasks.jsx"
+        },
+        {
+          "path": "src/security/ProjectAnalysis.jsx",
+          "kind": "import-statement",
+          "original": "./ProjectAnalysis.jsx"
+        },
+        {
+          "path": "src/security/EngineIntegration.jsx",
+          "kind": "import-statement",
+          "original": "./EngineIntegration.jsx"
+        },
+        {
+          "path": "src/security/AIWorkbench.jsx",
+          "kind": "import-statement",
+          "original": "./AIWorkbench.jsx"
+        },
+        {
+          "path": "src/security/FindingsWorkbench.jsx",
+          "kind": "import-statement",
+          "original": "./FindingsWorkbench.jsx"
+        },
+        {
+          "path": "src/security/CalibrationWorkbench.jsx",
+          "kind": "import-statement",
+          "original": "./CalibrationWorkbench.jsx"
+        },
+        {
+          "path": "src/security/HTTPMaterials.jsx",
+          "kind": "import-statement",
+          "original": "./HTTPMaterials.jsx"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/security/security.css": {
+      "bytes": 3810,
+      "imports": []
+    },
+    "src/security/main.jsx": {
+      "bytes": 681,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "node_modules/react-dom/client.js",
+          "kind": "import-statement",
+          "original": "react-dom/client"
+        },
+        {
+          "path": "src/security/SecurityWorkbench.jsx",
+          "kind": "import-statement",
+          "original": "./SecurityWorkbench.jsx"
+        },
+        {
+          "path": "src/security/security.css",
+          "kind": "import-statement",
+          "original": "./security.css"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    }
+  },
+  "outputs": {
+    "../../src/product_console/static/materials.js.LEGAL.txt": {
+      "imports": [],
+      "exports": [],
+      "inputs": {},
+      "bytes": 2352
+    },
+    "../../src/product_console/static/materials.js": {
+      "imports": [],
+      "exports": [],
+      "entryPoint": "src/main.jsx",
+      "cssBundle": "../../src/product_console/static/materials.css",
+      "inputs": {
+        "node_modules/react/cjs/react.production.js": {
+          "bytesInOutput": 8014
+        },
+        "node_modules/react/index.js": {
+          "bytesInOutput": 51
+        },
+        "node_modules/scheduler/cjs/scheduler.production.js": {
+          "bytesInOutput": 3662
+        },
+        "node_modules/scheduler/index.js": {
+          "bytesInOutput": 51
+        },
+        "node_modules/react-dom/cjs/react-dom.production.js": {
+          "bytesInOutput": 3666
+        },
+        "node_modules/react-dom/index.js": {
+          "bytesInOutput": 253
+        },
+        "node_modules/react-dom/cjs/react-dom-client.production.js": {
+          "bytesInOutput": 205685
+        },
+        "node_modules/react-dom/client.js": {
+          "bytesInOutput": 253
+        },
+        "node_modules/react/cjs/react-jsx-runtime.production.js": {
+          "bytesInOutput": 364
+        },
+        "node_modules/react/jsx-runtime.js": {
+          "bytesInOutput": 51
+        },
+        "src/main.jsx": {
+          "bytesInOutput": 2729
+        },
+        "src/ReflectiveCard.jsx": {
+          "bytesInOutput": 3249
+        },
+        "node_modules/gsap/gsap-core.js": {
+          "bytesInOutput": 51703
+        },
+        "node_modules/gsap/CSSPlugin.js": {
+          "bytesInOutput": 18864
+        },
+        "node_modules/gsap/index.js": {
+          "bytesInOutput": 50
+        },
+        "node_modules/@gsap/react/src/index.js": {
+          "bytesInOutput": 736
+        },
+        "src/shaders/passes.js": {
+          "bytesInOutput": 3166
+        },
+        "src/reflection-engine.js": {
+          "bytesInOutput": 9808
+        },
+        "src/reflective.css": {
+          "bytesInOutput": 0
+        },
+        "src/PlansPanel.jsx": {
+          "bytesInOutput": 30303
+        },
+        "src/PlanReferences.jsx": {
+          "bytesInOutput": 25988
+        },
+        "../../src/product_console/static/ledger.js": {
+          "bytesInOutput": 2102
+        },
+        "src/PlanReferences.css": {
+          "bytesInOutput": 0
+        },
+        "src/plans.css": {
+          "bytesInOutput": 0
+        },
+        "src/NativeRunsPanel.jsx": {
+          "bytesInOutput": 37306
+        },
+        "src/NativeRunsPanel.css": {
+          "bytesInOutput": 0
+        },
+        "src/Workbench.jsx": {
+          "bytesInOutput": 54400
+        },
+        "src/Workbench.css": {
+          "bytesInOutput": 0
+        },
+        "src/ProjectPlanning.jsx": {
+          "bytesInOutput": 18905
+        },
+        "src/ProjectPlanning.css": {
+          "bytesInOutput": 0
+        },
+        "src/ImportedTestExecution.jsx": {
+          "bytesInOutput": 21717
+        },
+        "src/ImportedTestExecution.css": {
+          "bytesInOutput": 0
+        },
+        "src/SupplementalTests.jsx": {
+          "bytesInOutput": 15001
+        },
+        "src/SupplementalTests.css": {
+          "bytesInOutput": 0
+        },
+        "src/MaterialReview.jsx": {
+          "bytesInOutput": 23556
+        },
+        "src/MaterialReview.css": {
+          "bytesInOutput": 0
+        },
+        "src/Followups.jsx": {
+          "bytesInOutput": 28162
+        },
+        "src/Followups.css": {
+          "bytesInOutput": 0
+        },
+        "src/JointDelivery.jsx": {
+          "bytesInOutput": 35873
+        },
+        "src/JointDelivery.css": {
+          "bytesInOutput": 0
+        },
+        "src/demo.css": {
+          "bytesInOutput": 0
+        }
+      },
+      "bytes": 606305
+    },
+    "../../src/product_console/static/materials.css": {
+      "imports": [],
+      "inputs": {
+        "src/reflective.css": {
+          "bytesInOutput": 3473
+        },
+        "src/PlanReferences.css": {
+          "bytesInOutput": 14440
+        },
+        "src/plans.css": {
+          "bytesInOutput": 13635
+        },
+        "src/NativeRunsPanel.css": {
+          "bytesInOutput": 17176
+        },
+        "src/Workbench.css": {
+          "bytesInOutput": 23911
+        },
+        "src/ProjectPlanning.css": {
+          "bytesInOutput": 8582
+        },
+        "src/ImportedTestExecution.css": {
+          "bytesInOutput": 6236
+        },
+        "src/SupplementalTests.css": {
+          "bytesInOutput": 2617
+        },
+        "src/MaterialReview.css": {
+          "bytesInOutput": 4152
+        },
+        "src/Followups.css": {
+          "bytesInOutput": 4777
+        },
+        "src/JointDelivery.css": {
+          "bytesInOutput": 5233
+        },
+        "src/demo.css": {
+          "bytesInOutput": 1508
+        }
+      },
+      "bytes": 105741
+    },
+    "../../src/product_console/static/security.js.LEGAL.txt": {
+      "imports": [],
+      "exports": [],
+      "inputs": {},
+      "bytes": 1528
+    },
+    "../../src/product_console/static/security.js": {
+      "imports": [],
+      "exports": [],
+      "entryPoint": "src/security/main.jsx",
+      "cssBundle": "../../src/product_console/static/security.css",
+      "inputs": {
+        "node_modules/react/cjs/react.production.js": {
+          "bytesInOutput": 8014
+        },
+        "node_modules/react/index.js": {
+          "bytesInOutput": 51
+        },
+        "node_modules/scheduler/cjs/scheduler.production.js": {
+          "bytesInOutput": 3662
+        },
+        "node_modules/scheduler/index.js": {
+          "bytesInOutput": 51
+        },
+        "node_modules/react-dom/cjs/react-dom.production.js": {
+          "bytesInOutput": 3666
+        },
+        "node_modules/react-dom/index.js": {
+          "bytesInOutput": 253
+        },
+        "node_modules/react-dom/cjs/react-dom-client.production.js": {
+          "bytesInOutput": 205683
+        },
+        "node_modules/react-dom/client.js": {
+          "bytesInOutput": 253
+        },
+        "node_modules/react/cjs/react-jsx-runtime.production.js": {
+          "bytesInOutput": 364
+        },
+        "node_modules/react/jsx-runtime.js": {
+          "bytesInOutput": 51
+        },
+        "src/security/main.jsx": {
+          "bytesInOutput": 146
+        },
+        "src/security/SecurityWorkbench.jsx": {
+          "bytesInOutput": 19391
+        },
+        "src/security/api.js": {
+          "bytesInOutput": 1448
+        },
+        "src/security/intake.js": {
+          "bytesInOutput": 3874
+        },
+        "src/security/OSVTasks.jsx": {
+          "bytesInOutput": 9873
+        },
+        "src/security/tasks.css": {
+          "bytesInOutput": 0
+        },
+        "src/security/SemgrepTasks.jsx": {
+          "bytesInOutput": 12290
+        },
+        "src/security/SQLRuleSelection.jsx": {
+          "bytesInOutput": 5913
+        },
+        "src/security/ProcessCryptoRuleSelection.jsx": {
+          "bytesInOutput": 5810
+        },
+        "src/security/NativeTasks.jsx": {
+          "bytesInOutput": 11810
+        },
+        "src/security/native-selection-state.mjs": {
+          "bytesInOutput": 9453
+        },
+        "src/security/ProjectAnalysis.jsx": {
+          "bytesInOutput": 9080
+        },
+        "src/security/project-analysis-state.mjs": {
+          "bytesInOutput": 1510
+        },
+        "src/security/project-analysis.css": {
+          "bytesInOutput": 0
+        },
+        "src/security/EngineIntegration.jsx": {
+          "bytesInOutput": 21096
+        },
+        "src/security/EngineKernelDrafts.jsx": {
+          "bytesInOutput": 6693
+        },
+        "src/security/kernel-draft-state.mjs": {
+          "bytesInOutput": 4900
+        },
+        "src/security/EngineRunEvaluation.jsx": {
+          "bytesInOutput": 7233
+        },
+        "src/security/engine-run-evaluation-state.mjs": {
+          "bytesInOutput": 6539
+        },
+        "src/security/engine-integration-state.mjs": {
+          "bytesInOutput": 7803
+        },
+        "src/security/engine-integration.css": {
+          "bytesInOutput": 0
+        },
+        "src/security/AIWorkbench.jsx": {
+          "bytesInOutput": 26013
+        },
+        "src/security/ai-state.mjs": {
+          "bytesInOutput": 1015
+        },
+        "src/security/ai.css": {
+          "bytesInOutput": 0
+        },
+        "src/security/RuleWorkbench.jsx": {
+          "bytesInOutput": 18569
+        },
+        "src/security/rule-state.mjs": {
+          "bytesInOutput": 1090
+        },
+        "src/security/ExternalDatasetPanel.jsx": {
+          "bytesInOutput": 9787
+        },
+        "src/security/external-state.mjs": {
+          "bytesInOutput": 3278
+        },
+        "src/security/FindingsWorkbench.jsx": {
+          "bytesInOutput": 24851
+        },
+        "src/security/findings.css": {
+          "bytesInOutput": 0
+        },
+        "src/security/FindingAssessment.jsx": {
+          "bytesInOutput": 7955
+        },
+        "src/security/RepairWorkbench.jsx": {
+          "bytesInOutput": 15451
+        },
+        "src/security/repairs.css": {
+          "bytesInOutput": 0
+        },
+        "src/security/CalibrationWorkbench.jsx": {
+          "bytesInOutput": 13955
+        },
+        "src/security/assessment.css": {
+          "bytesInOutput": 0
+        },
+        "src/security/HTTPMaterials.jsx": {
+          "bytesInOutput": 15653
+        },
+        "src/security/http-intake.js": {
+          "bytesInOutput": 3673
+        },
+        "src/security/HTTPCaptures.jsx": {
+          "bytesInOutput": 4811
+        },
+        "src/security/HTTPRetests.jsx": {
+          "bytesInOutput": 6971
+        },
+        "src/security/HTTPMaterials.css": {
+          "bytesInOutput": 0
+        },
+        "src/security/security.css": {
+          "bytesInOutput": 0
+        }
+      },
+      "bytes": 520618
+    },
+    "../../src/product_console/static/security.css": {
+      "imports": [],
+      "inputs": {
+        "src/security/tasks.css": {
+          "bytesInOutput": 385
+        },
+        "src/security/project-analysis.css": {
+          "bytesInOutput": 624
+        },
+        "src/security/engine-integration.css": {
+          "bytesInOutput": 2765
+        },
+        "src/security/ai.css": {
+          "bytesInOutput": 963
+        },
+        "src/security/findings.css": {
+          "bytesInOutput": 2297
+        },
+        "src/security/repairs.css": {
+          "bytesInOutput": 1662
+        },
+        "src/security/assessment.css": {
+          "bytesInOutput": 2330
+        },
+        "src/security/HTTPMaterials.css": {
+          "bytesInOutput": 175
+        },
+        "src/security/security.css": {
+          "bytesInOutput": 3319
+        }
+      },
+      "bytes": 14521
+    }
+  }
+}

@@ -1,0 +1,4 @@
+<attacks>
+  <attack><class>SelectedEntry</class><heading>Read an edition</heading><detail>Original static prefix and parameter-identity material.</detail></attack>
+  <attack><class>PrintedEntry</class><heading>Printed title</heading><detail>A constant comparison entry.</detail></attack>
+</attacks>

@@ -1,0 +1,281 @@
+{
+  "analysis_kind": "read_existing_material_only",
+  "cases": [
+    {
+      "case": {
+        "cwe": "CWE-78",
+        "end_line": 63,
+        "expected": true,
+        "expected_source": {
+          "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+          "file_sha256": "6396f37c97cfd0c018db3d8750095ce6c678a083f83620cfb3e88fe27a46bb0c",
+          "kind": "upstream-csv",
+          "line": 166,
+          "test_id": "BenchmarkTest00165"
+        },
+        "id": "owasp-benchmarktest00165",
+        "path": "owasp/testcode/BenchmarkTest00165.py",
+        "reason": "上游原标签；规则映射在运行前固定。完整文件作为该测试单元，未启动应用。",
+        "rule_ids": [
+          "PY.PROCESS.SHELL-001"
+        ],
+        "start_line": 1,
+        "stratum": "owasp-upstream-labels"
+      },
+      "cause_status": "sink_shape_gap_confirmed_container_contribution_unmeasured",
+      "confirmed": [
+        "旧接收点只覆盖os.system/popen及subprocess显式shell=True，不含显式解释器argv。",
+        "第57行没有shell=True；列表先append再pop后索引读取，另有有界容器传播需求。"
+      ],
+      "historical_source": {
+        "bytes": 1664,
+        "path": "runtime/d39/acceptance/regression-20261031-013547-3e443f9b/run/cases/owasp-benchmarktest00165.source.py",
+        "sha256": "11ed0026305523bca64fc4b16190f59e84074a9ff266a64c884ec9b2839457fb"
+      },
+      "normalized_observation_count": 0,
+      "not_proven": [
+        "未执行消融，无法分离列表传播缺失对旧引擎的额外贡献；不能由shell=False认定无解释器。"
+      ],
+      "old_classification": "FN",
+      "old_verdict": {
+        "bytes": 914,
+        "path": "runtime/d39/acceptance/regression-20261031-013547-3e443f9b/run/cases/owasp-benchmarktest00165.verdict.json",
+        "sha256": "aa2e458f96dcaffe54ef7adf0d62d0234b3c324a7777a756309a90118a4b4c29"
+      },
+      "raw_observation_count": 0,
+      "source": {
+        "bytes": 1664,
+        "path": "calibration/security-baseline-v1/third-party/owasp-python-f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00165.py",
+        "sha256": "11ed0026305523bca64fc4b16190f59e84074a9ff266a64c884ec9b2839457fb"
+      },
+      "spans": {
+        "interpreter_argv": [
+          48,
+          55
+        ],
+        "list_transfer": [
+          35,
+          42
+        ],
+        "request_read": [
+          31,
+          33
+        ],
+        "sink": [
+          57,
+          57
+        ]
+      },
+      "upstream_csv": {
+        "bytes": 45094,
+        "line": 166,
+        "path": "calibration/security-baseline-v1/third-party/owasp-python-f1291485808b66e20ddb6b01b10dc71b3df8c8ba/expectedresults-0.1.csv",
+        "row": "BenchmarkTest00165,cmdi,true,78",
+        "sha256": "6396f37c97cfd0c018db3d8750095ce6c678a083f83620cfb3e88fe27a46bb0c"
+      }
+    },
+    {
+      "case": {
+        "cwe": "CWE-78",
+        "end_line": 64,
+        "expected": true,
+        "expected_source": {
+          "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+          "file_sha256": "6396f37c97cfd0c018db3d8750095ce6c678a083f83620cfb3e88fe27a46bb0c",
+          "kind": "upstream-csv",
+          "line": 167,
+          "test_id": "BenchmarkTest00166"
+        },
+        "id": "owasp-benchmarktest00166",
+        "path": "owasp/testcode/BenchmarkTest00166.py",
+        "reason": "上游原标签；规则映射在运行前固定。完整文件作为该测试单元，未启动应用。",
+        "rule_ids": [
+          "PY.PROCESS.SHELL-001"
+        ],
+        "start_line": 1,
+        "stratum": "owasp-upstream-labels"
+      },
+      "cause_status": "source_to_sink_chain_gap_localized_exact_breakpoint_pending",
+      "confirmed": [
+        "第31行请求读取与旧source形态一致，第53行shell=True与旧sink形态一致。",
+        "同字面键字典写入/读取后经格式化和+=拼接；旧规则未显式建模该传播。",
+        "旧原始JSON已经无该文件候选，并非平台归一化或规则ID映射丢失。"
+      ],
+      "historical_source": {
+        "bytes": 1764,
+        "path": "runtime/d39/acceptance/regression-20261031-013547-3e443f9b/run/cases/owasp-benchmarktest00166.source.py",
+        "sha256": "54ada57a1c31ebd7b19e93833bad94d85f9d01e73364b5a1b0a3f7d3ecda922d"
+      },
+      "normalized_observation_count": 0,
+      "not_proven": [
+        "字典读写、格式化、+=中的精确失流点未做CE1.179.0消融；不能断言字典是唯一根因或引擎缺陷。"
+      ],
+      "old_classification": "FN",
+      "old_verdict": {
+        "bytes": 914,
+        "path": "runtime/d39/acceptance/regression-20261031-013547-3e443f9b/run/cases/owasp-benchmarktest00166.verdict.json",
+        "sha256": "c7fdd06b74a832c1c3130146d4d32bcac7941319aaea4e7f8e9df53c099c8185"
+      },
+      "raw_observation_count": 0,
+      "source": {
+        "bytes": 1764,
+        "path": "calibration/security-baseline-v1/third-party/owasp-python-f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00166.py",
+        "sha256": "54ada57a1c31ebd7b19e93833bad94d85f9d01e73364b5a1b0a3f7d3ecda922d"
+      },
+      "spans": {
+        "request_read": [
+          31,
+          33
+        ],
+        "same_key_transfer": [
+          35,
+          39
+        ],
+        "sink": [
+          53,
+          53
+        ],
+        "string_transfer": [
+          45,
+          50
+        ]
+      },
+      "upstream_csv": {
+        "bytes": 45094,
+        "line": 167,
+        "path": "calibration/security-baseline-v1/third-party/owasp-python-f1291485808b66e20ddb6b01b10dc71b3df8c8ba/expectedresults-0.1.csv",
+        "row": "BenchmarkTest00166,cmdi,true,78",
+        "sha256": "6396f37c97cfd0c018db3d8750095ce6c678a083f83620cfb3e88fe27a46bb0c"
+      }
+    },
+    {
+      "case": {
+        "cwe": "CWE-328",
+        "end_line": 76,
+        "expected": true,
+        "expected_source": {
+          "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+          "file_sha256": "6396f37c97cfd0c018db3d8750095ce6c678a083f83620cfb3e88fe27a46bb0c",
+          "kind": "upstream-csv",
+          "line": 55,
+          "test_id": "BenchmarkTest00054"
+        },
+        "id": "owasp-benchmarktest00054",
+        "path": "owasp/testcode/BenchmarkTest00054.py",
+        "reason": "上游原标签；规则映射在运行前固定。完整文件作为该测试单元，未启动应用。",
+        "rule_ids": [
+          "PY.CRYPTO.WEAK-001"
+        ],
+        "start_line": 1,
+        "stratum": "owasp-upstream-labels"
+      },
+      "cause_status": "constructor_shape_gap_confirmed_not_taint_failure",
+      "confirmed": [
+        "第64行使用hashlib.new的md5字面算法参数；旧规则仅覆盖md5/sha1命名构造器及DES。",
+        "弱算法候选不要求外部输入污染；第41–47行最终选择常量，不得伪造Cookie到摘要的数据流。",
+        "同批00057的命名md5构造器已在原始结果报告，可作相邻API对照。"
+      ],
+      "historical_source": {
+        "bytes": 2202,
+        "path": "runtime/d39/acceptance/regression-20261031-013547-3e443f9b/run/cases/owasp-benchmarktest00054.source.py",
+        "sha256": "a044f00dc96ee8031ed7b9787e72e523e7c0d986abf610a2415ca59ff4e04173"
+      },
+      "normalized_observation_count": 0,
+      "not_proven": [
+        "未运行新写法，不能把规则形态补齐计划写成已报告或密码学用途已确认。"
+      ],
+      "old_classification": "FN",
+      "old_verdict": {
+        "bytes": 912,
+        "path": "runtime/d39/acceptance/regression-20261031-013547-3e443f9b/run/cases/owasp-benchmarktest00054.verdict.json",
+        "sha256": "b744cc94992b9140049b1741274ae6429734b6fbf19a8dd3837e6fd2823f0fbd"
+      },
+      "raw_observation_count": 0,
+      "source": {
+        "bytes": 2202,
+        "path": "calibration/security-baseline-v1/third-party/owasp-python-f1291485808b66e20ddb6b01b10dc71b3df8c8ba/testcode/BenchmarkTest00054.py",
+        "sha256": "a044f00dc96ee8031ed7b9787e72e523e7c0d986abf610a2415ca59ff4e04173"
+      },
+      "spans": {
+        "constant_selection": [
+          41,
+          47
+        ],
+        "constructor": [
+          64,
+          65
+        ],
+        "usage_context": [
+          67,
+          73
+        ]
+      },
+      "upstream_csv": {
+        "bytes": 45094,
+        "line": 55,
+        "path": "calibration/security-baseline-v1/third-party/owasp-python-f1291485808b66e20ddb6b01b10dc71b3df8c8ba/expectedresults-0.1.csv",
+        "row": "BenchmarkTest00054,hash,true,328",
+        "sha256": "6396f37c97cfd0c018db3d8750095ce6c678a083f83620cfb3e88fe27a46bb0c"
+      }
+    }
+  ],
+  "not_new_engine_run_or_accuracy_evaluation": true,
+  "old_evaluation_id": "ev-ad2fb5830fa850f5a4903ee7250593a7",
+  "old_task_id": "st-28fa2584820754758acbe20b04e6a5c6",
+  "raw_and_normalized_old_findings": 11,
+  "raw_errors": [],
+  "raw_skipped_rules": [],
+  "references": [
+    {
+      "bytes": 8005,
+      "path": "runtime/d39/acceptance/regression-20261031-013547-3e443f9b/run/artifacts/stdout.json",
+      "sha256": "6dfbf644940f48766a4423dd7679b41b1af1c884c46fc7055f9b8a4296168a7a"
+    },
+    {
+      "bytes": 18525,
+      "path": "runtime/d39/acceptance/regression-20261031-013547-3e443f9b/run/artifacts/result.json",
+      "sha256": "025a1814242829724bfc31415cec34ba50036cc5872c88f5e64af3ab4832af93"
+    },
+    {
+      "bytes": 36965,
+      "path": "runtime/d39/acceptance/regression-20261031-013547-3e443f9b/run/evaluation.json",
+      "sha256": "2b06754a1bfdab67e0b512f0724ffd6c57db8f4a3703f4554293ab7cefeccb7a"
+    },
+    {
+      "bytes": 84942,
+      "path": "runtime/d39/acceptance/regression-20261031-013547-3e443f9b/run/comparison.json",
+      "sha256": "07a508ef448dbe125ee5c10c62c57e9d984447520eeed6a481e26f39631a5556"
+    },
+    {
+      "bytes": 7939,
+      "path": "runtime/d39/acceptance/regression-20261031-013547-3e443f9b/run/artifacts/dataflow.txt",
+      "sha256": "d302c28291acffea9f4d5e5a1b0d9c675ec80fab057eca2a10c7dcabed6756fb"
+    },
+    {
+      "bytes": 3147,
+      "path": "runtime/d39/acceptance/regression-20261031-013547-3e443f9b/run/artifacts/source-manifest.json",
+      "sha256": "e8b54d9d659d17f629238b68b887d15c3c0d047288d3e79eff649513063483ec"
+    },
+    {
+      "bytes": 9458,
+      "path": "rules/security-baseline/0.1.0/rules.json",
+      "sha256": "da4b3497901ec4e90f8495b1b974a45d74dcc4e3b7f2d9eebe30f2d1d6e03578"
+    },
+    {
+      "bytes": 9458,
+      "path": "rules/python-sql-flow/0.1.0-rc1/baseline.json",
+      "sha256": "da4b3497901ec4e90f8495b1b974a45d74dcc4e3b7f2d9eebe30f2d1d6e03578"
+    },
+    {
+      "bytes": 29380,
+      "path": "calibration/security-baseline-v1/d36-sql-regression.json",
+      "sha256": "d6b9215aa8c922ac367ecc8429213e86790223843ce3e129eea5e53f934bffbd"
+    },
+    {
+      "bytes": 45094,
+      "path": "calibration/security-baseline-v1/third-party/owasp-python-f1291485808b66e20ddb6b01b10dc71b3df8c8ba/expectedresults-0.1.csv",
+      "sha256": "6396f37c97cfd0c018db3d8750095ce6c678a083f83620cfb3e88fe27a46bb0c"
+    }
+  ],
+  "schema": "d41-static-root-cause-evidence/v1"
+}

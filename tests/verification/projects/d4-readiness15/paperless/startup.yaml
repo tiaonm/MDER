@@ -1,0 +1,46 @@
+schema: d4-startup/v1
+profile: d4-linux-private-v1
+target_ref: target:d4:paperless
+instance_ref: 20e7e5bf-52ed-5155-bf6a-54c0bbb5bf7c
+snapshot:
+  source_ref: https://github.com/paperless-ngx/paperless-ngx
+  revision: c5bb5b237baffa6cf2d9077265ba0d2a413a4bcc
+  tree_sha256: 3df4981acd89332c721e372f0fc0fe1a305749f7e922ddfb1795b4a7937c5f56
+environment_ref: environment:d4-paperless-py312-v1
+cwd: src
+initialize:
+- script: manage.py
+  sha256: eed110a0fe6604cca7dfdecc8e18b9a70c2aac474ddadee997841c4c4b32c0ff
+  argv:
+  - migrate
+  - --noinput
+- script: manage.py
+  sha256: eed110a0fe6604cca7dfdecc8e18b9a70c2aac474ddadee997841c4c4b32c0ff
+  argv:
+  - createsuperuser
+  - --noinput
+serve:
+  script: manage.py
+  sha256: eed110a0fe6604cca7dfdecc8e18b9a70c2aac474ddadee997841c4c4b32c0ff
+  argv:
+  - runserver
+  - 127.0.0.1:18786
+  - --noreload
+  - --nostatic
+pytest:
+  paths:
+  - documents/tests/test_api_documents.py::TestDocumentApi::test_tag_color_default
+  plugins:
+  - django
+  timeout_seconds: 600
+readiness:
+  path: /api/tags/
+  status: 200
+  identity_ref: operator
+  attempts: 5
+  timeout_seconds: 5
+  interval_seconds: 15
+timeouts:
+  run_seconds: 1800
+  request_seconds: 60
+  stop_seconds: 15

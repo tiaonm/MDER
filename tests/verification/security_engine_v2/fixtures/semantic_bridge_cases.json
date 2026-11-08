@@ -1,0 +1,24 @@
+{
+  "format": "e0005-original-benign-material/1",
+  "license": "CC0-1.0 for original new snippets only; no dependency relicensing",
+  "visibility": "engineering_visible_only",
+  "source_execution": "forbidden; parse and abstract interpretation only",
+  "sources": [
+    {"id":"py01","language":"python","path":"helper.py","text":"def keep(a):\n    return a\n"},
+    {"id":"py02","language":"python","path":"chosen.py","text":"def chosen(a):\n    x = a\n    x = 7\n    return x\n"},
+    {"id":"py03","language":"python","path":"pure.py","text":"def f(a):\n    return a\n"},
+    {"id":"py04","language":"python","path":"recursive.py","text":"def f(a):\n    return f(a)\n"},
+    {"id":"py05","language":"python","path":"unicode.py","text":"\ufeffx = \"界\"\r\n"},
+    {"id":"py06","language":"python","path":"malformed.py","text":"def chosen(:\n"},
+    {"id":"py07","language":"python","path":"unknown.py","text":"def chosen(manager):\n    with manager:\n        return 1\n"},
+    {"id":"py08","language":"python","path":"app.py","text":"from helper import keep\ndef chosen(a):\n    return keep(a)\n"},
+    {"id":"js01","language":"javascript","path":"helper.js","text":"export function keep(a){return a;}\n"},
+    {"id":"js02","language":"javascript","path":"chosen.js","text":"function chosen(a){let x=a;x=7;return x;}\n"},
+    {"id":"js03","language":"javascript","path":"branch.js","text":"function chosen(a,b,flag){if(flag)return a;return b;}\n"},
+    {"id":"js04","language":"javascript","path":"completion.js","text":"function chosen(){try{return 1;}finally{return 2;}}\n"},
+    {"id":"js05","language":"javascript","path":"unicode.js","text":"\ufeffconst title = \"界\";\r\n"},
+    {"id":"js06","language":"javascript","path":"malformed.js","text":"function chosen( {\n"},
+    {"id":"js07","language":"javascript","path":"unknown.js","text":"function chosen(obj){with(obj){value=1;}return value;}\n"},
+    {"id":"js08","language":"javascript","path":"app.js","text":"import {keep} from './helper.js';\nfunction chosen(a){return keep(a);}\n"}
+  ]
+}

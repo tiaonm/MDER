@@ -1,0 +1,928 @@
+--- E0012/src/security_engine/development/catalogue_i3.py
++++ E0013/src/security_engine/development/catalogue_i3.py
+@@ -5,13 +5,13 @@
+ from .catalogue import documents as i2_documents
+ 
+ 
+-VERSION = 'e-development-mechanisms/0.2.0-rc1'
++VERSION = 'e-development-mechanisms/0.2.1-rc1'
+ 
+ 
+ def documents():
+     """复用既有封闭目录；模型数据不授权执行目标，也不证明实际库版本。"""
+     rules, models = deepcopy(i2_documents())
+-    rules['version'] = models['version'] = '0.2.0-rc1'
++    rules['version'] = models['version'] = '0.2.1-rc1'
+     # I3这两个新来源身份采用明确入口策略；旧I2目录/风格推断语义保留在旧版本。
+     for model in models['models']:
+         if model['id'] in ('e-dev.django-input', 'e-dev.express-input'):
+@@ -119,6 +119,25 @@
+         references=('https://expressjs.com/en/4x/api.html#res.sendFile',))
+     add('express-download', 'javascript', ('express.response.download',), 'sink', rule='path',
+         references=('https://expressjs.com/en/4x/api.html#res.download',))
++    # E0013另版：真正导入的popen在调用时使用命令槽；随后read不是新的命令模型。
++    add('python-popen-command', 'python', ('os.popen',), 'sink', rule='command', keywords=('cmd',),
++        references=('https://docs.python.org/3/library/os.html#os.popen',))
++    # 混合DB配置分支仅在每一叶均为批准驱动时归为条件性DB-API身份。
++    # 不保证方言/paramstyle，也不把Cursor.query等非共同接口一并猜成已支持。
++    add('python-dbapi-connection', 'python', ('dbapi.connect', 'psycopg2.connect', 'pymysql.connect',
++        'pymssql.connect', 'cx_Oracle.connect'), 'constructor', returns_class='dbapi.connection',
++        references=('https://peps.python.org/pep-0249/',))
++    add('python-dbapi-cursor', 'python', ('dbapi.connection.cursor',), 'constructor', returns_class='dbapi.cursor',
++        references=('https://peps.python.org/pep-0249/',))
++    add('python-dbapi-execute', 'python', ('dbapi.cursor.execute',), 'sink', rule='sql',
++        references=('https://peps.python.org/pep-0249/',))
++    add('python-string-format', 'python', ('builtin.str.literal.format', 'builtin.str.format'), 'flow',
++        returns_type='str', returns_class='builtin.str',
++        references=('https://docs.python.org/3/library/string.html#format-string-syntax',))
++    add('sequelize-instance', 'javascript', ('sequelize.Sequelize', 'sequelize'), 'constructor',
++        returns_class='sequelize.instance', references=('https://sequelize.org/docs/v6/core-concepts/raw-queries/',))
++    add('sequelize-raw-query', 'javascript', ('sequelize.instance.query',), 'sink', rule='sql',
++        references=('https://sequelize.org/docs/v6/core-concepts/raw-queries/',))
+     return rules, models
+ 
+ 
+--- E0012/src/security_engine/project/build.py
++++ E0013/src/security_engine/project/build.py
+@@ -51,15 +51,17 @@
+                 reason='模块未纳入或为外部库；只使用已声明模型，不假定执行过模块初始化。')
+         for diag in unit.diagnostics:
+             gap('syntax_or_model',unit.source.path,source_span(diag.origin),reason=diag.reason)
+-    seen=set()
++    seen=set();observed_rules=set()
+     for fn in bindings.program.functions:
+-        if fn.id not in fids:continue
+         for stmt in bindings.statements(fn.body):
+             for expr in expressions(stmt):
+                 if expr.id in seen or expr.kind not in ('call','optional_call','construct')or not expr.args:continue
+                 seen.add(expr.id);budget.poll();counts['calls']+=1
+-                if len(calls)>=LIMITS['calls']:continue
+-                bound=bindings.calls.get(expr.id);target=bound['target']if bound else bindings.qualify(expr.args[0],fn)
++                bound=bindings.calls.get(expr.id)
++                if bound and bound['model'].get('rule'):observed_rules.add(bound['model']['rule'])
++                # 计数/完整绑定规则在公开截断之前收集；不引用未保存的caller或调用ID。
++                if fn.id not in fids or len(calls)>=LIMITS['calls']:continue
++                target=bound['target']if bound else bindings.qualify(expr.args[0],fn)
+                 descriptor=bound['model']if bound else None
+                 targets=tuple(t for t in (bindings.js_links.targets(expr.args[0],fn)if fn.language=='javascript'else bindings.local_functions(expr.args[0],fn))if t in fids)
+                 targets=sorted(set(targets));clipped=len(targets)>32;targets=targets[:32]
+@@ -80,7 +82,7 @@
+     # Duplicate import statements can legitimately share a module alias, but
+     # their source spans distinguish facts; no duplicate public IDs permitted.
+     imports=list({i['id']:i for i in imports}.values());gaps[:]=list({g['id']:g for g in gaps}.values())
+-    plans=plan(calls,job.selected_rules,[r['path']for r in files])
++    plans=plan(calls,job.selected_rules,[r['path']for r in files],observed_rules=observed_rules)
+     return {'files':files,'functions':functions,'imports':imports,'calls':calls,'gaps':gaps,'plans':plans,'counts':counts,
+             'units':units,'gap':gap,'bindings':bindings}
+ 
+@@ -114,6 +116,8 @@
+     trunc=[]
+     for name in ('functions','calls','gaps','imports'):
+         if facts['counts'][name]>LIMITS[name]:trunc.append(name)
++    # 函数上限也会使其调用行无法公开；总调用未达4000时仍须标调用引用不完整。
++    if facts['counts']['calls']>len(facts['calls'])and'calls'not in trunc:trunc.append('calls')
+     body={'schema':SCHEMA,'version':'0.1.0-rc1','task_id':job.task_id,'workspace':job.workspace,'project_id':job.project_id,'snapshot_id':job.snapshot_id,
+         'input_sha256':digest([{k:r[k]for k in ('path','bytes','sha256')}for r in inventory]),
+         'composition_sha256':job.composition_sha256,'rule_pack_sha256':job.rule_pack_sha256,'model_pack_sha256':job.model_pack_sha256,
+--- E0012/src/security_engine/project/planner.py
++++ E0013/src/security_engine/project/planner.py
+@@ -1,3 +1,4 @@
++# 九族规划基于实际绑定API和本次显式所选规则，不按项目名或已有告警数量推断覆盖。
+ """Applicability is calculated from bound APIs, not project names or findings."""
+ FAMILIES=(
+  ('dependency','依赖公告',(), 'osv'),('sql','SQL查询',('native.sql',),'native-sast'),
+@@ -8,17 +9,26 @@
+  ('outbound','外部请求',('native.ssrf',),'native-sast'),
+  ('credentials','凭据与敏感配置',(),'semgrep'),('crypto','密码学用途',('native.crypto',),'native-sast'))
+ 
+-def plan(calls,requested,files):
++# 已见相关API但规则未选时记requires_input；not_observed不能解释为不存在该类问题。
++# 依赖公告与凭据方法沿独立入口另确认，本原生任务不会因规划到它们就自动联网或运行。
++def plan(calls,requested,files,*,observed_rules=()):
++    # 完整绑定事实与公开引用分开：地图截断不能撤销真实已绑定接口的本次适用性。
++    # observed_rules只由私有绑定索引汇总，不接受项目材料自报；api_calls仍只引用保存的行。
+     requested=set(requested);out=[]
++    observed_rules=set(observed_rules)|{c['rule']for c in calls if c.get('rule')}
+     for family,title,rule_ids,method in FAMILIES:
+         rules=sorted(requested.intersection(rule_ids));observed=[c for c in calls if c.get('rule')in rule_ids];relevant=[c for c in observed if c.get('rule')in rules]
++        bound_rules=observed_rules.intersection(rule_ids);scheduled=sorted(bound_rules.intersection(rules))
+         if method=='native-sast':
+-            status='applicable' if relevant else 'not_observed';execution='scheduled_native' if relevant else 'not_scheduled'
+-            why='发现已绑定的相关接口；在声明模型条件下进行静态分析。'if relevant else '未观察到本包能绑定的相关接口；不等于此类问题不存在。'
+-            if observed and not relevant:
++            status='applicable' if scheduled else 'not_observed';execution='scheduled_native' if scheduled else 'not_scheduled'
++            why='发现已绑定的相关接口；在声明模型条件下进行静态分析。'if scheduled else '未观察到本包能绑定的相关接口；不等于此类问题不存在。'
++            if bound_rules and not scheduled:
+                 status='requires_input';why='已观察到相关接口，但对应规则未被本次显式选择；未安排不等于未发现接口或安全。'
+-            elif len(observed)>len(relevant):why+=' 部分已观察接口的规则未选中，未选部分不在本次执行范围。'
++            elif bound_rules-set(scheduled):why+=' 部分已观察接口的规则未选中，未选部分不在本次执行范围。'
+             conditions=['仅所选源码与已建模API，静态路径不证明运行到达性。','动态/未绑定接口留为缺口；不因无候选宣告安全。']
++            if bound_rules-{c['rule']for c in observed}:
++                why+=' 部分已绑定接口的公开调用引用因地图函数/调用上限未保存，不能据此取消本次已选规则。'
++                conditions.append('适用规则来自完整的私有绑定事实；公开api_calls只含实际保存的调用，缺失引用不补造。')
+         elif method=='osv':
+             manifests=[p for p in files if p.rsplit('/',1)[-1]in ('requirements.txt','package-lock.json','npm-shrinkwrap.json')]
+             status='requires_input' if manifests else 'not_observed';execution='separate_confirmation'if manifests else 'not_scheduled'
+@@ -27,7 +37,7 @@
+         else:
+             status='requires_input';execution='separate_confirmation';why='复用既有Semgrep规则选择入口；本原生包没有完整凭据/配置规则，不伪称覆盖。'
+             conditions=['凭据材料默认脱敏，实际配置生效与用途需核；规则包与执行需单独确认。']
+-        out.append({'family':family,'title':title,'rule_ids':sorted({c['rule']for c in relevant}),'api_calls':[c['id']for c in observed],
++        out.append({'family':family,'title':title,'rule_ids':scheduled,'api_calls':[c['id']for c in observed],
+             'status':status,'reason':why,'conditions':conditions,'expected_basis':'当前规则/模型的接口语义、精确源码引用及正常例外，不使用AI自评。',
+             'method':method,'execution':execution,'coverage_unit':'纳入文件 × 本族已建模接口；不代表所有同类安全问题。'})
+     return out
+--- E0012/src/security_engine/rules/bindings.py
++++ E0013/src/security_engine/rules/bindings.py
+@@ -4,6 +4,9 @@
+ from hashlib import sha256
+ from security_engine.semantics.ir import Expr, Statement, Program, stable_id
+ from security_engine.semantics.bindings import Resolver, names
++
++
++DBAPI_DRIVERS = frozenset(('sqlite3', 'psycopg2', 'pymysql', 'pymssql', 'cx_Oracle'))
+ 
+ 
+ def field(expr):
+@@ -47,6 +50,7 @@
+         self.external_django = not any(p == 'django.py' or p.startswith('django/') for p in self.units)
+         self.definitions, self.imports, self.function_names = {}, {}, {}
+         self.import_history = {}
++        self.dbapi_choices = {}
+         self.scopes, self.parameter_roles, self.sources, self.calls = {}, {}, {}, {}
+         self.entry_conditions = {}
+         self.activations, self.ambiguities = set(), set()
+@@ -62,7 +66,7 @@
+                 scope = self.resolver.scope(fn.id, stmt)
+                 for expr in expressions(stmt):
+                     self.scopes[expr.id] = scope
+-                    if fn.language == 'javascript' and expr.kind in ('assign_expr', 'augment_expr') and len(expr.args) > 1:
++                    if expr.kind in ('assign_expr', 'augment_expr') and len(expr.args) > 1:
+                         for name in names(expr.args[0]):
+                             cell = self.resolver.cell(fn.id, name, scope, for_write=True)
+                             value = expr.args[1] if expr.kind == 'assign_expr' else None
+@@ -228,6 +232,11 @@
+     # 本地可解析模块不冒充外部API；Django默认Model需真实框架语法事实且没有项目内替代。
+     def imported(self, fn, spec):
+         module = (spec.module or '').removeprefix('node:')
++        if fn.language == 'python' and (module == 'dbapi' or module.startswith(('dbapi.', 'builtin.')) or module == 'builtin'):
++            # dbapi是本绑定器内部规范身份；任意同名外部包不能凭字符串伪造批准驱动。
++            return None
++        if fn.language == 'javascript' and (module == 'sequelize.instance' or module.startswith('sequelize.instance.')):
++            return None  # 内部实例身份不是一个可按包名自报的外部模块。
+         node_builtin = fn.language == 'javascript' and module in ('fs', 'path', 'crypto', 'child_process', 'http', 'https')
+         located = self.resolver.locate(self.units[fn.path], spec)
+         if not node_builtin and located:
+@@ -246,10 +255,67 @@
+         if module.startswith(('.', '/')):
+             return None
+         if spec.imported and spec.imported not in ('default', '*'):
+-            return module + '.' + spec.imported
++            result = module + '.' + spec.imported
++            if fn.language == 'javascript' and (result == 'sequelize.instance' or result.startswith('sequelize.instance.')):
++                return None  # ESM具名导入也不能自报内部实例/方法身份。
++            return result
+         if fn.language == 'python' and spec.namespace and spec.local == module.split('.')[0]:
+             return module.split('.')[0]
+         return module
++
++    def dbapi_module(self, cell):
++        """只合并封闭模块配置分支的批准驱动；不是把任意多定义接收者归为数据库。"""
++        if cell in self.dbapi_choices:
++            return 'dbapi' if self.dbapi_choices[cell] else None
++        self.dbapi_choices[cell] = ()
++        defs = self.definitions.get(cell, ())
++        if len(defs) < 2 or any(d[0] != 'import' for d in defs) or len({d[2] for d in defs}) != 1:
++            return None
++        owner = self.functions[defs[0][2]]
++        if owner.language != 'python' or owner.kind != 'module':
++            return None
++        unit = self.units[owner.path]
++        specs = self.import_history.get(cell, ())
++        if any(s.imported == '*' for s in unit.imports):
++            return None  # star可覆盖原模块别名，不以两个已知标签代替封闭绑定集合。
++        if len(specs) != len(defs) or any(s.level or not s.namespace or s.imported or
++                s.module not in DBAPI_DRIVERS or self.resolver.locate(unit, s) for s in specs):
++            return None
++
++        def paths(body, depth=0):
++            self.budget.poll(depth=depth)
++            if depth > 16:
++                return None
++            states = {(None, 0)}
++            for stmt in body:
++                self.budget.poll()
++                assigned = self.resolver.cell(owner.id, stmt.name, self.resolver.scope(owner.id, stmt),
++                                              for_write=True) if stmt.kind == 'import' else None
++                if assigned == cell:
++                    spec = unit.imports[int(stmt.labels[0])]
++                    states = {(spec.module, min(count + 1, 2)) for _, count in states}
++                elif stmt.kind == 'if':
++                    left, right = paths(stmt.body, depth + 1), paths(stmt.alternate, depth + 1)
++                    if left is None or right is None:
++                        return None
++                    branches = left | right
++                    states = {(next_value if next_count else previous, min(count + next_count, 2))
++                              for previous, count in states for next_value, next_count in branches}
++                elif stmt.body or stmt.alternate or stmt.cleanup or stmt.handlers:
++                    # try/循环/with内的导入并不提供这里需要的封闭if选择证明。
++                    for nested in self.statements((stmt,)):
++                        if nested.kind == 'import' and self.resolver.cell(owner.id, nested.name,
++                                self.resolver.scope(owner.id, nested), for_write=True) == cell:
++                            return None
++                if len(states) > 16:
++                    return None
++            return states
++
++        states = paths(owner.body)
++        if not states or any(count != 1 or driver not in DBAPI_DRIVERS for driver, count in states):
++            return None
++        self.dbapi_choices[cell] = tuple(sorted({driver for driver, _ in states}))
++        return 'dbapi'
+ 
+     # 有界递归恢复支持的别名／导入／构造身份，动态属性替换、冲突定义和未支持值返回未知。
+     def qualify(self, expr, fn, scope=None, depth=0, seen=frozenset()):
+@@ -264,6 +330,8 @@
+                 return self.parameter_roles[cell][0]
+             if cell in self.imports and len(defs) == 1:
+                 return self.intact(self.imported(fn, self.imports[cell]), fn)
++            if fn.language == 'python' and cell in self.imports and len(defs) > 1 and self.dbapi_module(cell):
++                return self.intact('dbapi', fn)
+             # Only syntax-proven final module imports/classes may resolve a
+             # duplicated import. Local/conditional assignments never use this.
+             owner = self.resolver.layouts.get(cell.rsplit('#', 1)[0])
+@@ -313,8 +381,15 @@
+             if hasattr(self, 'js_links') and fn.language == 'javascript' and self.js_links.modified(expr, fn):
+                 self.ambiguities.add((fn.path, 'modified API member'))
+                 return None
++            if fn.language == 'javascript' and hasattr(self, 'cjs') and hasattr(self.cjs, 'capability'):
++                capability = self.cjs.capability(expr, fn)
++                if capability:
++                    return self.intact(capability, fn)
+             name, owner = field(expr), self.qualify(expr.args[0], fn, scope, depth + 1, seen)
+-            return self.intact(owner + '.' + name if name is not None and owner else None, fn)
++            result = owner + '.' + name if name is not None and owner else None
++            if result in ('sequelize.instance', 'dbapi.connection', 'dbapi.cursor'):
++                return None  # 这些身份必须来自获准构造/闭合导出，不由普通属性拼出。
++            return self.intact(result, fn)
+         if expr.kind == 'binary' and expr.name in ('Div', '/') and len(expr.args) == 2 and fn.language == 'python':
+             # Path / segment仍是Path；没有已绑定左接收者时不猜重载运算符。
+             if self.qualify(expr.args[0], fn, scope, depth + 1, seen) == 'pathlib.Path':
+@@ -325,10 +400,16 @@
+             target = self.qualify(expr.args[0], fn, scope, depth + 1, seen)
+             if target == 'builtin.require' and len(expr.args) == 2 and expr.args[1].atom and expr.args[1].atom[0] == 'str':
+                 name = expr.args[1].atom[1].removeprefix('node:')
++                if name == 'sequelize.instance' or name.startswith('sequelize.instance.'):
++                    return None
+                 return name if not name.startswith(('.', '/')) else None
+             # JSON等已登记来源返回类可继续词法传播；同名普通方法不因此获得请求身份。
+             model = self.catalogue.resolve(fn.language, target or '', roles={'constructor', 'flow', 'sanitize', 'source'})
+             if model and model['returns_class']:
++                if (model['returns_class'] == 'sequelize.instance' and hasattr(self, 'js_links')
++                        and self.js_links.constructor_modified(expr.args[0], fn)):
++                    self.ambiguities.add((fn.path, 'modified Sequelize constructor prototype'))
++                    return None
+                 return model['returns_class']
+             if expr.kind == 'call' and hasattr(self, 'capability_links'):
+                 return self.capability_links.return_role(expr, fn)
+@@ -337,6 +418,11 @@
+     def intact(self, target, fn):
+         if hasattr(self, 'api_mutations') and self.api_mutations.modified(target):
+             self.ambiguities.add((fn.path, 'modified API member: ' + target))
++            return None
++        if (target == 'dbapi.connect' and hasattr(self, 'api_mutations')
++                and any(self.api_mutations.modified(driver + '.connect') for driver in DBAPI_DRIVERS)):
++            # 另一个明确驱动别名上的connect改写也不能在抽象家族身份中复活。
++            self.ambiguities.add((fn.path, 'modified approved DB-API connect'))
+             return None
+         return target
+ 
+@@ -436,8 +522,12 @@
+             if value.kind in ('call', 'optional_call', 'construct') and value.args:
+                 target = self.qualify(value.args[0], fn, scope)
+                 model = self.catalogue.resolve(fn.language, target or '', roles={'sink', 'flow', 'sanitize', 'constructor', 'route', 'structural', 'opaque', 'callback'})
++                if target in ('builtin.str.literal.format', 'builtin.str.format') and value.args[0].kind not in ('field', 'optional_field'):
++                    model = None  # 方法别名没有此处可证明的实际receiver，不把bound method当字符串。
+                 if model:
+                     conditions = []
++                    if (target or '').startswith('dbapi.'):
++                        conditions.append('仅静态批准DB-API驱动选择与构造身份；具体驱动、配置分支可达、连接成功及paramstyle仍需复核。')
+                     if target == 'django.model.objects.raw':
+                         pending = [value.args[0]]
+                         while pending:
+@@ -451,6 +541,12 @@
+                     receiver = callee.args[0] if callee.kind in ('field', 'optional_field') else callee
+                     guard_expr = expr(receiver, fn, guard=True)
+                     bound = replace(callee, kind='rule_callee', name='model:' + model['id'], args=(guard_expr,))
++                    if target in ('builtin.str.literal.format', 'builtin.str.format'):
++                        # bound format的模板在实际receiver；额外参数是否使用由受限字段投影决定。
++                        actual = (receiver, *value.args[1:])
++                        labels = ('', *(value.labels or ('',) * (len(value.args) - 1)))
++                        self.calls[value.id]['conditions'].append('字符串格式化仅受限字面字段投影；转换/任意对象效果未证明')
++                        return replace(value, args=(bound, *(expr(x, fn) for x in actual)), labels=labels)
+                     from .path_effects import receiver_argument
+                     if receiver_argument(target, model):
+                         # Path.read_text()的路径在receiver而非内容/mode槽；真实注入值和证明一起求值。
+--- E0012/src/security_engine/rules/commonjs.py
++++ E0013/src/security_engine/rules/commonjs.py
+@@ -25,6 +25,7 @@
+     def __init__(self, bindings):
+         self.b, self.exports, self.poisoned = bindings, {}, set()
+         self.positions, self.initializers = {}, {}
++        self._capability_active = set()
+         for unit in bindings.program.units:
+             if unit.source.language != 'javascript':
+                 continue
+@@ -149,6 +150,81 @@
+             return ()
+         return self.functions(rows[0], self.b.functions[unit.module_id], depth+1, seen|{key}, at)
+ 
++    def capability(self, expr, fn):
++        """只恢复相对require的闭合导出成员能力，不把任意对象成员当库实例。"""
++        key = (fn.id, expr.id)
++        if key in self._capability_active or len(self._capability_active) >= 16:
++            return None
++        if expr.kind not in ('field', 'optional_field') or not expr.args or field(expr) is None:
++            return None
++        if hasattr(self.b, 'js_links') and self.b.js_links.modified(expr, fn):
++            return None
++        self._capability_active.add(key)
++        try:
++            paths = self.module(expr.args[0], fn)
++            if len(paths) != 1:
++                return None
++            path, name = paths[0], field(expr)
++            if path in self.poisoned:
++                return None
++            unit = self.b.units[path]
++            if (unit.processing_state in ('failed', 'not_run') or any(d.reason in (
++                    'file_deadline', 'parse_lower_deadline', 'parser_or_lowering_resource',
++                    'javascript_parse_failed', 'javascript_parse_error') for d in unit.diagnostics)):
++                return None
++            rows = self.exports.get((path, name), ())
++            defaults = self.exports.get((path, 'default'), ())
++            if defaults:
++                # 这里只接受原对象字面量，不模拟任意db对象的逐步组装、getter或动态写入。
++                if (len(defaults) != 1 or defaults[0] is None or defaults[0].kind != 'object'
++                        or any(p == path and n != 'default' for p, n in self.exports)):
++                    return None
++                obj = defaults[0]
++                if len(obj.args) % 2 or any(label != 'pair' for label in obj.labels):
++                    return None
++                members = {}
++                for key_expr, value in zip(obj.args[::2], obj.args[1::2]):
++                    if (key_expr.kind != 'literal' or not key_expr.atom or key_expr.atom[0] != 'str'
++                            or key_expr.atom[1] in members or key_expr.atom[1] in ('__proto__', 'prototype')):
++                        return None
++                    members[key_expr.atom[1]] = value
++                rows = (members[name],) if name in members else ()
++            if len(rows) != 1 or rows[0] is None or rows[0].id not in self.positions:
++                return None
++            return self._value_capability(rows[0], self.b.functions[unit.module_id], 0,
++                                          frozenset(), self.positions[rows[0].id])
++        finally:
++            self._capability_active.remove(key)
++
++    def _value_capability(self, expr, fn, depth, seen, at):
++        """能力必须来自目录中的明确构造器；普通对象/结构化Model不升级成SQL接口。"""
++        self.b.budget.poll(depth=depth)
++        if depth > 16:
++            return None
++        if expr.kind == 'name':
++            cell = self.b.resolver.cell(fn.id, expr.name, self.b.scopes.get(expr.id, fn.id))
++            defs = self.b.definitions.get(cell, ())
++            if cell in seen or len(defs) != 1 or not self.readable(cell, defs, at):
++                return None
++            # 实例成员在导出模块中被改写，也不能由另一模块的别名复活原API。
++            if hasattr(self.b, 'js_links'):
++                member = self.b.js_links.member_key(expr, fn)
++                if member and self.b.js_links.member_index.get(member[:2]):
++                    return None
++            if defs[0][1] is not None:
++                return self._value_capability(defs[0][1], self.b.functions[defs[0][2]], depth+1,
++                                               seen | {cell}, self.initializers.get(cell))
++            return None
++        if expr.kind in ('call', 'construct') and expr.args:
++            target = self.b.qualify(expr.args[0], fn)
++            # 目录只声明构造身份，不执行构造器或承诺其成功/驱动版本。
++            model = self.b.catalogue.resolve('javascript', target or '', roles={'constructor'})
++            if model and model['returns_class'] == 'sequelize.instance':
++                if hasattr(self.b, 'js_links') and self.b.js_links.constructor_modified(expr.args[0], fn):
++                    return None
++                return model['returns_class']
++        return None
++
+     # 只链接支持的函数引用／唯一导出，成员已修改或存在多定义时不复活旧绑定。
+     def functions(self, expr, fn, depth=0, seen=frozenset(), at=None):
+         self.b.budget.poll(depth=depth)
+--- E0012/src/security_engine/rules/engine.py
++++ E0013/src/security_engine/rules/engine.py
+@@ -12,6 +12,7 @@
+ from .solver import solve
+ from .arguments import flow_arguments
+ from .path_effects import carried_value, divided_path, VARIADIC
++from .string_effects import FORMAT_TARGETS, format_value
+ 
+ 
+ # 逐来源取所有载体共同满足的类型约束，未知或扩宽载体不继承其他分支的安全保证。
+@@ -131,6 +132,10 @@
+             if len(self.sinks) >= 10000 and key not in self.sinks:
+                 raise BudgetStop('rule_sink_population')
+             self.sinks[key] = (descriptor, request)
++        if descriptor['role'] == 'flow' and target in FORMAT_TARGETS:
++            value, parents = format_value(request, self.budget.bounds)
++            return CallOutcome(value, request.state, may_throw=True,
++                model_refs=(self.catalogue.model_sha,), evidence_parents=parents)
+         # 注册路径载体复用原抽象值与实际证明父边；构造/规范化不抹来源，不创建宿主对象。
+         if (descriptor['role'] == 'constructor' and descriptor['returns_from'] or
+                 descriptor['role'] == 'flow' and (target in VARIADIC or (target or '').startswith('pathlib.Path.'))):
+--- E0012/src/security_engine/rules/js_links.py
++++ E0013/src/security_engine/rules/js_links.py
+@@ -1,3 +1,4 @@
++# 有界词法JS能力传播，不模拟运行时对象或原型；未知实参和成员替换会阻止能力提升。
+ """Bounded lexical capability links, never a runtime object/prototype emulator.
+ 
+ Resolve direct local constructor methods and API callback parameter identities.
+@@ -8,6 +9,7 @@
+ 
+ 
+ class JsLinks:
++    # 登记直接this方法与实际成员写入，后续替换／删除和原型变更使相应链接失效。
+     def __init__(self, bindings):
+         self.b = bindings
+         self.methods, self.replaced, self.calls = {}, set(), []
+@@ -42,14 +44,18 @@
+                                 self.methods.setdefault((fn.id, name), []).append(value.name)
+                             else:
+                                 self.replaced.add((fn.id,name or '*'))
+-                        elif name:
++                        else:
+                             key = self.member_key(target, fn)
++                            if key is None and name is None:
++                                owner_key = self.member_key(receiver, fn)
++                                if owner_key is not None:
++                                    key = (*owner_key[:2], (*owner_key[2], '*'))
+                             if key:
+                                 self.member_writes.add(key)
+                             owner = target.args[0]
+                             if owner.kind in ('field','optional_field') and field(owner) == 'prototype' and owner.args:
+                                 for fid in bindings.local_functions(owner.args[0],fn):
+-                                    self.replaced.add((fid,name))
++                                    self.replaced.add((fid,name or '*'))
+                 for expr in expressions(stmt):
+                     if expr.kind in ('call', 'construct') and expr.args:
+                         self.calls.append((fn, expr))
+@@ -60,6 +66,7 @@
+         for key in self.member_writes:
+             self.member_index.setdefault(key[:2],set()).add(key[2])
+ 
++    # 通过唯一名称别名归一成员键，外部绑定附文件域；不能把相同拼写当相同对象。
+     def member_key(self, expr, fn):
+         names = []
+         while expr.kind in ('field', 'optional_field') and expr.args:
+@@ -81,7 +88,31 @@
+ 
+     def modified(self, expr, fn):
+         key = self.member_key(expr, fn)
+-        return key is not None and any(key[2][:i] in self.member_index.get(key[:2],()) for i in range(1,len(key[2])+1))
++        if key is None:
++            return False
++        writes = self.member_index.get(key[:2], ())
++        # 计算键写入可覆盖任一具名成员；不能只登记有拼写的写入而复活旧API。
++        return any(key[2][:i] in writes or (*key[2][:i-1], '*') in writes
++                   for i in range(1, len(key[2])+1))
++
++    def constructor_modified(self, expr, fn, depth=0, seen=frozenset()):
++        # 已登记外部构造器也不能在prototype改写后复活实例API；不执行或模拟原型链。
++        self.b.budget.poll(depth=depth)
++        if depth > 16:
++            return True
++        if expr.kind == 'name':
++            cell = self.b.resolver.cell(fn.id, expr.name, self.b.scopes.get(expr.id, fn.id))
++            defs = self.b.definitions.get(cell, ())
++            if cell in seen:
++                return True
++            if len(defs) == 1 and defs[0][1] is not None and defs[0][1].kind in ('name','field','optional_field'):
++                return self.constructor_modified(defs[0][1], self.b.functions[defs[0][2]], depth+1, seen | {cell})
++        key = self.member_key(expr, fn)
++        if key is None:
++            return True
++        prefix = (*key[2], 'prototype')
++        return any(all(w[i] == '*' or w[i] == prefix[i] for i in range(min(len(w), len(prefix))))
++                   for w in self.member_index.get(key[:2], ()))
+ 
+     def instance(self, expr, fn, depth=0, seen=frozenset()):
+         self.b.budget.poll(depth=depth)
+@@ -105,6 +136,7 @@
+         self._targets_cache[key] = found
+         return found
+ 
++    # 先排除已改成员，再接受唯一直接函数或唯一构造实例的稳定方法。
+     def _targets(self, callee, fn):
+         if callee.kind in ('field','optional_field') and self.modified(callee,fn):
+             return ()
+@@ -123,6 +155,7 @@
+                 return tuple(values) if len(values) == 1 else ()
+         return ()
+ 
++    # 回调模型只给实际参数条件身份；最多八轮传播且所有已知来参必须唯一一致，未知调用者不被忽略。
+     def bind(self):
+         b = self.b
+         # A callback is not executed here. It supplies a declared, conditional
+--- E0012/src/security_engine/rules/js_trivia.py
++++ E0013/src/security_engine/rules/js_trivia.py
+@@ -1,3 +1,4 @@
++# 规则层仅过滤真实CST注释节点，保持源字节、解析入口与原期限预算；展开／访问器等不是可忽略注释。
+ """Rule-private CST trivia repair; approved bytes and frozen core stay intact.
+ 
+ Only actual Tree-sitter comment nodes are omitted from semantic child lists.
+@@ -12,6 +13,7 @@
+ VERSION='rule-js-trivia/0.1.0-rc1'
+ 
+ 
++# 轮询预算后只排除comment类型节点，不按文本或标点猜语义。
+ def semantic_children(node,budget):
+     for child in node.named_children:
+         budget.poll()
+@@ -20,6 +22,24 @@
+ 
+ 
+ class RuleJavaScriptLowerer(JavaScriptLowerer):
++    def stmt(self, node, depth=0):
++        # else_clause是语句包装，不是一个待求值表达式；只按真实CST子节点解包。
++        # 语句中的comment同样不能占据return/throw第一个值槽，其他节点仍保留语义。
++        if node is not None and node.type in ('else_clause', 'expression_statement', 'return_statement', 'throw_statement'):
++            b = self.b
++            b.budget.poll(depth=depth)
++            children = tuple(semantic_children(node, b.budget))
++            if node.type == 'else_clause':
++                return self.body(children, depth + 1)
++            if node.type == 'expression_statement':
++                return (b.stmt('eval', self.loc(node), tuple(self.expr(c, depth+1) for c in children)),)
++            args = tuple(self.expr(c, depth+1) for c in children)
++            if not args:
++                args = (b.expr('literal', self.loc(node), atom=('undefined', None)),)
++            return (b.stmt('return' if node.type == 'return_statement' else 'throw', self.loc(node), args),)
++        return super().stmt(node, depth)
++
++    # 在支持的对象／调用／数组／括号形态中过滤注释；展开、访问器和动态成员仍生成不透明缺口。
+     def expr(self,node,depth=0):
+         if node is None or node.type not in ('object','object_pattern','call_expression','new_expression',
+                                                'array','array_pattern','formal_parameters','parenthesized_expression'):
+@@ -56,6 +76,7 @@
+             return sub(children[0]) if len(children)==1 else b.expr('opaque',o,name=kind)
+         return b.expr('array',o,tuple(sub(c) for c in children))
+ 
++    # 形参按真实非注释节点处理，无法支持的模式留占位缺口；函数嵌套归属在finally恢复。
+     def function(self,node,depth):
+         b,f=self.b,self.field;parent,o=b.current,self.loc(node)
+         name=self.text(f(node,'name')) or '<anonymous>';fid=b.function_id(name,o)
+@@ -85,6 +106,7 @@
+         return fid
+ 
+ 
++# 继续复用固定原生解析切片和文件时钟；全局取消上抛，局部解析／资源失败不标完整。
+ def lower(source,permit,budget):
+     # Same fixed native entry, parser continuation and 5s clock; only the
+     # private lowering class above differs. Frozen E1/B1/E2 files are read-only.
+--- E0012/src/security_engine/rules/runner.py
++++ E0013/src/security_engine/rules/runner.py
+@@ -1,3 +1,4 @@
++# 已准入字节清单的纯规则分析流水线：核身份→语法→绑定→抽象求解→静态候选／覆盖，未执行项目源码。
+ """Pure, bounded rule-stage analysis of an explicitly admitted byte inventory."""
+ from dataclasses import asdict
+ import time
+@@ -13,6 +14,15 @@
+ from .evidence import candidates, location
+ 
+ 
++def publication_rules(project_facts, selected):
++    """规划是适用性约束，不得把未选规则晋级成发布权限。"""
++    requested=set(selected)
++    if project_facts is None:return sorted(requested)
++    scheduled={r for p in project_facts['plans']if p['execution']=='scheduled_native'for r in p['rule_ids']}
++    return sorted(requested.intersection(scheduled))
++
++
++# 精确核文件集合／字节和规则模型摘要，再逐文件降级；可选项目地图只从同批事实形成，不新增检测执行。
+ def analyze(document, raw_files, rule_document, model_document, *, cancelled=None, bounds=None, project_inventory=None):
+     started = time.monotonic()
+     job = RuleJob.parse(document)
+@@ -64,8 +74,7 @@
+             if project_inventory is not None:
+                 from security_engine.project.build import index
+                 project_facts=index(bindings,coverage,job,project_inventory)
+-                active_rules=sorted({r for p in project_facts['plans']if p['execution']=='scheduled_native'for r in p['rule_ids']})
+-            else:active_rules=job.selected_rules
++            active_rules=publication_rules(project_facts,job.selected_rules)
+             engine = RuleEngine(transformed, permit, budget, catalogue, bindings)
+             private = engine.run()
+             control = engine.stop_reason
+--- E0012/src/security_engine/rules/string_effects.py
++++ E0013/src/security_engine/rules/string_effects.py
+@@ -0,0 +1,62 @@
++"""已证明字符串接收者的受限format实参流；不调用目标format或对象转换方法。"""
++from dataclasses import replace
++from string import Formatter
++from security_engine.semantics.domain import Value
++from security_engine.semantics.transfer import combine
++
++
++FORMAT_TARGETS = frozenset(('builtin.str.literal.format', 'builtin.str.format'))
++
++
++def format_value(request, bounds):
++    # 接收者由绑定器注入槽0；仅字面字段/位置/具名实参可闭合，展开不猜。
++    values = request.arguments
++    labels = request.labels or ('',) * len(values)
++    if not values or len(values) != len(labels) or len(values) > 128 or any(x in ('*', '**') for x in labels):
++        return Value.unknown('string_format_argument_shape_unknown'), ()
++    keys = [x for x in labels[1:] if x]
++    if len(keys) != len(set(keys)):
++        return Value.unknown('string_format_argument_shape_unknown'), ()
++    template = values[0]
++    if (template.points or template.types != frozenset(('str',)) or not template.constants
++            or len(template.constants) != 1):
++        return Value.unknown('string_format_template_unknown'), ()
++    atom = next(iter(template.constants))
++    if atom.kind != 'str' or type(atom.value) is not str or len(atom.value) > 4096:
++        return Value.unknown('string_format_template_unknown'), ()
++    positional = [i for i in range(1, len(values)) if not labels[i]]
++    named = {label: i for i, label in enumerate(labels) if i and label}
++    selected, auto, used_auto, used_numeric = {0}, 0, False, False
++    try:
++        for literal, name, spec, conversion in Formatter().parse(atom.value):
++            if name is None:
++                continue
++            # 属性/下标字段和嵌套格式说明可能调用用户对象，不能当纯字符串传播。
++            if conversion or spec or any(c in name for c in '.[]'):
++                return Value.unknown('string_format_conversion_or_field_unknown'), ()
++            if name == '':
++                used_auto = True
++                if auto >= len(positional):
++                    return Value.unknown('string_format_argument_missing'), ()
++                selected.add(positional[auto]); auto += 1
++            elif name.isascii() and name.isdecimal():
++                used_numeric = True
++                if len(name) > 8 or int(name) >= len(positional):
++                    return Value.unknown('string_format_argument_missing'), ()
++                selected.add(positional[int(name)])
++            elif name.isidentifier() and name in named:
++                selected.add(named[name])
++            else:
++                return Value.unknown('string_format_argument_missing'), ()
++            if used_auto and used_numeric:
++                return Value.unknown('string_format_argument_shape_unknown'), ()
++    except ValueError:
++        return Value.unknown('string_format_template_invalid'), ()
++    chosen = [values[i] for i in sorted(selected)]
++    if any(v.points or not v.types or not v.types <= {'str', 'int', 'float', 'bool', 'null'} for v in chosen):
++        return Value.unknown('string_format_object_conversion_unknown'), ()
++    result = combine(chosen, bounds)
++    # 只用实际插入槽的父边，未使用的额外参数不影响SQL/路径文本；不是净化。
++    return replace(result, constants=None, types=frozenset(('str',)), points=frozenset(),
++                   functions=frozenset(), guarantees=frozenset()), tuple(
++                       request.argument_steps[i] for i in sorted(selected) if i < len(request.argument_steps))
+--- E0012/src/security_engine/rules/usage_arguments.py
++++ E0013/src/security_engine/rules/usage_arguments.py
+@@ -112,6 +112,9 @@
+         # 流/文件对象不能靠任意filename字段伪装成已证明的路径。
+         return Selection(index, None, gaps=('file_response_object_not_path',))
+     if model.get('condition') == 'query_text' and value.points:
++        if target not in ('pg.Pool.query', 'pg.Client.query'):
++            # text/values配置是node-postgres的具名接口，不套给DB-API或Sequelize ORM对象。
++            return Selection(index, None, gaps=('query_object_not_supported_sql_text',))
+         selected, gaps = _fields(value, frozenset(('text',)), request.state, bounds)
+         return Selection(index, selected, ('查询配置仅投影text字段；values等参数载荷不当成查询结构。',), gaps)
+     if target in _HTTP_OPTIONS and value.points:
+--- E0012/src/security_engine/semantics/bindings.py
++++ E0013/src/security_engine/semantics/bindings.py
+@@ -87,6 +87,12 @@
+                     expr = pending_expr.pop()
+                     if expr.kind == "function":
+                         self.creations[expr.name] = scope
++                    if (fn.language == "python" and expr.kind == "assign_expr" and expr.args
++                            and expr.args[0].kind == "name"):
++                        # Python walrus是函数级词法绑定（含推导式可能写标记），不因
++                        # 它位于表达式内就回落到同名模块导入；JS规则不在这里改变。
++                        # 已有参数身份保留，global/nonlocal继续由cell()原优先级处理。
++                        mutable.setdefault(fn.id, {}).setdefault(expr.args[0].name, "local")
+                     pending_expr.extend(expr.args)
+                 pending.extend(((s.body, child_scope), (s.alternate, child_scope), (s.cleanup, scope)))
+                 for handler in s.handlers:
+--- E0012/src/security_engine/semantics/lowering/python.py
++++ E0013/src/security_engine/semantics/lowering/python.py
+@@ -1,3 +1,4 @@
++# Python AST按求值结构降为私有语义IR；有限字面量、作用域及完成路径保留，未支持语义显式partial。
+ """CPython AST -> ordered private semantic IR. This module does not execute targets."""
+ 
+ from .common import Builder, require_source
+@@ -16,6 +17,7 @@
+         return self.b.origin(s.view_offset(node.lineno, node.col_offset),
+                              s.view_offset(node.end_lineno, node.end_col_offset))
+ 
++    # 保留调用实参顺序、关键字、短路和比较链；超界字面量／推导式副作用／未支持表达式保留未知。
+     def expr(self, node, depth=0):
+         self.b.budget.poll(depth=depth)
+         a, b = self.ast, self.b
+@@ -39,6 +41,10 @@
+         if isinstance(node, a.Attribute):
+             return b.expr("field", o, (sub(node.value),), name=node.attr)
+         if isinstance(node, a.Subscript):
++            if isinstance(node.slice, a.Slice):
++                # 切片不是普通对象字段读取；只描述求值顺序，受限载体与索引由转移层核验。
++                item = node.slice
++                return b.expr("slice_read", o, (sub(node.value), sub(item.lower), sub(item.upper), sub(item.step)))
+             return b.expr("field", o, (sub(node.value), sub(node.slice)))
+         if isinstance(node, (a.Tuple, a.List, a.Set)):
+             return b.expr("array" if not isinstance(node, a.Set) else "set", o,
+@@ -87,15 +93,33 @@
+             return b.expr("spread", o, (sub(node.value),))
+         if isinstance(node, (a.ListComp, a.SetComp, a.DictComp, a.GeneratorExp)):
+             b.issue("comprehension_effects_unknown", o)
+-            parts = []
+-            for gen in node.generators:
+-                parts.extend((sub(gen.iter), sub(gen.target), *(sub(x) for x in gen.ifs)))
+-            parts.extend((sub(node.key), sub(node.value)) if isinstance(node, a.DictComp) else (sub(node.elt),))
+-            return b.expr("opaque", o, parts, name="comprehension")
++            # Python先在外层求最左iter；target及后续iter/filter/body属于隐式局部域，
++            # 不能把循环变量当外层未绑定名读取并错误地产生确定异常。主体仍显式未知，
++            # 不假装展开推导式、运行自定义迭代器或提前执行生成器主体。
++            parts = [sub(node.generators[0].iter)] if node.generators else []
++            # walrus会写入最近非推导式作用域。主体不展开求值，但这些可能写不能从
++            # 词法绑定集合消失，否则后续会错误保留被重绑的请求/导入身份。
++            roots = [value for gen in node.generators for value in gen.ifs]
++            roots.extend(gen.iter for gen in node.generators[1:])
++            roots.extend((node.key, node.value) if isinstance(node, a.DictComp) else (node.elt,))
++            pending = [(value, depth + 1) for value in roots]
++            while pending:
++                value, nested_depth = pending.pop()
++                b.budget.poll(depth=nested_depth)
++                if isinstance(value, (a.Lambda, a.FunctionDef, a.AsyncFunctionDef, a.ClassDef)):
++                    continue  # 新函数/类内的NamedExpr不属于当前外层词法单元。
++                if isinstance(value, a.NamedExpr) and isinstance(value.target, a.Name):
++                    marker_origin = self.loc(value)
++                    parts.append(b.expr("assign_expr", marker_origin,
++                        (sub(value.target), b.expr("unknown", marker_origin, name="comprehension_binding_unknown"))))
++                pending.extend((child, nested_depth + 1) for child in a.iter_child_nodes(value))
++            return b.expr("comprehension", o, parts,
++                          labels=(type(node).__name__, "async" if any(g.is_async for g in node.generators) else "sync"))
+         b.issue("expression_unsupported", o, type(node).__name__)
+         return b.expr("opaque", o, tuple(sub(x) for x in a.iter_child_nodes(node) if isinstance(x, a.expr)),
+                       name=type(node).__name__)
+ 
++    # 默认值先在外层构造，函数体切换归属后登记global/nonlocal及挂起种类，finally恢复父函数。
+     def function(self, node, name, depth):
+         a, b = self.ast, self.b
+         parent, origin = b.current, self.loc(node)
+@@ -153,6 +177,7 @@
+             result.extend(self.stmt(node, depth + 1))
+         return tuple(result)
+ 
++    # 按顺序展开赋值、分支、循环和try/finally；装饰器替换、类创建及上下文管理器不假装完整模拟。
+     def stmt(self, node, depth):
+         a, b = self.ast, self.b
+         b.budget.poll(depth=depth)
+@@ -244,6 +269,7 @@
+         return (b.stmt("opaque", o, expressions, name=type(node).__name__),)
+ 
+ 
++# 语法版本限定3.8至3.12；.pyi仅登记无运行体，解析失败／局部资源限额与全局取消分别处理。
+ def lower(source, permit, budget, *, python_minor=12):
+     require_source(source, permit, "python")
+     if type(python_minor) is not int or not 8 <= python_minor <= 12:
+--- E0012/src/security_engine/semantics/transfer.py
++++ E0013/src/security_engine/semantics/transfer.py
+@@ -1,3 +1,4 @@
++# 按源求值顺序进行有限抽象转移；强／弱更新、异常、短路、别名及不透明效果显式分列。
+ """Ordered abstract evaluation with finite strong/weak updates and explicit effects."""
+ 
+ from dataclasses import dataclass, replace
+@@ -33,6 +34,7 @@
+     return value
+ 
+ 
++# 只对有限支持类型计算常量，隐式转换、异常、非有限结果或过大集合保持未知，不调用目标运算符。
+ def binary(op, left, right, language, bounds):
+     base = replace(left.join(right, bounds), constants=None, guarantees=frozenset(),
+                    points=frozenset(), functions=frozenset())
+@@ -122,6 +124,7 @@
+         if certain:
+             self.normal = False
+ 
++    # 实际证据父边按上下文累积去重并占图预算，展示支撑与抽象值语义各自保留。
+     def record(self, expr, value, parents=(), model_refs=(), *, external_parents=(), summary_refs=()):
+         key = stable_id("proof", self.fn.id, self.context, expr.id)
+         refs = tuple(sorted(set(stable_id("proof", self.fn.id, self.context, x) for x in parents if x != expr.id)
+@@ -143,6 +146,7 @@
+         self.evidence[key] = step
+         return value
+ 
++    # 未知效果扰动可能接收堆及可见非局部单元，附可能异常，不能由空返回值推断无副作用。
+     def unknown_effect(self, reason, values=(), *, dynamic_scope=False):
+         points = frozenset(p for value in values for p in value.points)
+         self.state = self.state.havoc(reason, self.bounds, points if points else None)
+@@ -161,6 +165,7 @@
+             self.unknown_effect("truthiness_effect_unknown", (value,))
+         return choice
+ 
++    # 先有界求接收者及索引再生成写位置，字段链超限保守失精度，不猜唯一对象。
+     def place(self, expr, depth=0):
+         if expr.kind in ("field", "optional_field"):
+             cursor, path_depth = expr, 0
+@@ -212,6 +217,7 @@
+             return combine(values, self.bounds)
+         return self.unknown_effect("read_place_unknown")
+ 
++    # 只有必须写、单点、明确字段且对象唯一未逃逸时强写；const非法改写可使正常路径中止。
+     def write_place(self, place, value, definition, *, must=True):
+         if place.kind == "cell":
+             current = dict(self.state.store).get(place.cell)
+@@ -233,6 +239,7 @@
+         else:
+             self.unknown_effect("write_place_unknown", (value,))
+ 
++    # 默认模式、容器解构及rest分别传播，声明初始化与后续赋值遵守不同规则。
+     def assign(self, target, value, definition, depth=0, *, declaration=False):
+         self.budget.poll(depth=depth)
+         if target.kind == "default_pattern":
+@@ -265,12 +272,14 @@
+             self.write_place(place, value, definition)
+ 
+     def _branch_eval(self, expression, state, depth):
+-        branch = Evaluator(self.fn, self.resolver, self.registry, self.budget, state,
++        # 分支保留调用方明确注入的求值器类型；规则来源/模型不能在条件分支退回基类未知。
++        branch = type(self)(self.fn, self.resolver, self.registry, self.budget, state,
+                            self.scope, self.context, self.invoke, self.evidence)
+         value = branch.eval(expression, depth + 1)
+         self.exceptional = self.exceptional.join(branch.exceptional, self.bounds)
+         return value, branch.state, branch.normal
+ 
++    # 遵守逻辑／条件／可选链短路并分别合并分支状态；实参按顺序求值，未知构造和挂起体不被模拟成普通纯值。
+     def eval(self, expr, depth=0):
+         self.budget.poll(depth=depth)
+         if not self.normal:
+@@ -292,6 +301,55 @@
+                 self.may_raise("read_" + sorted(invalid)[0], certain=not bool(value.init & {"value", "undefined"}))
+         elif k == "function":
+             value = Value(functions=frozenset((expr.name,)), types=frozenset(("function",)))
++        elif k == "slice_read":
++            # 仅对已证标量字符串/字节和有限整数/null索引做内建切片；不触发目标对象协议。
++            values = [self.eval(x, depth + 1) for x in args]
++            if not self.normal:
++                value = Value.unknown("slice_arguments_raised")
++            elif len(values) != 4 or not values[0].types or values[0].points or not values[0].types <= {"str", "bytes"}:
++                value = self.unknown_effect("slice_receiver_or_shape_unknown", values)
++            elif any(v.constants is None or not v.constants or len(v.constants) != 1 for v in values[1:]):
++                value = self.unknown_effect("slice_index_unknown", values)
++            else:
++                indices = [next(iter(v.constants)) for v in values[1:]]
++                if any(not (a.kind == 'null' and a.value is None or a.kind == 'int' and type(a.value) is int
++                            and a.value.bit_length() <= 4096) for a in indices):
++                    value = self.unknown_effect("slice_index_protocol_unknown", values)
++                elif indices[2].value == 0:
++                    self.may_raise("slice_step_zero", certain=True)
++                    value = Value.unknown("slice_step_zero")
++                else:
++                    base = values[0]
++                    constants = None
++                    if base.constants is not None and len(base.constants) <= self.bounds.constants:
++                        constants = set()
++                        for a in base.constants:
++                            self.budget.poll()
++                            if a.kind not in ('str', 'bytes') or type(a.value) not in (str, bytes) or len(a.value) > 4096:
++                                constants = None; break
++                            constants.add(Atom(a.kind, a.value[slice(*(a.value for a in indices))]))
++                    value = replace(base, constants=None if constants is None else frozenset(constants),
++                                    points=frozenset(), functions=frozenset(), guarantees=frozenset())
++        elif k == "comprehension":
++            # 外层iterable按语言顺序求一次；内部绑定target不是外层读取，主体仍明确不透明。
++            parents = [args[0].id] if args else []
++            values = [self.eval(args[0], depth + 1)] if args else []
++            if not self.normal:
++                value = Value.unknown("comprehension_iterable_raised")
++            elif expr.labels and expr.labels[0] == 'GeneratorExp':
++                self.may_raise('comprehension_iterator_creation_unknown')
++                self.state = replace(self.state, unknowns=self.state.unknowns | {'comprehension_body_deferred'})
++                value = Value(types=frozenset(('generator',)), unknowns=frozenset(('comprehension_body_deferred',)))
++            else:
++                value = self.unknown_effect("comprehension_effects_unknown", values)
++                # NamedExpr可能写外层，但循环可能为空；弱更新保留unbound/旧值，不伪造已执行主体。
++                for marker in args[1:]:
++                    self.budget.poll()
++                    if marker.kind == 'assign_expr' and marker.args and marker.args[0].kind == 'name':
++                        target = marker.args[0]
++                        cell = self.resolver.cell(self.fn.id, target.name, self.scope, for_write=True)
++                        self.state = self.state.put(cell, self.state.get(cell).join(
++                            Value.unknown('comprehension_binding_unknown'), self.bounds), weak=True, bounds=self.bounds)
+         elif k in ("field", "optional_field"):
+             cursor, path_depth = expr, 0
+             while cursor.kind in ("field", "optional_field") and cursor.args:
+@@ -463,6 +521,7 @@
+             value = self.unknown_effect("expression_kind_unknown")
+         return self.record(expr, value, parents)
+ 
++    # CFG角色决定条件、迭代、catch和完成处理；返回／抛出值和异常状态独立记录。
+     def statement(self, statement, role="statement"):
+         s = statement
+         if s is None:

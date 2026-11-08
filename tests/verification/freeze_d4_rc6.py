@@ -1,0 +1,55 @@
+# 工程路径随目录迁移；项目根、历史原件及原判据保持原义。
+"""Freeze only the exact successfully Linux-tested RC6 platform; inert by default."""
+# 当前宿主源码采用统一布局映射；历史发布键与容器路径不改。
+from workspace_layout import working_path
+import argparse,hashlib,io,json,subprocess,sys,tarfile,zipfile
+from pathlib import Path
+from datetime import datetime,timezone
+
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def encoded(value):return (json.dumps(value,ensure_ascii=False,indent=2)+'\n').encode('utf-8')
+def mapping(root):return {p.relative_to(root).as_posix():sha(p.read_bytes()) for p in root.rglob('*') if p.is_file()}
+
+def main():
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--execute',action='store_true');a=p.parse_args()
+ if not a.execute:print(json.dumps({'prepared_only':True,'task_io':0}));return 0
+ root=Path(__file__).resolve().parents[2];batch=root/'runtime/d4/components/component-rc6-20261023T080858Z-8864eb8d'
+ acquisition=batch/'acquisition-20261023T081000Z-5ceb6a39'
+ result=json.loads((acquisition/'originals/result.json').read_bytes())
+ worker=json.loads((acquisition/'originals/runtime/worker-result.json').read_bytes())
+ assert result['successful'] is True and result['cleanup']['confirmed'] is True and worker['successful'] is True
+ assert worker['components']['counts']=={'passed':406,'failed':0,'error':0,'skipped':0,'expected_failure':0,'unexpected_success':0}
+ assert worker['operator_components'][0]['counts']=={'passed':44,'failed':0,'error':0,'skipped':0,'expected_failure':0,'unexpected_success':0}
+ expected=json.loads((batch/'tested-platform-map.json').read_bytes());assert len(expected)==46 and mapping(working_path(root, 'platform'))==expected
+ for version in ('0.4.0rc2','0.4.0rc3','0.4.0rc4','0.4.0rc5'):
+  assert mapping(root/'releases'/('platform-'+version))==json.loads((root/'runtime/d4/baselines'/('platform-'+version+'.json')).read_bytes())['files']
+ release=root/'releases/platform-0.4.0rc6';baseline=root/'runtime/d4/baselines/platform-0.4.0rc6.json'
+ assert not release.exists() and not baseline.exists()
+ archive=(batch/'input.tar.gz').read_bytes();files={}
+ with tarfile.open(fileobj=io.BytesIO(archive),mode='r:gz') as ar:
+  for item in ar.getmembers():
+   if item.name.startswith('code/platform/') and item.isfile():
+    name=item.name.removeprefix('code/platform/');assert name in expected and '..' not in Path(name).parts
+    raw=ar.extractfile(item).read();assert sha(raw)==expected[name];files[name]=raw
+ assert {name:sha(raw) for name,raw in files.items()}==expected
+ release.mkdir()
+ for name,raw in files.items():
+  target=release/name;target.parent.mkdir(parents=True,exist_ok=True)
+  with target.open('xb') as f:f.write(raw)
+ argv=[sys.executable,'-X','utf8','-B',str(root/'规划/tools/check_project_portability.py'),'freeze','--platform-root',str(release),'--baseline',str(baseline),'--forbid-marker','inventree','--forbid-marker','paperless']
+ run=subprocess.run(argv,capture_output=True,timeout=30)
+ freeze={'argv':argv,'exit_code':run.returncode,'stdout':run.stdout.decode('utf-8'),'stderr':run.stderr.decode('utf-8')}
+ with baseline.with_suffix('.freeze.json').open('xb') as f:f.write(encoded(freeze))
+ assert run.returncode==0 and json.loads(run.stdout)['passed'] is True and mapping(release)==expected
+ basis=baseline.with_suffix('.source-basis.zip')
+ with zipfile.ZipFile(basis,'x',compression=zipfile.ZIP_DEFLATED) as z:
+  for name,raw in sorted(files.items()):z.writestr(name,raw)
+ record={'schema':'d4-frozen-release-record/v1','frozen_at':datetime.now(timezone.utc).isoformat(),'version':'0.4.0rc6','release_root':str(release),
+  'baseline_sha256':sha(baseline.read_bytes()),'file_count':46,'tested_platform_map':str((batch/'tested-platform-map.json').relative_to(root)),
+  'tested_platform_map_sha256':sha((batch/'tested-platform-map.json').read_bytes()),'linux_component_job':'/srv/quality-platform-d4-6a76cca0b89a/operator-jobs/'+batch.name,
+  'linux_component_tests':406,'linux_component_skips':0,'operator_component_tests':44,'acquisition_verification':str((acquisition/'acquisition-verification.json').relative_to(root)),
+  'source_basis_zip_sha256':sha(basis.read_bytes()),'tested_input_archive_sha256':sha(archive),
+  'approval_sha256':sha((root/'runtime/d4/approvals/readiness-v2/confirmation.json').read_bytes()),'old_releases_preserved':True,'real_project_executions':0}
+ with baseline.with_suffix('.freeze-record.json').open('xb') as f:f.write(encoded(record))
+ print(json.dumps({'frozen':True,'version':'0.4.0rc6','files':46,'baseline_sha256':record['baseline_sha256'],'source_basis_zip_sha256':record['source_basis_zip_sha256']}));return 0
+if __name__=='__main__':raise SystemExit(main())

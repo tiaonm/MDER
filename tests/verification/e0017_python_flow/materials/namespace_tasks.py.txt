@@ -1,0 +1,11 @@
+class PreviewBase:
+    def execute(current, envelope):
+        return current.preview(envelope)
+    def preview(current, envelope):
+        return None
+class LeafPreview(PreviewBase):
+    def preview(current, envelope):
+        return open(envelope.params["leaf"])
+class SummaryPreview(PreviewBase):
+    def preview(current, envelope):
+        return open("summary.txt")

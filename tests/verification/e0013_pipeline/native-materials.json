@@ -1,0 +1,524 @@
+{
+  "schema": "e0013-native-materials/1",
+  "author_owned": true,
+  "source_execution": false,
+  "native_executed": false,
+  "candidate_semantics": "conditional_static_only",
+  "not_independent_holdout": true,
+  "groups": [
+    {
+      "name": "python",
+      "files": [
+        {
+          "path": "command_popen.py",
+          "language": "python",
+          "content": "\"\"\"原创良性静态资料；不得作为目标应用运行。\"\"\"\nfrom os import popen\nfrom flask import request\n\n\ndef read_label():\n    label = request.args.get(\"label\", \"readme\")\n    return popen(\"printf %s \" + label).read()\n",
+          "bytes": 228,
+          "sha256": "6726425b3921aea71fbe44ef1932273dd60b738d8bd3b445f2e29fc85c816c18"
+        },
+        {
+          "path": "command_shadow.py",
+          "language": "python",
+          "content": "\"\"\"同名普通函数不是命令解释器。\"\"\"\nfrom flask import request\n\n\ndef popen(text):\n    return \"caption:\" + text\n\n\ndef read_label():\n    return popen(request.args.get(\"label\", \"readme\"))\n",
+          "bytes": 197,
+          "sha256": "9cbcae4a0b9ca38f700e5791efd67a8db2ec5aed45632d5ecfad0c185d2bcebc"
+        },
+        {
+          "path": "conditional_source.py",
+          "language": "python",
+          "content": "\"\"\"条件分支必须沿规则求值器处理，不借参数拼写产生来源。\"\"\"\nimport requests\nfrom flask import request\n\n\ndef read_remote():\n    destination = request.args.get(\"destination\", \"https://example.invalid/readme\") if request.args.get(\"choose\") else \"https://example.invalid/readme\"\n    return requests.get(destination)\n",
+          "bytes": 337,
+          "sha256": "6d3b4bb42035fa7a39dd918270ecc053a2e12cc406084741321a6527e813fb59"
+        },
+        {
+          "path": "cross_return.py",
+          "language": "python",
+          "content": "\"\"\"已知透明函数返回与实际实参关系；不执行HTTP请求。\"\"\"\nimport requests\nfrom flask import request\n\n\ndef identity(destination):\n    return destination\n\n\ndef read_remote():\n    return requests.get(identity(request.args.get(\"destination\", \"https://example.invalid/readme\")))\n",
+          "bytes": 293,
+          "sha256": "b943c66afc0a4d6d9aa4fc396c0fb00b9bbb61f2e1a3f0fd491986d1a70eaac2"
+        },
+        {
+          "path": "db_driver_choice.py",
+          "language": "python",
+          "content": "\"\"\"批准驱动封闭配置分支；驱动版本与paramstyle仍须复核。\"\"\"\nfrom flask import request\n\nbackend = \"sqlite\"\nif backend == \"sqlite\":\n    import sqlite3 as database\nelif backend == \"postgres\":\n    import psycopg2 as database\nelif backend == \"mysql\":\n    import pymysql as database\nelif backend == \"mssql\":\n    import pymssql as database\nelse:\n    import cx_Oracle as database\n\nconnection = database.connect(\":memory:\")\ncursor = connection.cursor()\n\n\ndef read_document():\n    query = \"SELECT label FROM documents WHERE code = '{}'\".format(request.args.get(\"code\", \"readme\"))\n    return cursor.execute(query)\n",
+          "bytes": 623,
+          "sha256": "86bec2891fa2c6ef5613fd2d33efde06f8c1d348e6d1a4e02f854d8ac2674e56"
+        },
+        {
+          "path": "db_mixed_receiver.py",
+          "language": "python",
+          "content": "\"\"\"混入普通接收者的分支不能升级为共同DB-API身份。\"\"\"\nfrom flask import request\n\nbackend = \"custom\"\nif backend == \"sqlite\":\n    import sqlite3 as database\nelse:\n    database = object()\n\n\ndef read_document():\n    connection = database.connect(\":memory:\")\n    cursor = connection.cursor()\n    return cursor.execute(request.args.get(\"query\", \"SELECT 1\"))\n",
+          "bytes": 371,
+          "sha256": "f2d7f218d7606d2961d69e8d9da4135152184d65fd49b66a2c373cb3c58235ec"
+        },
+        {
+          "path": "decorator_gap.py",
+          "language": "python",
+          "content": "\"\"\"未知装饰器与未证实入口只作为缺口，不能认透明或安全。\"\"\"\nfrom external_wrappers import wrapper\n\n\n@wrapper\ndef ordinary(incoming):\n    return open(incoming.GET[\"document\"], \"r\")\n",
+          "bytes": 205,
+          "sha256": "d747c3abd8b4305a7cac30837d526af0bfaab17aec671a8274e9b4d709714e02"
+        },
+        {
+          "path": "slice_and_comprehension.py",
+          "language": "python",
+          "content": "\"\"\"切片来源及推导式后的独立接收点；主体迭代仍保留未知。\"\"\"\nimport requests\nfrom flask import request\n\n\ndef read_remote():\n    notes = [item for item in (\"readme\", \"notes\")]\n    destination = request.args.get(\"destination\", \"https://example.invalid/readme\")[:128]\n    return requests.get(destination)\n",
+          "bytes": 326,
+          "sha256": "a4935ede0ed2f07c8f25d87b4d565eba39132fd84e82a166a4bf617a549ccb87"
+        },
+        {
+          "path": "sql_format.py",
+          "language": "python",
+          "content": "\"\"\"字面模板使用实际字段；输入是普通文档编码，未提供利用载荷。\"\"\"\nimport sqlite3\nfrom flask import request\n\nconnection = sqlite3.connect(\":memory:\")\ncursor = connection.cursor()\n\n\ndef read_document():\n    query = \"SELECT label FROM documents WHERE code = '{}'\".format(request.args.get(\"code\", \"readme\"))\n    return cursor.execute(query)\n",
+          "bytes": 365,
+          "sha256": "958e33fecf423beb7d8ce42cc3841471bec423e0c135358b94a490f8464ebf54"
+        },
+        {
+          "path": "sql_values.py",
+          "language": "python",
+          "content": "\"\"\"来源只进入绑定值参数，不构成查询结构来源。\"\"\"\nimport sqlite3\nfrom flask import request\n\nconnection = sqlite3.connect(\":memory:\")\ncursor = connection.cursor()\n\n\ndef read_document():\n    code = request.args.get(\"code\", \"readme\")\n    return cursor.execute(\"SELECT label FROM documents WHERE code = ?\", (code,))\n",
+          "bytes": 332,
+          "sha256": "984b745c7d11ff507d2f3504867496b86cd2c7b16fe4399bf076183c87bcda61"
+        }
+      ],
+      "cases": [
+        {
+          "id": "python-popen",
+          "path": "command_popen.py",
+          "mechanism": "bound_process_call",
+          "start_line": 8,
+          "end_line": 8,
+          "candidate_expected": true,
+          "purpose": "positive",
+          "rule_id": "native.command",
+          "case_files": [
+            "command_popen.py"
+          ],
+          "requires_model_target": "os.popen"
+        },
+        {
+          "id": "python-shadow-popen",
+          "path": "command_shadow.py",
+          "mechanism": "shadowed_process_name",
+          "start_line": 10,
+          "end_line": 10,
+          "candidate_expected": false,
+          "purpose": "normal",
+          "rule_id": "native.command",
+          "case_files": [
+            "command_shadow.py"
+          ],
+          "forbidden_model_target": "os.popen"
+        },
+        {
+          "id": "python-db-branches",
+          "path": "db_driver_choice.py",
+          "mechanism": "closed_dbapi_driver_choice",
+          "start_line": 22,
+          "end_line": 22,
+          "candidate_expected": true,
+          "purpose": "positive",
+          "rule_id": "native.sql",
+          "case_files": [
+            "db_driver_choice.py"
+          ],
+          "requires_model_target": "dbapi.cursor.execute"
+        },
+        {
+          "id": "python-db-mixed",
+          "path": "db_mixed_receiver.py",
+          "mechanism": "mixed_unknown_dbapi_receiver",
+          "start_line": 14,
+          "end_line": 14,
+          "candidate_expected": false,
+          "purpose": "unsupported_guard",
+          "rule_id": "native.sql",
+          "case_files": [
+            "db_mixed_receiver.py"
+          ],
+          "forbidden_model_target": "dbapi.cursor.execute"
+        },
+        {
+          "id": "python-sql-format",
+          "path": "sql_format.py",
+          "mechanism": "literal_format_to_query_text",
+          "start_line": 11,
+          "end_line": 11,
+          "candidate_expected": true,
+          "purpose": "positive",
+          "rule_id": "native.sql",
+          "case_files": [
+            "sql_format.py"
+          ],
+          "requires_model_target": "sqlite3.cursor.execute"
+        },
+        {
+          "id": "python-sql-values",
+          "path": "sql_values.py",
+          "mechanism": "bound_values_not_query_text",
+          "start_line": 11,
+          "end_line": 11,
+          "candidate_expected": false,
+          "purpose": "normal",
+          "rule_id": "native.sql",
+          "case_files": [
+            "sql_values.py"
+          ],
+          "requires_model_target": "sqlite3.cursor.execute"
+        },
+        {
+          "id": "python-cross-return",
+          "path": "cross_return.py",
+          "mechanism": "known_function_return_binding",
+          "start_line": 11,
+          "end_line": 11,
+          "candidate_expected": true,
+          "purpose": "positive",
+          "rule_id": "native.ssrf",
+          "case_files": [
+            "cross_return.py"
+          ],
+          "requires_model_target": "requests.get"
+        },
+        {
+          "id": "python-conditional-source",
+          "path": "conditional_source.py",
+          "mechanism": "conditional_rule_evaluator",
+          "start_line": 8,
+          "end_line": 8,
+          "candidate_expected": true,
+          "purpose": "positive",
+          "rule_id": "native.ssrf",
+          "case_files": [
+            "conditional_source.py"
+          ],
+          "requires_model_target": "requests.get"
+        },
+        {
+          "id": "python-slice-comprehension",
+          "path": "slice_and_comprehension.py",
+          "mechanism": "slice_after_comprehension_gap",
+          "start_line": 9,
+          "end_line": 9,
+          "candidate_expected": true,
+          "purpose": "positive",
+          "rule_id": "native.ssrf",
+          "case_files": [
+            "slice_and_comprehension.py"
+          ],
+          "requires_model_target": "requests.get"
+        },
+        {
+          "id": "python-unknown-decorator",
+          "path": "decorator_gap.py",
+          "mechanism": "decorator_and_unproven_entry",
+          "start_line": 7,
+          "end_line": 7,
+          "candidate_expected": false,
+          "purpose": "unsupported_guard",
+          "rule_id": "native.path",
+          "case_files": [
+            "decorator_gap.py"
+          ],
+          "requires_model_target": "builtin.open"
+        }
+      ]
+    },
+    {
+      "name": "javascript",
+      "files": [
+        {
+          "path": "else_comment/app.js",
+          "language": "javascript",
+          "content": "// Original E0013 benign static material; not executed.\nconst express = require('express');\nconst fs = require('fs');\nconst app = express();\napp.get('/readme', function (incoming, outgoing) {\n    if (incoming.query.mode === 'ready') { return 'ready'; }\n    else { return /* ordinary explanation */ fs.readFileSync(incoming.query.document); }\n});\n",
+          "bytes": 346,
+          "sha256": "8833e9b9f9ff28732f0cef9e27f1320aa3ba0bcd526f5f254e7a1791fd284733"
+        },
+        {
+          "path": "exports_route/app.js",
+          "language": "javascript",
+          "content": "// Original E0013 benign static material; not executed.\nconst express = require('express');\nconst callbacks = require('./handlers');\nconst app = express();\napp.get('/readme', callbacks.handler);\n",
+          "bytes": 195,
+          "sha256": "4d95720f86453c418e0e8570c99feb825568b00b6c9f4703b4f3131e4e63ec12"
+        },
+        {
+          "path": "exports_route/handlers.js",
+          "language": "javascript",
+          "content": "// Original E0013 benign static material; not executed.\nconst fs = require('fs');\nexports.handler = function (incoming, outgoing) {\n    return fs.readFileSync(incoming.query.document);\n};\n",
+          "bytes": 188,
+          "sha256": "8c85353a7971747258f3efb0b07d319e84b8cde6574cf71a3d161498af66fb7a"
+        },
+        {
+          "path": "exports_unregistered/app.js",
+          "language": "javascript",
+          "content": "// Original E0013 benign static material; not executed.\nconst callbacks = require('./handlers');\nconst ordinary = {query: {document: 'readme.txt'}};\ncallbacks.handler(ordinary, {});\n",
+          "bytes": 182,
+          "sha256": "fb05af8b6ab4372f301a801d5062162c9cce780b10786134c86f6506e72ef429"
+        },
+        {
+          "path": "exports_unregistered/handlers.js",
+          "language": "javascript",
+          "content": "// Original E0013 benign static material; not executed.\nconst fs = require('fs');\nexports.handler = function (incoming, outgoing) {\n    return fs.readFileSync(incoming.query.document);\n};\n",
+          "bytes": 188,
+          "sha256": "8c85353a7971747258f3efb0b07d319e84b8cde6574cf71a3d161498af66fb7a"
+        },
+        {
+          "path": "logical_source/app.js",
+          "language": "javascript",
+          "content": "// Original E0013 benign static material; not executed.\nconst express = require('express');\nconst fs = require('fs');\nconst app = express();\napp.get('/readme', function (incoming, outgoing) {\n    const selected = false || incoming.query.document;\n    return fs.readFileSync(selected);\n});\n",
+          "bytes": 289,
+          "sha256": "5ba80465644e855e93aa1a770e2df7ef735de487ee2dcd29974633c7a9fbbbcf"
+        },
+        {
+          "path": "member_replaced/app.js",
+          "language": "javascript",
+          "content": "// Original E0013 benign static material; not executed.\nconst express = require('express');\nconst callbacks = require('./handlers');\nconst app = express();\napp.get('/readme', callbacks.handler);\n",
+          "bytes": 195,
+          "sha256": "4d95720f86453c418e0e8570c99feb825568b00b6c9f4703b4f3131e4e63ec12"
+        },
+        {
+          "path": "member_replaced/handlers.js",
+          "language": "javascript",
+          "content": "// Original E0013 benign static material; not executed.\nconst fs = require('fs');\nfs.readFileSync = function (value) { return 'replacement'; };\nexports.handler = function (incoming, outgoing) {\n    return fs.readFileSync(incoming.query.document);\n};\n",
+          "bytes": 250,
+          "sha256": "0e52eeabd29bd9c3af431695cc4851ae170eb0b872b541e5884c5585a3b5e0e6"
+        },
+        {
+          "path": "return_comment/app.js",
+          "language": "javascript",
+          "content": "// Original E0013 benign static material; not executed.\nconst express = require('express');\nconst fs = require('fs');\nconst helper = require('./helper');\nconst app = express();\napp.get('/readme', function (incoming, outgoing) {\n    return fs.readFileSync(helper.keep(incoming.query.document));\n});\n",
+          "bytes": 298,
+          "sha256": "e8569f3fd5245a07067f790f9c436293ca2f31bb2eae7fc9a370a73cb3d70c30"
+        },
+        {
+          "path": "return_comment/helper.js",
+          "language": "javascript",
+          "content": "// Original E0013 benign static material; not executed.\nexports.keep = function (value) {\n    return /* ordinary explanation */ value;\n};\n",
+          "bytes": 138,
+          "sha256": "cd736e74bdfde99c1ae6ba7fec3626b3a4127718f2dcc8be7f90aeb9d149f1c7"
+        },
+        {
+          "path": "sequelize_parameters/app.js",
+          "language": "javascript",
+          "content": "// Original E0013 benign static material; not executed.\nconst express = require('express');\nconst callbacks = require('./handler');\nconst app = express();\napp.get('/records', callbacks.handler);\n",
+          "bytes": 195,
+          "sha256": "e10cc608a5190270a410342b4961e6e8d63e34084c86e43c66f71da7e1727af2"
+        },
+        {
+          "path": "sequelize_parameters/handler.js",
+          "language": "javascript",
+          "content": "// Original E0013 benign static material; not executed.\nconst models = require('./models');\nexports.handler = function (incoming, outgoing) {\n    return models.connection.query('SELECT name FROM records WHERE name = ?', {replacements: [incoming.query.name]});\n};\n",
+          "bytes": 263,
+          "sha256": "b5ad75e7344870b6bef4013cdf0c12c3614aa1bb15244ce67371e0402cdb42da"
+        },
+        {
+          "path": "sequelize_parameters/models/index.js",
+          "language": "javascript",
+          "content": "// Original E0013 benign static material; not executed.\nconst Library = require('sequelize');\nconst connection = new Library('sqlite::memory:');\nmodule.exports = {connection: connection};\n",
+          "bytes": 188,
+          "sha256": "9c7a5b0510158f705d6e60ca708adbf5b9443ed4a348b6a9e3c03d8e1716070b"
+        },
+        {
+          "path": "sequelize_raw/app.js",
+          "language": "javascript",
+          "content": "// Original E0013 benign static material; not executed.\nconst express = require('express');\nconst callbacks = require('./handler');\nconst app = express();\napp.get('/records', callbacks.handler);\n",
+          "bytes": 195,
+          "sha256": "e10cc608a5190270a410342b4961e6e8d63e34084c86e43c66f71da7e1727af2"
+        },
+        {
+          "path": "sequelize_raw/handler.js",
+          "language": "javascript",
+          "content": "// Original E0013 benign static material; not executed.\nconst models = require('./models');\nexports.handler = function (incoming, outgoing) {\n    return models.connection.query(incoming.query.statement);\n};\n",
+          "bytes": 207,
+          "sha256": "790715d5a7ebb3f4e4a45a80d86daba4dd29710e95ff6880632dcb2733cc8fd4"
+        },
+        {
+          "path": "sequelize_raw/models/index.js",
+          "language": "javascript",
+          "content": "// Original E0013 benign static material; not executed.\nconst Library = require('sequelize');\nconst connection = new Library.Sequelize('sqlite::memory:');\nmodule.exports = {connection: connection};\n",
+          "bytes": 198,
+          "sha256": "ea45292639d2ae8b368d335b339d96c7ef2035f73029101ceb8314b01fe8172d"
+        },
+        {
+          "path": "structured_where/app.js",
+          "language": "javascript",
+          "content": "// Original E0013 benign static material; not executed.\nconst express = require('express');\nconst callbacks = require('./handler');\nconst app = express();\napp.get('/records', callbacks.handler);\n",
+          "bytes": 195,
+          "sha256": "e10cc608a5190270a410342b4961e6e8d63e34084c86e43c66f71da7e1727af2"
+        },
+        {
+          "path": "structured_where/handler.js",
+          "language": "javascript",
+          "content": "// Original E0013 benign static material; not executed.\nconst models = require('./models');\nexports.handler = function (incoming, outgoing) {\n    return models.Record.findAll({where: {name: incoming.query.name}});\n};\n",
+          "bytes": 217,
+          "sha256": "914e1db29badb85088a523aab2e0719a9ded734d2aa30db6cc9ad167c38c3dac"
+        },
+        {
+          "path": "structured_where/models/index.js",
+          "language": "javascript",
+          "content": "// Original E0013 benign static material; not executed.\nconst Library = require('sequelize');\nconst connection = new Library.Sequelize('sqlite::memory:');\nconst Record = connection.define('Record', {});\nmodule.exports = {connection: connection, Record: Record};\n",
+          "bytes": 262,
+          "sha256": "76187872c682ec27c41cd22d718d61b67409aeebb04d50d996bb575d46f3f77b"
+        },
+        {
+          "path": "ternary_source/app.js",
+          "language": "javascript",
+          "content": "// Original E0013 benign static material; not executed.\nconst express = require('express');\nconst fs = require('fs');\nconst app = express();\napp.get('/readme', function (incoming, outgoing) {\n    const selected = incoming.query.mode ? incoming.query.document : 'readme.txt';\n    return fs.readFileSync(selected);\n});\n",
+          "bytes": 317,
+          "sha256": "00a08ac129dbee613c354aed426fa29c96e130d94de1e1973e4f6d2ee1480769"
+        }
+      ],
+      "cases": [
+        {
+          "id": "js-exports-handler-route",
+          "path": "exports_route/handlers.js",
+          "mechanism": "真实Express路由关联相对CommonJS命名function表达式导出；不按形参拼写认来源",
+          "start_line": 4,
+          "end_line": 4,
+          "candidate_expected": true,
+          "purpose": "positive",
+          "rule_id": "native.path",
+          "case_files": [
+            "exports_route/handlers.js",
+            "exports_route/app.js"
+          ],
+          "requires_model_target": "fs.readFileSync"
+        },
+        {
+          "id": "js-unregistered-export-is-not-request",
+          "path": "exports_unregistered/handlers.js",
+          "mechanism": "普通对象实参和未登记导出没有HTTP身份；未知保留，不视为安全",
+          "start_line": 4,
+          "end_line": 4,
+          "candidate_expected": false,
+          "purpose": "unsupported_guard",
+          "rule_id": "native.path",
+          "case_files": [
+            "exports_unregistered/handlers.js",
+            "exports_unregistered/app.js"
+          ],
+          "forbidden_model_target": "express.request.query.document"
+        },
+        {
+          "id": "js-sequelize-raw-query-object-export",
+          "path": "sequelize_raw/handler.js",
+          "mechanism": "闭合导出对象内明确Sequelize实例；仅raw query的实际SQL文本参数",
+          "start_line": 4,
+          "end_line": 4,
+          "candidate_expected": true,
+          "purpose": "positive",
+          "rule_id": "native.sql",
+          "case_files": [
+            "sequelize_raw/models/index.js",
+            "sequelize_raw/handler.js",
+            "sequelize_raw/app.js"
+          ],
+          "requires_model_target": "sequelize.instance.query"
+        },
+        {
+          "id": "js-sequelize-bind-values-not-query-text",
+          "path": "sequelize_parameters/handler.js",
+          "mechanism": "固定SQL文本与结构replacements分离，参数载荷不作查询结构来源",
+          "start_line": 4,
+          "end_line": 4,
+          "candidate_expected": false,
+          "purpose": "normal",
+          "rule_id": "native.sql",
+          "case_files": [
+            "sequelize_parameters/models/index.js",
+            "sequelize_parameters/handler.js",
+            "sequelize_parameters/app.js"
+          ],
+          "requires_model_target": "sequelize.instance.query"
+        },
+        {
+          "id": "js-structured-where-not-raw-sql",
+          "path": "structured_where/handler.js",
+          "mechanism": "Model.findAll的结构where不是raw SQL文本；未建模关系只留缺口",
+          "start_line": 4,
+          "end_line": 4,
+          "candidate_expected": false,
+          "purpose": "unsupported_guard",
+          "rule_id": "native.sql",
+          "case_files": [
+            "structured_where/models/index.js",
+            "structured_where/handler.js",
+            "structured_where/app.js"
+          ],
+          "forbidden_model_target": "sequelize.instance.findAll"
+        },
+        {
+          "id": "js-mutated-api-is-not-original-member",
+          "path": "member_replaced/handlers.js",
+          "mechanism": "已改写fs成员不能恢复原API模型；未知保留，不冒充正常安全负例",
+          "start_line": 5,
+          "end_line": 5,
+          "candidate_expected": false,
+          "purpose": "unsupported_guard",
+          "rule_id": "native.path",
+          "case_files": [
+            "member_replaced/handlers.js",
+            "member_replaced/app.js"
+          ],
+          "forbidden_model_target": "fs.readFileSync"
+        },
+        {
+          "id": "js-conditional-branch-retains-bound-source",
+          "path": "ternary_source/app.js",
+          "mechanism": "未知条件分支继续使用规则求值器，不把已绑定rule_source降为普通未知表达式",
+          "start_line": 7,
+          "end_line": 7,
+          "candidate_expected": true,
+          "purpose": "positive",
+          "rule_id": "native.path",
+          "case_files": [
+            "ternary_source/app.js"
+          ],
+          "requires_model_target": "fs.readFileSync"
+        },
+        {
+          "id": "js-logical-right-source",
+          "path": "logical_source/app.js",
+          "mechanism": "明确false的逻辑或进入右侧实际来源，保留短路语义",
+          "start_line": 7,
+          "end_line": 7,
+          "candidate_expected": true,
+          "purpose": "positive",
+          "rule_id": "native.path",
+          "case_files": [
+            "logical_source/app.js"
+          ],
+          "requires_model_target": "fs.readFileSync"
+        },
+        {
+          "id": "js-else-and-return-comment",
+          "path": "else_comment/app.js",
+          "mechanism": "else_clause保持语句分支，真实return注释不占据值槽",
+          "start_line": 7,
+          "end_line": 7,
+          "candidate_expected": true,
+          "purpose": "positive",
+          "rule_id": "native.path",
+          "case_files": [
+            "else_comment/app.js"
+          ],
+          "requires_model_target": "fs.readFileSync"
+        },
+        {
+          "id": "js-return-comment-through-wrapper",
+          "path": "return_comment/app.js",
+          "mechanism": "CommonJS包装器return注释不替代实际参数返回；保留真实摘要关系",
+          "start_line": 7,
+          "end_line": 7,
+          "candidate_expected": true,
+          "purpose": "positive",
+          "rule_id": "native.path",
+          "case_files": [
+            "return_comment/helper.js",
+            "return_comment/app.js"
+          ],
+          "requires_model_target": "fs.readFileSync"
+        }
+      ]
+    }
+  ]
+}

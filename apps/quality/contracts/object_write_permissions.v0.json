@@ -1,0 +1,4259 @@
+{
+  "version": "0.1",
+  "date": "2026-10-22",
+  "scope": "exact_47_objects_in_architecture_section_5_2",
+  "authority": "logical_application_writer_not_direct_database_login",
+  "default_deny": true,
+  "objects": [
+    {
+      "object": "CatalogEntry",
+      "create_writer": "capability_registry",
+      "update_rule": "版本行不可改；现行目录指针由registry CAS维护",
+      "delete_rule": "retention_controller申请、capability_registry在无活跃引用且留存满足后清理",
+      "reference_only": "plan_service,assessment_service",
+      "invariants": "INV17,INV26,INV27",
+      "verification_refs": [
+        "AV01",
+        "AV02",
+        "AV03",
+        "AV10",
+        "AV14",
+        "AV15",
+        "AV16",
+        "AV18",
+        "AV22",
+        "AV24",
+        "AV25"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV10:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV14:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV15:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV16:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV18:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:sql-injection-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV01:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV03:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV22:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV25:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "CheckDefinition",
+      "create_writer": "capability_registry",
+      "update_rule": "内容新revision；不得原地换规则或证据要求",
+      "delete_rule": "同CatalogEntry；已被计划引用的版本保留",
+      "reference_only": "plan_service,compiler,admission_service",
+      "invariants": "INV03,INV14,INV17",
+      "verification_refs": [
+        "AV02",
+        "AV10",
+        "AV12",
+        "AV14",
+        "AV15",
+        "AV16",
+        "AV18",
+        "AV24"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV12:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV10:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV14:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV18:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:sql-injection-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV15:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV16:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "DriverDefinition",
+      "create_writer": "capability_registry",
+      "update_rule": "内容新revision；运行支持状态由独立凭证事件投影",
+      "delete_rule": "同CatalogEntry；保留历史运行所引版本",
+      "reference_only": "compiler,supervisor",
+      "invariants": "INV09,INV17",
+      "verification_refs": [
+        "AV10",
+        "AV11",
+        "AV14",
+        "AV15",
+        "AV16",
+        "AV18",
+        "AV23",
+        "AV24"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV11:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV23:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV10:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV14:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV15:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV16:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV18:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:sql-injection-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "EvaluatorDefinition",
+      "create_writer": "capability_registry",
+      "update_rule": "内容新revision；不能重写历史判定的版本",
+      "delete_rule": "同CatalogEntry",
+      "reference_only": "admission_service,report_service",
+      "invariants": "INV13,INV17,INV18",
+      "verification_refs": [
+        "AV02",
+        "AV08",
+        "AV10",
+        "AV14",
+        "AV15",
+        "AV16",
+        "AV18",
+        "AV20",
+        "AV24"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV08:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV14:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV18:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:sql-injection-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV10:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV15:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV16:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV20:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "CapabilityAttestation",
+      "create_writer": "attestation_service，经独立验收主体提交",
+      "update_rule": "原凭证不可改；撤销/失效追加AttestationValidityEvent",
+      "delete_rule": "仅留存策略清理，不删除仍需追溯的签发依据",
+      "reference_only": "compiler,admission_service,capability_registry",
+      "invariants": "INV17",
+      "verification_refs": [
+        "AV10",
+        "AV14",
+        "AV15",
+        "AV16",
+        "AV18",
+        "AV24"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV10:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV14:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV15:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV16:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV18:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:sql-injection-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "AttestationValidityEvent",
+      "create_writer": "attestation_service，经签发/复核授权",
+      "update_rule": "追加事件，不改旧事件；有效性为投影",
+      "delete_rule": "retention_controller申请、attestation_service按留存清理",
+      "reference_only": "compiler,admission_service",
+      "invariants": "INV17,INV18",
+      "verification_refs": [
+        "AV02",
+        "AV10",
+        "AV14",
+        "AV15",
+        "AV16",
+        "AV18",
+        "AV20",
+        "AV24"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV10:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV14:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV15:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV16:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV18:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:sql-injection-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV20:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "PlanSpec",
+      "create_writer": "plan_service",
+      "update_rule": "内容不可改；新revision；冻结与废弃以追加记录表达",
+      "delete_rule": "plan_service仅清理无Run引用草案；运行引用版本留存",
+      "reference_only": "compiler,orchestrator",
+      "invariants": "INV03",
+      "verification_refs": [
+        "AV02",
+        "AV12"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV12:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "CheckSpec",
+      "create_writer": "plan_service，作为PlanSpec版本成员",
+      "update_rule": "成员内容不可改；随新计划revision创建",
+      "delete_rule": "随所属计划版本按同一策略清理，不独立删引用成员",
+      "reference_only": "compiler,admission_service",
+      "invariants": "INV03,INV14",
+      "verification_refs": [
+        "AV02",
+        "AV10",
+        "AV12",
+        "AV14",
+        "AV18"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV12:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV10:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV14:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV18:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:sql-injection-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "InputBinding",
+      "create_writer": "plan_service",
+      "update_rule": "固定输入/夹具/身份引用；解析结果另存Run绑定，不覆盖原声明",
+      "delete_rule": "随所属版本清理",
+      "reference_only": "compiler,orchestrator,supervisor",
+      "invariants": "INV02,INV03,INV11",
+      "verification_refs": [
+        "AV02",
+        "AV09",
+        "AV10",
+        "AV11",
+        "AV12",
+        "AV16",
+        "AV17",
+        "AV23"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV10:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV16:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV12:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV09:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV11:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV17:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV23:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "CompiledPlan",
+      "create_writer": "compiler",
+      "update_rule": "不可改；相同输入/编译器摘要命中时幂等返回",
+      "delete_rule": "compiler按引用和留存清理",
+      "reference_only": "orchestrator,grant_service,supervisor",
+      "invariants": "INV03,INV26",
+      "verification_refs": [
+        "AV01",
+        "AV02",
+        "AV03",
+        "AV12",
+        "AV14",
+        "AV22",
+        "AV24"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV12:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV01:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV03:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV14:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV22:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "TaskGraph",
+      "create_writer": "compiler，作为CompiledPlan不可变成员",
+      "update_rule": "无独立U；已编译条件分支只改变激活事实不改图",
+      "delete_rule": "随父CompiledPlan，不设独立删除命令",
+      "reference_only": "orchestrator",
+      "invariants": "INV03",
+      "verification_refs": [
+        "AV02",
+        "AV12"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV12:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "ExecutionManifest",
+      "create_writer": "compiler，作为CompiledPlan不可变成员",
+      "update_rule": "无独立U；动作/身份/网络变化重编译",
+      "delete_rule": "随父CompiledPlan，不独立删改",
+      "reference_only": "grant_service,supervisor,APG",
+      "invariants": "INV03,INV06,INV10",
+      "verification_refs": [
+        "AV02",
+        "AV03",
+        "AV04",
+        "AV12",
+        "AV13"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV12:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV03:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV04:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV13:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "Assessment",
+      "create_writer": "assessment_service",
+      "update_rule": "目标意图/closed_at按row_version CAS；历史计划和运行不改写",
+      "delete_rule": "assessment_service仅清理无运行草案；有证据按归档留存",
+      "reference_only": "plan_service,orchestrator,joint_coordinator",
+      "invariants": "INV01,INV03",
+      "verification_refs": [
+        "AV02",
+        "AV09",
+        "AV10",
+        "AV12",
+        "AV23"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV09:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV10:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV23:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV12:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "Run",
+      "create_writer": "orchestrator",
+      "update_rule": "execution_state/cleanup_state/deadline_exceeded_at/ended_at按状态契约CAS；固定绑定及deadline_at不改；终态纠正追加事件，重跑新Run",
+      "delete_rule": "orchestrator仅按归档留存清理，禁止删除活跃或unknown责任",
+      "reference_only": "assessment_service,joint_coordinator,report_service",
+      "invariants": "INV04,INV05,INV16",
+      "verification_refs": [
+        "AV01",
+        "AV02",
+        "AV03",
+        "AV04",
+        "AV05",
+        "AV08",
+        "AV10",
+        "AV15",
+        "AV19",
+        "AV21",
+        "AV24",
+        "AV25"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV04:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV05:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV08:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV19:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV01:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV03:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV21:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV25:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV10:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV15:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "Task",
+      "create_writer": "orchestrator",
+      "update_rule": "execution_state/cleanup_state/deadline_exceeded_at/ended_at/active_attempt_id按状态契约CAS；重试新Attempt并保留旧终态事实",
+      "delete_rule": "随Run归档策略，不删除未知子作业责任",
+      "reference_only": "supervisor,evidence_service,report_service",
+      "invariants": "INV04,INV05",
+      "verification_refs": [
+        "AV01",
+        "AV03",
+        "AV04",
+        "AV05",
+        "AV08",
+        "AV19",
+        "AV21",
+        "AV25"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV04:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV05:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV08:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV19:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV01:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV03:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV21:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV25:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "Attempt",
+      "create_writer": "orchestrator",
+      "update_rule": "execution_state/cleanup_state/active_grant_id/job_lease_ref/deadline_exceeded_at/started_at/ended_at/completion_manifest_ref仅经对应守卫CAS；消费受信回执，终态不回running",
+      "delete_rule": "随Run归档策略，不单独抹首次失败",
+      "reference_only": "supervisor,evidence_service,grant_service",
+      "invariants": "INV04,INV05,INV06",
+      "verification_refs": [
+        "AV01",
+        "AV03",
+        "AV04",
+        "AV05",
+        "AV08",
+        "AV13",
+        "AV19",
+        "AV21",
+        "AV25"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV04:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV05:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV08:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV19:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV01:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV03:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV21:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV25:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV13:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "ExecutionOperation",
+      "create_writer": "supervisor，通过监督网关代落库",
+      "update_rule": "run_handle/start_requested_at/start_acknowledged_at/last_queried_at/provider_state_raw/confirmed_ended_at经监督接口CAS；execution_state为Attempt只读投影，固定绑定不改",
+      "delete_rule": "supervisor经清理/留存授权；未知句柄不得删",
+      "reference_only": "orchestrator,reconciler",
+      "invariants": "INV04,INV05,INV22",
+      "verification_refs": [
+        "AV01",
+        "AV03",
+        "AV04",
+        "AV05",
+        "AV08",
+        "AV19",
+        "AV21",
+        "AV25"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV04:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV05:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV08:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV19:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV01:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV03:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV21:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV25:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "ExecutionGrant",
+      "create_writer": "grant_service",
+      "update_rule": "grant_state与续租版本按CAS；新有效期不扩大原范围；撤销不可复活",
+      "delete_rule": "grant_service按审计留存清理，非到期即删",
+      "reference_only": "supervisor,APG,budget_service",
+      "invariants": "INV06,INV07",
+      "verification_refs": [
+        "AV02",
+        "AV03",
+        "AV04",
+        "AV06",
+        "AV07",
+        "AV09",
+        "AV13"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV03:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV04:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV13:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV06:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV07:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV09:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "CapabilityToken",
+      "create_writer": "grant_service",
+      "update_rule": "claims/签名封装不可改；续租新token；效力取决于Grant和世代，不给客户端valid开关",
+      "delete_rule": "grant_service按密钥/审计留存清理，仅存受控claims/摘要",
+      "reference_only": "APG,supervisor",
+      "invariants": "INV06,INV10,INV11",
+      "verification_refs": [
+        "AV03",
+        "AV04",
+        "AV09",
+        "AV11",
+        "AV12",
+        "AV13",
+        "AV17",
+        "AV23"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV03:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV04:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV13:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV12:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV09:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV11:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV17:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV23:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "JobLease",
+      "create_writer": "orchestrator",
+      "update_rule": "租期/资源状态按CAS；Supervisor只提交实际资源回执",
+      "delete_rule": "orchestrator在资源释放已核实且留存满足后清理",
+      "reference_only": "supervisor,reconciler",
+      "invariants": "INV04,INV06",
+      "verification_refs": [
+        "AV03",
+        "AV04",
+        "AV05",
+        "AV08",
+        "AV13",
+        "AV19"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV04:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV05:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV08:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV19:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV03:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV13:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "BudgetAccount",
+      "create_writer": "budget_service",
+      "update_rule": "原子计数/版本；限额变化绑定新策略版本，禁止人工直接改余额",
+      "delete_rule": "budget_service经留存清理；未结责任未清不得删",
+      "reference_only": "grant_service,reconciler",
+      "invariants": "INV07,INV08",
+      "verification_refs": [
+        "AV02",
+        "AV04",
+        "AV06",
+        "AV07",
+        "AV09",
+        "AV13",
+        "AV21",
+        "AV25"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV06:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV07:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV09:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV13:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV04:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV21:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV25:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "BudgetReservation",
+      "create_writer": "budget_service",
+      "update_rule": "状态/已结/待结按合法转移和事务；未知不可自动released",
+      "delete_rule": "budget_service经结算及留存策略清理",
+      "reference_only": "grant_service,orchestrator,reconciler",
+      "invariants": "INV07,INV08",
+      "verification_refs": [
+        "AV02",
+        "AV04",
+        "AV06",
+        "AV07",
+        "AV09",
+        "AV13",
+        "AV21",
+        "AV25"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV06:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV07:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV09:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV13:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV04:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV21:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV25:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "UsageEvent",
+      "create_writer": "budget_service，接收受信计量来源",
+      "update_rule": "只追加/幂等；更正通过反向或修正事件，不覆盖原用量",
+      "delete_rule": "budget_service按账务留存清理",
+      "reference_only": "grant_service,reconciler,report_service",
+      "invariants": "INV07,INV08",
+      "verification_refs": [
+        "AV02",
+        "AV04",
+        "AV06",
+        "AV07",
+        "AV09",
+        "AV13",
+        "AV21",
+        "AV25"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV06:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV07:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV09:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV13:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV04:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV21:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV25:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "SettlementRecord",
+      "create_writer": "budget_service",
+      "update_rule": "只追加；修正新记录并关联原结算",
+      "delete_rule": "budget_service按账务留存清理，保留未结部分责任",
+      "reference_only": "grant_service,reconciler",
+      "invariants": "INV08",
+      "verification_refs": [
+        "AV04",
+        "AV06",
+        "AV07",
+        "AV21",
+        "AV25"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV04:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV06:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV07:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV21:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV25:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "JointAssessment",
+      "create_writer": "joint_coordinator",
+      "update_rule": "协调意图/关闭按CAS；不写专业结论",
+      "delete_rule": "joint_coordinator按归档留存清理",
+      "reference_only": "assessment_service,report_service",
+      "invariants": "INV01,INV16",
+      "verification_refs": [
+        "AV02",
+        "AV09",
+        "AV10",
+        "AV15",
+        "AV23",
+        "AV24"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV09:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV10:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV23:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV15:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "JointRunBinding",
+      "create_writer": "joint_coordinator",
+      "update_rule": "不可改；补测新绑定版本，不能指向latest",
+      "delete_rule": "joint_coordinator按被固定报告引用情况清理",
+      "reference_only": "report_service",
+      "invariants": "INV01,INV16",
+      "verification_refs": [
+        "AV02",
+        "AV09",
+        "AV10",
+        "AV15",
+        "AV23",
+        "AV24"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV09:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV10:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV23:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV15:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "Observation",
+      "create_writer": "evidence_service，验证来源和commit后创建",
+      "update_rule": "正式事实不可改；更正新增Observation并关联",
+      "delete_rule": "evidence_service按留存/删除策略并保持墓碑和失效引用",
+      "reference_only": "admission_service,report_service",
+      "invariants": "INV12,INV14",
+      "verification_refs": [
+        "AV05",
+        "AV08",
+        "AV10",
+        "AV14",
+        "AV18",
+        "AV21"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV05:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV08:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV21:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV10:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV14:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV18:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:sql-injection-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "Artifact",
+      "create_writer": "evidence_service",
+      "update_rule": "仅staging阶段允许CAS补充；commit后内容/摘要/归属冻结，派生另建",
+      "delete_rule": "evidence_service经retention授权删除内容并保留必要墓碑；不是上传者删",
+      "reference_only": "admission_service,report_service,intake_service",
+      "invariants": "INV11,INV12,INV21",
+      "verification_refs": [
+        "AV05",
+        "AV08",
+        "AV09",
+        "AV11",
+        "AV17",
+        "AV21",
+        "AV23",
+        "AV25"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV09:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV11:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV17:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV23:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV05:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV08:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV21:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV25:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "Trace",
+      "create_writer": "evidence_service，作为Observation/Artifact类型化内容",
+      "update_rule": "不可改；追加片段/新版本有序记录，不改原时间线",
+      "delete_rule": "随父证据留存，父引用/删除策略同时执行",
+      "reference_only": "admission_service,report_service",
+      "invariants": "INV12,INV14,INV25",
+      "verification_refs": [
+        "AV05",
+        "AV08",
+        "AV10",
+        "AV14",
+        "AV16",
+        "AV18",
+        "AV21",
+        "AV24",
+        "AV25"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV05:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV08:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV21:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV10:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV14:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV18:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:sql-injection-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV16:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV25:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "Measurement",
+      "create_writer": "evidence_service，作为受控测量类型化内容",
+      "update_rule": "不可改；修正新测量，原计量环境保留",
+      "delete_rule": "随父证据留存",
+      "reference_only": "admission_service,report_service",
+      "invariants": "INV14,INV25,INV29",
+      "verification_refs": [
+        "AV06",
+        "AV10",
+        "AV14",
+        "AV16",
+        "AV18",
+        "AV19",
+        "AV24",
+        "AV25"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV10:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV14:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV18:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:sql-injection-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV16:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV25:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV06:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV19:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "FactReuseBinding",
+      "create_writer": "evidence_service，经联合/准入服务申请",
+      "update_rule": "不可改；新的兼容性/时效检查形成新绑定",
+      "delete_rule": "evidence_service按源目的权限与报告引用清理",
+      "reference_only": "admission_service,joint_coordinator,report_service",
+      "invariants": "INV01,INV02",
+      "verification_refs": [
+        "AV09",
+        "AV10",
+        "AV16",
+        "AV23"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV09:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV10:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV23:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV16:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "EvidenceRequirement",
+      "create_writer": "capability_registry",
+      "update_rule": "版本不可改；方法要求变化新revision并重验",
+      "delete_rule": "capability_registry在无活跃引用及留存满足后清理",
+      "reference_only": "compiler,admission_service",
+      "invariants": "INV14,INV17",
+      "verification_refs": [
+        "AV10",
+        "AV14",
+        "AV15",
+        "AV16",
+        "AV18",
+        "AV24"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV10:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV14:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV18:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:sql-injection-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV15:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV16:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "EvidenceSet",
+      "create_writer": "evidence_service",
+      "update_rule": "成员/摘要/来源图不可改；补证形成新集合",
+      "delete_rule": "evidence_service经引用/留存策略清理",
+      "reference_only": "admission_service,report_service",
+      "invariants": "INV12,INV14",
+      "verification_refs": [
+        "AV05",
+        "AV08",
+        "AV10",
+        "AV14",
+        "AV18",
+        "AV21"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV05:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV08:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV21:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV10:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV14:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV18:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:sql-injection-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "SufficiencyAssessment",
+      "create_writer": "admission_service",
+      "update_rule": "只追加；固定要求、证据集和检查结果，不能插件自报覆盖",
+      "delete_rule": "admission_service按判定留存清理",
+      "reference_only": "report_service,issue_service",
+      "invariants": "INV13,INV14",
+      "verification_refs": [
+        "AV08",
+        "AV10",
+        "AV14",
+        "AV18"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV08:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV14:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV18:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:sql-injection-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV10:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "GateDecision",
+      "create_writer": "admission_service",
+      "update_rule": "只追加；接受/拒绝及绑定不得改写",
+      "delete_rule": "admission_service按判定/审计留存清理",
+      "reference_only": "report_service,issue_service",
+      "invariants": "INV13",
+      "verification_refs": [
+        "AV08",
+        "AV14",
+        "AV18"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV08:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV14:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV18:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:sql-injection-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "EvaluationPublication",
+      "create_writer": "admission_service",
+      "update_rule": "不可改；同Evaluation最多一份回执，重复字段与Evaluation相等",
+      "delete_rule": "admission_service按固定报告引用与留存清理；不能撤销后删历史",
+      "reference_only": "report_service,issue_service",
+      "invariants": "INV13,INV18",
+      "verification_refs": [
+        "AV02",
+        "AV08",
+        "AV14",
+        "AV16",
+        "AV18",
+        "AV20"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV08:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV14:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV18:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:sql-injection-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV16:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV20:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "EvaluationProposal",
+      "create_writer": "evidence_service，接收插件/人工候选并固化原件",
+      "update_rule": "不可改；提议修订新proposal_id",
+      "delete_rule": "evidence_service按证据/判定引用留存清理",
+      "reference_only": "admission_service",
+      "invariants": "INV13,INV15",
+      "verification_refs": [
+        "AV08",
+        "AV12",
+        "AV14",
+        "AV15",
+        "AV17",
+        "AV18",
+        "AV24"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV08:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV14:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV18:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:sql-injection-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV12:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV15:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV17:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "Evaluation",
+      "create_writer": "admission_service，真实门禁完成后创建",
+      "update_rule": "不可改；新证据/规则重判新Evaluation，不覆盖旧verdict",
+      "delete_rule": "admission_service按固定引用及留存清理",
+      "reference_only": "report_service,issue_service",
+      "invariants": "INV13,INV18",
+      "verification_refs": [
+        "AV02",
+        "AV08",
+        "AV14",
+        "AV16",
+        "AV18",
+        "AV20"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV08:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV14:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV18:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:sql-injection-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV16:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV20:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "SecurityConfirmation",
+      "create_writer": "从Evaluation(domain=security)派生，无独立C",
+      "update_rule": "无独立U；不允许另一个确认按钮更新它",
+      "delete_rule": "随Evaluation留存，无独立D",
+      "reference_only": "report_service,issue_service",
+      "invariants": "INV13,INV18",
+      "verification_refs": [
+        "AV02",
+        "AV08",
+        "AV14",
+        "AV16",
+        "AV18",
+        "AV20"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV08:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV14:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV18:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:sql-injection-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV16:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV20:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "ControlAssessment",
+      "create_writer": "从Evaluation(domain=control)派生，无独立C",
+      "update_rule": "无独立U；人工审查也走Proposal和准入",
+      "delete_rule": "随Evaluation留存，无独立D",
+      "reference_only": "report_service,issue_service",
+      "invariants": "INV13,INV19",
+      "verification_refs": [
+        "AV08",
+        "AV14",
+        "AV18",
+        "AV19",
+        "AV20"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV08:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV14:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV18:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:sql-injection-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV19:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV20:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "CurrentEvaluationSelection",
+      "create_writer": "admission_service，接收获准选择请求",
+      "update_rule": "追加选择事件；现行头按subject/purpose/版本CAS，不修改Evaluation",
+      "delete_rule": "admission_service按引用留存清理，固定报告不读latest指针",
+      "reference_only": "issue_service,report_service",
+      "invariants": "INV18",
+      "verification_refs": [
+        "AV02",
+        "AV16",
+        "AV20"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV16:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV20:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "Finding",
+      "create_writer": "issue_service",
+      "update_rule": "生命周期/负责人按CAS；关闭依据适用Occurrence而非全局单指针",
+      "delete_rule": "issue_service按问题归档及证据留存清理",
+      "reference_only": "report_service,assessment_service",
+      "invariants": "INV18",
+      "verification_refs": [
+        "AV02",
+        "AV16",
+        "AV20"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV16:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV20:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "FindingOccurrence",
+      "create_writer": "issue_service，消费已准入Evaluation",
+      "update_rule": "不可改出现事实；修复/复发关联新判定和事件",
+      "delete_rule": "issue_service按问题与证据留存清理",
+      "reference_only": "report_service,assessment_service",
+      "invariants": "INV18",
+      "verification_refs": [
+        "AV02",
+        "AV16",
+        "AV20"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV16:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV20:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "ReportingClaim",
+      "create_writer": "report_service",
+      "update_rule": "不可改；事实、比例、假设分类型，重算新claim",
+      "delete_rule": "report_service按固定报告引用和留存清理",
+      "reference_only": "issue_service,report_viewer",
+      "invariants": "INV16",
+      "verification_refs": [
+        "AV02",
+        "AV10",
+        "AV15",
+        "AV24"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV10:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV15:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "ClaimProvenance",
+      "create_writer": "report_service，作为Claim不可变来源图",
+      "update_rule": "无独立U；来源边重算新Claim",
+      "delete_rule": "随Claim留存，不独立删必需来源边",
+      "reference_only": "report_viewer,admission_service",
+      "invariants": "INV01,INV16",
+      "verification_refs": [
+        "AV02",
+        "AV09",
+        "AV10",
+        "AV15",
+        "AV23",
+        "AV24"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV09:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV10:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV23:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV15:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "CoverageBasis",
+      "create_writer": "report_service，作为Claim/Report不可变统计基线",
+      "update_rule": "无独立U；分子/分母/排除集合变化新版本",
+      "delete_rule": "随固定报告留存",
+      "reference_only": "report_viewer",
+      "invariants": "INV16,INV27",
+      "verification_refs": [
+        "AV02",
+        "AV10",
+        "AV15",
+        "AV24",
+        "AV25"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV10:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV15:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV25:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    },
+    {
+      "object": "ReportSnapshot",
+      "create_writer": "report_service",
+      "update_rule": "不可改；勘误/时效/撤回适用声明追加记录，新报告新ID",
+      "delete_rule": "report_service经留存授权；原证据删除后显式标不可复核，不伪造仍可读",
+      "reference_only": "report_viewer,assessment_service",
+      "invariants": "INV16,INV18",
+      "verification_refs": [
+        "AV02",
+        "AV10",
+        "AV15",
+        "AV16",
+        "AV20",
+        "AV24"
+      ],
+      "attestation_refs": [
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV02:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV10:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV15:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV24:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:web-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:api-service-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:cli-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:library-sdk-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:batch-data-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:background-task-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:package-image-driver-check-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:http-agent-multiturn-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "CapabilityAttestation",
+          "expected_slot": "expected:CAT:adaptive-test-planning-method-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV16:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        },
+        {
+          "kind": "expected_slot",
+          "record_type": "ArchitectureVerificationRecord",
+          "expected_slot": "expected:AVR:AV20:profile-v0",
+          "issued_ref": null,
+          "issuance_status": "not_issued"
+        }
+      ]
+    }
+  ],
+  "runtime_validation": "not_executed",
+  "support_objects": [
+    {
+      "object": "Workspace/Scope/Project/AssetGroup",
+      "writer": "scope_service/target_service；对象级白名单及CAS",
+      "purpose": "归属与专业容器"
+    },
+    {
+      "object": "Target/TargetSnapshot",
+      "writer": "target_service；快照不可变",
+      "purpose": "目标归属与基线"
+    },
+    {
+      "object": "BindingSet",
+      "writer": "plan_service；固定绑定不可变",
+      "purpose": "运行输入绑定"
+    },
+    {
+      "object": "SubjectKeyRevisionBinding",
+      "writer": "evidence_service；经主体owner解析后追加不可变行，admission_service只读验证",
+      "purpose": "类型化专业主体与固定输入版本；不算47对象中新增项"
+    },
+    {
+      "object": "RunDerivationEdge/StateCorrectionEvent",
+      "writer": "orchestrator；追加并校验新事实及状态契约",
+      "purpose": "血缘与终态纠正，不授权重新执行"
+    },
+    {
+      "object": "ArchitectureVerificationRecord",
+      "writer": "verification_service；独立复核后签发，撤销事件追加",
+      "purpose": "平台架构保证，不代替CAT方法凭证"
+    },
+    {
+      "object": "AuditEvent/Checkpoint/Anchor",
+      "writer": "audit_service；持久化与独立锚点回执追加",
+      "purpose": "业务写入者无审计核验水位修改权"
+    },
+    {
+      "object": "ProxyPolicyBinding/ProxyAuditRecord",
+      "writer": "compiler编译；APG追加审计",
+      "purpose": "不扩权，执行器仅引用令牌"
+    }
+  ]
+}

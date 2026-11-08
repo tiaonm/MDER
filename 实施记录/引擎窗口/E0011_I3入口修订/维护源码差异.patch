@@ -1,0 +1,124 @@
+--- E0010/src/security_engine/rules/bindings.py
++++ E0011/src/security_engine/rules/bindings.py
+@@ -48,6 +48,7 @@
+         self.definitions, self.imports, self.function_names = {}, {}, {}
+         self.import_history = {}
+         self.scopes, self.parameter_roles, self.sources, self.calls = {}, {}, {}, {}
++        self.entry_conditions = {}
+         self.activations, self.ambiguities = set(), set()
+         self.usage_gaps = []
+         self.project_express = any((s.module or '').removeprefix('node:') == 'express'
+@@ -152,6 +153,77 @@
+         defs = self.definitions.get(cell, ())
+         if len(defs) == 1 and defs[0][0] == 'parameter':
+             self.parameter_roles[cell] = (value, condition)
++
++    def namespace_index(self):
++        # 复用既有静态声明/覆盖索引，不执行包初始化；缓存归属仍为当前私有Resolver。
++        if not hasattr(self.resolver, '_export_links'):
++            from security_engine.semantics.static_exports import StaticExports
++            self.resolver._export_links = StaticExports(self.resolver)
++        return self.resolver._export_links
++
++    @staticmethod
++    def namespace_unit_usable(unit):
++        # partial可来自无关表达式；解析/资源中断则不能证明声明集合完整。
++        return unit.processing_state not in ('failed', 'not_run') and not any(
++            d.reason in ('file_deadline', 'parse_lower_deadline', 'parser_or_lowering_resource',
++                         'python_parse_failed', 'shared_graph', 'traversal_depth', 'function_population', 'diagnostic_limit')
++            for d in unit.diagnostics)
++
++    def python_namespace(self, expr, fn, depth=0, seen=frozenset()):
++        """仅恢复唯一词法导入/别名的模块身份，不把父包与子模块两路径当函数候选。"""
++        self.budget.poll(depth=depth)
++        if fn.language != 'python' or depth > 16 or expr.kind != 'name':
++            return ()
++        cell = self.resolver.cell(fn.id, expr.name, self.scopes.get(expr.id, fn.id))
++        defs = self.definitions.get(cell, ())
++        if cell in seen or len(defs) != 1:
++            return ()
++        owner = self.functions[defs[0][2]]
++        unit, index = self.units[owner.path], self.namespace_index()
++        # 局部参数/条件导入不继承模块同名import；别名也必须是唯一顶层赋值。
++        if (cell != unit.module_id + '#' + expr.name or owner.path in index.blocked
++                or not self.namespace_unit_usable(unit)):
++            return ()
++        rows = index.definitions.get((owner.path, expr.name), ())
++        if len(rows) != 1:
++            return ()
++        if rows[0][0] == 'value' and rows[0][1] is not None:
++            return self.python_namespace(rows[0][1], owner, depth + 1, seen | {cell})
++        if rows[0][0] != 'import' or cell not in self.imports:
++            return ()
++        spec = self.imports[cell]
++        if spec.namespace:
++            # import pkg.child（无as）绑定pkg，不是child；暂不推测这类字段链。
++            if spec.module and '.' in spec.module and spec.local == spec.module.split('.')[0]:
++                return ()
++            paths = self.resolver.locate(unit, spec)
++        else:
++            paths = index.namespace_paths(unit, spec)
++            others = set(self.resolver.locate(unit, spec)) - set(paths)
++            for path in others:
++                # from pkg import child只有父包未提供同名值/动态导出时，才采用唯一子模块。
++                if (not path.endswith('/__init__.py') or not self.namespace_unit_usable(self.units[path])
++                        or path in index.blocked or (path, spec.imported) in index.mutated
++                        or index.definitions.get((path, spec.imported))):
++                    return ()
++        if len(paths) != 1 or not self.namespace_unit_usable(self.units[paths[0]]):
++            return ()
++        return paths
++
++    def python_member_functions(self, expr, fn):
++        """按具体顶层声明证明回调；整文件partial不是任意成员已知，也不是全部未知。"""
++        paths = self.python_namespace(expr.args[0], fn)
++        name, index = field(expr), self.namespace_index()
++        if len(paths) != 1 or name is None:
++            return ()
++        path = paths[0]
++        rows = index.definitions.get((path, name), ())
++        if path in index.blocked or (path, name) in index.mutated or len(rows) != 1 or rows[0][0] != 'function':
++            return ()
++        target = self.functions.get(rows[0][1])
++        if target is None or target.parent != self.units[path].module_id or target.kind != 'function':
++            return ()
++        return (target.id,)
+ 
+     # 本地可解析模块不冒充外部API；Django默认Model需真实框架语法事实且没有项目内替代。
+     def imported(self, fn, spec):
+@@ -282,6 +354,8 @@
+             value = self.resolver.import_value(fn.id, expr.name)
+             return tuple(sorted(value.functions & self.functions.keys())) if value and not value.unknowns else ()
+         if expr.kind == 'field' and expr.args and expr.args[0].kind == 'name':
++            if fn.language == 'python':
++                return self.python_member_functions(expr, fn)
+             value = self.resolver.import_value(fn.id, expr.args[0].name)
+             if value is not None and field(expr):
+                 member = self.resolver.module_member(value.points, field(expr))
+@@ -309,7 +383,15 @@
+                         for fid in self.local_functions(argument, fn):
+                             handler = self.functions[fid]
+                             if handler.parameters:
+-                                self.role(handler, 0, family + '.request', '静态路由登记关联；不证明运行时可达或权限')
++                                condition = '静态路由登记关联原声明；不证明包初始化、运行时可达或权限'
++                                declaration = next((s for s in self.functions[handler.parent].body
++                                                    if s.kind == 'function' and s.name == fid), None) if handler.parent in self.functions else None
++                                if ('decorator_replacement_unknown' in handler.unknowns
++                                        or declaration is not None and 'decorated' in declaration.labels):
++                                    condition += '；原声明体仅条件适用，装饰器替换/透传未证实'
++                                self.role(handler, 0, family + '.request', condition)
++                                self.entry_conditions.setdefault(fid, set()).add(condition + '；登记来自' + fn.path + '#' + expr.id
++                                    + '，SHA256=' + expr.origin.file_sha256 + '；目标声明SHA256=' + handler.origin.file_sha256)
+                                 if family == 'express' and len(handler.parameters) > 1:
+                                     self.role(handler, 1, 'express.response', '静态处理器响应参数关联')
+ 
+@@ -346,7 +428,8 @@
+                     token = 'source:' + sha256((value.origin.file_sha256 + value.id + model['id']).encode()).hexdigest()
+                     self.sources[token] = {'token': token, 'model': model, 'target': target,
+                         'origin': value.origin, 'function_id': fn.id,
+-                        'conditions': ['接口身份来自静态绑定；框架/运行时按声明模型提供此输入时适用。'] + self.capability_links.conditions(value, fn)}
++                        'conditions': ['接口身份来自静态绑定；框架/运行时按声明模型提供此输入时适用。']
++                            + sorted(self.entry_conditions.get(fn.id, ())) + self.capability_links.conditions(value, fn)}
+                     self.activations.add((model['id'], target))
+                     actual = value.args[1:] if value.kind == 'call' else ()
+                     return replace(value, kind='rule_source', name=token, args=tuple(expr(x, fn) for x in actual))

@@ -1,0 +1,6 @@
+{
+  "schema": "d8-local-identity/v1",
+  "credential_ref": "runtime-generated:private-stdin",
+  "authority_ref": "approved:d8-local-windows-v2",
+  "account_kind": "synthetic-single-user"
+}

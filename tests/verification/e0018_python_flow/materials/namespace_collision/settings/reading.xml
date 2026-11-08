@@ -1,0 +1,4 @@
+<attacks>
+  <attack><class>PrintedEntry</class><heading>Printed reading list</heading><detail>Original constant response control.</detail></attack>
+  <attack><class>DigitalEntry</class><heading>Local reading note</heading><detail>Original static path analysis input, never executed.</detail></attack>
+</attacks>

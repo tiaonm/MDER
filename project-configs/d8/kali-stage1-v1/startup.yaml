@@ -1,0 +1,9 @@
+{
+  "image": "sha256:3c4d812a6efe003770aafbdba65f9c1960ba8234ab23a133934205a70bdcda77",
+  "internal_only": true,
+  "profile_id": "d8-kali-v1",
+  "published_ports": false,
+  "schema": "d8-kali-startup/v1",
+  "snapshot": "targets/v.py",
+  "target_ref": "d8_session_lab"
+}

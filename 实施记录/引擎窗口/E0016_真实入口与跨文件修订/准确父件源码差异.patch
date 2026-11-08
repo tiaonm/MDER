@@ -1,0 +1,2062 @@
+--- D142/security_engine/development/catalogue_i3.py
++++ engine_revisions/e0016_i3_0_2_4_rc1/security_engine/development/catalogue_i3.py
+@@ -5,13 +5,13 @@
+ from .catalogue import documents as i2_documents
+ 
+ 
+-VERSION = 'e-development-mechanisms/0.2.3-rc1'
++VERSION = 'e-development-mechanisms/0.2.4-rc1'
+ 
+ 
+ def documents():
+     """复用既有封闭目录；模型数据不授权执行目标，也不证明实际库版本。"""
+     rules, models = deepcopy(i2_documents())
+-    rules['version'] = models['version'] = '0.2.3-rc1'
++    rules['version'] = models['version'] = '0.2.4-rc1'
+     # I3这两个新来源身份采用明确入口策略；旧I2目录/风格推断语义保留在旧版本。
+     for model in models['models']:
+         if model['id'] in ('e-dev.django-input', 'e-dev.express-input'):
+@@ -148,6 +148,36 @@
+     # 旧目录没有此descriptor时，所有may关系/规划/候选均关闭，旧guard语义不变。
+     add('possible-sequelize-query', 'javascript', ('hypothesis.sequelize.instance.query',), 'sink', rule='sql',
+         references=('https://sequelize.org/docs/v6/core-concepts/raw-queries/',))
++    # E0016：不是新PG/fs/fetch sink；准确内建前置调用只声明身份，未知效果不当纯。
++    add('node-console-log', 'javascript', ('builtin.console.log',), 'opaque',
++        references=('https://nodejs.org/api/console.html#consolelogdata-args',))
++    add('node-abort-timeout', 'javascript', ('builtin.AbortSignal.timeout',), 'opaque',
++        references=('https://nodejs.org/api/globals.html#static-method-abortsignaltimeoutdelay',))
++    add('node-module-path-context', 'javascript', ('builtin.__dirname', 'builtin.__filename'), 'intrinsic',
++        returns_type='str', references=('https://nodejs.org/api/modules.html#__dirname',))
++    models['models'][-1]['condition'] = 'node_module_context'
++    add('httpserver-path', 'python', ('http.server.request.path',), 'source',
++        references=('https://docs.python.org/3/library/http.server.html#http.server.BaseHTTPRequestHandler.path',))
++    add('httpserver-headers', 'python', ('http.server.request.headers',), 'source', prefix=True,
++        references=('https://docs.python.org/3/library/http.server.html#http.server.BaseHTTPRequestHandler.headers',))
++    add('httpserver-stream', 'python', ('http.server.request.rfile.read', 'http.server.request.rfile.readline'), 'source',
++        references=('https://docs.python.org/3/library/http.server.html#http.server.BaseHTTPRequestHandler.rfile',))
++    add('httpserver-parameters', 'python', ('http.server.request.parameters',), 'source', prefix=True,
++        references=('https://docs.python.org/3/library/urllib.parse.html#urllib.parse.parse_qs',))
++    add('python-url-parts', 'python', ('urllib.parse.urlparse', 'urllib.parse.urlsplit'), 'flow',
++        returns=(0,), returns_type='object', returns_class='python.urlparts', keywords=('url',),
++        references=('https://docs.python.org/3/library/urllib.parse.html#url-parsing',))
++    add('python-query-values', 'python', ('urllib.parse.parse_qs', 'urllib.parse.parse_qsl'), 'flow',
++        returns=(0,), returns_type='object', keywords=('qs',),
++        references=('https://docs.python.org/3/library/urllib.parse.html#urllib.parse.parse_qs',))
++    add('python-string-join', 'python', ('builtin.str.literal.join', 'builtin.str.join'), 'flow',
++        returns=(0, 1), returns_type='str', returns_class='builtin.str',
++        references=('https://docs.python.org/3/library/stdtypes.html#str.join',))
++    add('python-check-output', 'python', ('subprocess.check_output',), 'sink', rule='command', keywords=('args',),
++        references=('https://docs.python.org/3/library/subprocess.html#subprocess.check_output',))
++    models['models'][-1]['condition'] = 'shell_true'
++    add('python-url-open', 'python', ('urllib.request.urlopen',), 'sink', rule='ssrf', keywords=('url',),
++        references=('https://docs.python.org/3/library/urllib.request.html#urllib.request.urlopen',))
+     return rules, models
+ 
+ 
+--- D142/security_engine/diagnostics.py
++++ engine_revisions/e0016_i3_0_2_4_rc1/security_engine/diagnostics.py
+@@ -58,8 +58,13 @@
+         self.first_stop_seen = False
+         self._seen, self._registered, self._observed = set(), {}, set()
+         self._stage_counts = {stage: 0 for stage in STAGES}
+-        # 一份尾摘要及一份首normal-stop有独立保留；绑定不能消耗求值阶段配额。
+-        available = max(0, self.max_events - 2)
++        self._summary_reserve = min(self.max_bytes, 384)
++        # 按过滤后的函数/上下文保留首个确定normal-stop，最多八份且仍在原总预算内。
++        # 小预算先压缩份数，不能为诊断扩容；无过滤时也不让第一个开放函数独占断点。
++        self._stop_slots = min(8, max(1, (self.max_events - 1) // 8),
++            max(1, (self.max_bytes - self._summary_reserve) // self.max_line_bytes))
++        self._first_stops = set()
++        available = max(0, self.max_events - 1 - self._stop_slots)
+         weights = (('binding', 20), ('evaluation', 30), ('model', 15), ('usage', 10),
+                    ('publication', 10), ('capability', 10), ('site_summary', 5))
+         self._quota = {stage: available * weight // 100 for stage, weight in weights}
+@@ -67,7 +72,6 @@
+             if sum(self._quota.values()) >= available:
+                 break
+             self._quota[stage] += 1
+-        self._summary_reserve = min(self.max_bytes, 384)
+         self._site_limit = 4096
+ 
+     def _drop(self, *, truncated=True):
+@@ -205,7 +209,7 @@
+         if self.closed or self.max_events == 1 and not closing:
+             self._drop()
+             return
+-        regular_cap = max(0, self.max_events - 2)
++        regular_cap = max(0, self.max_events - 1 - self._stop_slots)
+         if self.event_count >= self.max_events - 1:
+             self._drop()
+             return
+@@ -225,8 +229,10 @@
+             self._drop(truncated=False)
+             return
+         size = _wire_size(event)
+-        stop_reserve = (min(self.max_line_bytes, max(0, self.max_bytes - self._summary_reserve))
+-                        if not self.first_stop_seen and not critical and not closing and self.max_events > 1 else 0)
++        pending_stops = max(0, self._stop_slots - len(self._first_stops))
++        stop_reserve = (min(pending_stops * self.max_line_bytes,
++                            max(0, self.max_bytes - self._summary_reserve))
++                        if not closing and self.max_events > 1 else 0)
+         if self.byte_count + size + self._summary_reserve + stop_reserve > self.max_bytes:
+             self._drop()
+             return
+@@ -249,6 +255,13 @@
+              reason=None, registered=None, observed=None):
+         if self.closed:
+             return
++        # 先按便宜的真实ID拒绝未选事件，再校跨度/值，避免宽项目消耗诊断序列化开销。
++        # 非空维度仍是交集；缺函数/节点不会靠来源过滤或后续规范化补成匹配。
++        if ((self.filters[1] and function_id not in self.filters[1])
++                or (self.filters[2] and node_id not in self.filters[2])):
++            return
++        if self.filters[0] and getattr(origin, 'file_sha256', None) not in self.filters[0]:
++            return
+         flag = [False]
+         event = {'schema': SCHEMA, 'stage': stage}
+         event.update(self._origin(origin, flag))
+@@ -284,9 +297,12 @@
+         elif arguments is not None:
+             flag[0] = True
+         self._track(event)
+-        critical = stage == 'evaluation' and normal_before is True and normal_after is False and not self.first_stop_seen
++        stopped = stage == 'evaluation' and normal_before is True and normal_after is False
++        stop_key = (event['function_id'], tuple(event['context']) if event['context'] is not None else None)
++        critical = stopped and stop_key not in self._first_stops and len(self._first_stops) < self._stop_slots
+         if critical:
+-            self.first_stop_seen = True
++            self._first_stops.add(stop_key)
++        self.first_stop_seen = self.first_stop_seen or stopped
+         event['first_normal_stop'] = critical
+         event['truncated'] = flag[0]
+         self._send(event, critical=critical)
+--- D142/security_engine/rules/bindings.py
++++ engine_revisions/e0016_i3_0_2_4_rc1/security_engine/rules/bindings.py
+@@ -38,12 +38,20 @@
+ 
+ class ModelBindings:
+     # 收集参数、定义、导入历史及表达式作用域，再建立具名框架角色和JS能力链接；重定义保持歧义。
+-    def __init__(self, program, catalogue, budget, framework_facts=None):
++    def __init__(self, program, catalogue, budget, framework_facts=None, *, auxiliary_configs=()):
+         self.program, self.catalogue, self.budget = program, catalogue, budget
+         self.resolver = Resolver(program, budget)
+         self.functions = {f.id: f for f in program.functions}
+         self.units = {u.source.path: u for u in program.units}
+         self.framework_facts = framework_facts or {}
++        from .config_inputs import AuxiliaryConfig, ConfigInputError, parse_xml_fact
++        if (type(auxiliary_configs) is not tuple or len(auxiliary_configs) > 16
++                or any(type(item) is not AuxiliaryConfig for item in auxiliary_configs)
++                or len({item.logical_path for item in auxiliary_configs}) != len(auxiliary_configs)
++                or sum(len(item.content) for item in auxiliary_configs) > 1048576):
++            raise ConfigInputError('config_inventory_invalid')
++        # M负责外层job/inventory绑定，本核只消费显式typed原件，绝不按路径自行找配置。
++        self.xml_selections = tuple(parse_xml_fact(item, budget) for item in auxiliary_configs)
+         # 已登记I3来源模型要求明确入口，不把req/request拼写本身升级为来源身份。
+         self.explicit_entries = any(m['id'] in ('e-i3.django-input', 'e-i3.express-input') for m in catalogue.models)
+         self.orm_origins = {}
+@@ -103,6 +111,10 @@
+         self.cjs = CommonJS(self)
+         from .api_mutations import ApiMutations
+         self.api_mutations = ApiMutations(self)
++        from .python_http import HttpRelations
++        if catalogue.resolve('python', 'http.server.request.path', roles={'source'}) is not None:
++            self.python_http = HttpRelations(self, xml_selections=self.xml_selections)
++            self.python_http.bind()
+         for fn in program.functions:
+             unit = self.units[fn.path]
+             # Conditional entry clues are labelled; a parameter name alone is
+@@ -241,6 +253,9 @@
+         module = (spec.module or '').removeprefix('node:')
+         if module == 'hypothesis' or module.startswith('hypothesis.'):
+             return None  # 私有假设命名空间不能被源码中的同名包/具名导入自报。
++        if module == 'builtin' or module.startswith(('builtin.', 'http.server.request',
++                                                    'python.instance.', 'python.family.', 'python.registry.')):
++            return None  # 内部运行时/实例标签不是可自报的外部包。
+         if fn.language == 'python' and (module == 'dbapi' or module.startswith(('dbapi.', 'builtin.')) or module == 'builtin'):
+             # dbapi是本绑定器内部规范身份；任意同名外部包不能凭字符串伪造批准驱动。
+             return None
+@@ -266,6 +281,9 @@
+             return None
+         if spec.imported and spec.imported not in ('default', '*'):
+             result = module + '.' + spec.imported
++            if any(result == internal or result.startswith(internal + '.') for internal in
++                   ('builtin', 'http.server.request', 'python.instance', 'python.family', 'python.registry')):
++                return None
+             if fn.language == 'javascript' and any(result == internal or result.startswith(internal + '.')
+                     for internal in ('sequelize.instance', 'express.router')):
+                 return None  # ESM具名导入也不能自报内部实例/方法身份。
+@@ -284,6 +302,13 @@
+         if depth > 16:
+             return None
+         scope = scope or self.scopes.get(expr.id, fn.id)
++        if fn.language == 'python' and hasattr(self, 'python_http'):
++            if self.python_http.invalidated_container(expr, fn):
++                # 已证容器在此读取前被子项/别名写失效，不能从旧initializer重新拼回source能力。
++                return None
++            role = self.python_http.role(expr, fn)
++            if role is not None:
++                return self.intact(role, fn)
+         if expr.kind == 'name':
+             cell = self.resolver.cell(fn.id, expr.name, scope)
+             defs = self.definitions.get(cell, ())
+@@ -344,7 +369,7 @@
+                     if unit.imports and not unit.exports and not fn.path.endswith('.mjs'):
+                         return 'builtin.'+expr.name
+                 allowed = ({'input', 'str', 'int', 'open', 'eval', 'exec', 'print'} if fn.language == 'python' else
+-                           {'String', 'Number', 'parseInt', 'eval', 'Function', 'fetch', 'decodeURIComponent', 'process', 'console'})
++                           {'String', 'Number', 'parseInt', 'eval', 'Function', 'fetch', 'decodeURIComponent', 'process', 'console', 'AbortSignal'})
+                 if expr.name in allowed:
+                     return self.intact('builtin.' + expr.name, fn)
+                 if fn.language == 'javascript' and expr.name == 'require':
+@@ -359,6 +384,10 @@
+                 if capability:
+                     return self.intact(capability, fn)
+             name, owner = field(expr), self.qualify(expr.args[0], fn, scope, depth + 1, seen)
++            if (fn.language == 'python' and (owner == 'http.server.request'
++                    or (owner or '').startswith(('python.instance.', 'python.family.', 'python.registry.')))):
++                # 私有实例字段必须由helper证明；失败/改写保护不能靠字符串再拼回来源身份。
++                return None
+             result = owner + '.' + name if name is not None and owner else None
+             if result in ('sequelize.instance', 'express.router', 'dbapi.connection', 'dbapi.cursor'):
+                 return None  # 这些身份必须来自获准构造/闭合导出，不由普通属性拼出。
+@@ -373,7 +402,7 @@
+             target = self.qualify(expr.args[0], fn, scope, depth + 1, seen)
+             if target == 'builtin.require' and len(expr.args) == 2 and expr.args[1].atom and expr.args[1].atom[0] == 'str':
+                 name = expr.args[1].atom[1].removeprefix('node:')
+-                if name == 'hypothesis' or name.startswith('hypothesis.'):
++                if name in ('hypothesis', 'builtin') or name.startswith(('hypothesis.', 'builtin.')):
+                     return None
+                 if any(name == internal or name.startswith(internal + '.')
+                        for internal in ('sequelize.instance', 'express.router')):
+@@ -403,6 +432,10 @@
+         return target
+ 
+     def local_functions(self, expr, fn):
++        if fn.language == 'python' and hasattr(self, 'python_http'):
++            targets = self.python_http.targets(expr, fn)
++            if targets:
++                return targets
+         if fn.language == 'javascript' and hasattr(self, 'cjs'):
+             found = self.cjs.functions(expr, fn)
+             if found:
+@@ -481,9 +514,57 @@
+ 
+     # 只改内部私有IR以绑定获准模型，来源token绑定源摘要和节点；不改源字节或执行源码。
+     def transform(self):
++        def closed_capture(value, consumer, scope, seen=()):
++            """只重求获准纯标量初始化；静态const索引本身不证明任意call纯。"""
++            if len(seen) >= 16 or value.name in seen:
++                return None
++            found = self.namespace_index().capture_initializer(consumer, value.name, scope)
++            if found is None:
++                return None
++            initializer, module, declaration = found
++            if declaration.path != value.origin.path or declaration.file_sha256 != value.origin.file_sha256:
++                return None
++            nested_seen = (*seen, value.name)
++
++            def pure(node):
++                self.budget.poll()
++                if node.kind == 'literal' and node.atom and node.atom[0] == 'str':
++                    return node
++                if node.kind == 'name':
++                    target = self.qualify(node, module)
++                    model = self.catalogue.resolve('javascript', target or '', roles={'intrinsic'})
++                    if model and target in ('builtin.__dirname', 'builtin.__filename'):
++                        return node
++                    return closed_capture(node, consumer, scope, nested_seen)
++                if node.kind == 'binary' and node.name == '+' and len(node.args) == 2:
++                    parts = tuple(pure(x) for x in node.args)
++                    return replace(node, args=parts) if all(x is not None for x in parts) else None
++                if node.kind == 'call' and node.args and not any(x in ('*', '**') for x in node.labels):
++                    target = self.qualify(node.args[0], module)
++                    model = self.catalogue.resolve('javascript', target or '', roles={'flow'})
++                    if (model is None or model['returns_type'] != 'str' or model['condition'] != 'always'
++                            or target not in ('path.join', 'path.resolve', 'path.normalize', 'path.dirname',
++                                              'path.basename', 'path.extname')):
++                        return None
++                    parts = tuple(pure(x) for x in node.args[1:])
++                    return replace(node, args=(node.args[0], *parts)) if all(x is not None for x in parts) else None
++                return None
++
++            prepared = pure(initializer)
++            if prepared is None:
++                return None
++            cell = self.resolver.cell(consumer.id, value.name, scope)
++            # 保留原读取节点与真实初始化节点的Origin；执行时真实state优先，不覆盖TDZ或已有写。
++            return replace(value, kind='rule_closed_capture', args=(expr(prepared, module),), labels=(cell,))
++
+         def expr(value, fn, *, guard=False):
+             self.budget.poll()
+             scope = self.scopes.get(value.id, fn.id)
++            if (not guard and fn.language == 'python' and hasattr(self, 'python_http')
++                    and self.python_http.invalidated_container(value, fn)):
++                row = (value.origin, fn.id, value.id, 'derived_request_container_written_before_use')
++                if row not in self.usage_gaps:
++                    self.usage_gaps.append(row)
+             if not guard and fn.language == 'javascript' and value.kind == 'name':
+                 target=self.qualify(value,fn,scope)
+                 intrinsic=self.catalogue.resolve('javascript',target or '',roles={'intrinsic'})
+@@ -497,6 +578,9 @@
+                         # A specific source-proved framework constructor, NOT
+                         # arbitrary captured globals or a local TDZ repair.
+                         return replace(value,kind='rule_object',name=target)
++                captured = closed_capture(value, fn, scope)
++                if captured is not None:
++                    return captured
+             if not guard and value.kind == 'name' and self.qualify(value, fn, scope) == 'django.model':
+                 # Proved default Model class import; not a fabricated closure or
+                 # an arbitrary unbound global. Operations on it remain unknown
+@@ -505,7 +589,8 @@
+             if not guard and value.kind in ('field', 'optional_field', 'call'):
+                 target = self.qualify(value.args[0], fn, scope) if value.kind == 'call' and value.args else self.qualify(value, fn, scope)
+                 model = self.catalogue.resolve(fn.language, target or '', roles={'source'})
+-                method_source = target in ('flask.request.get_json', 'express.request.get', 'express.request.header')
++                method_source = target in ('flask.request.get_json', 'express.request.get', 'express.request.header',
++                                           'http.server.request.rfile.read', 'http.server.request.rfile.readline')
+                 allowed = (value.kind == 'call' if method_source else value.kind != 'call' or target == 'builtin.input' or
+                            (target or '').rsplit('.', 1)[-1] in ('get', 'getlist', 'get_json', 'header'))
+                 if model and allowed:
+@@ -513,7 +598,8 @@
+                     self.sources[token] = {'token': token, 'model': model, 'target': target,
+                         'origin': value.origin, 'function_id': fn.id,
+                         'conditions': ['接口身份来自静态绑定；框架/运行时按声明模型提供此输入时适用。']
+-                            + sorted(self.entry_conditions.get(fn.id, ())) + self.capability_links.conditions(value, fn)}
++                            + sorted(self.entry_conditions.get(fn.id, ())) + self.capability_links.conditions(value, fn)
++                            + (self.python_http.conditions(value, fn) if fn.language == 'python' and hasattr(self, 'python_http') else [])}
+                     self.activations.add((model['id'], target))
+                     diagnostic('binding', origin=value.origin, function_id=fn.id, node_id=value.id,
+                                operation='source_binding', target=target, model_id=model['id'],
+@@ -534,7 +620,7 @@
+                                operation=value.kind, target=target, model_id=model['id'],
+                                reason='constructor_identity_or_mutation_unresolved', registered=True)
+                     model = None
+-                if target in ('builtin.str.literal.format', 'builtin.str.format') and value.args[0].kind not in ('field', 'optional_field'):
++                if target in ('builtin.str.literal.format', 'builtin.str.format', 'builtin.str.literal.join', 'builtin.str.join') and value.args[0].kind not in ('field', 'optional_field'):
+                     model = None  # 方法别名没有此处可证明的实际receiver，不把bound method当字符串。
+                 if model:
+                     diagnostic('binding', origin=value.origin, function_id=fn.id, node_id=value.id,
+@@ -561,7 +647,7 @@
+                     receiver = callee.args[0] if callee.kind in ('field', 'optional_field') else callee
+                     guard_expr = expr(receiver, fn, guard=True)
+                     bound = replace(callee, kind='rule_callee', name='model:' + model['id'], args=(guard_expr,))
+-                    if target in ('builtin.str.literal.format', 'builtin.str.format'):
++                    if target in ('builtin.str.literal.format', 'builtin.str.format', 'builtin.str.literal.join', 'builtin.str.join'):
+                         # bound format的模板在实际receiver；额外参数是否使用由受限字段投影决定。
+                         actual = (receiver, *value.args[1:])
+                         labels = ('', *(value.labels or ('',) * (len(value.args) - 1)))
+@@ -577,6 +663,15 @@
+                     return replace(value, args=(bound, *(expr(x, fn) for x in value.args[1:])))
+                 diagnostic('binding', origin=value.origin, function_id=fn.id, node_id=value.id,
+                            operation=value.kind, target=target, reason='call_model_unresolved', registered=True)
++                if fn.language == 'python' and value.kind == 'call' and hasattr(self, 'python_http'):
++                    targets = self.python_http.targets(value.args[0], fn)
++                    if targets and value.args[0].kind == 'field' and value.args[0].args:
++                        receiver = value.args[0].args[0]
++                        bound = replace(value.args[0], kind='rule_local_callee_set', name='',
++                                        args=(expr(receiver, fn, guard=True),), labels=tuple(sorted(targets)))
++                        # Python绑定实例方法的self是真正第0实参，非按全部形参撒来源；多目标仍有限may集。
++                        return replace(value, args=(bound, expr(receiver, fn), *(expr(x, fn) for x in value.args[1:])),
++                                       labels=('', *(value.labels or ('',) * (len(value.args) - 1))))
+                 if fn.language == 'javascript' and value.kind == 'call':
+                     assumed = self.possible_receivers.resolve(value.args[0], fn)
+                     if assumed is not None:
+--- D142/security_engine/rules/config_inputs.py
++++ engine_revisions/e0016_i3_0_2_4_rc1/security_engine/rules/config_inputs.py
+@@ -0,0 +1,187 @@
++"""显式获准辅助配置的纯XML事实投影；不读文件、加载类、访问网络或生成来源身份。"""
++from dataclasses import dataclass, field
++from hashlib import sha256
++import re
++from xml.parsers import expat
++
++
++MAX_CONFIG_BYTES = 65536
++MAX_XML_DEPTH = 16
++MAX_XML_NODES = 1024
++MAX_XML_CLASSES = 64
++MAX_CLASS_TEXT = 256
++_CLASS_NAME = re.compile(r'[A-Za-z_][A-Za-z_0-9]{0,127}\Z')
++_SHA256 = re.compile(r'[0-9a-f]{64}\Z')
++
++
++class ConfigInputError(ValueError):
++    """只公开固定原因；XML正文、类选择文本及底层解析异常不进入错误信息。"""
++
++    def __init__(self, reason):
++        self.reason = reason
++        super().__init__(reason)
++
++
++@dataclass(frozen=True)
++class AuxiliaryConfig:
++    """M显式传入的准确原字节，不是路径授权、wire DTO或自动发现入口。"""
++    logical_path: str
++    content: bytes = field(repr=False)
++    sha256: str
++
++    def __post_init__(self):
++        path = self.logical_path
++        try:
++            size = len(path.encode('utf-8')) if type(path) is str else 0
++        except UnicodeEncodeError:
++            raise ConfigInputError('config_logical_path_invalid') from None
++        if (type(path) is not str or not path or size > 512
++                or any(char in path for char in ('\\', ':', '\x00'))
++                or any(ord(char) < 32 or ord(char) == 127 for char in path)
++                or any(part in ('', '.', '..') for part in path.split('/'))):
++            raise ConfigInputError('config_logical_path_invalid')
++        if type(self.content) is not bytes:
++            raise ConfigInputError('config_content_type')
++        if not self.content or len(self.content) > MAX_CONFIG_BYTES:
++            raise ConfigInputError('config_size_limit')
++        if type(self.sha256) is not str or _SHA256.fullmatch(self.sha256) is None:
++            raise ConfigInputError('config_sha256_invalid')
++        if sha256(self.content).hexdigest() != self.sha256:
++            raise ConfigInputError('config_identity_mismatch')
++
++
++@dataclass(frozen=True)
++class XmlClassReference:
++    """配置中直接attack/class文本及其原件行范围；不等于Python类已绑定。"""
++    name: str
++    start_line: int
++    end_line: int
++    attack_index: int
++
++
++@dataclass(frozen=True)
++class XmlClassSelection:
++    logical_path: str
++    sha256: str
++    content_bytes: int
++    selections: tuple[XmlClassReference, ...]
++
++    @property
++    def classes(self):
++        return tuple(reference.name for reference in self.selections)
++
++
++def parse_xml_fact(config, budget):
++    """提取有限直接选择集，不执行ElementTree.parse、模块导入或目标代码。
++
++    采用无实体/外部解析的有界事件流；不信任approval附带的classes声明。
++    仅接受无命名空间的attacks/attack/class形状，其他说明字段只作XML结构
++    读取后丢弃。类文本必须是有限简单标识符，类解析/构造仍由调用方另证。
++    """
++    if type(config) is not AuxiliaryConfig:
++        raise ConfigInputError('config_input_type')
++    # 冻结dataclass也可能被非普通调用绕改；解析入口重新核原字节身份及上限。
++    config.__post_init__()
++    poll = getattr(budget, 'poll', None)
++    if not callable(poll):
++        raise ConfigInputError('config_budget_required')
++    parser = expat.ParserCreate(namespace_separator='}')
++    parser.SetParamEntityParsing(expat.XML_PARAM_ENTITY_PARSING_NEVER)
++    stack, selections, seen = [], [], set()
++    node_count = 0
++    attack_index = 0
++    current_attack = None
++    current_class = None
++
++    def reject(reason):
++        raise ConfigInputError(reason)
++
++    def doctype(*_args):
++        reject('xml_doctype_forbidden')
++
++    def entity(*_args):
++        reject('xml_entity_declaration_forbidden')
++
++    def external(*_args):
++        reject('xml_external_reference_forbidden')
++
++    def instruction(*_args):
++        reject('xml_processing_instruction_forbidden')
++
++    def start(name, attributes):
++        nonlocal node_count, attack_index, current_attack, current_class
++        poll()
++        node_count += 1
++        if node_count > MAX_XML_NODES:
++            reject('xml_node_limit')
++        if len(stack) >= MAX_XML_DEPTH:
++            reject('xml_depth_limit')
++        if '}' in name or ':' in name or any('}' in key or ':' in key for key in attributes):
++            reject('xml_namespace_or_include_forbidden')
++        if current_class is not None:
++            reject('xml_class_structure')
++        stack.append(name)
++        if len(stack) == 1 and name != 'attacks':
++            reject('xml_root_unsupported')
++        if name == 'attack':
++            if stack != ['attacks', 'attack']:
++                reject('xml_attack_structure')
++            attack_index += 1
++            current_attack = {'index': attack_index, 'class_seen': False}
++        if name == 'class':
++            if stack != ['attacks', 'attack', 'class'] or current_attack is None:
++                reject('xml_class_structure')
++            if current_attack['class_seen']:
++                reject('xml_class_duplicate')
++            current_attack['class_seen'] = True
++            current_class = {'start': parser.CurrentLineNumber, 'pieces': [], 'characters': 0}
++
++    def text(value):
++        poll()
++        if current_class is None:
++            return
++        current_class['characters'] += len(value)
++        if current_class['characters'] > MAX_CLASS_TEXT:
++            reject('xml_class_text_limit')
++        current_class['pieces'].append(value)
++
++    def end(name):
++        nonlocal current_attack, current_class
++        poll()
++        if name == 'class' and current_class is not None:
++            selected = ''.join(current_class['pieces']).strip()
++            if _CLASS_NAME.fullmatch(selected) is None:
++                reject('xml_class_identifier_invalid')
++            if selected in seen:
++                reject('xml_class_duplicate')
++            if len(selections) >= MAX_XML_CLASSES:
++                reject('xml_class_population')
++            seen.add(selected)
++            selections.append(XmlClassReference(selected, current_class['start'],
++                                                parser.CurrentLineNumber, current_attack['index']))
++            current_class = None
++        if name == 'attack' and stack == ['attacks', 'attack']:
++            if current_attack is None or not current_attack['class_seen']:
++                reject('xml_class_missing')
++            current_attack = None
++        stack.pop()
++
++    parser.StartDoctypeDeclHandler = doctype
++    parser.EntityDeclHandler = entity
++    parser.ExternalEntityRefHandler = external
++    parser.SkippedEntityHandler = entity
++    parser.ProcessingInstructionHandler = instruction
++    parser.StartElementHandler = start
++    parser.CharacterDataHandler = text
++    parser.EndElementHandler = end
++    try:
++        # 小块轮询保留原预算/取消语义；解析只处理已核字节，不沿logical_path打开文件。
++        for offset in range(0, len(config.content), 4096):
++            poll()
++            parser.Parse(config.content[offset:offset + 4096], False)
++        parser.Parse(b'', True)
++    except expat.ExpatError:
++        raise ConfigInputError('xml_parse_failed') from None
++    if not selections:
++        raise ConfigInputError('xml_no_classes')
++    return XmlClassSelection(config.logical_path, config.sha256, len(config.content), tuple(selections))
+--- D142/security_engine/rules/engine.py
++++ engine_revisions/e0016_i3_0_2_4_rc1/security_engine/rules/engine.py
+@@ -1,7 +1,7 @@
+ # 在既有抽象引擎上施加获准数据模型；API身份、抽象效果和静态候选分别保留，不执行目标代码。
+ """Approved model effects on the existing abstract engine; no source execution."""
+ from dataclasses import replace
+-from security_engine.semantics.transfer import Evaluator, binary, combine
++from security_engine.semantics.transfer import Evaluator, binary, combine, owned_cell
+ from security_engine.semantics.domain import Value
+ from security_engine.semantics.calls import CallOutcome
+ from security_engine.semantics.models import Model, Registry, ModelPermit
+@@ -75,12 +75,26 @@
+         if expr.kind == 'rule_intrinsic':
+             return self.record(expr,Value(types=frozenset(('str',)),unknowns=frozenset(('node_module_context_assumed',))),
+                                (), (self.registry.revisions[0],))
++        if expr.kind == 'rule_closed_capture' and expr.args and len(expr.labels) == 1:
++            cell = expr.labels[0]
++            if cell in dict(self.state.store):
++                # 真正调用环境若提供该单元（包括TDZ/重赋值），绝不以声明initializer覆盖。
++                from security_engine.semantics.transfer import Place
++                value = self.read_place(Place('cell', cell=cell), expr)
++                parents = tuple(dict(self.state.definitions).get(cell, ()))
++                return self.record(expr, value, parents)
++            value = self.eval(expr.args[0], depth + 1)
++            reason = 'closed_module_capture_initialization_assumed'
++            self.state = replace(self.state, unknowns=self.state.unknowns | {reason})
++            return self.record(expr, value.lose(reason), (expr.args[0].id,))
+         if expr.kind == 'rule_source':
+             for arg in expr.args:
+                 self.eval(arg, depth + 1)
++            if not self.normal:
++                return self.record(expr, Value.unknown('source_arguments_raised'), [arg.id for arg in expr.args])
+             value = Value(sources=frozenset((expr.name,)), types=frozenset(('str',)))
+             return self.record(expr, value, [], (self.registry.revisions[0],))
+-        if expr.kind in ('rule_callee', 'rule_local_callee'):
++        if expr.kind in ('rule_callee', 'rule_local_callee', 'rule_local_callee_set'):
+             guard = expr.args[0]
+             # Local initialization remains an actual abstract-state check. An
+             # outer module binding is a stated model precondition, not invented
+@@ -93,7 +107,8 @@
+                 owner = self.resolver.layouts.get(cell.rsplit('#', 1)[0])
+                 if owner is not None and owner.owner == self.fn.id:
+                     self.eval(guard, depth + 1)
+-            return self.record(expr, Value(functions=frozenset((expr.name,)), types=frozenset(('function',))), [])
++            targets = frozenset(expr.labels) if expr.kind == 'rule_local_callee_set' else frozenset((expr.name,))
++            return self.record(expr, Value(functions=targets, types=frozenset(('function',))), [])
+         if expr.kind == 'rule_possible_callee':
+             # 假设不是已证明callee：求真实接收者的正常路径并保留异常/不完整目标。
+             self.eval(expr.args[0], depth + 1)
+@@ -139,6 +154,16 @@
+         registry = Registry(models, ModelPermit(frozenset((catalogue.model_sha,))))
+         super().__init__(program, permit, budget, registry, identity_inputs=(catalogue.rule_sha, catalogue.model_sha))
+ 
++    def unknown(self, request, reason='unknown_callee'):
++        # 块/catch局部归属由Resolver判定，不用fn.id#前缀误删已求参数值；
++        # 对象/闭包/模块的未知副作用与可能异常仍保留，不声称未知调用纯。
++        state = request.state.havoc(reason, self.budget.bounds)
++        for cell, value in tuple(state.store):
++            if not cell.startswith('$') and not owned_cell(self.resolver, cell, request.caller):
++                state = state.put(cell, value.join(Value.unknown(reason), self.budget.bounds))
++        sources = combine(list(request.arguments), self.budget.bounds).sources
++        return CallOutcome(Value.unknown(reason, sources), state, True, True, exceptional=state)
++
+     # 不透明与回调效果保守扰动状态；只有声明的流／净化／构造模型可提供相应有限效果。
+     def model(self, request, model):
+         descriptor = self.descriptors[model.target]
+@@ -154,8 +179,10 @@
+             # unknown callbacks/I/O, possible exceptions and nonlocal mutation.
+             reason = 'opaque_model_effect'
+             state = request.state.havoc(reason, self.budget.bounds)
++            if descriptor['id'] in ('e-i3.node-console-log', 'e-i3.node-abort-timeout'):
++                state = replace(state, unknowns=state.unknowns | {'node_builtin_availability_assumed'})
+             for cell, old in tuple(state.store):
+-                if not cell.startswith('$') and not cell.startswith(request.caller + '#'):
++                if not cell.startswith('$') and not owned_cell(self.resolver, cell, request.caller):
+                     state = state.put(cell, old.join(Value.unknown(reason), self.budget.bounds))
+             return CallOutcome(Value.unknown(reason), state, may_throw=True,
+                                model_refs=(self.catalogue.model_sha,), evidence_parents=())
+@@ -171,10 +198,16 @@
+             reason = 'possible_receiver_identity'
+             state = request.state.havoc(reason, self.budget.bounds)
+             for cell, old in tuple(state.store):
+-                if not cell.startswith('$') and not cell.startswith(request.caller + '#'):
++                if not cell.startswith('$') and not owned_cell(self.resolver, cell, request.caller):
+                     state = state.put(cell, old.join(Value.unknown(reason), self.budget.bounds))
+             return CallOutcome(Value.unknown(reason), state, may_throw=True,
+                                model_refs=(self.catalogue.model_sha,), evidence_parents=())
++        from .stdlib_values import apply_flow
++        special = apply_flow(request, descriptor, target, self.budget, self.evidence)
++        if special is not None:
++            value, state, parents = special
++            return CallOutcome(value, state, may_throw=True,
++                               model_refs=(self.catalogue.model_sha,), evidence_parents=parents)
+         if descriptor['role'] == 'flow' and target in FORMAT_TARGETS:
+             value, parents = format_value(request, self.budget.bounds)
+             return CallOutcome(value, request.state, may_throw=True,
+--- D142/security_engine/rules/evidence.py
++++ engine_revisions/e0016_i3_0_2_4_rc1/security_engine/rules/evidence.py
+@@ -143,6 +143,15 @@
+             crossed = True
+         elif step.operation in ('name', 'assign', 'declare'):
+             parents = step.parents
++        elif step.operation == 'logical':
++            # 逻辑缺省值是原求值器实际返回的值分支，不是调用或属性协议。
++            # 只在该节点本身仍有具名来源时沿实际已记录父边回溯；不能从TOP、
++            # 未求值右枝、条件控制来源或另一个未知值凭标签恢复数据传播。
++            carried = step.sources & engine.bindings.sources.keys()
++            if not carried or '*' in step.sources:
++                continue
++            parents = tuple(parent for parent in step.parents if parent in engine.evidence
++                            and engine.evidence[parent].sources & carried)
+         else:
+             # 尤其不能穿过未知调用、属性读取、隐式转换或未证明摘要去猜返回关系。
+             continue
+@@ -284,6 +293,9 @@
+         rule = rules[descriptor['rule']]
+         ambient = 'ambient_lexical_binding_unavailable' in request.state.unknowns
+         permitted, conditions = condition(request, descriptor, engine)
++        if (engine.resolver.functions[request.caller].language == 'javascript'
++                and any(m['id'] == 'e-i3.node-abort-timeout' for m in catalogue.models)):
++            conditions.append('Node内建API模型仅在准确目标运行时及版本确实提供相应对象时适用；未启动目标核实console/AbortSignal存在，未声明其副作用为纯。')
+         if not permitted:
+             diagnostic('publication', origin=request.origin, function_id=request.caller, context=request.context,
+                        node_id=request.site, operation='candidate_gate', model_id=descriptor['id'],
+--- D142/security_engine/rules/framework.py
++++ engine_revisions/e0016_i3_0_2_4_rc1/security_engine/rules/framework.py
+@@ -87,9 +87,11 @@
+         tree = ast.parse(source.data.decode('utf8'), filename=source.path,
+                          feature_version=(3, 12), type_comments=True)
+         models, imports = collect(tree, budget)
++        from .python_http import collect as http_collect
++        http_facts = http_collect(tree, budget)
+         unit = b.finish(PythonLowerer(b, ast).body(tree.body))
+         budget.poll(force=True)
+-        return unit, {'models': models, 'imports': imports}
++        return unit, {'models': models, 'imports': imports, 'python_http': http_facts}
+     except SyntaxError:
+         b.issue('python_parse_failed', b.origin())
+         return b.finish((), 'failed'), {'models': {}, 'imports': {}}
+--- D142/security_engine/rules/python_dispatch.py
++++ engine_revisions/e0016_i3_0_2_4_rc1/security_engine/rules/python_dispatch.py
+@@ -0,0 +1,502 @@
++"""有界配置实例族与实际实参身份；不把未知类或字段拼写补成来源。"""
++import ast
++import posixpath
++from security_engine.semantics.ir import stable_id
++
++FAMILY = 'python.family.'
++REGISTRY = 'python.registry.'
++
++
++class FiniteDispatch:
++    def __init__(self, http, xml_selections):
++        self.h, self.b = http, http.b
++        self.configs = {row.logical_path: row for row in xml_selections}
++        self.families, self.registries, self.registry_fields = {}, {}, {}
++        self.parameter_classes, self.parameter_requests, self.parameter_proofs = {}, {}, {}
++        self.derived_fields, self.field_roles, self.loop_roles = {}, {}, {}
++        self.active, self.binding, self.converged = set(), False, False
++        self.calls, self.nodes = [], {}
++        for fn in self.b.program.functions:
++            if fn.language != 'python':
++                continue
++            index = {}
++            for statement in self.b.statements(fn.body):
++                for value in self.h._expressions(statement):
++                    index.setdefault((value.origin.point('start_byte'), value.origin.point('end_byte')), []).append(value)
++                    if value.kind == 'call' and value.args:
++                        self.calls.append((fn, value))
++            self.nodes[fn.id] = index
++        self._registries()
++
++    def _ir(self, fn, node):
++        lines = self.b.units[fn.path].source.data.splitlines(keepends=True)
++        if not hasattr(node, 'end_lineno') or node.end_lineno is None:
++            return None
++        begin = sum(map(len, lines[:node.lineno - 1])) + node.col_offset
++        end = sum(map(len, lines[:node.end_lineno - 1])) + node.end_col_offset
++        rows = self.nodes.get(fn.id, {}).get((begin, end), ())
++        return rows[0] if len(rows) == 1 else None
++
++    def _target(self, fn, node):
++        value = self._ir(fn, node)
++        return self.b.qualify(value, fn) if value is not None else None
++
++    def _module(self, fn, node):
++        original = node
++        names = []
++        while isinstance(node, ast.Attribute):
++            names.append(node.attr); node = node.value
++        if not isinstance(node, ast.Name):
++            return None
++        dotted = '.'.join((node.id, *reversed(names)))
++        cell = self.b.resolver.cell(fn.id, node.id)
++        defs, spec = self.b.definitions.get(cell, ()), self.b.imports.get(cell)
++        if len(defs) != 1 or defs[0][0] != 'import' or spec is None:
++            return None
++        if isinstance(original, ast.Name):
++            value = self._ir(fn, original)
++            paths = self.b.python_namespace(value, fn) if value is not None else ()
++            if len(paths) == 1:
++                return paths[0]
++        module = spec.module or ''
++        if spec.level:
++            package = fn.path.split('/')[:-1]
++            if spec.level > len(package):
++                return None
++            module = '.'.join((*package[:len(package) - spec.level + 1],
++                               *(module.split('.') if module else ())))
++        if spec.namespace and not spec.imported:
++            effective = module if spec.local != module.split('.')[0] else dotted
++            if effective != module:
++                return None
++        elif not names and spec.imported:
++            effective = module + '.' + spec.imported
++        else:
++            return None
++        paths = [path for path in self.b.resolver.locate(self.b.units[fn.path], spec)
++                 if path.replace('/', '.').removesuffix('.py').removesuffix('.__init__') == effective]
++        return paths[0] if len(paths) == 1 else None
++
++    @staticmethod
++    def _literal(node, value=None):
++        return isinstance(node, ast.Constant) and type(node.value) is str and (value is None or node.value == value)
++
++    def _selection(self, fn, loop):
++        call = loop.iter
++        if (not isinstance(loop.target, ast.Name) or not isinstance(call, ast.Call)
++                or not isinstance(call.func, ast.Attribute) or call.func.attr != 'findall'
++                or call.keywords or len(call.args) != 1 or not self._literal(call.args[0], 'attack')):
++            return None
++        parsed = call.func.value
++        if (not isinstance(parsed, ast.Call) or parsed.keywords or len(parsed.args) != 1
++                or not self._literal(parsed.args[0]) or self._target(fn, parsed.func) != 'xml.etree.ElementTree.parse'):
++            return None
++        path = posixpath.normpath(parsed.args[0].value.replace('\\', '/'))
++        return self.configs.get(path) if not path.startswith(('../', '/')) else None
++
++    def _registries(self):
++        for identity, cls in self.h.classes.items():
++            fn = cls.body
++            declarations = {n.targets[0].id: n for n in cls.syntax.body
++                if isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name)
++                and isinstance(n.value, ast.List) and not n.value.elts}
++            for loop in cls.syntax.body:
++                self.b.budget.poll()
++                if not isinstance(loop, ast.For) or loop.orelse:
++                    continue
++                selection = self._selection(fn, loop)
++                if selection is None:
++                    continue
++                assigned, constructed, appended, valid = set(), {}, [], True
++                for child in loop.body:
++                    if isinstance(child, ast.Assign) and len(child.targets) == 1 and isinstance(child.targets[0], ast.Name):
++                        local = child.targets[0].id
++                        if local in assigned or local == loop.target.id:
++                            valid = False
++                        assigned.add(local)
++                        value = child.value
++                        if not isinstance(value, ast.Call) or not isinstance(value.func, ast.Call):
++                            continue
++                        dynamic = value.func
++                        if (not isinstance(dynamic.func, ast.Name) or dynamic.func.id != 'getattr'
++                                or not self.b.resolver.cell(fn.id, 'getattr').startswith('external#')
++                                or dynamic.keywords or len(dynamic.args) != 2):
++                            continue
++                        selector = dynamic.args[1]
++                        if (not isinstance(selector, ast.Call) or selector.keywords or len(selector.args) != 1
++                                or not self._literal(selector.args[0], 'class')
++                                or not isinstance(selector.func, ast.Attribute) or selector.func.attr != 'findtext'
++                                or not isinstance(selector.func.value, ast.Name) or selector.func.value.id != loop.target.id):
++                            continue
++                        path = self._module(fn, dynamic.args[0])
++                        if path is None:
++                            continue
++                        classes = []
++                        for name in selection.classes:
++                            candidate = self.h.cells.get(self.b.units[path].module_id + '#' + name)
++                            if candidate is None or not self._constructor_closed(candidate):
++                                valid = False; break
++                            classes.append(candidate)
++                        if classes:
++                            constructed[local] = tuple(sorted(set(classes)))
++                    elif (isinstance(child, ast.Expr) and isinstance(child.value, ast.Call)
++                            and isinstance(child.value.func, ast.Attribute) and isinstance(child.value.func.value, ast.Name)
++                            and child.value.func.attr == 'append' and len(child.value.args) == 1
++                            and not child.value.keywords and isinstance(child.value.args[0], ast.Name)):
++                        appended.append((child.value.func.value.id, child.value.args[0].id))
++                    else:
++                        valid = False
++                if not valid or len(appended) != 1:
++                    continue
++                field, instance = appended[0]
++                defs = self.b.definitions.get(cls.identity + '#' + field, ())
++                if (field not in declarations or declarations[field].lineno >= loop.lineno
++                        or instance not in constructed or len(defs) != 1 or defs[0][0] != 'assign'
++                        or (identity, '*') in self.h.blocked_fields or (identity, field) in self.h.field_writes
++                        or not self._registry_safe(cls.syntax, field, loop)):
++                    continue
++                token = REGISTRY + stable_id('xml_registry', identity, field, selection.sha256)
++                self.registries[token] = (self._family(constructed[instance]), selection)
++                self.registry_fields[(identity, field)] = token
++
++    def _constructor_closed(self, identity, seen=frozenset()):
++        """未知外部父类可能改变metaclass/__new__，不能只按子类声明保留构造身份。"""
++        if identity in seen or len(seen) >= 16 or (identity, '*') in self.h.blocked_fields:
++            return False
++        cls = self.h.classes[identity]
++        base = self.h.bases.get(identity)
++        if base is None:
++            return True
++        owner = self.b.functions[cls.owner]
++        parent = self.h.class_of(base, owner)
++        if parent:
++            return self._constructor_closed(parent, seen | {identity})
++        return base.kind == 'name' and base.name == 'object' and self.b.resolver.cell(owner.id, 'object').startswith('external#')
++
++    @staticmethod
++    def _registry_safe(node, field, permitted_loop):
++        allowed = {id(child) for child in ast.walk(permitted_loop)}
++        declarations = {id(child) for child in node.body if isinstance(child, ast.Assign)
++                        and len(child.targets) == 1 and isinstance(child.targets[0], ast.Name)
++                        and child.targets[0].id == field and isinstance(child.value, ast.List) and not child.value.elts}
++        def registry_root(value):
++            while isinstance(value, ast.Subscript):
++                value = value.value
++            return ((isinstance(value, ast.Name) and value.id == field)
++                    or (isinstance(value, ast.Attribute) and value.attr == field))
++        for child in ast.walk(node):
++            if isinstance(child, (ast.Return, ast.Yield, ast.YieldFrom)) and child.value is not None:
++                if any(registry_root(part) for part in ast.walk(child.value)):
++                    return False
++            if isinstance(child, (ast.Assign, ast.AugAssign, ast.AnnAssign, ast.Delete)):
++                targets = child.targets if isinstance(child, (ast.Assign, ast.Delete)) else (child.target,)
++                if id(child) not in declarations and any(registry_root(target) for target in targets):
++                    return False
++                value = getattr(child, 'value', None)
++                if value is not None and any(registry_root(part) for part in ast.walk(value)):
++                    return False  # 不追踪registry别名逃逸后再反向写入的效果。
++            if isinstance(child, ast.Call):
++                fn = child.func
++                if ((isinstance(fn, ast.Name) and fn.id in ('setattr', 'delattr'))
++                        or (isinstance(fn, ast.Attribute) and fn.attr in ('setattr', 'delattr'))):
++                    if (len(child.args) < 2 or not isinstance(child.args[1], ast.Constant)
++                            or type(child.args[1].value) is not str or child.args[1].value == field):
++                        return False
++                if isinstance(fn, ast.Attribute):
++                    if isinstance(fn.value, ast.Attribute) and fn.value.attr == field:
++                        return False
++                    if isinstance(fn.value, ast.Name) and fn.value.id == field and id(child) not in allowed:
++                        return False
++                if any((isinstance(arg, ast.Attribute) and arg.attr == field) or
++                       (isinstance(arg, ast.Name) and arg.id == field) for arg in child.args):
++                    return False
++        return True
++
++    def _family(self, classes):
++        ids = tuple(sorted(set(classes)))
++        if not ids or len(ids) > 64 or any(identity not in self.h.classes for identity in ids):
++            return None
++        key = FAMILY + stable_id('python_class_set', *ids)
++        self.families[key] = ids
++        return key
++
++    def _classes(self, role):
++        from .python_http import INSTANCE_PREFIX
++        if role and role.startswith(INSTANCE_PREFIX):
++            identity = role[len(INSTANCE_PREFIX):]
++            return (identity,) if identity in self.h.classes else ()
++        return self.families.get(role, ())
++
++    def _method(self, identity, name, seen=frozenset()):
++        if identity in seen or len(seen) >= 16:
++            return None
++        cls = self.h.classes[identity]
++        own = dict(cls.methods).get(name)
++        if own:
++            return own
++        if any(getattr(node, 'name', None) == name for node in cls.syntax.body):
++            return None
++        for node in cls.syntax.body:
++            if isinstance(node, (ast.Assign, ast.AnnAssign, ast.AugAssign, ast.Delete)):
++                targets = node.targets if isinstance(node, (ast.Assign, ast.Delete)) else (node.target,)
++                if any(isinstance(target, ast.Name) and target.id == name for target in targets):
++                    return None
++        base = self.h.bases.get(identity)
++        parent = self.h.class_of(base, self.b.functions[cls.owner]) if base is not None else None
++        return self._method(parent, name, seen | {identity}) if parent else None
++
++    def targets(self, callee, caller):
++        if callee.kind != 'field' or not callee.args:
++            return ()
++        classes = self._classes(self.h.role(callee.args[0], caller))
++        name = self.h._field(callee)
++        if not classes or name is None:
++            return ()
++        targets = []
++        for identity in classes:
++            if (identity, '*') in self.h.blocked_fields or (identity, name) in self.h.field_writes:
++                return ()
++            target = self._method(identity, name)
++            if target is None:
++                return ()
++            targets.append(target)
++        return tuple(sorted(set(targets)))
++
++    def role(self, expression, function):
++        if self.h.invalidated_container(expression, function):
++            return None
++        key = (function.id, expression.id)
++        if key in self.active or len(self.active) >= 32 or (not self.binding and not self.converged):
++            return None
++        self.active.add(key)
++        try:
++            b = self.b
++            if expression.kind == 'name':
++                cell = b.resolver.cell(function.id, expression.name, b.scopes.get(expression.id, function.id))
++                if cell in self.loop_roles:
++                    return self.loop_roles[cell]
++                if cell in self.parameter_classes:
++                    return self._family(self.parameter_classes[cell])
++            if expression.kind == 'field' and expression.args:
++                name = self.h._field(expression)
++                role = self.h.role(expression.args[0], function)
++                classes = self._classes(role)
++                if classes and name:
++                    if any((identity, '*') in self.h.blocked_fields or (identity, name) in self.h.blocked_fields
++                           for identity in classes):
++                        return None
++                    values = {self.registry_fields.get((identity, name)) or self.field_roles.get((identity, name))
++                              for identity in classes}
++                    if len(values) == 1 and None not in values:
++                        return next(iter(values))
++                if role == 'http.server.request' and name:
++                    if not self.h.request_field_intact(expression.args[0], name, expression, function):
++                        return None
++                    classes = self.request_classes(expression.args[0], function)
++                    if classes and all((identity, name) in self.derived_fields for identity in classes):
++                        model = b.catalogue.resolve('python', 'http.server.request.parameters', roles={'source'})
++                        if model is not None and self.registries:
++                            return 'http.server.request.parameters'
++            return None
++        finally:
++            self.active.remove(key)
++
++    def request_classes(self, expression, function, seen=frozenset()):
++        key = (function.id, expression.id)
++        if key in seen or len(seen) >= 16:
++            return ()
++        seen = seen | {key}
++        if expression.kind == 'field' and expression.args:
++            name = self.h._field(expression)
++            classes = self._classes(self.h.role(expression.args[0], function))
++            rows = [self.h.field_writes.get((identity, name), ()) for identity in classes]
++            if rows and all(len(row) == 1 for row in rows):
++                result = set()
++                for row in rows:
++                    value, fid, _statement = row[0]
++                    result.update(self.request_classes(value, self.b.functions[fid], seen))
++                return tuple(sorted(result))
++            return ()
++        if expression.kind != 'name':
++            return ()
++        cell = self.b.resolver.cell(function.id, expression.name, self.b.scopes.get(expression.id, function.id))
++        identity = self.h.receiver_classes.get(cell)
++        if identity in self.h.handler_servers:
++            return (identity,)
++        return self.parameter_requests.get(cell, ())
++
++    def _parse_fields(self):
++        # 精确已登记HTTP类的解析赋值协议，不按params字符串或参数名字给予来源。
++        for (identity, field), rows in self.h.field_writes.items():
++            if identity not in self.h.handler_servers or len(rows) != 1:
++                continue
++            value, fid, statement = rows[0]
++            fn = self.b.functions[fid]
++            if (not fn.name.startswith('do_') or (identity, '*') in self.h.blocked_fields
++                    or (identity, field) in self.h.blocked_fields or value.kind != 'call'
++                    or len(value.args) != 2 or any(value.labels)
++                    or self.b.qualify(value.args[0], fn) not in ('urllib.parse.parse_qs', 'urllib.parse.parse_qsl')):
++                continue
++            query = value.args[1]
++            if query.kind != 'field' or self.h._field(query) != 'query' or not query.args:
++                continue
++            parsed = query.args[0]
++            if parsed.kind == 'name':
++                cell = self.b.resolver.cell(fid, parsed.name, self.b.scopes.get(parsed.id, fid))
++                defs = self.b.definitions.get(cell, ())
++                parsed = defs[0][1] if len(defs) == 1 and defs[0][0] == 'assign' else None
++                if parsed is not None and not self._defined_before(parsed, fn, query):
++                    parsed = None
++            if (parsed is None or parsed.kind != 'call' or len(parsed.args) != 2 or any(parsed.labels)
++                    or self.b.qualify(parsed.args[0], fn) not in ('urllib.parse.urlparse', 'urllib.parse.urlsplit')):
++                continue
++            source = parsed.args[1]
++            if self.h.role(source, fn) != 'http.server.request.path':
++                continue
++            self.derived_fields[(identity, field)] = (source.origin, parsed.origin, value.origin, statement.origin)
++
++    def _defined_before(self, value, function, read):
++        before = read.origin.point('start_byte')
++        if type(before) is not int:
++            return False
++        for statement in function.body:
++            if statement.kind in ('return', 'throw'):
++                return False
++            if statement.kind == 'assign' and any(item.id == value.id for item in statement.expressions):
++                end = statement.origin.point('end_byte')
++                return type(end) is int and end <= before
++        return False
++
++    @staticmethod
++    def _slots(function, call, receiver=None):
++        args = ([receiver] if receiver is not None else []) + list(call.args[1:])
++        labels = ([''] if receiver is not None else []) + list(call.labels or ('',) * (len(call.args) - 1))
++        if len(args) != len(labels) or any(label in ('*', '**') for label in labels):
++            return None
++        positional, keywords = [], {}
++        for value, label in zip(args, labels):
++            if label:
++                if label in keywords:
++                    return None
++                keywords[label] = value
++            else:
++                positional.append(value)
++        mapped, index, used = [], 0, set()
++        for p in function.parameters:
++            if p.kind in ('vararg', 'kwarg', 'rest', 'pattern'):
++                return None
++            if p.kind != 'keyword_only' and index < len(positional):
++                if p.name in keywords:
++                    return None
++                mapped.append(positional[index]); index += 1
++            elif p.name in keywords and p.kind != 'positional_only':
++                mapped.append(keywords[p.name]); used.add(p.name)
++            else:
++                mapped.append(None)
++        return tuple(mapped) if index == len(positional) and set(keywords) == used else None
++
++    def bind(self):
++        from .python_http import INSTANCE_PREFIX, REQUEST
++        self.binding = True
++        original, derived = dict(self.b.parameter_roles), {}
++        try:
++            self._parse_fields()
++            for _round in range(8):
++                self.b.budget.poll()
++                # 每轮重新计算真实已知入边，冲突/未知实参不被上一轮值掩盖。
++                incoming = {}
++                for fn in self.b.program.functions:
++                    for statement in self.b.statements(fn.body):
++                        if statement.kind != 'for_each' or len(statement.expressions) != 1 or len(statement.targets) != 1:
++                            continue
++                        target = statement.targets[0]
++                        if target.kind != 'name':
++                            continue
++                        token = self.h.role(statement.expressions[0], fn)
++                        cell = self.b.resolver.cell(fn.id, target.name, self.b.scopes.get(target.id, fn.id), for_write=True)
++                        if token in self.registries and len(self.b.definitions.get(cell, ())) == 1:
++                            self.loop_roles[cell] = self.registries[token][0]
++                for caller, call in self.calls:
++                    identity = self.h.class_of(call.args[0], caller)
++                    receiver, targets = None, ()
++                    if identity:
++                        target = self._method(identity, '__init__')
++                        targets = (target,) if target else ()
++                    else:
++                        targets = self.targets(call.args[0], caller)
++                        receiver = call.args[0].args[0] if targets else None
++                    for fid in targets:
++                        callee = self.b.functions[fid]
++                        if identity:
++                            from dataclasses import replace
++                            receiver = replace(call.args[0], id=stable_id('implicit_instance', call.id, identity),
++                                               kind='rule_object', name=INSTANCE_PREFIX + identity, args=())
++                        slots = self._slots(callee, call, receiver)
++                        if slots is None:
++                            continue
++                        for index, (p, actual) in enumerate(zip(callee.parameters, slots)):
++                            cell = self.b.resolver.cell(fid, p.name, for_write=True)
++                            role = (INSTANCE_PREFIX + identity if identity and index == 0 else
++                                    self.h.role(actual, caller) if actual is not None else None)
++                            requests = self.request_classes(actual, caller) if actual is not None and role == REQUEST else ()
++                            incoming.setdefault(cell, []).append((role, requests, caller, call))
++                updated, classes, requests, proofs = {}, {}, {}, {}
++                for cell, rows in incoming.items():
++                    defs = self.b.definitions.get(cell, ())
++                    if len(defs) != 1 or defs[0][0] != 'parameter' or len(rows) > 64:
++                        continue
++                    if {row[0] for row in rows} == {REQUEST} and all(row[1] for row in rows):
++                        updated[cell] = (REQUEST, '所有纳入的有限配置调用实参均为明确HTTP请求类；真实调度/初始化仍为条件。')
++                        requests[cell] = tuple(sorted({cid for row in rows for cid in row[1]}))
++                    elif all(self._classes(row[0]) for row in rows):
++                        ids = tuple(sorted({cid for row in rows for cid in self._classes(row[0])}))
++                        classes[cell] = ids
++                        updated[cell] = (self._family(ids), '明确配置及调用协议支持有限实例集合，未宣称唯一接收者。')
++                    else:
++                        continue
++                    proofs[cell] = tuple((row[2].path, row[3].id, row[3].origin.file_sha256) for row in rows)
++                protocol_unchanged = classes == self.parameter_classes and requests == self.parameter_requests
++                self.parameter_classes, self.parameter_requests, self.parameter_proofs = classes, requests, proofs
++                self.b.parameter_roles = {**original, **updated}
++                fields = {}
++                for key, rows in self.h.field_writes.items():
++                    if key in self.h.blocked_fields or (key[0], '*') in self.h.blocked_fields:
++                        continue
++                    roles = {self.h.role(value, self.b.functions[fid]) for value, fid, _s in rows
++                             if self.b.functions[fid].name == '__init__'}
++                    if len(rows) == 1 and len(roles) == 1 and None not in roles:
++                        value = next(iter(roles))
++                        if value == REQUEST or self._classes(value):
++                            fields[key] = value
++                unchanged = updated == derived and fields == self.field_roles and protocol_unchanged
++                self.field_roles = fields
++                if unchanged:
++                    self.converged = True
++                    break
++                derived = updated
++            if not self.converged:
++                self.b.parameter_roles = original
++                self.parameter_classes.clear(); self.parameter_requests.clear(); self.parameter_proofs.clear()
++                self.loop_roles.clear(); self.field_roles.clear()
++        finally:
++            self.binding = False
++
++    def conditions(self, expression, function):
++        if not self.converged:
++            return []
++        result = []
++        for _token, (_family, config) in self.registries.items():
++            result.append('有限配置选择来自' + config.logical_path + '，SHA256=' + config.sha256
++                          + '；仅解释已核XML字节中的class选择，不证明实际加载/构造或可达。')
++        for cell, rows in self.parameter_proofs.items():
++            if not cell.startswith(function.id + '#'):
++                continue
++            for path, call, digest in rows:
++                result.append('参数身份由实际静态调用点' + path + '#' + call + '，SHA256=' + digest + '支持；动态副作用仍须复核。')
++        if self.role(expression, function) == 'http.server.request.parameters':
++            for (_identity, _field), origins in self.derived_fields.items():
++                result.extend('派生请求字段前提' + origin.path + ':' + str(origin.point('start_line'))
++                              + '，SHA256=' + origin.file_sha256
++                              + '；path→urlparse.query→parse_qs→明确字段写仅为静态协议，未声称赋值已执行。'
++                              for origin in origins)
++        return sorted(set(result))
+--- D142/security_engine/rules/python_http.py
++++ engine_revisions/e0016_i3_0_2_4_rc1/security_engine/rules/python_http.py
+@@ -0,0 +1,535 @@
++"""HTTPServer及普通Python实例的受限静态身份，不执行项目或推断动态类名。"""
++from dataclasses import dataclass
++
++
++SERVER_BASES = frozenset(('http.server.HTTPServer', 'http.server.ThreadingHTTPServer'))
++HANDLER_BASES = frozenset(('http.server.BaseHTTPRequestHandler', 'http.server.SimpleHTTPRequestHandler'))
++INSTANCE_PREFIX = 'python.instance.'
++REQUEST = 'http.server.request'
++
++
++def collect(tree, budget):
++    """复用已有AST解析，补足旧IR缺失的装饰器/metaclass边界；只返回私有结构事实。"""
++    import ast
++    rows, counts, mutated = {}, {}, set()
++    for node in tree.body:
++        budget.poll()
++        if isinstance(node, ast.ClassDef):
++            counts[node.name] = counts.get(node.name, 0) + 1
++            # 元类/多继承/装饰器可改变描述符或构造协议，不能仅按bases名称推断。
++            hooks = {'__getattribute__', '__getattr__', '__setattr__', '__delattr__', '__slots__', '__new__'}
++            methods = [child for child in node.body if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef))]
++            declared_hooks = {child.name for child in methods}
++            for child in node.body:
++                if isinstance(child, (ast.Assign, ast.AnnAssign)):
++                    targets = child.targets if isinstance(child, ast.Assign) else (child.target,)
++                    declared_hooks.update(target.id for target in targets if isinstance(target, ast.Name))
++            rows[node.name] = {'line': node.lineno, 'column': node.col_offset,
++                'plain_header': not node.decorator_list and not node.keywords and len(node.bases) <= 1,
++                'plain_instance': not (declared_hooks & hooks),
++                'method_names': tuple(child.name for child in methods if not child.decorator_list),
++                'blocked_methods': tuple(child.name for child in methods if child.decorator_list), 'node': node}
++        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
++            counts[node.name] = counts.get(node.name, 0) + 1
++        else:
++            for child in ast.walk(node):
++                budget.poll()
++                if isinstance(child, ast.Name) and isinstance(child.ctx, (ast.Store, ast.Del)):
++                    counts[child.id] = counts.get(child.id, 0) + 1
++    for node in ast.walk(tree):
++        budget.poll()
++        if isinstance(node, ast.Attribute) and isinstance(node.ctx, (ast.Store, ast.Del)):
++            root = node.value
++            while isinstance(root, ast.Attribute):
++                root = root.value
++            if isinstance(root, ast.Name):
++                mutated.add(root.id)
++        elif (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
++                and node.func.id in ('setattr', 'delattr') and node.args and isinstance(node.args[0], ast.Name)):
++            mutated.add(node.args[0].id)
++    # AST只在本次私有绑定器内使用，不序列化、不复制到规则或诊断。
++    return {'classes': {name: row for name, row in rows.items() if counts.get(name) == 1 and name not in mutated}, 'tree': tree}
++
++
++@dataclass(frozen=True)
++class ClassInfo:
++    identity: str
++    owner: str
++    path: str
++    name: str
++    declaration: object
++    body: object
++    methods: tuple[tuple[str, str], ...]
++    plain_instance: bool
++    syntax: object
++
++
++class HttpRelations:
++    """明确类/构造/静态字段的条件性角色；动态dispatch仍交回unknown。"""
++    def __init__(self, bindings, *, xml_selections=()):
++        self.b = bindings
++        self.classes, self.cells, self.bases, self.family_cache = {}, {}, {}, {}
++        self.receiver_classes, self.handler_servers, self.conditions_by_function = {}, {}, {}
++        self.field_writes, self.blocked_fields = {}, set()
++        self.active, self.binding = set(), False
++        self.xml_selections, self.dispatch = tuple(xml_selections), None
++        self.request_writes = {}
++        # 辅助器须先可见，以便同一绑定器的递归qualify不会产生第二份索引。
++        bindings.python_http = self
++        for owner in bindings.program.functions:
++            if owner.language != 'python' or owner.kind != 'module':
++                continue
++            facts = bindings.framework_facts.get(owner.path, {}).get('python_http', {}).get('classes', {})
++            for statement in owner.body:
++                bindings.budget.poll()
++                if statement.kind != 'class' or statement.name not in bindings.functions or len(statement.targets) != 1:
++                    continue
++                target = statement.targets[0]
++                if target.kind != 'name':
++                    continue
++                row = facts.get(target.name)
++                body = bindings.functions[statement.name]
++                cell = bindings.resolver.cell(owner.id, target.name, for_write=True)
++                definitions = bindings.definitions.get(cell, ())
++                if (row is None or not row['plain_header'] or not row['plain_instance']
++                        or len(definitions) != 1 or definitions[0][0] != 'class'
++                        or row['line'] != body.origin.point('start_line')
++                        or body.kind != 'class_body' or len(statement.expressions) > 1):
++                    continue
++                methods = []
++                seen, duplicates = set(), set()
++                for child in body.body:
++                    if child.kind == 'function':
++                        function = bindings.functions.get(child.name)
++                        if function is None:
++                            continue
++                        if function.name in seen:
++                            duplicates.add(function.name)
++                        seen.add(function.name)
++                        if function.name in row['method_names'] and not child.labels and function.kind == 'function':
++                            methods.append((function.name, function.id))
++                    for assigned in child.targets:
++                        if assigned.kind == 'name' and child.kind != 'function':
++                            duplicates.add(assigned.name)
++                methods = tuple((name, fid) for name, fid in methods if name not in duplicates)
++                self.classes[body.id] = ClassInfo(body.id, owner.id, owner.path, target.name,
++                                                statement, body, methods, True, row['node'])
++                self.cells[cell] = body.id
++                for blocked in row['blocked_methods']:
++                    self.blocked_fields.add((body.id, blocked))
++                for child in body.body:
++                    if child.kind in ('assign', 'declare') and any(value.kind not in ('literal', 'array', 'object')
++                                                                  for value in child.expressions):
++                        # 未知类属性可能为descriptor，不能在实例读取时跳过其协议。
++                        for assigned in child.targets:
++                            if assigned.kind == 'name':
++                                self.blocked_fields.add((body.id, assigned.name))
++        for identity, cls in self.classes.items():
++            self.bases[identity] = (cls.declaration.expressions[0] if cls.declaration.expressions else None)
++            for _name, fid in cls.methods:
++                function = bindings.functions[fid]
++                if function.parameters:
++                    first = function.parameters[0]
++                    cell = bindings.resolver.cell(fid, first.name, for_write=True)
++                    definitions = bindings.definitions.get(cell, ())
++                    if len(definitions) == 1 and definitions[0][0] == 'parameter':
++                        self.receiver_classes[cell] = identity
++                for statement in bindings.statements(function.body):
++                    for target in statement.targets:
++                        if target.kind != 'field' or not target.args or target.args[0].kind != 'name':
++                            continue
++                        root = target.args[0]
++                        cell = bindings.resolver.cell(fid, root.name, bindings.scopes.get(root.id, fid))
++                        if self.receiver_classes.get(cell) != identity:
++                            continue
++                        key = self._field(target)
++                        if key in ('__class__', '__dict__'):
++                            self.blocked_fields.add((identity, '*'))
++                        if (key is None or statement.kind != 'assign' or len(statement.targets) != 1
++                                or len(statement.expressions) != 1 or statement not in function.body):
++                            self.blocked_fields.add((identity, key or '*'))
++                        else:
++                            self.field_writes.setdefault((identity, key), []).append((statement.expressions[0], fid, statement))
++                    for expression in self._expressions(statement):
++                        if (expression.kind == 'call' and expression.args
++                                and expression.args[0].kind == 'name'
++                                and expression.args[0].name in ('setattr', 'delattr') and len(expression.args) > 1):
++                            receiver = expression.args[1]
++                            if receiver.kind == 'name':
++                                cell = bindings.resolver.cell(fid, receiver.name, bindings.scopes.get(receiver.id, fid))
++                                if self.receiver_classes.get(cell) == identity:
++                                    self.blocked_fields.add((identity, '*'))
++
++    @staticmethod
++    def _field(expression):
++        if expression.name:
++            return expression.name
++        if len(expression.args) > 1:
++            key = expression.args[1]
++            if key.kind == 'literal' and key.atom and key.atom[0] == 'str':
++                return key.atom[1]
++        return None
++
++    @staticmethod
++    def _expressions(statement):
++        pending = list((*statement.expressions, *statement.targets))
++        while pending:
++            expression = pending.pop()
++            yield expression
++            pending.extend(expression.args)
++
++    def class_of(self, expression, function, depth=0, seen=frozenset()):
++        """唯一顶层class及清单内相对导入；别名/覆盖/参数同名不取得class身份。"""
++        self.b.budget.poll(depth=depth)
++        if depth > 16 or expression is None:
++            return None
++        b = self.b
++        if expression.kind == 'name':
++            cell = b.resolver.cell(function.id, expression.name, b.scopes.get(expression.id, function.id))
++            if cell in seen:
++                return None
++            if cell in self.cells:
++                return self.cells[cell]
++            definitions = b.definitions.get(cell, ())
++            if len(definitions) != 1:
++                return None
++            kind, value, fid, _scope = definitions[0]
++            if kind == 'import' and cell in b.imports:
++                spec = b.imports[cell]
++                unit = b.units[b.functions[fid].path]
++                paths = b.resolver.locate(unit, spec)
++                if len(paths) == 1 and spec.imported and not spec.namespace:
++                    candidate = b.units[paths[0]].module_id + '#' + spec.imported
++                    return self.cells.get(candidate)
++                return None
++            if kind in ('assign', 'declare') and value is not None:
++                return self.class_of(value, b.functions[fid], depth + 1, seen | {cell})
++        if expression.kind == 'field' and expression.args and expression.args[0].kind == 'name':
++            paths = b.python_namespace(expression.args[0], function)
++            if len(paths) == 1:
++                return self.cells.get(b.units[paths[0]].module_id + '#' + (self._field(expression) or ''))
++        return None
++
++    def family(self, identity, seen=frozenset()):
++        if identity in self.family_cache:
++            return self.family_cache[identity]
++        if identity in seen or len(seen) >= 16:
++            return None
++        cls, base = self.classes[identity], self.bases.get(identity)
++        if base is None:
++            return None
++        owner = self.b.functions[cls.owner]
++        parent = self.class_of(base, owner)
++        target = self.b.qualify(base, owner) if parent is None else None
++        family = ('server' if target in SERVER_BASES else 'handler' if target in HANDLER_BASES else
++                  self.family(parent, seen | {identity}) if parent is not None else None)
++        # 重写__init__却未明确转交继承构造协议，不能凭父类名字建立服务器接线。
++        initializer = dict(cls.methods).get('__init__')
++        if (family is not None and initializer is None and any(getattr(node, 'name', None) == '__init__'
++                for node in cls.syntax.body)):
++            family = None
++        if family is not None and initializer is not None:
++            fn = self.b.functions[initializer]
++            reachable = []
++            for statement in fn.body:
++                reachable.append(statement)
++                if statement.kind in ('return', 'throw'):
++                    break
++            delegates = any(e.kind == 'call' and e.args and e.args[0].kind == 'field'
++                and self._field(e.args[0]) == '__init__' and e.args[0].args
++                and e.args[0].args[0].kind == 'call' and e.args[0].args[0].args
++                and e.args[0].args[0].args[0].kind == 'name'
++                and e.args[0].args[0].args[0].name == 'super'
++                and self.b.resolver.cell(fn.id, 'super').startswith('external#')
++                for s in reachable for e in self._expressions(s))
++            if not delegates:
++                family = None
++        self.family_cache[identity] = family
++        return family
++
++    def bind(self):
++        """只由明确服务器构造第二槽激活请求类；没有网络启动或实际入口可达证明。"""
++        b = self.b
++        self.binding = True
++        try:
++            for caller in b.program.functions:
++                if caller.language != 'python':
++                    continue
++                for statement in b.statements(caller.body):
++                    for call in self._expressions(statement):
++                        if call.kind != 'call' or len(call.args) < 3:
++                            continue
++                        labels = call.labels or ('',) * (len(call.args) - 1)
++                        if len(labels) != len(call.args) - 1 or any(labels):
++                            continue  # 未展开*args或猜关键字槽；后续单独补具名协议。
++                        server = self.class_of(call.args[0], caller)
++                        external = b.qualify(call.args[0], caller) if server is None else None
++                        if (self.family(server) if server else None) != 'server' and external not in SERVER_BASES:
++                            continue
++                        handler = self.class_of(call.args[2], caller)
++                        if handler is None or self.family(handler) != 'handler':
++                            continue
++                        self.handler_servers.setdefault(handler, set()).add(server or 'http.server.instance')
++                        condition = ('明确HTTPServer构造第二参数关联请求类；仅在正常初始化、继承协议与运行时调度成立时适用；'
++                                     + caller.path + '#' + call.id + '，SHA256=' + call.origin.file_sha256)
++                        for _name, fid in self.classes[handler].methods:
++                            fn = b.functions[fid]
++                            if fn.parameters:
++                                b.role(fn, 0, REQUEST, condition)
++                                b.entry_conditions.setdefault(fid, set()).add(condition)
++                                self.conditions_by_function.setdefault(fid, set()).add(condition)
++            # 本地已证明普通类方法的第一槽仅取得条件实例身份，绝不把第二槽按handler名字授请求。
++            for cell, identity in self.receiver_classes.items():
++                if cell not in b.parameter_roles:
++                    fid = cell.rsplit('#', 1)[0]
++                    fn = b.functions[fid]
++                    condition = '按明确类的普通实例方法协议解释第一参数；动态手工调用/描述符与外部调用者仍须复核。'
++                    b.role(fn, 0, INSTANCE_PREFIX + identity, condition)
++                    self.conditions_by_function.setdefault(fid, set()).add(condition)
++        finally:
++            self.binding = False
++        if self.xml_selections:
++            from .python_dispatch import FiniteDispatch
++            self.dispatch = FiniteDispatch(self, self.xml_selections)
++            self.dispatch.bind()
++
++    def instance_class(self, expression, function):
++        if expression is None:
++            return None
++        if expression.kind == 'name':
++            cell = self.b.resolver.cell(function.id, expression.name, self.b.scopes.get(expression.id, function.id))
++            if cell in self.receiver_classes:
++                return self.receiver_classes[cell]
++        value = self.role(expression, function)
++        return value[len(INSTANCE_PREFIX):] if value and value.startswith(INSTANCE_PREFIX) else None
++
++    def role(self, expression, function):
++        if function.language != 'python' or expression is None:
++            return None
++        if self.invalidated_container(expression, function):
++            return None
++        key = (function.id, expression.id)
++        if key in self.active or len(self.active) > 16:
++            return None
++        self.active.add(key)
++        try:
++            b = self.b
++            if expression.kind == 'field' and expression.args:
++                receiver, name = expression.args[0], self._field(expression)
++                if self.role(receiver, function) == REQUEST and not self.request_field_intact(receiver, name, expression, function):
++                    return None
++            if self.dispatch is not None:
++                result = self.dispatch.role(expression, function)
++                if result is not None:
++                    return result
++            if expression.kind == 'name':
++                cell = b.resolver.cell(function.id, expression.name, b.scopes.get(expression.id, function.id))
++                if cell in b.parameter_roles:
++                    value = b.parameter_roles[cell][0]
++                    if value == REQUEST or value.startswith(INSTANCE_PREFIX):
++                        return value
++                definitions = b.definitions.get(cell, ())
++                if len(definitions) == 1 and definitions[0][0] in ('assign', 'declare') and definitions[0][1] is not None:
++                    return self.role(definitions[0][1], b.functions[definitions[0][2]])
++            if expression.kind == 'call' and expression.args:
++                identity = self.class_of(expression.args[0], function)
++                if identity:
++                    return INSTANCE_PREFIX + identity
++            if expression.kind == 'field' and expression.args:
++                name = self._field(expression)
++                receiver = expression.args[0]
++                role = self.role(receiver, function)
++                if role and role.startswith('python.family.'):
++                    # 有限族未能统一证明字段时，不回退声明类的单个字段冒充全部实例。
++                    return None
++                identity = None
++                if receiver.kind == 'name':
++                    cell = b.resolver.cell(function.id, receiver.name, b.scopes.get(receiver.id, function.id))
++                    identity = self.receiver_classes.get(cell)
++                if role == REQUEST:
++                    if identity is None and self.dispatch is not None:
++                        ids = self.dispatch.request_classes(receiver, function)
++                        identity = ids[0] if len(ids) == 1 else None
++                    if name in ('path', 'headers', 'rfile'):
++                        # 仅HTTP分发do_*方法可用入口字段；本方法已经写后不再当原输入。
++                        # 其他分发方法的历史path写不等于本次parse_request已执行该写。
++                        if (not function.name.startswith('do_') or not identity
++                                or (identity, name) in self.blocked_fields
++                                or (identity, '*') in self.blocked_fields):
++                            return None
++                        here = expression.origin.point('start_byte')
++                        for _value, fid, statement in self.field_writes.get((identity, name), ()):
++                            if fid != function.id:
++                                continue
++                            if statement.kind != 'assign':
++                                return None
++                            before = statement.origin.point('end_byte')
++                            if type(before) is not int or type(here) is not int or before <= here:
++                                return None
++                        return REQUEST + '.' + name
++                    if name == 'server':
++                        identities = self.dispatch.request_classes(receiver, function) if self.dispatch is not None else ()
++                        if not identities and identity in self.handler_servers:
++                            identities = (identity,)
++                        # 转发参数携带的是已证HTTP类全集，不能只拿声明类或随便选第一个。
++                        if identities and all(cid in self.classes and self.family(cid) == 'handler'
++                                              and cid in self.handler_servers and self.handler_servers[cid]
++                                              for cid in identities):
++                            servers = {server for cid in identities for server in self.handler_servers[cid]}
++                        else:
++                            servers = set()
++                        if len(servers) == 1:
++                            server = next(iter(servers))
++                            return INSTANCE_PREFIX + server if server in self.classes else server
++                if role and role.startswith(INSTANCE_PREFIX):
++                    identity = role[len(INSTANCE_PREFIX):]
++                if identity and name:
++                    return self.field_role(identity, name)
++            return None
++        finally:
++            self.active.remove(key)
++
++    def _address_paths(self, expression, function, seen=frozenset()):
++        """私有对象地址形状；多次别名写取可能并集，仅用于失效，不授予任何角色。"""
++        if len(seen) >= 16:
++            return ()
++        if expression.kind == 'field' and expression.args:
++            return tuple((cell, (*path, self._field(expression)))
++                         for cell, path in self._address_paths(expression.args[0], function, seen))
++        if expression.kind != 'name':
++            return ()
++        b = self.b
++        cell = b.resolver.cell(function.id, expression.name, b.scopes.get(expression.id, function.id))
++        if cell in seen:
++            return ()
++        defs = b.definitions.get(cell, ())
++        aliases = []
++        for kind, value, fid, _scope in defs:
++            if kind in ('assign', 'declare') and value is not None and value.kind in ('name', 'field'):
++                aliases.extend(self._address_paths(value, b.functions[fid], seen | {cell}))
++        return tuple(sorted(set(aliases), key=repr)) if aliases else ((cell, ()),)
++
++    def _derived_container_root(self, expression, function, seen=frozenset()):
++        """只沿明确赋值别名回溯既有派生字段证明，不调用qualify或扩张运行时堆。"""
++        key = (function.id, expression.id)
++        if key in seen or len(seen) >= 16 or self.dispatch is None or not self.dispatch.converged:
++            return None
++        seen = seen | {key}
++        if expression.kind == 'name':
++            cell = self.b.resolver.cell(function.id, expression.name, self.b.scopes.get(expression.id, function.id))
++            rows = self.b.definitions.get(cell, ())
++            if len(rows) == 1 and rows[0][0] in ('assign', 'declare') and rows[0][1] is not None:
++                return self._derived_container_root(rows[0][1], self.b.functions[rows[0][2]], seen)
++            return None
++        if expression.kind == 'field' and expression.args:
++            name = self._field(expression)
++            classes = self.dispatch.request_classes(expression.args[0], function)
++            if (classes and name and all((identity, name) in self.dispatch.derived_fields for identity in classes)
++                    and self.b.catalogue.resolve('python', REQUEST + '.parameters', roles={'source'}) is not None):
++                return expression, function
++            return self._derived_container_root(expression.args[0], function, seen)
++        if expression.kind == 'call' and expression.args and expression.args[0].kind == 'field':
++            # get等成员调用只能继承原接收容器失效；未知函数返回不回推为该容器。
++            return self._derived_container_root(expression.args[0].args[0], function, seen)
++        return None
++
++    def invalidated_container(self, expression, function):
++        """当前用点前同派生容器/子项写撤销来源能力；未来写不追溯删除先前来源。"""
++        if function.language != 'python' or expression is None:
++            return False
++        root = self._derived_container_root(expression, function)
++        if root is None:
++            return False
++        source, owner = root
++        if owner.id != function.id:
++            return True  # 不把跨函数尚未证明的对象别名当成同一可变容器状态。
++        return not self.request_field_intact(source.args[0], self._field(source), expression, function)
++
++    def request_field_intact(self, receiver, name, read, function):
++        """同函数任意已证REQUEST参数/别名的先行属性写使协议失效，不仅扫描self。"""
++        addresses, before = self._address_paths(receiver, function), read.origin.point('start_byte')
++        if not addresses or name is None:
++            return False
++        def related(target):
++            for cell, path in self._address_paths(target, function):
++                for owner, base in addresses:
++                    if cell != owner or len(path) <= len(base):
++                        continue
++                    prefix = path[:len(base)]
++                    if any(a is not None and b is not None and a != b for a, b in zip(prefix, base)):
++                        continue
++                    key = path[len(base)]
++                    if key is None or key == name:
++                        return True
++            return False
++        def completed(origin):
++            end = origin.point('end_byte')
++            return type(before) is not int or type(end) is not int or end <= before
++        if function.id not in self.request_writes:
++            writes = []
++            for statement in self.b.statements(function.body):
++                self.b.budget.poll()
++                # alias=container只重绑定本地单元，绝不能当成写入container本身。
++                writes.extend((target, statement.origin) for target in statement.targets
++                              if target.kind in ('field', 'optional_field'))
++                for value in self._expressions(statement):
++                    if (value.kind in ('assign_expr', 'augment_expr') and value.args
++                            and value.args[0].kind in ('field', 'optional_field')):
++                        writes.append((value.args[0], value.origin))
++                    if (value.kind == 'call' and len(value.args) >= 2 and value.args[0].kind == 'name'
++                            and value.args[0].name in ('setattr', 'delattr')):
++                        # 同名未知变更函数也不能证明不改字段；动态key按通配失效。
++                        key = value.args[2] if len(value.args) > 2 else None
++                        field = key.atom[1] if key is not None and key.kind == 'literal' and key.atom and key.atom[0] == 'str' else None
++                        target = type(read)(value.id, 'field', value.origin, (value.args[1],), field or '')
++                        writes.append((target, value.origin))
++            self.request_writes[function.id] = tuple(writes)
++        for target, origin in self.request_writes[function.id]:
++            self.b.budget.poll()
++            if related(target) and completed(origin):
++                return False
++        return True
++
++    def field_role(self, identity, name):
++        if (identity, '*') in self.blocked_fields or (identity, name) in self.blocked_fields:
++            return None
++        rows = self.field_writes.get((identity, name), ())
++        if not rows or len(rows) > 32:
++            return None
++        roles = set()
++        for value, fid, _statement in rows:
++            self.b.budget.poll()
++            # 只有构造阶段明确赋值才能定义稳定字段；其他方法写入不证明调用顺序。
++            fn = self.b.functions[fid]
++            if fn.name != '__init__':
++                return None
++            result = self.b.qualify(value, fn)
++            if result not in ('sqlite3.connection', 'sqlite3.cursor', 'dbapi.connection', 'dbapi.cursor'):
++                return None
++            roles.add(result)
++        return next(iter(roles)) if len(roles) == 1 else None
++
++    def targets(self, callee, caller):
++        if self.dispatch is not None:
++            result = self.dispatch.targets(callee, caller)
++            if result:
++                return result
++        if callee.kind != 'field' or not callee.args:
++            return ()
++        identity = self.instance_class(callee.args[0], caller)
++        name = self._field(callee)
++        if identity not in self.classes or not name:
++            return ()
++        if (identity, '*') in self.blocked_fields or (identity, name) in self.field_writes:
++            return ()
++        found = dict(self.classes[identity].methods).get(name)
++        return (found,) if found else ()
++
++    def conditions(self, expression, function):
++        # 内部附回具体类/构造条件，不添加公共字段或把已知角色写成实际网络可达。
++        conditions = set(self.conditions_by_function.get(function.id, ()))
++        if self.role(expression, function):
++            conditions.add('Python实例/字段身份仅在明确普通类、正常构造及静态写入协议成立时适用；未证明运行时可达或动态副作用。')
++        if self.dispatch is not None:
++            conditions.update(self.dispatch.conditions(expression, function))
++        return sorted(conditions)
+--- D142/security_engine/rules/runner.py
++++ engine_revisions/e0016_i3_0_2_4_rc1/security_engine/rules/runner.py
+@@ -23,7 +23,8 @@
+ 
+ 
+ # 精确核文件集合／字节和规则模型摘要，再逐文件降级；可选项目地图只从同批事实形成，不新增检测执行。
+-def analyze(document, raw_files, rule_document, model_document, *, cancelled=None, bounds=None, project_inventory=None):
++def analyze(document, raw_files, rule_document, model_document, *, cancelled=None, bounds=None,
++            project_inventory=None, auxiliary_configs=()):
+     started = time.monotonic()
+     job = RuleJob.parse(document)
+     catalogue = Catalogue.parse(rule_document, model_document)
+@@ -69,7 +70,9 @@
+     analysis_state = 'partial'
+     if units and not control:
+         try:
+-            bindings = ModelBindings(Program(tuple(units)), catalogue, budget, framework_facts)
++            # 私有辅助配置不是源码或公共wire；仅显式typed原件，M另核job/inventory/执行签名。
++            bindings = ModelBindings(Program(tuple(units)), catalogue, budget, framework_facts,
++                                     auxiliary_configs=auxiliary_configs)
+             transformed=bindings.transform()
+             if project_inventory is not None:
+                 from security_engine.project.build import index
+--- D142/security_engine/rules/stdlib_values.py
++++ engine_revisions/e0016_i3_0_2_4_rc1/security_engine/rules/stdlib_values.py
+@@ -0,0 +1,109 @@
++"""批准标准库的受限值/容器模型：只计算依赖，不运行URL、进程或目标函数。"""
++from dataclasses import replace
++from security_engine.semantics.domain import Value, HeapObject
++from security_engine.semantics.ir import stable_id
++from security_engine.semantics.transfer import combine
++from .arguments import flow_arguments
++
++
++JOIN_TARGETS = frozenset(('builtin.str.literal.join', 'builtin.str.join'))
++URL_PARTS = frozenset(('urllib.parse.urlparse', 'urllib.parse.urlsplit'))
++QUERY_MAPS = frozenset(('urllib.parse.parse_qs', 'urllib.parse.parse_qsl'))
++
++
++def apply_flow(request, descriptor, target, budget, evidence):
++    """返回(value,state,实际证据根)，或None表示不是本模块负责的精确模型。"""
++    expected = ('e-i3.python-url-parts' if target in URL_PARTS else
++                'e-i3.python-query-values' if target in QUERY_MAPS else
++                'e-i3.python-string-join' if target in JOIN_TARGETS else None)
++    if expected is None or descriptor['id'] != expected:
++        return None
++    indices = flow_arguments(request, descriptor)
++    if indices is None:
++        return Value.unknown('stdlib_model_argument_shape_unknown'), request.state, ()
++    values = [request.arguments[i] for i in indices]
++    parents = tuple(request.argument_steps[i] for i in indices if i < len(request.argument_steps))
++    bounds, state = budget.bounds, request.state
++    if target in JOIN_TARGETS:
++        if len(values) != 2 or values[0].types != frozenset(('str',)):
++            return Value.unknown('string_join_receiver_unknown'), state, ()
++        sequence = values[1]
++        if ('str' in sequence.types and sequence.types <= {'str', 'undefined', 'unbound'}
++                and not sequence.points and not sequence.functions):
++            # Python字符串本身也是字符序列；不因此推断一般对象可迭代或调用其转换方法。
++            result = combine(values, bounds)
++            if sequence.types != frozenset(('str',)):
++                result = result.lose('string_join_initialization_success_required')
++            return replace(result, constants=None, types=frozenset(('str',)), points=frozenset(),
++                           functions=frozenset(), guarantees=frozenset()), state, parents
++        heap, elements = dict(state.heap), []
++        if not sequence.points or '*' in sequence.points:
++            return Value.unknown('string_join_iterable_unknown'), state, ()
++        for address in sorted(sequence.points):
++            budget.poll()
++            obj = heap.get(address)
++            if obj is None or not obj.plain or obj.escaped:
++                return Value.unknown('string_join_iterable_unknown'), state, ()
++            if any(not name.isdecimal() for name, _ in obj.fields):
++                return Value.unknown('string_join_iterable_unknown'), state, ()
++            elements.extend(value for _, value in obj.fields)
++            if obj.unknown_field is not None:
++                elements.append(obj.unknown_field)
++            if len(elements) > bounds.fields:
++                return Value.unknown('string_join_population_unknown'), state, ()
++        if any('str' not in v.types or not v.types <= {'str', 'undefined', 'unbound'} or v.points or v.functions for v in elements):
++            return Value.unknown('string_join_element_type_unknown'), state, ()
++        result = combine([values[0], *elements], bounds)
++        if any(v.types != frozenset(('str',)) for v in elements):
++            result = result.lose('string_join_initialization_success_required')
++        # 字面序列自身的Value只携地址；实际元素求值的证据父边仍在array/name/assign链。
++        # 只为本次真实元素的token找原图根，不穿未知调用或据变量名制造来源。
++        supported = set(parents[:1])
++        pending = list(parents[1:])
++        visited = set()
++        while pending and len(visited) < bounds.witness_steps:
++            key = pending.pop()
++            if key in visited or key not in evidence:
++                continue
++            budget.poll()
++            visited.add(key)
++            step = evidence[key]
++            if result.sources & step.sources:
++                supported.add(key)
++            elif step.operation in ('name', 'assign', 'declare', 'array'):
++                pending.extend(step.parents)
++        if pending:
++            return Value.unknown('string_join_evidence_truncated'), state, ()
++        return replace(result, constants=None, types=frozenset(('str',)), points=frozenset(),
++                       functions=frozenset(), guarantees=frozenset()), state, tuple(sorted(supported))
++
++    if len(values) != 1:
++        return Value.unknown('stdlib_model_argument_shape_unknown'), state, ()
++    incoming = values[0]
++    reason = ('url_parse_runtime_success_required' if target in URL_PARTS else
++              'query_parse_runtime_success_required')
++    text = replace(incoming, constants=None, points=frozenset(), functions=frozenset(),
++                   types=frozenset(('str',)), guarantees=frozenset(), path_depth=0,
++                   unknowns=incoming.unknowns | {reason})
++    address = stable_id('stdlib_allocation', request.caller, request.context, request.site)
++    if target in URL_PARTS:
++        # 只说明成功解析时各标量部件可依赖原URL，不求真实URL/主机，不声称约束或净化。
++        fields = ('scheme', 'netloc', 'path', 'query', 'fragment')
++        if target.endswith('urlparse'):
++            fields = (*fields, 'params')
++        obj = HeapObject(fields=tuple(sorted((name, text) for name in fields)), singleton=True, plain=True)
++        state = state.object(address, obj)
++    else:
++        element_address = address + ':values'
++        if target.endswith('parse_qs'):
++            # 未知键指向有界抽象的字符串列表；缺键/空列表仍可能，不能从模型保证索引存在。
++            state = state.object(element_address, HeapObject(unknown_field=text, plain=True))
++            sequence = replace(text, points=frozenset((element_address,)), types=frozenset(('array',)))
++            obj = HeapObject(unknown_field=sequence, plain=True)
++        else:
++            state = state.object(element_address, HeapObject(fields=(('0', text), ('1', text)), plain=True))
++            pair = replace(text, points=frozenset((element_address,)), types=frozenset(('array',)))
++            obj = HeapObject(unknown_field=pair, plain=True)
++        state = state.object(address, obj)
++    state = replace(state, unknowns=state.unknowns | {reason})
++    return replace(text, points=frozenset((address,)), types=frozenset(('object',))), state, parents
+--- D142/security_engine/semantics/domain.py
++++ engine_revisions/e0016_i3_0_2_4_rc1/security_engine/semantics/domain.py
+@@ -9,6 +9,14 @@
+ def cap_union(a: frozenset, b: frozenset, limit: int) -> frozenset:
+     result = a | b
+     return frozenset((ANY,)) if ANY in result or len(result) > limit else result
++
++
++def source_union(a: frozenset, b: frozenset, limit: int) -> frozenset:
++    """已观察来源与额外来源未知分离；不能因值/类型未知擦除真实来源身份。"""
++    result = a | b
++    # 具名token只是may依赖，不证明类型、API或来源唯一；*仍表示其他依赖未知。
++    # 保持原来源总数上界，越界时整集扩宽，不按顺序保留一部分来偏置候选。
++    return frozenset((ANY,)) if len(result) > limit else result
+ 
+ 
+ @dataclass(frozen=True)
+@@ -40,9 +48,12 @@
+ 
+     @classmethod
+     def unknown(cls, reason, sources=frozenset()):
+-        return cls(sources=cap_union(sources, frozenset((ANY,)), 64),
++        losses = {reason}
++        if len(sources | {ANY}) > 64:
++            losses.add('sources_widened')
++        return cls(sources=source_union(sources, frozenset((ANY,)), 64),
+                    points=frozenset((ANY,)), functions=frozenset((ANY,)),
+-                   unknowns=frozenset((reason,)))
++                   unknowns=frozenset(losses))
+ 
+     @classmethod
+     def missing(cls, kind):
+@@ -54,10 +65,13 @@
+         losses = self.unknowns | other.unknowns
+         if constants is not None and len(constants) > b.constants:
+             constants, losses = None, losses | {"constant_widened"}
+-        sources = cap_union(self.sources, other.sources, b.sources)
++        # 普通opaque未知与真正人口溢出分开；后者是满TOP，后续join不可再长回具名来源。
++        # 否则丢失集合的历史会破坏固定点结合性，并让循环反复失/复得token。
++        sources = (frozenset((ANY,)) if 'sources_widened' in losses else
++                   source_union(self.sources, other.sources, b.sources))
+         points = cap_union(self.points, other.points, b.points_to)
+         functions = cap_union(self.functions, other.functions, b.call_targets)
+-        if ANY in sources and ANY not in self.sources | other.sources:
++        if len(self.sources | other.sources) > b.sources:
+             losses |= {"sources_widened"}
+         if ANY in points and ANY not in self.points | other.points:
+             losses |= {"alias_widened"}
+--- D142/security_engine/semantics/static_exports.py
++++ engine_revisions/e0016_i3_0_2_4_rc1/security_engine/semantics/static_exports.py
+@@ -13,6 +13,10 @@
+         self.blocked = set()
+         self.mutated = set()
+         self.cache = {}
++        # 捕获查询只提供真实语法候选，不执行模块，也不在这里判断任意调用是否纯。
++        # 消费者必须再以获准模型验证初始化表达式，并保留正常模块初始化前提。
++        self.capture_declarations = {}
++        self.capture_creations = {}
+         for fn in resolver.program.functions:
+             unit = resolver.units[fn.path]
+             direct = {s.id for s in fn.body} if fn.kind == "module" else set()
+@@ -23,6 +27,25 @@
+                 resolver.budget.poll()
+                 scope = resolver.scope(fn.id, stmt)
+                 certain = stmt.id in direct
++
++                if fn.kind == 'module':
++                    position = order.get(stmt.id) if certain else None
++                    if stmt.kind == 'function' and stmt.name:
++                        self.capture_creations.setdefault(stmt.name, []).append(position)
++                    # 闭包可能直接作为路由参数、对象成员或导出工厂初始化；只登记源IR
++                    # 中确实出现的function节点，循环/条件/异常分支的创建位置保持未知。
++                    creation_todo = list(stmt.expressions)
++                    while creation_todo:
++                        created = creation_todo.pop()
++                        if created.kind == 'function' and created.name:
++                            self.capture_creations.setdefault(created.name, []).append(position)
++                        creation_todo.extend(created.args)
++                    if (certain and stmt.kind == 'declare' and stmt.labels == ('const',)
++                            and len(stmt.targets) == 1 and stmt.targets[0].kind == 'name'
++                            and len(stmt.expressions) == 1):
++                        name = stmt.targets[0].name
++                        self.capture_declarations.setdefault((fn.path, name), []).append(
++                            (stmt.expressions[0], stmt.origin, position))
+ 
+                 def add(name, kind, value=None):
+                     cell = resolver.cell(fn.id, name, scope, for_write=True)
+@@ -66,6 +89,54 @@
+                 pending.extend(s for h in stmt.handlers for s in h.body)
+         self.namespace_mutations()
+ 
++    def capture_initializer(self, function, name, scope=None):
++        """返回JS稳定模块const的语法候选：(Expr, module Function, 声明Origin)。
++
++        只为开放函数缺失的真实词法祖先环境提供候选，不恢复任意全局值、
++        不覆盖调用者已有store、不制造来源、也不把表达式叫成已执行的模块状态。
++        call/成员/依赖是否属于已批准的纯标量模型由规则层另核；本层不凭拼写认证。
++        """
++        self.r.budget.poll()
++        fn = self.r.functions.get(function) if isinstance(function, str) else function
++        if fn is None or fn.language != 'javascript' or fn.kind == 'module':
++            return None
++        unit = self.r.units[fn.path]
++        # partial可来自一个不支持的表达式，但截断或解析失败不能保证声明集合完整。
++        incomplete = frozenset(('file_deadline', 'parse_lower_deadline', 'parser_or_lowering_resource',
++                                'javascript_parse_failed', 'shared_graph', 'traversal_depth',
++                                'function_population', 'diagnostic_limit'))
++        if (unit.processing_state in ('failed', 'not_run') or fn.path in self.blocked
++                or any(d.reason in incomplete for d in unit.diagnostics)):
++            return None
++        cell = self.r.cell(fn.id, name, scope)
++        if cell != unit.module_id + '#' + name or (fn.path, name) in self.mutated:
++            return None
++        layout = self.r.layouts.get(unit.module_id)
++        if layout is None or dict(layout.bindings).get(name) != 'const':
++            return None
++        key = (fn.path, name)
++        rows, declarations = self.definitions.get(key, ()), self.capture_declarations.get(key, ())
++        if len(rows) != 1 or rows[0][0] != 'value' or len(declarations) != 1:
++            return None
++        expression, origin, declared_at = declarations[0]
++        if rows[0][1] != expression or declared_at is None:
++            return None
++        # 必须可沿真实parent链到同模块的创建节点。const在创建之后的情况
++        # 仍可能合法，但没有调用时序证明，本次拒绝而不是消除TDZ/循环风险。
++        owner, visited = fn, set()
++        while owner.parent != unit.module_id:
++            self.r.budget.poll()
++            if owner.id in visited or owner.parent not in self.r.functions:
++                return None
++            visited.add(owner.id)
++            owner = self.r.functions[owner.parent]
++            if owner.path != fn.path or owner.kind == 'module':
++                return None
++        positions = self.capture_creations.get(owner.id, ())
++        if len(positions) != 1 or positions[0] is None or declared_at >= positions[0]:
++            return None
++        return expression, self.r.functions[unit.module_id], origin
++
+     def namespace_paths(self, unit, spec):
+         """命名空间也可能来自from . import child；只检查纳入清单的实际路径。"""
+         paths = self.r.locate(unit, spec)
+--- D142/security_engine/semantics/transfer.py
++++ engine_revisions/e0016_i3_0_2_4_rc1/security_engine/semantics/transfer.py
+@@ -4,7 +4,7 @@
+ from dataclasses import dataclass, replace
+ import math
+ 
+-from .domain import Value, Atom, State, HeapObject, ANY, cap_union
++from .domain import Value, Atom, State, HeapObject, ANY, cap_union, source_union
+ from .ir import EvidenceStep, SemanticError, Expr, stable_id
+ from .calls import CallRequest
+ 
+@@ -32,6 +32,12 @@
+     for item in values[1:]:
+         value = value.join(item, bounds)
+     return value
++
++
++def owned_cell(resolver, cell, function_id):
++    """按实际layout.owner区分本次调用的块/catch局部与闭包/模块单元。"""
++    layout = resolver.layouts.get(cell.rsplit('#', 1)[0]) if '#' in cell else None
++    return layout is not None and layout.owner == function_id
+ 
+ 
+ # 只对有限支持类型计算常量，隐式转换、异常、非有限结果或过大集合保持未知，不调用目标运算符。
+@@ -133,9 +139,14 @@
+         step = EvidenceStep(key, self.fn.id, expr.kind, expr.origin, refs, value.sources,
+                             tuple(sorted(model_refs)), value.unknowns, tuple(sorted(summary_refs)))
+         if old is not None:
++            source_losses = old.unknowns | step.unknowns
++            if len(old.sources | step.sources) > self.bounds.sources:
++                source_losses |= {'sources_widened'}
++            joined_sources = (frozenset((ANY,)) if 'sources_widened' in source_losses else
++                              source_union(old.sources, step.sources, self.bounds.sources))
+             step = replace(step, parents=tuple(sorted(set(old.parents) | set(step.parents))),
+-                           sources=cap_union(old.sources, step.sources, self.bounds.sources),
+-                           unknowns=old.unknowns | step.unknowns,
++                           sources=joined_sources,
++                           unknowns=source_losses,
+                            model_refs=tuple(sorted(set(old.model_refs) | set(step.model_refs))),
+                            summary_refs=tuple(sorted(set(old.summary_refs) | set(step.summary_refs))))
+         else:
+@@ -153,7 +164,7 @@
+         for key, value in tuple(self.state.store):
+             if key.startswith("$"):
+                 continue
+-            if dynamic_scope or not key.startswith(self.fn.id + "#"):
++            if dynamic_scope or not owned_cell(self.resolver, key, self.fn.id):
+                 self.state = self.state.put(key, value.join(Value.unknown(reason), self.bounds))
+         self.may_raise(reason)
+         return combine(list(values), self.bounds).join(Value.unknown(reason), self.bounds)

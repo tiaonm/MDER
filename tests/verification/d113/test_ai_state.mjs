@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+// 目录调整不改变状态判据；直接加载apps中的当前状态模块。
+import {MODES,ACTIVE,scopeKey,scoped,checkPreview,checkJob} from '../../../apps/frontend/src/security/ai-state.mjs';
+test('three review types',()=>assert.equal(MODES.length,3));
+test('terminal failure not active',()=>assert.equal(ACTIVE.has('failed'),false));
+test('unknown is not completed',()=>assert.equal(ACTIVE.has('execution_unknown'),false));
+test('scope changes with project',()=>assert.notEqual(scopeKey('a','t','m'),scopeKey('b','t','m')));
+test('scope changes with task',()=>assert.notEqual(scopeKey('a','t','m'),scopeKey('a','u','m')));
+test('scope changes with mode',()=>assert.notEqual(scopeKey('a','t','m'),scopeKey('a','t','n')));
+test('late old preview hidden at render',()=>assert.equal(scoped({key:'old',value:1},'new'),null));
+test('current envelope displayed',()=>assert.equal(scoped({key:'x',value:1},'x'),1));
+test('no envelope no stale content',()=>assert.equal(scoped(null,'new'),null));
+test('preview requires matching snapshot',()=>assert.throws(()=>checkPreview({schema:'security-ai-context/1',basis:{snapshot_id:'old'}},'new','t','m')));
+test('preview requires matching task',()=>assert.throws(()=>checkPreview({schema:'security-ai-context/1',basis:{snapshot_id:'s'},analysis_task_id:'old'},'s','new','m')));
+test('preview requires matching mode',()=>assert.throws(()=>checkPreview({schema:'security-ai-context/1',basis:{snapshot_id:'s'},analysis_task_id:'t',mode:'old'},'s','t','new')));
+test('preview current is accepted',()=>{const value={schema:'security-ai-context/1',id:'c',basis:{snapshot_id:'s'},analysis_task_id:'t',mode:'m',snippets:[]};assert.equal(checkPreview(value,'s','t','m'),value);});
+test('job requires scoped id',()=>assert.throws(()=>checkJob({schema:'security-ai-job-view/1',job:{snapshot_id:'s',id:'old'}},'s','new')));
+test('job requires scoped snapshot',()=>assert.throws(()=>checkJob({schema:'security-ai-job-view/1',job:{snapshot_id:'old',id:'i'}},'new','i')));
+test('job current is accepted',()=>{const value={schema:'security-ai-job-view/1',job:{snapshot_id:'s',id:'i'}};assert.equal(checkJob(value,'s','i'),value);});

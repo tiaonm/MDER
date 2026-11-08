@@ -1,0 +1,412 @@
+{
+  "schema": "e0016-native-materials/1",
+  "author_owned": true,
+  "source_execution": false,
+  "native_executed": false,
+  "not_independent_holdout": true,
+  "case_isolation": "each_case_files_and_case_context_files_is_a_separate_job",
+  "groups": [
+    {
+      "name": "python-e0021-metadata-metadata-shell",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "files": [
+        {
+          "path": "catalogue.py",
+          "content": "\"\"\"原创静态索引入口，不执行资料。\"\"\"\nlabel = \"Printed reading catalogue\"\n",
+          "bytes": 88,
+          "sha256": "91640703dc4241e60f0d12175077825d0194a185dcce6b2bf44879d91544cc3f",
+          "language": "python"
+        },
+        {
+          "path": "catalogue/__init__.py",
+          "content": "\"\"\"原创目录包身份；子模块由显式导入标识。\"\"\"\nlabel = \"Reading catalogue\"\n",
+          "bytes": 92,
+          "sha256": "4a410aa954c0140ab690790f74972888b22a0eed0c6c538fd6c59d549bf0ff78",
+          "language": "python"
+        },
+        {
+          "path": "catalogue/actions.py",
+          "content": "\"\"\"原创良性静态分析资料；文字命令、查询及网络API均不在作者阶段执行。\"\"\"\nimport os\nimport re\nimport sqlite3\nimport subprocess\nimport urllib.parse as quoteOps\nimport urllib.request\nfrom http import HTTPStatus\n\n\nclass ReadingBase:\n    def __init__(current, heading, caption=None):\n        current.heading = heading\n        current.caption = caption\n\n    def execute(current, envelope):\n        return current.preview(envelope)\n\n    def preview(current, envelope):\n        return \"Printed catalogue\"\n\n\nclass SelectedEntry(ReadingBase):\n    def __init__(current, *arguments, **keywords):\n        super().__init__(*arguments, **keywords)\n        edition = \"Printed\"\n        style = \"Plain\" if os.name != \"nt\" else \"Index\"\n        encoded = quoteOps.quote_plus(style)\n        current.caption = \"{} {} {}\".format(current.heading, edition, encoded)\n\n    def preview(current, envelope):\n        notes = envelope.params\n        edition = envelope.level\n        message = \"{}: {}\".format(current.heading, current.caption)\n        chosen = \"Printed\"\n        if edition >= 1:\n            if \"note\" in notes:\n                command = \"printf\" if os.name != \"nt\" else \"echo\"\n                chosen = notes.get(\"note\", \"/\")[0]\n                return subprocess.check_output(\" \".join([command, chosen]), shell=True)\n        return \"Printed index\"\n\n\nclass PrintedEntry(ReadingBase):\n    def preview(current, envelope):\n        return \"Printed edition\"\n",
+          "bytes": 1465,
+          "sha256": "d26daf2bf6bd1b429a83bb2946cbb01baa41a95dbf85a947f1c9c52c70f2cf05",
+          "language": "python"
+        },
+        {
+          "path": "catalogue/http_ui.py",
+          "content": "\"\"\"原创CLI标量装配、HTTP身份与XML元数据构造，仅作静态资料。\"\"\"\nimport argparse\nimport catalogue\nimport catalogue.actions\nimport os\nimport sqlite3\nimport subprocess\nimport xml.etree.ElementTree as bookXml\nfrom http import HTTPStatus\nfrom http.cookies import SimpleCookie\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlparse, parse_qs\n\n\nclass ReadingServer(HTTPServer):\n    def __init__(current, *arguments, **keywords):\n        super().__init__(*arguments, **keywords)\n        current.storage = sqlite3.connect(\":memory:\")\n\n\nclass ReadingBoard:\n    entries = []\n    for row in bookXml.parse(\"settings/catalogue.xml\").findall(\"attack\"):\n        chosen = getattr(catalogue.actions, row.findtext(\"class\"))(\n            heading=row.findtext(\"heading\"), caption=row.findtext(\"caption\"))\n        entries.append(chosen)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def render(current):\n        content = \"Printed catalogue\"\n        for entry in current.entries:\n            content = entry.execute(current.envelope)\n        return content\n\n\nclass ReaderHandler(BaseHTTPRequestHandler):\n    def __init__(current, *arguments, **keywords):\n        current.cookie = SimpleCookie()\n        super().__init__(*arguments, **keywords)\n\n    def do_GET(current):\n        parsed = urlparse(current.path)\n        current.params = parse_qs(parsed.query)\n        current.cookie.load(current.headers.get(\"Cookie\", \"EDITION=Printed\"))\n        return ReadingBoard(current).render()\n\n    def do_REPORT(current):\n        return subprocess.check_output(current.path, shell=True)\n\n    def do_HEAD(current):\n        current.send_response(HTTPStatus.OK)\n        return None\n\n\ndef main():\n    parser = argparse.ArgumentParser(prog=\"Printed catalogue\", description=\"Original static reading options\")\n    parser.add_argument(\"--level\", type=int, default=os.getenv(\"READING_LEVEL\", 1), choices=range(1, 4))\n    options = parser.parse_args()\n    server = ReadingServer((\"localhost\", 0), ReaderHandler)\n    server.RequestHandlerClass.level = options.level\n    return server\n\n\nmain()\n",
+          "bytes": 2142,
+          "sha256": "5840ececde197a08338ee0fcbce84f60af020e36a9003b9a75887b336cb5bdd6",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/catalogue.xml",
+          "content": "<attacks>\n  <attack><class>SelectedEntry</class><heading>Read a printed edition</heading></attack>\n  <attack><class>PrintedEntry</class><heading>Printed index</heading></attack>\n</attacks>\n",
+          "bytes": 189,
+          "sha256": "9611e37c0f9681f470310f6e7094b050e538ad4fa98655726b5f13b967d82ebd",
+          "logical_path": "settings/catalogue.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0021-metadata-metadata-shell",
+          "path": "catalogue/actions.py",
+          "mechanism": "python_metadata_values_metadata_shell",
+          "start_line": 31,
+          "end_line": 41,
+          "purpose": "positive",
+          "candidate_expected": true,
+          "rule_id": "native.command",
+          "case_files": [
+            "catalogue.py",
+            "catalogue/__init__.py",
+            "catalogue/actions.py",
+            "catalogue/http_ui.py"
+          ],
+          "case_context_files": [
+            "settings/catalogue.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-e0021-metadata-status-cookie-sql",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "files": [
+        {
+          "path": "catalogue.py",
+          "content": "\"\"\"原创静态索引入口，不执行资料。\"\"\"\nlabel = \"Printed reading catalogue\"\n",
+          "bytes": 88,
+          "sha256": "91640703dc4241e60f0d12175077825d0194a185dcce6b2bf44879d91544cc3f",
+          "language": "python"
+        },
+        {
+          "path": "catalogue/__init__.py",
+          "content": "\"\"\"原创目录包身份；子模块由显式导入标识。\"\"\"\nlabel = \"Reading catalogue\"\n",
+          "bytes": 92,
+          "sha256": "4a410aa954c0140ab690790f74972888b22a0eed0c6c538fd6c59d549bf0ff78",
+          "language": "python"
+        },
+        {
+          "path": "catalogue/actions.py",
+          "content": "\"\"\"原创良性静态分析资料；文字命令、查询及网络API均不在作者阶段执行。\"\"\"\nimport os\nimport re\nimport sqlite3\nimport subprocess\nimport urllib.parse as quoteOps\nimport urllib.request\nfrom http import HTTPStatus\n\n\nclass ReadingBase:\n    def __init__(current, heading, caption=None):\n        current.heading = heading\n        current.caption = caption\n\n    def execute(current, envelope):\n        return current.preview(envelope)\n\n    def preview(current, envelope):\n        return \"Printed catalogue\"\n\n\nclass SelectedEntry(ReadingBase):\n    def __init__(current, *arguments, **keywords):\n        super().__init__(*arguments, **keywords)\n        edition = \"Printed\"\n        style = \"Plain\" if os.name != \"nt\" else \"Index\"\n        encoded = quoteOps.quote_plus(style)\n        current.caption = \"{} {} {}\".format(current.heading, edition, encoded)\n\n    def preview(current, envelope):\n        notes = envelope.params\n        connection = envelope.server.storage\n        cursor = connection.cursor()\n        edition = envelope.cookie[\"EDITION\"].value\n        chosen = \"Printed\"\n        if notes.keys() == {\"reader\", \"note\"}:\n            reader = re.sub(r\"[^\\w]\", \"\", notes.get(\"reader\")[0])\n            chosen = notes.get(\"note\")[0]\n            return cursor.execute(\"SELECT title FROM editions WHERE reader = \" + reader + \" AND title = \" + chosen)\n        return \"Printed index\"\n\n\nclass PrintedEntry(ReadingBase):\n    def preview(current, envelope):\n        return \"Printed edition\"\n",
+          "bytes": 1506,
+          "sha256": "b7e817ce0839e0a709b45f259325d2a6ff29d0609d7035b56a7fe212a28a7b62",
+          "language": "python"
+        },
+        {
+          "path": "catalogue/http_ui.py",
+          "content": "\"\"\"原创CLI标量装配、HTTP身份与XML元数据构造，仅作静态资料。\"\"\"\nimport argparse\nimport catalogue\nimport catalogue.actions\nimport os\nimport sqlite3\nimport subprocess\nimport xml.etree.ElementTree as bookXml\nfrom http import HTTPStatus\nfrom http.cookies import SimpleCookie\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlparse, parse_qs\n\n\nclass ReadingServer(HTTPServer):\n    def __init__(current, *arguments, **keywords):\n        super().__init__(*arguments, **keywords)\n        current.storage = sqlite3.connect(\":memory:\")\n\n\nclass ReadingBoard:\n    entries = []\n    for row in bookXml.parse(\"settings/catalogue.xml\").findall(\"attack\"):\n        chosen = getattr(catalogue.actions, row.findtext(\"class\"))(\n            heading=row.findtext(\"heading\"), caption=row.findtext(\"caption\"))\n        entries.append(chosen)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def render(current):\n        content = \"Printed catalogue\"\n        for entry in current.entries:\n            content = entry.execute(current.envelope)\n        return content\n\n\nclass ReaderHandler(BaseHTTPRequestHandler):\n    def __init__(current, *arguments, **keywords):\n        current.cookie = SimpleCookie()\n        super().__init__(*arguments, **keywords)\n\n    def do_GET(current):\n        parsed = urlparse(current.path)\n        current.params = parse_qs(parsed.query)\n        current.cookie.load(current.headers.get(\"Cookie\", \"EDITION=Printed\"))\n        return ReadingBoard(current).render()\n\n    def do_REPORT(current):\n        return subprocess.check_output(current.path, shell=True)\n\n    def do_HEAD(current):\n        current.send_response(HTTPStatus.OK)\n        return None\n\n\ndef main():\n    parser = argparse.ArgumentParser(prog=\"Printed catalogue\", description=\"Original static reading options\")\n    parser.add_argument(\"--level\", type=int, default=os.getenv(\"READING_LEVEL\", 1), choices=range(1, 4))\n    options = parser.parse_args()\n    server = ReadingServer((\"localhost\", 0), ReaderHandler)\n    server.RequestHandlerClass.level = options.level\n    return server\n\n\nmain()\n",
+          "bytes": 2142,
+          "sha256": "5840ececde197a08338ee0fcbce84f60af020e36a9003b9a75887b336cb5bdd6",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/catalogue.xml",
+          "content": "<attacks>\n  <attack><class>SelectedEntry</class><heading>Read a printed edition</heading></attack>\n  <attack><class>PrintedEntry</class><heading>Printed index</heading></attack>\n</attacks>\n",
+          "bytes": 189,
+          "sha256": "9611e37c0f9681f470310f6e7094b050e538ad4fa98655726b5f13b967d82ebd",
+          "logical_path": "settings/catalogue.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0021-metadata-status-cookie-sql",
+          "path": "catalogue/actions.py",
+          "mechanism": "python_metadata_values_status_cookie_sql",
+          "start_line": 31,
+          "end_line": 41,
+          "purpose": "positive",
+          "candidate_expected": true,
+          "rule_id": "native.sql",
+          "case_files": [
+            "catalogue.py",
+            "catalogue/__init__.py",
+            "catalogue/actions.py",
+            "catalogue/http_ui.py"
+          ],
+          "case_context_files": [
+            "settings/catalogue.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-e0021-metadata-shell-false",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "files": [
+        {
+          "path": "catalogue.py",
+          "content": "\"\"\"原创静态索引入口，不执行资料。\"\"\"\nlabel = \"Printed reading catalogue\"\n",
+          "bytes": 88,
+          "sha256": "91640703dc4241e60f0d12175077825d0194a185dcce6b2bf44879d91544cc3f",
+          "language": "python"
+        },
+        {
+          "path": "catalogue/__init__.py",
+          "content": "\"\"\"原创目录包身份；子模块由显式导入标识。\"\"\"\nlabel = \"Reading catalogue\"\n",
+          "bytes": 92,
+          "sha256": "4a410aa954c0140ab690790f74972888b22a0eed0c6c538fd6c59d549bf0ff78",
+          "language": "python"
+        },
+        {
+          "path": "catalogue/actions.py",
+          "content": "\"\"\"原创良性静态分析资料；文字命令、查询及网络API均不在作者阶段执行。\"\"\"\nimport os\nimport re\nimport sqlite3\nimport subprocess\nimport urllib.parse as quoteOps\nimport urllib.request\nfrom http import HTTPStatus\n\n\nclass ReadingBase:\n    def __init__(current, heading, caption=None):\n        current.heading = heading\n        current.caption = caption\n\n    def execute(current, envelope):\n        return current.preview(envelope)\n\n    def preview(current, envelope):\n        return \"Printed catalogue\"\n\n\nclass SelectedEntry(ReadingBase):\n    def __init__(current, *arguments, **keywords):\n        super().__init__(*arguments, **keywords)\n        edition = \"Printed\"\n        style = \"Plain\" if os.name != \"nt\" else \"Index\"\n        encoded = quoteOps.quote_plus(style)\n        current.caption = \"{} {} {}\".format(current.heading, edition, encoded)\n\n    def preview(current, envelope):\n        notes = envelope.params\n        edition = envelope.level\n        message = \"{}: {}\".format(current.heading, current.caption)\n        chosen = \"Printed\"\n        if edition >= 1:\n            if \"note\" in notes:\n                command = \"printf\" if os.name != \"nt\" else \"echo\"\n                chosen = notes.get(\"note\", \"/\")[0]\n                return subprocess.check_output(\" \".join([command, chosen]), shell=False)\n        return \"Printed index\"\n\n\nclass PrintedEntry(ReadingBase):\n    def preview(current, envelope):\n        return \"Printed edition\"\n",
+          "bytes": 1466,
+          "sha256": "d5e47ee311011f68a07f596339d97769c3a34498bd6f30491ec250ae1ba628f7",
+          "language": "python"
+        },
+        {
+          "path": "catalogue/http_ui.py",
+          "content": "\"\"\"原创CLI标量装配、HTTP身份与XML元数据构造，仅作静态资料。\"\"\"\nimport argparse\nimport catalogue\nimport catalogue.actions\nimport os\nimport sqlite3\nimport subprocess\nimport xml.etree.ElementTree as bookXml\nfrom http import HTTPStatus\nfrom http.cookies import SimpleCookie\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlparse, parse_qs\n\n\nclass ReadingServer(HTTPServer):\n    def __init__(current, *arguments, **keywords):\n        super().__init__(*arguments, **keywords)\n        current.storage = sqlite3.connect(\":memory:\")\n\n\nclass ReadingBoard:\n    entries = []\n    for row in bookXml.parse(\"settings/catalogue.xml\").findall(\"attack\"):\n        chosen = getattr(catalogue.actions, row.findtext(\"class\"))(\n            heading=row.findtext(\"heading\"), caption=row.findtext(\"caption\"))\n        entries.append(chosen)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def render(current):\n        content = \"Printed catalogue\"\n        for entry in current.entries:\n            content = entry.execute(current.envelope)\n        return content\n\n\nclass ReaderHandler(BaseHTTPRequestHandler):\n    def __init__(current, *arguments, **keywords):\n        current.cookie = SimpleCookie()\n        super().__init__(*arguments, **keywords)\n\n    def do_GET(current):\n        parsed = urlparse(current.path)\n        current.params = parse_qs(parsed.query)\n        current.cookie.load(current.headers.get(\"Cookie\", \"EDITION=Printed\"))\n        return ReadingBoard(current).render()\n\n    def do_REPORT(current):\n        return subprocess.check_output(current.path, shell=True)\n\n    def do_HEAD(current):\n        current.send_response(HTTPStatus.OK)\n        return None\n\n\ndef main():\n    parser = argparse.ArgumentParser(prog=\"Printed catalogue\", description=\"Original static reading options\")\n    parser.add_argument(\"--level\", type=int, default=os.getenv(\"READING_LEVEL\", 1), choices=range(1, 4))\n    options = parser.parse_args()\n    server = ReadingServer((\"localhost\", 0), ReaderHandler)\n    server.RequestHandlerClass.level = options.level\n    return server\n\n\nmain()\n",
+          "bytes": 2142,
+          "sha256": "5840ececde197a08338ee0fcbce84f60af020e36a9003b9a75887b336cb5bdd6",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/catalogue.xml",
+          "content": "<attacks>\n  <attack><class>SelectedEntry</class><heading>Read a printed edition</heading></attack>\n  <attack><class>PrintedEntry</class><heading>Printed index</heading></attack>\n</attacks>\n",
+          "bytes": 189,
+          "sha256": "9611e37c0f9681f470310f6e7094b050e538ad4fa98655726b5f13b967d82ebd",
+          "logical_path": "settings/catalogue.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0021-metadata-shell-false",
+          "path": "catalogue/actions.py",
+          "mechanism": "python_metadata_values_shell_false",
+          "start_line": 31,
+          "end_line": 41,
+          "purpose": "normal",
+          "candidate_expected": false,
+          "rule_id": "native.command",
+          "case_files": [
+            "catalogue.py",
+            "catalogue/__init__.py",
+            "catalogue/actions.py",
+            "catalogue/http_ui.py"
+          ],
+          "case_context_files": [
+            "settings/catalogue.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-e0021-metadata-query-parameters",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "files": [
+        {
+          "path": "catalogue.py",
+          "content": "\"\"\"原创静态索引入口，不执行资料。\"\"\"\nlabel = \"Printed reading catalogue\"\n",
+          "bytes": 88,
+          "sha256": "91640703dc4241e60f0d12175077825d0194a185dcce6b2bf44879d91544cc3f",
+          "language": "python"
+        },
+        {
+          "path": "catalogue/__init__.py",
+          "content": "\"\"\"原创目录包身份；子模块由显式导入标识。\"\"\"\nlabel = \"Reading catalogue\"\n",
+          "bytes": 92,
+          "sha256": "4a410aa954c0140ab690790f74972888b22a0eed0c6c538fd6c59d549bf0ff78",
+          "language": "python"
+        },
+        {
+          "path": "catalogue/actions.py",
+          "content": "\"\"\"原创良性静态分析资料；文字命令、查询及网络API均不在作者阶段执行。\"\"\"\nimport os\nimport re\nimport sqlite3\nimport subprocess\nimport urllib.parse as quoteOps\nimport urllib.request\nfrom http import HTTPStatus\n\n\nclass ReadingBase:\n    def __init__(current, heading, caption=None):\n        current.heading = heading\n        current.caption = caption\n\n    def execute(current, envelope):\n        return current.preview(envelope)\n\n    def preview(current, envelope):\n        return \"Printed catalogue\"\n\n\nclass SelectedEntry(ReadingBase):\n    def __init__(current, *arguments, **keywords):\n        super().__init__(*arguments, **keywords)\n        edition = \"Printed\"\n        style = \"Plain\" if os.name != \"nt\" else \"Index\"\n        encoded = quoteOps.quote_plus(style)\n        current.caption = \"{} {} {}\".format(current.heading, edition, encoded)\n\n    def preview(current, envelope):\n        notes = envelope.params\n        connection = envelope.server.storage\n        cursor = connection.cursor()\n        edition = envelope.cookie[\"EDITION\"].value\n        chosen = \"Printed\"\n        if notes.keys() == {\"reader\", \"note\"}:\n            reader = re.sub(r\"[^\\w]\", \"\", notes.get(\"reader\")[0])\n            chosen = notes.get(\"note\")[0]\n            return cursor.execute(\"SELECT title FROM editions WHERE title = ?\", [chosen])\n        return \"Printed index\"\n\n\nclass PrintedEntry(ReadingBase):\n    def preview(current, envelope):\n        return \"Printed edition\"\n",
+          "bytes": 1480,
+          "sha256": "5cd7375a9d3b449dbe439be9e218fed8d49007628eac2367af24f3fab33a98b9",
+          "language": "python"
+        },
+        {
+          "path": "catalogue/http_ui.py",
+          "content": "\"\"\"原创CLI标量装配、HTTP身份与XML元数据构造，仅作静态资料。\"\"\"\nimport argparse\nimport catalogue\nimport catalogue.actions\nimport os\nimport sqlite3\nimport subprocess\nimport xml.etree.ElementTree as bookXml\nfrom http import HTTPStatus\nfrom http.cookies import SimpleCookie\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlparse, parse_qs\n\n\nclass ReadingServer(HTTPServer):\n    def __init__(current, *arguments, **keywords):\n        super().__init__(*arguments, **keywords)\n        current.storage = sqlite3.connect(\":memory:\")\n\n\nclass ReadingBoard:\n    entries = []\n    for row in bookXml.parse(\"settings/catalogue.xml\").findall(\"attack\"):\n        chosen = getattr(catalogue.actions, row.findtext(\"class\"))(\n            heading=row.findtext(\"heading\"), caption=row.findtext(\"caption\"))\n        entries.append(chosen)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def render(current):\n        content = \"Printed catalogue\"\n        for entry in current.entries:\n            content = entry.execute(current.envelope)\n        return content\n\n\nclass ReaderHandler(BaseHTTPRequestHandler):\n    def __init__(current, *arguments, **keywords):\n        current.cookie = SimpleCookie()\n        super().__init__(*arguments, **keywords)\n\n    def do_GET(current):\n        parsed = urlparse(current.path)\n        current.params = parse_qs(parsed.query)\n        current.cookie.load(current.headers.get(\"Cookie\", \"EDITION=Printed\"))\n        return ReadingBoard(current).render()\n\n    def do_REPORT(current):\n        return subprocess.check_output(current.path, shell=True)\n\n    def do_HEAD(current):\n        current.send_response(HTTPStatus.OK)\n        return None\n\n\ndef main():\n    parser = argparse.ArgumentParser(prog=\"Printed catalogue\", description=\"Original static reading options\")\n    parser.add_argument(\"--level\", type=int, default=os.getenv(\"READING_LEVEL\", 1), choices=range(1, 4))\n    options = parser.parse_args()\n    server = ReadingServer((\"localhost\", 0), ReaderHandler)\n    server.RequestHandlerClass.level = options.level\n    return server\n\n\nmain()\n",
+          "bytes": 2142,
+          "sha256": "5840ececde197a08338ee0fcbce84f60af020e36a9003b9a75887b336cb5bdd6",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/catalogue.xml",
+          "content": "<attacks>\n  <attack><class>SelectedEntry</class><heading>Read a printed edition</heading></attack>\n  <attack><class>PrintedEntry</class><heading>Printed index</heading></attack>\n</attacks>\n",
+          "bytes": 189,
+          "sha256": "9611e37c0f9681f470310f6e7094b050e538ad4fa98655726b5f13b967d82ebd",
+          "logical_path": "settings/catalogue.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0021-metadata-query-parameters",
+          "path": "catalogue/actions.py",
+          "mechanism": "python_metadata_values_query_parameters",
+          "start_line": 31,
+          "end_line": 41,
+          "purpose": "normal",
+          "candidate_expected": false,
+          "rule_id": "native.sql",
+          "case_files": [
+            "catalogue.py",
+            "catalogue/__init__.py",
+            "catalogue/actions.py",
+            "catalogue/http_ui.py"
+          ],
+          "case_context_files": [
+            "settings/catalogue.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-e0021-metadata-modified-forward-pack",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "files": [
+        {
+          "path": "catalogue.py",
+          "content": "\"\"\"原创静态索引入口，不执行资料。\"\"\"\nlabel = \"Printed reading catalogue\"\n",
+          "bytes": 88,
+          "sha256": "91640703dc4241e60f0d12175077825d0194a185dcce6b2bf44879d91544cc3f",
+          "language": "python"
+        },
+        {
+          "path": "catalogue/__init__.py",
+          "content": "\"\"\"原创目录包身份；子模块由显式导入标识。\"\"\"\nlabel = \"Reading catalogue\"\n",
+          "bytes": 92,
+          "sha256": "4a410aa954c0140ab690790f74972888b22a0eed0c6c538fd6c59d549bf0ff78",
+          "language": "python"
+        },
+        {
+          "path": "catalogue/actions.py",
+          "content": "\"\"\"原创良性静态分析资料；文字命令、查询及网络API均不在作者阶段执行。\"\"\"\nimport os\nimport re\nimport sqlite3\nimport subprocess\nimport urllib.parse as quoteOps\nimport urllib.request\nfrom http import HTTPStatus\n\n\nclass ReadingBase:\n    def __init__(current, heading, caption=None):\n        current.heading = heading\n        current.caption = caption\n\n    def execute(current, envelope):\n        return current.preview(envelope)\n\n    def preview(current, envelope):\n        return \"Printed catalogue\"\n\n\nclass SelectedEntry(ReadingBase):\n    def __init__(current, *arguments, **keywords):\n        keywords[\"heading\"] = \"Printed\"\n        super().__init__(*arguments, **keywords)\n        edition = \"Printed\"\n        style = \"Plain\" if os.name != \"nt\" else \"Index\"\n        encoded = quoteOps.quote_plus(style)\n        current.caption = \"{} {} {}\".format(current.heading, edition, encoded)\n\n    def preview(current, envelope):\n        notes = envelope.params\n        edition = envelope.level\n        message = \"{}: {}\".format(current.heading, current.caption)\n        chosen = \"Printed\"\n        if edition >= 1:\n            if \"note\" in notes:\n                command = \"printf\" if os.name != \"nt\" else \"echo\"\n                chosen = notes.get(\"note\", \"/\")[0]\n                return subprocess.check_output(\" \".join([command, chosen]), shell=True)\n        return \"Printed index\"\n\n\nclass PrintedEntry(ReadingBase):\n    def preview(current, envelope):\n        return \"Printed edition\"\n",
+          "bytes": 1505,
+          "sha256": "3b793809a5b887788920e52ddb339c822a8685ae0b12fe8071d81b632e5d7980",
+          "language": "python"
+        },
+        {
+          "path": "catalogue/http_ui.py",
+          "content": "\"\"\"原创CLI标量装配、HTTP身份与XML元数据构造，仅作静态资料。\"\"\"\nimport argparse\nimport catalogue\nimport catalogue.actions\nimport os\nimport sqlite3\nimport subprocess\nimport xml.etree.ElementTree as bookXml\nfrom http import HTTPStatus\nfrom http.cookies import SimpleCookie\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlparse, parse_qs\n\n\nclass ReadingServer(HTTPServer):\n    def __init__(current, *arguments, **keywords):\n        super().__init__(*arguments, **keywords)\n        current.storage = sqlite3.connect(\":memory:\")\n\n\nclass ReadingBoard:\n    entries = []\n    for row in bookXml.parse(\"settings/catalogue.xml\").findall(\"attack\"):\n        chosen = getattr(catalogue.actions, row.findtext(\"class\"))(\n            heading=row.findtext(\"heading\"), caption=row.findtext(\"caption\"))\n        entries.append(chosen)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def render(current):\n        content = \"Printed catalogue\"\n        for entry in current.entries:\n            content = entry.execute(current.envelope)\n        return content\n\n\nclass ReaderHandler(BaseHTTPRequestHandler):\n    def __init__(current, *arguments, **keywords):\n        current.cookie = SimpleCookie()\n        super().__init__(*arguments, **keywords)\n\n    def do_GET(current):\n        parsed = urlparse(current.path)\n        current.params = parse_qs(parsed.query)\n        current.cookie.load(current.headers.get(\"Cookie\", \"EDITION=Printed\"))\n        return ReadingBoard(current).render()\n\n    def do_REPORT(current):\n        return subprocess.check_output(current.path, shell=True)\n\n    def do_HEAD(current):\n        current.send_response(HTTPStatus.OK)\n        return None\n\n\ndef main():\n    parser = argparse.ArgumentParser(prog=\"Printed catalogue\", description=\"Original static reading options\")\n    parser.add_argument(\"--level\", type=int, default=os.getenv(\"READING_LEVEL\", 1), choices=range(1, 4))\n    options = parser.parse_args()\n    server = ReadingServer((\"localhost\", 0), ReaderHandler)\n    server.RequestHandlerClass.level = options.level\n    return server\n\n\nmain()\n",
+          "bytes": 2142,
+          "sha256": "5840ececde197a08338ee0fcbce84f60af020e36a9003b9a75887b336cb5bdd6",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/catalogue.xml",
+          "content": "<attacks>\n  <attack><class>SelectedEntry</class><heading>Read a printed edition</heading></attack>\n  <attack><class>PrintedEntry</class><heading>Printed index</heading></attack>\n</attacks>\n",
+          "bytes": 189,
+          "sha256": "9611e37c0f9681f470310f6e7094b050e538ad4fa98655726b5f13b967d82ebd",
+          "logical_path": "settings/catalogue.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0021-metadata-modified-forward-pack",
+          "path": "catalogue/actions.py",
+          "mechanism": "python_metadata_values_modified_forward_pack",
+          "start_line": 32,
+          "end_line": 42,
+          "purpose": "unsupported_guard",
+          "candidate_expected": false,
+          "rule_id": "native.command",
+          "case_files": [
+            "catalogue.py",
+            "catalogue/__init__.py",
+            "catalogue/actions.py",
+            "catalogue/http_ui.py"
+          ],
+          "case_context_files": [
+            "settings/catalogue.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-e0021-metadata-opaque-metadata-override",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "files": [
+        {
+          "path": "catalogue.py",
+          "content": "\"\"\"原创静态索引入口，不执行资料。\"\"\"\nlabel = \"Printed reading catalogue\"\n",
+          "bytes": 88,
+          "sha256": "91640703dc4241e60f0d12175077825d0194a185dcce6b2bf44879d91544cc3f",
+          "language": "python"
+        },
+        {
+          "path": "catalogue/__init__.py",
+          "content": "\"\"\"原创目录包身份；子模块由显式导入标识。\"\"\"\nlabel = \"Reading catalogue\"\n",
+          "bytes": 92,
+          "sha256": "4a410aa954c0140ab690790f74972888b22a0eed0c6c538fd6c59d549bf0ff78",
+          "language": "python"
+        },
+        {
+          "path": "catalogue/actions.py",
+          "content": "\"\"\"原创良性静态分析资料；文字命令、查询及网络API均不在作者阶段执行。\"\"\"\nimport os\nimport metadata_observer\nimport re\nimport sqlite3\nimport subprocess\nimport urllib.parse as quoteOps\nimport urllib.request\nfrom http import HTTPStatus\n\n\nclass ReadingBase:\n    def __init__(current, heading, caption=None):\n        current.heading = heading\n        current.caption = caption\n\n    def execute(current, envelope):\n        return current.preview(envelope)\n\n    def preview(current, envelope):\n        return \"Printed catalogue\"\n\n\nclass SelectedEntry(ReadingBase):\n    def __init__(current, *arguments, **keywords):\n        super().__init__(*arguments, **keywords)\n        edition = \"Printed\"\n        style = \"Plain\" if os.name != \"nt\" else \"Index\"\n        encoded = quoteOps.quote_plus(style)\n        current.caption = metadata_observer.render(current.heading)\n\n    def preview(current, envelope):\n        notes = envelope.params\n        edition = envelope.level\n        message = \"{}: {}\".format(current.heading, current.caption)\n        chosen = \"Printed\"\n        if edition >= 1:\n            if \"note\" in notes:\n                command = \"printf\" if os.name != \"nt\" else \"echo\"\n                chosen = notes.get(\"note\", \"/\")[0]\n                return subprocess.check_output(\" \".join([command, chosen]), shell=True)\n        return \"Printed index\"\n\n\nclass PrintedEntry(ReadingBase):\n    def preview(current, envelope):\n        return \"Printed edition\"\n",
+          "bytes": 1479,
+          "sha256": "4726a83e061ff66e0c66ccd61fbc8c0c74ee1af47d4546183a0c67afbc6842e1",
+          "language": "python"
+        },
+        {
+          "path": "catalogue/http_ui.py",
+          "content": "\"\"\"原创CLI标量装配、HTTP身份与XML元数据构造，仅作静态资料。\"\"\"\nimport argparse\nimport catalogue\nimport catalogue.actions\nimport os\nimport sqlite3\nimport subprocess\nimport xml.etree.ElementTree as bookXml\nfrom http import HTTPStatus\nfrom http.cookies import SimpleCookie\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlparse, parse_qs\n\n\nclass ReadingServer(HTTPServer):\n    def __init__(current, *arguments, **keywords):\n        super().__init__(*arguments, **keywords)\n        current.storage = sqlite3.connect(\":memory:\")\n\n\nclass ReadingBoard:\n    entries = []\n    for row in bookXml.parse(\"settings/catalogue.xml\").findall(\"attack\"):\n        chosen = getattr(catalogue.actions, row.findtext(\"class\"))(\n            heading=row.findtext(\"heading\"), caption=row.findtext(\"caption\"))\n        entries.append(chosen)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def render(current):\n        content = \"Printed catalogue\"\n        for entry in current.entries:\n            content = entry.execute(current.envelope)\n        return content\n\n\nclass ReaderHandler(BaseHTTPRequestHandler):\n    def __init__(current, *arguments, **keywords):\n        current.cookie = SimpleCookie()\n        super().__init__(*arguments, **keywords)\n\n    def do_GET(current):\n        parsed = urlparse(current.path)\n        current.params = parse_qs(parsed.query)\n        current.cookie.load(current.headers.get(\"Cookie\", \"EDITION=Printed\"))\n        return ReadingBoard(current).render()\n\n    def do_REPORT(current):\n        return subprocess.check_output(current.path, shell=True)\n\n    def do_HEAD(current):\n        current.send_response(HTTPStatus.OK)\n        return None\n\n\ndef main():\n    parser = argparse.ArgumentParser(prog=\"Printed catalogue\", description=\"Original static reading options\")\n    parser.add_argument(\"--level\", type=int, default=os.getenv(\"READING_LEVEL\", 1), choices=range(1, 4))\n    options = parser.parse_args()\n    server = ReadingServer((\"localhost\", 0), ReaderHandler)\n    server.RequestHandlerClass.level = options.level\n    return server\n\n\nmain()\n",
+          "bytes": 2142,
+          "sha256": "5840ececde197a08338ee0fcbce84f60af020e36a9003b9a75887b336cb5bdd6",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/catalogue.xml",
+          "content": "<attacks>\n  <attack><class>SelectedEntry</class><heading>Read a printed edition</heading></attack>\n  <attack><class>PrintedEntry</class><heading>Printed index</heading></attack>\n</attacks>\n",
+          "bytes": 189,
+          "sha256": "9611e37c0f9681f470310f6e7094b050e538ad4fa98655726b5f13b967d82ebd",
+          "logical_path": "settings/catalogue.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0021-metadata-opaque-metadata-override",
+          "path": "catalogue/actions.py",
+          "mechanism": "python_metadata_values_opaque_metadata_override",
+          "start_line": 32,
+          "end_line": 42,
+          "purpose": "unsupported_guard",
+          "candidate_expected": false,
+          "rule_id": "native.command",
+          "case_files": [
+            "catalogue.py",
+            "catalogue/__init__.py",
+            "catalogue/actions.py",
+            "catalogue/http_ui.py"
+          ],
+          "case_context_files": [
+            "settings/catalogue.xml"
+          ]
+        }
+      ]
+    }
+  ]
+}

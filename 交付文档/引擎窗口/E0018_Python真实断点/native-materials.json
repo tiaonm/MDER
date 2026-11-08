@@ -1,0 +1,546 @@
+{
+  "schema": "e0016-native-materials/1",
+  "author_owned": true,
+  "source_execution": false,
+  "native_executed": false,
+  "not_independent_holdout": true,
+  "case_isolation": "each_case_files_and_case_context_files_is_a_separate_job",
+  "groups": [
+    {
+      "name": "python-e0018-collision-same-name-positive",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "files": [
+        {
+          "path": "notebook.py",
+          "content": "\"\"\"原创同名入口标签；不作为精确子模块的替代目标。\"\"\"\nlabel = \"Printed reading entry\"\n",
+          "bytes": 108,
+          "sha256": "31856369b9388c99d65c0109569228a207eca666fbeb4cdfa409477a964ace16",
+          "language": "python"
+        },
+        {
+          "path": "notebook/__init__.py",
+          "content": "\"\"\"原创包标签；不修改已显式导入的子模块。\"\"\"\nlabel = \"Reading index\"\n",
+          "bytes": 88,
+          "sha256": "dd32acb92994c94b8a97685d6c64e8b50f0a31254000433ff53d2d9702c311c4",
+          "language": "python"
+        },
+        {
+          "path": "notebook/entries.py",
+          "content": "\"\"\"原创阅读目录资料；只作为静态输入，不实际打开文件。\"\"\"\n\n\nclass PrintedEntry:\n    def preview(current, envelope):\n        return \"Printed reading index\"\n\n\nclass DigitalEntry:\n    def preview(current, envelope):\n        return open(envelope.params[\"note\"][0])\n",
+          "bytes": 285,
+          "sha256": "29a5c903a775bd6a98b6f1d3f89658b5f7c7dd8f9aa6c0894faafd56b07ff968",
+          "language": "python"
+        },
+        {
+          "path": "notebook/reader.py",
+          "content": "\"\"\"原创名称碰撞资料：模块成员与实例登记表同名但不等同。\"\"\"\nimport notebook\nimport notebook.entries\nimport xml.etree.ElementTree as catalogueXml\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlsplit, parse_qs\n\n\nclass ReadingList:\n    entries = []\n    for row in catalogueXml.parse(\"settings/reading.xml\").findall(\"attack\"):\n        selected = getattr(notebook.entries, row.findtext(\"class\"))()\n        entries.append(selected)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def previews(current):\n        content = \"Printed reading index\"\n        for item in current.entries:\n            content = item.preview(current.envelope)\n        return content\n\n\nclass ReadingHandler(BaseHTTPRequestHandler):\n    def do_GET(current):\n        parsed = urlsplit(current.path)\n        current.params = parse_qs(parsed.query)\n        return ReadingList(current).previews()\n\n\nserver = HTTPServer((\"localhost\", 0), ReadingHandler)\n",
+          "bytes": 1012,
+          "sha256": "804de236afea7129379b9cef4fb3c2c4c470b55214a7ae5de4bb79da5cefd709",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/reading.xml",
+          "content": "<attacks>\n  <attack><class>PrintedEntry</class><heading>Printed reading list</heading><detail>Original constant response control.</detail></attack>\n  <attack><class>DigitalEntry</class><heading>Local reading note</heading><detail>Original static path analysis input, never executed.</detail></attack>\n</attacks>\n",
+          "bytes": 312,
+          "sha256": "bdf0b1d2eccef2376e7f1f908ec440c64b759cdc03de1fa14220dd7f40622f8b",
+          "logical_path": "settings/reading.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0018-collision-same-name-positive",
+          "path": "notebook/entries.py",
+          "mechanism": "python_registry_namespace_identity_same_name",
+          "start_line": 11,
+          "end_line": 11,
+          "purpose": "positive",
+          "candidate_expected": true,
+          "rule_id": "native.path",
+          "case_files": [
+            "notebook.py",
+            "notebook/__init__.py",
+            "notebook/entries.py",
+            "notebook/reader.py"
+          ],
+          "case_context_files": [
+            "settings/reading.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-e0018-collision-different-name-positive-control",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "files": [
+        {
+          "path": "notebook.py",
+          "content": "\"\"\"原创同名入口标签；不作为精确子模块的替代目标。\"\"\"\nlabel = \"Printed reading entry\"\n",
+          "bytes": 108,
+          "sha256": "31856369b9388c99d65c0109569228a207eca666fbeb4cdfa409477a964ace16",
+          "language": "python"
+        },
+        {
+          "path": "notebook/__init__.py",
+          "content": "\"\"\"原创包标签；不修改已显式导入的子模块。\"\"\"\nlabel = \"Reading index\"\n",
+          "bytes": 88,
+          "sha256": "dd32acb92994c94b8a97685d6c64e8b50f0a31254000433ff53d2d9702c311c4",
+          "language": "python"
+        },
+        {
+          "path": "notebook/catalogue.py",
+          "content": "\"\"\"原创阅读目录资料；只作为静态输入，不实际打开文件。\"\"\"\n\n\nclass PrintedEntry:\n    def preview(current, envelope):\n        return \"Printed reading index\"\n\n\nclass DigitalEntry:\n    def preview(current, envelope):\n        return open(envelope.params[\"note\"][0])\n",
+          "bytes": 285,
+          "sha256": "29a5c903a775bd6a98b6f1d3f89658b5f7c7dd8f9aa6c0894faafd56b07ff968",
+          "language": "python"
+        },
+        {
+          "path": "notebook/reader.py",
+          "content": "\"\"\"原创名称碰撞资料：模块成员与实例登记表同名但不等同。\"\"\"\nimport notebook\nimport notebook.catalogue\nimport xml.etree.ElementTree as catalogueXml\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlsplit, parse_qs\n\n\nclass ReadingList:\n    entries = []\n    for row in catalogueXml.parse(\"settings/reading.xml\").findall(\"attack\"):\n        selected = getattr(notebook.catalogue, row.findtext(\"class\"))()\n        entries.append(selected)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def previews(current):\n        content = \"Printed reading index\"\n        for item in current.entries:\n            content = item.preview(current.envelope)\n        return content\n\n\nclass ReadingHandler(BaseHTTPRequestHandler):\n    def do_GET(current):\n        parsed = urlsplit(current.path)\n        current.params = parse_qs(parsed.query)\n        return ReadingList(current).previews()\n\n\nserver = HTTPServer((\"localhost\", 0), ReadingHandler)\n",
+          "bytes": 1016,
+          "sha256": "b72b505f4613c15c6edd3d4f98e6c37232c8abf316abf836e2fb2fb03cb7e245",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/reading.xml",
+          "content": "<attacks>\n  <attack><class>PrintedEntry</class><heading>Printed reading list</heading><detail>Original constant response control.</detail></attack>\n  <attack><class>DigitalEntry</class><heading>Local reading note</heading><detail>Original static path analysis input, never executed.</detail></attack>\n</attacks>\n",
+          "bytes": 312,
+          "sha256": "bdf0b1d2eccef2376e7f1f908ec440c64b759cdc03de1fa14220dd7f40622f8b",
+          "logical_path": "settings/reading.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0018-collision-different-name-positive-control",
+          "path": "notebook/catalogue.py",
+          "mechanism": "python_registry_namespace_identity_different_name",
+          "start_line": 11,
+          "end_line": 11,
+          "purpose": "positive",
+          "candidate_expected": true,
+          "rule_id": "native.path",
+          "case_files": [
+            "notebook.py",
+            "notebook/__init__.py",
+            "notebook/catalogue.py",
+            "notebook/reader.py"
+          ],
+          "case_context_files": [
+            "settings/reading.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-e0018-collision-module-as-alias-positive",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "files": [
+        {
+          "path": "notebook.py",
+          "content": "\"\"\"原创同名入口标签；不作为精确子模块的替代目标。\"\"\"\nlabel = \"Printed reading entry\"\n",
+          "bytes": 108,
+          "sha256": "31856369b9388c99d65c0109569228a207eca666fbeb4cdfa409477a964ace16",
+          "language": "python"
+        },
+        {
+          "path": "notebook/__init__.py",
+          "content": "\"\"\"原创包标签；不修改已显式导入的子模块。\"\"\"\nlabel = \"Reading index\"\n",
+          "bytes": 88,
+          "sha256": "dd32acb92994c94b8a97685d6c64e8b50f0a31254000433ff53d2d9702c311c4",
+          "language": "python"
+        },
+        {
+          "path": "notebook/entries.py",
+          "content": "\"\"\"原创阅读目录资料；只作为静态输入，不实际打开文件。\"\"\"\n\n\nclass PrintedEntry:\n    def preview(current, envelope):\n        return \"Printed reading index\"\n\n\nclass DigitalEntry:\n    def preview(current, envelope):\n        return open(envelope.params[\"note\"][0])\n",
+          "bytes": 285,
+          "sha256": "29a5c903a775bd6a98b6f1d3f89658b5f7c7dd8f9aa6c0894faafd56b07ff968",
+          "language": "python"
+        },
+        {
+          "path": "notebook/reader.py",
+          "content": "\"\"\"原创名称碰撞资料：模块成员与实例登记表同名但不等同。\"\"\"\nimport notebook\nimport notebook.entries as specifications\nimport xml.etree.ElementTree as catalogueXml\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlsplit, parse_qs\n\n\nclass ReadingList:\n    entries = []\n    for row in catalogueXml.parse(\"settings/reading.xml\").findall(\"attack\"):\n        selected = getattr(specifications, row.findtext(\"class\"))()\n        entries.append(selected)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def previews(current):\n        content = \"Printed reading index\"\n        for item in current.entries:\n            content = item.preview(current.envelope)\n        return content\n\n\nclass ReadingHandler(BaseHTTPRequestHandler):\n    def do_GET(current):\n        parsed = urlsplit(current.path)\n        current.params = parse_qs(parsed.query)\n        return ReadingList(current).previews()\n\n\nserver = HTTPServer((\"localhost\", 0), ReadingHandler)\n",
+          "bytes": 1028,
+          "sha256": "7763bf7ac9fbabf539d81ad66631e68ba4a76045ef0b5cc8329867d1aa8ff55a",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/reading.xml",
+          "content": "<attacks>\n  <attack><class>PrintedEntry</class><heading>Printed reading list</heading><detail>Original constant response control.</detail></attack>\n  <attack><class>DigitalEntry</class><heading>Local reading note</heading><detail>Original static path analysis input, never executed.</detail></attack>\n</attacks>\n",
+          "bytes": 312,
+          "sha256": "bdf0b1d2eccef2376e7f1f908ec440c64b759cdc03de1fa14220dd7f40622f8b",
+          "logical_path": "settings/reading.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0018-collision-module-as-alias-positive",
+          "path": "notebook/entries.py",
+          "mechanism": "python_registry_namespace_identity_module_alias",
+          "start_line": 11,
+          "end_line": 11,
+          "purpose": "positive",
+          "candidate_expected": true,
+          "rule_id": "native.path",
+          "case_files": [
+            "notebook.py",
+            "notebook/__init__.py",
+            "notebook/entries.py",
+            "notebook/reader.py"
+          ],
+          "case_context_files": [
+            "settings/reading.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-e0018-collision-fixed-destination-normal",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "files": [
+        {
+          "path": "notebook.py",
+          "content": "\"\"\"原创同名入口标签；不作为精确子模块的替代目标。\"\"\"\nlabel = \"Printed reading entry\"\n",
+          "bytes": 108,
+          "sha256": "31856369b9388c99d65c0109569228a207eca666fbeb4cdfa409477a964ace16",
+          "language": "python"
+        },
+        {
+          "path": "notebook/__init__.py",
+          "content": "\"\"\"原创包标签；不修改已显式导入的子模块。\"\"\"\nlabel = \"Reading index\"\n",
+          "bytes": 88,
+          "sha256": "dd32acb92994c94b8a97685d6c64e8b50f0a31254000433ff53d2d9702c311c4",
+          "language": "python"
+        },
+        {
+          "path": "notebook/entries.py",
+          "content": "\"\"\"原创阅读目录资料；只作为静态输入，不实际打开文件。\"\"\"\n\n\nclass PrintedEntry:\n    def preview(current, envelope):\n        return \"Printed reading index\"\n\n\nclass DigitalEntry:\n    def preview(current, envelope):\n        return open(\"printed-reading-note.txt\")\n",
+          "bytes": 285,
+          "sha256": "2f1b9ff7bf542a16e01b44730abb09e9a1275aff7e18b076033c8581427dc16f",
+          "language": "python"
+        },
+        {
+          "path": "notebook/reader.py",
+          "content": "\"\"\"原创名称碰撞资料：模块成员与实例登记表同名但不等同。\"\"\"\nimport notebook\nimport notebook.entries\nimport xml.etree.ElementTree as catalogueXml\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlsplit, parse_qs\n\n\nclass ReadingList:\n    entries = []\n    for row in catalogueXml.parse(\"settings/reading.xml\").findall(\"attack\"):\n        selected = getattr(notebook.entries, row.findtext(\"class\"))()\n        entries.append(selected)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def previews(current):\n        content = \"Printed reading index\"\n        for item in current.entries:\n            content = item.preview(current.envelope)\n        return content\n\n\nclass ReadingHandler(BaseHTTPRequestHandler):\n    def do_GET(current):\n        parsed = urlsplit(current.path)\n        current.params = parse_qs(parsed.query)\n        return ReadingList(current).previews()\n\n\nserver = HTTPServer((\"localhost\", 0), ReadingHandler)\n",
+          "bytes": 1012,
+          "sha256": "804de236afea7129379b9cef4fb3c2c4c470b55214a7ae5de4bb79da5cefd709",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/reading.xml",
+          "content": "<attacks>\n  <attack><class>PrintedEntry</class><heading>Printed reading list</heading><detail>Original constant response control.</detail></attack>\n  <attack><class>DigitalEntry</class><heading>Local reading note</heading><detail>Original static path analysis input, never executed.</detail></attack>\n</attacks>\n",
+          "bytes": 312,
+          "sha256": "bdf0b1d2eccef2376e7f1f908ec440c64b759cdc03de1fa14220dd7f40622f8b",
+          "logical_path": "settings/reading.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0018-collision-fixed-destination-normal",
+          "path": "notebook/entries.py",
+          "mechanism": "python_registry_namespace_identity_fixed_destination",
+          "start_line": 11,
+          "end_line": 11,
+          "purpose": "normal",
+          "candidate_expected": false,
+          "rule_id": "native.path",
+          "case_files": [
+            "notebook.py",
+            "notebook/__init__.py",
+            "notebook/entries.py",
+            "notebook/reader.py"
+          ],
+          "case_context_files": [
+            "settings/reading.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-e0018-collision-receiver-return-argument-guard",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "files": [
+        {
+          "path": "notebook.py",
+          "content": "\"\"\"原创同名入口标签；不作为精确子模块的替代目标。\"\"\"\nlabel = \"Printed reading entry\"\n",
+          "bytes": 108,
+          "sha256": "31856369b9388c99d65c0109569228a207eca666fbeb4cdfa409477a964ace16",
+          "language": "python"
+        },
+        {
+          "path": "notebook/__init__.py",
+          "content": "\"\"\"原创包标签；不修改已显式导入的子模块。\"\"\"\nlabel = \"Reading index\"\n",
+          "bytes": 88,
+          "sha256": "dd32acb92994c94b8a97685d6c64e8b50f0a31254000433ff53d2d9702c311c4",
+          "language": "python"
+        },
+        {
+          "path": "notebook/catalogue.py",
+          "content": "\"\"\"原创阅读目录资料；只作为静态输入，不实际打开文件。\"\"\"\n\n\nclass PrintedEntry:\n    def preview(current, envelope):\n        return \"Printed reading index\"\n\n\nclass DigitalEntry:\n    def preview(current, envelope):\n        return open(envelope.params[\"note\"][0])\n",
+          "bytes": 285,
+          "sha256": "29a5c903a775bd6a98b6f1d3f89658b5f7c7dd8f9aa6c0894faafd56b07ff968",
+          "language": "python"
+        },
+        {
+          "path": "notebook/reader.py",
+          "content": "\"\"\"原创名称碰撞资料：模块成员与实例登记表同名但不等同。\"\"\"\nimport notebook\nimport notebook.catalogue\nimport xml.etree.ElementTree as catalogueXml\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlsplit, parse_qs\n\n\nclass ReadingList:\n    entries = []\n    for row in catalogueXml.parse(\"settings/reading.xml\").findall(\"attack\"):\n        selected = getattr(notebook.catalogue, row.findtext(\"class\"))()\n        entries.append(selected)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def previews(current):\n        content = \"Printed reading index\"\n        for item in current.entries:\n            content = item.preview(current.envelope)\n        return content\n\n\n    def expose(current):\n        observe(current.entries)\n        return current.entries\n\n\nclass ReadingHandler(BaseHTTPRequestHandler):\n    def do_GET(current):\n        parsed = urlsplit(current.path)\n        current.params = parse_qs(parsed.query)\n        return ReadingList(current).previews()\n\n\nserver = HTTPServer((\"localhost\", 0), ReadingHandler)\n",
+          "bytes": 1107,
+          "sha256": "180243f56c7ad35224abfd1be8817761a70a2088cff82fa126cc3a2af2141675",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/reading.xml",
+          "content": "<attacks>\n  <attack><class>PrintedEntry</class><heading>Printed reading list</heading><detail>Original constant response control.</detail></attack>\n  <attack><class>DigitalEntry</class><heading>Local reading note</heading><detail>Original static path analysis input, never executed.</detail></attack>\n</attacks>\n",
+          "bytes": 312,
+          "sha256": "bdf0b1d2eccef2376e7f1f908ec440c64b759cdc03de1fa14220dd7f40622f8b",
+          "logical_path": "settings/reading.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0018-collision-receiver-return-argument-guard",
+          "path": "notebook/reader.py",
+          "mechanism": "python_registry_namespace_identity_receiver_escape",
+          "start_line": 18,
+          "end_line": 22,
+          "purpose": "unsupported_guard",
+          "candidate_expected": false,
+          "rule_id": "native.path",
+          "case_files": [
+            "notebook.py",
+            "notebook/__init__.py",
+            "notebook/catalogue.py",
+            "notebook/reader.py"
+          ],
+          "case_context_files": [
+            "settings/reading.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-e0018-collision-registry-item-alias-write-guard",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "files": [
+        {
+          "path": "notebook.py",
+          "content": "\"\"\"原创同名入口标签；不作为精确子模块的替代目标。\"\"\"\nlabel = \"Printed reading entry\"\n",
+          "bytes": 108,
+          "sha256": "31856369b9388c99d65c0109569228a207eca666fbeb4cdfa409477a964ace16",
+          "language": "python"
+        },
+        {
+          "path": "notebook/__init__.py",
+          "content": "\"\"\"原创包标签；不修改已显式导入的子模块。\"\"\"\nlabel = \"Reading index\"\n",
+          "bytes": 88,
+          "sha256": "dd32acb92994c94b8a97685d6c64e8b50f0a31254000433ff53d2d9702c311c4",
+          "language": "python"
+        },
+        {
+          "path": "notebook/catalogue.py",
+          "content": "\"\"\"原创阅读目录资料；只作为静态输入，不实际打开文件。\"\"\"\n\n\nclass PrintedEntry:\n    def preview(current, envelope):\n        return \"Printed reading index\"\n\n\nclass DigitalEntry:\n    def preview(current, envelope):\n        return open(envelope.params[\"note\"][0])\n",
+          "bytes": 285,
+          "sha256": "29a5c903a775bd6a98b6f1d3f89658b5f7c7dd8f9aa6c0894faafd56b07ff968",
+          "language": "python"
+        },
+        {
+          "path": "notebook/reader.py",
+          "content": "\"\"\"原创名称碰撞资料：模块成员与实例登记表同名但不等同。\"\"\"\nimport notebook\nimport notebook.catalogue\nimport xml.etree.ElementTree as catalogueXml\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlsplit, parse_qs\n\n\nclass ReadingList:\n    entries = []\n    for row in catalogueXml.parse(\"settings/reading.xml\").findall(\"attack\"):\n        selected = getattr(notebook.catalogue, row.findtext(\"class\"))()\n        entries.append(selected)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def previews(current):\n        content = \"Printed reading index\"\n        for item in current.entries:\n            content = item.preview(current.envelope)\n        return content\n\n\n    def replace_entry(current):\n        current.entries[0] = \"Printed replacement\"\n        shared = current.entries\n        shared[0] = \"Printed alias replacement\"\n\n\nclass ReadingHandler(BaseHTTPRequestHandler):\n    def do_GET(current):\n        parsed = urlsplit(current.path)\n        current.params = parse_qs(parsed.query)\n        return ReadingList(current).previews()\n\n\nserver = HTTPServer((\"localhost\", 0), ReadingHandler)\n",
+          "bytes": 1182,
+          "sha256": "e73d923361eeddfac0e2b655e38a93320f315574a670c73f2fa9ab4853c5200e",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/reading.xml",
+          "content": "<attacks>\n  <attack><class>PrintedEntry</class><heading>Printed reading list</heading><detail>Original constant response control.</detail></attack>\n  <attack><class>DigitalEntry</class><heading>Local reading note</heading><detail>Original static path analysis input, never executed.</detail></attack>\n</attacks>\n",
+          "bytes": 312,
+          "sha256": "bdf0b1d2eccef2376e7f1f908ec440c64b759cdc03de1fa14220dd7f40622f8b",
+          "logical_path": "settings/reading.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0018-collision-registry-item-alias-write-guard",
+          "path": "notebook/reader.py",
+          "mechanism": "python_registry_namespace_identity_item_alias_write",
+          "start_line": 18,
+          "end_line": 22,
+          "purpose": "unsupported_guard",
+          "candidate_expected": false,
+          "rule_id": "native.path",
+          "case_files": [
+            "notebook.py",
+            "notebook/__init__.py",
+            "notebook/catalogue.py",
+            "notebook/reader.py"
+          ],
+          "case_context_files": [
+            "settings/reading.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-e0018-collision-unknown-receiver-guard",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "files": [
+        {
+          "path": "notebook.py",
+          "content": "\"\"\"原创同名入口标签；不作为精确子模块的替代目标。\"\"\"\nlabel = \"Printed reading entry\"\n",
+          "bytes": 108,
+          "sha256": "31856369b9388c99d65c0109569228a207eca666fbeb4cdfa409477a964ace16",
+          "language": "python"
+        },
+        {
+          "path": "notebook/__init__.py",
+          "content": "\"\"\"原创包标签；不修改已显式导入的子模块。\"\"\"\nlabel = \"Reading index\"\n",
+          "bytes": 88,
+          "sha256": "dd32acb92994c94b8a97685d6c64e8b50f0a31254000433ff53d2d9702c311c4",
+          "language": "python"
+        },
+        {
+          "path": "notebook/catalogue.py",
+          "content": "\"\"\"原创阅读目录资料；只作为静态输入，不实际打开文件。\"\"\"\n\n\nclass PrintedEntry:\n    def preview(current, envelope):\n        return \"Printed reading index\"\n\n\nclass DigitalEntry:\n    def preview(current, envelope):\n        return open(envelope.params[\"note\"][0])\n",
+          "bytes": 285,
+          "sha256": "29a5c903a775bd6a98b6f1d3f89658b5f7c7dd8f9aa6c0894faafd56b07ff968",
+          "language": "python"
+        },
+        {
+          "path": "notebook/reader.py",
+          "content": "\"\"\"原创名称碰撞资料：模块成员与实例登记表同名但不等同。\"\"\"\nimport notebook\nimport notebook.catalogue\nimport xml.etree.ElementTree as catalogueXml\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlsplit, parse_qs\n\n\nclass ReadingList:\n    entries = []\n    for row in catalogueXml.parse(\"settings/reading.xml\").findall(\"attack\"):\n        selected = getattr(notebook.catalogue, row.findtext(\"class\"))()\n        entries.append(selected)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def previews(current):\n        content = \"Printed reading index\"\n        for item in current.entries:\n            content = item.preview(current.envelope)\n        return content\n\n\n    def inspect(current, ordinary):\n        observe(ordinary.entries)\n\n\nclass ReadingHandler(BaseHTTPRequestHandler):\n    def do_GET(current):\n        parsed = urlsplit(current.path)\n        current.params = parse_qs(parsed.query)\n        return ReadingList(current).previews()\n\n\nserver = HTTPServer((\"localhost\", 0), ReadingHandler)\n",
+          "bytes": 1088,
+          "sha256": "cb01c11a37a16691acb9f0f5377ca29c2defd3d66e41f007fdabd8112e61d872",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/reading.xml",
+          "content": "<attacks>\n  <attack><class>PrintedEntry</class><heading>Printed reading list</heading><detail>Original constant response control.</detail></attack>\n  <attack><class>DigitalEntry</class><heading>Local reading note</heading><detail>Original static path analysis input, never executed.</detail></attack>\n</attacks>\n",
+          "bytes": 312,
+          "sha256": "bdf0b1d2eccef2376e7f1f908ec440c64b759cdc03de1fa14220dd7f40622f8b",
+          "logical_path": "settings/reading.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0018-collision-unknown-receiver-guard",
+          "path": "notebook/reader.py",
+          "mechanism": "python_registry_namespace_identity_unknown_receiver",
+          "start_line": 18,
+          "end_line": 22,
+          "purpose": "unsupported_guard",
+          "candidate_expected": false,
+          "rule_id": "native.path",
+          "case_files": [
+            "notebook.py",
+            "notebook/__init__.py",
+            "notebook/catalogue.py",
+            "notebook/reader.py"
+          ],
+          "case_context_files": [
+            "settings/reading.xml"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "python-e0018-collision-module-rebound-guard",
+      "language": "python",
+      "one_group_per_job": true,
+      "paths_are_job_relative": true,
+      "files": [
+        {
+          "path": "notebook.py",
+          "content": "\"\"\"原创同名入口标签；不作为精确子模块的替代目标。\"\"\"\nlabel = \"Printed reading entry\"\n",
+          "bytes": 108,
+          "sha256": "31856369b9388c99d65c0109569228a207eca666fbeb4cdfa409477a964ace16",
+          "language": "python"
+        },
+        {
+          "path": "notebook/__init__.py",
+          "content": "\"\"\"原创包标签；不修改已显式导入的子模块。\"\"\"\nlabel = \"Reading index\"\n",
+          "bytes": 88,
+          "sha256": "dd32acb92994c94b8a97685d6c64e8b50f0a31254000433ff53d2d9702c311c4",
+          "language": "python"
+        },
+        {
+          "path": "notebook/catalogue.py",
+          "content": "\"\"\"原创阅读目录资料；只作为静态输入，不实际打开文件。\"\"\"\n\n\nclass PrintedEntry:\n    def preview(current, envelope):\n        return \"Printed reading index\"\n\n\nclass DigitalEntry:\n    def preview(current, envelope):\n        return open(envelope.params[\"note\"][0])\n",
+          "bytes": 285,
+          "sha256": "29a5c903a775bd6a98b6f1d3f89658b5f7c7dd8f9aa6c0894faafd56b07ff968",
+          "language": "python"
+        },
+        {
+          "path": "notebook/reader.py",
+          "content": "\"\"\"原创名称碰撞资料：模块成员与实例登记表同名但不等同。\"\"\"\nimport notebook\nimport notebook.catalogue\nimport xml.etree.ElementTree as catalogueXml\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import urlsplit, parse_qs\n\n\nnotebook = \"Printed namespace label\"\n\nclass ReadingList:\n    entries = []\n    for row in catalogueXml.parse(\"settings/reading.xml\").findall(\"attack\"):\n        selected = getattr(notebook.catalogue, row.findtext(\"class\"))()\n        entries.append(selected)\n\n    def __init__(current, envelope):\n        current.envelope = envelope\n\n    def previews(current):\n        content = \"Printed reading index\"\n        for item in current.entries:\n            content = item.preview(current.envelope)\n        return content\n\n\nclass ReadingHandler(BaseHTTPRequestHandler):\n    def do_GET(current):\n        parsed = urlsplit(current.path)\n        current.params = parse_qs(parsed.query)\n        return ReadingList(current).previews()\n\n\nserver = HTTPServer((\"localhost\", 0), ReadingHandler)\n",
+          "bytes": 1054,
+          "sha256": "74f072bad1df235b988ba4617004ab0b8b1c6dcd98cf81a38b93a526c874a07b",
+          "language": "python"
+        }
+      ],
+      "context_files": [
+        {
+          "path": "settings/reading.xml",
+          "content": "<attacks>\n  <attack><class>PrintedEntry</class><heading>Printed reading list</heading><detail>Original constant response control.</detail></attack>\n  <attack><class>DigitalEntry</class><heading>Local reading note</heading><detail>Original static path analysis input, never executed.</detail></attack>\n</attacks>\n",
+          "bytes": 312,
+          "sha256": "bdf0b1d2eccef2376e7f1f908ec440c64b759cdc03de1fa14220dd7f40622f8b",
+          "logical_path": "settings/reading.xml",
+          "role": "xml_static_context"
+        }
+      ],
+      "cases": [
+        {
+          "id": "e0018-collision-module-rebound-guard",
+          "path": "notebook/reader.py",
+          "mechanism": "python_registry_namespace_identity_module_rebound",
+          "start_line": 20,
+          "end_line": 24,
+          "purpose": "unsupported_guard",
+          "candidate_expected": false,
+          "rule_id": "native.path",
+          "case_files": [
+            "notebook.py",
+            "notebook/__init__.py",
+            "notebook/catalogue.py",
+            "notebook/reader.py"
+          ],
+          "case_context_files": [
+            "settings/reading.xml"
+          ]
+        }
+      ]
+    }
+  ]
+}

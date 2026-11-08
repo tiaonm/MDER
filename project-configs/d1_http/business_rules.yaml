@@ -1,0 +1,4 @@
+schema: business-rules/v1
+phase: D1
+checks: []
+note: D1 only verifies controlled target startup and ownership; no business expectations are declared.

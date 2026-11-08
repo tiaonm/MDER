@@ -1,0 +1,251 @@
+{
+  "D51_A1_A2_capacity_or_missing_issue_gates_changed": false,
+  "E1_approved_or_started": false,
+  "P0_overall_complete": false,
+  "actual_work_root": "C:/Users/hegua/Documents/ChatGPT/测试/",
+  "approval_boundary": "User must explicitly approve exact D58 binding for E1 authoring and file/test-authoring scope. A future approval is recorded in a new E0002 task, not by rewriting this historical binding.",
+  "baseline": "E1-D58/1",
+  "client_date": "2026-11-01",
+  "current_round_execution": {
+    "automatic_chat_or_subagent_or_worktree": 0,
+    "capacity_or_migration_deletion": 0,
+    "dependency_wheel_source_archive_or_image_layer_downloads": 0,
+    "engine_or_test_source_files_written": 0,
+    "installs_or_builds": 0,
+    "new_sources_registered": 0,
+    "platform_DB_API_or_Docker_daemon_calls": 0,
+    "platform_or_target_starts": 0,
+    "project_imports_or_new_checks_or_tests": 0,
+    "project_model_provider_calls": 0,
+    "public_official_metadata_read": true,
+    "user_source_sent_externally": false
+  },
+  "decision_documents": [
+    {
+      "bytes": 9041,
+      "path": "规划/冻结计划/D58_E1_dependencies_v1.json",
+      "sha256": "957096e20d136bf9dce8b1f6dccae38e5992f9d3f7e1278c9ad136a41ae023a2"
+    },
+    {
+      "bytes": 2616,
+      "path": "规划/冻结计划/D58_E1_resources_v1.json",
+      "sha256": "20e5e01783de95b86531de6052cacd777064f1508c368b1182fbbec20b655f0d"
+    },
+    {
+      "bytes": 19223,
+      "path": "规划/冻结计划/D58_E1_development_materials_v1.json",
+      "sha256": "e551083d5fd2fe4ed39bac0470b2107ee366f7fa0989102d0138b3e2e246c979"
+    },
+    {
+      "bytes": 9613,
+      "path": "规划/冻结计划/D58_E1_file_scope_v1.json",
+      "sha256": "3dfd7a532c0bd5ed3a8195d8a44df36620cf543790d6f872b57a302d7b8c5caf"
+    },
+    {
+      "bytes": 27945,
+      "path": "规划/冻结计划/D58_E1_case_plan_v1.json",
+      "sha256": "89ac1c42a3e5cd470037638b66b785f96ac634c01285f395cb04b3dd33653ae3"
+    }
+  ],
+  "dynamic_metadata_at_closeout_not_E_dependencies": [
+    {
+      "bytes": 9983,
+      "path": "DEVELOPMENT.md",
+      "sha256": "476fd34d61ec961b8e2e0aa7b42b1953e2b18de04066f84dcf1e6468ac9afef0"
+    },
+    {
+      "bytes": 94459,
+      "path": "规划/路线.md",
+      "sha256": "a692a998d78d181fd64e8dd0d905bc23166177c515aebba32a29cc661a7c64f8"
+    }
+  ],
+  "fixed_documents": [
+    {
+      "bytes": 19530,
+      "path": "规划/第二版_E1依赖资料与文件范围冻结_v1.md",
+      "sha256": "38f3dc074d1f309d4dd33ef13a2b9f4ba4f67868c1891d7dfa1e09b55c3839be"
+    },
+    {
+      "bytes": 2355,
+      "path": "实施记录/D58_E1前置冻结任务卡.md",
+      "sha256": "b9c709645917d2ffd076f4cc545b5c3270155b6113a0dbabc64cb63e3e2409a3"
+    },
+    {
+      "bytes": 7555,
+      "path": "实施记录/D58_E1准备交付记录_20261101.md",
+      "sha256": "8122dd1ac9be68eb35b215399a0d4849facb3c85ecc0af40f61e4cc5e15bc003"
+    },
+    {
+      "bytes": 5752,
+      "path": "交付文档/D58_E1确认事项与开工说明.md",
+      "sha256": "9c1cde4d2280a0230fbf7b92c41e830d72433bae0c50c9e882a6b334124c0175"
+    }
+  ],
+  "handed_E0_originals": [
+    {
+      "bytes": 17508,
+      "path": "实施记录/引擎窗口/E0001_接手准备.md",
+      "sha256": "1e3afd89e7620d61ee19be0f6c9166851214da7ad0ce455f36242042990f37f5"
+    },
+    {
+      "bytes": 28502,
+      "path": "实施记录/引擎窗口/E0001_接口与依赖提案.md",
+      "sha256": "246542ceea5616af93d849916b6e3c6a19669a320002e49899c7cf159764cf72"
+    }
+  ],
+  "human_effort_person_days": "unknown",
+  "independent_human_review": "not performed",
+  "next": "User confirms E1 authoring-only; E hands actual E0002 code/fixture/boundary hashes back; M separately proposes materialization/engineering scope before any execution.",
+  "next_authoring_scope": {
+    "dedicated_methods_to_author": 80,
+    "development_files_are_read_only_not_production_whitelist": true,
+    "exact_files": 32,
+    "include_test_authoring": true,
+    "new_fixture_bytes_or_actual_engine_hashes_exist": false,
+    "new_runtime_dependency_target": "CPython3.12.16 Linux amd64 + tree-sitter0.25.2 + tree-sitter-javascript0.25.0",
+    "planned_engine_version": "0.1.0-rc1",
+    "private_engine_index_only_no_platform_supervisor": true,
+    "test_execution_or_import_authorization": false
+  },
+  "official_metadata": [
+    {
+      "bytes": 363,
+      "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/approved-binding-tag.json",
+      "sha256": "f25f24eab2af35922c3d54c1d51c8c57501345685be8acce538863da6b776baf"
+    },
+    {
+      "bytes": 5346,
+      "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/approved-fetch-observations.json",
+      "sha256": "650484aa9e0d43289dcded1e81381ef8d866bdc92bcd04e685410333be8f6f19"
+    },
+    {
+      "bytes": 373,
+      "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/approved-grammar-tag.json",
+      "sha256": "432a49aabddaaa223233265ee4979875da59fe90e348411296675fa365265152"
+    },
+    {
+      "bytes": 42519,
+      "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/approved-pypi-binding.json",
+      "sha256": "938f52830cea2fe66256eec0db44889756dfe54c4879c21a6aa9346e63bebac4"
+    },
+    {
+      "bytes": 10835,
+      "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/approved-pypi-grammar.json",
+      "sha256": "2063de8d348380c7e3b8ebe03014af22f90224e945cdfebac0786ca7379047de"
+    },
+    {
+      "bytes": 3652,
+      "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/approved-python-base-tag.json",
+      "sha256": "4055ec0eaaac24954e4913e98c1edb6a5feb53e80da8a1a17400f68d006ed346"
+    },
+    {
+      "bytes": 1088,
+      "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/binding-LICENSE.txt",
+      "sha256": "1af0790543fffac99dd3bd290bf83ca963f4f8029065eb6f35638f4df863ae8e"
+    },
+    {
+      "bytes": 181113,
+      "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/binding-submodule-page.html",
+      "sha256": "f904c54f85103e8f8dbd03f3ecb211fbddb96abe2b115ead80285a3f291e4511"
+    },
+    {
+      "bytes": 13936,
+      "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/cpython-tag-LICENSE.txt",
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+    },
+    {
+      "bytes": 47452,
+      "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/embedded-core-api.h.txt",
+      "sha256": "937c5389713f99318ac7adbdb3a95e9976bbd211e35e37ed5df878f29aa86c30"
+    },
+    {
+      "bytes": 1085,
+      "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/embedded-core-LICENSE.txt",
+      "sha256": "5f9cf9fb6acb1972b35ae29119ce563bb60ec097656bc4b69b9bac2d04c7a147"
+    },
+    {
+      "bytes": 3739,
+      "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/exact-source-observations.json",
+      "sha256": "f0d08b3f9980bee2d6d7d2ef017cae0a0abb42c65964c0a156d539e20f355926"
+    },
+    {
+      "bytes": 2115,
+      "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/fetch-observations.json",
+      "sha256": "5abdcfdb02512db66d90a575f29f7527da48bedd2f1785a38d118ed779e8bde9"
+    },
+    {
+      "bytes": 1080,
+      "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/grammar-fixed-LICENSE.txt",
+      "sha256": "2e0110e07abef7c2548b26ec9d6969775617ca539a0dc8dbeeb14d6452c711d1"
+    },
+    {
+      "bytes": 4096,
+      "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/grammar-fixed-parser-header-prefix.txt",
+      "sha256": "effb17a6b2cdbe1a3aafc81ac4cac62afa0de87bb5b7db84a51cf44cb3376239"
+    },
+    {
+      "bytes": 3842,
+      "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/license-and-source-text-observations.json",
+      "sha256": "ad59e7ae910cae397129b5c9176c4fd271b5f0080eb5eea0d9f0924fbafd1404"
+    },
+    {
+      "bytes": 5684,
+      "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/python-amd64-config.json",
+      "sha256": "37ccb536022bb36c4570856b55ebfa85bf07827e3c2fa3eba37f0dac62eebc05"
+    },
+    {
+      "bytes": 1752,
+      "path": "runtime/d58/e1-preparation-20261101-v1/official-metadata/python-amd64-manifest.json",
+      "sha256": "623674a14ef93d052bb9b0de4dbf5f28eb578a35263838941cc8aa43213c1487"
+    }
+  ],
+  "owner": "M",
+  "platform_source_version_unchanged": "0.25.0rc2",
+  "pre_document_summary": {
+    "bytes": 1410,
+    "path": "runtime/d58/e1-preparation-20261101-v1/pre-document-summary.json",
+    "sha256": "098e726a7c3fe028f59757f83d3e22b6901aa4278547cc110e6c064d8cd921d6"
+  },
+  "preparation_delivered": true,
+  "preparation_scope": {
+    "bytes": 597,
+    "path": "runtime/d58/e1-preparation-20261101-v1/scope.json",
+    "sha256": "04fb6e12b5d71c84b52826ad929eddac8f819e7918104bee4c91cffd5d4851c5"
+  },
+  "preservation": {
+    "bytes": 3733,
+    "path": "runtime/d58/e1-preparation-20261101-v1/preservation.json",
+    "sha256": "b0e558fcfd34ba587dd2900e99fd1b5b3c616ae8add2d36741fb392c93e90e18"
+  },
+  "public_basis": {
+    "D56": {
+      "bytes": 18187,
+      "path": "规划/冻结计划/D56_B1_public_package_binding_v1.json",
+      "sha256": "a322a6b514f1678fb6167dca39d2bc5045314389f706d18b471aef8bcf6aedc7"
+    },
+    "D57": {
+      "bytes": 23804,
+      "path": "规划/冻结计划/D57_B1_public_package_acceptance_binding_v1.json",
+      "sha256": "07bd6b57c9bcba0774aae79092b5b133e381d1d2e71025c8c9700e9fd32e5249"
+    },
+    "D57_engineering_did_pass_in_original_scope": true,
+    "D57_reexecuted_this_round": false,
+    "new_worker_or_E_compatibility_inherited": false
+  },
+  "purpose": "Frozen authoring plan and exact dependency/material provenance; not executable dependency configuration, engine artifact or production release",
+  "schema": "d58-e1-preparation-binding/v1",
+  "self_digest_excluded": true,
+  "unclosed_execution_and_distribution_gates": [
+    "actual wheel bytes hashes/metadata/native/notice closure",
+    "actual loaded interpreter/Tree-sitter/grammar ABI and benign parsing",
+    "public package engineering on new CPython3.12.16",
+    "M supervised worker recipe/code/notice/SBOM and actual final digest after authorized build",
+    "resource/current host readiness, real stop/restart/platform integration",
+    "production admission or redistribution rights; PyGoat source copying/sharing license unresolved"
+  ],
+  "web_primary_source_readings": {
+    "bytes": 1449,
+    "path": "runtime/d58/e1-preparation-20261101-v1/web-source-readings.json",
+    "sha256": "2431260b4c9efbad76429b3bf0db49c1d741f9daa6f38cdf03ba8904ca0a7efb"
+  }
+}

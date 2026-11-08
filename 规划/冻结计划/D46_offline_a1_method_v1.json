@@ -1,0 +1,91 @@
+{
+  "A2_remaining_original_allowance": {
+    "max": 1,
+    "status": "held; no automatic start, report A1 result and request explicit confirmation first"
+  },
+  "D44_binding_sha256": "0e24b4ef23f1c5d603ae5105584a66b080003a33b1f5e271a8f75564dbc443e8",
+  "approved": false,
+  "dependency_manifest": {
+    "bytes": 6792,
+    "path": "tools/security-engines/semgrep-offline-a1/0.1.0-rc1/dependency-manifest.json",
+    "sha256": "31f822add94285c0738a7df77179b1a08fe97f596c7009abd19c431d8c5663e7"
+  },
+  "differences_from_previous_CLI": [
+    "explicitly replaces live registry fetch with actual-byte-pinned local snapshot; not a bit-for-bit CLI rerun",
+    "uses fixed image library schema path plus native core -check_rules directly, without modifying image or monkey-patching modules",
+    "new separate python3 entrypoint/profile; existing semgrep entrypoint inspector is not weakened or reused on altered observations",
+    "fails also on nonempty native results/missing rules/skipped versions; no reliance on success wording or synthetic valid=true"
+  ],
+  "engine_image": "semgrep/semgrep@sha256:cab19964e6c93019934252a9cd591d9b27df1e5b5d1734b26f4069ae51c295f8",
+  "executed": false,
+  "failure_stop": "preserve original outputs, classify dependency/schema/native/runtime/cleanup separately; no third-method switch or retry without new confirmation",
+  "host_owner": {
+    "bytes": 10929,
+    "path": "tools/run_d46_offline_a1.py",
+    "sha256": "f80215cbcec36a39546290035dfc28d02f7bfbf8b5807b48a888025bcba37b39"
+  },
+  "id": "d46-offline-a1/0.1.0-rc1",
+  "inner_driver": {
+    "bytes": 5595,
+    "path": "tools/d46_offline_a1_inner.py",
+    "sha256": "1982542b1c460e051d03d93a5f839856a4eb9f57d32148de5cbbc7c6d9798465"
+  },
+  "input_lock": {
+    "bytes": 2120,
+    "path": "tools/security-engines/semgrep-offline-a1/0.1.0-rc1/input-lock.json",
+    "sha256": "1c69b5a65283899429b536523bb2cd8d79bd179501ba930d7678743606ece956"
+  },
+  "metachecks": {
+    "bytes": 8265,
+    "path": "tools/security-engines/semgrep-offline-a1/0.1.0-rc1/metachecks.yaml",
+    "sha256": "509de485c4289371be7217060390387062a6ce38fc7a3edc7177f6115e658f8c"
+  },
+  "platform_source_version": "0.25.0rc2",
+  "prior_diagnostic_containers": [
+    "aea2317a1f1d46b926bbc278e0c25e6329b2b9e57c5090232e112b6795cf7137",
+    "4e442f15e822fe3724aa35e6af8958c0191ff2be272e184fcbd3bb43aa2d7413",
+    "dd2363337ec601234b1f74b458be21a97b095bfe1c69544efdcb9e8f6837b59a"
+  ],
+  "profile": {
+    "bytes": 1175,
+    "path": "tools/security-engines/semgrep-offline-a1/0.1.0-rc1/container-profile.json",
+    "sha256": "e41002ba58751be7637a1f4739a07247f8e3f7260ec77813b1c184481654d174"
+  },
+  "proposed_budget": {
+    "A0_runs_max": 0,
+    "A1_admission_intents_max": 1,
+    "A1_containers_max": 1,
+    "A2_runs_max": 0,
+    "B_C_D_runs_max": 0,
+    "approved": false,
+    "automatic_retries": 0,
+    "builds_max": 0,
+    "container_attach_timeout_seconds": 300,
+    "engine_network_requests_max": 0,
+    "engineering_suite_reruns_max": 0,
+    "host_evidence_budget_bytes": 201326592,
+    "minimum_free_host_bytes": 536870912,
+    "native_core_check_rules_max": 1,
+    "native_timeout_seconds": 240,
+    "new_rule_or_model_bytes": 0,
+    "platform_start_stop_max": 0,
+    "pulls_max": 0,
+    "target_starts_max": 0
+  },
+  "schema": "d46-offline-a1-method/v1",
+  "status": "frozen_pending_confirmation_unexecuted",
+  "steps": [
+    "check actual binding and every execution reference before Docker",
+    "require 512MiB free disk and no earlier unresolved engine resource",
+    "record append-only one-attempt intent",
+    "copy only fixed driver, lock, six metachecks and three unchanged rule configs to new acceptance directory",
+    "create exact fixed-image isolated container with python3 entrypoint and verify actual native inspection",
+    "force full JSON schema on each local config and combined set, require 3+2+8 distinct rules and missed=0",
+    "force full JSON schema on six local metachecks, missed=0; materialize original raw rules using image ruamel.yaml",
+    "invoke same-image semgrep-core -json -check_rules <local materialized metachecks> /rules/rules.json /rules/sql.json /rules/baseline.json -j 1 exactly once",
+    "capture native stdout/stderr losslessly inside structured envelope, preserve decoded originals and materialized metachecks",
+    "require native exit0, complete JSON, errors=[], results=[], exact inputs/counts and confirmed resource cleanup",
+    "observe original container exit, remove it, query full ID absence and confirm bounded helper responsibility released"
+  ],
+  "success_is_not": "new24 model accuracy, original3 FN resolution, application safety, or old CLI remote snapshot equivalence"
+}

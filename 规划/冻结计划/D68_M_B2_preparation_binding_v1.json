@@ -1,0 +1,276 @@
+{
+  "CR02_CR03_CR04_overall_closed": false,
+  "D66_Adapter32_H8_S2_or_public100_E180": 0,
+  "D66_author_binding_raw_sha256": "49527d8c91d2ce64ddaec98dd34de1dab95cbf090d9b087b2f63ac3dc7487728",
+  "E0004_33_binding": "d7d160b7f0180ee2198f61ef4e4f65fab20365525a0be491e033c5c02d539ab1",
+  "E0004_modified": false,
+  "E2B_E3_permission": false,
+  "E2_36_discovered_or_run": 0,
+  "actual_B2_package_sha256": null,
+  "actual_B2_schema_index_sha256": null,
+  "author_proposal_only": true,
+  "canonicalization": "binding member identities are raw file SHA256; this JSON self excluded; confirm external raw file SHA256, not D60 canonical digest",
+  "cumulative_accounting_deviation_approved": false,
+  "date": "2026-11-01",
+  "effective_author_permission": false,
+  "effective_execution_permission": false,
+  "expected_dynamic_updates": 2,
+  "future_add_only_files": 41,
+  "future_baseline": "B2-D68/1",
+  "future_component": "engine_protocol.semantic/0.1.0-rc1",
+  "future_methods_to_write": 96,
+  "future_protocol": "1.1.0-rc1",
+  "input_refs": [
+    {
+      "bytes": 9579,
+      "path": "规划/冻结计划/D67_E0004_intake_binding_v1.json",
+      "sha256": "4047248b729077b36256207091a816d466957e5f17e084ca546cca345c9eadbb"
+    },
+    {
+      "bytes": 6736,
+      "path": "规划/冻结计划/D66_S2_adapter_binding_v1.json",
+      "sha256": "49527d8c91d2ce64ddaec98dd34de1dab95cbf090d9b087b2f63ac3dc7487728"
+    },
+    {
+      "bytes": 22928,
+      "path": "规划/冻结计划/D62_E2A_authoring_scope_proposal_v1.json",
+      "sha256": "ea0580112eca26e8c27c3efcaa2a450435c7135401068c9d4b605256c12c573f"
+    },
+    {
+      "bytes": 24042,
+      "path": "规划/第二版_E0003_CR裁定与E2分段安排.md",
+      "sha256": "a25197dc2c45d56db173a0d6274f50108796e90c740bf3c82d3fc22b513f79ac"
+    },
+    {
+      "bytes": 6124,
+      "path": "交付文档/引擎窗口/E0004_E2交接.md",
+      "sha256": "f413008923d73787028647c81301e768548d28e8b741f71933b336f525e1a1e4"
+    }
+  ],
+  "known_before": 1265,
+  "known_unchanged": 1263,
+  "member_count": 20,
+  "members": [
+    {
+      "bytes": 10478,
+      "path": "DEVELOPMENT.md",
+      "sha256": "f82b944e3ae72f9d7650875fd3fda24767ec69fb94a291a3a92e49529f5af124"
+    },
+    {
+      "bytes": 246252,
+      "path": "runtime/d68/b2-preparation-20261101-v1/before-identities.json",
+      "sha256": "a24fb35c3b026c3214e39ac5058f2fe621325c89ab3f45e51a87d7e7547fa904"
+    },
+    {
+      "bytes": 10552,
+      "path": "runtime/d68/b2-preparation-20261101-v1/before/DEVELOPMENT.md",
+      "sha256": "f2974de0e2ff4000de16dcab9ebacc0ef00c572ca33a777020c795daa02b33e7"
+    },
+    {
+      "bytes": 114168,
+      "path": "runtime/d68/b2-preparation-20261101-v1/before/规划/路线.md",
+      "sha256": "b3edb8d2042bddc69327144d0a62f0837d2f3b65117e6c56af7ee67cb2522f94"
+    },
+    {
+      "bytes": 282,
+      "path": "runtime/d68/b2-preparation-20261101-v1/inspection-notes.json",
+      "sha256": "535d807ce3ef057cf547601e01828930ec503989a728658b97c148a0a3beacf4"
+    },
+    {
+      "bytes": 549,
+      "path": "runtime/d68/b2-preparation-20261101-v1/preparation-metadata-reading.json",
+      "sha256": "caaf04d49bcf0c66e736d3a31d9e5d829a874c0a9d70e90bc12c8fafa8134b70"
+    },
+    {
+      "bytes": 1130,
+      "path": "runtime/d68/b2-preparation-20261101-v1/preservation-end.json",
+      "sha256": "32f32e6fcb6c55a3b27710d4fd8a6594b6e9c9781d34e60add8936fa5dab0d78"
+    },
+    {
+      "bytes": 4039,
+      "path": "runtime/d68/b2-preparation-20261101-v1/read-source-identities.json",
+      "sha256": "53f4f0c5f231f30b06869fe6da07f5cb24b2a767427ffa56d3110d5b6186e8cb"
+    },
+    {
+      "bytes": 996,
+      "path": "runtime/d68/b2-preparation-20261101-v1/scope.json",
+      "sha256": "df501f823092c86798ee5c53c15f636c5315e2efd0116ecb1c21a93be1bd673c"
+    },
+    {
+      "bytes": 30,
+      "path": "runtime/d68/b2-preparation-20261101-v1/user-request.txt",
+      "sha256": "9a95b643f6a0b61dcbefcc11d0d498afff3779aa60dc78c867d5fbddff59c758"
+    },
+    {
+      "bytes": 3910,
+      "path": "交付文档/D68_M开发准备与确认说明.md",
+      "sha256": "4ce0da13644fca823e12d02138d960acf7aa2170f07d5ac39e8be4f7d4ab36f2"
+    },
+    {
+      "bytes": 2220,
+      "path": "实施记录/D68_B2准备与CR04复核任务卡.md",
+      "sha256": "c3e9db26ea715866764137b07ae74edbe3f3f99749bfd80ebb383463bffce577"
+    },
+    {
+      "bytes": 6854,
+      "path": "实施记录/D68_E0004_CR04源码复核.md",
+      "sha256": "2adba9e4d6ea4b19299beb949438ccfe8823e5b0a5122728b5819dadb30051d9"
+    },
+    {
+      "bytes": 4078,
+      "path": "实施记录/D68_验收记录.md",
+      "sha256": "d52d2de3b04d7f486b0a52c2324029379e207e332a9c37830e7ffe18a63d1833"
+    },
+    {
+      "bytes": 9941,
+      "path": "规划/冻结计划/D68_B2_authoring_scope_v1.json",
+      "sha256": "ee22d1330fa900c00b28fa6c2944b16b1bbb2f49b69dd9ac588a38db32b8ae14"
+    },
+    {
+      "bytes": 29672,
+      "path": "规划/冻结计划/D68_B2_case_plan_v1.json",
+      "sha256": "e4651334d4dffbd4dafe8054ef39b8cd9512120d563d14cbba8b26c04d565605"
+    },
+    {
+      "bytes": 47444,
+      "path": "规划/冻结计划/D68_B2_contract_plan_v1.json",
+      "sha256": "5da9d2b13d77ca67dd46647394a002ceae60142200ee0777a596b0ea8a8d3ace"
+    },
+    {
+      "bytes": 6335,
+      "path": "规划/冻结计划/D68_CR04_source_review_v1.json",
+      "sha256": "2a2f5a933f3ae2686b558df94ad213d56695f1286687ff3efb5912db3b54d732"
+    },
+    {
+      "bytes": 12478,
+      "path": "规划/第二版_B2语义公共包精确契约_v1.md",
+      "sha256": "ecaf83a6a2f57ddace7db0ae65525b38a5c3859f3dc564d54db349998745114b"
+    },
+    {
+      "bytes": 114282,
+      "path": "规划/路线.md",
+      "sha256": "efe7781596ccee4b56f0ccf022a06b2458ebdac03320a7bd0c96247942d60c0f"
+    }
+  ],
+  "next_confirmation": "Only author exact41 add-only files including96 test methods/benign materials and interface-engineering-vs-runtime-integration gate split; no running/building/installing/startstop or modifying E0004/B1/E1/D66. Freeze actual artifacts then separately approve pure engineering acceptance. E source revisions, D66 execution and cumulative accounting exception separate.",
+  "planned_API_declarations": 19,
+  "planned_error_codes": 18,
+  "planned_schema_roots": 40,
+  "purpose": "complete public semantic author plan + M private source review only",
+  "reviewed_source_refs": [
+    {
+      "bytes": 17070,
+      "path": "engine_protocol/artifacts.py",
+      "sha256": "c5ca4b53ad91855daeac2430975fbff9ff0fed6246306ceb0a65aeeeeb98d66f"
+    },
+    {
+      "bytes": 2355,
+      "path": "engine_protocol/bindings.py",
+      "sha256": "6ef0cc4357691dc6b5bfc37de4d3bf296a522019d06bea5c2a5a5d8be24a09e4"
+    },
+    {
+      "bytes": 5399,
+      "path": "engine_protocol/cancellation.py",
+      "sha256": "c756e13c689dff8debe73c9bcdfa9b310081b676e736e6fcda4115a8156ea6a7"
+    },
+    {
+      "bytes": 4864,
+      "path": "engine_protocol/canonical.py",
+      "sha256": "191471b45eb1dd2f5058dce59c4be05465eaf26d6b1bcc25baa24ed06964ba85"
+    },
+    {
+      "bytes": 1199,
+      "path": "engine_protocol/errors.py",
+      "sha256": "1323690520412754d1fbf23aaa2b68bb8fdba74bbd41e460ec80a03705c49237"
+    },
+    {
+      "bytes": 10387,
+      "path": "engine_protocol/events.py",
+      "sha256": "9feb59107569e90996015f0cd37e8cbfb88ac0b3dce2141f098359517da75c4c"
+    },
+    {
+      "bytes": 11080,
+      "path": "engine_protocol/jobs.py",
+      "sha256": "c0edf37b6cc5492a06ec4e876aace0592441c41724783096a2defe5019396e7a"
+    },
+    {
+      "bytes": 8147,
+      "path": "engine_protocol/references.py",
+      "sha256": "3f0f0685bd5ee8b7c30af56f22b0c59a3cd43b84ddf64c6250f1ad80f4c5f246"
+    },
+    {
+      "bytes": 8793,
+      "path": "engine_protocol/schema_registry.py",
+      "sha256": "9ada9bfb974d70c255dde790c0bd441d3acd99bab379b5ce8cbae2a91669fc45"
+    },
+    {
+      "bytes": 15291,
+      "path": "engine_protocol/sources.py",
+      "sha256": "067c9b26791c90753a0a877eb7c743f53cf5e593c8ea11a46975283f005c8f82"
+    },
+    {
+      "bytes": 1394,
+      "path": "engine_protocol/versions.py",
+      "sha256": "407133849252ba803b702073ee7f8143f07aaf93eb404144b9ceba138c993f74"
+    },
+    {
+      "bytes": 4061,
+      "path": "security_engine/semantics/calls.py",
+      "sha256": "7ad2cf9f9274cb4a09ef8e60ae143992dcc3138970d7f2e0861e528ffdec6035"
+    },
+    {
+      "bytes": 8566,
+      "path": "security_engine/semantics/domain.py",
+      "sha256": "a950add54660aacb5b3820a29aee9e60ae46d311f84e3b8ad90aeb980132a69d"
+    },
+    {
+      "bytes": 5507,
+      "path": "security_engine/semantics/ir.py",
+      "sha256": "6c470bd90e9be6f8b74e260115067463982d95db23316601220a5c845b22055a"
+    },
+    {
+      "bytes": 7979,
+      "path": "security_engine/semantics/limits.py",
+      "sha256": "6a039cd8437e18e88efef385652f7ef1d6c75c8883a554167dea233c431a9d32"
+    },
+    {
+      "bytes": 4656,
+      "path": "security_engine/semantics/lowering/common.py",
+      "sha256": "d21a4c725ed187c560e622724d7fa4b029c10733e48a18fb6a9e837e2ed854bb"
+    },
+    {
+      "bytes": 3825,
+      "path": "security_engine/semantics/models.py",
+      "sha256": "0ddfd4c3e7969ba9c1339f89c4c03be04d6c266f071d094cf697e78bedcd2002"
+    },
+    {
+      "bytes": 5113,
+      "path": "security_engine/semantics/solver.py",
+      "sha256": "1d9651fabf20b77c860334fddc88757b53f254dfe8989ab2be6142b372e4b824"
+    },
+    {
+      "bytes": 27320,
+      "path": "security_engine/semantics/summaries.py",
+      "sha256": "544aa5d2833173063e5c1a3b24abb1f1a37cb239b3865ca84e010f4dac58b9df"
+    },
+    {
+      "bytes": 4592,
+      "path": "security_engine/semantics/witness.py",
+      "sha256": "0582afc6af174e3a41941c74c976c46d93b05c78cd0814dc4a820ca9f70a4d44"
+    },
+    {
+      "bytes": 5152,
+      "path": "verification/security_engine_v2/test_semantic_solver.py",
+      "sha256": "5dd732086e1da74078e78150f100d5fbf904215c1f2fa01562d16c6b71c5c5f7"
+    },
+    {
+      "bytes": 24042,
+      "path": "规划/第二版_E0003_CR裁定与E2分段安排.md",
+      "sha256": "a25197dc2c45d56db173a0d6274f50108796e90c740bf3c82d3fc22b513f79ac"
+    }
+  ],
+  "runtime_tests_import_AST_compile_install_build_services_Docker_WSL_models": 0,
+  "schema": "d68-m-b2-preparation-binding/1",
+  "unexpected_protected_changes": 0,
+  "work_root": "C:\\Users\\hegua\\Documents\\ChatGPT\\测试"
+}

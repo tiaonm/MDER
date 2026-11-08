@@ -1,0 +1,87 @@
+{
+  "component": "e2b-acceptance/0.1.0-rc1",
+  "current_execution": false,
+  "neutral_faults_are_not_engine_accuracy_or_native_parsing_grades": true,
+  "scenarios": [
+    {
+      "expect": {
+        "exit_code": 0,
+        "removed": true,
+        "staging_eligible": true
+      },
+      "fault": null,
+      "id": "BM009",
+      "worker": "actual_semantic"
+    },
+    {
+      "barrier": "first actual processing cancellation poll, bounded 5sec",
+      "expect": {
+        "cancel_sent": true,
+        "removed": true,
+        "staging_eligible": false
+      },
+      "fault": "cooperative_cancel",
+      "id": "BM010",
+      "worker": "actual_semantic"
+    },
+    {
+      "expect": {
+        "forced_stop": true,
+        "removed": true,
+        "staging_eligible": false
+      },
+      "fault": "ack_without_exit",
+      "id": "BM011",
+      "worker": "neutral"
+    },
+    {
+      "expect": {
+        "forced_stop": true,
+        "removed": true,
+        "staging_eligible": false
+      },
+      "fault": "native_no_poll",
+      "id": "BM012",
+      "worker": "neutral"
+    },
+    {
+      "expect": {
+        "removed": true,
+        "staging_eligible": false
+      },
+      "fault": "eof_without_exit",
+      "id": "BM013",
+      "worker": "neutral"
+    },
+    {
+      "expect": {
+        "exit_code": 7,
+        "removed": true,
+        "staging_eligible": false
+      },
+      "fault": "nonzero_exit",
+      "id": "BM014",
+      "worker": "neutral"
+    },
+    {
+      "expect": {
+        "removed": true,
+        "staging_eligible": false
+      },
+      "fault": "owned_descendant",
+      "id": "BM015",
+      "worker": "neutral"
+    },
+    {
+      "expect": {
+        "exit_code": 0,
+        "removed": true,
+        "staging_eligible": false
+      },
+      "fault": "bad_artifact",
+      "id": "BM016",
+      "worker": "actual_semantic_then_corrupt_one_collected_member"
+    }
+  ],
+  "schema": "e2b.supervision-cases/1"
+}

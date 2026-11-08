@@ -1,0 +1,253 @@
+--- D146/security_engine/rules/python_dispatch.py
++++ engine_revisions/e0018_python_flow_rc1/security_engine/rules/python_dispatch.py
+@@ -1,10 +1,23 @@
+ """有界配置实例族与实际实参身份；不把未知类或字段拼写补成来源。"""
+ import ast
+ import posixpath
+-from security_engine.semantics.ir import stable_id
++from security_engine import diagnostics as _diagnostics
++from security_engine.semantics.ir import Origin, stable_id
+ 
+ FAMILY = 'python.family.'
+ REGISTRY = 'python.registry.'
++BINDING_GATE_REASONS = {
++    'python_aux_selection': frozenset(('auxiliary_selection_available', 'auxiliary_selection_unavailable')),
++    'python_ir_selection': frozenset(('ir_selection_closed', 'ir_selection_unresolved')),
++    'python_module_identity': frozenset(('module_identity_closed', 'module_identity_unresolved')),
++    'python_constructor_closure': frozenset(('constructor_classes_closed', 'constructor_classes_unresolved')),
++    'python_registry_guard': frozenset(('registry_protocol_unresolved', 'registry_guard_accepted',
++        'registry_return_escape', 'registry_write', 'registry_alias_escape', 'registry_dynamic_mutation',
++        'registry_method_escape', 'registry_argument_escape')),
++    'python_registry_published': frozenset(('registry_published',)),
++    'python_dispatch_convergence': frozenset(('dispatch_converged', 'dispatch_unresolved')),
++    'python_receiver_role': frozenset(('receiver_partitioned', 'receiver_unresolved')),
++}
+ 
+ 
+ class FiniteDispatch:
+@@ -28,6 +41,66 @@
+                         self.calls.append((fn, value))
+             self.nodes[fn.id] = index
+         self._registries()
++
++    def _binding_anchor(self, fn, loop):
++        """只在capture开启且确有XML登记循环时记录真实锚点，不借任意入口的Origin。"""
++        if _diagnostics._ACTIVE.get() is None:
++            return False
++        call = loop.iter
++        if (not isinstance(call, ast.Call) or not isinstance(call.func, ast.Attribute)
++                or call.func.attr != 'findall' or len(call.args) != 1
++                or not self._literal(call.args[0], 'attack')):
++            return False
++        parsed = call.func.value
++        if (not isinstance(parsed, ast.Call) or len(parsed.args) != 1 or not self._literal(parsed.args[0])
++                or not any(isinstance(child, ast.Expr) and isinstance(child.value, ast.Call)
++                           and isinstance(child.value.func, ast.Attribute) and child.value.func.attr == 'append'
++                           for child in loop.body)):
++            return False
++        if not hasattr(self, '_binding_gate_anchor'):
++            self._binding_gate_anchor = (fn, call)
++        path = posixpath.normpath(parsed.args[0].value.replace('\\', '/'))
++        self._binding_gate('python_aux_selection', 'auxiliary_selection_available' if path in self.configs
++                           else 'auxiliary_selection_unavailable', fn, node=call)
++        return True
++
++    def _binding_gate(self, operation, reason, fn=None, *, node=None, origin=None, node_id=None):
++        """默认关闭的静态门诊断；复用既有binding配额，至多24条且不消费分析预算。"""
++        try:
++            if _diagnostics._ACTIVE.get() is None or reason not in BINDING_GATE_REASONS.get(operation, ()):
++                return
++            count = getattr(self, '_binding_gate_count', 0)
++            # 给最终收敛事实留一槽；不增加capture的事件/字节/阶段配额。
++            if count >= 24 or count >= 23 and operation != 'python_dispatch_convergence':
++                return
++            if fn is None:
++                anchor = getattr(self, '_binding_gate_anchor', None)
++                if anchor is None:
++                    return
++                fn, anchored_node = anchor
++                node = node if node is not None else anchored_node
++            key = (operation, reason) if operation == 'python_receiver_role' else (operation, reason, fn.id, id(node))
++            seen = getattr(self, '_binding_gate_seen', set())
++            if key in seen:
++                return
++            if origin is None and node is not None:
++                value = self._ir(fn, node)
++                if value is not None:
++                    origin, node_id = value.origin, value.id
++                elif hasattr(node, 'lineno') and getattr(node, 'end_lineno', None) is not None:
++                    source = self.b.units[fn.path].source
++                    lines = source.data.splitlines(keepends=True)
++                    begin = sum(map(len, lines[:node.lineno - 1])) + node.col_offset
++                    end = sum(map(len, lines[:node.end_lineno - 1])) + node.end_col_offset
++                    origin = Origin('span', fn.path, source.sha256, tuple(source.span(begin, end).items()))
++            seen.add(key)
++            self._binding_gate_seen, self._binding_gate_count = seen, count + 1
++            _diagnostics.emit('binding', origin=origin or fn.origin, function_id=fn.id,
++                              node_id=node_id, operation=operation, reason=reason,
++                              registered=operation == 'python_registry_published', observed=False)
++        except BaseException:
++            # 诊断序列化/observer失效均不得改变静态分析控制流或为其追加重试。
++            return
+ 
+     def _ir(self, fn, node):
+         lines = self.b.units[fn.path].source.data.splitlines(keepends=True)
+@@ -207,10 +280,15 @@
+                 self.b.budget.poll()
+                 if not isinstance(loop, ast.For) or loop.orelse:
+                     continue
++                diagnostic_related = self._binding_anchor(fn, loop) if declarations else False
+                 selection = self._selection(fn, loop)
+                 if selection is None:
++                    if diagnostic_related:
++                        self._binding_gate('python_ir_selection', 'ir_selection_unresolved', fn, node=loop.iter)
+                     continue
++                self._binding_gate('python_ir_selection', 'ir_selection_closed', fn, node=loop.iter)
+                 assigned, constructed, appended, valid = set(), {}, [], True
++                namespace_nodes = set()
+                 for child in loop.body:
+                     if isinstance(child, ast.Assign) and len(child.targets) == 1 and isinstance(child.targets[0], ast.Name):
+                         local = child.targets[0].id
+@@ -233,15 +311,24 @@
+                             continue
+                         path = self._module(fn, dynamic.args[0])
+                         if path is None:
++                            self._binding_gate('python_module_identity', 'module_identity_unresolved', fn, node=dynamic.args[0])
+                             continue
++                        self._binding_gate('python_module_identity', 'module_identity_closed', fn, node=dynamic.args[0])
+                         classes = []
+                         for name in selection.classes:
+                             candidate = self.h.cells.get(self.b.units[path].module_id + '#' + name)
+                             if candidate is None or not self._constructor_closed(candidate):
+                                 valid = False; break
+                             classes.append(candidate)
+-                        if classes:
++                        self._binding_gate('python_constructor_closure',
++                                           'constructor_classes_closed' if classes and valid else 'constructor_classes_unresolved',
++                                           fn, node=dynamic)
++                        if classes and valid:
+                             constructed[local] = tuple(sorted(set(classes)))
++                            # 只有_module已证唯一模块且XML构造全集闭合，才豁免本次
++                            # factory中这个模块表达式的Load节点；同名的其他出现、
++                            # registry读写及未知owner绝不继承该节点身份。
++                            namespace_nodes.update(id(node) for node in ast.walk(dynamic.args[0]))
+                     elif (isinstance(child, ast.Expr) and isinstance(child.value, ast.Call)
+                             and isinstance(child.value.func, ast.Attribute) and isinstance(child.value.func.value, ast.Name)
+                             and child.value.func.attr == 'append' and len(child.value.args) == 1
+@@ -250,17 +337,24 @@
+                     else:
+                         valid = False
+                 if not valid or len(appended) != 1:
++                    self._binding_gate('python_registry_guard', 'registry_protocol_unresolved', fn, node=loop)
+                     continue
+                 field, instance = appended[0]
+                 defs = self.b.definitions.get(cls.identity + '#' + field, ())
+                 if (field not in declarations or declarations[field].lineno >= loop.lineno
+                         or instance not in constructed or len(defs) != 1 or defs[0][0] != 'assign'
+-                        or (identity, '*') in self.h.blocked_fields or (identity, field) in self.h.field_writes
+-                        or not self._registry_safe(cls.syntax, field, loop)):
++                        or (identity, '*') in self.h.blocked_fields or (identity, field) in self.h.field_writes):
++                    self._binding_gate('python_registry_guard', 'registry_protocol_unresolved', fn, node=loop)
+                     continue
++                def rejected(reason, child):
++                    self._binding_gate('python_registry_guard', reason, fn, node=child)
++                if not self._registry_safe(cls.syntax, field, loop, namespace_nodes=namespace_nodes, on_reject=rejected):
++                    continue
++                self._binding_gate('python_registry_guard', 'registry_guard_accepted', fn, node=loop)
+                 token = REGISTRY + stable_id('xml_registry', identity, field, selection.sha256)
+                 self.registries[token] = (self._family(constructed[instance]), selection)
+                 self.registry_fields[(identity, field)] = token
++                self._binding_gate('python_registry_published', 'registry_published', fn, node=loop)
+ 
+     def _constructor_closed(self, identity, seen=frozenset()):
+         """未知外部父类可能改变metaclass/__new__，不能只按子类声明保留构造身份。"""
+@@ -277,7 +371,7 @@
+         return base.kind == 'name' and base.name == 'object' and self.b.resolver.cell(owner.id, 'object').startswith('external#')
+ 
+     @staticmethod
+-    def _registry_safe(node, field, permitted_loop):
++    def _registry_safe(node, field, permitted_loop, *, namespace_nodes=(), on_reject=None):
+         allowed = {id(child) for child in ast.walk(permitted_loop)}
+         declarations = {id(child) for child in node.body if isinstance(child, ast.Assign)
+                         and len(child.targets) == 1 and isinstance(child.targets[0], ast.Name)
+@@ -285,34 +379,43 @@
+         def registry_root(value):
+             while isinstance(value, ast.Subscript):
+                 value = value.value
++            if id(value) in namespace_nodes and isinstance(getattr(value, 'ctx', None), ast.Load):
++                return False
+             return ((isinstance(value, ast.Name) and value.id == field)
+                     or (isinstance(value, ast.Attribute) and value.attr == field))
++
++        def reject(reason, child):
++            if on_reject is not None:
++                on_reject(reason, child)
++            return False
+         for child in ast.walk(node):
+             if isinstance(child, (ast.Return, ast.Yield, ast.YieldFrom)) and child.value is not None:
+                 if any(registry_root(part) for part in ast.walk(child.value)):
+-                    return False
++                    return reject('registry_return_escape', child)
+             if isinstance(child, (ast.Assign, ast.AugAssign, ast.AnnAssign, ast.Delete)):
+                 targets = child.targets if isinstance(child, (ast.Assign, ast.Delete)) else (child.target,)
+                 if id(child) not in declarations and any(registry_root(target) for target in targets):
+-                    return False
++                    return reject('registry_write', child)
+                 value = getattr(child, 'value', None)
+                 if value is not None and any(registry_root(part) for part in ast.walk(value)):
+-                    return False  # 不追踪registry别名逃逸后再反向写入的效果。
++                    return reject('registry_alias_escape', child)  # 不追踪registry别名逃逸后再反向写入的效果。
+             if isinstance(child, ast.Call):
+                 fn = child.func
+                 if ((isinstance(fn, ast.Name) and fn.id in ('setattr', 'delattr'))
+                         or (isinstance(fn, ast.Attribute) and fn.attr in ('setattr', 'delattr'))):
+                     if (len(child.args) < 2 or not isinstance(child.args[1], ast.Constant)
+                             or type(child.args[1].value) is not str or child.args[1].value == field):
+-                        return False
++                        return reject('registry_dynamic_mutation', child)
+                 if isinstance(fn, ast.Attribute):
+-                    if isinstance(fn.value, ast.Attribute) and fn.value.attr == field:
+-                        return False
++                    if registry_root(fn.value):
++                        if id(child) not in allowed or not isinstance(fn.value, ast.Name):
++                            return reject('registry_method_escape', child)
+                     if isinstance(fn.value, ast.Name) and fn.value.id == field and id(child) not in allowed:
+-                        return False
+-                if any((isinstance(arg, ast.Attribute) and arg.attr == field) or
+-                       (isinstance(arg, ast.Name) and arg.id == field) for arg in child.args):
+-                    return False
++                        return reject('registry_method_escape', child)
++                if any(registry_root(part) for arg in (*child.args, *(kw.value for kw in child.keywords))
++                       for part in ast.walk(arg)):
++                    # item/切片作为实参同样可能让登记表或其内容逃逸，不能只核直接Attribute。
++                    return reject('registry_argument_escape', child)
+         return True
+ 
+     def _family(self, classes):
+@@ -501,14 +604,18 @@
+     def _receiver_role(self, callee, caller, target):
+         """按实际方法目标分区隐式receiver；共享继承方法保留对应的全部子类。"""
+         if callee.kind != 'field' or not callee.args:
++            self._binding_gate('python_receiver_role', 'receiver_unresolved', caller, origin=callee.origin, node_id=callee.id)
+             return None
+         name = self.h._field(callee)
+         classes = self._classes(self.h.role(callee.args[0], caller))
+         if name is None or not classes:
++            self._binding_gate('python_receiver_role', 'receiver_unresolved', caller, origin=callee.origin, node_id=callee.id)
+             return None
+         # targets()已经验证完整may族的每个类均有闭合方法；这里只对当前fid
+         # 求交，不能把另一override的实例散播给本方法，也不能任挑一个类。
+         matching = tuple(identity for identity in classes if self._method(identity, name) == target)
++        self._binding_gate('python_receiver_role', 'receiver_partitioned' if matching else 'receiver_unresolved',
++                           caller, origin=callee.origin, node_id=callee.id)
+         return self._family(matching) if matching else None
+ 
+     def bind(self):
+@@ -598,6 +705,7 @@
+                 self.loop_roles.clear(); self.field_roles.clear()
+         finally:
+             self.binding = False
++            self._binding_gate('python_dispatch_convergence', 'dispatch_converged' if self.converged else 'dispatch_unresolved')
+ 
+     def conditions(self, expression, function):
+         if not self.converged:
