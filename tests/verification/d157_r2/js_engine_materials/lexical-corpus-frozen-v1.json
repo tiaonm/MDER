@@ -1,0 +1,124 @@
+{
+  "schema": "E0026-rc2-lexical-author-corpus/1",
+  "origin": "original_benign_lexical_materials_not_independent_evaluation",
+  "frozen_before_author_execution": true,
+  "source_execution": false,
+  "security_confirmation": false,
+  "cases": [
+    {
+      "id": "e26-r2-01-module-factory-captures-express",
+      "path": "desk.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nfunction makeDesk() { return express(); }\nconst app = makeDesk();\napp.get('/notes', function(visitor, reply) {\n  child.exec('display-note ' + visitor.query.caption);\n});\n",
+      "expected": "candidate",
+      "expected_path": "desk.js",
+      "mechanism": "command",
+      "origin": "E0026_rc2_original_benign_lexical_material_not_independent"
+    },
+    {
+      "id": "e26-r2-02-factory-object-field-preserves-returned-app",
+      "path": "desk.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nfunction makeDesk() { return { web: express() }; }\nconst box = makeDesk();\nconst app = box.web;\napp.locals.banner = 'Printed';\napp.get('/notes', function(visitor, reply) {\n  child.exec('display-note ' + visitor.query.caption);\n});\n",
+      "expected": "candidate",
+      "expected_path": "desk.js",
+      "mechanism": "command",
+      "origin": "E0026_rc2_original_benign_lexical_material_not_independent"
+    },
+    {
+      "id": "e26-r2-03-same-name-parameter-is-explicit-known-factory",
+      "path": "desk.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nfunction makeDesk(express) { return express(); }\nconst app = makeDesk(express);\napp.get('/notes', function(visitor, reply) {\n  child.exec('display-note ' + visitor.query.caption);\n});\n",
+      "expected": "candidate",
+      "expected_path": "desk.js",
+      "mechanism": "command",
+      "origin": "E0026_rc2_original_benign_lexical_material_not_independent"
+    },
+    {
+      "id": "e26-r2-04-factory-member-write-before-app-return",
+      "path": "desk.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nfunction makeDesk() { const desk = express(); desk.locals.banner = 'Printed'; return desk; }\nconst app = makeDesk();\napp.get('/notes', function(visitor, reply) {\n  child.exec('display-note ' + visitor.query.caption);\n});\n",
+      "expected": "candidate",
+      "expected_path": "desk.js",
+      "mechanism": "command",
+      "origin": "E0026_rc2_original_benign_lexical_material_not_independent"
+    },
+    {
+      "id": "e26-r2-05-captured-factory-alias-remains-lexical",
+      "path": "desk.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nconst buildDesk = express;\nfunction makeDesk() { return buildDesk(); }\nconst app = makeDesk();\napp.get('/notes', function(visitor, reply) {\n  child.exec('display-note ' + visitor.query.caption);\n});\n",
+      "expected": "candidate",
+      "expected_path": "desk.js",
+      "mechanism": "command",
+      "origin": "E0026_rc2_original_benign_lexical_material_not_independent"
+    },
+    {
+      "id": "e26-r2-06-same-name-local-scalar-does-not-become-factory",
+      "path": "desk.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nfunction makeDesk() { const express = 'Printed'; return express; }\nconst app = makeDesk();\napp.get('/notes', function(visitor, reply) {\n  child.exec('display-note ' + visitor.query.caption);\n});\n",
+      "expected": "gap",
+      "expected_path": "desk.js",
+      "mechanism": "command",
+      "origin": "E0026_rc2_original_benign_lexical_material_not_independent",
+      "gap_marker": "app.get('/notes'"
+    },
+    {
+      "id": "e26-r2-07-same-name-unknown-parameter-does-not-use-outer-factory",
+      "path": "desk.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nfunction makeDesk(express) { return express(); }\nconst app = makeDesk(opaque('Printed'));\napp.get('/notes', function(visitor, reply) {\n  child.exec('display-note ' + visitor.query.caption);\n});\n",
+      "expected": "gap",
+      "expected_path": "desk.js",
+      "mechanism": "command",
+      "origin": "E0026_rc2_original_benign_lexical_material_not_independent",
+      "gap_marker": "app.get('/notes'"
+    },
+    {
+      "id": "e26-r2-08-captured-factory-overwritten-before-call",
+      "path": "desk.js",
+      "source": "let express = require('express');\nconst child = require('child_process');\nfunction makeDesk() { return express(); }\nexpress = replacement;\nconst app = makeDesk();\napp.get('/notes', function(visitor, reply) {\n  child.exec('display-note ' + visitor.query.caption);\n});\n",
+      "expected": "gap",
+      "expected_path": "desk.js",
+      "mechanism": "command",
+      "origin": "E0026_rc2_original_benign_lexical_material_not_independent",
+      "gap_marker": "const app = makeDesk()"
+    },
+    {
+      "id": "e26-r2-09-captured-factory-opaque-escape-before-call",
+      "path": "desk.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nfunction makeDesk() { return express(); }\nopaque(express);\nconst app = makeDesk();\napp.get('/notes', function(visitor, reply) {\n  child.exec('display-note ' + visitor.query.caption);\n});\n",
+      "expected": "gap",
+      "expected_path": "desk.js",
+      "mechanism": "command",
+      "origin": "E0026_rc2_original_benign_lexical_material_not_independent",
+      "gap_marker": "opaque(express)"
+    },
+    {
+      "id": "e26-r2-10-returned-nested-closure-still-unknown",
+      "path": "desk.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nfunction outerDesk() { return function() { return express(); }; }\nconst create = outerDesk();\nconst app = create();\napp.get('/notes', function(visitor, reply) {\n  child.exec('display-note ' + visitor.query.caption);\n});\n",
+      "expected": "gap",
+      "expected_path": "desk.js",
+      "mechanism": "command",
+      "origin": "E0026_rc2_original_benign_lexical_material_not_independent",
+      "gap_marker": "const app = create()"
+    },
+    {
+      "id": "e26-r2-11-factory-instance-escape-does-not-revoke-other-instance",
+      "path": "desk.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nfunction makeDesk() { return express(); }\nconst first = makeDesk();\nconst app = makeDesk();\nfirst.locals.owner = first;\nopaque(first.locals);\napp.get('/notes', function(visitor, reply) {\n  app.locals.caption = visitor.query.caption;\n  child.exec('display-note ' + app.locals.caption);\n});\n",
+      "expected": "candidate",
+      "expected_path": "desk.js",
+      "mechanism": "command",
+      "origin": "E0026_rc2_original_benign_lexical_material_not_independent",
+      "required_gap": true,
+      "gap_marker": "opaque(first.locals)"
+    },
+    {
+      "id": "e26-r2-12-factory-app-current-request-fixed-overwrite-is-normal",
+      "path": "desk.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nfunction makeDesk() { return express(); }\nconst app = makeDesk();\napp.get('/notes', function(visitor, reply) {\n  app.locals.caption = visitor.query.caption;\n  app.locals.caption = 'Printed';\n  child.exec('display-note ' + app.locals.caption);\n});\n",
+      "expected": "no_candidate",
+      "expected_path": "desk.js",
+      "mechanism": "command",
+      "origin": "E0026_rc2_original_benign_lexical_material_not_independent"
+    }
+  ]
+}

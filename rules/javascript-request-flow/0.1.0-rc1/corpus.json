@@ -1,0 +1,320 @@
+{
+  "schema": "experience-rule-corpus/1",
+  "id": "javascript-request-flow-internal/1",
+  "origin": "E0024_original_static_request_flow_expectations_frozen_before_engine_author_run_not_independent",
+  "expectation_basis": "D155-approved-source-identity-and-three-sink-semantics; authored normal/unknown controls; no target execution or external evaluation labels",
+  "source_execution": false,
+  "security_confirmation": false,
+  "cases": [
+    {
+      "origin": "E0024_original_benign_development_material_not_independent",
+      "path": "app.js",
+      "materials": {},
+      "id": "js01-sql-mysql-route",
+      "expected": "candidate",
+      "mechanism": "sql",
+      "source": "const express = require('express');\nconst app = express();\nconst mysql = require('mysql');\nconst store = mysql.createConnection({});\napp.get('/notes', (incoming, response) => {\n  store.query('SELECT title FROM notes WHERE title = ' + incoming.query.title);\n});\n",
+      "expected_path": "app.js"
+    },
+    {
+      "origin": "E0024_original_benign_development_material_not_independent",
+      "path": "app.js",
+      "materials": {},
+      "id": "js02-sql-mysql2-body",
+      "expected": "candidate",
+      "mechanism": "sql",
+      "source": "const express = require('express');\nconst app = express();\nconst mysql = require('mysql2');\nconst store = mysql.createConnection({});\napp.get('/notes', (incoming, response) => {\n  store.query('SELECT title FROM notes WHERE title = ' + incoming.body.title);\n});\n",
+      "expected_path": "app.js"
+    },
+    {
+      "origin": "E0024_original_benign_development_material_not_independent",
+      "path": "app.js",
+      "materials": {},
+      "id": "js03-command-renamed-request",
+      "expected": "candidate",
+      "mechanism": "command",
+      "source": "const express = require('express');\nconst app = express();\nconst child = require('child_process');\napp.get('/notes', (reader, response) => {\n  child.exec('display-note ' + reader.params.title);\n});\n",
+      "expected_path": "app.js"
+    },
+    {
+      "origin": "E0024_original_benign_development_material_not_independent",
+      "path": "app.js",
+      "materials": {},
+      "id": "js04-http-request-address",
+      "expected": "candidate",
+      "mechanism": "outbound",
+      "source": "const express = require('express');\nconst app = express();\nconst web = require('http');\napp.get('/notes', (incoming, response) => {\n  web.get(incoming.query.address);\n});\n",
+      "expected_path": "app.js"
+    },
+    {
+      "origin": "E0024_original_benign_development_material_not_independent",
+      "path": "app.js",
+      "materials": {},
+      "id": "js05-https-request-address",
+      "expected": "candidate",
+      "mechanism": "outbound",
+      "source": "const express = require('express');\nconst app = express();\nconst web = require('https');\napp.get('/notes', (incoming, response) => {\n  web.get(incoming.body.address);\n});\n",
+      "expected_path": "app.js"
+    },
+    {
+      "origin": "E0024_original_benign_development_material_not_independent",
+      "path": "app.js",
+      "materials": {
+        "helper.js": "const child = require('child_process');\nmodule.exports = function show(title) {\n  return child.exec('display-note ' + title);\n};\n"
+      },
+      "id": "js06-cjs-parameter-command",
+      "expected": "candidate",
+      "mechanism": "command",
+      "source": "const express = require('express');\nconst app = express();\nconst show = require('./helper.js');\napp.get('/notes', (incoming, response) => {\n  show(incoming.query.title);\n});\n",
+      "expected_path": "helper.js"
+    },
+    {
+      "origin": "E0024_original_benign_development_material_not_independent",
+      "path": "app.js",
+      "materials": {
+        "helper.js": "module.exports = function text(value) {\n  return value;\n};\n"
+      },
+      "id": "js07-cjs-return-address",
+      "expected": "candidate",
+      "mechanism": "outbound",
+      "source": "const express = require('express');\nconst app = express();\nconst web = require('http');\nconst text = require('./helper.js');\napp.get('/notes', (incoming, response) => {\n  web.get(text(incoming.query.address));\n});\n",
+      "expected_path": "app.js"
+    },
+    {
+      "origin": "E0024_original_benign_development_material_not_independent",
+      "path": "app.js",
+      "materials": {
+        "helper.js": "const query = require('./worker.js');\nmodule.exports = function forward(title) {\n  return query(title);\n};\n",
+        "worker.js": "const mysql = require('mysql');\nconst store = mysql.createConnection({});\nmodule.exports = function query(title) {\n  return store.query('SELECT title FROM notes WHERE title = ' + title);\n};\n"
+      },
+      "id": "js08-cjs-two-boundary-sql",
+      "expected": "candidate",
+      "mechanism": "sql",
+      "source": "const express = require('express');\nconst app = express();\nconst forward = require('./helper.js');\napp.get('/notes', (incoming, response) => {\n  forward(incoming.query.title);\n});\n",
+      "expected_path": "worker.js"
+    },
+    {
+      "origin": "E0024_original_benign_development_material_not_independent",
+      "path": "app.mjs",
+      "materials": {
+        "helper.mjs": "import child from 'child_process';\nexport default function show(title) {\n  return child.exec('display-note ' + title);\n}\n"
+      },
+      "id": "js09-esm-default-command",
+      "expected": "candidate",
+      "mechanism": "command",
+      "source": "import express from 'express';\nconst app = express();\nimport show from './helper.mjs';\napp.get('/notes', (incoming, response) => {\n  show(incoming.query.title);\n});\n",
+      "expected_path": "helper.mjs"
+    },
+    {
+      "origin": "E0024_original_benign_development_material_not_independent",
+      "path": "app.mjs",
+      "materials": {
+        "helper.mjs": "export function text(value) {\n  return value;\n}\n"
+      },
+      "id": "js10-esm-named-return-address",
+      "expected": "candidate",
+      "mechanism": "outbound",
+      "source": "import express from 'express';\nconst app = express();\nimport http from 'http';\nimport { text } from './helper.mjs';\napp.get('/notes', (incoming, response) => {\n  http.get(text(incoming.query.address));\n});\n",
+      "expected_path": "app.mjs"
+    },
+    {
+      "origin": "E0024_original_benign_development_material_not_independent",
+      "path": "app.js",
+      "materials": {},
+      "id": "js11-template-command",
+      "expected": "candidate",
+      "mechanism": "command",
+      "source": "const express = require('express');\nconst app = express();\nconst child = require('child_process');\napp.get('/notes', (incoming, response) => {\n  child.exec(`display-note ${incoming.query.title}`);\n});\n",
+      "expected_path": "app.js"
+    },
+    {
+      "origin": "E0024_original_benign_development_material_not_independent",
+      "path": "app.js",
+      "materials": {},
+      "id": "js12-query-text-still-controlled-with-values",
+      "expected": "candidate",
+      "mechanism": "sql",
+      "source": "const express = require('express');\nconst app = express();\nconst mysql = require('mysql');\nconst store = mysql.createConnection({});\napp.get('/notes', (incoming, response) => {\n  store.query(incoming.query.statement, ['Printed']);\n});\n",
+      "expected_path": "app.js"
+    },
+    {
+      "origin": "E0024_original_benign_development_material_not_independent",
+      "path": "app.js",
+      "materials": {},
+      "id": "js13-normal-fixed-query",
+      "expected": "no_candidate",
+      "source": "const express = require('express');\nconst app = express();\nconst mysql = require('mysql');\nconst store = mysql.createConnection({});\napp.get('/notes', (incoming, response) => {\n  store.query('SELECT title FROM notes');\n});\n",
+      "expected_path": "app.js"
+    },
+    {
+      "origin": "E0024_original_benign_development_material_not_independent",
+      "path": "app.js",
+      "materials": {},
+      "id": "js14-normal-bound-query",
+      "expected": "no_candidate",
+      "source": "const express = require('express');\nconst app = express();\nconst mysql = require('mysql');\nconst store = mysql.createConnection({});\napp.get('/notes', (incoming, response) => {\n  store.query('SELECT title FROM notes WHERE title = ?', [incoming.query.title]);\n});\n",
+      "expected_path": "app.js"
+    },
+    {
+      "origin": "E0024_original_benign_development_material_not_independent",
+      "path": "app.js",
+      "materials": {},
+      "id": "js15-normal-execfile-argument",
+      "expected": "no_candidate",
+      "source": "const express = require('express');\nconst app = express();\nconst child = require('child_process');\napp.get('/notes', (incoming, response) => {\n  child.execFile('display-note', [incoming.query.title]);\n});\n",
+      "expected_path": "app.js"
+    },
+    {
+      "origin": "E0024_original_benign_development_material_not_independent",
+      "path": "app.js",
+      "materials": {},
+      "id": "js16-normal-fixed-address",
+      "expected": "no_candidate",
+      "source": "const express = require('express');\nconst app = express();\nconst web = require('http');\napp.get('/notes', (incoming, response) => {\n  web.get('https://example.invalid/catalogue');\n});\n",
+      "expected_path": "app.js"
+    },
+    {
+      "origin": "E0024_original_benign_development_material_not_independent",
+      "path": "app.js",
+      "materials": {
+        "helper.js": "module.exports = function text(value) {\n  return 'https://example.invalid/catalogue';\n};\n"
+      },
+      "id": "js17-normal-wrapper-fixed-return",
+      "expected": "no_candidate",
+      "source": "const express = require('express');\nconst app = express();\nconst web = require('http');\nconst text = require('./helper.js');\napp.get('/notes', (incoming, response) => {\n  web.get(text(incoming.query.address));\n});\n",
+      "expected_path": "app.js"
+    },
+    {
+      "origin": "E0024_original_benign_development_material_not_independent",
+      "path": "app.js",
+      "materials": {},
+      "id": "js18-normal-local-reassignment",
+      "expected": "no_candidate",
+      "source": "const express = require('express');\nconst app = express();\nconst child = require('child_process');\napp.get('/notes', (incoming, response) => {\n  let title = incoming.query.title;\n  title = 'Printed';\n  child.exec(title);\n});\n",
+      "expected_path": "app.js"
+    },
+    {
+      "origin": "E0024_original_benign_development_material_not_independent",
+      "path": "app.js",
+      "materials": {},
+      "id": "js19-gap-dynamic-require",
+      "expected": "gap",
+      "source": "const express = require('express');\nconst app = express();\nconst show = require(modulePath);\napp.get('/notes', (incoming, response) => {\n  show(incoming.query.title);\n});\n",
+      "expected_path": "app.js"
+    },
+    {
+      "origin": "E0024_original_benign_development_material_not_independent",
+      "path": "app.js",
+      "materials": {},
+      "id": "js20-gap-missing-helper",
+      "expected": "gap",
+      "source": "const express = require('express');\nconst app = express();\nconst show = require('./absent.js');\napp.get('/notes', (incoming, response) => {\n  show(incoming.query.title);\n});\n",
+      "expected_path": "app.js"
+    },
+    {
+      "origin": "E0024_original_benign_development_material_not_independent",
+      "path": "app.js",
+      "materials": {
+        "helper.js": "module.exports = function text(value) { return value; };\nmodule.exports = unknownFactory();\n"
+      },
+      "id": "js21-gap-export-mutation",
+      "expected": "gap",
+      "source": "const express = require('express');\nconst app = express();\nconst child = require('child_process');\nconst text = require('./helper.js');\napp.get('/notes', (incoming, response) => {\n  child.exec(text(incoming.query.title));\n});\n",
+      "expected_path": "app.js"
+    },
+    {
+      "origin": "E0024_original_benign_development_material_not_independent",
+      "path": "app.js",
+      "materials": {
+        "helper.js": "const again = require('./app.js');\nconst child = require('child_process');\nmodule.exports = function show(value) { return child.exec(value); };\n"
+      },
+      "id": "js22-gap-import-cycle",
+      "expected": "gap",
+      "source": "const express = require('express');\nconst app = express();\nconst show = require('./helper.js');\napp.get('/notes', (incoming, response) => {\n  show(incoming.query.title);\n});\n",
+      "expected_path": "app.js"
+    },
+    {
+      "origin": "E0024_original_benign_development_material_not_independent",
+      "path": "app.js",
+      "materials": {},
+      "id": "js23-gap-unknown-query-receiver",
+      "expected": "gap",
+      "source": "const express = require('express');\nconst app = express();\nconst store = unknownFactory();\napp.get('/notes', (incoming, response) => {\n  store.query(incoming.query.title);\n});\n",
+      "expected_path": "app.js"
+    },
+    {
+      "origin": "E0024_original_benign_development_material_not_independent",
+      "path": "app.js",
+      "materials": {},
+      "id": "js24-gap-request-object-escape",
+      "expected": "gap",
+      "source": "const express = require('express');\nconst app = express();\nconst child = require('child_process');\nconst observer = require('note-observer');\napp.get('/notes', (incoming, response) => {\n  observer.change(incoming);\n  child.exec(incoming.query.title);\n});\n",
+      "expected_path": "app.js"
+    },
+    {
+      "origin": "E0024_original_benign_development_material_not_independent",
+      "path": "app.js",
+      "materials": {
+        "express.js": "module.exports = function express() { return unknownFactory(); };\n"
+      },
+      "id": "js25-gap-shadowed-express-import",
+      "expected": "gap",
+      "source": "const express = require('./express.js');\nconst child = require('child_process');\nconst app = express();\napp.get('/notes', (incoming, response) => {\n  child.exec(incoming.query.title);\n});\n",
+      "expected_path": "app.js"
+    },
+    {
+      "origin": "E0024_original_benign_development_material_not_independent",
+      "path": "app.js",
+      "materials": {
+        "helper.js": "module.exports = function text(value) { return value; };\n"
+      },
+      "id": "js26-gap-callee-shadowing",
+      "expected": "gap",
+      "source": "const express = require('express');\nconst app = express();\nconst child = require('child_process');\nconst text = require('./helper.js');\napp.get('/notes', (incoming, response) => {\n  function relay(text) {\n    return child.exec(text(incoming.query.title));\n  }\n  relay(unknownFactory());\n});\n",
+      "expected_path": "app.js"
+    },
+    {
+      "origin": "E0024_original_benign_development_material_not_independent",
+      "path": "app.js",
+      "materials": {
+        "helper.js": "const child = require('child_process');\nmodule.exports = function show(value) { return child.exec(value); };\n"
+      },
+      "id": "js27-gap-spread-argument",
+      "expected": "gap",
+      "source": "const express = require('express');\nconst app = express();\nconst show = require('./helper.js');\napp.get('/notes', (incoming, response) => {\n  show(...incoming.body.values);\n});\n",
+      "expected_path": "app.js"
+    },
+    {
+      "origin": "E0024_original_benign_development_material_not_independent",
+      "path": "app.js",
+      "materials": {
+        "helper.js": "const child = require('child_process');\nmodule.exports = function show(value, enabled = true) {\n  return child.exec(value);\n};\n"
+      },
+      "id": "js28-cjs-finite-default-parameter",
+      "expected": "candidate",
+      "mechanism": "command",
+      "source": "const express = require('express');\nconst app = express();\nconst show = require('./helper.js');\napp.get('/notes', (incoming, response) => {\n  show(incoming.query.title);\n});\n",
+      "expected_path": "helper.js"
+    },
+    {
+      "origin": "E0024_original_benign_development_material_not_independent",
+      "path": "app.js",
+      "materials": {
+        "helper.js": "const child = require('child_process');\nmodule.exports = function show(...values) { return child.exec(...values); };\n"
+      },
+      "id": "js29-gap-rest-forwarding",
+      "expected": "gap",
+      "source": "const express = require('express');\nconst app = express();\nconst show = require('./helper.js');\napp.get('/notes', (incoming, response) => {\n  show(incoming.query.title);\n});\n",
+      "expected_path": "app.js"
+    },
+    {
+      "origin": "E0024_original_benign_development_material_not_independent",
+      "path": "app.js",
+      "materials": {},
+      "id": "js30-gap-parse-error",
+      "expected": "gap",
+      "source": "const express = require('express');\nconst app = express();\napp.get('/notes', (incoming, response) => {\n",
+      "expected_path": "app.js"
+    }
+  ]
+}

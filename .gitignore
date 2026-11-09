@@ -6,6 +6,7 @@
 !/*.md
 !/pyproject.toml
 !/Run-Semantic-Acceptance.cmd
+!/一键启动.cmd
 !/日常开发.code-workspace
 !/src/
 !/apps/
@@ -108,3 +109,10 @@
 !/tests/verification/d4_gpg_audit/fixtures/prior-failure-files/acceptance/rc7/paperless/20261024T093947Z-56fd63a4/pytest-28f094bb-0d90-48ee-a72e-881b70473b71.zip
 
 # 保留src/product_console/static及关联许可；它是当前服务所需的随包资源。
+
+# 自研 JS 解析器逐件核对这两个固定 MIT 制品，不是 node_modules 或运行缓存。
+!/tools/vendor/acorn-8.15.0/acorn-8.15.0.tgz
+!/tools/vendor/acorn-8.15.0/package/dist/
+/tools/vendor/acorn-8.15.0/package/dist/*
+!/tools/vendor/acorn-8.15.0/package/dist/acorn.mjs
+/tools/vendor/acorn-8.15.0/acquisition.json

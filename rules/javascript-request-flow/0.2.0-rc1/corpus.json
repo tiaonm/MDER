@@ -1,0 +1,363 @@
+{
+  "schema": "E0025-js-author-corpus/1",
+  "origin": "original_benign_mechanism_examples_not_real_project_or_independent_evaluation",
+  "frozen_before_author_execution": true,
+  "source_execution": false,
+  "security_confirmation": false,
+  "cases": [
+    {
+      "id": "e25-01-unknown-scalar-before-import",
+      "path": "app.js",
+      "source": "opaque('Printed');\nconst express = require('express');\nconst child = require('child_process');\nlet app = express();\napp.get('/notes', function(reader, response, next) {\n  child.exec('display-note ' + reader.query.title);\n});\n",
+      "expected": "candidate",
+      "expected_path": "app.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent",
+      "required_gap": true
+    },
+    {
+      "id": "e25-02-unknown-scalar-after-import",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nlet app = express();\nopaque(7);\napp.get('/notes', function(reader, response, next) {\n  child.exec('display-note ' + reader.query.title);\n});\n",
+      "expected": "candidate",
+      "expected_path": "app.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent",
+      "required_gap": true
+    },
+    {
+      "id": "e25-03-unknown-library-call-preserves-local-loader",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nlet app = express();\nconst plugin = require('catalogue-plugin');\nplugin('Printed');\napp.get('/notes', function(reader, response, next) {\n  child.exec('display-note ' + reader.query.title);\n});\n",
+      "expected": "candidate",
+      "expected_path": "app.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent",
+      "required_gap": true
+    },
+    {
+      "id": "e25-04-cjs-export-after-unrelated-call",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst app = express();\nconst view = require('./view');\napp.get('/notes', view.show);\n",
+      "expected": "candidate",
+      "expected_path": "view.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent",
+      "required_gap": true,
+      "materials": {
+        "view.js": "opaque('Printed');\nconst child = require('child_process');\nexports.show = function(reader, response) {\n  child.exec('display-note ' + reader.query.title);\n};\n"
+      }
+    },
+    {
+      "id": "e25-05-cjs-default-after-unrelated-call",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst app = express();\nconst view = require('./view');\napp.get('/notes', view);\n",
+      "expected": "candidate",
+      "expected_path": "view.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent",
+      "required_gap": true,
+      "materials": {
+        "view.js": "opaque('Printed');\nconst child = require('child_process');\nmodule.exports = function(reader, response) {\n  child.exec('display-note ' + reader.query.title);\n};\n"
+      }
+    },
+    {
+      "id": "e25-06-unknown-unrelated-receiver",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nlet app = express();\ncatalogue.print('Printed');\napp.get('/notes', function(reader, response, next) {\n  child.exec('display-note ' + reader.query.title);\n});\n",
+      "expected": "candidate",
+      "expected_path": "app.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent",
+      "required_gap": true
+    },
+    {
+      "id": "e25-07-direct-app-escape",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nlet app = express();\nopaque(app);\napp.get('/notes', function(reader, response, next) {\n  child.exec('display-note ' + reader.query.title);\n});\n",
+      "expected": "gap",
+      "expected_path": "app.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent"
+    },
+    {
+      "id": "e25-08-app-alias-escape",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nlet app = express();\nconst saved = app;\nopaque(saved);\napp.get('/notes', function(reader, response, next) {\n  child.exec('display-note ' + reader.query.title);\n});\n",
+      "expected": "gap",
+      "expected_path": "app.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent"
+    },
+    {
+      "id": "e25-09-nested-app-escape",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nlet app = express();\nopaque({holder: {application: app}});\napp.get('/notes', function(reader, response, next) {\n  child.exec('display-note ' + reader.query.title);\n});\n",
+      "expected": "gap",
+      "expected_path": "app.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent"
+    },
+    {
+      "id": "e25-10-array-app-escape",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nlet app = express();\nopaque([app]);\napp.get('/notes', function(reader, response, next) {\n  child.exec('display-note ' + reader.query.title);\n});\n",
+      "expected": "gap",
+      "expected_path": "app.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent"
+    },
+    {
+      "id": "e25-11-direct-exports-escape",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst app = express();\nconst view = require('./view');\napp.get('/notes', view.show);\n",
+      "expected": "gap",
+      "expected_path": "view.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent",
+      "materials": {
+        "view.js": "const child = require('child_process');\nopaque(exports);\nexports.show = function(reader, response) { child.exec(reader.query.title); };\n"
+      }
+    },
+    {
+      "id": "e25-12-exports-alias-escape",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst app = express();\nconst view = require('./view');\napp.get('/notes', view.show);\n",
+      "expected": "gap",
+      "expected_path": "view.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent",
+      "materials": {
+        "view.js": "const child = require('child_process');\nconst saved = exports;\nopaque(saved);\nexports.show = function(reader, response) { child.exec(reader.query.title); };\n"
+      }
+    },
+    {
+      "id": "e25-13-nested-exports-escape",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst app = express();\nconst view = require('./view');\napp.get('/notes', view.show);\n",
+      "expected": "gap",
+      "expected_path": "view.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent",
+      "materials": {
+        "view.js": "const child = require('child_process');\nopaque({holder: exports});\nexports.show = function(reader, response) { child.exec(reader.query.title); };\n"
+      }
+    },
+    {
+      "id": "e25-14-request-direct-escape",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nlet app = express();\napp.get('/notes', function(reader, response, next) {\n  opaque(reader);\n  child.exec('display-note ' + reader.query.title);\n});\n",
+      "expected": "gap",
+      "expected_path": "app.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent"
+    },
+    {
+      "id": "e25-15-saved-query-alias-escape",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nlet app = express();\napp.get('/notes', function(reader, response, next) {\n  const saved = reader.query;\n  opaque(saved);\n  child.exec(saved.title);\n});\n",
+      "expected": "gap",
+      "expected_path": "app.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent"
+    },
+    {
+      "id": "e25-16-nested-request-escape",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nlet app = express();\napp.get('/notes', function(reader, response, next) {\n  opaque({holder: [reader]});\n  child.exec('display-note ' + reader.query.title);\n});\n",
+      "expected": "gap",
+      "expected_path": "app.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent"
+    },
+    {
+      "id": "e25-17-callback-captured-app-write",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nlet app = express();\nopaque(function() { app = replacement; });\napp.get('/notes', function(reader, response, next) {\n  child.exec('display-note ' + reader.query.title);\n});\n",
+      "expected": "gap",
+      "expected_path": "app.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent"
+    },
+    {
+      "id": "e25-18-callback-captured-exports-write",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst app = express();\nconst view = require('./view');\napp.get('/notes', view.show);\n",
+      "expected": "gap",
+      "expected_path": "view.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent",
+      "materials": {
+        "view.js": "const child = require('child_process');\nopaque(function() { exports.show = replacement; });\nexports.show = function(reader, response) { child.exec(reader.query.title); };\n"
+      }
+    },
+    {
+      "id": "e25-19-local-only-callback-preserves-app",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nlet app = express();\nopaque(function() { const note = 'Printed'; return note; });\napp.get('/notes', function(reader, response, next) {\n  child.exec('display-note ' + reader.query.title);\n});\n",
+      "expected": "candidate",
+      "expected_path": "app.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent",
+      "required_gap": true
+    },
+    {
+      "id": "e25-20-shadowed-callback-require",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nlet app = express();\napp.get('/notes', function(reader, response, require) {\n  const library = require('child_process');\n  library.exec(reader.query.title);\n});\n",
+      "expected": "gap",
+      "expected_path": "app.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent"
+    },
+    {
+      "id": "e25-21-explicit-app-reassignment",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nlet app = express();\napp = replacement;\napp.get('/notes', function(reader, response, next) {\n  child.exec('display-note ' + reader.query.title);\n});\n",
+      "expected": "gap",
+      "expected_path": "app.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent"
+    },
+    {
+      "id": "e25-22-explicit-api-member-write",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nlet app = express();\napp.get('/notes', function(reader, response, next) {\n  child.exec = replacement;\n  child.exec('display-note ' + reader.query.title);\n});\n",
+      "expected": "gap",
+      "expected_path": "app.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent"
+    },
+    {
+      "id": "e25-23-settings-and-unknown-middleware",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nlet app = express();\napp.set('title', 'Printed');\napp.use(middleware());\napp.get('/notes', function(reader, response, next) {\n  child.exec('display-note ' + reader.query.title);\n});\n",
+      "expected": "candidate",
+      "expected_path": "app.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent",
+      "required_gap": true
+    },
+    {
+      "id": "e25-24-setting-getter-keeps-app",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nlet app = express();\napp.set('title', 'Printed');\napp.set('title');\napp.get('/notes', function(reader, response, next) {\n  child.exec('display-note ' + reader.query.title);\n});\n",
+      "expected": "candidate",
+      "expected_path": "app.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent"
+    },
+    {
+      "id": "e25-25-enable-disable-configuration",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nlet app = express();\napp.enable('catalogue');\napp.disable('catalogue');\napp.get('/notes', function(reader, response, next) {\n  child.exec('display-note ' + reader.query.title);\n});\n",
+      "expected": "candidate",
+      "expected_path": "app.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent"
+    },
+    {
+      "id": "e25-26-render-engine-registration",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nlet app = express();\napp.engine('tmpl', function(file, options, callback) { return 'Printed'; });\napp.get('/notes', function(reader, response, next) {\n  child.exec('display-note ' + reader.query.title);\n});\n",
+      "expected": "candidate",
+      "expected_path": "app.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent"
+    },
+    {
+      "id": "e25-27-unmodeled-app-method",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nlet app = express();\napp.configure('Printed');\napp.get('/notes', function(reader, response, next) {\n  child.exec('display-note ' + reader.query.title);\n});\n",
+      "expected": "gap",
+      "expected_path": "app.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent"
+    },
+    {
+      "id": "e25-28-setting-value-nested-app-escape",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nlet app = express();\napp.set('catalogue', {holder: app});\napp.get('/notes', function(reader, response, next) {\n  child.exec('display-note ' + reader.query.title);\n});\n",
+      "expected": "gap",
+      "expected_path": "app.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent"
+    },
+    {
+      "id": "e25-29-match-capture-request-text",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nlet app = express();\napp.get('/notes', function(reader, response, next) {\n  const captured = reader.query.title.match(/^note:(.*)$/)[1];\n  child.exec('display-note ' + captured);\n});\n",
+      "expected": "candidate",
+      "expected_path": "app.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent"
+    },
+    {
+      "id": "e25-30-fixed-match-capture-no-input",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nlet app = express();\napp.get('/notes', function(reader, response, next) {\n  const captured = 'note:Printed'.match(/^note:(.*)$/)[1];\n  child.exec('display-note ' + captured);\n});\n",
+      "expected": "no_candidate",
+      "expected_path": "app.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent"
+    },
+    {
+      "id": "e25-31-fixed-nomatch-no-input",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nlet app = express();\napp.get('/notes', function(reader, response, next) {\n  const captured = 'other'.match(/^note:(.*)$/)[1];\n  child.exec('display-note ' + captured);\n});\n",
+      "expected": "no_candidate",
+      "expected_path": "app.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent"
+    },
+    {
+      "id": "e25-32-global-match-unsupported",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nlet app = express();\napp.get('/notes', function(reader, response, next) {\n  const captured = reader.query.title.match(/^note:(.*)$/g)[1];\n  child.exec('display-note ' + captured);\n});\n",
+      "expected": "gap",
+      "expected_path": "app.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent"
+    },
+    {
+      "id": "e25-33-dynamic-pattern-unsupported",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nlet app = express();\napp.get('/notes', function(reader, response, next) {\n  const captured = reader.query.title.match(reader.query.pattern)[1];\n  child.exec('display-note ' + captured);\n});\n",
+      "expected": "gap",
+      "expected_path": "app.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent"
+    },
+    {
+      "id": "e25-34-match-without-capture-not-source",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nlet app = express();\napp.get('/notes', function(reader, response, next) {\n  const captured = reader.query.title.match(/^note$/)[1];\n  child.exec(captured);\n});\n",
+      "expected": "no_candidate",
+      "expected_path": "app.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent"
+    },
+    {
+      "id": "e25-35-match-overwritten-with-fixed",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst child = require('child_process');\nlet app = express();\napp.get('/notes', function(reader, response, next) {\n  let captured = reader.query.title.match(/^note:(.*)$/)[1];\n  captured = 'Printed';\n  child.exec('display-note ' + captured);\n});\n",
+      "expected": "no_candidate",
+      "expected_path": "app.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent"
+    },
+    {
+      "id": "e25-36-capture-then-cross-file-parameter",
+      "path": "app.js",
+      "source": "const express = require('express');\nconst deliver = require('./deliver');\nconst app = express();\napp.get('/notes', function(reader, response) {\n  const captured = reader.query.title.match(/^note:(.*)$/)[1];\n  deliver(captured);\n});\n",
+      "expected": "candidate",
+      "expected_path": "deliver.js",
+      "mechanism": "command",
+      "origin": "E0025_original_benign_author_material_not_independent",
+      "materials": {
+        "deliver.js": "const child = require('child_process');\nmodule.exports = function(title) { child.exec('display-note ' + title); };\n"
+      }
+    }
+  ]
+}
+

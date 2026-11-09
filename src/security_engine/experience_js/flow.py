@@ -1,0 +1,832 @@
+"""D155有限ESTree流分析：真实Express入口身份、三机制、跨文件E参数/返回。
+
+仅消费内存原件及固定解析器AST；不require/import/执行目标JS。未支持语法、
+循环、动态导入、对象逃逸与不透明调用均保原位缺口，不借变量名或项目名猜身份。
+"""
+from copy import deepcopy
+from dataclasses import replace
+from hashlib import sha256
+import json
+import math
+from pathlib import Path
+
+from ..semantics.limits import Budget, Bounds
+from ..semantics.ir import stable_id
+from .bridge import JSBridge, BodyResult, FUNCTIONS, walk
+from .values import Value, UNKNOWN, UNDEFINED, points, unknown, join, decorate, token
+
+RECIPE_ID = 'javascript-request-flow/0.1.0-rc1'
+
+
+class FlowAbrupt(Exception):
+    """只传递已闭合E边界的确定非正常完成；不是目标JavaScript异常对象。"""
+    def __init__(self, value=UNKNOWN):
+        self.value = value
+
+
+def key(node):
+    return str(node['start_byte']) + ':' + str(node['end_byte'])
+
+
+def literal(node):
+    return node.get('value') if type(node) is dict and node.get('type') == 'Literal' else None
+
+
+def safe_text(value):
+    return type(value) is str and not any(0xD800 <= ord(char) <= 0xDFFF for char in value)
+
+
+def property_name(node):
+    value = node.get('property', {})
+    if not node.get('computed') and value.get('type') == 'Identifier':
+        return value['name']
+    if value.get('type') == 'Literal' and type(value.get('value')) in {str, int}:
+        return str(value['value'])
+    return None
+
+
+def bindings(pattern):
+    if not pattern:
+        return set()
+    typ = pattern.get('type')
+    if typ == 'Identifier':
+        return {pattern['name']}
+    if typ == 'AssignmentPattern':
+        return bindings(pattern['left'])
+    if typ == 'RestElement':
+        return bindings(pattern['argument'])
+    if typ == 'ObjectPattern':
+        return set().union(*(bindings(p.get('value', p.get('argument'))) for p in pattern.get('properties', ())))
+    if typ == 'ArrayPattern':
+        return set().union(*(bindings(p) for p in pattern.get('elements', ()) if p))
+    return set()
+
+
+class Project:
+    """一次项目共享预算和真实E引擎；上层facade负责冻结recipe及解析器回执。"""
+    def __init__(self, files, trees, linker, origins, models, budget=None, *, model_sha=None):
+        self.files, self.trees, self.linker, self.origins, self.models = files, trees, linker, origins, models
+        inventory = tuple((path, sha256(raw).hexdigest(), len(raw)) for path, raw in sorted(files.items()))
+        self.budget = budget or Budget(Bounds(wall_ms=5000, files=128, file_bytes=262144,
+            inventory_bytes=4 * 1024 * 1024, parse_work_bytes=4 * 1024 * 1024),
+            initial_inventory=inventory, initial_parse_bytes=sum(len(files[p]) for p in trees))
+        raw_model = (Path(__file__).resolve().parents[3] /
+            'rules/javascript-request-flow/0.1.0-rc1/function-models.json').read_bytes()
+        actual_sha = sha256(raw_model).hexdigest()
+        if json.loads(raw_model) != models or model_sha is not None and model_sha != actual_sha:
+            raise ValueError('js_function_model_binding_changed')
+        self.model_sha = actual_sha
+        self.rows = {path: {'schema': 'experience-source-review/1', 'recipe_id': RECIPE_ID,
+            'path': path, 'source_sha256': sha256(files[path]).hexdigest(), 'candidates': [], 'gaps': [],
+            'coverage_limitations': [], 'e_summary_evidence': [], 'source_execution': False,
+            'security_confirmation': False} for path in trees}
+        self.envs, self.exported, self.prepared, self.preparing = {}, {}, set(), set()
+        self.blocked_modules = set()
+        self.functions, self.parents, self.callbacks = {}, {}, []
+        self.evidence, self.evidence_keys, self.gap_keys, self.candidate_keys = [], set(), set(), set()
+        self.gap_events = 0
+        self.current, self.current_function, self.trace = None, None, ()
+        self.called, self.call_count, self.steps, self.invalid = set(), 0, 0, set()
+        count = 0
+        def collect(path, node, parent=None):
+            nonlocal count
+            if type(node) is not dict:
+                return
+            if 'type' in node:
+                count += 1
+                if count > 200000:
+                    raise ValueError('js_project_AST_limit')
+            if node.get('type') in FUNCTIONS:
+                identity = (path, key(node))
+                self.functions[identity], self.parents[identity] = node, parent
+                parent = identity
+            for name, child in node.items():
+                if name in {'loc', 'range'}:
+                    continue
+                if type(child) is dict:
+                    collect(path, child, parent)
+                elif type(child) is list:
+                    for part in child:
+                        if type(part) is dict:
+                            collect(path, part, parent)
+        for path, tree in trees.items():
+            collect(path, tree)
+        self.budget.graph(nodes=count)
+        self.bridge = JSBridge(origins, self.functions, self.budget)
+
+    def point(self, node, role, path=None):
+        return self.origins.point(path or self.current, node, role)
+
+    def gap(self, reason, node, *, path=None, limitation=False):
+        self.gap_events += 1
+        path = path or self.current
+        row = {**self.point(node, 'gap', path), 'reason': reason, 'review_required': True,
+               'source_execution': False, 'security_confirmation': False}
+        identity = json.dumps(row, sort_keys=True)
+        if identity not in self.gap_keys:
+            self.gap_keys.add(identity)
+            self.rows[path]['coverage_limitations' if limitation else 'gaps'].append(row)
+
+    def record(self, row):
+        identity = json.dumps(row, sort_keys=True)
+        if identity not in self.evidence_keys:
+            if len(self.evidence) >= 4096:
+                raise ValueError('js_cross_file_evidence_limit')
+            self.evidence_keys.add(identity)
+            self.evidence.append(row)
+
+    def _function_value(self, node):
+        identity = (self.current, key(node))
+        if self.parents.get(identity) is not None:
+            self.gap('js_lexical_closure_context_unknown', node)
+            return UNKNOWN
+        return Value('function', identity)
+
+    def _predeclare(self, body, env, parameters=(), *, block_scope=False):
+        """函数级有限词法遮蔽；未知/TDZ不回退成require或模型API。"""
+        declarations, names = [], set()
+        for part in body:
+            statement = part.get('declaration') if part.get('type') == 'ExportNamedDeclaration' else part
+            if not statement:
+                continue
+            if statement.get('type') == 'FunctionDeclaration':
+                name = (statement.get('id') or {}).get('name')
+                if name:
+                    declarations.append((name, statement))
+            elif statement.get('type') == 'VariableDeclaration':
+                for entry in statement.get('declarations', ()):
+                    declared = bindings(entry.get('id'))
+                    names.update(declared - env.keys() if block_scope and statement.get('kind') == 'var' else declared)
+            elif statement.get('type') == 'ImportDeclaration':
+                names.update(s['local']['name'] for s in statement.get('specifiers', ()))
+        if not block_scope:
+            # var在函数/模块内提升，但不越过内层函数；嵌套块不可借同名外层API。
+            for statement in body:
+                for part in walk(statement, descend_functions=False):
+                    if part.get('type') == 'VariableDeclaration' and part.get('kind') == 'var':
+                        names.update(set().union(*(bindings(entry.get('id')) for entry in part.get('declarations', ()))))
+        for name in names - set(parameters):
+            env[name] = UNKNOWN
+        for name, node in declarations:
+            env[name] = self._function_value(node) if sum(n == name for n, _ in declarations) == 1 else UNKNOWN
+
+    def prepare(self, path):
+        self.budget.poll(force=True)
+        if path in self.blocked_modules:
+            return False
+        if path in self.prepared:
+            return True
+        if path in self.preparing or path not in self.trees:
+            return False
+        self.preparing.add(path)
+        previous = self.current, self.current_function, self.trace
+        self.current, self.current_function, self.trace = path, None, ()
+        esm = path.endswith('.mjs') or any(part.get('type', '').startswith(('Import', 'Export'))
+            for part in self.trees[path].get('body', ()))
+        # ESM没有隐式CJS require/module/exports；AST可解析不等于目标运行时授这些能力。
+        env = {} if esm else {'require': Value('api', 'require'), 'module': Value('cjs_module', path),
+                              'exports': Value('cjs_exports', path)}
+        self.exported[path] = {}
+        try:
+            self._predeclare(self.trees[path].get('body', ()), env)
+            self.envs[path] = env
+            states = self._paths(self.trees[path].get('body', ()), env)
+            active = [state for state, control, _, _ in states if control == 'normal']
+            if not active:
+                self.blocked_modules.add(path)
+                self.invalid.add(('module', path))
+                self.envs[path] = self._merge([state for state, _, _, _ in states])
+                self.gap('js_module_has_no_normal_completion', self.trees[path])
+                return False
+            self.envs[path] = self._merge(active)
+            self.prepared.add(path)
+            return True
+        finally:
+            self.preparing.remove(path)
+            self.current, self.current_function, self.trace = previous
+
+    def _import(self, specifier, imported, node):
+        if not safe_text(specifier) or not safe_text(imported):
+            self.gap('js_module_string_surrogate_or_shape_unknown', node)
+            return UNKNOWN
+        result = self.linker.resolve(self.current, specifier)
+        point = self.point(node, 'static_import')
+        target = result.get('path')
+        status = result.get('status')
+        reason = result.get('reason')
+        row = {'kind': 'static_import', 'source_path': self.current,
+            'source_sha256': sha256(self.files[self.current]).hexdigest(), 'module': specifier,
+            'imported_symbol': imported, 'import_line': point['start_line'], 'target_path': target,
+            'target_sha256': sha256(self.files[target]).hexdigest() if target in self.files else None,
+            'status': 'resolved' if status in {'local_static', 'external_model'} else 'unknown',
+            'reason': reason, 'evidence': [point], 'runtime_binding_proven': False}
+        self.record(row)
+        if status == 'external_model':
+            root = specifier[5:] if specifier.startswith('node:') else specifier
+            qualified = root if imported in {'*', 'default'} else root + '.' + imported
+            return Value('api', qualified, trace=(point,))
+        if status != 'local_static' or target not in self.trees:
+            self.gap('js_import_' + str(reason or status or 'unknown'), node)
+            return UNKNOWN
+        if target in self.preparing:
+            self.gap('js_import_cycle', node)
+            return UNKNOWN
+        if not self.prepare(target):
+            if target in self.blocked_modules:
+                # 已交依赖确无正常终态，require/import自身也不能正常返回；不只是UNKNOWN值。
+                self.gap('js_dependency_initialization_abrupt', node)
+                raise FlowAbrupt()
+            self.gap('js_module_initialization_unclosed', node)
+            return UNKNOWN
+        if imported == '*':
+            return Value('module', target, trace=(point,))
+        return self.export_value(target, imported, node, (point,))
+
+    def export_value(self, path, name, node, trace=()):
+        if path in self.blocked_modules:
+            self.gap('js_dependency_initialization_abrupt', node)
+            raise FlowAbrupt()
+        if ('module', path) in self.invalid:
+            self.gap('js_export_after_escape_unknown', node)
+            return UNKNOWN
+        descriptor = self.linker.export(path, name)
+        if descriptor.get('status') != 'static':
+            self.gap('js_export_' + str(descriptor.get('reason') or 'identity_unknown'), node)
+            return UNKNOWN
+        if not self.prepare(path):
+            if path in self.blocked_modules:
+                self.gap('js_dependency_initialization_abrupt', node)
+                raise FlowAbrupt()
+            self.gap('js_module_initialization_unclosed', node)
+            return UNKNOWN
+        value = self.exported[path].get(name, UNKNOWN)
+        if value.kind == 'unknown' and descriptor.get('local'):
+            value = self.envs[path].get(descriptor['local'], UNKNOWN)
+        if value.kind == 'unknown' and descriptor.get('kind') == 'reexport' and descriptor.get('target'):
+            return self.export_value(descriptor['target'], descriptor.get('imported') or name, node, trace)
+        if value.kind == 'unknown':
+            self.gap('js_export_identity_unknown', node)
+        return replace(value, trace=points(trace, value.trace))
+
+    def _member(self, base, name, node):
+        if name is None:
+            self.gap('js_computed_member_unknown', node)
+            return unknown(base)
+        identity = self._identity(base)
+        backing = base.kind == 'container' and type(base.data) is tuple and len(base.data) == 3 and base.data[0] == 'request_field' and (
+            'request', base.data[1]) in self.invalid
+        if identity in self.invalid or backing:
+            self.gap('js_receiver_after_escape_unknown', node)
+            return unknown(base)
+        if base.kind == 'api':
+            return Value('api', base.data + '.' + name, trace=base.trace)
+        if base.kind == 'module':
+            return self.export_value(base.data, name, node, base.trace)
+        if base.kind == 'cjs_module' and name == 'exports':
+            return Value('cjs_exports', base.data)
+        if base.kind == 'cjs_exports':
+            return self.exported.get(base.data, {}).get(name, UNKNOWN)
+        if base.kind == 'request':
+            if name in self.models['source']['fields']:
+                return Value('container', ('request_field', base.data, name),
+                    (self.point(node, 'rule_source'),), base.trace)
+            self.gap('js_request_field_not_supported', node)
+            return unknown(base)
+        if base.kind == 'container':
+            return Value('input', sources=points(base.sources, (self.point(node, 'rule_source'),)), trace=base.trace)
+        if base.kind == 'object':
+            return dict(base.data).get(name, UNDEFINED)
+        if base.kind == 'array' and name.isdigit():
+            return base.data[int(name)] if int(name) < len(base.data) else UNDEFINED
+        if base.kind in {'app', 'connection', 'response'}:
+            return Value('method', (base, name), trace=base.trace)
+        return Value('method', (base, name), sources=base.sources, trace=base.trace)
+
+    def expr(self, node, env, depth=0):
+        self.steps += 1
+        self.budget.poll()
+        if depth > 64 or self.steps > 200000:
+            raise ValueError('js_expression_budget')
+        if not node:
+            return UNDEFINED
+        typ = node.get('type')
+        sub = lambda child: self.expr(child, env, depth + 1)
+        if typ == 'Literal':
+            data = node.get('value')
+            if node.get('unsupported_string_surrogate') or type(data) is str and not safe_text(data):
+                self.gap('js_literal_surrogate_unknown', node)
+                return UNKNOWN
+            if node.get('regex') or type(data) not in {str, bool, int, float, type(None)} or type(data) is float and not math.isfinite(data):
+                self.gap('js_literal_shape_unknown', node)
+                return UNKNOWN
+            return Value('constant', data)
+        if typ == 'Identifier':
+            return env.get(node['name'], UNDEFINED if node['name'] == 'undefined' else UNKNOWN)
+        if typ in FUNCTIONS:
+            return self._function_value(node)
+        if typ == 'MemberExpression':
+            base = sub(node['object'])
+            if node.get('computed'):
+                selected = sub(node['property'])
+                name = str(selected.data) if selected.kind == 'constant' and type(selected.data) in {str, int} else None
+            else:
+                name = property_name(node)
+            return self._member(base, name, node)
+        if typ == 'ObjectExpression':
+            entries = []
+            for prop in node.get('properties', ()):
+                if prop.get('type') != 'Property' or prop.get('kind', 'init') != 'init' or prop.get('method'):
+                    self.gap('js_object_descriptor_or_spread_unknown', prop)
+                    return UNKNOWN
+                name = (prop.get('key') or {}).get('name') if not prop.get('computed') and prop.get('key', {}).get('type') == 'Identifier' else literal(prop.get('key', {}))
+                if type(name) not in {str, int} or type(name) is str and not safe_text(name):
+                    self.gap('js_object_key_unknown', prop)
+                    return UNKNOWN
+                entries.append((str(name), sub(prop.get('value'))))
+            return Value('object', tuple(entries), points(*(v.sources for _, v in entries)))
+        if typ == 'ArrayExpression':
+            values = tuple(sub(child) for child in node.get('elements', ()))
+            return Value('array', values, points(*(value.sources for value in values)))
+        if typ in {'BinaryExpression', 'LogicalExpression'}:
+            left = sub(node['left'])
+            if typ == 'LogicalExpression':
+                operator = node['operator']
+                if operator == '??':
+                    if left.kind == 'constant' and left.data is not None:
+                        return left
+                    if left.kind == 'undefined' or left.kind == 'constant' and left.data is None:
+                        return sub(node['right'])
+                elif left.kind == 'constant':
+                    if operator == '&&' and not left.data or operator == '||' and bool(left.data):
+                        return left
+                    return sub(node['right'])
+                # 右侧未必求值，赋值不能无条件覆盖左侧路径；未知副作用仍按may撤能力。
+                untouched, changed = dict(env), dict(env)
+                try:
+                    right = self.expr(node['right'], changed, depth + 1)
+                except FlowAbrupt:
+                    # 右支确定throw时仍有未取右支的正常左支；不可中断整个未知短路。
+                    return left
+                env.update(self._merge([untouched, changed]))
+                return join(left, right)
+            right = sub(node['right'])
+            if node['operator'] == '+':
+                if left.kind == right.kind == 'constant' and type(left.data) is type(right.data) and type(left.data) in {str, int, float}:
+                    return Value('constant', left.data + right.data)
+                source = points(left.sources, right.sources)
+                if source and all(v.kind in {'constant', 'input'} for v in (left, right)):
+                    return Value('input', sources=source, trace=points(left.trace, right.trace))
+            if left.kind == right.kind == 'constant' and node['operator'] in {'===', '==', '!==', '!='}:
+                def js_type(value):
+                    return 'number' if type(value) in {int, float} else type(value).__name__
+                same_type = js_type(left.data) == js_type(right.data)
+                if node['operator'] in {'==', '!='} and not same_type:
+                    # 不以Python严格相等冒充JS松等强制转换；分支继续保两种可能。
+                    return UNKNOWN
+                same = same_type and left.data == right.data
+                return Value('constant', same if node['operator'] in {'===', '=='} else not same)
+            return unknown(left, right)
+        if typ == 'TemplateLiteral':
+            values = [sub(item) for item in node.get('expressions', ())]
+            quasis = [item.get('value', {}).get('cooked') for item in node.get('quasis', ())]
+            if any(not safe_text(q) for q in quasis) or any(item.get('unsupported_string_surrogate') for item in node.get('quasis', ())):
+                self.gap('js_template_surrogate_unknown', node)
+                return unknown(*values)
+            if all(v.kind == 'constant' and type(v.data) in {str, int, float, bool, type(None)} for v in values) and all(type(q) is str for q in quasis):
+                def text(value):
+                    return 'null' if value is None else 'true' if value is True else 'false' if value is False else str(value)
+                return Value('constant', ''.join(q + (text(values[i].data) if i < len(values) else '') for i, q in enumerate(quasis)))
+            if any(v.sources for v in values) and all(v.kind in {'constant', 'input'} for v in values):
+                return Value('input', sources=points(*(v.sources for v in values)), trace=points(*(v.trace for v in values)))
+            return unknown(*values)
+        if typ == 'ConditionalExpression':
+            test = sub(node['test'])
+            if test.kind == 'constant':
+                return sub(node['consequent'] if test.data else node['alternate'])
+            first, second = dict(env), dict(env)
+            normal = []
+            for expression, local in ((node['consequent'], first), (node['alternate'], second)):
+                try:
+                    normal.append((self.expr(expression, local, depth + 1), local))
+                except FlowAbrupt:
+                    pass
+            if not normal:
+                raise FlowAbrupt()
+            env.update(self._merge([local for _, local in normal]))
+            return normal[0][0] if len(normal) == 1 else join(normal[0][0], normal[1][0])
+        if typ == 'UnaryExpression':
+            value = sub(node['argument'])
+            if node['operator'] == '!' and value.kind == 'constant':
+                return Value('constant', not value.data)
+            return unknown(value)
+        if typ == 'AssignmentExpression':
+            value = sub(node['right'])
+            if node['operator'] != '=':
+                value = unknown(sub(node['left']), value)
+                self.gap('js_compound_assignment_unknown', node)
+            self.assign(node['left'], value, env)
+            return value
+        if typ == 'CallExpression':
+            callee = sub(node['callee'])
+            args = [sub(arg.get('argument') if arg.get('type') == 'SpreadElement' else arg) for arg in node.get('arguments', ())]
+            spread = any(arg.get('type') == 'SpreadElement' for arg in node.get('arguments', ()))
+            return self.call(node, callee, args, env, spread)
+        if typ == 'SequenceExpression':
+            value = UNDEFINED
+            for child in node.get('expressions', ()):
+                value = sub(child)
+            return value
+        self.gap('js_expression_' + str(typ or 'missing') + '_unknown', node)
+        # 未支持表达式不把内部任意call运行一遍伪装成真实执行路径。
+        values = [env.get(part['name'], UNKNOWN) for part in walk(node) if part.get('type') == 'Identifier']
+        self._havoc([*values, *(value for value in env.values() if value.kind in {
+            'api', 'module', 'cjs_module', 'cjs_exports', 'app', 'connection', 'request', 'container', 'object', 'array'})], env, node)
+        return unknown(*values)
+
+    def _identity(self, value):
+        if value.kind in {'cjs_module', 'cjs_exports'}:
+            return 'module', value.data
+        if value.kind in {'api', 'module', 'app', 'connection', 'request', 'container'}:
+            return value.kind, value.data
+        if value.kind in {'object', 'array'}:
+            return value.kind, token(value)
+        return None
+
+    def _havoc(self, values, env, node):
+        for value in values:
+            identity = self._identity(value)
+            if identity is not None:
+                self.invalid.add(identity)
+            if value.kind in {'api', 'module', 'cjs_module', 'cjs_exports', 'app', 'connection', 'request'}:
+                self.invalid.add((value.kind, value.data))
+                for name, alias in list(env.items()):
+                    if alias.kind == value.kind and alias.data == value.data:
+                        env[name] = unknown(alias)
+            elif value.kind in {'object', 'array', 'container'}:
+                for name, alias in list(env.items()):
+                    if alias == value:
+                        env[name] = unknown(alias)
+
+    def call(self, node, callee, args, env, spread):
+        if callee.kind == 'api' and callee.data == 'require':
+            if spread or len(args) != 1 or args[0].kind != 'constant' or type(args[0].data) is not str:
+                self.gap('js_dynamic_require_unknown', node)
+                return unknown(*args)
+            value = self._import(args[0].data, '*', node)
+            if value.kind == 'module':
+                descriptor = self.linker.export(value.data, 'default')
+                if descriptor.get('status') == 'static':
+                    default = self.export_value(value.data, 'default', node, value.trace)
+                    if default.kind != 'unknown':
+                        return default
+            return value
+        if spread:
+            self.gap('js_spread_call_arguments_unknown', node)
+            self._havoc(args, env, node)
+            return unknown(*args)
+        if callee.kind == 'api':
+            name = callee.data
+            if ('api', name.split('.')[0]) in self.invalid:
+                self.gap('js_api_after_escape_unknown', node)
+                return unknown(*args)
+            if name in {'express', 'express.Router'} and not args:
+                return Value('app', stable_id('express-instance', self.current, key(node)), trace=callee.trace)
+            if name in {'mysql.createConnection', 'mysql2.createConnection'}:
+                return Value('connection', (name.split('.')[0], stable_id('mysql-instance', self.current, key(node))), trace=callee.trace)
+            # SQL模型名字不能凭模块成员链铸接收者；必须走下方已证connection.query。
+            if name in self.models['sinks'] and self.models['sinks'][name]['mechanism'] in {'command', 'outbound'}:
+                self.sink(node, name, args, callee.trace)
+                return UNKNOWN
+            if name == 'child_process.execFile':
+                return UNKNOWN
+        if callee.kind == 'method':
+            base, method = callee.data
+            if base.kind in {'app', 'connection', 'request', 'module', 'api'} and (base.kind, base.data) in self.invalid:
+                self.gap('js_receiver_after_argument_effect_unknown', node)
+                return unknown(base, *args)
+            if node.get('callee', {}).get('type') != 'MemberExpression':
+                self.gap('js_method_receiver_lost', node)
+                return unknown(*args, base)
+            if base.kind == 'app' and method in self.models['source']['route_methods']:
+                for value in args[1:]:
+                    if value.kind == 'function':
+                        entry = (value.data, self.point(node, 'express_route'), points(base.trace, value.trace), base.data, node)
+                        if entry not in self.callbacks:
+                            self.callbacks.append(entry)
+                    else:
+                        self.gap('js_route_callback_unknown', node)
+                return base
+            if base.kind == 'connection' and method == 'query':
+                self.sink(node, base.data[0] + '.connection.query', args, base.trace)
+                return UNKNOWN
+            if base.kind == 'response' and method in {'send', 'json', 'end', 'status', 'redirect', 'render'}:
+                return base if method == 'status' else UNKNOWN
+        if callee.kind == 'function':
+            return self.invoke(callee, node, args)
+        self.gap('js_unresolved_callable_or_effect', node)
+        # 不透明调用可能改当前闭包可见的能力/对象；不能沿旧接收者身份继续闭合。
+        visible = [value for value in env.values() if value.kind in {'api', 'module', 'cjs_module', 'cjs_exports', 'app', 'connection', 'request'}]
+        self._havoc([callee, *args, *visible], env, node)
+        return unknown(callee, *args)
+
+    def sink(self, node, model_id, args, trace):
+        specification = self.models['sinks'][model_id]
+        index = specification['argument']
+        if index >= len(args):
+            self.gap('js_sink_argument_missing', node)
+            return
+        value = args[index]
+        if value.kind == 'constant' and type(value.data) is str:
+            return
+        if value.kind != 'input' or not value.sources:
+            self.gap('js_sink_input_origin_or_shape_unknown', node)
+            return
+        point = self.point(node, 'rule_sink')
+        argument = node.get('arguments', ())[index]
+        evidence = points(value.sources, value.trace, self.trace, trace, (self.point(argument, 'sink_argument'),))
+        # 平台反馈最多8源引用；真实链超界不能裁掉关键文件制造假闭合。
+        if len({item['path'] for item in evidence}) > 8:
+            self.gap('js_evidence_source_population', node)
+            return
+        identity = (self.current, point['start_byte'], model_id)
+        if identity in self.candidate_keys:
+            return
+        self.candidate_keys.add(identity)
+        self.rows[self.current]['candidates'].append({**point, 'recipe_id': RECIPE_ID,
+            'model_id': model_id, 'model_sha256': self.model_sha, 'destination': model_id,
+            'mechanism': specification['mechanism'], 'classification': 'candidate_only',
+            'review_required': True, 'source_execution': False, 'security_confirmation': False,
+            'evidence': list(evidence), 'conditions': [
+                '仅获准原件中的静态模块/Express注册及正常完成分支；实际部署、路由可达和库版本未运行验证。',
+                '精确模块/接收者条件下请求数据影响结构性参数；候选不是已确认漏洞，需独立审查。',
+                'SQL绑定参数只与固定query结构对照，execFile仅不属shell文本模型，不宣称其他问题安全。']})
+
+    def assign(self, target, value, env):
+        typ = target.get('type')
+        if typ == 'Identifier':
+            env[target['name']] = value
+            return
+        if typ == 'AssignmentPattern':
+            selected = self.expr(target['right'], env) if value.kind == 'undefined' else value
+            self.assign(target['left'], selected, env)
+            return
+        if typ == 'ObjectPattern':
+            for prop in target.get('properties', ()):
+                if prop.get('type') != 'Property' or prop.get('computed'):
+                    self.gap('js_destructuring_pattern_unknown', prop)
+                    for name in bindings(prop):
+                        env[name] = UNKNOWN
+                    continue
+                name = (prop.get('key') or {}).get('name') or literal(prop.get('key', {}))
+                self.assign(prop['value'], self._member(value, str(name), prop), env)
+            return
+        if typ == 'ArrayPattern':
+            for index, entry in enumerate(target.get('elements', ())):
+                if entry:
+                    selected = value.data[index] if value.kind == 'array' and index < len(value.data) else UNKNOWN
+                    self.assign(entry, selected, env)
+            return
+        if typ == 'MemberExpression':
+            owner = self.expr(target['object'], env)
+            name = property_name(target)
+            if owner.kind == 'cjs_module' and name == 'exports':
+                self.exported[owner.data]['default'] = value
+                if value.kind == 'object':
+                    self.exported[owner.data].update(dict(value.data))
+                return
+            if owner.kind == 'cjs_exports' and name is not None:
+                self.exported[owner.data][name] = value
+                return
+            self.gap('js_member_write_effect_unknown', target)
+            self._havoc([owner], env, target)
+            return
+        self.gap('js_assignment_pattern_unknown', target)
+        for name in bindings(target):
+            env[name] = unknown(value)
+
+    def _merge(self, states):
+        if not states:
+            return {}
+        env = dict(states[0])
+        for other in states[1:]:
+            env = {name: join(env.get(name, UNKNOWN), other.get(name, UNKNOWN)) for name in env.keys() | other.keys()}
+        return env
+
+    def _paths(self, body, env):
+        paths = [(dict(env), 'normal', UNDEFINED, ())]
+        for node in body:
+            next_paths = []
+            for local, control, value, returns in paths:
+                if control != 'normal':
+                    next_paths.append((local, control, value, returns))
+                else:
+                    next_paths.extend(self.statement(node, local))
+            paths = next_paths
+            if len(paths) > 32:
+                self.gap('js_control_path_budget', node)
+                return [(self._merge([state for state, _, _, _ in paths]), 'normal', UNKNOWN, ())]
+        return paths
+
+    def statement(self, node, env):
+        try:
+            return self._statement(node, env)
+        except FlowAbrupt as abrupt:
+            return [(env, 'throw', abrupt.value, ())]
+
+    def _statement(self, node, env):
+        self.budget.poll()
+        typ = node.get('type')
+        if typ == 'BlockStatement':
+            body = node.get('body', ())
+            local = dict(env)
+            lexical = set()
+            for statement in body:
+                if statement.get('type') == 'VariableDeclaration' and statement.get('kind') in {'let', 'const'}:
+                    lexical.update(set().union(*(bindings(entry.get('id')) for entry in statement.get('declarations', ()))))
+                elif statement.get('type') == 'FunctionDeclaration' and statement.get('id'):
+                    lexical.add(statement['id']['name'])
+            self._predeclare(body, local, block_scope=True)
+            result = []
+            for state, control, value, returns in self._paths(body, local):
+                outside = dict(env)
+                outside.update({name: bound for name, bound in state.items() if name not in lexical})
+                result.append((outside, control, value, returns))
+            return result
+        if typ == 'ExpressionStatement':
+            self.expr(node.get('expression'), env)
+        elif typ == 'VariableDeclaration':
+            for entry in node.get('declarations', ()):
+                if node.get('kind') == 'var' and entry.get('init') is None:
+                    continue
+                value = self.expr(entry.get('init'), env)
+                self.assign(entry['id'], value, env)
+        elif typ == 'FunctionDeclaration':
+            if node.get('id'):
+                env[node['id']['name']] = self._function_value(node)
+        elif typ == 'ReturnStatement':
+            return [(env, 'return', self.expr(node.get('argument'), env), (self.point(node, 'local_function_return'),))]
+        elif typ == 'ThrowStatement':
+            value = self.expr(node.get('argument'), env)
+            return [(env, 'throw', value, ())]
+        elif typ == 'IfStatement':
+            test = self.expr(node['test'], env)
+            if test.kind == 'constant':
+                branch = node.get('consequent') if test.data else node.get('alternate')
+                return self.statement(branch, env) if branch else [(env, 'normal', UNDEFINED, ())]
+            first = self.statement(node['consequent'], dict(env))
+            second = self.statement(node['alternate'], dict(env)) if node.get('alternate') else [(dict(env), 'normal', UNDEFINED, ())]
+            return first + second
+        elif typ == 'ImportDeclaration':
+            specifier = literal(node.get('source', {}))
+            if type(specifier) is not str:
+                self.gap('js_dynamic_import_unknown', node)
+            else:
+                for spec in node.get('specifiers', ()):
+                    imported = '*' if spec['type'] == 'ImportNamespaceSpecifier' else 'default' if spec['type'] == 'ImportDefaultSpecifier' else spec['imported'].get('name', spec['imported'].get('value'))
+                    env[spec['local']['name']] = self._import(specifier, imported, node)
+                if not node.get('specifiers'):
+                    self._import(specifier, '*', node)
+        elif typ == 'ExportNamedDeclaration':
+            if node.get('declaration'):
+                self.statement(node['declaration'], env)
+                declaration = node['declaration']
+                names = bindings(declaration.get('id')) if declaration.get('type') == 'FunctionDeclaration' else set().union(*(bindings(d['id']) for d in declaration.get('declarations', ())))
+                for name in names:
+                    self.exported[self.current][name] = env.get(name, UNKNOWN)
+            for spec in node.get('specifiers', ()):
+                local = spec['local'].get('name', spec['local'].get('value'))
+                name = spec['exported'].get('name', spec['exported'].get('value'))
+                self.exported[self.current][name] = self._import(literal(node['source']), local, node) if node.get('source') else env.get(local, UNKNOWN)
+        elif typ == 'ExportDefaultDeclaration':
+            declaration = node['declaration']
+            self.exported[self.current]['default'] = self.expr(declaration, env)
+        elif typ in {'EmptyStatement'}:
+            pass
+        else:
+            self.gap('js_statement_' + str(typ or 'missing') + '_unknown', node)
+            # 未解释控制块可能写成员或逃逸对象；不能只杀Identifier后沿旧API继续。
+            self._havoc([value for value in env.values() if value.kind in {
+                'api', 'module', 'cjs_module', 'cjs_exports', 'app', 'connection', 'request', 'container', 'object', 'array'}], env, node)
+            for part in walk(node, descend_functions=False):
+                if part.get('type') in {'VariableDeclarator', 'AssignmentExpression'}:
+                    for name in bindings(part.get('id') or part.get('left')):
+                        env[name] = UNKNOWN
+        return [(env, 'normal', UNDEFINED, ())]
+
+    def invoke(self, callee, call, args):
+        self.call_count += 1
+        if self.call_count > 256:
+            self.gap('js_function_call_population', call)
+            return unknown(*args)
+        target = callee.data
+        node = self.functions.get(target)
+        if node is None:
+            self.gap('js_function_not_admitted', call)
+            return unknown(*args)
+        self.called.add(target)
+        caller_path, caller_fn, previous_trace = self.current, self.current_function, self.trace
+        call_point = self.point(call, 'local_function_call')
+        labels = ['*' if a.get('type') == 'SpreadElement' else '' for a in call.get('arguments', ())]
+        argument_points = [self.point(a, 'local_function_argument') for a in call.get('arguments', ())]
+        caller_id = self.bridge.functions[caller_fn].id if caller_fn in self.bridge.functions else self.bridge.modules[caller_path]
+        staged = {p: len(row['candidates']) for p, row in self.rows.items()}
+        saved_candidates = set(self.candidate_keys)
+        def body(bound):
+            self.current, self.current_function = target[0], target
+            self.trace = points(previous_trace, callee.trace, (call_point,))
+            env = dict(self.envs.get(target[0], {}))
+            before = self.gap_events
+            block = node.get('body', {})
+            statements = block.get('body', ()) if block.get('type') == 'BlockStatement' else ()
+            self._predeclare(statements, env, bound)
+            env.update(bound)
+            if block.get('type') == 'BlockStatement':
+                states = self._paths(statements, env)
+            else:
+                states = [(env, 'return', self.expr(block, env), (self.point(block, 'local_function_return'),))]
+            normal = [(value, returns) for _, control, value, returns in states if control in {'normal', 'return'}]
+            value = normal[0][0] if normal else UNKNOWN
+            for other, _ in normal[1:]:
+                value = join(value, other)
+            return BodyResult(value, bool(normal), any(control == 'throw' for _, control, _, _ in states),
+                self.gap_events > before, (), points(*(r for _, r in normal)))
+        try:
+            outcome = self.bridge.call(caller_id, target, args, labels, argument_points, call_point, body)
+        finally:
+            self.current, self.current_function, self.trace = caller_path, caller_fn, previous_trace
+        if outcome.gaps:
+            for reason in outcome.gaps:
+                self.gap(reason, call)
+            for path, size in staged.items():
+                del self.rows[path]['candidates'][size:]
+            self.candidate_keys = saved_candidates
+        self.record({'kind': 'local_function_call', 'source_path': caller_path,
+            'source_sha256': sha256(self.files[caller_path]).hexdigest(), 'target_path': target[0],
+            'target_sha256': sha256(self.files[target[0]]).hexdigest(), 'call_line': call_point['start_line'],
+            'status': 'closed' if outcome.summary_ref and not outcome.gaps else 'unknown',
+            'summary_ref': outcome.summary_ref, 'reason': list(outcome.gaps) or None,
+            'evidence': [call_point, *callee.trace, *outcome.evidence]})
+        if not outcome.returns_normally and outcome.summary_ref:
+            self.rows[self.current]['coverage_limitations'].append({
+                **self.point(call, 'definite_abrupt_completion'),
+                'reason': 'js_function_has_no_normal_completion', 'review_required': True,
+                'source_execution': False, 'security_confirmation': False})
+            raise FlowAbrupt(outcome.value)
+        value = outcome.value
+        if value.sources:
+            value = replace(value, sources=points(value.sources,
+                tuple(p for p in outcome.evidence if p['role'] == 'local_function_return')),
+                trace=points(value.trace, previous_trace, callee.trace, (call_point,)))
+        return value
+
+    def run(self):
+        for path, issues in self.linker.issues.items():
+            if path in self.rows:
+                for issue in issues:
+                    self.gap('js_link_' + issue['reason'], issue['node'], path=path)
+        for path in sorted(self.trees):
+            self.prepare(path)
+        seen = set()
+        for target, route, trace, app_identity, route_node in self.callbacks:
+            if (target, route['path'], route['start_byte']) in seen:
+                continue
+            seen.add((target, route['path'], route['start_byte']))
+            self.budget.poll(force=True)
+            if route['path'] in self.blocked_modules or target[0] in self.blocked_modules:
+                self.gap('js_route_module_has_no_normal_completion', route_node, path=route['path'])
+                continue
+            if ('app', app_identity) in self.invalid:
+                self.gap('js_route_after_app_escape_unknown', route_node, path=route['path'])
+                continue
+            node = self.functions[target]
+            self.current, self.current_function, self.trace = target[0], target, points(trace, (route,))
+            if node.get('async') or node.get('generator'):
+                self.gap('js_async_route_callback_unknown', node)
+                continue
+            parameters = node.get('params', ())
+            if len(parameters) > 3 or any(parameter.get('type') != 'Identifier' for parameter in parameters):
+                # 四参/error或rest/default/pattern尚无闭合分派协议，不冒充首参是请求。
+                self.gap('js_route_callback_parameter_shape_unknown', node)
+                continue
+            env = dict(self.envs[target[0]])
+            body = node.get('body', {})
+            self._predeclare(body.get('body', ()) if body.get('type') == 'BlockStatement' else (), env)
+            for index, parameter in enumerate(node.get('params', ())):
+                value = Value('request', (target, route['path'], route['start_byte']), trace=self.trace) if index == 0 else Value('response') if index == 1 else UNKNOWN
+                self.assign(parameter, value, env)
+            if body.get('type') == 'BlockStatement':
+                self._paths(body.get('body', ()), env)
+            else:
+                try:
+                    self.expr(body, env)
+                except FlowAbrupt:
+                    pass
+        for receipt in self.bridge.receipts:
+            self.rows[receipt['path']]['e_summary_evidence'].append(receipt)
+        self.budget.poll(force=True)
+        return {'files': [self.rows[p] for p in sorted(self.rows)], 'cross_file_evidence': self.evidence,
+            'analysis_scope': {'module_count': len(self.trees), 'call_count': self.call_count,
+                'expression_steps': self.steps, 'route_callback_count': len(seen), 'shared_E_engine': True,
+                'project_wall_ms': 5000, 'explanation_depth': self.budget.bounds.explanation_depth,
+                'submitted': True, 'native_acceptance': False},
+            'source_execution': False, 'security_confirmation': False}

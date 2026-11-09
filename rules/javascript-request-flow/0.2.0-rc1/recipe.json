@@ -1,0 +1,33 @@
+{
+  "schema": "experience-rule-recipe/1",
+  "id": "javascript-request-flow",
+  "version": "0.2.0-rc1",
+  "language": "javascript",
+  "analyzer": "bounded-js-request-crossfile/2",
+  "limits": {
+    "file_bytes": 262144,
+    "project_bytes": 4194304,
+    "project_files": 128,
+    "ast_nodes": 200000,
+    "expr_depth": 64,
+    "wall_milliseconds": 5000
+  },
+  "source_models": [
+    "express.route-request-fields"
+  ],
+  "sink_models": [
+    "mysql.connection.query",
+    "mysql2.connection.query",
+    "child_process.exec",
+    "http.get",
+    "https.get"
+  ],
+  "function_models_ref": {
+    "path": "rules/javascript-request-flow/0.2.0-rc1/function-models.json",
+    "sha256": "b50967eb261bb4790ef75e290dff72455b91c72fc5cabd9663ff6d1b90f980e8"
+  },
+  "semantics": "conditional_candidate_only",
+  "source_execution": false,
+  "security_confirmation": false
+}
+

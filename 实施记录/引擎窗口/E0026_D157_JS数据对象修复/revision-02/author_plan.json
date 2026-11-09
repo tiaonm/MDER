@@ -1,0 +1,1090 @@
+{
+  "Docker_commands": 0,
+  "aggregate_test_seconds_limit": 1800,
+  "analysis_wall_ms": 5000,
+  "completed_author_revision_batches": 3,
+  "dependency_refs": [
+    {
+      "bytes": 1938,
+      "path": "rules/javascript-request-flow/0.1.0-rc1/function-models.json",
+      "sha256": "649e0941bff966e1c4edc152f36d13abfea17f9fcdc210097266ec284d2bd995"
+    },
+    {
+      "bytes": 859,
+      "path": "rules/javascript-request-flow/0.1.0-rc1/recipe.json",
+      "sha256": "b2e53baa2d3a81c194fd3f3d03fe64f9cc6e389411601656e039d01b51fec37d"
+    },
+    {
+      "bytes": 3238,
+      "path": "rules/javascript-request-flow/0.2.0-rc1/function-models.json",
+      "sha256": "b50967eb261bb4790ef75e290dff72455b91c72fc5cabd9663ff6d1b90f980e8"
+    },
+    {
+      "bytes": 860,
+      "path": "rules/javascript-request-flow/0.2.0-rc1/recipe.json",
+      "sha256": "e676d9714082b7fc410fc77345a93bb0577042e7f1d5907e055ec25f43c35b71"
+    },
+    {
+      "bytes": 30048,
+      "path": "rules/javascript-request-flow/0.3.0-rc1/corpus.json",
+      "sha256": "5e694a105dbab66dd2ca247b73789db2169ed02ff2f98985c1436db693e410ef"
+    },
+    {
+      "bytes": 4050,
+      "path": "rules/javascript-request-flow/0.3.0-rc1/function-models.json",
+      "sha256": "87febcbcd144e6e813df341c40b9df372026b409a0f9b52b1b95eb2f2fdff69d"
+    },
+    {
+      "bytes": 859,
+      "path": "rules/javascript-request-flow/0.3.0-rc1/recipe.json",
+      "sha256": "c4ddbf1b3235d058fa8aaa58e4c0ac48cd810c6778d5ee22432a81f8e7b89201"
+    },
+    {
+      "bytes": 5200,
+      "path": "rules/javascript-request-flow/0.3.0-rc1/方法与模型说明.md",
+      "sha256": "5153924a10e2b32fd8e085f316c75a3d5a3343ba2f48ca106ac7abc54ca587c6"
+    },
+    {
+      "bytes": 4780,
+      "path": "src/engine_protocol/__init__.py",
+      "sha256": "b713bb29ce3255b8e0f00caedc1243e0a6f1baeeeba24270bd97302d32514159"
+    },
+    {
+      "bytes": 18309,
+      "path": "src/engine_protocol/artifacts.py",
+      "sha256": "8d7fe4687e1b42fc4d62bcc0baef4cd17f58cb6854f926614ef153aadeda666b"
+    },
+    {
+      "bytes": 3362,
+      "path": "src/engine_protocol/bindings.py",
+      "sha256": "dafc3e3da7f1c0095d6716400daf42664224811d117a68ad42ffd377b37f94a8"
+    },
+    {
+      "bytes": 6889,
+      "path": "src/engine_protocol/cancellation.py",
+      "sha256": "4c2ba864b844f7c2733c55efbce58689f2043f25851f4efebf88e823e7b4a1c7"
+    },
+    {
+      "bytes": 6185,
+      "path": "src/engine_protocol/canonical.py",
+      "sha256": "c4eee9cfa4c899b61d6b873d992fb738f14258594f450c77c2321745fd99e928"
+    },
+    {
+      "bytes": 10703,
+      "path": "src/engine_protocol/coverage.py",
+      "sha256": "815e12c24f951e8366742812bf0c5c972b5c783ff649a6c652e93a6b3ec5861e"
+    },
+    {
+      "bytes": 1703,
+      "path": "src/engine_protocol/errors.py",
+      "sha256": "21e08286a7ee7743fd676d25fa66da671cdf3e9a2f210b2b551f7a55300a6ddb"
+    },
+    {
+      "bytes": 11456,
+      "path": "src/engine_protocol/events.py",
+      "sha256": "48166e054b1adbce8497fb3c89c33de321d7e2beb3354d755fc6a762c92e1d39"
+    },
+    {
+      "bytes": 13002,
+      "path": "src/engine_protocol/facts.py",
+      "sha256": "9faf2517e78123b0da3569c9d727e66ee3c835a45b2d28d501b51bc4e1061c41"
+    },
+    {
+      "bytes": 11800,
+      "path": "src/engine_protocol/jobs.py",
+      "sha256": "a46a37c8bbfa30f1f3ee3c4b773bfc90dbd5f987adcb82b149fe1cba4142a79d"
+    },
+    {
+      "bytes": 10183,
+      "path": "src/engine_protocol/references.py",
+      "sha256": "9153cdf61abc01e85dac28c658d485b4081aa2901d0209b72a33270c07b4c1b4"
+    },
+    {
+      "bytes": 9690,
+      "path": "src/engine_protocol/schema_registry.py",
+      "sha256": "19f09533b4311264d92050cb50398a0a1f5cb55c4f5750b9420c7123889a7e68"
+    },
+    {
+      "bytes": 54207,
+      "path": "src/engine_protocol/schemas/definitions.json",
+      "sha256": "1ec274ab96657350faab86e93b00df249c7156c4a63d5d8ae1567066401b33bc"
+    },
+    {
+      "bytes": 5504,
+      "path": "src/engine_protocol/schemas/index.json",
+      "sha256": "9abb3c14de4101580f53eb106338a17251c769402e9f87c4c6725b7ebef9b157"
+    },
+    {
+      "bytes": 16808,
+      "path": "src/engine_protocol/sources.py",
+      "sha256": "95c0208a5876441116fe29f88d9d7874d5cb45362560dcd8adec5e623d513be6"
+    },
+    {
+      "bytes": 1903,
+      "path": "src/engine_protocol/versions.py",
+      "sha256": "0ee7ffa62608258625534fc41dd500a2581cf277bbbd1f525498095f98274243"
+    },
+    {
+      "bytes": 24318,
+      "path": "src/product_console/security/ai/e_summary_bridge.py",
+      "sha256": "7210704eb52bfe13ef0ef902d98a780c2c947a3e0359986513ccbfaff4d9f6e5"
+    },
+    {
+      "bytes": 12475,
+      "path": "src/product_console/security/ai/javascript_flow_engine.py",
+      "sha256": "7969b4f7327e6efe07c383eec0186920024a8e58fa8bf5d7487dd4f95a296304"
+    },
+    {
+      "bytes": 16865,
+      "path": "src/product_console/security/ai/javascript_flow_engine_v2.py",
+      "sha256": "e7b3a5b05736503bc53491fdb05c12fa28eca7b32fcb0ec4c5f2cb7ecf4e8710"
+    },
+    {
+      "bytes": 17461,
+      "path": "src/product_console/security/ai/javascript_flow_engine_v3.py",
+      "sha256": "2e5d74d79f98aa734ee2cafcb3de120cb3c4b786ebedbe5111529fdaed9714c4"
+    },
+    {
+      "bytes": 305,
+      "path": "src/security_engine/__init__.py",
+      "sha256": "e3a09ff9360ca151b7ea98a354e70d7224c0f77c9ec4dab62d7ac09840328861"
+    },
+    {
+      "bytes": 137,
+      "path": "src/security_engine/experience_js/__init__.py",
+      "sha256": "dcbc9a4ad8293257977e465fe5a0b6baef7ac52506d08039547f852abd0e7823"
+    },
+    {
+      "bytes": 13191,
+      "path": "src/security_engine/experience_js/bridge.py",
+      "sha256": "15d55fd0c3b48f9dfc992b1d04fce0041836001f1707450157cf25fda360971d"
+    },
+    {
+      "bytes": 45900,
+      "path": "src/security_engine/experience_js/flow.py",
+      "sha256": "deec433f86b6505a9d53895a86c7fcf38f1b8749bfd96d80801d52f52058b1b1"
+    },
+    {
+      "bytes": 22225,
+      "path": "src/security_engine/experience_js/linker.py",
+      "sha256": "9ef5dd8383fde0633e973588cb156a05909961654783d118623ac346bb156e21"
+    },
+    {
+      "bytes": 3772,
+      "path": "src/security_engine/experience_js/origins.py",
+      "sha256": "39248e32ff4cd6a28c43ac3a17bbc2391e5f745abb30311745dc1dcdb2a1b4a0"
+    },
+    {
+      "bytes": 4725,
+      "path": "src/security_engine/experience_js/parse.mjs",
+      "sha256": "f7c556ac2304bbf999af27b34797dfd494b5e79c55dabfae3186a0a62e59ff47"
+    },
+    {
+      "bytes": 15708,
+      "path": "src/security_engine/experience_js/parser.py",
+      "sha256": "a0f9c3c77baff43fbde2bc888120430d7d8568d9459b0c53a9aa35a3129ea1ba"
+    },
+    {
+      "bytes": 2680,
+      "path": "src/security_engine/experience_js/values.py",
+      "sha256": "52b6935a999a6a28c138ed70aadca832dd729f737382a416637d347c9be16fcd"
+    },
+    {
+      "bytes": 148,
+      "path": "src/security_engine/experience_js_v2/__init__.py",
+      "sha256": "66f16916172a26e0de23c0993452af99a40a75fa713cb748969b2fac9a8ba8e2"
+    },
+    {
+      "bytes": 5524,
+      "path": "src/security_engine/experience_js_v2/coverage.py",
+      "sha256": "656d885ded7e64dd7e884fcd34cea3765bcff05b947165b5747a223e54f6f6bb"
+    },
+    {
+      "bytes": 7088,
+      "path": "src/security_engine/experience_js_v2/effects.py",
+      "sha256": "3b1d883dd4d6f63bcb0b7d24dcad6224d33d457c056cea2985d69bea561f23ad"
+    },
+    {
+      "bytes": 56542,
+      "path": "src/security_engine/experience_js_v2/flow.py",
+      "sha256": "63a1371fcea161f9bdaa0be94c7b6cfb3c5859014eb2b273bf1b7edaf9e2bffd"
+    },
+    {
+      "bytes": 10999,
+      "path": "src/security_engine/experience_js_v2/string_models.py",
+      "sha256": "829bfd012f5b322c122ae8a44f85daeca3b1bd09c9d6ea051d89a27a1807519e"
+    },
+    {
+      "bytes": 144,
+      "path": "src/security_engine/experience_js_v3/__init__.py",
+      "sha256": "456e5c89530d16958e8fde9f623d554f5e8c594d91d5a30071cc64e7ce8ddb51"
+    },
+    {
+      "bytes": 14871,
+      "path": "src/security_engine/experience_js_v3/bridge.py",
+      "sha256": "19b6c6423ef8d3d3aaf43859be71f4b52db2a8d594ad1dfdb3dba735ae0b2815"
+    },
+    {
+      "bytes": 71808,
+      "path": "src/security_engine/experience_js_v3/flow.py",
+      "sha256": "1d85eb8f5096a8291a8433185442430cf97437a8bb5e377a7c861e42188862b0"
+    },
+    {
+      "bytes": 17155,
+      "path": "src/security_engine/experience_js_v3/heap.py",
+      "sha256": "9f8a974b6200a9ea5aa5741a0ce5cbb1712e59321449fb80c93f4dbe6c703b74"
+    },
+    {
+      "bytes": 11336,
+      "path": "src/security_engine/experience_js_v3/string_models.py",
+      "sha256": "92c267c383051b65cb718970472e1b4b12501bc73b7475d4c23dcce2fa297443"
+    },
+    {
+      "bytes": 104,
+      "path": "src/security_engine/experience_js_v3_r2/__init__.py",
+      "sha256": "6d98c395ec0165f368f40061aa0211a90c93dc414ab32db1042ed1c4e5ebc6fe"
+    },
+    {
+      "bytes": 8914,
+      "path": "src/security_engine/experience_js_v3_r2/flow.py",
+      "sha256": "e8f80698d8ab5e2976af1b5fc49c0ec0ba6dcd3ea4c2109242553f77d21cdc1f"
+    },
+    {
+      "bytes": 7397,
+      "path": "src/security_engine/limits.py",
+      "sha256": "1d3d7d7d08ce903d6f6be8af133aa1c0f9a8b1d59db45fae408d0ebbe5a02f60"
+    },
+    {
+      "bytes": 341,
+      "path": "src/security_engine/semantics/__init__.py",
+      "sha256": "5ce73e352758a1b007d45460a735e2e08525d2e275f66c32316aa43b62317951"
+    },
+    {
+      "bytes": 12898,
+      "path": "src/security_engine/semantics/bindings.py",
+      "sha256": "68a216a822db3b8eb89cd16a2ae5eddd643a736f251645b6f3e13fa34236d2b8"
+    },
+    {
+      "bytes": 5080,
+      "path": "src/security_engine/semantics/calls.py",
+      "sha256": "eb9a42e363dec7605992491a28e7f103efd76f413cc4c10dc52fa78ff8e25853"
+    },
+    {
+      "bytes": 14475,
+      "path": "src/security_engine/semantics/cfg.py",
+      "sha256": "b65c35d429d1497ff0be6e92a0e47f01d31543933448a43a827e8ac7f0abc3fe"
+    },
+    {
+      "bytes": 9428,
+      "path": "src/security_engine/semantics/domain.py",
+      "sha256": "b8be5c0523eeb0422d253d100be86f3adedc7e37fda81ea2f512f6f51e953ba3"
+    },
+    {
+      "bytes": 6202,
+      "path": "src/security_engine/semantics/ir.py",
+      "sha256": "4ecfc2e7cdd5a26f647172c65ab7d6c073446af5833d8c559cdc72919419aa63"
+    },
+    {
+      "bytes": 8913,
+      "path": "src/security_engine/semantics/limits.py",
+      "sha256": "9f80d106c130222b2eb74ee5d73c626c3872f22a534808aad74ccf34c669ecc6"
+    },
+    {
+      "bytes": 5016,
+      "path": "src/security_engine/semantics/models.py",
+      "sha256": "002aeeeb84aa8564eb1b57a83f90cecd89b8a0c650599d6fd49c23c3778929cf"
+    },
+    {
+      "bytes": 5556,
+      "path": "src/security_engine/semantics/solver.py",
+      "sha256": "5890675d25833722d12462db694d870242e074a94ff4b5cee7d598d93a1749b6"
+    },
+    {
+      "bytes": 28509,
+      "path": "src/security_engine/semantics/summaries.py",
+      "sha256": "9ae23811b6d21632abf2e5042aceaaa2cd501b80c65869077dffdeb69ba23e96"
+    },
+    {
+      "bytes": 39448,
+      "path": "src/security_engine/semantics/transfer.py",
+      "sha256": "1ae465911eb874a8a7c0568f4eeda7a179c1384f3eece9a39a46aa34df18bd08"
+    },
+    {
+      "bytes": 784,
+      "path": "src/security_engine/semantics/versions.py",
+      "sha256": "8558e04dd4defa67113c8d5b370643cbf0b88946e83b0f669494e883abe1671c"
+    },
+    {
+      "bytes": 6050,
+      "path": "src/security_engine/source.py",
+      "sha256": "a04868e70ad98936b539c7ef319b8debe8b8afa6fbc1b0606602939f6187b193"
+    },
+    {
+      "bytes": 1365,
+      "path": "src/security_engine/versions.py",
+      "sha256": "395f8f0e214064c7fd60ee4e5a2044c0aa184f76daaaf8a775d329c3d9509fa6"
+    },
+    {
+      "bytes": 4371,
+      "path": "tests/verification/d157/js_engine_materials/README.md",
+      "sha256": "57e2086d10f1cbc1d52b2c1569a6bec5cd6c5c3743fba41d46c2bd402e1d68fa"
+    },
+    {
+      "bytes": 1204,
+      "path": "tests/verification/d157/js_engine_materials/expectations-frozen-v1.json",
+      "sha256": "4b69814c911a069d85ef611d61a7f45c35b2f69de3522360fb414ca828a7f412"
+    },
+    {
+      "bytes": 1561,
+      "path": "tests/verification/d157/js_engine_materials/expectations-frozen-v2.json",
+      "sha256": "94f423f4990016beb41ed1e8737dd082d7ade6b61ad8c923d0d382a473c1e500"
+    },
+    {
+      "bytes": 29413,
+      "path": "tests/verification/d157/js_engine_materials/preimplementation-v1/corpus.json",
+      "sha256": "d8193bbdfdea83fb1ac482bdbe23bfc1131faad9368565ba3085dc83c8206edf"
+    },
+    {
+      "bytes": 1204,
+      "path": "tests/verification/d157/js_engine_materials/preimplementation-v1/expectations-frozen-v1.json",
+      "sha256": "4b69814c911a069d85ef611d61a7f45c35b2f69de3522360fb414ca828a7f412"
+    },
+    {
+      "bytes": 4036,
+      "path": "tests/verification/d157/js_engine_materials/preimplementation-v1/function-models.json",
+      "sha256": "5b1c75da9df583cd1dcba74fd638a5b7afcb938b9dab7a179800c4b64bcc3572"
+    },
+    {
+      "bytes": 859,
+      "path": "tests/verification/d157/js_engine_materials/preimplementation-v1/recipe.json",
+      "sha256": "72ef2c4836a17cfbabed4a9abdf0947386a951f8ac55996ad8a82e4751eaf4e5"
+    },
+    {
+      "bytes": 22433,
+      "path": "tests/verification/d157/test_js_engine_author.py",
+      "sha256": "a9965a3b6af2d1f01a85343df4da574751a9d8034b0d30aa7ac59b8058bcb8d9"
+    },
+    {
+      "bytes": 11554,
+      "path": "tests/verification/d157/test_js_engine_author_evidence_pure.py",
+      "sha256": "0070774b0cb3b0a6d98310bc1a30961844f4e7c69635b575956bc38105290316"
+    },
+    {
+      "bytes": 6642,
+      "path": "tests/verification/d157/test_js_engine_facade_pure.py",
+      "sha256": "9bd3b4d1f525aef674aa395e9d897280c109b7246a5bc6f933c10de052dd9063"
+    },
+    {
+      "bytes": 13114,
+      "path": "tests/verification/d157/test_js_engine_heap_pure.py",
+      "sha256": "8f36e5d6a81baad5e41ea5ac2b3933bc2a905e2fd98e986ffa8aa7e826511ed1"
+    },
+    {
+      "bytes": 16483,
+      "path": "tests/verification/d157/test_js_engine_state_pure.py",
+      "sha256": "d7f86ba3441f456db56cc9f56a5352ce800409173ba3a56294bdc463a8167e5d"
+    },
+    {
+      "bytes": 9642,
+      "path": "tests/verification/d157/test_js_engine_string_pure.py",
+      "sha256": "68681be283858c494de0fc265fb71f7afd0c26d6bf1f71ecef882ba06b616eb1"
+    },
+    {
+      "bytes": 130851,
+      "path": "tools/vendor/acorn-8.15.0/acorn-8.15.0.tgz",
+      "sha256": "e46eae89bd9761f16d1d25563b837b55b4b78f3ece06ee0b9789cb2644f523b3"
+    },
+    {
+      "bytes": 1266,
+      "path": "tools/vendor/acorn-8.15.0/artifact-manifest.json",
+      "sha256": "9f54c7fee0897213bcd865d04eb67499788f612ab1ea06552d3a7b4efb5eceb2"
+    },
+    {
+      "bytes": 1099,
+      "path": "tools/vendor/acorn-8.15.0/package/LICENSE",
+      "sha256": "76a876cf886ff9be2a8b5e2e86514fed06223c8c9f0c1e9ee9606e93841e00b7"
+    },
+    {
+      "bytes": 229792,
+      "path": "tools/vendor/acorn-8.15.0/package/dist/acorn.mjs",
+      "sha256": "b4c8c70200e72bae33cf1085e0ecb1e792c1b6924ed50cab817caf14f51bb249"
+    },
+    {
+      "bytes": 1061,
+      "path": "tools/vendor/acorn-8.15.0/package/package.json",
+      "sha256": "9e422c8225c9cc4c774e9a9392d0ecac7f766b46122ef2db99db0fc4bbedc247"
+    },
+    {
+      "bytes": 1590,
+      "path": "tools/vendor/acorn-8.15.0/version-metadata.json",
+      "sha256": "b2163abe5cf91271d61f565c0ce33d5f233a3c282e045bbd096881ba9316fc7f"
+    },
+    {
+      "bytes": 32517,
+      "path": "实施记录/引擎窗口/E0026_D157_JS数据对象修复/author_runner.py",
+      "sha256": "d0cfd4191d2453b55b817794583b59c1eb8c926d9be14654287ddb4c44b4c8d2"
+    }
+  ],
+  "input_refs": [
+    {
+      "bytes": 894,
+      "path": "rules/javascript-request-flow/0.3.0-rc2/recipe.json",
+      "sha256": "efe4fb0fd764031e1e2373100ef107bf345badfe403520217fe7dc3d1b5054ff"
+    },
+    {
+      "bytes": 4064,
+      "path": "rules/javascript-request-flow/0.3.0-rc2/function-models.json",
+      "sha256": "3736f8742c8bfae2551dcb366786cda1eb24f86bfab29452a8867836daf1420b"
+    },
+    {
+      "bytes": 473,
+      "path": "rules/javascript-request-flow/0.3.0-rc2/corpus.json",
+      "sha256": "0d6cd3e389ec3ee0f7f88d5cee934621b257cf9ba6f6f3504dc1904825774a61"
+    }
+  ],
+  "maximum_author_revision_batches": 4,
+  "method_ids": [
+    "test_js_engine_author.JSDataObjectPureContractsV3.test_46_recipe_is_closed_v3_and_preserves_original_limits",
+    "test_js_engine_author.JSDataObjectPureContractsV3.test_47_model_identity_and_explicit_data_object_semantics",
+    "test_js_engine_author.JSDataObjectPureContractsV3.test_48_original_expectations_are_frozen_and_separate_three_outcomes",
+    "test_js_engine_author.JSDataObjectPureContractsV3.test_49_arbitrary_execution_hook_and_changed_model_ref_are_rejected",
+    "test_js_engine_author.JSDataObjectPureContractsV3.test_50_availability_is_actual_file_integrity_not_parser_or_native_acceptance",
+    "test_js_engine_author.JSDataObjectPureContractsV3.test_51_old_v2_recipe_model_bytes_remain_readonly_and_separately_consumable",
+    "test_js_engine_author.JSDataObjectPureContractsV3.test_52_new_and_old_closed_recipes_cannot_cross_accept_identity",
+    "test_js_engine_author.JSDataObjectPureContractsV3.test_53_noncode_context_never_dispatches_source_parser",
+    "test_js_engine_author.JSDataObjectPureContractsV3.test_54_public_end_boundary_is_not_covered_character_line",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_01_repeat_read_uses_same_per_app_bag_identity_not_trace_location",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_02_two_proven_app_allocations_never_share_a_bag",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_03_alias_write_is_visible_through_same_bag",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_04_ordinary_field_overwrite_does_not_keep_removed_reference",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_05_missing_field_is_unknown_not_invented_undefined",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_06_explicit_undefined_is_distinct_from_unobserved_field",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_07_owner_origin_metadata_is_not_a_reachable_javascript_app",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_08_bag_escape_preserves_actual_stored_app_reference",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_09_closure_stored_in_bag_is_returned_for_real_capture_effect_tracking",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_10_nested_objects_are_true_roots_not_owner_metadata_edges",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_11_snapshot_restore_does_not_choose_the_last_analyzed_path",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_12_write_clones_mutable_value_data_instead_of_borrowing_external_state",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_13_request_entry_weakens_module_known_fields_but_keeps_capability_roots",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_14_current_request_explicit_write_can_determine_a_weakened_field",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_15_second_request_does_not_inherit_first_request_known_write",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_16_identical_branch_writes_keep_an_exact_field",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_17_different_branch_constants_become_unknown_not_last_writer",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_18_source_and_constant_branch_join_preserves_possible_input",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_19_one_branch_without_write_is_not_a_constant_success",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_20_unknown_read_after_join_retains_possible_app_escape_root",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_21_replaced_locals_are_not_restored_by_repeated_for_app",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_22_poison_on_one_branch_survives_branch_join",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_23_dynamic_and_prototype_like_writes_are_not_plain_field_writes",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_24_object_and_field_limits_cannot_be_silently_expanded",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_25_branch_join_order_has_the_same_stable_context_digest",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_26_context_digest_changes_with_field_or_poison_state",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_27_forged_bag_does_not_allocate_or_gain_a_known_field",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_28_invalid_heap_limit_and_unsafe_keys_are_explicit",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_29_old_unknown_alias_keeps_actual_reference_after_strong_field_overwrite",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_30_old_unknown_alias_without_actual_app_never_reaches_owner_metadata",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_01_same_bag_alias_write_preserves_app_and_reads_written_input",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_02_opaque_bag_does_not_reach_parent_metadata",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_03_opaque_bag_storing_actual_app_revokes_it",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_04_replacing_locals_poison_survives_new_access_and_old_alias",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_05_real_method_overwrite_still_revokes_app",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_06_unknown_if_input_and_constant_joins_to_input_not_last_constant",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_07_unknown_if_one_unwritten_branch_stays_unknown",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_08_short_circuit_write_does_not_execute_in_both_branches",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_09_request_baseline_read_unknown_but_current_strong_write_is_known",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_10_unknown_field_alias_retains_app_after_original_slot_is_overwritten",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_11_constant_only_unknown_alias_never_fabricates_parent_reachability",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_12_dynamic_and_static_field_provenance_can_join_without_python_type_sort",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_13_unknown_closure_bag_field_write_does_not_revoke_app",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_14_unknown_closure_returning_actual_app_revokes_it",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_15_known_helper_keeps_synchronous_heap_write_and_real_E_receipt",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_16_same_helper_callsite_distinguishes_ambient_heap_context",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_17_unknown_helper_return_preserves_immutable_field_may_roots",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_18_null_and_undefined_member_reads_have_no_normal_continuation",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_19_unsupported_statement_with_only_bag_parameter_cannot_keep_known_field",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_20_factory_calls_allocate_distinct_apps_from_real_call_context",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_21_delete_bag_member_and_locals_replacement_cannot_keep_known_data",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_22_run_callbacks_are_isolated_from_registration_order_and_module_literal",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_01_new_recipe_has_distinct_bound_identity_and_original_limits",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_02_closed_recipe_cannot_add_arbitrary_execution_field",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_03_old_recipe_cannot_be_silently_promoted_to_new_analyzer",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_04_below_memory_gate_keeps_zero_anchor_and_never_calls_parser",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_05_unknown_memory_is_not_assumed_ready",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_06_invalid_source_snapshot_is_rejected_before_resource_query",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_07_byte_file_and_count_limits_are_unchanged_and_precede_dispatch",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_08_context_only_is_not_source_analysis_or_resource_acceptance",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_09_availability_is_file_integrity_not_memory_or_parser_execution",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_10_previous_package_is_consumed_without_mutation_or_old_suite_replay",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_11_source_memory_observation_never_turns_unknown_into_success",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_12_dependency_inventory_contains_both_new_mechanism_and_readonly_foundation",
+    "test_js_engine_string_pure.JSStringMatchPure.test_01_fixed_descriptor_is_not_confused_with_json_regexp_placeholder",
+    "test_js_engine_string_pure.JSStringMatchPure.test_02_input_capture_preserves_source_only_on_explicit_success_branch",
+    "test_js_engine_string_pure.JSStringMatchPure.test_03_fixed_capture_does_not_turn_request_control_into_variable_text",
+    "test_js_engine_string_pure.JSStringMatchPure.test_04_constant_prefix_capture_is_exact_constant_without_source",
+    "test_js_engine_string_pure.JSStringMatchPure.test_05_proven_constant_no_match_returns_null_not_capture_source",
+    "test_js_engine_string_pure.JSStringMatchPure.test_06_empty_input_distinguishes_empty_capture_from_nonempty_requirement",
+    "test_js_engine_string_pure.JSStringMatchPure.test_07_global_and_other_unmodeled_flags_are_not_ignored",
+    "test_js_engine_string_pure.JSStringMatchPure.test_08_dynamic_pattern_and_unproven_receiver_remain_unknown",
+    "test_js_engine_string_pure.JSStringMatchPure.test_09_backreference_lookaround_nested_group_and_alternation_are_explicit_gaps",
+    "test_js_engine_string_pure.JSStringMatchPure.test_10_capture_index_bounds_do_not_fabricate_request_source",
+    "test_js_engine_string_pure.JSStringMatchPure.test_11_literal_end_anchor_uses_suffix_not_first_equal_substring",
+    "test_js_engine_string_pure.JSStringMatchPure.test_12_character_class_capture_is_conditional_and_compiled_value_is_stable",
+    "test_js_engine_string_pure.JSStringMatchPure.test_13_line_break_constant_is_unknown_without_running_regex_or_forging_null",
+    "test_js_engine_string_pure.JSStringMatchPure.test_14_corrupted_private_compiled_state_cannot_mint_capture_source",
+    "test_js_engine_string_pure.JSStringMatchPure.test_15_legacy_literal_punctuation_preserves_conditional_capture",
+    "test_js_engine_string_pure.JSStringMatchPure.test_16_punctuation_constant_capture_remains_constant_without_source",
+    "test_js_engine_string_pure.JSStringMatchPure.test_17_unmodeled_word_identity_escape_is_not_granted_by_punctuation_support",
+    "test_js_engine_string_pure.JSStringMatchPure.test_18_punctuation_does_not_relax_unmodeled_flags",
+    "test_js_engine_string_pure.JSStringMatchPure.test_19_identity_escape_does_not_admit_line_or_space_escape",
+    "test_js_engine_string_pure.JSStringMatchPure.test_20_old_private_model_keeps_its_original_punctuation_gap",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_01_matching_isolated_artifacts_close_supervision_not_runtime_acceptance",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_02_passed_label_without_returned_call_is_not_processing",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_03_empty_parser_receipts_cannot_be_filled_by_cleanup_true",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_04_stdout_declared_hash_must_equal_actual_bytes",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_05_parser_output_file_set_cannot_claim_a_different_input",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_06_actual_input_bytes_are_bound_not_guessed_from_path",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_07_report_file_sha_must_match_real_call_input",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_08_other_method_report_cannot_cover_this_methods_call",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_09_old_producer_only_cannot_prove_new_version_source_processing",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_10_same_path_different_sha_inputs_are_distinct_in_processing_union",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_11_identical_repeated_inputs_are_deduplicated_but_calls_are_retained",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_12_over_five_seconds_or_unconfirmed_cleanup_is_not_closed",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_13_uncleared_node_hook_environment_cannot_close_processing",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_14_report_needs_the_specific_returned_parser_receipt",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_15_budget_sums_immutable_actual_completion_records",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_16_unclosed_budget_claim_cannot_be_reset_to_zero",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_17_modified_result_bytes_invalidate_budget_history",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_18_nan_or_overspent_elapsed_cannot_replenish_budget",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_19_replaying_a_stale_plan_cannot_claim_a_new_author_batch",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_01_ordinary_locals_write_before_route",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_02_ordinary_locals_write_after_route",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_03_locals_alias_write",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_04_same_callback_fixed_field_not_taint",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_05_same_callback_input_field_read",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_06_two_app_bags_do_not_overwrite",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_07_other_app_bag_escape_does_not_revoke_target",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_08_unknown_formatter_stored_without_call",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_09_framework_settings_locals_and_listener",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_10_renamed_identifiers_same_data_object",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_11_empty_bag_escape_not_parent_reference",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_12_bag_containing_parent_escape",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_13_bag_containing_captured_writer_escape",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_14_nested_parent_in_bag_escape",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_15_bag_alias_parent_escape",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_16_request_saved_in_bag_escape",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_17_local_only_callback_in_bag_does_not_revoke_app",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_18_real_method_overwrite_still_revokes",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_19_locals_replacement_not_restored",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_20_dynamic_bag_member_write_unknown",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_21_prototype_bag_write_unknown",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_22_accessor_definition_unknown",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_23_old_bag_alias_after_replacement_unknown",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_24_real_method_value_escape_remains_unknown",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_25_cross_request_write_not_analysis_order_source",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_26_cross_request_registration_order_reversed",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_27_module_constant_not_cross_request_proof",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_28_module_constant_order_reversed_not_proof",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_29_branch_input_and_fixed_join_keeps_may_source",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_30_branch_fixed_values_do_not_create_taint",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_31_branch_write_or_unwritten_is_unknown",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_32_helper_writes_and_returns_field",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_33_helper_reads_caller_field_state",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_34_helper_branch_joins_field_source",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_35_helper_escaped_bag_remains_unknown",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_36_same_request_fixed_overwrite_clears_earlier_source",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_37_same_request_input_overwrite_fixed",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_38_unwritten_field_is_not_undefined_proof",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_39_callback_accessor_change_preserves_unknown",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_40_complete_startup_locals_crossfile_match_flow",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_41_complete_shape_fixed_overwrite_normal",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_42_complete_shape_real_method_overwrite",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_43_complete_shape_parent_in_bag_escape",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_44_complete_shape_fixed_no_match_not_input",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_45_repeated_factory_calls_have_distinct_bags",
+    "test_js_engine_regression.RC2OldPackageSourceCompatibility.test_55_old_and_new_packages_consume_one_original_request_snapshot_separately",
+    "test_js_engine_lexical_pure.JSOwnerModuleLexicalPure.test_01_same_module_initializer_sees_prior_require_without_prefilled_environment",
+    "test_js_engine_lexical_pure.JSOwnerModuleLexicalPure.test_02_initializer_cannot_read_future_require_or_restore_predeclaration",
+    "test_js_engine_lexical_pure.JSOwnerModuleLexicalPure.test_03_current_module_overwrite_is_not_repaired_from_previous_api",
+    "test_js_engine_lexical_pure.JSOwnerModuleLexicalPure.test_04_escaped_api_binding_remains_invalid_inside_factory",
+    "test_js_engine_lexical_pure.JSOwnerModuleLexicalPure.test_05_factory_parameter_shadow_does_not_fall_back_to_module_api",
+    "test_js_engine_lexical_pure.JSOwnerModuleLexicalPure.test_06_factory_local_shadow_does_not_fall_back_to_module_api",
+    "test_js_engine_lexical_pure.JSOwnerModuleLexicalPure.test_07_caller_parameter_is_not_the_callee_free_binding",
+    "test_js_engine_lexical_pure.JSOwnerModuleLexicalPure.test_08_caller_local_is_not_the_callee_free_binding",
+    "test_js_engine_lexical_pure.JSOwnerModuleLexicalPure.test_09_module_block_lexical_shadow_does_not_change_module_function_capture",
+    "test_js_engine_lexical_pure.JSOwnerModuleLexicalPure.test_10_module_block_var_reassignment_is_visible_to_module_function",
+    "test_js_engine_lexical_pure.JSOwnerModuleLexicalPure.test_11_uncertain_overwrite_after_control_join_is_not_repaired",
+    "test_js_engine_lexical_pure.JSOwnerModuleLexicalPure.test_12_nested_crossfile_owner_initialization_uses_its_own_live_require",
+    "test_js_engine_lexical_pure.JSOwnerModuleLexicalPure.test_13_imported_factory_reads_owner_not_importer_local_name",
+    "test_js_engine_lexical_pure.JSOwnerModuleLexicalPure.test_14_two_initializer_factory_calls_allocate_distinct_apps_and_bags",
+    "test_js_engine_lexical_pure.JSOwnerModuleLexicalPure.test_15_returned_app_member_is_real_independent_bag_not_parent_method",
+    "test_js_engine_lexical_pure.JSOwnerModuleLexicalPure.test_16_actual_left_app_escape_does_not_revoke_right_factory_instance",
+    "test_js_engine_lexical_pure.JSOwnerModuleLexicalPure.test_17_returned_unsupported_closure_is_not_promoted_to_module_function",
+    "test_js_engine_lexical_pure.JSOwnerModuleLexicalPure.test_18_ambient_context_changes_with_owner_binding_and_invalid_identity",
+    "test_js_engine_lexical_pure.JSOwnerModuleLexicalPure.test_19_known_helper_free_write_does_not_restore_old_module_callable",
+    "test_js_engine_lexical_pure.JSOwnerModuleLexicalPure.test_20_free_write_blocks_factory_later_in_the_same_helper_call",
+    "test_js_engine_lexical_pure.JSOwnerModuleLexicalPure.test_21_helper_parameter_assignment_does_not_weaken_owner_module_binding",
+    "test_js_engine_lexical_pure.JSOwnerModuleLexicalPure.test_22_helper_block_local_assignment_does_not_weaken_owner_binding",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_01_module_factory_captures_express",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_02_factory_object_field_preserves_returned_app",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_03_same_name_parameter_is_explicit_known_factory",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_04_factory_member_write_before_app_return",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_05_captured_factory_alias_remains_lexical",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_06_same_name_local_scalar_does_not_become_factory",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_07_same_name_unknown_parameter_does_not_use_outer_factory",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_08_captured_factory_overwritten_before_call",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_09_captured_factory_opaque_escape_before_call",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_10_returned_nested_closure_still_unknown",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_11_factory_instance_escape_does_not_revoke_other_instance",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_12_factory_app_current_request_fixed_overwrite_is_normal",
+    "test_js_engine_revision_pure.RevisionIdentityPure.test_01_rc2_identity_is_distinct_and_finite_semantics_are_explicitly_same",
+    "test_js_engine_revision_pure.RevisionIdentityPure.test_02_old_and_new_recipes_cannot_cross_accept_or_gain_execution_hooks",
+    "test_js_engine_revision_pure.RevisionIdentityPure.test_03_real_rejection_gate_keeps_zero_parser_and_new_failure_identity",
+    "test_js_engine_revision_pure.RevisionIdentityPure.test_04_dependency_inventory_has_new_delta_and_old_real_implementation",
+    "test_js_engine_revision_pure.RevisionIdentityPure.test_05_availability_never_dispatches_parser_or_reports_runtime_acceptance"
+  ],
+  "minimum_memory_gib": 4,
+  "old_compatibility_method_ids": [
+    "test_js_engine_author.JSDataObjectPureContractsV3.test_46_recipe_is_closed_v3_and_preserves_original_limits",
+    "test_js_engine_author.JSDataObjectPureContractsV3.test_47_model_identity_and_explicit_data_object_semantics",
+    "test_js_engine_author.JSDataObjectPureContractsV3.test_48_original_expectations_are_frozen_and_separate_three_outcomes",
+    "test_js_engine_author.JSDataObjectPureContractsV3.test_49_arbitrary_execution_hook_and_changed_model_ref_are_rejected",
+    "test_js_engine_author.JSDataObjectPureContractsV3.test_50_availability_is_actual_file_integrity_not_parser_or_native_acceptance",
+    "test_js_engine_author.JSDataObjectPureContractsV3.test_51_old_v2_recipe_model_bytes_remain_readonly_and_separately_consumable",
+    "test_js_engine_author.JSDataObjectPureContractsV3.test_52_new_and_old_closed_recipes_cannot_cross_accept_identity",
+    "test_js_engine_author.JSDataObjectPureContractsV3.test_53_noncode_context_never_dispatches_source_parser",
+    "test_js_engine_author.JSDataObjectPureContractsV3.test_54_public_end_boundary_is_not_covered_character_line",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_01_repeat_read_uses_same_per_app_bag_identity_not_trace_location",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_02_two_proven_app_allocations_never_share_a_bag",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_03_alias_write_is_visible_through_same_bag",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_04_ordinary_field_overwrite_does_not_keep_removed_reference",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_05_missing_field_is_unknown_not_invented_undefined",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_06_explicit_undefined_is_distinct_from_unobserved_field",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_07_owner_origin_metadata_is_not_a_reachable_javascript_app",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_08_bag_escape_preserves_actual_stored_app_reference",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_09_closure_stored_in_bag_is_returned_for_real_capture_effect_tracking",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_10_nested_objects_are_true_roots_not_owner_metadata_edges",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_11_snapshot_restore_does_not_choose_the_last_analyzed_path",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_12_write_clones_mutable_value_data_instead_of_borrowing_external_state",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_13_request_entry_weakens_module_known_fields_but_keeps_capability_roots",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_14_current_request_explicit_write_can_determine_a_weakened_field",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_15_second_request_does_not_inherit_first_request_known_write",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_16_identical_branch_writes_keep_an_exact_field",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_17_different_branch_constants_become_unknown_not_last_writer",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_18_source_and_constant_branch_join_preserves_possible_input",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_19_one_branch_without_write_is_not_a_constant_success",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_20_unknown_read_after_join_retains_possible_app_escape_root",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_21_replaced_locals_are_not_restored_by_repeated_for_app",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_22_poison_on_one_branch_survives_branch_join",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_23_dynamic_and_prototype_like_writes_are_not_plain_field_writes",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_24_object_and_field_limits_cannot_be_silently_expanded",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_25_branch_join_order_has_the_same_stable_context_digest",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_26_context_digest_changes_with_field_or_poison_state",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_27_forged_bag_does_not_allocate_or_gain_a_known_field",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_28_invalid_heap_limit_and_unsafe_keys_are_explicit",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_29_old_unknown_alias_keeps_actual_reference_after_strong_field_overwrite",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_30_old_unknown_alias_without_actual_app_never_reaches_owner_metadata",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_01_same_bag_alias_write_preserves_app_and_reads_written_input",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_02_opaque_bag_does_not_reach_parent_metadata",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_03_opaque_bag_storing_actual_app_revokes_it",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_04_replacing_locals_poison_survives_new_access_and_old_alias",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_05_real_method_overwrite_still_revokes_app",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_06_unknown_if_input_and_constant_joins_to_input_not_last_constant",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_07_unknown_if_one_unwritten_branch_stays_unknown",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_08_short_circuit_write_does_not_execute_in_both_branches",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_09_request_baseline_read_unknown_but_current_strong_write_is_known",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_10_unknown_field_alias_retains_app_after_original_slot_is_overwritten",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_11_constant_only_unknown_alias_never_fabricates_parent_reachability",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_12_dynamic_and_static_field_provenance_can_join_without_python_type_sort",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_13_unknown_closure_bag_field_write_does_not_revoke_app",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_14_unknown_closure_returning_actual_app_revokes_it",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_15_known_helper_keeps_synchronous_heap_write_and_real_E_receipt",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_16_same_helper_callsite_distinguishes_ambient_heap_context",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_17_unknown_helper_return_preserves_immutable_field_may_roots",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_18_null_and_undefined_member_reads_have_no_normal_continuation",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_19_unsupported_statement_with_only_bag_parameter_cannot_keep_known_field",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_20_factory_calls_allocate_distinct_apps_from_real_call_context",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_21_delete_bag_member_and_locals_replacement_cannot_keep_known_data",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_22_run_callbacks_are_isolated_from_registration_order_and_module_literal",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_01_new_recipe_has_distinct_bound_identity_and_original_limits",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_02_closed_recipe_cannot_add_arbitrary_execution_field",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_03_old_recipe_cannot_be_silently_promoted_to_new_analyzer",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_04_below_memory_gate_keeps_zero_anchor_and_never_calls_parser",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_05_unknown_memory_is_not_assumed_ready",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_06_invalid_source_snapshot_is_rejected_before_resource_query",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_07_byte_file_and_count_limits_are_unchanged_and_precede_dispatch",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_08_context_only_is_not_source_analysis_or_resource_acceptance",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_09_availability_is_file_integrity_not_memory_or_parser_execution",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_10_previous_package_is_consumed_without_mutation_or_old_suite_replay",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_11_source_memory_observation_never_turns_unknown_into_success",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_12_dependency_inventory_contains_both_new_mechanism_and_readonly_foundation",
+    "test_js_engine_string_pure.JSStringMatchPure.test_01_fixed_descriptor_is_not_confused_with_json_regexp_placeholder",
+    "test_js_engine_string_pure.JSStringMatchPure.test_02_input_capture_preserves_source_only_on_explicit_success_branch",
+    "test_js_engine_string_pure.JSStringMatchPure.test_03_fixed_capture_does_not_turn_request_control_into_variable_text",
+    "test_js_engine_string_pure.JSStringMatchPure.test_04_constant_prefix_capture_is_exact_constant_without_source",
+    "test_js_engine_string_pure.JSStringMatchPure.test_05_proven_constant_no_match_returns_null_not_capture_source",
+    "test_js_engine_string_pure.JSStringMatchPure.test_06_empty_input_distinguishes_empty_capture_from_nonempty_requirement",
+    "test_js_engine_string_pure.JSStringMatchPure.test_07_global_and_other_unmodeled_flags_are_not_ignored",
+    "test_js_engine_string_pure.JSStringMatchPure.test_08_dynamic_pattern_and_unproven_receiver_remain_unknown",
+    "test_js_engine_string_pure.JSStringMatchPure.test_09_backreference_lookaround_nested_group_and_alternation_are_explicit_gaps",
+    "test_js_engine_string_pure.JSStringMatchPure.test_10_capture_index_bounds_do_not_fabricate_request_source",
+    "test_js_engine_string_pure.JSStringMatchPure.test_11_literal_end_anchor_uses_suffix_not_first_equal_substring",
+    "test_js_engine_string_pure.JSStringMatchPure.test_12_character_class_capture_is_conditional_and_compiled_value_is_stable",
+    "test_js_engine_string_pure.JSStringMatchPure.test_13_line_break_constant_is_unknown_without_running_regex_or_forging_null",
+    "test_js_engine_string_pure.JSStringMatchPure.test_14_corrupted_private_compiled_state_cannot_mint_capture_source",
+    "test_js_engine_string_pure.JSStringMatchPure.test_15_legacy_literal_punctuation_preserves_conditional_capture",
+    "test_js_engine_string_pure.JSStringMatchPure.test_16_punctuation_constant_capture_remains_constant_without_source",
+    "test_js_engine_string_pure.JSStringMatchPure.test_17_unmodeled_word_identity_escape_is_not_granted_by_punctuation_support",
+    "test_js_engine_string_pure.JSStringMatchPure.test_18_punctuation_does_not_relax_unmodeled_flags",
+    "test_js_engine_string_pure.JSStringMatchPure.test_19_identity_escape_does_not_admit_line_or_space_escape",
+    "test_js_engine_string_pure.JSStringMatchPure.test_20_old_private_model_keeps_its_original_punctuation_gap",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_01_matching_isolated_artifacts_close_supervision_not_runtime_acceptance",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_02_passed_label_without_returned_call_is_not_processing",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_03_empty_parser_receipts_cannot_be_filled_by_cleanup_true",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_04_stdout_declared_hash_must_equal_actual_bytes",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_05_parser_output_file_set_cannot_claim_a_different_input",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_06_actual_input_bytes_are_bound_not_guessed_from_path",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_07_report_file_sha_must_match_real_call_input",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_08_other_method_report_cannot_cover_this_methods_call",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_09_old_producer_only_cannot_prove_new_version_source_processing",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_10_same_path_different_sha_inputs_are_distinct_in_processing_union",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_11_identical_repeated_inputs_are_deduplicated_but_calls_are_retained",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_12_over_five_seconds_or_unconfirmed_cleanup_is_not_closed",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_13_uncleared_node_hook_environment_cannot_close_processing",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_14_report_needs_the_specific_returned_parser_receipt",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_15_budget_sums_immutable_actual_completion_records",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_16_unclosed_budget_claim_cannot_be_reset_to_zero",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_17_modified_result_bytes_invalidate_budget_history",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_18_nan_or_overspent_elapsed_cannot_replenish_budget",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_19_replaying_a_stale_plan_cannot_claim_a_new_author_batch"
+  ],
+  "original_author_manifest_ref": {
+    "bytes": 68981,
+    "path": "实施记录/引擎窗口/E0026_D157_JS数据对象修复/实际制品清单.json",
+    "sha256": "8f9909acba67f3a419deafe612e82ab6d16c414062cc136b22b378e058df2591"
+  },
+  "original_regression_method_map": {
+    "test_js_engine_author.JSDataObjectPureContractsV3.test_46_recipe_is_closed_v3_and_preserves_original_limits": "test_js_engine_author.JSDataObjectPureContractsV3.test_46_recipe_is_closed_v3_and_preserves_original_limits",
+    "test_js_engine_author.JSDataObjectPureContractsV3.test_47_model_identity_and_explicit_data_object_semantics": "test_js_engine_author.JSDataObjectPureContractsV3.test_47_model_identity_and_explicit_data_object_semantics",
+    "test_js_engine_author.JSDataObjectPureContractsV3.test_48_original_expectations_are_frozen_and_separate_three_outcomes": "test_js_engine_author.JSDataObjectPureContractsV3.test_48_original_expectations_are_frozen_and_separate_three_outcomes",
+    "test_js_engine_author.JSDataObjectPureContractsV3.test_49_arbitrary_execution_hook_and_changed_model_ref_are_rejected": "test_js_engine_author.JSDataObjectPureContractsV3.test_49_arbitrary_execution_hook_and_changed_model_ref_are_rejected",
+    "test_js_engine_author.JSDataObjectPureContractsV3.test_50_availability_is_actual_file_integrity_not_parser_or_native_acceptance": "test_js_engine_author.JSDataObjectPureContractsV3.test_50_availability_is_actual_file_integrity_not_parser_or_native_acceptance",
+    "test_js_engine_author.JSDataObjectPureContractsV3.test_51_old_v2_recipe_model_bytes_remain_readonly_and_separately_consumable": "test_js_engine_author.JSDataObjectPureContractsV3.test_51_old_v2_recipe_model_bytes_remain_readonly_and_separately_consumable",
+    "test_js_engine_author.JSDataObjectPureContractsV3.test_52_new_and_old_closed_recipes_cannot_cross_accept_identity": "test_js_engine_author.JSDataObjectPureContractsV3.test_52_new_and_old_closed_recipes_cannot_cross_accept_identity",
+    "test_js_engine_author.JSDataObjectPureContractsV3.test_53_noncode_context_never_dispatches_source_parser": "test_js_engine_author.JSDataObjectPureContractsV3.test_53_noncode_context_never_dispatches_source_parser",
+    "test_js_engine_author.JSDataObjectPureContractsV3.test_54_public_end_boundary_is_not_covered_character_line": "test_js_engine_author.JSDataObjectPureContractsV3.test_54_public_end_boundary_is_not_covered_character_line",
+    "test_js_engine_author.JSOldPackageSourceCompatibilityV3.test_55_old_and_new_packages_consume_one_original_request_snapshot_separately": "test_js_engine_regression.RC2OldPackageSourceCompatibility.test_55_old_and_new_packages_consume_one_original_request_snapshot_separately",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_01_ordinary_locals_write_before_route": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_01_ordinary_locals_write_before_route",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_02_ordinary_locals_write_after_route": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_02_ordinary_locals_write_after_route",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_03_locals_alias_write": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_03_locals_alias_write",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_04_same_callback_fixed_field_not_taint": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_04_same_callback_fixed_field_not_taint",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_05_same_callback_input_field_read": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_05_same_callback_input_field_read",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_06_two_app_bags_do_not_overwrite": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_06_two_app_bags_do_not_overwrite",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_07_other_app_bag_escape_does_not_revoke_target": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_07_other_app_bag_escape_does_not_revoke_target",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_08_unknown_formatter_stored_without_call": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_08_unknown_formatter_stored_without_call",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_09_framework_settings_locals_and_listener": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_09_framework_settings_locals_and_listener",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_10_renamed_identifiers_same_data_object": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_10_renamed_identifiers_same_data_object",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_11_empty_bag_escape_not_parent_reference": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_11_empty_bag_escape_not_parent_reference",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_12_bag_containing_parent_escape": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_12_bag_containing_parent_escape",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_13_bag_containing_captured_writer_escape": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_13_bag_containing_captured_writer_escape",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_14_nested_parent_in_bag_escape": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_14_nested_parent_in_bag_escape",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_15_bag_alias_parent_escape": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_15_bag_alias_parent_escape",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_16_request_saved_in_bag_escape": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_16_request_saved_in_bag_escape",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_17_local_only_callback_in_bag_does_not_revoke_app": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_17_local_only_callback_in_bag_does_not_revoke_app",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_18_real_method_overwrite_still_revokes": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_18_real_method_overwrite_still_revokes",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_19_locals_replacement_not_restored": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_19_locals_replacement_not_restored",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_20_dynamic_bag_member_write_unknown": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_20_dynamic_bag_member_write_unknown",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_21_prototype_bag_write_unknown": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_21_prototype_bag_write_unknown",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_22_accessor_definition_unknown": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_22_accessor_definition_unknown",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_23_old_bag_alias_after_replacement_unknown": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_23_old_bag_alias_after_replacement_unknown",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_24_real_method_value_escape_remains_unknown": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_24_real_method_value_escape_remains_unknown",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_25_cross_request_write_not_analysis_order_source": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_25_cross_request_write_not_analysis_order_source",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_26_cross_request_registration_order_reversed": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_26_cross_request_registration_order_reversed",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_27_module_constant_not_cross_request_proof": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_27_module_constant_not_cross_request_proof",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_28_module_constant_order_reversed_not_proof": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_28_module_constant_order_reversed_not_proof",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_29_branch_input_and_fixed_join_keeps_may_source": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_29_branch_input_and_fixed_join_keeps_may_source",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_30_branch_fixed_values_do_not_create_taint": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_30_branch_fixed_values_do_not_create_taint",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_31_branch_write_or_unwritten_is_unknown": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_31_branch_write_or_unwritten_is_unknown",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_32_helper_writes_and_returns_field": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_32_helper_writes_and_returns_field",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_33_helper_reads_caller_field_state": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_33_helper_reads_caller_field_state",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_34_helper_branch_joins_field_source": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_34_helper_branch_joins_field_source",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_35_helper_escaped_bag_remains_unknown": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_35_helper_escaped_bag_remains_unknown",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_36_same_request_fixed_overwrite_clears_earlier_source": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_36_same_request_fixed_overwrite_clears_earlier_source",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_37_same_request_input_overwrite_fixed": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_37_same_request_input_overwrite_fixed",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_38_unwritten_field_is_not_undefined_proof": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_38_unwritten_field_is_not_undefined_proof",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_39_callback_accessor_change_preserves_unknown": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_39_callback_accessor_change_preserves_unknown",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_40_complete_startup_locals_crossfile_match_flow": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_40_complete_startup_locals_crossfile_match_flow",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_41_complete_shape_fixed_overwrite_normal": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_41_complete_shape_fixed_overwrite_normal",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_42_complete_shape_real_method_overwrite": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_42_complete_shape_real_method_overwrite",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_43_complete_shape_parent_in_bag_escape": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_43_complete_shape_parent_in_bag_escape",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_44_complete_shape_fixed_no_match_not_input": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_44_complete_shape_fixed_no_match_not_input",
+    "test_js_engine_author.JSOriginalDataObjectSourceCasesV3.test_45_repeated_factory_calls_have_distinct_bags": "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_45_repeated_factory_calls_have_distinct_bags",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_01_matching_isolated_artifacts_close_supervision_not_runtime_acceptance": "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_01_matching_isolated_artifacts_close_supervision_not_runtime_acceptance",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_02_passed_label_without_returned_call_is_not_processing": "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_02_passed_label_without_returned_call_is_not_processing",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_03_empty_parser_receipts_cannot_be_filled_by_cleanup_true": "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_03_empty_parser_receipts_cannot_be_filled_by_cleanup_true",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_04_stdout_declared_hash_must_equal_actual_bytes": "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_04_stdout_declared_hash_must_equal_actual_bytes",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_05_parser_output_file_set_cannot_claim_a_different_input": "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_05_parser_output_file_set_cannot_claim_a_different_input",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_06_actual_input_bytes_are_bound_not_guessed_from_path": "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_06_actual_input_bytes_are_bound_not_guessed_from_path",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_07_report_file_sha_must_match_real_call_input": "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_07_report_file_sha_must_match_real_call_input",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_08_other_method_report_cannot_cover_this_methods_call": "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_08_other_method_report_cannot_cover_this_methods_call",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_09_old_producer_only_cannot_prove_new_version_source_processing": "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_09_old_producer_only_cannot_prove_new_version_source_processing",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_10_same_path_different_sha_inputs_are_distinct_in_processing_union": "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_10_same_path_different_sha_inputs_are_distinct_in_processing_union",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_11_identical_repeated_inputs_are_deduplicated_but_calls_are_retained": "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_11_identical_repeated_inputs_are_deduplicated_but_calls_are_retained",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_12_over_five_seconds_or_unconfirmed_cleanup_is_not_closed": "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_12_over_five_seconds_or_unconfirmed_cleanup_is_not_closed",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_13_uncleared_node_hook_environment_cannot_close_processing": "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_13_uncleared_node_hook_environment_cannot_close_processing",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_14_report_needs_the_specific_returned_parser_receipt": "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_14_report_needs_the_specific_returned_parser_receipt",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_15_budget_sums_immutable_actual_completion_records": "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_15_budget_sums_immutable_actual_completion_records",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_16_unclosed_budget_claim_cannot_be_reset_to_zero": "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_16_unclosed_budget_claim_cannot_be_reset_to_zero",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_17_modified_result_bytes_invalidate_budget_history": "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_17_modified_result_bytes_invalidate_budget_history",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_18_nan_or_overspent_elapsed_cannot_replenish_budget": "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_18_nan_or_overspent_elapsed_cannot_replenish_budget",
+    "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_19_replaying_a_stale_plan_cannot_claim_a_new_author_batch": "test_js_engine_author_evidence_pure.JSAuthorEvidencePure.test_19_replaying_a_stale_plan_cannot_claim_a_new_author_batch",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_01_new_recipe_has_distinct_bound_identity_and_original_limits": "test_js_engine_facade_pure.JSFacadePureContracts.test_01_new_recipe_has_distinct_bound_identity_and_original_limits",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_02_closed_recipe_cannot_add_arbitrary_execution_field": "test_js_engine_facade_pure.JSFacadePureContracts.test_02_closed_recipe_cannot_add_arbitrary_execution_field",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_03_old_recipe_cannot_be_silently_promoted_to_new_analyzer": "test_js_engine_facade_pure.JSFacadePureContracts.test_03_old_recipe_cannot_be_silently_promoted_to_new_analyzer",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_04_below_memory_gate_keeps_zero_anchor_and_never_calls_parser": "test_js_engine_facade_pure.JSFacadePureContracts.test_04_below_memory_gate_keeps_zero_anchor_and_never_calls_parser",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_05_unknown_memory_is_not_assumed_ready": "test_js_engine_facade_pure.JSFacadePureContracts.test_05_unknown_memory_is_not_assumed_ready",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_06_invalid_source_snapshot_is_rejected_before_resource_query": "test_js_engine_facade_pure.JSFacadePureContracts.test_06_invalid_source_snapshot_is_rejected_before_resource_query",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_07_byte_file_and_count_limits_are_unchanged_and_precede_dispatch": "test_js_engine_facade_pure.JSFacadePureContracts.test_07_byte_file_and_count_limits_are_unchanged_and_precede_dispatch",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_08_context_only_is_not_source_analysis_or_resource_acceptance": "test_js_engine_facade_pure.JSFacadePureContracts.test_08_context_only_is_not_source_analysis_or_resource_acceptance",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_09_availability_is_file_integrity_not_memory_or_parser_execution": "test_js_engine_facade_pure.JSFacadePureContracts.test_09_availability_is_file_integrity_not_memory_or_parser_execution",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_10_previous_package_is_consumed_without_mutation_or_old_suite_replay": "test_js_engine_facade_pure.JSFacadePureContracts.test_10_previous_package_is_consumed_without_mutation_or_old_suite_replay",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_11_source_memory_observation_never_turns_unknown_into_success": "test_js_engine_facade_pure.JSFacadePureContracts.test_11_source_memory_observation_never_turns_unknown_into_success",
+    "test_js_engine_facade_pure.JSFacadePureContracts.test_12_dependency_inventory_contains_both_new_mechanism_and_readonly_foundation": "test_js_engine_facade_pure.JSFacadePureContracts.test_12_dependency_inventory_contains_both_new_mechanism_and_readonly_foundation",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_01_repeat_read_uses_same_per_app_bag_identity_not_trace_location": "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_01_repeat_read_uses_same_per_app_bag_identity_not_trace_location",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_02_two_proven_app_allocations_never_share_a_bag": "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_02_two_proven_app_allocations_never_share_a_bag",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_03_alias_write_is_visible_through_same_bag": "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_03_alias_write_is_visible_through_same_bag",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_04_ordinary_field_overwrite_does_not_keep_removed_reference": "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_04_ordinary_field_overwrite_does_not_keep_removed_reference",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_05_missing_field_is_unknown_not_invented_undefined": "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_05_missing_field_is_unknown_not_invented_undefined",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_06_explicit_undefined_is_distinct_from_unobserved_field": "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_06_explicit_undefined_is_distinct_from_unobserved_field",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_07_owner_origin_metadata_is_not_a_reachable_javascript_app": "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_07_owner_origin_metadata_is_not_a_reachable_javascript_app",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_08_bag_escape_preserves_actual_stored_app_reference": "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_08_bag_escape_preserves_actual_stored_app_reference",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_09_closure_stored_in_bag_is_returned_for_real_capture_effect_tracking": "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_09_closure_stored_in_bag_is_returned_for_real_capture_effect_tracking",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_10_nested_objects_are_true_roots_not_owner_metadata_edges": "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_10_nested_objects_are_true_roots_not_owner_metadata_edges",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_11_snapshot_restore_does_not_choose_the_last_analyzed_path": "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_11_snapshot_restore_does_not_choose_the_last_analyzed_path",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_12_write_clones_mutable_value_data_instead_of_borrowing_external_state": "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_12_write_clones_mutable_value_data_instead_of_borrowing_external_state",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_13_request_entry_weakens_module_known_fields_but_keeps_capability_roots": "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_13_request_entry_weakens_module_known_fields_but_keeps_capability_roots",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_14_current_request_explicit_write_can_determine_a_weakened_field": "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_14_current_request_explicit_write_can_determine_a_weakened_field",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_15_second_request_does_not_inherit_first_request_known_write": "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_15_second_request_does_not_inherit_first_request_known_write",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_16_identical_branch_writes_keep_an_exact_field": "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_16_identical_branch_writes_keep_an_exact_field",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_17_different_branch_constants_become_unknown_not_last_writer": "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_17_different_branch_constants_become_unknown_not_last_writer",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_18_source_and_constant_branch_join_preserves_possible_input": "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_18_source_and_constant_branch_join_preserves_possible_input",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_19_one_branch_without_write_is_not_a_constant_success": "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_19_one_branch_without_write_is_not_a_constant_success",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_20_unknown_read_after_join_retains_possible_app_escape_root": "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_20_unknown_read_after_join_retains_possible_app_escape_root",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_21_replaced_locals_are_not_restored_by_repeated_for_app": "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_21_replaced_locals_are_not_restored_by_repeated_for_app",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_22_poison_on_one_branch_survives_branch_join": "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_22_poison_on_one_branch_survives_branch_join",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_23_dynamic_and_prototype_like_writes_are_not_plain_field_writes": "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_23_dynamic_and_prototype_like_writes_are_not_plain_field_writes",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_24_object_and_field_limits_cannot_be_silently_expanded": "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_24_object_and_field_limits_cannot_be_silently_expanded",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_25_branch_join_order_has_the_same_stable_context_digest": "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_25_branch_join_order_has_the_same_stable_context_digest",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_26_context_digest_changes_with_field_or_poison_state": "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_26_context_digest_changes_with_field_or_poison_state",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_27_forged_bag_does_not_allocate_or_gain_a_known_field": "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_27_forged_bag_does_not_allocate_or_gain_a_known_field",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_28_invalid_heap_limit_and_unsafe_keys_are_explicit": "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_28_invalid_heap_limit_and_unsafe_keys_are_explicit",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_29_old_unknown_alias_keeps_actual_reference_after_strong_field_overwrite": "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_29_old_unknown_alias_keeps_actual_reference_after_strong_field_overwrite",
+    "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_30_old_unknown_alias_without_actual_app_never_reaches_owner_metadata": "test_js_engine_heap_pure.JSFrameworkBagHeapPure.test_30_old_unknown_alias_without_actual_app_never_reaches_owner_metadata",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_01_same_bag_alias_write_preserves_app_and_reads_written_input": "test_js_engine_state_pure.JSFlowBagStatePure.test_01_same_bag_alias_write_preserves_app_and_reads_written_input",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_02_opaque_bag_does_not_reach_parent_metadata": "test_js_engine_state_pure.JSFlowBagStatePure.test_02_opaque_bag_does_not_reach_parent_metadata",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_03_opaque_bag_storing_actual_app_revokes_it": "test_js_engine_state_pure.JSFlowBagStatePure.test_03_opaque_bag_storing_actual_app_revokes_it",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_04_replacing_locals_poison_survives_new_access_and_old_alias": "test_js_engine_state_pure.JSFlowBagStatePure.test_04_replacing_locals_poison_survives_new_access_and_old_alias",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_05_real_method_overwrite_still_revokes_app": "test_js_engine_state_pure.JSFlowBagStatePure.test_05_real_method_overwrite_still_revokes_app",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_06_unknown_if_input_and_constant_joins_to_input_not_last_constant": "test_js_engine_state_pure.JSFlowBagStatePure.test_06_unknown_if_input_and_constant_joins_to_input_not_last_constant",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_07_unknown_if_one_unwritten_branch_stays_unknown": "test_js_engine_state_pure.JSFlowBagStatePure.test_07_unknown_if_one_unwritten_branch_stays_unknown",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_08_short_circuit_write_does_not_execute_in_both_branches": "test_js_engine_state_pure.JSFlowBagStatePure.test_08_short_circuit_write_does_not_execute_in_both_branches",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_09_request_baseline_read_unknown_but_current_strong_write_is_known": "test_js_engine_state_pure.JSFlowBagStatePure.test_09_request_baseline_read_unknown_but_current_strong_write_is_known",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_10_unknown_field_alias_retains_app_after_original_slot_is_overwritten": "test_js_engine_state_pure.JSFlowBagStatePure.test_10_unknown_field_alias_retains_app_after_original_slot_is_overwritten",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_11_constant_only_unknown_alias_never_fabricates_parent_reachability": "test_js_engine_state_pure.JSFlowBagStatePure.test_11_constant_only_unknown_alias_never_fabricates_parent_reachability",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_12_dynamic_and_static_field_provenance_can_join_without_python_type_sort": "test_js_engine_state_pure.JSFlowBagStatePure.test_12_dynamic_and_static_field_provenance_can_join_without_python_type_sort",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_13_unknown_closure_bag_field_write_does_not_revoke_app": "test_js_engine_state_pure.JSFlowBagStatePure.test_13_unknown_closure_bag_field_write_does_not_revoke_app",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_14_unknown_closure_returning_actual_app_revokes_it": "test_js_engine_state_pure.JSFlowBagStatePure.test_14_unknown_closure_returning_actual_app_revokes_it",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_15_known_helper_keeps_synchronous_heap_write_and_real_E_receipt": "test_js_engine_state_pure.JSFlowBagStatePure.test_15_known_helper_keeps_synchronous_heap_write_and_real_E_receipt",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_16_same_helper_callsite_distinguishes_ambient_heap_context": "test_js_engine_state_pure.JSFlowBagStatePure.test_16_same_helper_callsite_distinguishes_ambient_heap_context",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_17_unknown_helper_return_preserves_immutable_field_may_roots": "test_js_engine_state_pure.JSFlowBagStatePure.test_17_unknown_helper_return_preserves_immutable_field_may_roots",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_18_null_and_undefined_member_reads_have_no_normal_continuation": "test_js_engine_state_pure.JSFlowBagStatePure.test_18_null_and_undefined_member_reads_have_no_normal_continuation",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_19_unsupported_statement_with_only_bag_parameter_cannot_keep_known_field": "test_js_engine_state_pure.JSFlowBagStatePure.test_19_unsupported_statement_with_only_bag_parameter_cannot_keep_known_field",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_20_factory_calls_allocate_distinct_apps_from_real_call_context": "test_js_engine_state_pure.JSFlowBagStatePure.test_20_factory_calls_allocate_distinct_apps_from_real_call_context",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_21_delete_bag_member_and_locals_replacement_cannot_keep_known_data": "test_js_engine_state_pure.JSFlowBagStatePure.test_21_delete_bag_member_and_locals_replacement_cannot_keep_known_data",
+    "test_js_engine_state_pure.JSFlowBagStatePure.test_22_run_callbacks_are_isolated_from_registration_order_and_module_literal": "test_js_engine_state_pure.JSFlowBagStatePure.test_22_run_callbacks_are_isolated_from_registration_order_and_module_literal",
+    "test_js_engine_string_pure.JSStringMatchPure.test_01_fixed_descriptor_is_not_confused_with_json_regexp_placeholder": "test_js_engine_string_pure.JSStringMatchPure.test_01_fixed_descriptor_is_not_confused_with_json_regexp_placeholder",
+    "test_js_engine_string_pure.JSStringMatchPure.test_02_input_capture_preserves_source_only_on_explicit_success_branch": "test_js_engine_string_pure.JSStringMatchPure.test_02_input_capture_preserves_source_only_on_explicit_success_branch",
+    "test_js_engine_string_pure.JSStringMatchPure.test_03_fixed_capture_does_not_turn_request_control_into_variable_text": "test_js_engine_string_pure.JSStringMatchPure.test_03_fixed_capture_does_not_turn_request_control_into_variable_text",
+    "test_js_engine_string_pure.JSStringMatchPure.test_04_constant_prefix_capture_is_exact_constant_without_source": "test_js_engine_string_pure.JSStringMatchPure.test_04_constant_prefix_capture_is_exact_constant_without_source",
+    "test_js_engine_string_pure.JSStringMatchPure.test_05_proven_constant_no_match_returns_null_not_capture_source": "test_js_engine_string_pure.JSStringMatchPure.test_05_proven_constant_no_match_returns_null_not_capture_source",
+    "test_js_engine_string_pure.JSStringMatchPure.test_06_empty_input_distinguishes_empty_capture_from_nonempty_requirement": "test_js_engine_string_pure.JSStringMatchPure.test_06_empty_input_distinguishes_empty_capture_from_nonempty_requirement",
+    "test_js_engine_string_pure.JSStringMatchPure.test_07_global_and_other_unmodeled_flags_are_not_ignored": "test_js_engine_string_pure.JSStringMatchPure.test_07_global_and_other_unmodeled_flags_are_not_ignored",
+    "test_js_engine_string_pure.JSStringMatchPure.test_08_dynamic_pattern_and_unproven_receiver_remain_unknown": "test_js_engine_string_pure.JSStringMatchPure.test_08_dynamic_pattern_and_unproven_receiver_remain_unknown",
+    "test_js_engine_string_pure.JSStringMatchPure.test_09_backreference_lookaround_nested_group_and_alternation_are_explicit_gaps": "test_js_engine_string_pure.JSStringMatchPure.test_09_backreference_lookaround_nested_group_and_alternation_are_explicit_gaps",
+    "test_js_engine_string_pure.JSStringMatchPure.test_10_capture_index_bounds_do_not_fabricate_request_source": "test_js_engine_string_pure.JSStringMatchPure.test_10_capture_index_bounds_do_not_fabricate_request_source",
+    "test_js_engine_string_pure.JSStringMatchPure.test_11_literal_end_anchor_uses_suffix_not_first_equal_substring": "test_js_engine_string_pure.JSStringMatchPure.test_11_literal_end_anchor_uses_suffix_not_first_equal_substring",
+    "test_js_engine_string_pure.JSStringMatchPure.test_12_character_class_capture_is_conditional_and_compiled_value_is_stable": "test_js_engine_string_pure.JSStringMatchPure.test_12_character_class_capture_is_conditional_and_compiled_value_is_stable",
+    "test_js_engine_string_pure.JSStringMatchPure.test_13_line_break_constant_is_unknown_without_running_regex_or_forging_null": "test_js_engine_string_pure.JSStringMatchPure.test_13_line_break_constant_is_unknown_without_running_regex_or_forging_null",
+    "test_js_engine_string_pure.JSStringMatchPure.test_14_corrupted_private_compiled_state_cannot_mint_capture_source": "test_js_engine_string_pure.JSStringMatchPure.test_14_corrupted_private_compiled_state_cannot_mint_capture_source",
+    "test_js_engine_string_pure.JSStringMatchPure.test_15_legacy_literal_punctuation_preserves_conditional_capture": "test_js_engine_string_pure.JSStringMatchPure.test_15_legacy_literal_punctuation_preserves_conditional_capture",
+    "test_js_engine_string_pure.JSStringMatchPure.test_16_punctuation_constant_capture_remains_constant_without_source": "test_js_engine_string_pure.JSStringMatchPure.test_16_punctuation_constant_capture_remains_constant_without_source",
+    "test_js_engine_string_pure.JSStringMatchPure.test_17_unmodeled_word_identity_escape_is_not_granted_by_punctuation_support": "test_js_engine_string_pure.JSStringMatchPure.test_17_unmodeled_word_identity_escape_is_not_granted_by_punctuation_support",
+    "test_js_engine_string_pure.JSStringMatchPure.test_18_punctuation_does_not_relax_unmodeled_flags": "test_js_engine_string_pure.JSStringMatchPure.test_18_punctuation_does_not_relax_unmodeled_flags",
+    "test_js_engine_string_pure.JSStringMatchPure.test_19_identity_escape_does_not_admit_line_or_space_escape": "test_js_engine_string_pure.JSStringMatchPure.test_19_identity_escape_does_not_admit_line_or_space_escape",
+    "test_js_engine_string_pure.JSStringMatchPure.test_20_old_private_model_keeps_its_original_punctuation_gap": "test_js_engine_string_pure.JSStringMatchPure.test_20_old_private_model_keeps_its_original_punctuation_gap"
+  },
+  "product_AI_calls": 0,
+  "production_binding": "30d023d0e01469449725add6faaf7bd5e6c5ee2bc92e81aa44d44f1b62338b8f",
+  "production_files": [
+    {
+      "bytes": 473,
+      "path": "rules/javascript-request-flow/0.3.0-rc2/corpus.json",
+      "sha256": "0d6cd3e389ec3ee0f7f88d5cee934621b257cf9ba6f6f3504dc1904825774a61"
+    },
+    {
+      "bytes": 4064,
+      "path": "rules/javascript-request-flow/0.3.0-rc2/function-models.json",
+      "sha256": "3736f8742c8bfae2551dcb366786cda1eb24f86bfab29452a8867836daf1420b"
+    },
+    {
+      "bytes": 894,
+      "path": "rules/javascript-request-flow/0.3.0-rc2/recipe.json",
+      "sha256": "efe4fb0fd764031e1e2373100ef107bf345badfe403520217fe7dc3d1b5054ff"
+    },
+    {
+      "bytes": 1744,
+      "path": "rules/javascript-request-flow/0.3.0-rc2/方法与修订说明.md",
+      "sha256": "ef4c89f2c3f45b609b6f75bb4a8ce762127df00e5aebb6b5281740df5fadc65d"
+    },
+    {
+      "bytes": 15894,
+      "path": "src/product_console/security/ai/javascript_flow_engine_v3_r2.py",
+      "sha256": "410c468954cedf1d5ab821a5be933220f5a77462693a90f21b3511624cfccdbd"
+    },
+    {
+      "bytes": 104,
+      "path": "src/security_engine/experience_js_v3_r2/__init__.py",
+      "sha256": "6d98c395ec0165f368f40061aa0211a90c93dc414ab32db1042ed1c4e5ebc6fe"
+    },
+    {
+      "bytes": 8914,
+      "path": "src/security_engine/experience_js_v3_r2/flow.py",
+      "sha256": "e8f80698d8ab5e2976af1b5fc49c0ec0ba6dcd3ea4c2109242553f77d21cdc1f"
+    },
+    {
+      "bytes": 2139,
+      "path": "tests/verification/d157_r2/js_engine_materials/README.md",
+      "sha256": "35b5353d457fb0306a537f0b1f65afd6724e3552a7680cf40d156b9f38dcd195"
+    },
+    {
+      "bytes": 953,
+      "path": "tests/verification/d157_r2/js_engine_materials/expectations-frozen-v1.json",
+      "sha256": "d0c826014736fd3a3115156efbde5beaddf39474c23da79a66d4b1c7a894a1fb"
+    },
+    {
+      "bytes": 7633,
+      "path": "tests/verification/d157_r2/js_engine_materials/lexical-corpus-frozen-v1.json",
+      "sha256": "3709dc30983c816642056a4c6f60599b179f500b651885248e2b79a53b15b2ea"
+    },
+    {
+      "bytes": 15370,
+      "path": "tests/verification/d157_r2/test_js_engine_lexical_pure.py",
+      "sha256": "92114ec40438d25d3e22009328ce5e42ee8143ba963cdcb96fed52a9c956f850"
+    },
+    {
+      "bytes": 10652,
+      "path": "tests/verification/d157_r2/test_js_engine_lexical_source.py",
+      "sha256": "33e377299e4328a90e61921a853b9d8717fd052f6d20d365b20a7559a8498eb7"
+    },
+    {
+      "bytes": 1597,
+      "path": "tests/verification/d157_r2/test_js_engine_regression.py",
+      "sha256": "94ac894510fdabf6961dc4b183d9ce031ab2316b1e2dc7d0958c5437235c8b69"
+    },
+    {
+      "bytes": 3146,
+      "path": "tests/verification/d157_r2/test_js_engine_revision_pure.py",
+      "sha256": "742bdab3b33614f57091fa33c329afa51332ef95230b9d3e1c35303b559d1ac4"
+    },
+    {
+      "bytes": 36222,
+      "path": "实施记录/引擎窗口/E0026_D157_JS数据对象修复/revision-02/author_runner.py",
+      "sha256": "ce665d7aa6b6ee3dbb05c01519d3aa62c182f7a54cb66e95f386d1e78200cd80"
+    }
+  ],
+  "recipe_id": "javascript-request-flow/0.3.0-rc2",
+  "schema": "e0026-author-plan/1",
+  "source_parser_method_ids": [
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_01_ordinary_locals_write_before_route",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_02_ordinary_locals_write_after_route",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_03_locals_alias_write",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_04_same_callback_fixed_field_not_taint",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_05_same_callback_input_field_read",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_06_two_app_bags_do_not_overwrite",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_07_other_app_bag_escape_does_not_revoke_target",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_08_unknown_formatter_stored_without_call",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_09_framework_settings_locals_and_listener",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_10_renamed_identifiers_same_data_object",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_11_empty_bag_escape_not_parent_reference",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_12_bag_containing_parent_escape",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_13_bag_containing_captured_writer_escape",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_14_nested_parent_in_bag_escape",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_15_bag_alias_parent_escape",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_16_request_saved_in_bag_escape",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_17_local_only_callback_in_bag_does_not_revoke_app",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_18_real_method_overwrite_still_revokes",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_19_locals_replacement_not_restored",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_20_dynamic_bag_member_write_unknown",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_21_prototype_bag_write_unknown",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_22_accessor_definition_unknown",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_23_old_bag_alias_after_replacement_unknown",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_24_real_method_value_escape_remains_unknown",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_25_cross_request_write_not_analysis_order_source",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_26_cross_request_registration_order_reversed",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_27_module_constant_not_cross_request_proof",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_28_module_constant_order_reversed_not_proof",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_29_branch_input_and_fixed_join_keeps_may_source",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_30_branch_fixed_values_do_not_create_taint",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_31_branch_write_or_unwritten_is_unknown",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_32_helper_writes_and_returns_field",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_33_helper_reads_caller_field_state",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_34_helper_branch_joins_field_source",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_35_helper_escaped_bag_remains_unknown",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_36_same_request_fixed_overwrite_clears_earlier_source",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_37_same_request_input_overwrite_fixed",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_38_unwritten_field_is_not_undefined_proof",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_39_callback_accessor_change_preserves_unknown",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_40_complete_startup_locals_crossfile_match_flow",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_41_complete_shape_fixed_overwrite_normal",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_42_complete_shape_real_method_overwrite",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_43_complete_shape_parent_in_bag_escape",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_44_complete_shape_fixed_no_match_not_input",
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_45_repeated_factory_calls_have_distinct_bags",
+    "test_js_engine_regression.RC2OldPackageSourceCompatibility.test_55_old_and_new_packages_consume_one_original_request_snapshot_separately",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_01_module_factory_captures_express",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_02_factory_object_field_preserves_returned_app",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_03_same_name_parameter_is_explicit_known_factory",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_04_factory_member_write_before_app_return",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_05_captured_factory_alias_remains_lexical",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_06_same_name_local_scalar_does_not_become_factory",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_07_same_name_unknown_parameter_does_not_use_outer_factory",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_08_captured_factory_overwritten_before_call",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_09_captured_factory_opaque_escape_before_call",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_10_returned_nested_closure_still_unknown",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_11_factory_instance_escape_does_not_revoke_other_instance",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_12_factory_app_current_request_fixed_overwrite_is_normal"
+  ],
+  "spent_author_seconds": 14.26699999999255,
+  "target_source_execution": false,
+  "targeted_source_parser_method_ids": [
+    "test_js_engine_regression.RC2OriginalDataObjectSourceCases.test_45_repeated_factory_calls_have_distinct_bags",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_01_module_factory_captures_express",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_02_factory_object_field_preserves_returned_app",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_03_same_name_parameter_is_explicit_known_factory",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_04_factory_member_write_before_app_return",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_05_captured_factory_alias_remains_lexical",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_06_same_name_local_scalar_does_not_become_factory",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_07_same_name_unknown_parameter_does_not_use_outer_factory",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_08_captured_factory_overwritten_before_call",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_09_captured_factory_opaque_escape_before_call",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_10_returned_nested_closure_still_unknown",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_11_factory_instance_escape_does_not_revoke_other_instance",
+    "test_js_engine_lexical_source.JSFactoryLexicalSourceCases.test_12_factory_app_current_request_fixed_overwrite_is_normal"
+  ],
+  "task_id": "E0026/D157",
+  "test_modules": [
+    "test_js_engine_regression",
+    "test_js_engine_lexical_pure",
+    "test_js_engine_lexical_source",
+    "test_js_engine_revision_pure"
+  ]
+}

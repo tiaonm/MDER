@@ -1,0 +1,181 @@
+{
+  "schema": "mder-handoff-evidence-index/1",
+  "version": "0.40.0rc4",
+  "generated_date": "2026-11-09",
+  "recipe": "javascript-request-flow/0.3.0-rc2",
+  "scope": {
+    "d157": "仅已冻结的开发与平台范围；未重跑；不证明独立泛化或正式发布。",
+    "originals": "相对于证据包根目录的受控原件指针；Git 中不包含原件。",
+    "historical": "D148、D154 是较早独立批次，不计入本版 D157 验收。"
+  },
+  "d157": {
+    "author_methods_passed": 197,
+    "actual_source_author_methods_passed": 58,
+    "known_source_regions_passed": 4,
+    "original_platform_prefix_checks_passed": 12,
+    "later_platform_tail_checks_passed": 7,
+    "browser_checks_passed": 14,
+    "unchanged_restart_records": 48,
+    "tail_freeze_files_verified": 635,
+    "tail_child_artifacts_verified": 19,
+    "original_platform_request_drain_confirmed": false,
+    "later_platform_request_drain_confirmed": true,
+    "product_ai_calls": 0,
+    "docker_commands": 0,
+    "target_started": false,
+    "independent_new_project_effect_evaluated": false,
+    "production_published": false
+  },
+  "files": [
+    {
+      "path": "runtime/d157/CHECKPOINT.json",
+      "bytes": 3322,
+      "sha256": "c5bcedbd7dd65722d4d625ae9114a50ae8cb197f1e2e1a76abc5f5f7c3a65de8",
+      "role": "d157-checkpoint"
+    },
+    {
+      "path": "runtime/d157/r2/final-freeze.json",
+      "bytes": 156073,
+      "sha256": "7724438a4eddba92b89f92cc3efb635e154bf7d0e2c9a7bcd9aee8850987689f",
+      "role": "d157-original-freeze"
+    },
+    {
+      "path": "runtime/d157/r2/platform-tail-freeze.json",
+      "bytes": 166645,
+      "sha256": "37efc4a78476351b8d6764834842bc08df8130ae5c2dbc359bcb5d91cb25205d",
+      "role": "d157-tail-freeze"
+    },
+    {
+      "path": "runtime/d157/r2/platform-tail-prep/original-readback.json",
+      "bytes": 3090,
+      "sha256": "80e0946740c4e4ca2859f4073552f441b7d232cb38ffd4f57c54b9aaf4a336c8",
+      "role": "d157-tail-original-readback"
+    },
+    {
+      "path": "runtime/d157/standalone/runs/run-20261109-130004-8d019c/author/output/result.json",
+      "bytes": 151210,
+      "sha256": "c36277969f9d089170617f833a08b4248beea904db6cc1ff055045ee99472968",
+      "role": "d157-rc2-author-result"
+    },
+    {
+      "path": "runtime/d157/standalone/runs/run-20261109-130004-8d019c/author/output/unittest.log",
+      "bytes": 35937,
+      "sha256": "abf62c6db05d130a9e8d7b6d9d3ea4669f93b34e5600586eadc79b65d65ebd7e",
+      "role": "d157-rc2-author-log"
+    },
+    {
+      "path": "runtime/d157/regression/run-d3fe5abee4c6/result.json",
+      "bytes": 1455,
+      "sha256": "2271cf7fa0ce2a7271d550dba19b4d28981f39c1fbdf6b1e63229bd184af8957",
+      "role": "d157-rc2-known-source-regression"
+    },
+    {
+      "path": "runtime/d157/standalone/runs/run-20261109-130004-8d019c/result.json",
+      "bytes": 1411,
+      "sha256": "63cf4680db1a0282c5696c5163e0dacd92ce474ab1011d05398a75216512e755",
+      "role": "d157-rc2-original-failed-run"
+    },
+    {
+      "path": "runtime/d157/platform/attempt-75904f058a83/result.json",
+      "bytes": 1156,
+      "sha256": "57355f72e42b589225b51bf7375795073968850b6a4b820a02df4c2b308a134a",
+      "role": "d157-rc2-original-failed-platform-result"
+    },
+    {
+      "path": "runtime/d157/platform/attempt-75904f058a83/browser-result.json",
+      "bytes": 886,
+      "sha256": "1f0c0ee0fa5907ac49ad0e5cf05587d023a8739c26f44443f669cf5d025e9829",
+      "role": "d157-rc2-original-failed-browser-result"
+    },
+    {
+      "path": "runtime/d157/platform/attempt-75904f058a83/cleanup.json",
+      "bytes": 388,
+      "sha256": "7e18251b462c5f3120bf0fbdea84958732910501d8861630f22344f84399eac6",
+      "role": "d157-rc2-original-incomplete-cleanup"
+    },
+    {
+      "path": "runtime/d157/platform/attempt-75904f058a83/failure.txt",
+      "bytes": 374,
+      "sha256": "2e0aae9b3910ebb468e4dd586f165cc559594fcff58f4a3edbee8cf09b64cf53",
+      "role": "d157-rc2-original-platform-failure"
+    },
+    {
+      "path": "runtime/d157/platform/attempt-75904f058a83/service.stderr.log",
+      "bytes": 5878,
+      "sha256": "7458ce7bc5029aa6a8ddbc4fbbfd90a39a5d66e3c4e3405ebf741cdc6625f467",
+      "role": "d157-rc2-original-platform-service-log"
+    },
+    {
+      "path": "runtime/d157/platform-tail/run-20261109-131621-a52aac/result.json",
+      "bytes": 4479,
+      "sha256": "c5c4be0bc4a0f0e95a51f9b61b8cda1615b20d826de6231d7e4bace04bc63a4e",
+      "role": "d157-tail-result"
+    },
+    {
+      "path": "runtime/d157/platform-tail/run-20261109-131621-a52aac/browser-result.json",
+      "bytes": 1535,
+      "sha256": "fa5b677839443aeb53fd8abdd682b9cf92ca781e9ec3517003f403f9df1dd2c5",
+      "role": "d157-tail-browser-result"
+    },
+    {
+      "path": "runtime/d157/platform-tail/run-20261109-131621-a52aac/cleanup.json",
+      "bytes": 740,
+      "sha256": "603ab398b55a9073c6806f422c9fe421c621d7284f2e1ff2801e6c6e085af4f7",
+      "role": "d157-tail-cleanup"
+    },
+    {
+      "path": "runtime/d157/platform-tail/run-20261109-131621-a52aac/restart-before.json",
+      "bytes": 6281,
+      "sha256": "28a61eacf58b70e6d02b6e7cbadc6f8540de33d5e550b4dfc0947cc94fdea1d0",
+      "role": "d157-tail-restart-before"
+    },
+    {
+      "path": "runtime/d157/platform-tail/run-20261109-131621-a52aac/restart-after.json",
+      "bytes": 6281,
+      "sha256": "28a61eacf58b70e6d02b6e7cbadc6f8540de33d5e550b4dfc0947cc94fdea1d0",
+      "role": "d157-tail-restart-after"
+    },
+    {
+      "path": "runtime/d157/platform-tail/run-20261109-131621-a52aac/service.stderr.log",
+      "bytes": 5139,
+      "sha256": "7693fdcf31145d2ac88c8068116de951166c36ee7abb0fdcb6101e9e542092d7",
+      "role": "d157-tail-service-log"
+    },
+    {
+      "path": "runtime/d157/standalone/runs/run-20261109-021058-32fbe3/result.json",
+      "bytes": 1113,
+      "sha256": "3308f2e8b0c95c631bd7e4dda717b5ecb03f93a860d62174f15de5bd5bd1a930",
+      "role": "d157-rc1-failed-run"
+    },
+    {
+      "path": "runtime/d157/standalone/runs/run-20261109-021058-32fbe3/author/output/result.json",
+      "bytes": 127840,
+      "sha256": "c9f00c307449ed08ec3ccc4dffed21dfc6af4848ccbdbda6a1ccb01a3f45b5ed",
+      "role": "d157-rc1-failed-author-result"
+    },
+    {
+      "path": "runtime/d157/standalone/runs/run-20261109-021058-32fbe3/author/output/unittest.log",
+      "bytes": 36788,
+      "sha256": "33c92b8422dff959679ce89db2dfec60d4a40388b22e546fb5525ba13d0ea96e",
+      "role": "d157-rc1-failed-author-log"
+    },
+    {
+      "path": "runtime/d157/standalone/runs/run-20261109-023654-c502b2/result.json",
+      "bytes": 775,
+      "sha256": "92f838e9554f78b6111059c52500e9c42e307e850c740b297f331663170051cc",
+      "role": "d157-rc2-resource-blocked-run"
+    },
+    {
+      "path": "runtime/d154/platform/attempt-36087c1c6039/result.json",
+      "bytes": 1409,
+      "sha256": "7837697841a809a961573e5a43959fcf90f72efd6920777dc2a9dd9886d9c4ef",
+      "role": "historical-d154-python-static-feedback"
+    },
+    {
+      "path": "runtime/d148/fullchain-closure.json",
+      "bytes": 4453,
+      "sha256": "f846bffe6fed2c6330e871e6f23a0a540ab0a611eee3246694a6c47bc567e3ee",
+      "role": "historical-d148-codex-experimental-chain"
+    }
+  ]
+}

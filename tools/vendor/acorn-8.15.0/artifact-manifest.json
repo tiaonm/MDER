@@ -1,0 +1,39 @@
+{
+  "schema": "e24-acorn-artifact/1",
+  "name": "acorn",
+  "version": "8.15.0",
+  "license": "MIT",
+  "declared_upstream_tarball": "https://registry.npmjs.org/acorn/-/acorn-8.15.0.tgz",
+  "dist_integrity": "sha512-NZyJarBfL7nWwIq+FDL6Zp/yHEhePMNnnJ0y3qfieCrmNvYct8uvtiV41UvlSe6apAfk0fY1FbWx+NwfmpvtTg==",
+  "integrity_scope": "supplied_metadata_archive_consistency_not_publisher_signature",
+  "network_requests": 0,
+  "install_or_build": false,
+  "package_execution": false,
+  "files": [
+    {
+      "path": "acorn-8.15.0.tgz",
+      "bytes": 130851,
+      "sha256": "e46eae89bd9761f16d1d25563b837b55b4b78f3ece06ee0b9789cb2644f523b3"
+    },
+    {
+      "path": "package/LICENSE",
+      "bytes": 1099,
+      "sha256": "76a876cf886ff9be2a8b5e2e86514fed06223c8c9f0c1e9ee9606e93841e00b7"
+    },
+    {
+      "path": "package/dist/acorn.mjs",
+      "bytes": 229792,
+      "sha256": "b4c8c70200e72bae33cf1085e0ecb1e792c1b6924ed50cab817caf14f51bb249"
+    },
+    {
+      "path": "package/package.json",
+      "bytes": 1061,
+      "sha256": "9e422c8225c9cc4c774e9a9392d0ecac7f766b46122ef2db99db0fc4bbedc247"
+    },
+    {
+      "path": "version-metadata.json",
+      "bytes": 1590,
+      "sha256": "b2163abe5cf91271d61f565c0ce33d5f233a3c282e045bbd096881ba9316fc7f"
+    }
+  ]
+}

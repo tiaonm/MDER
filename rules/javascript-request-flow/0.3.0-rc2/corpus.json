@@ -1,0 +1,12 @@
+{
+  "schema": "E0026-js-lexical-regression-reference/1",
+  "regression_corpus_ref": {
+    "path": "rules/javascript-request-flow/0.3.0-rc1/corpus.json",
+    "bytes": 30048,
+    "sha256": "5e694a105dbab66dd2ca247b73789db2169ed02ff2f98985c1436db693e410ef"
+  },
+  "expectations_unchanged": true,
+  "source_execution": false,
+  "security_confirmation": false,
+  "new_materials_path": "tests/verification/d157_r2/js_engine_materials/lexical-corpus-frozen-v1.json"
+}

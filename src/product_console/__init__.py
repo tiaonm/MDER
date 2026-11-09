@@ -2,4 +2,4 @@
 # 这里的工作树版本与历史发布分别存在，不能据当前字符串追认旧运行成绩。
 """Project testing workbench and bounded defensive security checks."""
 
-__version__ = "0.38.0rc1"
+__version__ = "0.40.0rc4"

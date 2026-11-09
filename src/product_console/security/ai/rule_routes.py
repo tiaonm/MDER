@@ -15,6 +15,7 @@ def routes(handler,parts,key,broker):
         body=handler.read_body(maximum=2*1024*1024 if parts==['datasets']else 8192)
         if parts==['datasets']:value=Datasets(broker).register(body,key)
         elif len(parts)==3 and parts[0]=='datasets'and parts[2]=='review':value=Datasets(broker).review(parts[1],body,key)
+        elif parts==['source-analysis']:value=service.source_analysis(body,key)
         elif parts==['drafts']:value=service.create(body,key)
         elif len(parts)==3 and parts[0]=='drafts':
             action={'evaluate':service.evaluate,'trial':service.run,'publish':service.publish}.get(parts[2])

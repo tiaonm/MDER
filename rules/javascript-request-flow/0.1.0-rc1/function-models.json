@@ -1,0 +1,83 @@
+{
+  "schema": "javascript-function-models/1",
+  "version": "0.1.0-rc1",
+  "origin": "E0024_original_bounded_models_from_D155_author_contract_not_independent_evaluation",
+  "source": {
+    "id": "express.route-request-fields",
+    "modules": [
+      "express"
+    ],
+    "factory_calls": [
+      "default",
+      "Router"
+    ],
+    "route_methods": [
+      "get",
+      "post",
+      "put",
+      "patch",
+      "delete",
+      "all"
+    ],
+    "callback_request_parameter": 0,
+    "fields": [
+      "query",
+      "body",
+      "params",
+      "headers"
+    ]
+  },
+  "sinks": {
+    "mysql.connection.query": {
+      "mechanism": "sql",
+      "module": "mysql",
+      "factory": "createConnection",
+      "method": "query",
+      "argument": 0,
+      "bound_values_argument": 1
+    },
+    "mysql2.connection.query": {
+      "mechanism": "sql",
+      "module": "mysql2",
+      "factory": "createConnection",
+      "method": "query",
+      "argument": 0,
+      "bound_values_argument": 1
+    },
+    "child_process.exec": {
+      "mechanism": "command",
+      "module": "child_process",
+      "member": "exec",
+      "argument": 0
+    },
+    "http.get": {
+      "mechanism": "outbound",
+      "module": "http",
+      "member": "get",
+      "argument": 0
+    },
+    "https.get": {
+      "mechanism": "outbound",
+      "module": "https",
+      "member": "get",
+      "argument": 0
+    }
+  },
+  "normal_controls": {
+    "child_process.execFile": "not_shell_command",
+    "binding_sql_values": "not_query_text"
+  },
+  "conditions": [
+    "module_and_receiver_identity_proven",
+    "actual_express_route_callback_request_parameter",
+    "source_reaches_modeled_text_argument",
+    "conditional_static_candidate_requires_review"
+  ],
+  "exceptions": [
+    "fixed_literal_text",
+    "bound_values_do_not_control_query_structure",
+    "unresolved_identity_and_effect_are_unknown"
+  ],
+  "source_execution": false,
+  "security_confirmation": false
+}

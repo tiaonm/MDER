@@ -912,8 +912,49 @@
       ],
       "format": "esm"
     },
+    "src/security/feedback-state.mjs": {
+      "bytes": 633,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/security/js-flow-state.mjs": {
+      "bytes": 6534,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/security/StaticFeedbackPanel.jsx": {
+      "bytes": 11667,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/security/api.js",
+          "kind": "import-statement",
+          "original": "./api.js"
+        },
+        {
+          "path": "src/security/feedback-state.mjs",
+          "kind": "import-statement",
+          "original": "./feedback-state.mjs"
+        },
+        {
+          "path": "src/security/js-flow-state.mjs",
+          "kind": "import-statement",
+          "original": "./js-flow-state.mjs"
+        },
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
     "src/security/RuleWorkbench.jsx": {
-      "bytes": 19023,
+      "bytes": 25799,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -934,6 +975,16 @@
           "path": "src/security/ExternalDatasetPanel.jsx",
           "kind": "import-statement",
           "original": "./ExternalDatasetPanel.jsx"
+        },
+        {
+          "path": "src/security/StaticFeedbackPanel.jsx",
+          "kind": "import-statement",
+          "original": "./StaticFeedbackPanel.jsx"
+        },
+        {
+          "path": "src/security/js-flow-state.mjs",
+          "kind": "import-statement",
+          "original": "./js-flow-state.mjs"
         },
         {
           "path": "src/security/external-state.mjs",
@@ -1536,7 +1587,7 @@
           "bytesInOutput": 146
         },
         "src/security/SecurityWorkbench.jsx": {
-          "bytesInOutput": 19391
+          "bytesInOutput": 19386
         },
         "src/security/api.js": {
           "bytesInOutput": 1448
@@ -1551,7 +1602,7 @@
           "bytesInOutput": 0
         },
         "src/security/SemgrepTasks.jsx": {
-          "bytesInOutput": 12290
+          "bytesInOutput": 12283
         },
         "src/security/SQLRuleSelection.jsx": {
           "bytesInOutput": 5913
@@ -1560,13 +1611,13 @@
           "bytesInOutput": 5810
         },
         "src/security/NativeTasks.jsx": {
-          "bytesInOutput": 11810
+          "bytesInOutput": 11880
         },
         "src/security/native-selection-state.mjs": {
           "bytesInOutput": 9453
         },
         "src/security/ProjectAnalysis.jsx": {
-          "bytesInOutput": 9080
+          "bytesInOutput": 9070
         },
         "src/security/project-analysis-state.mjs": {
           "bytesInOutput": 1510
@@ -1575,16 +1626,16 @@
           "bytesInOutput": 0
         },
         "src/security/EngineIntegration.jsx": {
-          "bytesInOutput": 21096
+          "bytesInOutput": 21069
         },
         "src/security/EngineKernelDrafts.jsx": {
-          "bytesInOutput": 6693
+          "bytesInOutput": 6689
         },
         "src/security/kernel-draft-state.mjs": {
           "bytesInOutput": 4900
         },
         "src/security/EngineRunEvaluation.jsx": {
-          "bytesInOutput": 7233
+          "bytesInOutput": 7304
         },
         "src/security/engine-run-evaluation-state.mjs": {
           "bytesInOutput": 6539
@@ -1596,7 +1647,7 @@
           "bytesInOutput": 0
         },
         "src/security/AIWorkbench.jsx": {
-          "bytesInOutput": 26013
+          "bytesInOutput": 25962
         },
         "src/security/ai-state.mjs": {
           "bytesInOutput": 1015
@@ -1605,7 +1656,7 @@
           "bytesInOutput": 0
         },
         "src/security/RuleWorkbench.jsx": {
-          "bytesInOutput": 18569
+          "bytesInOutput": 26314
         },
         "src/security/rule-state.mjs": {
           "bytesInOutput": 1090
@@ -1615,6 +1666,15 @@
         },
         "src/security/external-state.mjs": {
           "bytesInOutput": 3278
+        },
+        "src/security/StaticFeedbackPanel.jsx": {
+          "bytesInOutput": 11214
+        },
+        "src/security/feedback-state.mjs": {
+          "bytesInOutput": 382
+        },
+        "src/security/js-flow-state.mjs": {
+          "bytesInOutput": 4356
         },
         "src/security/FindingsWorkbench.jsx": {
           "bytesInOutput": 24851
@@ -1626,7 +1686,7 @@
           "bytesInOutput": 7955
         },
         "src/security/RepairWorkbench.jsx": {
-          "bytesInOutput": 15451
+          "bytesInOutput": 15444
         },
         "src/security/repairs.css": {
           "bytesInOutput": 0
@@ -1638,7 +1698,7 @@
           "bytesInOutput": 0
         },
         "src/security/HTTPMaterials.jsx": {
-          "bytesInOutput": 15653
+          "bytesInOutput": 15696
         },
         "src/security/http-intake.js": {
           "bytesInOutput": 3673
@@ -1656,7 +1716,7 @@
           "bytesInOutput": 0
         }
       },
-      "bytes": 520618
+      "bytes": 544388
     },
     "../../src/product_console/static/security.css": {
       "imports": [],

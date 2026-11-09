@@ -12,12 +12,135 @@ from .rule_repository import RuleRepository
 from . import rule_engine as engine
 from . import recipe_registry as recipes
 from .rule_datasets import Datasets
+from .packaged_analysis import scored_source_identity, retained_evidence, prepare_analysis
 import base64
 
 DATASET='rules/experience-review-corpus/0.1.0-rc1/corpus.json'
 DATASET_SHA='86046730f26f100cfea843868322b0836bb7ad6788e82060d77d272f4a326c24'
 CHANNELS={'experimental','production'}
 EXTERNAL_POLICY='external-review-admission/1'
+# rc2引用式材料只有这份已交回计划授权；它是评估输入，不冒充E算法运行依赖。
+JS_RC2_CORPUS_PLAN = {
+    'path': '实施记录/引擎窗口/E0026_D157_JS数据对象修复/revision-02/author_plan.json',
+    'bytes': 102402, 'sha256': '88ab081587081c806996fa9b149532105ce9b79a69edb0146de992fa127e172e'}
+_RC2_REFERENCE = 'rules/javascript-request-flow/0.3.0-rc2/corpus.json'
+_RC2_OLD_CORPUS = 'rules/javascript-request-flow/0.3.0-rc1/corpus.json'
+_RC2_NEW_CORPUS = 'tests/verification/d157_r2/js_engine_materials/lexical-corpus-frozen-v1.json'
+
+
+def _corpus_json(raw):
+    """引用材料严格解码：重复键、非JSON常数或损坏输入不能被后值悄悄覆盖。"""
+    def pairs(items):
+        result = {}
+        for key, value in items:
+            if key in result:
+                raise ValueError('duplicate_json_key')
+            result[key] = value
+        return result
+    try:
+        return json.loads(raw, object_pairs_hook=pairs,
+            parse_constant=lambda value: (_ for _ in ()).throw(ValueError('non_json_constant')))
+    except (ValueError, UnicodeError, RecursionError):
+        c.fail('RULE_CORPUS_FORMAT', '内部评估材料不是严格JSON，未补空案例。', 409)
+
+
+def _read_corpus_member(root, ref):
+    """按准确相对路径/字节数/SHA读取本地评估原件，不跟随到工作根以外。"""
+    c.fields(ref, {'path', 'bytes', 'sha256'})
+    c.relative_path(ref['path']); c.sha(ref['sha256'])
+    if type(ref['bytes']) is not int or not 0 < ref['bytes'] <= 256 * 1024:
+        c.fail('RULE_CORPUS_CHANGED', '内部评估原件大小无效或超限。', 409)
+    base = Path(root).resolve(); path = base / ref['path']
+    try:
+        if not path.is_file() or path.is_symlink() or not path.resolve().is_relative_to(base):
+            c.fail('RULE_CORPUS_CHANGED', '内部评估原件缺失或越出准确工作根。', 409)
+        raw = path.read_bytes()
+    except OSError:
+        c.fail('RULE_CORPUS_CHANGED', '内部评估原件不可读。', 409)
+    if len(raw) != ref['bytes'] or c.digest(raw) != ref['sha256']:
+        c.fail('RULE_CORPUS_CHANGED', '内部评估原件字节或摘要已变化。', 409)
+    return raw
+
+
+def _rc2_internal_corpus(root, recipe):
+    """纯读取rc2的45+12作者回归，保存两层原件；不派发解析器或平台任务。
+
+    descriptor只引用来源，不是案例本身。计划授权、来源原字节、案例集合及组合身份
+    分别记录；作者资料既不是未见独立评价，也不授予production晋级。
+    """
+    plan = _corpus_json(_read_corpus_member(root, JS_RC2_CORPUS_PLAN))
+    if type(plan) is not dict or plan.get('recipe_id') != recipes.JS_FLOW_V3_R2_ID:
+        c.fail('RULE_CORPUS_PLAN', '引用式内部资料缺准确rc2冻结计划。', 409)
+    def member(name):
+        rows = [row for key in ('production_files', 'dependency_refs')
+                for row in plan.get(key, []) if type(row) is dict and row.get('path') == name]
+        if len(rows) != 1:
+            c.fail('RULE_CORPUS_PLAN', '内部资料不在冻结计划的准确白名单或引用重复。', 409)
+        return deepcopy(rows[0])
+    descriptor_ref = member(_RC2_REFERENCE)
+    reference = _corpus_json(_read_corpus_member(root, descriptor_ref))
+    c.fields(reference, {'schema', 'regression_corpus_ref', 'expectations_unchanged',
+                         'source_execution', 'security_confirmation', 'new_materials_path'})
+    if (reference['schema'] != 'E0026-js-lexical-regression-reference/1'
+            or reference['expectations_unchanged'] is not True
+            or reference['source_execution'] is not False or reference['security_confirmation'] is not False
+            or reference['new_materials_path'] != _RC2_NEW_CORPUS
+            or reference['regression_corpus_ref'] != member(_RC2_OLD_CORPUS)):
+        c.fail('RULE_CORPUS_REFERENCE', 'rc2引用身份/路径/原预期声明与冻结计划不符。', 409)
+    layers, all_cases, refs, seen = [], [], [], set()
+    for layer_id, path, schema, count in (
+            ('regression', _RC2_OLD_CORPUS, 'E0026-js-data-object-author-corpus/1', 45),
+            ('new_author', _RC2_NEW_CORPUS, 'E0026-rc2-lexical-author-corpus/1', 12)):
+        source_ref = member(path)
+        corpus = _corpus_json(_read_corpus_member(root, source_ref))
+        c.fields(corpus, {'schema', 'origin', 'frozen_before_author_execution',
+                          'source_execution', 'security_confirmation', 'cases'})
+        if (corpus['schema'] != schema or corpus['frozen_before_author_execution'] is not True
+                or corpus['source_execution'] is not False or corpus['security_confirmation'] is not False
+                or type(corpus['origin']) is not str or not corpus['origin']
+                or type(corpus['cases']) is not list or len(corpus['cases']) != count):
+            c.fail('RULE_CORPUS_FORMAT', '作者回归材料类型、范围或具名案例数不符。', 409)
+        for case in corpus['cases']:
+            required = {'id', 'path', 'source', 'expected', 'expected_path', 'mechanism', 'origin'}
+            optional = {'materials', 'gap_marker', 'required_gap'}
+            if type(case) is not dict or not required.issubset(case) or set(case) - required - optional:
+                c.fail('RULE_CORPUS_FORMAT', '作者案例缺字段或含未批准字段。', 409)
+            for key in ('id', 'source', 'expected_path', 'mechanism', 'origin'):
+                if type(case[key]) is not str or not case[key] or len(case[key].encode('utf8')) > 256 * 1024:
+                    c.fail('RULE_CORPUS_FORMAT', '作者案例文本无效或超限。', 409)
+            if case['id'] in seen or case['expected'] not in {'candidate', 'no_candidate', 'gap'}:
+                c.fail('RULE_CORPUS_FORMAT', '作者案例身份重复或预期类型未登记。', 409)
+            seen.add(case['id']); c.relative_path(case['path']); c.relative_path(case['expected_path'])
+            materials = case.get('materials', {})
+            if type(materials) is not dict or len(materials) > 16:
+                c.fail('RULE_CORPUS_MATERIALS', '作者案例辅助材料须为有界原文本映射。', 409)
+            inputs = {case['path']: case['source']}
+            for name, text in materials.items():
+                c.relative_path(name)
+                if name in inputs or type(text) is not str or len(text.encode('utf8')) > 256 * 1024:
+                    c.fail('RULE_CORPUS_MATERIALS', '作者辅助材料冲突或不是有界文本。', 409)
+                inputs[name] = text
+            if (case['expected_path'] not in inputs
+                    or any(recipes.intake_kind(name, recipe) != 'source' for name in inputs)
+                    or ('required_gap' in case and type(case['required_gap']) is not bool)
+                    or ('gap_marker' in case and (type(case['gap_marker']) is not str
+                        or not case['gap_marker'] or case['gap_marker'] not in case['source']))):
+                c.fail('RULE_CORPUS_FORMAT', '作者案例路径、缺口声明或原位标记不符。', 409)
+        refs.append(source_ref)
+        layers.append({'id': layer_id, 'origin': corpus['origin'], 'source_ref': source_ref,
+                       'count': count, 'case_ids': [case['id'] for case in corpus['cases']]})
+        all_cases.extend(deepcopy(corpus['cases']))
+    collection_sha = c.digest(c.encoded(all_cases))
+    binding = {'schema': 'm.rule-author-corpus-binding/1', 'recipe_id': recipes.full_id(recipe),
+               'descriptor_ref': descriptor_ref, 'plan_ref': deepcopy(JS_RC2_CORPUS_PLAN),
+               'layers': layers, 'case_collection_sha256': collection_sha}
+    dataset = {'path': _RC2_REFERENCE, 'sha256': c.digest(c.encoded(binding)), **binding}
+    corpus = {'schema': 'm.rule-author-regression-corpus/1', 'id': 'E0026/0.3.0-rc2/author-regression',
+        'origin': 'author_regression_not_independent_evaluation', 'cases': all_cases,
+        'layers': layers, 'material_refs': refs, 'descriptor_ref': descriptor_ref,
+        'plan_ref': deepcopy(JS_RC2_CORPUS_PLAN), 'case_collection_sha256': collection_sha,
+        'independent_external': False, 'promotion_eligible': False}
+    return dataset, corpus
 
 
 # 算法按当前实际文件字节绑定；即使只改注释，旧算法评估也不能用于新身份。
@@ -30,7 +153,51 @@ def corpus_identity(root, recipe):
     """旧配方沿冻结常量，新配方用自身版本化语料；不混用评估分母。"""
     if recipes.full_id(recipe) == recipes.DEFAULT_ID:
         return {'path': DATASET, 'sha256': DATASET_SHA}
+    if recipes.full_id(recipe) == recipes.JS_FLOW_V3_R2_ID:
+        return _rc2_internal_corpus(root, recipe)[0]
     return recipes.internal_corpus(recipe)
+
+
+def load_internal_corpus(root, recipe):
+    """M平台与预检共用的纯读入口，返回(dataset身份, corpus内容)，绝不派任务。
+
+    准确rc2解析冻结引用并保留45+12分层；其他已支持配方沿原内联读取，不补空cases。
+    """
+    if recipes.full_id(recipe) == recipes.JS_FLOW_V3_R2_ID:
+        return _rc2_internal_corpus(root, recipe)
+    dataset = corpus_identity(root, recipe)
+    raw = (Path(root) / dataset['path']).read_bytes()
+    if len(raw) > 256 * 1024 or c.digest(raw) != dataset['sha256']:
+        c.fail('RULE_CORPUS_CHANGED', '评估资料未冻结或摘要不符。', 409)
+    return dataset, json.loads(raw)
+
+
+def _rc2_case_verdict(case, project, inputs):
+    """只核作者材料已声明的预期；不把缺口/未知降成正常，也不代替完整作者方法。
+
+    no_candidate表示没有候选，允许仍有明确覆盖缺口；candidate须在准确评分文件命中机制。
+    required_gap及gap_marker独立守住有关未知，基础设施失败不能用任意gap充数。
+    """
+    outputs = project['files']
+    candidates = [item for row in outputs for item in row['candidates']]
+    gaps = [item for row in outputs for item in row['gaps']]
+    matched = [item for row in outputs if row['path'] == case['expected_path']
+               for item in row['candidates'] if item.get('mechanism') == case['mechanism']]
+    expected_ok = {'candidate': bool(matched), 'no_candidate': not candidates,
+                   'gap': not candidates and bool(gaps)}[case['expected']]
+    required_ok = not case.get('required_gap') or bool(gaps)
+    marker_ok = True
+    if 'gap_marker' in case:
+        raw = inputs[case['path']]; marker = case['gap_marker'].encode('utf8')
+        lo = raw.index(marker); hi = lo + len(marker)
+        marker_ok = any(item.get('path') == case['path'] and type(item.get('start_byte')) is int
+            and type(item.get('end_byte')) is int and item['start_byte'] < hi and lo < item['end_byte']
+            for item in gaps)
+    infrastructure_ok = not any(type(item.get('reason')) is str and item['reason'].startswith(
+        ('parser_dependency', 'parser_process', 'parser_cleanup', 'js_analysis_job_deadline')) for item in gaps)
+    checks = {'declared_expected': expected_ok, 'required_gap': required_ok,
+              'related_gap_marker': marker_ok, 'no_infrastructure_failure': infrastructure_ok}
+    return all(checks.values()), checks
 
 
 # 核规则制品自身封闭载荷摘要；无密钥摘要是完整性检查，不是独立签名。
@@ -62,6 +229,10 @@ class RuleLifecycle:
     # 只接最新、approved、未过期且适用Python风险模式的经验；原AI结果摘要还须真实回读匹配。
     def _experience(self,version,db=None,recipe=None):
         """必须是仍生效的准确经验版本；拒绝旧批准、已撤回或失效原件。"""
+        # 静态来源具有独立命名空间与回核路径，不能伪装成AI结果。
+        if type(version)is str and version.startswith('static:'):
+            from .static_feedback import StaticFeedback
+            return StaticFeedback(self.broker).active(version,db=db,recipe=recipe)
         row=self.broker.repo.get('experience',version,db)
         # 新版本复核是独立pending分支；原来源失效时不能借派生批准继续放行。
         Experiences(self.broker).verify_version_lineage(row,db)
@@ -70,8 +241,9 @@ class RuleLifecycle:
         if(latest['id']!=version or latest['status']!='approved'
             or datetime.fromisoformat(latest['expires_at'])<=datetime.now(timezone.utc)):
             c.fail('RULE_EXPERIENCE_INACTIVE','来源经验已变化、未批准或已失效。',409)
-        if row['kind']!='risk_pattern'or'python'not in row['scope']['languages']:
-            c.fail('RULE_RECIPE_SCOPE','当前配方只支持明确选择的Python条件性风险经验。',409)
+        language=(recipe if recipe is not None else recipes.recipe())['language']
+        if row['kind']!='risk_pattern'or language not in row['scope']['languages']:
+            c.fail('RULE_RECIPE_SCOPE','风险经验必须明确审核为所选配方语言和机制适用。',409)
         # Python/risk_pattern不是跨机制授权；旧记录无显式范围只可沿旧配方使用。
         if recipes.full_id(recipe if recipe is not None else recipes.recipe()) not in recipes.experience_scope(row):
             c.fail('RULE_RECIPE_SCOPE','此经验未明确审核为所选规则配方适用，不能跨机制套用。',409)
@@ -112,8 +284,13 @@ class RuleLifecycle:
             empty.update({k:[verified(r)for r in self.repo.list(kind)]for k,kind in
                 [('drafts','draft'),('evaluations','evaluation'),('releases','release'),('runs','run')]})
             empty['experiences']=[r for r in current(self.broker.repo.list('experience')).values()
-                if r['status']=='approved'and r['kind']=='risk_pattern'and'python'in r['scope']['languages']
+                if r['status']=='approved'and r['kind']=='risk_pattern'and bool({'python','javascript'}&set(r['scope']['languages']))
                 and datetime.fromisoformat(r['expires_at'])>datetime.now(timezone.utc)]
+        from .static_feedback import StaticFeedback
+        feedback=StaticFeedback(self.broker).history()
+        # 只列仍获准风险模式；真正创建和运行仍由active重新核来源/期限/摘要。
+        empty['experiences'] += [row for row in feedback.get('items',[])
+            if row.get('effective_status',row.get('status'))=='approved'and row.get('kind')=='risk_pattern']
         catalog=recipes.catalog()
         for item in catalog:
             # 后端按每个明确方法给出适用经验版本；UI换方法只选这一组，不靠标题猜机制。
@@ -152,13 +329,12 @@ class RuleLifecycle:
         # 候选、无候选且无缺口、明确缺口三类预期各自求值，空结果不能自动通过。
         def op(db):
             draft=self._draft(identity,payload['expected_draft_sha256'],db)
-            dataset=corpus_identity(self.root,draft['recipe']);raw=(self.root/dataset['path']).read_bytes()
-            if len(raw)>256*1024 or c.digest(raw)!=dataset['sha256']:c.fail('RULE_CORPUS_CHANGED','评估资料未冻结或摘要不符。',409)
-            corpus=json.loads(raw);results=[]
+            dataset,corpus=load_internal_corpus(self.root,draft['recipe']);results=[]
+            author_reference=recipes.full_id(draft['recipe'])==recipes.JS_FLOW_V3_R2_ID
             # oracle与源码同批冻结；空跑不能通过正例或预期缺口。
             for case in corpus['cases']:
                 source=case['source'].encode('utf-8')
-                if recipes.full_id(draft['recipe'])==recipes.DESERIALIZATION_V4_ID:
+                if recipes.full_id(draft['recipe'])in{recipes.DESERIALIZATION_V4_ID,recipes.DESERIALIZATION_V5_ID,*recipes.JS_FLOW_IDS}:
                     # 版本声明是独立原件，不把标签/宿主版本伪传成目标minor；旧语料分支不变。
                     materials=case.get('materials',{})
                     if type(materials)is not dict or len(materials)>16:
@@ -170,19 +346,36 @@ class RuleLifecycle:
                             c.fail('RULE_CORPUS_MATERIALS','内部上下文不能覆盖主源码或借用未支持文件角色。',409)
                         inputs[path]=text.encode('utf8')
                     project=recipes.analyze_project(inputs,draft['recipe'])
-                    outputs=[r for r in project['files']if r['path']==case['path']]
+                    # 内部评分与真实首次分析共享同一严格原位投影，保存E原工件而非改写它。
+                    if recipes.is_js_flow(draft['recipe']):
+                        project=prepare_analysis(project,inputs,draft['recipe'])
+                    # 新跨文件内部资料显式指定评分文件；辅助输入不冒充主文件证据。
+                    scored=case.get('expected_path',case['path']) if recipes.cross_file_method(draft['recipe']) else case['path']
+                    if scored not in inputs or recipes.intake_kind(scored,draft['recipe'])!='source':
+                        c.fail('RULE_CORPUS_SCORE_PATH','内部评分文件必须是本组实际提供的源码。',409)
+                    outputs=[r for r in project['files']if r['path']==scored]
                     if len(outputs)!=1:
                         c.fail('RULE_CORPUS_ANALYSIS_COVERAGE','内部评价缺准确源码输出，未补空结果。',409)
                     result=outputs[0]
                 else:
                     result=recipes.analyze(source,case['path'],draft['recipe'])
                 hit=bool(result['candidates']);gap=bool(result['gaps'])
-                passed={'candidate':hit,'no_candidate':not hit and not gap,'gap':not hit and gap}[case['expected']]
+                oracle_checks={}
+                if author_reference:
+                    passed,oracle_checks=_rc2_case_verdict(case,project,inputs)
+                else:
+                    passed={'candidate':hit,'no_candidate':not hit and not gap,'gap':not hit and gap}[case['expected']]
                 results.append({'id':case['id'],'expected':case['expected'],'passed':passed,
-                    'source_sha256':c.digest(source),'result':result,
+                    **({'oracle_checks':oracle_checks,'oracle_scope':'declared_author_corpus_fields_not_full_author_method'}if author_reference else {}),
+                    **(scored_source_identity(source,scored,inputs[scored],result)
+                       if recipes.is_js_flow(draft['recipe']) else {'source_sha256':c.digest(source)}),'result':result,
                     **({'material_references':[{'path':p,'bytes':len(b),'sha256':c.digest(b),'role':recipes.intake_kind(p,draft['recipe'])}for p,b in sorted(inputs.items())if p!=case['path']],
-                        'material_outputs':[r for r in project['files']if r['path']!=case['path']]}
-                       if recipes.full_id(draft['recipe'])==recipes.DESERIALIZATION_V4_ID else {})})
+                        'material_outputs':[r for r in project['files']if r['path']!=scored],
+                        **({'analysis_scope':project.get('analysis_scope'),
+                            'cross_file_evidence':project.get('cross_file_evidence',[]),'scored_path':scored,
+                            **(retained_evidence(project)if recipes.is_js_flow(draft['recipe']) else {})}
+                           if recipes.cross_file_method(draft['recipe']) else {})}
+                       if recipes.full_id(draft['recipe'])in{recipes.DESERIALIZATION_V4_ID,recipes.DESERIALIZATION_V5_ID,*recipes.JS_FLOW_IDS} else {})})
             return self._save(db,'evaluation',identity,{'draft_id':identity,'draft_sha256':draft['sha256'],
                 'engine_sha256':engine_identity(draft['recipe']),'dataset_id':corpus['id'],'dataset_sha256':dataset['sha256'],
                 'dataset_origin':corpus['origin'],'independent_external':False,'promotion_eligible':False,
@@ -190,7 +383,15 @@ class RuleLifecycle:
                 'counts':{'total':len(results),'passed':sum(r['passed']for r in results),
                     'candidate':sum(r['expected']=='candidate'for r in results),
                     'normal':sum(r['expected']=='no_candidate'for r in results),'gap':sum(r['expected']=='gap'for r in results)},
-                'results':results,'notice':'本组为独立编写的内部复核资料，不计算工业界准确率，不授权正式发布。'})
+                'results':results,
+                **({'dataset_reference_binding':dataset,'dataset_descriptor_ref':corpus['descriptor_ref'],
+                    'dataset_plan_ref':corpus['plan_ref'],'dataset_material_refs':corpus['material_refs'],
+                    'case_collection_sha256':corpus['case_collection_sha256'],
+                    'dataset_layers':[{**layer,'passed':sum(row['passed']for row in results if row['id']in layer['case_ids'])}
+                                      for layer in corpus['layers']],
+                    'dataset_usage':'author_regression_only_not_independent_evaluation',
+                    'notice':'45项旧作者回归与12项新作者资料分别保存原件身份；不等于完整作者方法或独立评价，不授权正式发布。'}
+                   if author_reference else {'notice':'本组为独立编写的内部复核资料，不计算工业界准确率，不授权正式发布。'})})
         return self.store.command(key,'rule.evaluate:'+identity,payload,op)
 
     def _evaluate_external(self,identity,payload,key):
@@ -234,10 +435,10 @@ class RuleLifecycle:
                         'binding_evidence':output.get('binding_evidence',[])} if versioned_context else {}),
                     **({'e_summary_evidence':output.get('e_summary_evidence',[]),
                         'type_evidence':[r for r in output.get('type_evidence',[])if overlaps(r)]}
-                       if recipes.full_id(draft['recipe'])in{recipes.DESERIALIZATION_V3_ID,recipes.DESERIALIZATION_V4_ID} else {}),
+                       if recipes.full_id(draft['recipe'])in{recipes.DESERIALIZATION_V3_ID,recipes.DESERIALIZATION_V4_ID,recipes.DESERIALIZATION_V5_ID} else {}),
                     **({'runtime_resolution':output.get('runtime_resolution'),
                     'binding_error_evidence':output.get('binding_error_evidence',[])}
-                   if recipes.full_id(draft['recipe'])==recipes.DESERIALIZATION_V4_ID else {}),
+                   if recipes.full_id(draft['recipe'])in{recipes.DESERIALIZATION_V4_ID,recipes.DESERIALIZATION_V5_ID} else {}),
                 'source_sha256':output['source_sha256'],'oracle':case['oracle']})
                 candidate_ranges.setdefault(case['file_id'],[]).append((case['start_line'],case['end_line']))
             unlabelled=[{'file_id':fid,'candidate':hit}for fid,result in analyzed.items()for hit in result['candidates']
@@ -262,11 +463,11 @@ class RuleLifecycle:
                 **({'engine_reuse':project.get('engine_reuse'),
                     'e_summary_evidence':[r for output in analyzed.values()for r in output.get('e_summary_evidence',[])],
                     'type_evidence':[r for output in analyzed.values()for r in output.get('type_evidence',[])]}
-                   if recipes.full_id(draft['recipe'])in{recipes.DESERIALIZATION_V3_ID,recipes.DESERIALIZATION_V4_ID} else {}),
+                   if recipes.full_id(draft['recipe'])in{recipes.DESERIALIZATION_V3_ID,recipes.DESERIALIZATION_V4_ID,recipes.DESERIALIZATION_V5_ID} else {}),
                 **({'runtime_evidence':project.get('runtime_evidence',[]),
                     'binding_error_evidence':[r for o in analyzed.values()for r in o.get('binding_error_evidence',[])],
                     'runtime_resolution':[{'path':o['path'],'runtime_resolution':o.get('runtime_resolution')}for o in analyzed.values()]}
-                   if recipes.full_id(draft['recipe'])==recipes.DESERIALIZATION_V4_ID else {}),
+                   if recipes.full_id(draft['recipe'])in{recipes.DESERIALIZATION_V4_ID,recipes.DESERIALIZATION_V5_ID} else {}),
                 'scope_notice':'仅覆盖已标注文件区间及当前固定方法，不是完整项目漏洞真值或工业准确率。',
                 'notice':'URL及标签不是证明；外部属性来自明确操作员声明，正式资格还须正负例、上游预期和实际结果。'})
         return self.store.command(key,'rule.evaluate.external:'+identity,payload,op)
@@ -287,7 +488,14 @@ class RuleLifecycle:
         if row['dataset_sha256']!=dataset['sha256']:
             c.fail('RULE_EVALUATION','内部资料版本已变化，旧评估不再放行。',409)
         # 只改数据集而不改算法，也必须重新评估；当前原件被篡改同样拒绝发布。
-        if c.digest((self.root/dataset['path']).read_bytes())!=dataset['sha256']:
+        if recipes.full_id(draft['recipe'])==recipes.JS_FLOW_V3_R2_ID:
+            # 组合身份已逐件核原字节，不能再拿descriptor原SHA与案例集合的组合SHA相等比较。
+            _,corpus=load_internal_corpus(self.root,draft['recipe'])
+            if (row.get('dataset_reference_binding')!=dataset
+                    or row.get('dataset_material_refs')!=corpus['material_refs']
+                    or row.get('case_collection_sha256')!=corpus['case_collection_sha256']):
+                c.fail('RULE_CORPUS_CHANGED','评估缺准确分层来源闭包，未借通过标签补齐。',409)
+        elif c.digest((self.root/dataset['path']).read_bytes())!=dataset['sha256']:
             c.fail('RULE_CORPUS_CHANGED','评估原件已变化，旧通过不再放行。',409)
         return row
 
@@ -340,6 +548,11 @@ class RuleLifecycle:
                 'reason':'rollback'if payload['release_id']else'disable'})
         return self.store.command(key,'rule.channel:'+channel,payload,op)
 
+    def source_analysis(self,payload,key):
+        """显式固定JS方法首次分析，输出真实来源，不伪造经验或发布权限。"""
+        from .packaged_analysis import PackagedAnalysis
+        return PackagedAnalysis(self).initial(payload,key)
+
     # 试用／发布运行均只读已登记快照，输出条件候选；不是核心Run，也不执行源码或调用模型。
     def run(self,identity,payload,key,*,published=False):
         """对已登记快照只读分析；published运行还须匹配当前有效通道。"""
@@ -358,6 +571,11 @@ class RuleLifecycle:
                     or release['channel']!=payload['channel']):
                     c.fail('RULE_CHANNEL_INACTIVE','发布未在所选通道生效；不能绕过停用。',409)
             else:draft=self._draft(identity,payload['expected_draft_sha256'],db)
+            if recipes.is_js_flow(draft['recipe']):
+                # JS使用同一有界源码读者；草稿/通道上面的精确回核仍先于分析。
+                from .packaged_analysis import PackagedAnalysis
+                return PackagedAnalysis(self).snapshot(db,payload['snapshot_id'],draft['recipe'],
+                    draft=draft,release=release)
             projects=SecurityProjects(self.root,self.store)
             snapshot=projects.detail(payload['snapshot_id'],verify_sources=False)['snapshot']
             if len(self.repo.list('run',db=db))>=100:c.fail('RULE_RUN_LIMIT','运行已达100条，未删除或自动扩容。',409)
@@ -396,11 +614,14 @@ class RuleLifecycle:
                 **({'coverage_limitations':limitations,'dependency_evidence':analyzed.get('dependency_evidence',[]),
                     'scope_semantics':'method_relevant_gaps_other_language_limits_preserved_not_full_language_proof'}if versioned_context else {}),
                 **({'engine_reuse':analyzed.get('engine_reuse'),'e_summary_evidence':summary_evidence,
-                    'type_evidence':type_evidence}if recipes.full_id(draft['recipe'])in{recipes.DESERIALIZATION_V3_ID,recipes.DESERIALIZATION_V4_ID} else {}),
+                    'type_evidence':type_evidence}if recipes.full_id(draft['recipe'])in{recipes.DESERIALIZATION_V3_ID,recipes.DESERIALIZATION_V4_ID,recipes.DESERIALIZATION_V5_ID} else {}),
                 **({'runtime_evidence':analyzed.get('runtime_evidence',[]),
                     'binding_error_evidence':[r for o in analyzed['files']for r in o.get('binding_error_evidence',[])],
                     'runtime_resolution':[{'path':o['path'],'runtime_resolution':o.get('runtime_resolution')}for o in analyzed['files']]}
-                   if recipes.full_id(draft['recipe'])==recipes.DESERIALIZATION_V4_ID else {}),
+                   if recipes.full_id(draft['recipe'])in{recipes.DESERIALIZATION_V4_ID,recipes.DESERIALIZATION_V5_ID} else {}),
+                **({'analysis_scope':analyzed.get('analysis_scope'),
+                    'cross_file_evidence':analyzed.get('cross_file_evidence',[])}
+                   if recipes.cross_file_method(draft['recipe']) else {}),
                 'analysis_seconds':time.monotonic()-before,'source_execution':False,'model_calls':0,
                 'trial_only':not published,'security_confirmation':False,
                 'summary':('已按固定源码写入配方重新计算；未运行或未知不补安全，命中仍需条件复核。'

@@ -19,6 +19,10 @@ def manager_for(server):
 def routes(handler,parts,key,snapshot=None):
     broker=manager_for(handler.server);method=handler.command
     # 新方法保留独立记录表，不扩写旧AI记录种类或让GET隐式迁移。
+    if snapshot is None and parts[:1]==['static-feedback']:
+        # 非AI静态反馈独立持久化；不会伪造模型job或在GET时做DDL。
+        from .static_feedback import routes as feedback_routes
+        return feedback_routes(handler,parts[1:],key,broker)
     if snapshot is None and parts[:1]==['rules']:
         from .rule_routes import routes as rule_routes
         return rule_routes(handler,parts[1:],key,broker)

@@ -1,0 +1,141 @@
+{
+  "schema": "javascript-function-models/3",
+  "version": "0.3.0-rc2",
+  "origin": "E0026_D157_r2_same_finite_models_with_lexical_owner_fix_not_independent_evaluation",
+  "source": {
+    "id": "express.route-request-fields",
+    "modules": [
+      "express"
+    ],
+    "factory_calls": [
+      "default",
+      "Router"
+    ],
+    "route_methods": [
+      "get",
+      "post",
+      "put",
+      "patch",
+      "delete",
+      "all"
+    ],
+    "callback_request_parameter": 0,
+    "fields": [
+      "query",
+      "body",
+      "params",
+      "headers"
+    ]
+  },
+  "sinks": {
+    "mysql.connection.query": {
+      "mechanism": "sql",
+      "module": "mysql",
+      "factory": "createConnection",
+      "method": "query",
+      "argument": 0,
+      "bound_values_argument": 1
+    },
+    "mysql2.connection.query": {
+      "mechanism": "sql",
+      "module": "mysql2",
+      "factory": "createConnection",
+      "method": "query",
+      "argument": 0,
+      "bound_values_argument": 1
+    },
+    "child_process.exec": {
+      "mechanism": "command",
+      "module": "child_process",
+      "member": "exec",
+      "argument": 0
+    },
+    "http.get": {
+      "mechanism": "outbound",
+      "module": "http",
+      "member": "get",
+      "argument": 0
+    },
+    "https.get": {
+      "mechanism": "outbound",
+      "module": "https",
+      "member": "get",
+      "argument": 0
+    }
+  },
+  "normal_controls": {
+    "child_process.execFile": "not_shell_command",
+    "binding_sql_values": "not_query_text"
+  },
+  "effects": {
+    "unknown_calls": "reachable_receiver_arguments_and_callback_writes",
+    "express_app_methods": [
+      "set",
+      "engine",
+      "use",
+      "enable",
+      "disable"
+    ],
+    "middleware": "registration_preserves_app_identity_request_effect_unknown",
+    "lexical_bindings": "preserve_unexposed_not_restore_reassigned",
+    "http_server_registration": {
+      "modules": [
+        "http",
+        "https"
+      ],
+      "factory": "createServer",
+      "listener": "proven_express_app",
+      "server_methods": [
+        "listen"
+      ],
+      "not_request_source": true,
+      "not_outbound": true
+    },
+    "exported_instance_method_coverage": "reachable_exported_constructor_unvisited_call_only",
+    "express_data_objects": {
+      "locals": {
+        "identity": "per_app_allocation",
+        "ordinary_writes": "bag_only",
+        "owner_metadata_is_reachable": false,
+        "unknown_escape": "stored_references_and_aliases_unknown",
+        "replacement": "unknown_not_restore",
+        "request_state": "module_baseline_per_callback_reads_unknown",
+        "branch_state": "snapshot_join",
+        "missing_fields": "unknown",
+        "aliasing": "per_bag_identity",
+        "special_members": "dynamic_prototype_accessor_unknown"
+      }
+    }
+  },
+  "propagators": {
+    "String.match": {
+      "receiver": "finite_string_or_request_text",
+      "pattern": "fixed_literal_finite_regex",
+      "flags": [],
+      "captures": "preserve_input_sources_not_sanitizer",
+      "may_no_match": true,
+      "unsupported": "unknown_with_reason"
+    }
+  },
+  "conditions": [
+    "static_module_and_receiver_identity_preserved_not_runtime_binding_proof",
+    "actual_express_route_callback_request_parameter",
+    "source_reaches_modeled_text_argument",
+    "possible_match_requires_normal_match_path",
+    "middleware_or_unmodeled_effect_remains_explicit",
+    "conditional_static_candidate_requires_review",
+    "framework_data_bag_identity_is_distinct_from_parent_method_receiver",
+    "bag_state_must_not_be_fabricated_by_callback_analysis_order"
+  ],
+  "exceptions": [
+    "fixed_literal_text",
+    "bound_values_do_not_control_query_structure",
+    "unresolved_identity_and_effect_are_unknown",
+    "escaped_objects_and_callback_capture_writes_revoke_identity",
+    "dynamic_or_unsupported_regex_is_unknown_not_sanitized",
+    "owner_metadata_is_not_a_reachable_javascript_object_reference",
+    "missing_or_cross_request_field_value_remains_unknown"
+  ],
+  "source_execution": false,
+  "security_confirmation": false
+}

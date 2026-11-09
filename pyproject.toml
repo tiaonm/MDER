@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "quality-security-workspace"
-version = "0.38.0rc1"
+version = "0.40.0rc4"
 description = "Maintained product console, protocol and analysis packages"
 requires-python = ">=3.12,<3.13"
 
